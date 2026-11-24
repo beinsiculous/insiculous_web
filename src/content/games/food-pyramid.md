@@ -3,8 +3,8 @@ title: 'The Food Pyramid'
 formerSlug: 'breakout'
 blurb: 'A tong that bites, Deion as the ball, and six tiers of food bricks on the kitchen counter.'
 status: 'playable'
-wasm: '/games/food-pyramid/v6/game.js'
-editor: '/playground/breakout/v5/game.js'
+wasm: '/games/food-pyramid/v7/game.js'
+editor: '/playground/breakout/v6/game.js'
 screenshots: ['/images/food-pyramid-2026-09.png']
 capsule: '/images/capsules/ai_food_pyramid_capsule_256x256.png'
 namePlate: '/images/capsules/ai_food_pyramid_name_256x64.png'
@@ -26,8 +26,9 @@ Eight levels, all hand-authored in the engine's scene editor — **CLASSIC**,
 **THE VAULT**, **PINATA**, and **THE GAUNTLET**, each with a two-player
 co-op variant. Ten achievements, chaos modes included.
 
-The counter marches to Verdi's *Triumphal March*, played live by the engine's
-conductor: every brick you break walks the fanfare, and the tong plays the bass.
+*Shelf Breaker*, an original electronic score made in MIDI Evil, drives the
+counter. Bricks, foil and paddle hits have distinct sounds that fit the tune;
+clearing the board gets a bright reward, and tong movement stays quiet.
 
 Built on Insiculous 2D. Playable right here in the browser (WebGPU —
 Chrome/Edge, or Firefox with `dom.webgpu.enabled`); desktop builds

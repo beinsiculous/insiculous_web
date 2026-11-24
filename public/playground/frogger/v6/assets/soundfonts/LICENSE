@@ -1,0 +1,11 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Crosswalk Carnival
+
+Files: ai_chicken_coop.sf2
+Copyright: 2026 Be Insiculous
+Source: music-source/crosswalk_carnival.evil and original patches; rendered with MIDI Evil
+Comment: Original AI-authored finite synth and drum samples; no third-party recordings.
+License: CC0-1.0
+ To the extent possible under law, Be Insiculous waives all copyright and related
+ rights in this original synthesized bank under CC0 1.0 Universal.
+ https://creativecommons.org/publicdomain/zero/1.0/

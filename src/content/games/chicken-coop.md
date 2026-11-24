@@ -3,8 +3,8 @@ title: 'Chicken Coop'
 formerSlug: 'frogger'
 blurb: 'Five conveyor lanes of carts, a soup river of rafts and sinking crackers, and a bun in a nest.'
 status: 'playable'
-wasm: '/games/chicken-coop/v6/game.js'
-editor: '/playground/frogger/v5/game.js'
+wasm: '/games/chicken-coop/v7/game.js'
+editor: '/playground/frogger/v6/game.js'
 width: 720
 height: 768
 screenshots: ['/images/chicken-coop-2026-09.png']
@@ -25,7 +25,9 @@ Game 6 of the series and the first built on the engine's tilemap component
 wall, the soup and the conveyor belt. Two-chicken co-op, localized in English
 and Pirate, chaos modes included.
 
-The chickens hop to Rossini's *William Tell* finale, played live by the engine's conductor: every hop is a note of the galop, every nest filled sounds the fanfare, and the second chicken answers on the piccolo.
+The chickens hop to *Crosswalk Carnival*, an original electro-swing score made
+in MIDI Evil. Each chicken has its own hop sound, while filled nests and cleared
+rounds get bright rewards that fit the melody.
 
 Built on Insiculous 2D. Playable right here in the browser (WebGPU —
 Chrome/Edge, or Firefox with `dom.webgpu.enabled`); desktop builds
