@@ -89,6 +89,9 @@ jobs:
       - name: Layout gate (screenshots + overflow)
         run: LARGE_TEXT=1 npm run shots
 
+      - name: Playground boot smoke test
+        run: npm run boot
+
       - name: Deploy to Cloudflare
         run: |
           if [ "${{ github.ref_name }}" = "dev" ]; then

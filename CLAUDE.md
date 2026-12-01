@@ -124,7 +124,8 @@ word and an inline tag on the next source line, so keep the tag on the word’s 
 **every** built page, WCAG 2.2 AA), `scripts/announce-check.mjs` (the browser’s accessibility tree
 over every route and scenario: landmarks, heading levels, named controls and regions), and
 `scripts/screenshot-pages.mjs` (every page answers 200 and none scrolls sideways — desktop, phone,
-641px, and the two extra passes under `LARGE_TEXT=1`: 125% text on a phone, and 320 CSS px reflow).
+641px, and the two extra passes under `LARGE_TEXT=1`: 125% text on a phone, and 320 CSS px reflow), and
+`scripts/boot-check.mjs` (headless Chromium with SwiftShader WebGPU verifies `/playground/` fires `playground-ready` and responds on the bridge).
 The target they hold is WCAG 2.2 AA with no separate "blind mode" — one properly semantic
 codebase. After changing a layout or an interactive component, also do the manual pass the PR template
 lists (keyboard-only, one screen-reader run on new interactions, 200% text size look on a phone).
