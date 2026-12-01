@@ -33,6 +33,8 @@
 //    sends its visitors to a page or file that exists in dist/. A renamed game's old links are
 //    otherwise a silent 404, and a typo'd destination a redirect to one. The rule lives in
 //    scripts/lib/redirects-check.mjs, pinned by tests/test_postbuild_check.py.
+// 10. Every category key in data/categories.json's order (plus --flexible) is defined as a CSS
+//     custom property (--<key>) in the built FaceLayout stylesheet and dist/app/shared/themes.css.
 
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
@@ -295,6 +297,26 @@ if (existsSync(DIST)) {
       },
     });
     for (const problem of problems) errors.push(`${REDIRECTS}: ${problem}`);
+  }
+}
+
+// 10. Category CSS custom properties match data/categories.json order (+ --flexible).
+if (existsSync(DIST)) {
+  const { order } = JSON.parse(readFileSync(join(ROOT, 'data', 'categories.json'), 'utf8'));
+  const expectedProperties = [...order, 'flexible'].map((categoryKey) => `--${categoryKey}`);
+  const astroDir = join(DIST, '_astro');
+  const faceSheets = existsSync(astroDir)
+    ? readdirSync(astroDir).filter((name) => /^FaceLayout\..*\.css$/.test(name)).map((name) => join(astroDir, name))
+    : [];
+  if (faceSheets.length === 0) errors.push(`${astroDir}: no built FaceLayout.*.css found for category property check.`);
+  const faceCss = faceSheets.map((filePath) => readFileSync(filePath, 'utf8')).join('\n');
+  const themesCssPath = join(DIST, 'app', 'shared', 'themes.css');
+  const themesCss = existsSync(themesCssPath) ? readFileSync(themesCssPath, 'utf8') : null;
+  if (themesCss === null) errors.push(`${themesCssPath}: missing built themes.css for category property check.`);
+  for (const property of expectedProperties) {
+    const pattern = new RegExp(`(?:^|[{;\\s])${property}\\s*:`);
+    if (faceSheets.length > 0 && !pattern.test(faceCss)) errors.push(`FaceLayout CSS: missing category custom property ${property}.`);
+    if (themesCss !== null && !pattern.test(themesCss)) errors.push(`${themesCssPath}: missing category custom property ${property}.`);
   }
 }
 
