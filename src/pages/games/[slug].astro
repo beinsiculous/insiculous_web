@@ -142,6 +142,11 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
 
       let shownUnlocksSignature: string | null = null;
       let awaitingFirstAchievement = totalAchievementCount() === 0;
+      let promptInFlight = false;
+      const isGameCanvasFocused = () => {
+        const active = document.activeElement;
+        return active instanceof HTMLCanvasElement && active.id === 'game-canvas';
+      };
       const check = () => {
         const unlocksSignature = recordedUnlocksSignature();
         if (board && unlocksSignature !== shownUnlocksSignature) {
@@ -153,9 +158,19 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
           });
           shownUnlocksSignature = unlocksSignature;
         }
-        if (awaitingFirstAchievement && totalAchievementCount() > 0) {
+        const gameCanvasFocused = isGameCanvasFocused();
+        if (
+          awaitingFirstAchievement &&
+          !promptInFlight &&
+          totalAchievementCount() > 0 &&
+          !gameCanvasFocused &&
+          !document.hidden
+        ) {
           awaitingFirstAchievement = false;
-          maybePromptForProfile();
+          promptInFlight = true;
+          void maybePromptForProfile({ gameCanvasFocused, pageHidden: document.hidden }).finally(() => {
+            promptInFlight = false;
+          });
         }
       };
 
@@ -175,6 +190,11 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
       window.addEventListener("pagehide", stopWatching);
       document.addEventListener("visibilitychange", () => {
         if (!document.hidden) check();
+      });
+      document.addEventListener("focusout", (event) => {
+        if ((event.target as Element | null)?.id === 'game-canvas') {
+          setTimeout(check, 0);
+        }
       });
       check();
     </script>

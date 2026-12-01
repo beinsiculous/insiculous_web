@@ -122,11 +122,14 @@ function setPromptFlag(outcome) {
  * The gating predicate for the first-achievement prompt, exported on its own because the dialog
  * itself needs a real document and cannot run under the node-driven tests: this is the part that
  * must be provably right. Prompt when this browser holds at least one achievement (any store,
- * games included — an achievement is an achievement), has no saved profile yet, and has never
- * settled the prompt. Never throws; an unreadable store reads as "do not prompt".
+ * games included — an achievement is an achievement), has no saved profile yet, has never settled
+ * the prompt, and is not actively stealing keyboard focus from a running game canvas or hidden tab.
+ * Never throws; an unreadable store reads as "do not prompt".
  */
-export function shouldPromptForProfile() {
+export function shouldPromptForProfile(options = {}) {
   try {
+    const { gameCanvasFocused = false, pageHidden = false } = options ?? {};
+    if (gameCanvasFocused || pageHidden) return false;
     if (localStorage.getItem(PROFILE_PROMPT_KEY)) return false;
     if (profileIds(loadSettings()).length > 0) return false;
     return totalAchievementCount() > 0;
@@ -141,9 +144,9 @@ export function shouldPromptForProfile() {
  * never throws — a popup is a nicety, so any failure (storage blocked, dialog unavailable) just
  * means no prompt this time. Resolves true only when a profile was created.
  */
-export async function maybePromptForProfile() {
+export async function maybePromptForProfile(options = {}) {
   try {
-    if (!shouldPromptForProfile()) return false;
+    if (!shouldPromptForProfile(options)) return false;
     const current = loadSettings();
     const takenIds = [...profileIds(current), current.activeWeightsId];
     const chosen = await askProfileName({

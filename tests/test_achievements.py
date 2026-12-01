@@ -177,15 +177,15 @@ class PromptGatingTests(unittest.TestCase):
     ONE_SITE_UNLOCK = json.dumps({"unlocks": {"player": {"unlocked_at": 1_756_252_800}}})
     ONE_GAME_UNLOCK = json.dumps({"unlocks": {"beat_cpu_easy": {"unlocked_at": 1_756_252_800}}})
 
-    def gate(self, site=None, game=None, settings=None, flag=None):
+    def gate(self, site=None, game=None, settings=None, flag=None, options=None):
         return run_node(achievements_script(
             f"if (inputs.site) store.set({json.dumps(SITE_KEY)}, inputs.site);"
             f"if (inputs.game) store.set('beinsiculous.games.tong.achievements', inputs.game);"
             f"if (inputs.settings) store.set({json.dumps(SETTINGS_KEY)}, inputs.settings);"
             f"if (inputs.flag) store.set({json.dumps(PROMPT_KEY)}, inputs.flag);"
-            "process.stdout.write(JSON.stringify(shouldPromptForProfile()));",
+            "process.stdout.write(JSON.stringify(shouldPromptForProfile(inputs.options)));",
             "shouldPromptForProfile"),
-            {"site": site, "game": game, "settings": settings, "flag": flag})
+            {"site": site, "game": game, "settings": settings, "flag": flag, "options": options})
 
     def test_no_achievements_no_prompt(self):
         self.assertFalse(self.gate())
@@ -200,6 +200,19 @@ class PromptGatingTests(unittest.TestCase):
     def test_a_settled_flag_means_no_prompt_created_or_dismissed(self):
         self.assertFalse(self.gate(site=self.ONE_SITE_UNLOCK, flag="created"))
         self.assertFalse(self.gate(site=self.ONE_SITE_UNLOCK, flag="dismissed"))
+
+    def test_defers_while_game_canvas_focused_or_page_hidden(self):
+        self.assertFalse(self.gate(game=self.ONE_GAME_UNLOCK, options={"gameCanvasFocused": True}))
+        self.assertFalse(self.gate(game=self.ONE_GAME_UNLOCK, options={"pageHidden": True}))
+        self.assertTrue(self.gate(game=self.ONE_GAME_UNLOCK, options={"gameCanvasFocused": False}))
+
+    def test_maybe_prompt_returns_false_without_settling_when_game_canvas_focused(self):
+        result = run_node(achievements_script(
+            f"store.set({json.dumps(SITE_KEY)}, inputs);"
+            "const resolved = await maybePromptForProfile({ gameCanvasFocused: true });"
+            f"process.stdout.write(JSON.stringify({{ resolved, flag: store.get({json.dumps(PROMPT_KEY)}) ?? null }}));",
+            "maybePromptForProfile"), self.ONE_SITE_UNLOCK)
+        self.assertEqual(result, {"resolved": False, "flag": None})
 
     def test_maybe_prompt_never_throws_even_with_no_dialog_available(self):
         """node has no document, so askProfileName cannot open: the promise must still resolve
