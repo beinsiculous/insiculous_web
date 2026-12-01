@@ -236,6 +236,7 @@ export const OPENED_ELEMENT_ROUTES = [
     route: "/fortknight/fixknitt/",
     seed: { "beinsiculous.keep": sampleKeepSeed },
     label: "peripheral, phone",
+    shots: true,
     viewport: { width: 390, height: 844 },
     waitFor: "details.nav-peripheral[open]",
     open: () => {
@@ -256,6 +257,7 @@ export const OPENED_ELEMENT_ROUTES = [
     route: "/playground/",
     seed: {},
     label: "help dialog",
+    shots: true,
     waitFor: "dialog#playground-help[open]",
     open: openHelpDialog,
   },
@@ -264,6 +266,7 @@ export const OPENED_ELEMENT_ROUTES = [
     route: "/playground/",
     seed: {},
     label: "help dialog, phone",
+    shots: true,
     viewport: { width: 390, height: 844 },
     waitFor: "dialog#playground-help[open]",
     open: openHelpDialog,
@@ -306,6 +309,7 @@ export const OPENED_ELEMENT_ROUTES = [
     route: "/playground/",
     seed: {},
     label: "dock",
+    shots: true,
     waitFor: "details#dock[open]",
     open: () => {
       const dock = document.getElementById("dock");
@@ -318,6 +322,7 @@ export const OPENED_ELEMENT_ROUTES = [
     route: "/playground/",
     seed: {},
     label: "dock, phone",
+    shots: true,
     viewport: { width: 390, height: 844 },
     waitFor: "details#dock[open]",
     open: () => {
@@ -349,6 +354,7 @@ export const OPENED_ELEMENT_ROUTES = [
     route: "/",
     seed: {},
     label: "a11y panel",
+    shots: true,
     waitFor: ".a11y-controls[open] .a11y-panel",
     open: openA11yPanel,
   },
@@ -356,6 +362,7 @@ export const OPENED_ELEMENT_ROUTES = [
     route: "/fortknight/",
     seed: { "beinsiculous.keep": sampleKeepSeed },
     label: "a11y panel",
+    shots: true,
     waitFor: ".a11y-controls[open] .a11y-panel",
     open: openA11yPanel,
   },

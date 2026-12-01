@@ -31,7 +31,7 @@ import { chromium } from "playwright";
 import { existsSync, mkdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { distRoutes, serveDist } from "./lib/serve-dist.mjs";
-import { addPopulatedStateInitScript } from "./lib/a11y-scenarios.mjs";
+import { addPopulatedStateInitScript, OPENED_ELEMENT_ROUTES } from "./lib/a11y-scenarios.mjs";
 
 const DIST = resolve(import.meta.dirname, "..", "dist");
 if (!existsSync(join(DIST, "index.html"))) {
@@ -157,6 +157,51 @@ for (const [label, { suffix, context: contextOptions, initScript, shots = true }
   }
   await context.close();
 }
+
+const labelSlug = (label) => label.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+if (!only) {
+  for (const entry of OPENED_ELEMENT_ROUTES.filter((candidate) => candidate.shots)) {
+    const passes = [
+      { passLabel: entry.label, takeShot: true, contextOptions: entry.viewport ? { viewport: entry.viewport, hasTouch: true, isMobile: true } : viewports.desktop.context, extraInit: null },
+    ];
+    if (process.env.LARGE_TEXT && !entry.viewport) {
+      passes.push({ passLabel: `${entry.label} (largetext)`, takeShot: false, contextOptions: viewports.largetext.context, extraInit: viewports.largetext.initScript });
+      passes.push({ passLabel: `${entry.label} (reflow)`, takeShot: false, contextOptions: viewports.reflow.context, extraInit: null });
+    }
+    for (const pass of passes) {
+      const scenarioContext = await browser.newContext(pass.contextOptions);
+      await scenarioContext.addInitScript((records) => {
+        for (const [key, value] of Object.entries(records)) localStorage.setItem(key, value);
+        localStorage.setItem("beinsiculous.achievements.profile-prompt", "dismissed");
+      }, entry.seed);
+      if (pass.extraInit) await scenarioContext.addInitScript(pass.extraInit);
+      const scenarioPage = await scenarioContext.newPage();
+      try {
+        const response = await scenarioPage.goto(`${baseUrl}${entry.route}`, { waitUntil: "networkidle" });
+        const status = response?.status();
+        if (status !== 200) {
+          failures.push(`${entry.route} (${pass.passLabel}): answered ${status ?? "no response"}, not 200`);
+          continue;
+        }
+        const openResult = await scenarioPage.evaluate(entry.open);
+        if (openResult !== true) {
+          failures.push(`${entry.route} (${pass.passLabel}): failed to open — ${openResult}`);
+          continue;
+        }
+        await scenarioPage.waitForSelector(entry.waitFor, { timeout: 5000 });
+        const routeKey = entry.route.replace(/^\/|\/$/g, "").replace(/\//g, "-") || "home";
+        const shotName = `${shotNames[entry.route] ?? routeKey}-${labelSlug(entry.label)}`;
+        if (pass.takeShot) await scenarioPage.screenshot({ path: `shots/${shotName}.png`, fullPage: Boolean(process.env.FULL_PAGE) });
+        const overflow = await scenarioPage.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        if (overflow > 0) failures.push(`${entry.route} (${pass.passLabel}): scrolls sideways by ${overflow}px`);
+        else if (pass.takeShot) console.log(`shot ${shotName}`);
+      } finally {
+        await scenarioContext.close();
+      }
+    }
+  }
+}
+
 await browser.close();
 server?.close();
 
