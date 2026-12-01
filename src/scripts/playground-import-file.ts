@@ -5,7 +5,7 @@
  * the loader's limit, then the loader itself — and answers where the file went. A taken
  * name is written only after the visitor confirms, the prompt naming every song whose
   * sidecar uses the file and, for a song, the sidecar the replacement loses. A song is then
- * opened in the composer through the command API — whose answer lands in the command output,
+ * opened in the Conductor panel through the command API — whose answer lands in the command output,
  * so a dirty song's refusal is read there, not here; a sample or a SoundFont is announced as
  * reachable from Assets after Rescan. One import runs at a time.
  */
@@ -78,8 +78,8 @@ export function createFileImport(bridge: FileImportBridge, inFlight?: InFlightCo
           const queued = bridge.playground_dispatch(`song open "${assetPath}"`);
           say(
             queued
-              ? `${file.name} imported to ${assetPath}; the composer opens it unless a song with unsaved edits is open — the command output says so`
-              : `${file.name} imported to ${assetPath} — open it from the composer's Songs list`
+              ? `${file.name} imported to ${assetPath}; the Conductor panel opens it unless a song with unsaved edits is open — the command output says so`
+              : `${file.name} imported to ${assetPath} — open it from the Conductor panel's Songs list`
           );
         } else {
           const what = outcome.kind === 'Sample' ? 'sample' : 'SoundFont';
