@@ -5,7 +5,7 @@
   "epoch": {
     "date": "2026-09-06",
     "dayKey": "sun-a",
-    "note": "Fallback anchor only. Default resolution is season-anchored: each season restarts the fortnight on its startDayKey (seasons.json). This epoch is Spooky Season 2026 = Sunday A."
+    "note": "Fallback anchor only. Default resolution is season-anchored: each season restarts the fortnight on its startDayKey (seasons.json). This epoch is Samhain 2026 = Sunday A."
   },
   "timezone": "America/Phoenix"
 }

@@ -23,7 +23,7 @@ def iso(date):
 
 class SeasonRuleTests(unittest.TestCase):
     def test_2026_workbook_season_starts(self):
-        expected = {"ostara": "2026-03-08", "fimbulsumar": "2026-04-05", "spooky-season": "2026-09-06", "christmas": "2026-11-01", "hogmanay": "2026-12-27"}
+        expected = {"ostara": "2026-03-08", "fimbulsumar": "2026-04-05", "samhain": "2026-09-06", "christmas": "2026-11-01", "hogmanay": "2026-12-27"}
         for season in DATA["seasons"]["seasons"]:
             self.assertEqual(iso(dates.season_start_date(season, 2026)), expected[season["id"]], season["id"])
             self.assertEqual(season["knownStarts"]["2026"], expected[season["id"]])

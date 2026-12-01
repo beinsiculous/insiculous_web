@@ -39,7 +39,7 @@ export function seasonByKey(keep, seasonKey) {
   return keep.seasons.find((season) => season.key === seasonKey) ?? null;
 }
 
-/** A season key as its display name ("spooky" -> "Spooky"), falling back to the key itself. */
+/** A season key as its display name ("samhain" -> "Samhain"), falling back to the key itself. */
 export function seasonName(keep, seasonKey) {
   return seasonByKey(keep, seasonKey)?.name ?? seasonKey;
 }

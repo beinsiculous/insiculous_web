@@ -903,8 +903,8 @@
     }
   ],
   "season": {
-    "key": "spooky",
-    "name": "Spooky",
+    "key": "samhain",
+    "name": "Samhain",
     "isCurrent": true,
     "gregorianRange": "September \u2013 November",
     "startDescription": "Before Labor Day",
@@ -982,8 +982,8 @@
         "isCurrent": false
       },
       {
-        "key": "spooky",
-        "name": "Spooky",
+        "key": "samhain",
+        "name": "Samhain",
         "days": 56,
         "percent": 15,
         "startDegree": 180,
