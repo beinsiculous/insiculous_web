@@ -154,6 +154,13 @@ const openHelpDialog = () => {
   return true;
 };
 
+const openA11yPanel = () => {
+  const details = document.querySelector("details.a11y-controls");
+  if (!(details instanceof HTMLDetailsElement)) return "details.a11y-controls not found";
+  details.open = true;
+  return true;
+};
+
 export const OPENED_ELEMENT_ROUTES = [
   {
     route: "/profile/",
@@ -337,5 +344,19 @@ export const OPENED_ELEMENT_ROUTES = [
       }
       return true;
     },
+  },
+  {
+    route: "/",
+    seed: {},
+    label: "a11y panel",
+    waitFor: ".a11y-controls[open] .a11y-panel",
+    open: openA11yPanel,
+  },
+  {
+    route: "/fortknight/",
+    seed: { "beinsiculous.keep": sampleKeepSeed },
+    label: "a11y panel",
+    waitFor: ".a11y-controls[open] .a11y-panel",
+    open: openA11yPanel,
   },
 ];
