@@ -354,13 +354,15 @@ def resolve_seasons(keep, iso_date=None):
             "key": season["key"],
             "name": season["name"],
             "isCurrent": season["key"] == current_key,
-            "gregorianRange": season.get("gregorianRange"),
-            "startDescription": season.get("startDescription"),
             "safeOutsidePercent": season.get("safeOutsidePercent"),
             "focus": [{"key": key, "label": category_label(keep, key)} for key in default_to(season.get("focus"), [])],
             "produce": produce_lists(season),
             "mealIdeas": meal_idea_lists(season),
         }
+        if season.get("gregorianRange") is not None:
+            item["gregorianRange"] = season["gregorianRange"]
+        if season.get("startDescription") is not None:
+            item["startDescription"] = season["startDescription"]
         if "blockStarts" in season:
             item["blockStarts"] = season["blockStarts"]
         if "themes" in season:

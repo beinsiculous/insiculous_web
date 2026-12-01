@@ -386,13 +386,13 @@ export function resolveSeasons(keep, isoDate = null) {
       key: season.key,
       name: season.name,
       isCurrent: season.key === currentKey,
-      gregorianRange: season.gregorianRange ?? null,
-      startDescription: season.startDescription ?? null,
       safeOutsidePercent: season.safeOutsidePercent ?? null,
       focus: (season.focus ?? []).map((categoryKey) => ({ key: categoryKey, label: categoryLabel(keep, categoryKey) })),
       produce: produceLists(season),
       mealIdeas: mealIdeaLists(season),
     };
+    if (season.gregorianRange != null) item.gregorianRange = season.gregorianRange;
+    if (season.startDescription != null) item.startDescription = season.startDescription;
     if (season.blockStarts !== undefined) item.blockStarts = season.blockStarts;
     if (season.themes !== undefined) item.themes = season.themes;
     if (season.heroes !== undefined) item.heroes = season.heroes;

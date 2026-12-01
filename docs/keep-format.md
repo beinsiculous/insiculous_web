@@ -457,8 +457,9 @@ everything else degrades to nothing if you leave it out, which is what makes a d
   It is the only prose the menu sends to a page — write it knowing that.
 
 **`season`** — the season current when the file was written, or `null`. `key` and `name` are yours.
-`safeOutsidePercent` is a number, not necessarily whole. `focus`, `produce` and `mealIdeas` are the
-season’s content and may be omitted entirely.
+`safeOutsidePercent` is a number, not necessarily whole. Optional season fields (`gregorianRange`,
+`startDescription`) and the season’s content (`focus`, `produce`, `mealIdeas`) are omitted when the
+source season has no value, rather than written as `null`.
 
 **`year`** — the year wheel, or `null`. **`season` and `year` are null together:** the writer ties
 them, because they are one question — what is it right now — and a date the calendar cannot answer
