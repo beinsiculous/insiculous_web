@@ -1,10 +1,10 @@
 /**
- * Import one song (.mid), sample (.wav) or SoundFont (.sf2) into the open project.
+ * Import one song (.mid or .midi), sample (.wav) or SoundFont (.sf2) into the open project.
  *
  * The bridge checks the file whole before it writes anything — its name, its size against
  * the loader's limit, then the loader itself — and answers where the file went. A taken
  * name is written only after the visitor confirms, the prompt naming every song whose
-  * sidecar uses the file and, for a song, the sidecar the replacement loses. A song is then
+ * sidecar uses the file and, for a song, the sidecar whose map is kept when a song's score is replaced. A song is then
  * opened in the Conductor panel through the command API — whose answer lands in the command output,
  * so a dirty song's refusal is read there, not here; a sample or a SoundFont is announced as
  * reachable from Assets after Rescan. One import runs at a time.
@@ -35,14 +35,14 @@ interface UploadOutcome {
 }
 
 /** The question asked before a taken name is replaced. */
-function replacePrompt(outcome: UploadOutcome): string {
+export function replacePrompt(outcome: UploadOutcome): string {
   const lines = [`${outcome.destination} already exists. Replace it?`];
   if (outcome.referenced_by.length > 0) {
     lines.push(`Songs that use it: ${outcome.referenced_by.join(', ')}.`);
   }
   if (outcome.sidecar_lost) {
     lines.push(
-      `Its song file ${outcome.destination}.ron will be removed: that song's bindings and instruments will be lost.`
+      `Its song map ${outcome.destination}.ron is kept: the score will update under the existing bindings and instruments.`
     );
   }
   return lines.join('\n\n');
