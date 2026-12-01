@@ -14,6 +14,7 @@ that parity check is green. The adversarial-review SKILL.md names this file
 from the other side of the pair.
 """
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -298,6 +299,113 @@ class NamedPathTest(unittest.TestCase):
         dirty_without_staging(small, 3)
         result = run_hook(COMMIT_HOOK, "claude", "git commit change.txt -m x", small)
         self.assertNotIn('"deny"', result.stdout)
+
+
+@unittest.skipUnless(shutil.which("git") and shutil.which("jq"), "needs git and jq")
+class MergeCommitTest(unittest.TestCase):
+    def setUp(self):
+        self.temporary_directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary_directory.cleanup)
+
+    def make_conflicted_merge(self, source_branch="main", resolution_lines=1, stage_resolution=True):
+        repository = Path(self.temporary_directory.name) / source_branch
+        repository.mkdir()
+        make_repository(repository)
+        run_git(repository, "branch", "-M", source_branch)
+        run_git(repository, "checkout", "-qb", "integration")
+        run_git(repository, "checkout", "-q", source_branch)
+        (repository / "incoming.txt").write_text("incoming\n" * BIG_LINES)
+        (repository / "conflict.txt").write_text("source\n")
+        run_git(repository, "add", ".")
+        run_git(repository, "commit", "-qm", "incoming work")
+        run_git(repository, "checkout", "-q", "integration")
+        (repository / "conflict.txt").write_text("destination\n")
+        run_git(repository, "add", "conflict.txt")
+        run_git(repository, "commit", "-qm", "destination work")
+        merge = subprocess.run(
+            ["git", "merge", source_branch], cwd=repository,
+            capture_output=True, text=True,
+        )
+        self.assertNotEqual(merge.returncode, 0, "the fixture needs a real conflict")
+        (repository / "conflict.txt").write_text("resolved\n" * resolution_lines)
+        if stage_resolution:
+            run_git(repository, "add", "conflict.txt")
+        return repository
+
+    def assert_denied(self, repository):
+        result = run_hook(COMMIT_HOOK, "kimi", "git commit -m merge", repository)
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        return result
+
+    def test_integration_merge_is_sized_by_its_resolution_not_the_incoming_branch(self):
+        repository = self.make_conflicted_merge()
+        result = run_hook(COMMIT_HOOK, "kimi", "git commit -m merge", repository)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertNotIn('"deny"', result.stdout)
+
+    def test_same_command_add_uses_a_temporary_index_and_leaves_the_real_one_untouched(self):
+        repository = self.make_conflicted_merge(stage_resolution=False)
+        before = subprocess.run(
+            ["git", "status", "--porcelain=v1"], cwd=repository,
+            capture_output=True, text=True, check=True,
+        ).stdout
+        result = run_hook(
+            COMMIT_HOOK, "kimi", "git add conflict.txt && git commit -m merge", repository,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        after = subprocess.run(
+            ["git", "status", "--porcelain=v1"], cwd=repository,
+            capture_output=True, text=True, check=True,
+        ).stdout
+        self.assertEqual(after, before)
+
+    def test_commit_all_includes_an_unstaged_merge_resolution(self):
+        repository = self.make_conflicted_merge(stage_resolution=False)
+        result = run_hook(COMMIT_HOOK, "kimi", "git commit -am merge", repository)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_missing_committer_identity_does_not_hide_the_combined_measurement(self):
+        repository = self.make_conflicted_merge()
+        run_git(repository, "config", "user.name", "")
+        run_git(repository, "config", "user.email", "")
+        result = run_hook(COMMIT_HOOK, "kimi", "git commit -m merge", repository)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_a_large_merge_resolution_is_still_denied(self):
+        repository = self.make_conflicted_merge(resolution_lines=BIG_LINES)
+        result = self.assert_denied(repository)
+        self.assertIn("122 changed lines", result.stderr)
+        match = re.search(
+            r"git show --cc --format= --no-color --no-ext-diff --no-textconv "
+            r"([0-9a-f]{40}) > review/<subject>/draft\.diff",
+            result.stderr,
+        )
+        self.assertIsNotNone(match, result.stderr)
+        review_diff = subprocess.run(
+            ["git", "show", "--cc", "--format=", match.group(1)],
+            cwd=repository, capture_output=True, text=True, check=True,
+        ).stdout
+        self.assertIn("resolved", review_diff)
+        self.assertNotIn("incoming.txt", review_diff)
+
+    def test_an_unprovenanced_feature_merge_keeps_conservative_index_sizing(self):
+        repository = self.make_conflicted_merge(source_branch="feature")
+        self.assert_denied(repository)
+
+    def test_duplicate_merge_parents_fall_back_to_conservative_index_sizing(self):
+        repository = self.make_conflicted_merge()
+        head = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=repository,
+            capture_output=True, text=True, check=True,
+        ).stdout.strip()
+        (repository / ".git" / "MERGE_HEAD").write_text(head + "\n")
+        result = self.assert_denied(repository)
+        self.assertIn("122 changed lines", result.stderr)
+
+    def test_invalid_merge_metadata_falls_back_to_conservative_index_sizing(self):
+        repository = self.make_conflicted_merge()
+        (repository / ".git" / "MERGE_HEAD").write_text("not-a-commit\n")
+        self.assert_denied(repository)
 
 
 @unittest.skipUnless(shutil.which("git") and shutil.which("jq"), "needs git and jq")
