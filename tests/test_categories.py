@@ -2,6 +2,7 @@
 import unittest
 
 from helpers import REPOSITORY_ROOT
+from fk_core import keys
 from fk_core.json_io import read_json
 
 CATEGORIES_PATH = REPOSITORY_ROOT / "data" / "categories.json"
@@ -51,3 +52,14 @@ class CategorySchemaPinTests(unittest.TestCase):
         for schema_name, path_keys, expected in flexible_paths:
             with self.subTest(schema=schema_name, path=path_keys):
                 self.assertEqual(schema_at(schema_name, *path_keys), expected)
+
+    def test_fk_core_keys_derives_category_order_and_labels_from_categories_json(self):
+        categories = read_json(CATEGORIES_PATH)
+        self.assertEqual(keys.CATEGORY_KEY_ORDER, categories["order"])
+        expected_labels = {
+            category_key: categories["categories"][category_key]["label"]
+            for category_key in categories["order"]
+        }
+        self.assertEqual(keys.CATEGORY_LABELS, expected_labels)
+        for category_key, label in keys.CATEGORY_LABELS.items():
+            self.assertEqual(keys.category_key_from_label(label), [category_key])

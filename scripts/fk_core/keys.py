@@ -1,6 +1,8 @@
 """Stable identifiers: slugs, the 14 day keys, block keys, category keys, and meal keys."""
 import re
 
+from fk_core.json_io import DATA_DIRECTORY, read_json
+
 WEEKDAY_NAMES = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"]
 
 # The fortnight order: A/B alternates every day, so week 2 is the inverse of week 1.
@@ -13,18 +15,11 @@ DAY_KEY_INDEX = {day_key: index for index, day_key in enumerate(DAY_KEY_ORDER)}
 BLOCK_KEY_ORDER = ["too-early", "early", "midday", "late", "too-late"]
 FOCUS_BLOCK_KEYS = ["early", "midday", "late"]  # the blocks that carry a focus and activities
 
-CATEGORY_KEY_ORDER = [
-    "meals", "cleaning", "working", "spirituality-development",
-    "friends-family", "health", "operations",
-]
+_CATEGORIES_DATA = read_json(DATA_DIRECTORY / "categories.json")
+CATEGORY_KEY_ORDER = list(_CATEGORIES_DATA["order"])
 CATEGORY_LABELS = {
-    "meals": "Meals",
-    "cleaning": "Cleaning",
-    "working": "Working",
-    "spirituality-development": "Spirituality & Development",
-    "friends-family": "Friends & Family",
-    "health": "Health",
-    "operations": "Operations",
+    category_key: _CATEGORIES_DATA["categories"][category_key]["label"]
+    for category_key in CATEGORY_KEY_ORDER
 }
 FLEXIBLE_FOCUS = "flexible"
 
