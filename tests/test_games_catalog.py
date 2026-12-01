@@ -1,6 +1,5 @@
 """Tests for games-catalog.js and games-catalog-files.js."""
 import json
-import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -39,7 +38,6 @@ def read_catalogs_node(games, public_directory):
     return run_node(script, {"games": games, "publicDirectory": str(public_directory)})
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class ParseGameCatalogTests(unittest.TestCase):
     def test_accepts_valid_manifest(self):
         manifest = [
@@ -111,7 +109,6 @@ class ParseGameCatalogTests(unittest.TestCase):
         self.assertIn("duplicate", outcome["error"].lower())
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class ReadEmbeddedCatalogsTests(unittest.TestCase):
     """The client-side half: the board element's data-catalogs attribute, or [] with a console
     warning when it is missing or does not parse — never a throw on a page that is about to draw."""
@@ -145,7 +142,6 @@ class ReadEmbeddedCatalogsTests(unittest.TestCase):
         self.assertEqual(self.read({"dataset": {"catalogs": "{\"slug\": \"pong\"}"}})["catalogs"], [])
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class ReadGameCatalogsTests(unittest.TestCase):
     def test_reads_in_order_and_skips_unplayable(self):
         with tempfile.TemporaryDirectory() as temp_dir:

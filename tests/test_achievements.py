@@ -11,7 +11,6 @@ the prompt's tests target the exported gating predicate shouldPromptForProfile()
 must be provably right — plus maybePromptForProfile()'s promise that it never throws, dialog or no.
 """
 import json
-import shutil
 import unittest
 
 from helpers import REPOSITORY_ROOT, STDIN_PRELUDE, run_node
@@ -50,7 +49,6 @@ def achievements_script(body, *symbols, storage_stub=STORAGE_STUB):
             + STDIN_PRELUDE + body)
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class RegistryTests(unittest.TestCase):
     def registry(self):
         return run_node(achievements_script("process.stdout.write(JSON.stringify(ACHIEVEMENTS));", "ACHIEVEMENTS"), [])
@@ -64,7 +62,6 @@ class RegistryTests(unittest.TestCase):
             self.assertTrue(entry["description"])
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class UnlockAchievementTests(unittest.TestCase):
     def test_unlocking_is_idempotent_and_records_unix_seconds(self):
         result = run_node(achievements_script(
@@ -95,7 +92,6 @@ class UnlockAchievementTests(unittest.TestCase):
         self.assertFalse(result)
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class LoadSiteAchievementsTests(unittest.TestCase):
     def load(self, raw_values):
         """loadSiteAchievements() for each raw stored value (None = key absent), Dates as ISO or null."""
@@ -139,7 +135,6 @@ class LoadSiteAchievementsTests(unittest.TestCase):
                                    "description": "", "unlockedAt": "2025-08-27T00:00:00.000Z"}])
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class TotalAchievementCountTests(unittest.TestCase):
     def count(self, site_raw, game_saves):
         return run_node(achievements_script(
@@ -159,7 +154,6 @@ class TotalAchievementCountTests(unittest.TestCase):
         self.assertEqual(self.count("not json {", {"bratdog": '{"unlocks": ["foo"]}'}), 0)
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class ClearSiteAchievementsTests(unittest.TestCase):
     def test_clearing_removes_the_store_and_survives_refusal(self):
         result = run_node(achievements_script(
@@ -174,7 +168,6 @@ class ClearSiteAchievementsTests(unittest.TestCase):
                                      "clearSiteAchievements", storage_stub=REFUSING_STORAGE_STUB), [])
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class PromptGatingTests(unittest.TestCase):
     """shouldPromptForProfile(): the dialog cannot run under node, so the gating predicate is the
     exported, tested surface — the conditions are where a bug would pester or silence people."""
@@ -240,7 +233,6 @@ const serialize = (node) => ({
 """
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class RenderAchievementsBoardTests(unittest.TestCase):
     """The board renderer under a stub DOM: group shape, the registry spine, and backward
     compatibility for the pages that show unlocked-only."""

@@ -1,10 +1,9 @@
 import datetime
 import json
-import shutil
 import subprocess
 import unittest
 
-from helpers import DATA, REPOSITORY_ROOT
+from helpers import DATA, REPOSITORY_ROOT, require_node
 from fk_core import astronomy, dates, keys
 from fk_core.json_io import read_json
 from fk_core.weights import seasons_from_year_split, year_split_from_seasons
@@ -163,9 +162,9 @@ class RuleSchemaTests(unittest.TestCase):
         self.assertEqual(questionnaire_rule["type"], ["object", "null"])
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class JavaScriptParityTests(unittest.TestCase):
     def run_node(self, script, inputs):
+        require_node()
         result = subprocess.run(["node", "--input-type=module", "-e", script], input=json.dumps(inputs), capture_output=True, text=True, timeout=120)
         self.assertEqual(result.returncode, 0, result.stderr)
         return json.loads(result.stdout)

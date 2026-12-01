@@ -6,13 +6,11 @@ src/lib/shared/workspace-docs.js, which was removed with the creation chain (pre
 `creation-chain-parked`). These two classes came across unchanged, except that the import rejection
 below gained a meal-plan case — see the note on it. Python has no twin of these modules."""
 import json
-import shutil
 import unittest
 
 from tests.helpers import REPOSITORY_ROOT, STDIN_PRELUDE, module_import, run_node
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class SettingsMigrationTests(unittest.TestCase):
     def test_v1_settings_keep_their_profiles_and_lose_the_secrets(self):
         v1_text = (REPOSITORY_ROOT / "tests" / "fixtures" / "user-settings.v1.sample.json").read_text(encoding="utf-8")
@@ -153,7 +151,6 @@ class SettingsMigrationTests(unittest.TestCase):
             self.assertTrue(report.ok, report.render())
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class ProfileNamesTests(unittest.TestCase):
     """src/lib/shared/profile-names.js: a device's first profile is named adjective-noun-title."""
 

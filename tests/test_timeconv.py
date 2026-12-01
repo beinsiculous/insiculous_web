@@ -1,5 +1,7 @@
 import unittest
+from unittest import mock
 
+import helpers
 from helpers import REPOSITORY_ROOT, STDIN_PRELUDE, module_import, run_node  # noqa: F401  (sets sys.path)
 from fk_core import timeconv
 
@@ -75,6 +77,11 @@ class ClockParityTests(unittest.TestCase):
             actual["toStrings"],
             [timeconv.minutes_to_time_string(minutes) for minutes in minute_values],
         )
+
+    def test_missing_node_fails_loudly_instead_of_skipping(self):
+        with mock.patch("helpers.shutil.which", return_value=None):
+            with self.assertRaises(RuntimeError):
+                helpers.require_node()
 
 
 if __name__ == "__main__":

@@ -15,7 +15,6 @@ measured on. Comments are stripped before asserting: both files narrate the old 
 """
 import json
 import re
-import shutil
 import unittest
 
 from helpers import REPOSITORY_ROOT, STDIN_PRELUDE, run_node
@@ -68,7 +67,6 @@ class FoldBoundaryTests(unittest.TestCase):
         self.assert_folds_with_range_syntax(BASE_LAYOUT, 66)
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class FocusCategoryKeysTests(unittest.TestCase):
     """The focusCategoryKeys reader extracts season focus keys in order, defensively."""
 
@@ -135,7 +133,6 @@ class FocusCategoryKeysTests(unittest.TestCase):
         )
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class FaceNavMappingTests(unittest.TestCase):
     """faceNav() maps each stone entry to its category, pinned to data/categories.json."""
 

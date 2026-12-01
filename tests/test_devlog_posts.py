@@ -13,7 +13,6 @@ Only Jesse and M write here; an agent never drafts, edits or comments on a post.
 """
 from datetime import datetime, timezone
 import json
-import shutil
 import unittest
 
 from tests.helpers import REPOSITORY_ROOT, STDIN_PRELUDE, run_node
@@ -77,7 +76,6 @@ def real_entries():
     return sorted(DEVLOG_DIRECTORY.glob("*.md"))
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class PublishedPostsTests(unittest.TestCase):
     def test_a_draft_is_held_back(self):
         self.assertEqual(published([entry("shown", "2026-08-19"), entry("held", "2026-08-21", True)]), ["shown"])
@@ -110,7 +108,6 @@ class PublishedPostsTests(unittest.TestCase):
 
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class RealDevlogPostsTests(unittest.TestCase):
     def test_every_published_real_post_passes_the_future_guard_with_utc_today(self):
         """Run every real entry through publishedPosts using UTC today: a YYYY-MM-DD date is UTC
