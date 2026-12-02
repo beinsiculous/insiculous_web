@@ -2,6 +2,12 @@
 title: 'Tong'
 formerSlug: 'pong'
 blurb: 'Tongs for paddles, a meatball for a ball, grills for goals, all of it from the Deion world — and you work the jaws yourself.'
+controls:
+  - 'Single player: W/A/S/D or the arrow keys move and work your tong; the CPU controls the other.'
+  - 'Two player: P1 uses W/A/S/D and P2 uses the arrow keys.'
+  - 'Up/down moves; left/right works the jaw. Push toward the court to bite and pull away to open.'
+winConditions:
+  - 'First tong to seven goals wins the match.'
 status: 'playable'
 wasm: '/games/tong/v8/game.js'
 editor: '/playground/pong/v7/game.js'

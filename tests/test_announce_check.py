@@ -227,6 +227,12 @@ class MissingSentinelsTests(unittest.TestCase):
         missing = self.check("/profile/", sample, sentinels)
         self.assertEqual(missing, [])
 
+    def test_text_sentinel_matches_any_accessible_node(self):
+        sentinels = {"/profile/": ["text:Classic — 1,400", "text:Missing score"]}
+        sample = '- listitem: Classic — 1,400 — 8/25/2025'
+        missing = self.check("/profile/", sample, sentinels)
+        self.assertEqual(missing, ["text:Missing score"])
+
     def test_reports_nothing_for_route_not_in_map(self):
         sentinels = {"/profile/": ["Tong — 8 unlocked"]}
         sample = '- heading "Something Else" [level=1]'

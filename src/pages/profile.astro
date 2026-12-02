@@ -54,6 +54,20 @@ const catalogs = readGameCatalogs(games);
     </div>
   </section>
 
+  <section class="panel" id="gameProgress">
+    <h2>Game progress</h2>
+    <p class="muted">Achievements and best scores recorded by the games on this device.</p>
+    <div id="gameProgressRollup"></div>
+    <div class="button-row">
+      <button type="button" id="exportGameProgressButton">Export game progress</button>
+      <label class="button secondary" for="importGameProgressInput">Import game progress</label>
+      <input type="file" id="importGameProgressInput" accept="application/json,.json" />
+      <button type="button" id="deleteScoresButton">Delete recorded high scores</button>
+    </div>
+    <p class="muted">Backups contain game achievements and high scores only. Close or reload old game tabs before importing or deleting.</p>
+    <p class="muted" id="gameProgressStatus" role="status"></p>
+  </section>
+
   <!-- id="achievements" is the moved /achievements/ page's landing point; the stub there names it. -->
   <section class="panel" id="achievements">
     <h2>Achievements</h2>
@@ -69,7 +83,8 @@ const catalogs = readGameCatalogs(games);
     <div id="achievementsBoard" data-catalogs={JSON.stringify(catalogs)}></div>
     <p class="muted" id="achievementsStatus" role="status"></p>
     <div class="button-row" id="achievementsActions" hidden>
-      <button type="button" id="deleteAchievementsButton">Delete recorded achievements from this device</button>
+      <button type="button" id="deleteSiteAchievementsButton">Delete site achievements</button>
+      <button type="button" id="deleteGameAchievementsButton">Delete game achievements</button>
     </div>
   </section>
 
@@ -83,6 +98,11 @@ const catalogs = readGameCatalogs(games);
   import { clearGameAchievements } from "../lib/games-achievements.js";
   import { clearSiteAchievements, renderAchievementsBoard } from "../lib/achievements.js";
   import { readEmbeddedCatalogs } from "../lib/games-catalog.js";
+  import { exportGameProgress, GAME_PROGRESS_V1_KEYS, jsonNumberSourceAccessAvailable, restoreGameProgress } from "../lib/games-backup.js";
+  import { allGameStorageKeys } from "../lib/games-saves.js";
+  import { clearGameScores } from "../lib/games-scores.js";
+  import { renderGameProgress } from "../lib/game-progress-view.js";
+  import { gameProgressLocksAvailable, withExclusiveGameProgressMutation } from "../lib/game-progress-lock.js";
 
   const elements = {
     keepStatus: document.getElementById("keepStatus"),
@@ -100,7 +120,13 @@ const catalogs = readGameCatalogs(games);
     achievementsBoard: document.getElementById("achievementsBoard"),
     achievementsStatus: document.getElementById("achievementsStatus"),
     achievementsActions: document.getElementById("achievementsActions"),
-    deleteAchievementsButton: document.getElementById("deleteAchievementsButton"),
+    deleteSiteAchievementsButton: document.getElementById("deleteSiteAchievementsButton"),
+    deleteGameAchievementsButton: document.getElementById("deleteGameAchievementsButton"),
+    gameProgressRollup: document.getElementById("gameProgressRollup"),
+    exportGameProgressButton: document.getElementById("exportGameProgressButton"),
+    importGameProgressInput: document.getElementById("importGameProgressInput"),
+    deleteScoresButton: document.getElementById("deleteScoresButton"),
+    gameProgressStatus: document.getElementById("gameProgressStatus"),
   };
 
   function renderProfile() {
@@ -195,9 +221,10 @@ const catalogs = readGameCatalogs(games);
 
   const catalogs = readEmbeddedCatalogs(elements.achievementsBoard);
 
-  /** All three achievement types on one board, locked entries included; the shared renderer owns
-   *  the groups (src/lib/achievements.js). The delete button shows only when there is something
-   *  recorded to delete — the locked spine renders either way. */
+  const progressKeys = [...new Set([...allGameStorageKeys(), ...GAME_PROGRESS_V1_KEYS])];
+  const recentlyDeletedKeys = new Set();
+  let progressSignature = null;
+
   function renderAchievements() {
     const { unlockedCount, totalCount } = renderAchievementsBoard(elements.achievementsBoard, {
       includeLocked: true,
@@ -209,22 +236,154 @@ const catalogs = readGameCatalogs(games);
       : `${unlockedCount} of ${totalCount} achievements unlocked on this device.`;
   }
 
-  elements.deleteAchievementsButton.addEventListener("click", () => {
-    if (!confirm("Delete every recorded achievement from this device, the site’s and the games’? Unlock them again to bring them back.")) return;
-    clearSiteAchievements();
-    clearGameAchievements();
+  function currentProgressSignature() {
+    return JSON.stringify(progressKeys.map((key) => {
+      try {
+        return localStorage.getItem(key);
+      } catch {
+        return "unreadable";
+      }
+    }));
+  }
+
+  function refreshProgress(force = false) {
+    const nextSignature = currentProgressSignature();
+    if (!force && nextSignature === progressSignature) return;
+    progressSignature = nextSignature;
+    renderGameProgress(elements.gameProgressRollup, catalogs);
     renderAchievements();
+    elements.deleteScoresButton.hidden = !progressKeys.some((key) => key.endsWith(".scores") && (() => {
+      try { return localStorage.getItem(key) !== null; } catch { return false; }
+    })());
+  }
+
+  function skippedText(skipped) {
+    return skipped.length ? ` Skipped: ${skipped.join(", ")}.` : "";
+  }
+
+  const numberSourceAccess = jsonNumberSourceAccessAvailable();
+  const coordinationAccess = gameProgressLocksAvailable();
+  if (!numberSourceAccess || !coordinationAccess) {
+    elements.gameProgressStatus.textContent = [
+      !coordinationAccess ? "Import requires Web Locks in this browser." : "",
+      !numberSourceAccess ? "Backup and import require exact JSON number validation, which this browser does not support." : "",
+    ].filter(Boolean).join(" ");
+  }
+  elements.exportGameProgressButton.disabled = !numberSourceAccess;
+  elements.importGameProgressInput.disabled = !numberSourceAccess || !coordinationAccess;
+
+  elements.exportGameProgressButton.addEventListener("click", () => {
+    const result = exportGameProgress();
+    if (!result.text) {
+      elements.gameProgressStatus.textContent = result.reason === "too-large"
+        ? "This backup is over the 1 MiB restore limit; no file was downloaded."
+        : `No supported game progress is available to export.${skippedText(result.skipped)}`;
+      return;
+    }
+    const blob = new Blob([result.text], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "beinsiculous-game-progress.json";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 0);
+    elements.gameProgressStatus.textContent = `Game progress downloaded.${skippedText(result.skipped)}`;
   });
+
+  elements.importGameProgressInput.addEventListener("change", async () => {
+    const file = elements.importGameProgressInput.files?.[0];
+    if (!file) return;
+    elements.importGameProgressInput.disabled = true;
+    try {
+      const outcome = await restoreGameProgress(await file.text());
+      if (outcome.status === "restored") {
+        recentlyDeletedKeys.clear();
+        elements.gameProgressStatus.textContent = `Restored ${outcome.written.length} save document${outcome.written.length === 1 ? "" : "s"}.${skippedText(outcome.skipped)}`;
+      } else {
+        elements.gameProgressStatus.textContent = outcome.status === "busy"
+          ? "Close open game pages and retry the import."
+          : outcome.status === "unavailable"
+            ? "This browser does not support coordinated game-progress restore."
+            : outcome.status === "partial"
+              ? `Import failed and rollback was incomplete: ${outcome.message}`
+              : outcome.status === "failed"
+                ? `Import failed; the original saves were restored. ${outcome.message}`
+                : outcome.message;
+      }
+      refreshProgress();
+    } finally {
+      elements.importGameProgressInput.value = "";
+      elements.importGameProgressInput.disabled = !numberSourceAccess || !coordinationAccess;
+    }
+  });
+
+  async function deleteGameDocuments(kind) {
+    const closingInstruction = gameProgressLocksAvailable() ? "Close game pages before continuing." : "Close every game page first; this browser cannot detect them.";
+    if (!confirm(`Delete recorded ${kind === "scores" ? "high scores" : "game achievements"} from this device? ${closingInstruction}`)) return;
+    const keys = GAME_PROGRESS_V1_KEYS.filter((key) => key.endsWith(`.${kind}`));
+    const outcome = await withExclusiveGameProgressMutation(() => {
+      if (kind === "scores") clearGameScores(keys);
+      else clearGameAchievements(keys);
+      for (const key of keys) recentlyDeletedKeys.add(key);
+    }, { allowWithoutLock: true });
+    elements.gameProgressStatus.textContent = outcome.status === "busy"
+      ? "Close open game pages and retry deletion."
+      : `Recorded ${kind === "scores" ? "high scores" : "game achievements"} deleted.`;
+    refreshProgress();
+  }
+
+  elements.deleteScoresButton.addEventListener("click", () => { void deleteGameDocuments("scores"); });
+  elements.deleteGameAchievementsButton.addEventListener("click", () => { void deleteGameDocuments("achievements"); });
+  elements.deleteSiteAchievementsButton.addEventListener("click", () => {
+    if (!confirm("Delete Be Insiculous and FortKnight achievements from this device?")) return;
+    clearSiteAchievements();
+    elements.gameProgressStatus.textContent = "Site achievements deleted.";
+    refreshProgress(true);
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (!event.key || !progressKeys.includes(event.key)) return;
+    if (recentlyDeletedKeys.has(event.key) && event.newValue !== null) {
+      recentlyDeletedKeys.delete(event.key);
+      elements.gameProgressStatus.textContent = `${event.key} reappeared after deletion. An older game page may still be open; close it and delete again.`;
+    }
+    refreshProgress();
+  });
+  window.addEventListener("pageshow", (event) => { if (event.persisted) refreshProgress(); });
 
   renderProfile();
   renderKeep();
-  renderAchievements();
+  refreshProgress(true);
 </script>
 
 <style>
   /* The moved /achievements/ page lands on this anchor, and the studio header is sticky: without
      the margin the panel's heading arrives underneath it. */
-  #achievements {
+  #achievements,
+  #gameProgress {
     scroll-margin-top: 6rem;
+  }
+
+  #gameProgress :global(.game-progress-row) {
+    border-top: 1px solid var(--border);
+    padding: 1rem 0;
+  }
+
+  #gameProgress :global(.game-progress-row h3),
+  #gameProgress :global(.game-progress-row p) {
+    margin-bottom: 0.4rem;
+  }
+
+  #gameProgress :global(.high-scores) {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  #gameProgress :global(.high-scores li) {
+    overflow-wrap: anywhere;
+  }
+
+  #importGameProgressInput {
+    max-width: 100%;
   }
 </style>

@@ -81,6 +81,19 @@ export const formerKeyAchievements = JSON.stringify({
   },
 });
 
+export const foodPyramidScores = JSON.stringify({
+  modes: {
+    classic: [{ score: 1200, at: 1756252800 }],
+    averylongunknownmodenamethatmustwrapwithoutanyseparatorsatall: [{ score: 900, at: 1756339200 }],
+  },
+});
+
+export const formerKeyScores = JSON.stringify({
+  modes: {
+    classic: [{ score: 1400, at: 1756166400 }],
+  },
+});
+
 // The /fortknight/achievements/ page and the /profile/ panel group every achievement by type, and
 // the site's own two types (insiculous and fortknight, registry in src/lib/achievements.js) render
 // populated only when their one store has unlocks — seed the two initial achievements invented,
@@ -107,14 +120,16 @@ export const siteAchievements = JSON.stringify({
 // Plant the five standard localStorage stores before navigation so pages see returning user state.
 export async function addPopulatedStateInitScript(target) {
   await target.addInitScript(
-    ([settings, seed, gameUnlocks, formerKeyUnlocks, siteUnlocks]) => {
+    ([settings, seed, gameUnlocks, formerKeyUnlocks, siteUnlocks, gameScores, formerGameScores]) => {
       localStorage.setItem("fortknight.user-settings", settings);
       localStorage.setItem("beinsiculous.keep", seed);
       localStorage.setItem("beinsiculous.games.tong.achievements", gameUnlocks);
       localStorage.setItem("beinsiculous.games.pong.achievements", formerKeyUnlocks);
+      localStorage.setItem("beinsiculous.games.food-pyramid.scores", gameScores);
+      localStorage.setItem("beinsiculous.games.breakout.scores", formerGameScores);
       localStorage.setItem("beinsiculous.achievements", siteUnlocks);
     },
-    [JSON.stringify({ schemaVersion: 2 }), sampleKeepSeed, tongAchievements, formerKeyAchievements, siteAchievements]
+    [JSON.stringify({ schemaVersion: 2 }), sampleKeepSeed, tongAchievements, formerKeyAchievements, siteAchievements, foodPyramidScores, formerKeyScores]
   );
 }
 
@@ -161,7 +176,77 @@ const openA11yPanel = () => {
   return true;
 };
 
+const openGameProgressRestore = async () => {
+  const input = document.getElementById("importGameProgressInput");
+  if (!(input instanceof HTMLInputElement) || input.disabled) return "game-progress import is unavailable";
+  const backup = {
+    format: "beinsiculous.game-progress",
+    version: 1,
+    saves: { "beinsiculous.games.bratdog.scores": { modes: { solo: [{ score: 42, at: 1756252800 }] } } },
+  };
+  const file = new File([JSON.stringify(backup)], "progress.json", { type: "application/json" });
+  const transfer = new DataTransfer();
+  transfer.items.add(file);
+  input.files = transfer.files;
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+  return true;
+};
+
+const expectStackedGameChrome = () => {
+  const chrome = document.querySelector(".game-chrome");
+  if (!chrome) return "no game chrome";
+  return getComputedStyle(chrome).gridTemplateColumns.split(" ").length === 1
+    ? true
+    : "expected stacked game chrome";
+};
+
+const expectGridGameChrome = () => {
+  const chrome = document.querySelector(".game-chrome");
+  if (!chrome) return "no game chrome";
+  return getComputedStyle(chrome).gridTemplateColumns.split(" ").length === 2
+    ? true
+    : "expected side-by-side game chrome";
+};
+
 export const OPENED_ELEMENT_ROUTES = [
+  {
+    route: "/games/food-pyramid/",
+    seed: { "beinsiculous.games.food-pyramid.scores": foodPyramidScores, "beinsiculous.games.breakout.scores": formerKeyScores },
+    label: "game chrome below container transition",
+    shots: true,
+    viewport: { width: 1217, height: 900 },
+    waitFor: ".game-chrome",
+    open: expectStackedGameChrome,
+  },
+  {
+    route: "/games/food-pyramid/",
+    seed: { "beinsiculous.games.food-pyramid.scores": foodPyramidScores, "beinsiculous.games.breakout.scores": formerKeyScores },
+    label: "game chrome at container transition",
+    shots: true,
+    viewport: { width: 1218, height: 900 },
+    waitFor: ".game-chrome",
+    open: expectGridGameChrome,
+  },
+  {
+    route: "/games/food-pyramid/",
+    seed: { "beinsiculous.games.food-pyramid.scores": foodPyramidScores, "beinsiculous.games.breakout.scores": formerKeyScores },
+    label: "game chrome below enlarged-text transition",
+    shots: true,
+    viewport: { width: 1321, height: 900 },
+    fontScale: 1.25,
+    waitFor: ".game-chrome",
+    open: expectStackedGameChrome,
+  },
+  {
+    route: "/games/food-pyramid/",
+    seed: { "beinsiculous.games.food-pyramid.scores": foodPyramidScores, "beinsiculous.games.breakout.scores": formerKeyScores },
+    label: "game chrome at enlarged-text transition",
+    shots: true,
+    viewport: { width: 1322, height: 900 },
+    fontScale: 1.25,
+    waitFor: ".game-chrome",
+    open: expectGridGameChrome,
+  },
   {
     route: "/profile/",
     seed: { "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE) },
@@ -176,6 +261,23 @@ export const OPENED_ELEMENT_ROUTES = [
       button.click();
       return true;
     },
+  },
+  {
+    route: "/profile/",
+    seed: {},
+    label: "game progress restored",
+    shots: true,
+    waitFor: "#gameProgressStatus:not(:empty)",
+    open: openGameProgressRestore,
+  },
+  {
+    route: "/profile/",
+    seed: {},
+    label: "game progress restored, phone",
+    shots: true,
+    viewport: { width: 390, height: 844 },
+    waitFor: "#gameProgressStatus:not(:empty)",
+    open: openGameProgressRestore,
   },
   {
     route: "/fortknight/achievements/",

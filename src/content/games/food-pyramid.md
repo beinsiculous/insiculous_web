@@ -2,6 +2,12 @@
 title: 'The Food Pyramid'
 formerSlug: 'breakout'
 blurb: 'A tong that bites, Deion as the ball, and six tiers of food bricks on the kitchen counter.'
+controls:
+  - 'Move: A/D or left/right arrows; P1 can also use the mouse.'
+  - 'Bite: W or up arrow, or hold the right mouse button; pull back to open.'
+  - 'Launch: Space, Enter, left click or gamepad A. Co-op P2 uses arrows and Enter.'
+winConditions:
+  - 'Clear every brick before your three shared lives run out.'
 status: 'playable'
 wasm: '/games/food-pyramid/v7/game.js'
 editor: '/playground/breakout/v6/game.js'

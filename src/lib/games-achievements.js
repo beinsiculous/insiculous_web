@@ -1,3 +1,12 @@
+import {
+  GAMES,
+  displayableDate,
+  gameStorageKeys,
+  prettifyIdentifier,
+} from "./games-saves.js";
+
+export { GAMES };
+
 // Achievements the games' browser builds record, one localStorage key per game:
 // `beinsiculous.games.<slug>.achievements`. Its own key per game, deliberately separate from
 // `fortknight.user-settings` and the keep — different documents from different apps, and
@@ -6,50 +15,14 @@
 // byte for byte: {"unlocks": {"<achievement id>": {"unlocked_at": <unix seconds>}}} — the
 // `engine_core` achievements module's on-disk JSON — so a wasm build persists exactly what it
 // already writes on desktop. The games write these keys; this module reads them for the
-// /profile/ board and deletes them on request. Reserved beside them, not yet written:
-// `beinsiculous.games.<slug>.scores` for high scores.
+// /profile/ board and deletes them on request. Scores live beside them in games-scores.js.
+// Restore writes through games-backup.js, whose output is pinned to the native parser fixtures.
 //
-// A renamed game leaves its unlocks under its former slug's key. The engine owns that migration:
-// the renamed game's bundle folds the former key into memory at boot, writes only the new key, and
-// never writes the former one. This module only reads — the board shows the union of the two keys
-// so progress is visible before the renamed game is ever opened, and writes nothing.
+// A renamed game leaves its unlocks under its former slug's key. The board shows the union of
+// current and former keys so progress is visible before the renamed game is ever opened.
 //
 // The save file carries ids only; names and descriptions come from the manifest when a page
 // passes one, and the board falls back to prettifying the id when no catalog is present.
-
-/**
- * The games this site serves, in listing order: slug (the `public/games/<slug>` directory), the
- * slug it was published under before a rename (`formerSlug`, the entry's frontmatter field of the
- * same name) and display title. Kept by hand rather than derived from `src/content/games/` — this
- * module runs in the browser where the content collection does not exist. A slug may be retired to
- * `formerSlug` but is never dropped: the row keeps the former key readable, because a browser that
- * played under the old name still holds its unlocks there. Adding a game to the site means adding
- * its row here too.
- */
-export const GAMES = [
-  { slug: "tong", formerSlug: "pong", title: "Tong" },
-  { slug: "food-pyramid", formerSlug: "breakout", title: "The Food Pyramid" },
-  { slug: "toast-busters", formerSlug: "invaders", title: "Toast Busters" },
-  { slug: "bratdog", formerSlug: "snake", title: "Bratdog" },
-  { slug: "meatieroids", formerSlug: "asteroids", title: "Meatieroids" },
-  { slug: "chicken-coop", formerSlug: "frogger", title: "Chicken Coop" },
-];
-
-// Unix seconds for 9999-12-31 — the sanity ceiling on unlock dates. The likeliest writer bug, a
-// milliseconds value where seconds belong, still fits inside ECMAScript's Date-valid range (it
-// renders as year ~57000, not "Invalid Date"), so validity alone is not the guard: anything past
-// year 9999 is treated as undated instead.
-const MAX_UNIX_SECONDS = 253_402_300_800;
-
-function storageKey(slug) {
-  return `beinsiculous.games.${slug}.achievements`;
-}
-
-/** Every storage key a game's unlocks may sit under: its own, then its former slug's. */
-function storageKeysOf(slug) {
-  const game = GAMES.find((candidate) => candidate.slug === slug);
-  return game?.formerSlug ? [storageKey(slug), storageKey(game.formerSlug)] : [storageKey(slug)];
-}
 
 /** Dated unlocks first, oldest first; undated ones last. */
 function byUnlockDate(first, second) {
@@ -60,11 +33,7 @@ function byUnlockDate(first, second) {
 
 /** "beat_cpu_easy" → "Beat Cpu Easy" — the honest rendering of an id-only save file. */
 export function achievementTitleFromId(achievementId) {
-  return achievementId
-    .split(/[_-]+/)
-    .filter(Boolean)
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
+  return prettifyIdentifier(achievementId);
 }
 
 /**
@@ -80,8 +49,8 @@ export function unlocksFromSaveFile(saveFile) {
   return Object.entries(records)
     .map(([id, record]) => {
       const seconds = record && typeof record === "object" && !Array.isArray(record) ? record.unlocked_at : null;
-      const dated = Number.isInteger(seconds) && seconds > 0 && seconds <= MAX_UNIX_SECONDS;
-      return { id, unlockedAt: dated ? new Date(seconds * 1000) : null };
+      const unlockedAt = displayableDate(seconds);
+      return { id, unlockedAt };
     })
     .sort(byUnlockDate);
 }
@@ -107,7 +76,7 @@ function unlocksUnderKey(key) {
  */
 export function loadGameUnlocks(slug) {
   const unlocksById = new Map();
-  for (const key of storageKeysOf(slug)) {
+  for (const key of gameStorageKeys(slug, "achievements")) {
     for (const unlock of unlocksUnderKey(key)) {
       const kept = unlocksById.get(unlock.id);
       const datedEarlier = unlock.unlockedAt
@@ -131,14 +100,39 @@ export function loadGameAchievements() {
  * Remove every game's recorded achievements from this device — under its former slug's key too,
  * since the board shows the union of both and the button must clear what it shows.
  */
-export function clearGameAchievements() {
-  for (const { slug } of GAMES) {
-    for (const key of storageKeysOf(slug)) {
-      try {
-        localStorage.removeItem(key);
-      } catch {
-        // storage blocked — nothing readable to remove either
+export function clearGameAchievements(additionalKeys = []) {
+  const keys = new Set([
+    ...GAMES.flatMap(({ slug }) => gameStorageKeys(slug, "achievements")),
+    ...additionalKeys,
+  ]);
+  for (const key of keys) {
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      // storage blocked — nothing readable to remove either
+    }
+  }
+}
+
+/** Merge two validated native achievement documents without allowing an undated record to erase a date. */
+export function mergeAchievementDocuments(current, imported) {
+  const merged = new Map();
+  for (const document of [current, imported]) {
+    for (const [id, record] of Object.entries(document?.unlocks || {})) {
+      const seconds = record.unlocked_at;
+      const kept = merged.get(id);
+      if (kept === undefined) {
+        merged.set(id, seconds);
+        continue;
+      }
+      const keptDate = displayableDate(kept);
+      const candidateDate = displayableDate(seconds);
+      if ((candidateDate && !keptDate) || (Boolean(candidateDate) === Boolean(keptDate) && seconds < kept)) {
+        merged.set(id, seconds);
       }
     }
   }
+  return {
+    unlocks: Object.fromEntries([...merged].map(([id, seconds]) => [id, { unlocked_at: seconds }])),
+  };
 }

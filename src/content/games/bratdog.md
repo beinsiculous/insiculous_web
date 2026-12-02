@@ -2,6 +2,12 @@
 title: 'Bratdog'
 formerSlug: 'snake'
 blurb: 'Frank the bratwurst dachshund loose in the kitchen, growing longer with every snack — and a versus mode where two dogs share the floor.'
+controls:
+  - 'P1 steers with WASD and P2 with the arrow keys; single player accepts both sets.'
+  - 'Space/Enter confirms or restarts. Gamepads use stick/D-pad and A.'
+winConditions:
+  - 'Solo: eat, grow and score without hitting the counter or yourself.'
+  - 'Versus: the lone survivor wins; simultaneous deaths draw.'
 status: 'playable'
 wasm: '/games/bratdog/v8/game.js'
 editor: '/playground/snake/v7/game.js'

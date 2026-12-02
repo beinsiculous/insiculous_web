@@ -2,6 +2,11 @@
 title: 'Chicken Coop'
 formerSlug: 'frogger'
 blurb: 'Five conveyor lanes of carts, a soup river of rafts and sinking crackers, and a bun in a nest.'
+controls:
+  - 'P1 hops with WASD and P2 with the arrow keys; single player accepts both sets.'
+  - 'Gamepads use stick/D-pad. Space/Enter confirms and Escape pauses.'
+winConditions:
+  - 'Fill all five nests to clear the round, then keep going as the board speeds up.'
 status: 'playable'
 wasm: '/games/chicken-coop/v7/game.js'
 editor: '/playground/frogger/v6/game.js'

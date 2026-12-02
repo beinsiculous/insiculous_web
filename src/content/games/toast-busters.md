@@ -2,6 +2,11 @@
 title: 'Toast Busters'
 formerSlug: 'invaders'
 blurb: 'Deion and Cubert hold the kitchen counter against four rows of haunted toast, behind butter bunkers that melt as they are chipped.'
+controls:
+  - 'P1: A/D to move, Space or mouse button to fire; P2: arrows and Enter.'
+  - 'Single player accepts both control sets and mouse movement; gamepads use stick/D-pad and A.'
+winConditions:
+  - 'Bust the last Toasted to win. You lose if they reach your head height or every cannon runs out of lives.'
 status: 'playable'
 wasm: '/games/toast-busters/v8/game.js'
 editor: '/playground/invaders/v7/game.js'

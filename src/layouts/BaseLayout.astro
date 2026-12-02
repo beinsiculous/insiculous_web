@@ -10,11 +10,13 @@ import { KOFI_URL, KOFI_LABEL, KOFI_TITLE } from '../lib/site-links.js';
 interface Props {
   title: string;
   description?: string;
+  wideMain?: boolean;
 }
 
 const {
   title,
   description = 'Be Insiculous — an Artificial Intelligence Development Studio: a Rust game engine and the games that run on it, and planning software driven by your own AI assistant.',
+  wideMain = false,
 } = Astro.props;
 
 // FortKnight is the planner face that lives on this domain under its own
@@ -129,7 +131,7 @@ const isActive = (href: string) =>
       </nav>
     </header>
 
-    <main class="container" id="main" tabindex="-1">
+    <main class:list={["container", { wideMain }]} id="main" tabindex="-1">
       <slot />
     </main>
 
@@ -427,6 +429,11 @@ const isActive = (href: string) =>
       padding-top: 1.75rem;
       padding-bottom: 2.5rem;
     }
+  }
+
+  main.wideMain {
+    max-width: 90rem;
+    container-type: inline-size;
   }
 
   footer {

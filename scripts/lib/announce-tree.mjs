@@ -119,7 +119,7 @@ export function parseAriaSnapshot(text) {
         }
       }
 
-      nodes.push({ depth, role, name, attributes });
+      nodes.push({ depth, role, name, attributes, text: nodeMatch[4] || "" });
       lastDisposition = "node";
       waitingForQuoteClose = false;
       continue;
@@ -255,5 +255,11 @@ export function missingSentinels(route, nodes, sentinels) {
   const headingNames = new Set(
     nodes.filter((node) => node.role === "heading").map((node) => node.name)
   );
-  return expectedHeadings.filter((expected) => !headingNames.has(expected));
+  return expectedHeadings.filter((expected) => {
+    if (expected.startsWith("text:")) {
+      const text = expected.slice(5);
+      return !nodes.some((node) => `${node.name} ${node.text || ""}`.includes(text));
+    }
+    return !headingNames.has(expected);
+  });
 }

@@ -10,6 +10,8 @@ const games = defineCollection({
     .object({
       title: z.string(),
       blurb: z.string(),
+      controls: z.array(z.string()).min(1),
+      winConditions: z.array(z.string()).min(1),
       // 'playable' = runs in the browser on this site (requires wasm).
       // 'alpha' = full gameplay loop on desktop, still getting polish.
       status: z.enum(['playable', 'alpha', 'in-development', 'prototype']),

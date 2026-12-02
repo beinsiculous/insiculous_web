@@ -89,11 +89,16 @@ try {
 
   // What the page sweep cannot see, opened first (OPENED_ELEMENT_ROUTES says what and why). Each entry
   // gets its own context, because the entries want different storage and, for the phone, a viewport.
-  for (const { route, seed, label, viewport, open, waitFor } of OPENED_ELEMENT_ROUTES) {
+  for (const { route, seed, label, viewport, fontScale, open, waitFor } of OPENED_ELEMENT_ROUTES) {
     const openedContext = await browser.newContext(viewport ? { viewport } : {});
     await openedContext.addInitScript((records) => {
       for (const [key, value] of Object.entries(records)) localStorage.setItem(key, value);
     }, seed);
+    if (fontScale) {
+      await openedContext.addInitScript((scale) => {
+        localStorage.setItem("beinsiculous.a11y", JSON.stringify({ fontScale: scale }));
+      }, fontScale);
+    }
     const openedPage = await openedContext.newPage();
     try {
       await openedPage.goto(`http://localhost:${port}${route}`, { waitUntil: "networkidle" });

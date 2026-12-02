@@ -2,6 +2,11 @@
 title: 'Meatieroids'
 formerSlug: 'asteroids'
 blurb: 'Deion flies the Flying Funk through a belt of roided-out meatballs that flex, tumble, and burst into smaller, angrier ones.'
+controls:
+  - 'P1: A/D rotates, W thrusts and Space fires. P2: arrows rotate/thrust and Enter fires.'
+  - 'Single player accepts both control sets; gamepads use stick/D-pad and A.'
+winConditions:
+  - 'Survive endless waves and score as highly as you can before every ship is lost.'
 status: 'playable'
 wasm: '/games/meatieroids/v7/game.js'
 editor: '/playground/asteroids/v6/game.js'

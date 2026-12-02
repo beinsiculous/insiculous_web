@@ -189,7 +189,9 @@ also sit under its **former key**, `beinsiculous.games.<formerSlug>.achievements
 `formerSlug`), which its old bundles wrote: the engine reads that former slot at boot, folds it into
 memory and never writes it — the next save lands in the new key only — and the boards show the
 **union** of the two keys (an id in both keeps its earliest date), so progress shows before the
-renamed game is opened; clearing removes both. The site only reads. **Insiculous** (site-wide) and
+renamed game is opened; clearing removes both. Display reads these keys; the Profile's versioned
+backup restore writes only the native shapes under the Web Lock contract in the engine's
+`docs/WEB_SAVES.md`, with bidirectional parser fixtures pinned in both repos. **Insiculous** (site-wide) and
 **FortKnight** achievements are written by the site itself into one store,
 `beinsiculous.achievements`, with the same `{"unlocks": {"<id>": {"unlocked_at": <unix seconds>}}}`
 shape; the registry of ids, titles, descriptions and types lives in `src/lib/achievements.js`. Two stores because
@@ -208,8 +210,12 @@ at build time; a playable game without a manifest fails the build. The profile b
 types locked **and** unlocked with descriptions, unlocked sorting above locked within each group and
 each game group displaying its full manifest (hidden entries masked until unlocked); it runs the
 page’s length, with no scroll box. A game’s play page (`/games/<slug>/`) carries that one game’s
-full list the same way, directly under the embed, and redraws it as unlocks arrive mid-play (it
-polls — a write from the same document fires no storage event). `/games/` stays unlocked-only,
+full list beside the embed, together with default controls, win conditions and best-per-mode scores;
+it redraws achievements and scores immediately from the engine’s `insiculous-save` event (polling is
+only the fallback for older bundles). `/profile/` also has a compact per-game progress rollup and a
+versioned game achievement/high-score export/import panel. Scores use the engine’s
+`beinsiculous.games.<slug>.scores` documents, merged across current and former keys with the native
+dedupe/order/ten-entry cap (`src/lib/games-scores.js`). `/games/` stays unlocked-only,
 using the manifests’ names instead of prettified ids;
 `/fortknight/achievements/` narrows to the active profile’s unlocked fortnight achievements, and sits
 in the face nav as the final entry. `/games/` shows the games as a grid in play order — one

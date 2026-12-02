@@ -174,6 +174,11 @@ if (!only) {
         for (const [key, value] of Object.entries(records)) localStorage.setItem(key, value);
         localStorage.setItem("beinsiculous.achievements.profile-prompt", "dismissed");
       }, entry.seed);
+      if (entry.fontScale) {
+        await scenarioContext.addInitScript((fontScale) => {
+          localStorage.setItem("beinsiculous.a11y", JSON.stringify({ fontScale }));
+        }, entry.fontScale);
+      }
       if (pass.extraInit) await scenarioContext.addInitScript(pass.extraInit);
       const scenarioPage = await scenarioContext.newPage();
       try {

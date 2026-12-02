@@ -48,6 +48,11 @@ const SENTINELS = {
     "Tong — 9 of 18 unlocked",
     "Be Insiculous — 11 of 11 unlocked",
     "FortKnight — 1 of 1 unlocked",
+    "text:Classic — 1,400",
+  ],
+  "/games/food-pyramid/": [
+    "Default controls",
+    "text:Classic — 1,400",
   ],
   "/games/": [
     "Tong — 9 unlocked",
@@ -126,7 +131,7 @@ try {
   await mainContext.close();
 
   // 2. Scenarios sweep (each scenario runs in its own context seeded with its own records only)
-  for (const { route, seed, label, viewport, open, waitFor } of OPENED_ELEMENT_ROUTES) {
+  for (const { route, seed, label, viewport, fontScale, open, waitFor } of OPENED_ELEMENT_ROUTES) {
     if (only && !route.includes(only)) {
       continue;
     }
@@ -137,6 +142,11 @@ try {
         localStorage.setItem(key, value);
       }
     }, seed);
+    if (fontScale) {
+      await scenarioContext.addInitScript((scale) => {
+        localStorage.setItem("beinsiculous.a11y", JSON.stringify({ fontScale: scale }));
+      }, fontScale);
+    }
 
     const scenarioPage = await scenarioContext.newPage();
     try {
