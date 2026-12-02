@@ -286,7 +286,8 @@ integration branch, and a `dev → main` pull request **is** the production depl
 the face apps were built around (questionnaire → weights → generator → import) was re-ruled on
 2026-08-28: its branches, `fortknightdev` and `forknifedev`, are playgrounds that never merge, and
 keep-fed pages are built fresh in the `main` lineage (the ruling is in `docs/roadmap.md`). Both
-branches are local-only as of 2026-08-29: deleted from origin and kept off it by a `pre-push` hook,
+branches are local-only as of 2026-08-29: deleted from origin and kept off it by tracked `hooks/pre-push`
+(installed by working-set setup),
 they exist on the maintainer's machine alone. The annotated tag `creation-chain-parked` names the
 same commit on origin, so the parked work survives a fresh clone even though the branches do not.
 Ten files were deleted from `main` with the chain — `ApplyFromAssistant.astro`,

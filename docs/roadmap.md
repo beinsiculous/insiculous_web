@@ -25,8 +25,8 @@ until issues #18, #19 and #20 land — so `dev` → `main` is held until they do
 pages built on `fortknightdev` and `forknifedev` belong to the back-burnered creation chain, and
 those branches are its playgrounds — it no longer ships by merging (re-ruled 2026-08-28; the folded
 roadmap in the working set carries the ruling). Keep-fed replacements are built fresh in the `main`
-lineage. Both branches are local-only as of 2026-08-29: deleted from origin and kept off it by a
-`pre-push` hook, they exist on the maintainer's machine alone. The annotated tag
+lineage. Both branches are local-only as of 2026-08-29: deleted from origin and kept off it by
+tracked `hooks/pre-push`, installed by working-set setup; they exist on the maintainer's machine alone. The annotated tag
 `creation-chain-parked` names the same commit on origin, so the parked work survives a fresh clone
 even though the branches do not. Ten files were deleted from `main` with the chain —
 `ApplyFromAssistant.astro`, `MealPlanEditor.astro`, `meal-plan-editor.js`, `forkknife.js` and the

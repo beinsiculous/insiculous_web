@@ -53,7 +53,7 @@ naming settlements. So `git show creation-chain-parked:PATH` recovers the parked
 file's state *at removal* comes from `main` history: the removal commit's parent. Restoring from the
 tag alone would reintroduce naming drift. The face branches `fortknightdev` and `forknifedev` are
 that chain's playgrounds, never merge, and have been local-only since 2026-08-29 — deleted from
-origin and kept off it by a `pre-push` hook.
+origin and kept off it by tracked `hooks/pre-push`, installed by the working set's `scripts/setup.sh`.
 
 **Everything below the keep-fed section describes the parked chain**, not the site. It is kept as
 the design record the chain was built against; read it as history, and read `docs/megaseed/` for

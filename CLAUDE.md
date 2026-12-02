@@ -142,7 +142,7 @@ pins the **2026-08-26** snapshot, before the 2026-08-28/29 naming settlements, s
 removal* comes from `main` history (the removal commit's parent), not the tag. Restoring from the tag
 alone would reintroduce naming drift. The face branches `fortknightdev` and `forknifedev` are that
 chain's playgrounds, never merge, and are local-only as of 2026-08-29 — deleted from origin and kept
-off it by a `pre-push` hook.
+off it by tracked `hooks/pre-push`, installed by the working set's `scripts/setup.sh`.
 
 Live on `main`'s lineage: FortKnight's Overview, `/fortknight/keep/`, the fourteen
 `/fortknight/days/<dayKey>/` pages, `/fortknight/achievements/`, `/profile/`, and the studio pages.
