@@ -96,8 +96,11 @@ jobs:
       - name: Layout gate (screenshots + overflow)
         run: LARGE_TEXT=1 npm run shots
 
-      - name: Playground boot smoke test
-        run: npm run boot
+      - name: Game and playground boot smoke tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends mesa-vulkan-drivers
+          npm run boot
 
       - name: Reserve bundle versions
         run: npm run bundles:reserve
