@@ -3,6 +3,7 @@ export {};
 import { createScriptsPanel } from './playground-scripts-panel.ts';
 import { createFileImport } from './playground-import-file.ts';
 import { createSaveStatus } from './playground-save-status.ts';
+import { createEditorStatus } from './playground-editor-status.ts';
 import { probeWebGpu, describeWebGpuFailure } from './webgpu-gate.ts';
 import { createPreviewLaunch } from './playground-preview-launch.ts';
 import { browserLocks, createBootLock, runFencedImport, withoutMove } from './playground-project-lock.ts';
@@ -11,6 +12,9 @@ import { commandBarrier, createWindowButton } from './playground-window.ts';
 const embed = document.querySelector('.playground-embed');
 const src = embed?.getAttribute('data-wasm-src');
 const status = document.getElementById('game-loading');
+const editorStatusRegion = document.getElementById('editor-status');
+const copyEditorStatusButton = document.getElementById('copy-editor-status') as HTMLButtonElement | null;
+const copyEditorStatusFeedback = document.getElementById('copy-editor-status-feedback');
 const banner = document.getElementById('playground-banner');
 const importRejectionActions = document.getElementById('import-rejection-actions');
 const conflictedActions = document.getElementById('conflicted-actions');
@@ -30,6 +34,7 @@ const compatibilityRetry = document.getElementById(
   'compatibility-retry'
 ) as HTMLButtonElement | null;
 const stage = embed?.querySelector<HTMLElement>('.stage') ?? null;
+const editorStatusControls = embed?.querySelector<HTMLElement>('.editor-status-controls') ?? null;
 const playButton = document.getElementById('play-button') as HTMLButtonElement | null;
 const previewBlocked = document.getElementById('preview-blocked');
 const previewRetry = document.getElementById('preview-retry') as HTMLButtonElement | null;
@@ -110,6 +115,7 @@ type PlaygroundModule = {
   playground_write_file: (path: string, text: string) => void;
   playground_write_file_bytes: (name: string, bytes: Uint8Array, replace: boolean) => string;
   playground_script_errors: () => string[];
+  playground_status_text: () => string;
 };
 
 // A boot whose `wasm.default()` RESOLVED started the engine's event loop, and a page
@@ -119,6 +125,7 @@ type PlaygroundModule = {
 let booting = false;
 let initResolved = false;
 let controlsWired = false;
+let bootAttempts = 0;
 
 // The panel takes the canvas's place: a black stage under it is the failure state the
 // panel exists to replace.
@@ -126,6 +133,7 @@ function showCompatibility(message: string) {
   if (compatibilityReason) compatibilityReason.textContent = message;
   if (compatibilityPanel) compatibilityPanel.hidden = false;
   if (stage) stage.hidden = true;
+  if (editorStatusControls) editorStatusControls.hidden = true;
   // An instruction to use the Hierarchy above a panel saying the editor
   // cannot run here would contradict it.
   if (firstRunHint) firstRunHint.hidden = true;
@@ -147,6 +155,11 @@ function wireControls(wasm: PlaygroundModule) {
   const saveStatus = createSaveStatus(wasm, document.getElementById('save-status'), () =>
     scriptsPanel.isDirty()
   );
+  const editorStatus = createEditorStatus(wasm, {
+    region: editorStatusRegion,
+    copyButton: copyEditorStatusButton,
+    feedbackRegion: copyEditorStatusFeedback,
+  });
   const isDirty = (): boolean => wasm.playground_is_dirty() || scriptsPanel.isDirty();
 
   const searchParams = new URLSearchParams(window.location.search);
@@ -240,6 +253,7 @@ function wireControls(wasm: PlaygroundModule) {
     }
 
     pollFileChanges();
+    editorStatus.poll();
     saveStatus.poll();
 
     const conflicted = wasm.playground_conflicted_paths();
@@ -537,8 +551,10 @@ function wireControls(wasm: PlaygroundModule) {
 async function bootPlayground(source: string) {
   if (booting || initResolved) return;
   booting = true;
+  const attempt = bootAttempts++;
   if (compatibilityPanel) compatibilityPanel.hidden = true;
   if (stage) stage.hidden = false;
+  if (editorStatusControls) editorStatusControls.hidden = false;
   // A retry after a failed boot restores the hint the failure hid — unless
   // the visitor dismissed it, which the hint's own script records on it.
   if (firstRunHint) firstRunHint.hidden = firstRunHint.dataset.dismissed === 'true';
@@ -559,7 +575,9 @@ async function bootPlayground(source: string) {
       u: string
     ) => Promise<PlaygroundModule>;
 
-    const wasm = await dynamicImport(source);
+    const importUrl = new URL(source, window.location.href);
+    if (attempt > 0) importUrl.searchParams.set('retry', String(attempt));
+    const wasm = await dynamicImport(importUrl.href);
 
     if (!controlsWired) {
       // Marked before wiring: a wiring that threw halfway must not be retried into a

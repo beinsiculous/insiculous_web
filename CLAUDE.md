@@ -55,6 +55,7 @@ and never uploaded. Never through `data/`.
 python3 scripts/validate.py                       # schemas + referential rules + the schedule sweep; exit 1 on error
 python3 scripts/validate.py --overlay examples/workbook           # the same on the workbook sample set
 python3 -m unittest discover tests                # test suite (also `npm run test:data`)
+npm run test:scripts                             # browser-script unit tests (also in verify)
 npm run dev                                       # the site: / (studio) + /fortknight/ + /profile/
 npm run validate                                  # validate.py alone
 npm run verify                                    # what CI gates the deploy on: validate + tests + check + build + a11y + the layout gate
@@ -125,7 +126,7 @@ word and an inline tag on the next source line, so keep the tag on the word’s 
 over every route and scenario: landmarks, heading levels, named controls and regions), and
 `scripts/screenshot-pages.mjs` (every page answers 200 and none scrolls sideways — desktop, phone,
 641px, and the two extra passes under `LARGE_TEXT=1`: 125% text on a phone, and 320 CSS px reflow), and
-`scripts/boot-check.mjs` (headless Chromium with SwiftShader WebGPU verifies `/playground/` fires `playground-ready` and responds on the bridge).
+`scripts/boot-check.mjs` (headless Chromium with SwiftShader WebGPU verifies `/playground/` fires `playground-ready`, responds on the bridge, mirrors revisioned errors into their live region and copies the last nonempty status through the DOM button without losing focus).
 The target they hold is WCAG 2.2 AA with no separate "blind mode" — one properly semantic
 codebase. After changing a layout or an interactive component, also do the manual pass the PR template
 lists (keyboard-only, one screen-reader run on new interactions, 200% text size look on a phone).
