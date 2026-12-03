@@ -8,8 +8,8 @@ controls:
 winConditions:
   - 'Fill all five nests to clear the round, then keep going as the board speeds up.'
 status: 'playable'
-wasm: '/games/chicken-coop/v7/game.js'
-editor: '/playground/frogger/v6/game.js'
+wasm: '/games/chicken-coop/v8/game.js'
+editor: '/playground/frogger/v7/game.js'
 width: 720
 height: 768
 screenshots: ['/images/chicken-coop-2026-09.png']

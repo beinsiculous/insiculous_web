@@ -126,7 +126,7 @@ Convention for shipping a playable game:
 4. Wire up `src/components/GameEmbed.astro` by passing `src` to the
    component.
 
-Rules (enforced by `scripts/postbuild-check.mjs`, which runs on every build):
+Rules (`scripts/postbuild-check.mjs` enforces the file-layout, size and reference subset on every build):
 
 - **Never put an `index.html` inside `public/games/<slug>/` or `public/playground/`** —
   `public/` is copied over the generated routes, so it would silently replace that
@@ -137,8 +137,11 @@ Rules (enforced by `scripts/postbuild-check.mjs`, which runs on every build):
 - **Don't overwrite builds in place** — bump the version folder
   (`v1/` → `v2/`) and update the `wasm` frontmatter path, so CDN and browser
   caches can't serve a stale `.wasm` against new JS glue.
-- **A renamed game keeps its old bundle directories** — `public/games/<old>/v<N>/`
-  stay, immutable, beside the new slug's. Its entry (renamed to `<new>.md`) sets
+- **Keep the current and previous bundles for each game, each editor and the standalone playground** —
+  the previous version covers pages opened before the latest deploy and gives a bad release a fast
+  rollback target. On the following release, remove the directory that has fallen out of that window;
+  older releases remain in Git history. Never reuse a version that reached `dev` or `main`.
+- **A renamed game keeps its old page redirects** — its entry (renamed to `<new>.md`) sets
   `formerSlug: '<old>'`, and `public/_redirects` carries its lines —
   `/games/<old>/` and `/games/<old>`, plus `/playground/<old>/` and `/playground/<old>`
   when the entry has an `editor` bundle — each to the new page with check 9's one
