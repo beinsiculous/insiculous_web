@@ -6,7 +6,7 @@
 //    generated /games/<slug>/ page in dist/.
 // 2. Cloudflare Pages rejects any single asset over 25 MiB. Catch oversized
 //    files (usually .wasm) locally instead of at deploy time.
-// 3. Every `wasm`/`capsule`/`namePlate`/`screenshots` path referenced in games frontmatter must
+// 3. Every `wasm`/`editor`/`capsule`/`namePlate`/`screenshots` path in games frontmatter must
 //    exist as a file in dist/ — a typo'd path should fail the build, not
 //    surface when a visitor hits Play.
 // 4. Static accessibility checks on every built page: <html lang>, exactly one <h1>, alt on
@@ -35,11 +35,14 @@
 //    scripts/lib/redirects-check.mjs, pinned by tests/test_postbuild_check.py.
 // 10. Every category key in data/categories.json's order (plus --flexible) is defined as a CSS
 //     custom property (--<key>) in the built FaceLayout stylesheet and dist/app/shared/themes.css.
+// 11. Versioned bundle directories match their recorded content fingerprints, and each embed
+//     points at one of those directories.
 
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { findGluedBoundaries, findStraightApostrophes } from './lib/prose-check.mjs';
 import { findRedirectProblems } from './lib/redirects-check.mjs';
+import { checkBuiltBundles, MANIFEST, parseVersions, readBundles } from './lib/bundle-versions.mjs';
 
 // Anchor to the project root regardless of cwd.
 const ROOT = resolve(import.meta.dirname, '..');
@@ -58,6 +61,7 @@ const REDIRECT_CODE = 301;
 
 const SIZE_LIMIT = 25 * 1024 * 1024; // Cloudflare Pages per-file limit
 const errors = [];
+const bundleEntrypoints = new Set();
 // Filled by check 3's walk of the games entries, read by check 9.
 const renamedGames = [];
 
@@ -99,6 +103,15 @@ if (existsSync(DIST)) {
   });
 }
 
+try {
+  const versions = parseVersions(readFileSync(join(ROOT, MANIFEST), 'utf8'));
+  const bundles = readBundles(DIST);
+  checkBuiltBundles(versions, bundles);
+  for (const path of bundles.keys()) bundleEntrypoints.add(`/${path}/game.js`);
+} catch (error) {
+  errors.push(error.message);
+}
+
 // Frontmatter asset references: naive-but-sufficient extraction for this
 // repo's own frontmatter style (quoted paths; screenshots as an inline
 // [...] array or "- item" lines).
@@ -109,8 +122,12 @@ if (existsSync(DIST) && existsSync(CONTENT_GAMES)) {
     const frontmatter = source.split(/^---\s*$/m)[1] ?? '';
     const refs = [];
 
-    const wasm = frontmatter.match(/^wasm:\s*['"]([^'"]+)['"]/m);
-    if (wasm) refs.push(wasm[1]);
+    for (const field of ['wasm', 'editor']) {
+      const bundle = frontmatter.match(new RegExp(`^${field}:\\s*['"]([^'"]+)['"]`, 'm'));
+      if (bundle && !bundleEntrypoints.has(bundle[1])) {
+        errors.push(`${path}: ${field} '${bundle[1]}' must point to a recorded versioned bundle's game.js.`);
+      }
+    }
 
     for (const field of ['capsule', 'namePlate']) {
       const image = frontmatter.match(new RegExp(`^${field}:\\s*['"]([^'"]+)['"]`, 'm'));
@@ -172,13 +189,10 @@ if (existsSync(DIST)) {
       errors.push(`${path}: <html> has no lang attribute — screen readers need it to pick a voice.`);
     }
 
-    // Every embed names its wasm glue in data-wasm-src (GameEmbed from frontmatter, PlaygroundEmbed
-    // from its default); a bumped version dir that misses one leaves a page that says "Failed to
-    // start" to every visitor, so the reference must resolve like a frontmatter one does.
+    // Check the rendered reference too, including the standalone playground's default.
     for (const match of html.matchAll(/data-wasm-src="([^"]+)"/g)) {
-      const target = join(DIST, match[1].replace(/^\//, ''));
-      if (!existsSync(target) || !statSync(target).isFile()) {
-        errors.push(`${path}: embeds '${match[1]}' but ${target} does not exist.`);
+      if (!bundleEntrypoints.has(match[1])) {
+        errors.push(`${path}: embed '${match[1]}' must point to a recorded versioned bundle's game.js.`);
       }
     }
 
