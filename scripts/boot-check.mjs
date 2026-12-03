@@ -1,4 +1,4 @@
-// Verify /playground/ boots headless with SwiftShader WebGPU and answers bridge exports.
+// Verify /playground/ boots, answers bridge exports, announces status and copies it.
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
 import { chromium } from "playwright";
@@ -32,14 +32,34 @@ try {
   const page = await context.newPage();
   const pageErrors = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
+  const waitForCheck = async (description, check) => {
+    try {
+      await page.waitForFunction(check);
+    } catch (error) {
+      const state = await page.evaluate(() => ({
+        editorStatus: document.getElementById("editor-status")?.textContent,
+        feedback: document.getElementById("copy-editor-status-feedback")?.textContent,
+        copyDisabled: document.getElementById("copy-editor-status")?.disabled,
+        compatibilityHidden: document.getElementById("compatibility-panel")?.hidden,
+        loading: document.getElementById("game-loading")?.textContent,
+      }));
+      throw new Error(`${description}: ${JSON.stringify(state)}; page errors: ${pageErrors.join("; ")}`, { cause: error });
+    }
+  };
 
+  await page.route("**/playground/v8/game.js", (route) => route.abort());
   await page.goto(`${origin}/playground/`);
-  await page.waitForFunction(() => window.__playgroundReady === true, null, { timeout: BOOT_TIMEOUT_MS });
+  await page.waitForFunction(() => document.getElementById("compatibility-panel")?.hidden === false);
+  assert.equal(await page.locator(".editor-status-controls").isHidden(), true, "compatibility failure hides the status controls");
+  await page.unroute("**/playground/v8/game.js");
+  await page.locator("#compatibility-retry").click();
+  await waitForCheck("Playground did not become ready after retry", () => window.__playgroundReady === true);
+  assert.equal(await page.locator(".editor-status-controls").isVisible(), true, "a successful retry restores the status controls");
 
   const state = await page.evaluate(async () => {
     const src = document.querySelector(".playground-embed")?.getAttribute("data-wasm-src");
     if (!src) throw new Error("missing .playground-embed[data-wasm-src]");
-    const wasm = await import(src);
+    const wasm = await import(`${src}?retry=1`);
     if (typeof wasm.playground_set_file_mutation_guard !== "function") {
       throw new Error("missing playground_set_file_mutation_guard export");
     }
@@ -51,11 +71,55 @@ try {
     };
   });
 
-  assert.deepEqual(pageErrors, [], `unexpected page errors: ${pageErrors.join("; ")}`);
   assert.equal(state.status, "", `expected cleared status line, got ${JSON.stringify(state.status)}`);
   assert.equal(state.compatibilityHidden, true, "expected compatibility panel to stay hidden");
   assert.equal(state.saveDisabled, false, "expected save button to enable on playground-ready");
-  console.log("boot-check: OK — /playground/ booted and bridge guard round-tripped");
+  await waitForCheck("Copy did not become ready", () => document.getElementById("copy-editor-status")?.disabled === false);
+  const initialStatus = await page.evaluate(async () => {
+    const src = document.querySelector(".playground-embed")?.getAttribute("data-wasm-src");
+    const wasm = await import(`${src}?retry=1`);
+    return JSON.parse(wasm.playground_status_text()).current.text;
+  });
+  await page.waitForTimeout(3500);
+  assert.equal(await page.locator("#editor-status").textContent(), "", "ordinary status does not duplicate the page's announcements");
+  assert.equal(await page.locator("#copy-editor-status").isEnabled(), true, "the last nonempty status stays copyable after it expires");
+
+  const statusAtCopy = await page.evaluate(async () => {
+    const src = document.querySelector(".playground-embed")?.getAttribute("data-wasm-src");
+    const wasm = await import(`${src}?retry=1`);
+    return JSON.parse(wasm.playground_status_text()).current.text;
+  });
+  const expectedStatus = statusAtCopy || initialStatus;
+  await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin });
+  await page.locator("#copy-editor-status").click();
+  await waitForCheck("Clipboard confirmation did not arrive", () =>
+    document.getElementById("copy-editor-status-feedback")?.textContent === "Status copied"
+  );
+  const copiedText = await page.evaluate(() => navigator.clipboard.readText());
+  assert.equal(copiedText, expectedStatus, "Copy carries the bridge's full shown status after it expires");
+  assert.equal(await page.evaluate(() => document.activeElement?.id), "copy-editor-status", "Copy keeps keyboard focus");
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+  const reflow = await page.evaluate(() => {
+    const row = document.querySelector(".editor-status-controls");
+    const button = document.getElementById("copy-editor-status");
+    const feedback = document.getElementById("copy-editor-status-feedback");
+    return {
+      overflows: document.documentElement.scrollWidth > document.documentElement.clientWidth,
+      viewport: document.documentElement.clientWidth,
+      page: document.documentElement.scrollWidth,
+      row: row?.getBoundingClientRect().toJSON(),
+      button: button?.getBoundingClientRect().toJSON(),
+      feedback: feedback?.getBoundingClientRect().toJSON(),
+      statusFits: [row, button, feedback].every((element) => {
+        const bounds = element?.getBoundingClientRect();
+        return bounds && bounds.left >= 0 && bounds.right <= document.documentElement.clientWidth;
+      }),
+    };
+  });
+  assert.equal(reflow.statusFits, true, `visible clipboard feedback reflows at 390px with 200% text: ${JSON.stringify(reflow)}`);
+  assert.deepEqual(pageErrors, [], `unexpected page errors: ${pageErrors.join("; ")}`);
+  console.log("boot-check: OK — boot, bridge guard, status live region and clipboard round-tripped");
 } finally {
   await browser?.close();
   server.close();
