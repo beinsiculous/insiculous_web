@@ -11,7 +11,7 @@ deliberately read as two different websites:
   each game’s play page boards that game’s full list, and `/games/` shows each tile’s progress and
   the unlocked game achievements by name (`/achievements/`, the board’s old page, is a stub pointing at `/profile/#achievements`). The games listed on this site are free and may use AI art; the
   games we sell carry none, live in their own repositories, and ship on Steam and/or Android and
-  iOS rather than here (`docs/thesis.md` is the source of that policy’s wording).
+  iOS rather than here (`insiculous/docs/thesis.md` is the source of that policy’s wording).
 - **FortKnight** (`/fortknight/`) — an LLM-assisted planner for a repeating 14-day schedule,
   organised by Norse-wheel seasons, five daily blocks and seven life categories. Its keep-fed pages
   are live: the Overview (`/fortknight/`), **Keep** (`/fortknight/keep/`) and the fourteen day

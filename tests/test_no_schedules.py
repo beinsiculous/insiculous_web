@@ -56,7 +56,7 @@ class DescribeScheduleDocumentTests(unittest.TestCase):
 
 class FindScheduleDocumentsTests(unittest.TestCase):
     def test_this_repository_holds_nobody_s_schedule(self):
-        """The claim CLAUDE.md, README.md and docs/thesis.md all make, checked rather than asserted."""
+        """The claim CLAUDE.md, README.md and the private insiculous admin repo's docs/thesis.md all make, checked rather than asserted."""
         self.assertEqual(find_schedule_documents(), [])
 
     def test_it_finds_a_keep_wherever_it_is_dropped(self):
