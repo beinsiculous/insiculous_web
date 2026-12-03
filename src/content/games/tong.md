@@ -9,8 +9,8 @@ controls:
 winConditions:
   - 'First tong to seven goals wins the match.'
 status: 'playable'
-wasm: '/games/tong/v8/game.js'
-editor: '/playground/pong/v7/game.js'
+wasm: '/games/tong/v9/game.js'
+editor: '/playground/pong/v8/game.js'
 playgroundProject: 'pong'
 screenshots: ['/images/tong-rally-2026-09.png']
 capsule: '/images/capsules/ai_tong_capsule_256x256.png'
