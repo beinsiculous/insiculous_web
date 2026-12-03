@@ -31,6 +31,9 @@ concurrency:
 jobs:
   deploy:
     name: Verify and deploy
+    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     # 30, not 15: the accessibility step's `playwright install --with-deps` apt-installs fonts, and a
     # slow Ubuntu mirror can stretch that from ~1 min to ~15 (2026-08-19: 9m25s for a single 5.6 MB
@@ -40,6 +43,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v5
         with:
@@ -61,8 +66,10 @@ jobs:
       - name: Validate data
         run: python3 scripts/validate.py
 
-      - name: Data tests
-        run: python3 -m unittest discover tests
+      - name: Data and script tests
+        run: |
+          npm run test:data
+          npm run test:scripts
 
       - name: Type-check
         run: npm run check
@@ -91,6 +98,11 @@ jobs:
 
       - name: Playground boot smoke test
         run: npm run boot
+
+      - name: Reserve bundle versions
+        run: npm run bundles:reserve
+        env:
+          BUNDLE_RESERVATION_TOKEN: ${{ github.token }}
 
       - name: Deploy to Cloudflare
         run: |
