@@ -64,5 +64,11 @@
     "name": "Living on the Edge",
     "description": "Reach wave 5 on your last ship.",
     "hidden": false
+  },
+  {
+    "id": "ufo_hunter",
+    "name": "UFO Hunter",
+    "description": "Shoot down Dr. Maxwell’s cake saucer.",
+    "hidden": false
   }
 ]
