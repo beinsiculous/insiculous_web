@@ -48,8 +48,14 @@ npm run dev   # dev server at http://localhost:4321
 | `npm run check`     | Type-check `.astro` files and content schemas                 |
 | `npm run a11y`      | Accessibility audit of every built page (axe-core; see below) |
 | `npm run announce`  | Screen-reader structure gate across every page (landmarks, heading levels, named controls/regions) |
-| `npm run verify`    | `validate` + `test:data` + `check` + `build` + `a11y` + `announce` + the layout gate (`LARGE_TEXT=1 npm run shots`) — run before pushing; CI gates deploys on the same |
+| `npm run boot`      | Boot the built games, their editors, and the standalone playground in Chromium. |
+| `npm run test:windows` | Exercise editor window moves, refusals, and recovery over the built site. |
+| `npm run verify`    | Run validation, tests, type checking, build, accessibility, layout, boot, and editor window checks before pushing. |
 | `npm run deploy`    | Verify, reserve bundle versions, and deploy with Wrangler. |
+
+The boot check runs the game and editor canvases with software Vulkan on Linux CI. On Ubuntu,
+install `mesa-vulkan-drivers` to use the same driver locally. Set `VK_DRIVER_FILES` if its
+manifest is installed outside the default Vulkan driver directory.
 
 ## The planner's data and tooling
 

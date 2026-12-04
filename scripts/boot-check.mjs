@@ -1,8 +1,9 @@
-// Verify /playground/ boots, answers bridge exports, announces status and copies it.
+// Verify the standalone playground bridge and every game and editor bundle on the built site.
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
 import { chromium } from "playwright";
 import { serveDist } from "./lib/serve-dist.mjs";
+import { verifyGameBundles } from "./lib/game-bundle-boot.mjs";
 
 const DIST = resolve(import.meta.dirname, "..", "dist");
 const BOOT_TIMEOUT_MS = 60_000;
@@ -120,6 +121,9 @@ try {
   assert.equal(reflow.statusFits, true, `visible clipboard feedback reflows at 390px with 200% text: ${JSON.stringify(reflow)}`);
   assert.deepEqual(pageErrors, [], `unexpected page errors: ${pageErrors.join("; ")}`);
   console.log("boot-check: OK — boot, bridge guard, status live region and clipboard round-tripped");
+  await browser.close();
+  browser = undefined;
+  await verifyGameBundles(origin);
 } finally {
   await browser?.close();
   server.close();
