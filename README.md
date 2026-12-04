@@ -48,8 +48,14 @@ npm run dev   # dev server at http://localhost:4321
 | `npm run check`     | Type-check `.astro` files and content schemas                 |
 | `npm run a11y`      | Accessibility audit of every built page (axe-core; see below) |
 | `npm run announce`  | Screen-reader structure gate across every page (landmarks, heading levels, named controls/regions) |
-| `npm run verify`    | `validate` + `test:data` + `check` + `build` + `a11y` + `announce` + the layout gate (`LARGE_TEXT=1 npm run shots`) — run before pushing; CI gates deploys on the same |
-| `npm run deploy`    | `verify`, then `wrangler deploy` (manual release; see below)  |
+| `npm run boot`      | Boot the built games, their editors, and the standalone playground in Chromium. |
+| `npm run test:windows` | Exercise editor window moves, refusals, and recovery over the built site. |
+| `npm run verify`    | Run validation, tests, type checking, build, accessibility, layout, boot, and editor window checks before pushing. |
+| `npm run deploy`    | Verify, reserve bundle versions, and deploy with Wrangler. |
+
+The boot check runs the game and editor canvases with software Vulkan on Linux CI. On Ubuntu,
+install `mesa-vulkan-drivers` to use the same driver locally. Set `VK_DRIVER_FILES` if its
+manifest is installed outside the default Vulkan driver directory.
 
 ## The planner's data and tooling
 
@@ -121,9 +127,13 @@ Convention for shipping a playable game:
    game’s own binary (`--achievements-manifest`), which needs the host libraries `pkg-config`,
    `libasound2-dev` and `libudev-dev`. The manifest describes the wasm beside it: regenerate the
    two together, never one without the other.
-3. Set the game's frontmatter: `wasm: '/games/<slug>/v1/game.js'` and flip
+3. Stage the version directory and run `npm run bundles:record -- games/<slug>/v1`.
+   Use `playground/<slug>/vN` for a game editor or `playground/vN` for the standalone
+   playground. Commit `bundle-versions.json` with the staged bundle. The command checks the
+   shared reservation branch before choosing whether a staged version can be recorded.
+4. Set the game's frontmatter: `wasm: '/games/<slug>/v1/game.js'` and flip
    its `status` to `playable`.
-4. Wire up `src/components/GameEmbed.astro` by passing `src` to the
+5. Wire up `src/components/GameEmbed.astro` by passing `src` to the
    component.
 
 Rules (`scripts/postbuild-check.mjs` enforces the file-layout, size and reference subset on every build):
@@ -140,7 +150,12 @@ Rules (`scripts/postbuild-check.mjs` enforces the file-layout, size and referenc
 - **Keep the current and previous bundles for each game, each editor and the standalone playground** —
   the previous version covers pages opened before the latest deploy and gives a bad release a fast
   rollback target. On the following release, remove the directory that has fallen out of that window;
-  older releases remain in Git history. Never reuse a version that reached `dev` or `main`.
+  older releases remain in Git history. Keep the fingerprint records when pruning a directory.
+- **Reserve before uploading**. Staging and production share the `bundle-reservations` Git branch.
+  Once a version is reserved its bytes are fixed, including when an upload fails. For a rollback,
+  restore the original files and point the site to their recorded version in a forward commit
+  that keeps the current deploy workflow, or restore the older Cloudflare deployment. For the next release, choose a version above the shared maximum for that
+  game or editor.
 - **A renamed game keeps its old page redirects** — its entry (renamed to `<new>.md`) sets
   `formerSlug: '<old>'`, and `public/_redirects` carries its lines —
   `/games/<old>/` and `/games/<old>`, plus `/playground/<old>/` and `/playground/<old>`
@@ -318,11 +333,18 @@ The Cloudflare dashboard's own Workers Builds Git integration must stay
 disconnected — with both wired up, one commit would deploy twice from two
 places. (It was connected once and stopped firing; Actions replaced it.)
 
-Deploying by hand, from a machine with wrangler auth (`npx wrangler login`):
+Deploying by hand requires Wrangler auth (`npx wrangler login`) and Git access that can advance
+the shared reservation branch. The verified build reserves its versioned directories before upload.
 
 ```sh
-npm run deploy   # the full verify chain, then wrangler deploy
+npm run deploy
 ```
 
-Never `wrangler deploy` on its own — that ships whatever happens to be in
-`dist/`, checked or not.
+Use this command or the GitHub deploy workflow for site uploads. Both verify `dist/` against the
+committed fingerprints and advance the shared reservation branch before calling Wrangler.
+
+Before enabling these deploys on a new Git remote, create `bundle-reservations` with the full
+published fingerprint history in a root-level `bundle-versions.json`. The initial Studio seed
+was checked against both live destinations. When migrating an existing remote, copy its current
+reservation branch. Protect the branch from deletion and force-pushes while allowing the deploy
+workflow to advance it with normal fast-forward pushes.
