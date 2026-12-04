@@ -104,6 +104,9 @@ jobs:
 
       - name: Editor window browser tests
         run: npm run test:windows
+        env:
+          # Several live editors share the runner's CPU under Mesa software Vulkan.
+          LP_NUM_THREADS: '2'
 
       - name: Reserve bundle versions
         run: npm run bundles:reserve

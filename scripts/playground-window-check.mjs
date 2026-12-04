@@ -11,6 +11,7 @@ import { launchWebGpuChromium, observeWebGpuSubmissions, waitForWebGpuFrames } f
 const DIST = resolve(import.meta.dirname, "..", "dist");
 const BOOT_TIMEOUT_MS = 180_000;
 const ANSWER_TIMEOUT_MS = 30_000;
+const GAME_POPUP_TIMEOUT_MS = 120_000;
 const PROJECT = "game-template";
 const PROJECT_URL = `/playground/?project=${PROJECT}`;
 const GAME_EDITOR_URL = "/playground/tong/";
@@ -122,11 +123,23 @@ async function saveScene(page) {
   await saveStatus(page, "Saved in this browser");
 }
 
-async function openPopup(page, selector) {
-  const [popup] = await Promise.all([
-    page.waitForEvent("popup", { timeout: ANSWER_TIMEOUT_MS }),
-    page.locator(selector).click(),
-  ]);
+async function openPopup(page, selector, timeout = ANSWER_TIMEOUT_MS) {
+  try {
+    const [popup] = await Promise.all([
+      page.waitForEvent("popup", { timeout }),
+      page.locator(selector).click({ timeout }),
+    ]);
+    return popup;
+  } catch (error) {
+    throw new Error(`Could not open a popup from ${page.url()} using ${selector}\n${error.message}`, { cause: error });
+  }
+}
+
+async function openGameEditorWindow(page, selector) {
+  // Chromium can delay the popup event while other software-rendered editors are running.
+  const popup = await openPopup(page, selector, GAME_POPUP_TIMEOUT_MS);
+  await popup.waitForURL(`**${GAME_EDITOR_URL}window/`, { waitUntil: "commit", timeout: GAME_POPUP_TIMEOUT_MS });
+  await popup.bringToFront();
   return popup;
 }
 
@@ -376,8 +389,7 @@ try {
     await gameEditor.locator("#game-window-button").click();
     assert.equal(await gameEditor.locator("#game-window-blocked").isVisible(), true);
     assert.equal(context.pages().length, 1);
-    const gamePopup = await openPopup(gameEditor, "#game-window-retry");
-    await gamePopup.waitForURL(`**${GAME_EDITOR_URL}window/`);
+    const gamePopup = await openGameEditorWindow(gameEditor, "#game-window-retry");
     await canvasKeepsRendering(gamePopup);
     assert.equal(await gameEditor.locator("#game-window-blocked").isHidden(), true);
     assert.equal(new URL(gameEditor.url()).pathname, GAME_EDITOR_URL);
@@ -386,18 +398,32 @@ try {
   await scenario("a game's editor opens separate windows and leaves the source running", async (context) => {
     const source = await open(context, GAME_EDITOR_URL);
     await canvasKeepsRendering(source);
-    const first = await openPopup(source, "#game-window-button");
-    await first.waitForURL(`**${GAME_EDITOR_URL}window/`);
+    const first = await openGameEditorWindow(source, "#game-window-button");
     await canvasKeepsRendering(first);
-    const second = await openPopup(source, "#game-window-button");
-    await second.waitForURL(`**${GAME_EDITOR_URL}window/`);
-    await canvasKeepsRendering(second);
-    assert.notEqual(first, second);
-    assert.equal(first.isClosed(), false, "the second click left the first editor window open");
     assert.equal(await first.locator("#game-window-button").count(), 0);
-    assert.equal(context.pages().length, 3);
-    assert.equal(new URL(source.url()).pathname, GAME_EDITOR_URL);
-    await second.bringToFront();
+    await source.bringToFront();
+
+    // Hold the new bundle download while the two windows coexist. Booting three
+    // software-rendered editors at once can stall the runner's GPU process.
+    const entrypoint = await source.locator("[data-wasm-src]").getAttribute("data-wasm-src");
+    assert.ok(entrypoint, "the source has a game editor bundle");
+    const resumeBoot = Promise.withResolvers();
+    await context.route(new URL(entrypoint, origin).href, async (route) => {
+      await resumeBoot.promise;
+      await route.continue();
+    }, { times: 1 });
+    let second;
+    try {
+      second = await openGameEditorWindow(source, "#game-window-button");
+      assert.notEqual(first, second);
+      assert.equal(first.isClosed(), false, "the second click left the first editor window open");
+      assert.equal(context.pages().length, 3);
+      assert.equal(new URL(source.url()).pathname, GAME_EDITOR_URL);
+      await first.close();
+    } finally {
+      resumeBoot.resolve();
+    }
+    await canvasKeepsRendering(second);
     await canvasKeepsRendering(source);
     await source.bringToFront();
     await canvasKeepsRendering(source);
