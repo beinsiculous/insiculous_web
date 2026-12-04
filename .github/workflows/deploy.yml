@@ -102,6 +102,9 @@ jobs:
           sudo apt-get install -y --no-install-recommends mesa-vulkan-drivers
           npm run boot
 
+      - name: Editor window browser tests
+        run: npm run test:windows
+
       - name: Reserve bundle versions
         run: npm run bundles:reserve
         env:
