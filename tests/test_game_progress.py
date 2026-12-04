@@ -99,7 +99,7 @@ class ServedBundleContractTests(unittest.TestCase):
             "food-pyramid/v8": "5f47b0dac4883eda125d302d05a46eee8855943513344d09733fedda2ea329e4",
             "toast-busters/v9": "61f5e31f29e67f71ce6dacbccdf49d6ce58a22bb53412834bbe66ea7487de88b",
             "bratdog/v9": "e9a29d4d17285e8ec149adfee167eebb097d34fbba570fae6e1f490702cc1458",
-            "meatieroids/v8": "96752b5a1698f62ddacd763b5aaa3ecdeeff6ade1be09bd6d8ae374b182875ed",
+            "meatieroids/v9": "6a6a566bc18c5f20913f94853f52c9bad1febd75373743fd8696b453e83c771b",
             "chicken-coop/v8": "bac60047054be7690cbb7f69926645cb51de4626251b9733ad9e821e0b03c8f7",
         }
         for bundle, digest in expected.items():
