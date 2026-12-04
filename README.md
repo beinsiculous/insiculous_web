@@ -49,7 +49,8 @@ npm run dev   # dev server at http://localhost:4321
 | `npm run a11y`      | Accessibility audit of every built page (axe-core; see below) |
 | `npm run announce`  | Screen-reader structure gate across every page (landmarks, heading levels, named controls/regions) |
 | `npm run boot`      | Boot the built games, their editors, and the standalone playground in Chromium. |
-| `npm run verify`    | Run validation, tests, type checking, build, accessibility, layout, and boot checks before pushing. |
+| `npm run test:windows` | Exercise editor window moves, refusals, and recovery over the built site. |
+| `npm run verify`    | Run validation, tests, type checking, build, accessibility, layout, boot, and editor window checks before pushing. |
 | `npm run deploy`    | Verify, reserve bundle versions, and deploy with Wrangler. |
 
 The boot check runs the game and editor canvases with software Vulkan on Linux CI. On Ubuntu,
