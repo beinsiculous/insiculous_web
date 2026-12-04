@@ -1,6 +1,6 @@
 # Roadmap
 
-Why these choices and what each surface argues: `docs/thesis.md`.
+Why these choices and what each surface argues: `insiculous/docs/thesis.md`.
 
 **Scope.** This file tracks only what is specific to *this repository* — FortKnight's web surface
 and the parked Fork Knife chain's documents, and the studio pages. The Fort Knight plan itself
@@ -119,7 +119,7 @@ What that means for the items this file used to number 1–9:
 - **Getting files on and off a phone (Cowork).** The assistant flow assumes a person can move files
   between the app and their AI workspace, which is awkward on a phone. Claude's Cowork is a candidate
   answer and a Cowork-centred flagship is one option on the table — weighed against the
-  bring-your-own-model position in `docs/thesis.md`, since it would tie the flow to one vendor.
+  bring-your-own-model position in `insiculous/docs/thesis.md`, since it would tie the flow to one vendor.
   Nothing is designed around it. See `docs/fork-knife-chain.md` (Delivery) and `docs/fortress.md`.
 
 ## The game studio (tracked in its own repositories)
@@ -149,7 +149,7 @@ What that means for the items this file used to number 1–9:
   `/playground/<slug>/`, as a second bundle of the same game: the entities are live and
   editable, the rules stay compiled in, and nothing there persists.
   The editor opens in a window of its own (*Open in a window ↗*, the `v6` bundle, Editor UX batch 5): one project in one page by a Web Lock, the move a navigation, the way back the parked page’s *Bring the editor back here*.
-- **The two tracks and the art policy** (`docs/thesis.md` is the source of the wording). The games
+- **The two tracks and the art policy** (`insiculous/docs/thesis.md` is the source of the wording). The games
   listed on this site are free and may use AI art. The games we **sell** are not on this site at all —
   each has its own repository and ships on Steam and/or Android and iOS — and they carry no AI art.
   The free-games half says *may* because the free track is not uniform, so no listing can falsify

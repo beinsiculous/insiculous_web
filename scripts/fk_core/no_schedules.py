@@ -1,6 +1,6 @@
 """Refuse to let a person's schedule into this repository.
 
-This repository is public and holds nobody's schedule (CLAUDE.md, README.md, docs/thesis.md). Until now
+This repository is public and holds nobody's schedule (CLAUDE.md, README.md, the private insiculous admin repo's docs/thesis.md). Until now
 that was a sentence; this makes it a check. What it guards against is one tired commit — dropping a
 keep into `public/` to try it on the TV, or a `champion_keep.json` next to the scripts that read it.
 Either one deploys a household's fortnight to a public website, and git history makes it painful to undo.
