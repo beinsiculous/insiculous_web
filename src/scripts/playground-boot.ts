@@ -52,6 +52,7 @@ export type PlaygroundModule = {
   playground_read_file: (path: string) => string;
   playground_write_file: (path: string, text: string) => void;
   playground_write_file_bytes: (name: string, bytes: Uint8Array, replace: boolean) => string;
+  playground_aseprite_upload_limit?: () => number;
   playground_script_errors: () => string[];
   playground_status_text: () => string;
 };
