@@ -54,7 +54,9 @@ const { editorGames = [], projectControls = true, windowed = false } = Astro.pro
             <span class="bar-note">Rust games are layout only — their rules are compiled in</span>
           )}
         </div>
-        <output id="save-status" class="bar-note" aria-live="polite" for="project-select"></output>
+        <span id="save-status" class="bar-note"></span>
+        <!-- Orca treats status bars as static UI before it checks for live text updates. -->
+        <span id="save-status-announcement" class="visually-hidden" aria-live="polite" aria-atomic="true"></span>
         <button type="button" id="save-button" class="btn-toolbar" disabled>Save</button>
         <button type="button" id="play-button" class="btn-toolbar" disabled>Play ↗</button>
         {windowed ? (
