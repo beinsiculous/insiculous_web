@@ -48,14 +48,21 @@ try {
     }
   };
 
-  await page.route("**/playground/v8/game.js", (route) => route.abort());
+  await page.route("**/playground/v9/game.js", (route) => route.abort());
   await page.goto(`${origin}/playground/`);
   await page.waitForFunction(() => document.getElementById("compatibility-panel")?.hidden === false);
   assert.equal(await page.locator(".editor-status-controls").isHidden(), true, "compatibility failure hides the status controls");
-  await page.unroute("**/playground/v8/game.js");
+  await page.unroute("**/playground/v9/game.js");
   await page.locator("#compatibility-retry").click();
   await waitForCheck("Playground did not become ready after retry", () => window.__playgroundReady === true);
   assert.equal(await page.locator(".editor-status-controls").isVisible(), true, "a successful retry restores the status controls");
+  // Save enables immediately on playground-ready, while #game-loading holds "Reading projects…"
+  // until the async picker scan settles and enables #project-select.
+  await waitForCheck("Save did not enable after playground-ready", () => document.getElementById("save-button")?.disabled === false);
+  await waitForCheck(
+    "Project list scan did not finish",
+    () => document.getElementById("project-select")?.disabled === false && (document.getElementById("game-loading")?.textContent ?? "") === ""
+  );
 
   const state = await page.evaluate(async () => {
     const src = document.querySelector(".playground-embed")?.getAttribute("data-wasm-src");
@@ -74,7 +81,7 @@ try {
 
   assert.equal(state.status, "", `expected cleared status line, got ${JSON.stringify(state.status)}`);
   assert.equal(state.compatibilityHidden, true, "expected compatibility panel to stay hidden");
-  assert.equal(state.saveDisabled, false, "expected save button to enable on playground-ready");
+  assert.equal(state.saveDisabled, false, "expected save button to stay enabled after playground-ready");
   await waitForCheck("Copy did not become ready", () => document.getElementById("copy-editor-status")?.disabled === false);
   const initialStatus = await page.evaluate(async () => {
     const src = document.querySelector(".playground-embed")?.getAttribute("data-wasm-src");

@@ -20,7 +20,7 @@ export const BARRIER_DEADLINE_MS = 5_000;
 export const WINDOW_FEATURES = 'popup,width=1280,height=800';
 
 export const NOTE_SAVE_FIRST = 'Save first — the window opens the saved project';
-export const NOTE_IN_FLIGHT = 'Wait for the import to finish';
+export const NOTE_IN_FLIGHT = 'Wait for the current operation to finish';
 export const NOTE_PREVIEW_OPEN = 'Close the preview window first — it stays with this page';
 export const NOTE_BARRIER_REFUSED = 'The editor is busy — try Open in a window again';
 export const NOTE_BARRIER_SILENT = 'The editor did not answer — try Open in a window again';

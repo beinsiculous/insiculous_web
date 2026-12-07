@@ -224,6 +224,23 @@ The Web Playground (`/playground/`) runs the engine’s editor in the browser:
   back here* boots the editor on that tab again once the window is closed; a Rust game’s page opens
   `/playground/<slug>/window/` as a second, independent editor. The engine’s
   `docs/WEB_PLAYGROUND.md` § The editor window is the contract.
+- **The picker is read before it is shown; everything else starts at once.** Rows come from the
+  engine’s `playground_refresh_project_list()` promise
+  (`src/scripts/playground-project-transitions.ts`), so fresh Tong, Pong Classic and every
+  `pong-recovered[-N]` copy carry the store’s real state (migrate-on-open, recovery, a reset’s
+  suppression, an unreadable source) rather than descriptor placeholders. Only the Project
+  select, Reset/Delete and recovery wait for that scan: Export, Import, Play ↗, *Open in a window*,
+  the Scripts panel, the Command panel and status polling start immediately on the active
+  project the URL names, and `#game-loading` reads “Reading projects…” until the scan settles.
+  A failed scan reports on the banner and leaves the picker, Reset/Delete and recovery disabled while
+  the editor and Export stay usable; a failed transition restores only the controls the scan
+  proved. **Recover as a copy** refuses while another operation is in flight, freezes the stage,
+  dock, Save and asset import, settles queued commands and asks before discarding unsaved edits,
+  announces progress in its always-rendered live region, calls `playground_recover_source(target)`
+  and navigates after the copy commits (restoring controls and focus on abort or failure). An archive import awaits `playground_archive_slug()` —
+  the engine’s exact destination — before taking that project’s lock. The detailed rules are the
+  engine’s `docs/WEB_MIGRATIONS.md`; `npm run test:migrations` gates the deploy alongside the
+  boot and window suites.
 - **Assets land before the embed’s `src` moves**: `postbuild-check.mjs` resolves every
   `data-wasm-src` against `dist/`, so a bumped version dir must be in `public/` before
   `PlaygroundEmbed.astro`’s default changes.

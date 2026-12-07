@@ -45,9 +45,17 @@ function wireControls(wasm: PlaygroundModule, bootLock: BootLock) {
   const isDirty = (): boolean => wasm.playground_is_dirty() || scriptsPanel.isDirty();
 
 
-  const transitions = createProjectTransitions(wasm, { banner, isDirty, holdsLock: bootLock.holdsLock });
-  const fileImport = createFileImport(wasm, transitions);
   const commands = createCommandResponses(wasm, banner);
+  const barrier = () => commandBarrier(wasm.playground_dispatch, commands.addSink);
+  let isPreviewOpen = () => false;
+  const transitions = createProjectTransitions(wasm, {
+    banner,
+    isDirty,
+    holdsLock: bootLock.holdsLock,
+    barrier,
+    previewOpen: () => isPreviewOpen(),
+  });
+  const fileImport = createFileImport(wasm, transitions);
   let pollIntervalId = 0;
   let lastConflictedPaths: string[] = [];
 
@@ -60,12 +68,13 @@ function wireControls(wasm: PlaygroundModule, bootLock: BootLock) {
     canvas: () => document.getElementById('game-canvas'),
     title: transitions.title,
   });
+  isPreviewOpen = () => previewLaunch.isOpen();
   const windowButton = createWindowButton({
     slug: transitions.slug,
     isDirty,
     inFlight: transitions.inFlight,
     previewOpen: () => previewLaunch.isOpen(),
-    barrier: () => commandBarrier(wasm.playground_dispatch, commands.addSink),
+    barrier,
     drain: (slug) => wasm.playground_open_project(slug),
     banner,
     leaving: transitions.leaving,
@@ -119,8 +128,7 @@ function wireControls(wasm: PlaygroundModule, bootLock: BootLock) {
   };
 
   // Register playground-ready listener on window BEFORE awaiting init()
-  window.addEventListener('playground-ready', () => {
-    if (status) status.textContent = '';
+  window.addEventListener('playground-ready', async () => {
     // Not earlier: the engine reads `move` once, at its boot, and a reload is an ordinary one.
     history.replaceState(history.state, '', withoutMove(window.location.href));
     // Every glue export dereferences the module, which init() assigns: a registration
@@ -131,15 +139,36 @@ function wireControls(wasm: PlaygroundModule, bootLock: BootLock) {
     if (typeof wasm.playground_set_file_mutation_guard === 'function') {
       wasm.playground_set_file_mutation_guard(scriptsPanel.fileMutationGuard);
     }
-    if (!transitions.refreshProjectList()) return;
-
+    // Only the picker, reset and recovery need the store's real rows. Everything that
+    // acts on the active project — whose slug the URL already names — starts now, so a
+    // slow or failed scan can never take Save, Export, Play, the window or the scripts
+    // away from the visitor.
     previewLaunch.enable();
     windowButton.enable({ holdsLock: bootLock.holdsLock(), storagePersists: wasm.playground_storage_persists() });
     fileImport.enable();
     commands.enable();
     scriptsPanel.enable();
+    transitions.enableActiveProjectActions();
     // Every glue export dereferences the module; before init resolves a poll throws.
     if (!pollIntervalId) pollIntervalId = window.setInterval(pollEditor, 100);
+
+    // The picker and its notice come from the store. The status says the scan is under
+    // way — the engine's renderer-init clear can land after this listener, so it is held
+    // until the read settles — and then ours is cleared.
+    const readingProjects = 'Reading projects…';
+    const keepReading = () => {
+      // The engine's renderer-init clear writes "", which would wipe the message once;
+      // restore it only then, so the live region is not re-announced every tick.
+      if (status && status.textContent === '') status.textContent = readingProjects;
+    };
+    if (status) status.textContent = readingProjects;
+    const readingIntervalId = window.setInterval(keepReading, 100);
+    try {
+      await transitions.refreshProjectList();
+    } finally {
+      window.clearInterval(readingIntervalId);
+      if (status && status.textContent === readingProjects) status.textContent = '';
+    }
   });
 }
 
