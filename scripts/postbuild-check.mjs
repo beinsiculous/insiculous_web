@@ -37,18 +37,25 @@
 //     custom property (--<key>) in the built FaceLayout stylesheet and dist/app/shared/themes.css.
 // 11. Versioned bundle directories match their recorded content fingerprints, and each embed
 //     points at one of those directories.
+// 12. `public/midi-evil/` holds no index.html, as check 1 for the games, and every page that names
+//     MIDI Evil's bundle in its `midi-evil-bundle` meta names a recorded version, as
+//     `/midi-evil/vN/`, whose shell.json says it is that version: the page's markup and the bundle
+//     it loads are of one release.
 
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { findGluedBoundaries, findStraightApostrophes } from './lib/prose-check.mjs';
 import { findRedirectProblems } from './lib/redirects-check.mjs';
-import { checkBuiltBundles, MANIFEST, parseVersions, readBundles } from './lib/bundle-versions.mjs';
+import {
+  bundleKind, checkBuiltBundles, isBundleFile, MANIFEST, parseVersions, readBundles,
+} from './lib/bundle-versions.mjs';
 
 // Anchor to the project root regardless of cwd.
 const ROOT = resolve(import.meta.dirname, '..');
 const DIST = join(ROOT, 'dist');
 const PUBLIC_GAMES = join(ROOT, 'public', 'games');
 const PUBLIC_PLAYGROUND = join(ROOT, 'public', 'playground');
+const PUBLIC_MIDI_EVIL = join(ROOT, 'public', 'midi-evil');
 const CONTENT_GAMES = join(ROOT, 'src', 'content', 'games');
 // The default bundle PlaygroundEmbed.astro loads (`/playground/v9/game.js`): bump both together.
 const PLAYGROUND_PROJECTS = join(DIST, 'playground', 'v9', 'assets', 'projects.json');
@@ -62,6 +69,8 @@ const REDIRECT_CODE = 301;
 const SIZE_LIMIT = 25 * 1024 * 1024; // Cloudflare Pages per-file limit
 const errors = [];
 const bundleEntrypoints = new Set();
+// Every recorded, built bundle, read by check 12.
+let builtBundles = new Map();
 // Filled by check 3's walk of the games entries, read by check 9.
 const renamedGames = [];
 
@@ -76,6 +85,7 @@ function walk(dir, onFile) {
 for (const [dir, label] of [
   [PUBLIC_GAMES, 'public/games/'],
   [PUBLIC_PLAYGROUND, 'public/playground/'],
+  [PUBLIC_MIDI_EVIL, 'public/midi-evil/'],
 ]) {
   if (existsSync(dir)) {
     walk(dir, (path) => {
@@ -84,7 +94,7 @@ for (const [dir, label] of [
       if (basename(path).toLowerCase() === 'index.html') {
         errors.push(
           `${path}: index.html inside ${label} would overwrite the generated page in dist/. ` +
-          `Drop in only the wasm-bindgen output (game.js, game_bg.wasm, assets) — never index.html.`
+          `Drop in only the bundle's own files (wasm-bindgen's output and what its kind adds) — never index.html.`
         );
       }
     });
@@ -107,7 +117,10 @@ try {
   const versions = parseVersions(readFileSync(join(ROOT, MANIFEST), 'utf8'));
   const bundles = readBundles(DIST);
   checkBuiltBundles(versions, bundles);
-  for (const path of bundles.keys()) bundleEntrypoints.add(`/${path}/game.js`);
+  builtBundles = bundles;
+  for (const path of bundles.keys()) {
+    if (bundleKind(path).entrypoints.includes('game.js')) bundleEntrypoints.add(`/${path}/game.js`);
+  }
 } catch (error) {
   errors.push(error.message);
 }
@@ -182,8 +195,21 @@ if (existsSync(DIST) && existsSync(CONTENT_GAMES)) {
 // at all, so the obvious regressions fail fast.
 if (existsSync(DIST)) {
   walk(DIST, (path) => {
-    if (!path.endsWith('.html')) return;
+    if (!path.endsWith('.html') || isBundleFile(path.slice(DIST.length))) return;
     const html = readFileSync(path, 'utf8');
+
+    for (const meta of html.matchAll(/<meta\b[^>]*\bname="midi-evil-bundle"[^>]*>/g)) {
+      const base = meta[0].match(/\bcontent="([^"]*)"/)?.[1] ?? '';
+      const named = /^\/(midi-evil\/v[1-9][0-9]*)\/$/.exec(base)?.[1];
+      if (!named || !builtBundles.has(named)) {
+        errors.push(`${path}: the midi-evil-bundle meta '${base}' must name a recorded bundle as /midi-evil/vN/.`);
+        continue;
+      }
+      const described = JSON.parse(readFileSync(join(DIST, named, 'shell.json'), 'utf8'));
+      if (`midi-evil/${described.version}` !== named) {
+        errors.push(`${path}: the page names ${named}, whose shell.json says it is ${described.version}.`);
+      }
+    }
 
     if (!/<html[^>]*\blang=/.test(html)) {
       errors.push(`${path}: <html> has no lang attribute — screen readers need it to pick a voice.`);
