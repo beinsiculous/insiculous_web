@@ -34,8 +34,11 @@ function basename(path: string): string {
 function wireControls(wasm: PlaygroundModule, bootLock: BootLock) {
   let fileChangeHook: ((paths: string[]) => void) | undefined;
   const scriptsPanel = createScriptsPanel(wasm, (hook) => { fileChangeHook = hook; });
-  const saveStatus = createSaveStatus(wasm, document.getElementById('save-status'), () =>
-    scriptsPanel.isDirty()
+  const saveStatus = createSaveStatus(
+    wasm,
+    document.getElementById('save-status'),
+    document.getElementById('save-status-announcement'),
+    () => scriptsPanel.isDirty()
   );
   const editorStatus = createEditorStatus(wasm, {
     region: editorStatusRegion,
