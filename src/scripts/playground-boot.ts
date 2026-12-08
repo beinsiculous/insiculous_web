@@ -1,23 +1,39 @@
 import { probeWebGpu, describeWebGpuFailure } from './webgpu-gate.ts';
 import { createBootLock, type BootLock } from './playground-project-lock.ts';
 
+/** The picker's view of one bundled compatibility relationship, as the engine returns it. */
+export type MigrationStatus = {
+  target: string;
+  fresh: string;
+  needs_migration: boolean;
+  recovery_available: boolean;
+  suppressed: boolean;
+  unavailable_reason: string | null;
+};
+
+/** One project row: the manifest, its stored state and the migration relationship it carries. */
+export type ProjectEntry = {
+  manifest: {
+    slug: string;
+    title: string;
+    bundle_version: string;
+    content_hash: string;
+    origin: string;
+  };
+  is_bundled: boolean;
+  has_stored_files: boolean;
+  differs_from_bundle: boolean;
+  migration?: MigrationStatus;
+};
+
 /** The wasm-bindgen glue's exports the page reaches. */
 export type PlaygroundModule = {
   default: () => Promise<unknown>;
-  playground_list_projects: () => Array<{
-    manifest: {
-      slug: string;
-      title: string;
-      bundle_version: string;
-      content_hash: string;
-      origin: string;
-    };
-    is_bundled: boolean;
-    has_stored_files: boolean;
-    differs_from_bundle: boolean;
-  }>;
+  playground_list_projects: () => ProjectEntry[];
+  playground_refresh_project_list: () => Promise<ProjectEntry[]>;
   playground_open_project: (slug: string) => Promise<unknown>;
   playground_reset_project: (slug: string) => Promise<unknown>;
+  playground_recover_source: (target: string) => Promise<string>;
   playground_dispatch: (line: string) => boolean;
   playground_poll_responses: () => string[];
   playground_poll_file_changes: () => string[];
@@ -27,7 +43,7 @@ export type PlaygroundModule = {
   playground_snapshot: (generation: bigint) => Promise<{ sceneEntry: string; bytes: Uint8Array }>;
   playground_set_preview_open: (open: boolean) => void;
   playground_import_zip: (bytes: Uint8Array) => Promise<string>;
-  playground_archive_slug: (bytes: Uint8Array) => string;
+  playground_archive_slug: (bytes: Uint8Array) => Promise<string>;
   playground_storage_persists: () => boolean;
   playground_read_file_bytes: (path: string) => Uint8Array;
   playground_conflicted_paths: () => string[];
@@ -36,6 +52,7 @@ export type PlaygroundModule = {
   playground_read_file: (path: string) => string;
   playground_write_file: (path: string, text: string) => void;
   playground_write_file_bytes: (name: string, bytes: Uint8Array, replace: boolean) => string;
+  playground_aseprite_upload_limit?: () => number;
   playground_script_errors: () => string[];
   playground_status_text: () => string;
 };

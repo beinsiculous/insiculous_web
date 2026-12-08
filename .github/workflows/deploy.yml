@@ -102,6 +102,11 @@ jobs:
           sudo apt-get install -y --no-install-recommends mesa-vulkan-drivers
           npm run boot
 
+      - name: Playground migration browser tests
+        run: npm run test:migrations
+        env:
+          LP_NUM_THREADS: '2'
+
       - name: Editor window browser tests
         run: npm run test:windows
         env:

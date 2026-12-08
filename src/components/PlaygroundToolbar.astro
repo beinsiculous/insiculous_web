@@ -39,9 +39,8 @@ const { editorGames = [], projectControls = true, windowed = false } = Astro.pro
         <div class="field-group">
           <label for="project-select">Project</label>
           <select id="project-select" name="project" disabled>
-            <optgroup id="project-select-data" label="Projects">
-              <option value="examples">Examples</option>
-            </optgroup>
+            <option value="" selected disabled>Reading projects…</option>
+            <optgroup id="project-select-data" label="Projects"></optgroup>
             {editorGames.length > 0 && (
               <optgroup label="Rust games">
                 {editorGames.map((game) => (
@@ -99,6 +98,17 @@ const { editorGames = [], projectControls = true, windowed = false } = Astro.pro
             Reset to bundled
           </button>
           <span id="reset-note" class="reset-note" hidden></span>
+        </div>
+        <div class="recovery-group">
+          <button type="button" id="recover-button" class="btn-recover" disabled hidden>
+            Newer old Pong data — recover as a copy
+          </button>
+          <span
+            id="migration-note"
+            class="recovery-note"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"></span>
         </div>
       </>
     )
@@ -219,11 +229,13 @@ const { editorGames = [], projectControls = true, windowed = false } = Astro.pro
   }
 
   .reset-group,
-  .archive-group {
+  .archive-group,
+  .recovery-group {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem;
+    min-width: 0;
   }
 
   .btn-reset {
@@ -245,6 +257,41 @@ const { editorGames = [], projectControls = true, windowed = false } = Astro.pro
   .btn-reset:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+  }
+
+  .btn-recover {
+    background: var(--accent);
+    color: var(--bg);
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    padding: 0.3rem 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 1;
+    min-width: 0;
+    white-space: normal;
+    text-align: left;
+  }
+
+  .btn-recover:hover:not(:disabled) {
+    background: var(--surface-raised);
+    color: var(--accent);
+  }
+
+  .btn-recover:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .recovery-note {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    font-style: italic;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .reset-note {

@@ -29,7 +29,7 @@ const games = defineCollection({
       // its presence is what builds the game a /playground/<slug>/ page.
       editor: z.string().startsWith('/').optional(),
       // Slug of a Web Playground project on /playground/ whose rules are this game's, as scripts
-      // (tong's is 'pong', the playground project's own slug). Its presence puts an "edit on the
+      // (tong's is 'tong', the playground project's own slug). Its presence puts an "edit on the
       // playground" button on the game's play page; a game whose rules are still compiled in
       // has none. postbuild-check.mjs holds the slug against the bundle's projects.json.
       playgroundProject: z.string().regex(/^[a-z0-9-]+$/).optional(),

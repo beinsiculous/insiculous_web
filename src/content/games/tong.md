@@ -11,7 +11,7 @@ winConditions:
 status: 'playable'
 wasm: '/games/tong/v10/game.js'
 editor: '/playground/pong/v9/game.js'
-playgroundProject: 'pong'
+playgroundProject: 'tong'
 screenshots: ['/images/tong-rally-2026-09.png']
 capsule: '/images/capsules/ai_tong_capsule_256x256.png'
 namePlate: '/images/capsules/ai_tong_name_256x64.png'

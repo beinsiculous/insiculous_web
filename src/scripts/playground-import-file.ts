@@ -1,5 +1,5 @@
 /**
- * Import one song (.mid or .midi), sample (.wav) or SoundFont (.sf2) into the open project.
+ * Import a song, sample, SoundFont or Aseprite sprite into the open project.
  *
  * The bridge checks the file whole before it writes anything — its name, its size against
  * the loader's limit, then the loader itself — and answers where the file went. A taken
@@ -12,6 +12,7 @@
 
 export interface FileImportBridge {
   playground_write_file_bytes: (name: string, bytes: Uint8Array, replace: boolean) => string;
+  playground_aseprite_upload_limit?: () => number;
   playground_dispatch: (line: string) => boolean;
 }
 
@@ -28,7 +29,7 @@ export interface InFlightCount {
 /** What the bridge answers for an import, as `crate::upload::UploadOutcome` serializes it. */
 interface UploadOutcome {
   written: boolean;
-  kind: 'Song' | 'Sample' | 'SoundFont';
+  kind: 'Song' | 'Sample' | 'SoundFont' | 'Sprite';
   destination: string;
   referenced_by: string[];
   sidecar_lost: boolean;
@@ -51,6 +52,7 @@ export function replacePrompt(outcome: UploadOutcome): string {
 export function createFileImport(bridge: FileImportBridge, inFlight?: InFlightCount): FileImport {
   const input = document.getElementById('import-file-input') as HTMLInputElement | null;
   const status = document.getElementById('import-file-status') as HTMLOutputElement | null;
+  let spriteByteLimit: number | undefined;
   const say = (message: string) => {
     if (status) status.textContent = message;
   };
@@ -62,6 +64,10 @@ export function createFileImport(bridge: FileImportBridge, inFlight?: InFlightCo
       input.disabled = true;
       inFlight?.begin();
       try {
+        if (spriteByteLimit !== undefined && /\.(aseprite|ase)$/i.test(file.name) && file.size > spriteByteLimit) {
+          say(`${file.name} is ${file.size} bytes, over the ${spriteByteLimit / 1024} KiB limit for Aseprite files`);
+          return;
+        }
         const bytes = new Uint8Array(await file.arrayBuffer());
         let outcome = JSON.parse(bridge.playground_write_file_bytes(file.name, bytes, false)) as UploadOutcome;
         if (!outcome.written) {
@@ -81,6 +87,8 @@ export function createFileImport(bridge: FileImportBridge, inFlight?: InFlightCo
               ? `${file.name} imported to ${assetPath}; the Conductor panel opens it unless a song with unsaved edits is open — the command output says so`
               : `${file.name} imported to ${assetPath} — open it from the Conductor panel's Songs list`
           );
+        } else if (outcome.kind === 'Sprite') {
+          say(`${file.name} imported to ${assetPath} — find it in Assets`);
         } else {
           const what = outcome.kind === 'Sample' ? 'sample' : 'SoundFont';
           say(`${file.name} imported as a ${what} at ${assetPath} — find it in Assets after Rescan`);
@@ -97,7 +105,14 @@ export function createFileImport(bridge: FileImportBridge, inFlight?: InFlightCo
 
   return {
     enable: () => {
-      if (input) input.disabled = false;
+      if (!input) return;
+      spriteByteLimit = bridge.playground_aseprite_upload_limit?.();
+      if (spriteByteLimit !== undefined) {
+        input.accept = '.mid,.midi,.wav,.sf2,.aseprite,.ase';
+        const label = input.labels?.[0];
+        if (label) label.textContent = 'Import a song, sample, SoundFont or Aseprite sprite';
+      }
+      input.disabled = false;
     },
   };
 }

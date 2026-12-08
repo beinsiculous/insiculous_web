@@ -40,3 +40,45 @@ class PlaygroundImportFileTests(unittest.TestCase):
         self.assertIn("assets/music/theme.mid.ron is kept", prompt)
         self.assertNotIn("removed", prompt)
         self.assertNotIn("lost", prompt)
+
+    def test_aseprite_offer_waits_for_ready_and_refuses_large_files_before_reading(self):
+        result = run_node(
+            f"import {{ createFileImport }} from {IMPORT_MODULE_URI};"
+            + """
+            let ready = false;
+            let change;
+            const label = { textContent: 'Import a song, sample or SoundFont' };
+            const input = {
+                accept: '.mid,.midi,.wav,.sf2',
+                labels: [label],
+                addEventListener: (_event, listener) => { change = listener; }
+            };
+            const status = { textContent: '' };
+            globalThis.document = {
+                getElementById: (id) => id === 'import-file-input' ? input : status
+            };
+            const picker = createFileImport({
+                playground_aseprite_upload_limit: () => {
+                    if (!ready) throw new Error('wasm is not initialized');
+                    return 1024;
+                },
+                playground_write_file_bytes: () => { throw new Error('called write'); }
+            });
+            const before = input.accept;
+            ready = true;
+            picker.enable();
+            input.files = [{
+                name: 'hero.ASE', size: 1025,
+                arrayBuffer: () => { throw new Error('read the oversized file'); }
+            }];
+            await change();
+            process.stdout.write(JSON.stringify({
+                before, after: input.accept, label: label.textContent, status: status.textContent
+            }));
+            """,
+            {},
+        )
+        self.assertNotIn(".ase", result["before"])
+        self.assertTrue({".aseprite", ".ase"}.issubset(result["after"].split(",")))
+        self.assertIn("Aseprite", result["label"])
+        self.assertIn("over the 1 KiB limit", result["status"])
