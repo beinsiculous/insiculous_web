@@ -33,7 +33,7 @@ function stagedBundle(path) {
       fileDigest(git(['cat-file', 'blob', object], { maxBuffer: MAX_ASSET_BYTES + 1 })),
     ];
   });
-  const staged = bundleDigest(hashes);
+  const staged = bundleDigest(path, hashes);
   if (staged !== readBundle(join(ROOT, 'public'), path)) {
     throw new Error(`Bundle '${path}' has unstaged or untracked changes. Stage the intended files and remove any stray files.`);
   }
