@@ -10,9 +10,6 @@
  * application from there and the application starts its workers from there.
  * postbuild-check.mjs holds the meta to a recorded bundle whose shell.json is of that version.
  *
- * Until a person has used the page with a screen reader it is a candidate: noindex, out of the
- * sitemap (astro.config.mjs), and linked from nowhere.
- *
  * The site has no client-side router, so every link away is a real navigation and the
  * application's own guard asks before unsaved work is left.
  */
@@ -38,7 +35,6 @@ const bundleBase = `/midi-evil/${described.version}/`;
   description="MIDI Evil, the music workstation, running in the browser: compose with the keyboard and a screen reader, play the song, and save the project."
   headingId={described.heading.id}
   headingTabindex={described.heading.tabindex}
-  noindex
 >
   <meta slot="head" name="midi-evil-bundle" content={bundleBase} />
   <Fragment slot="heading">{described.heading.text}</Fragment>
