@@ -1,0 +1,14 @@
+{
+  "version": "v2",
+  "buildIdentity": "midi-evil-build-c245b6e141e40622b08d71c19527f867",
+  "heading": {
+    "id": "midi-evil-heading",
+    "tabindex": "-1",
+    "text": "MIDI Evil"
+  },
+  "canvas": "midi-evil-canvas",
+  "current": "midi-evil-current",
+  "live": "midi-evil-live",
+  "startAttribute": "data-start",
+  "loading": "Loading the editor"
+}
