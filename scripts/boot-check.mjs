@@ -1,9 +1,11 @@
-// Verify the standalone playground bridge and every game and editor bundle on the built site.
+// Verify the standalone playground bridge, every game and editor bundle, and MIDI Evil's page on
+// the built site.
 import assert from "node:assert/strict";
 import { resolve } from "node:path";
 import { chromium } from "playwright";
 import { serveDist } from "./lib/serve-dist.mjs";
 import { verifyGameBundles } from "./lib/game-bundle-boot.mjs";
+import { verifyMidiEvilPage } from "./lib/midi-evil-boot.mjs";
 
 const DIST = resolve(import.meta.dirname, "..", "dist");
 const BOOT_TIMEOUT_MS = 60_000;
@@ -131,6 +133,7 @@ try {
   await browser.close();
   browser = undefined;
   await verifyGameBundles(origin);
+  await verifyMidiEvilPage(origin);
 } finally {
   await browser?.close();
   server.close();

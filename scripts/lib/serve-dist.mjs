@@ -6,6 +6,7 @@
 import { createServer } from "node:http";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { extname, join } from "node:path";
+import { isBundleFile } from "./bundle-versions.mjs";
 
 function walk(dir, onFile) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -15,12 +16,16 @@ function walk(dir, onFile) {
   }
 }
 
-/** Every route the built site serves: each index.html, plus standalone pages like 404.html. */
+/**
+ * Every route the built site serves: each index.html, plus standalone pages like 404.html. A
+ * bundle's own HTML, such as the shell a page places, is a file of its bundle, not a route.
+ */
 export function distRoutes(dist) {
   const routes = [];
   walk(dist, (path) => {
     if (extname(path) !== ".html") return;
     const rel = path.slice(dist.length).replaceAll("\\", "/");
+    if (isBundleFile(rel)) return;
     routes.push(rel.endsWith("/index.html") ? rel.slice(0, -"index.html".length) : rel);
   });
   routes.sort();

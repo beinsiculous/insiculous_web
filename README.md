@@ -130,7 +130,8 @@ Convention for shipping a playable game:
    two together, never one without the other.
 3. Stage the version directory and run `npm run bundles:record -- games/<slug>/v1`.
    Use `playground/<slug>/vN` for a game editor or `playground/vN` for the standalone
-   playground. Commit `bundle-versions.json` with the staged bundle. The command checks the
+   playground. MIDI Evil's bundle is `midi-evil/vN`, written by that repository's
+   `scripts/sync_web_bundle.sh` together with the shell `/midi-evil/play/` imports from it. Commit `bundle-versions.json` with the staged bundle. The command checks the
    shared reservation branch before choosing whether a staged version can be recorded.
 4. Set the game's frontmatter: `wasm: '/games/<slug>/v1/game.js'` and flip
    its `status` to `playable`.
