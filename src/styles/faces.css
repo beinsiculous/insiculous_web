@@ -89,7 +89,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.8; }
    other. Every selector below is scoped to `.menu`, never bare `summary`: the Aa control is a <details>
    in this same bar and a bare rule would close over its button too. */
 .menu { min-width: 0; }              /* without this the folded links set an unshrinkable min-content floor */
-.menu > summary { display: none; list-style: none; cursor: var(--cursor-pointer); }
+.menu > summary { display: list-item; list-style: none; cursor: var(--cursor-pointer); }
 .menu > summary::-webkit-details-marker { display: none; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
@@ -105,18 +105,10 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.8; }
    ::details-content box, so both are overridden. There is deliberately no `order` here: the folded set
    must be contiguous in the markup, and an earlier version restored the old bar with `order` instead,
    which desynced the tab sequence from the visual one (WCAG 2.4.3) in a way axe does not check.
-   Range syntax (`width >= 40rem` / `width < 40rem`) rather than a min-width/max-width pair, because
-   a pair cannot draw a clean boundary either way: on one value both queries match at exactly 640px and,
-   setting different properties, both apply (#25 measured a 495px header of the ☰ AND every link); split
-   to 40rem/40.0625rem, a fractional viewport between 640px and 641px — routine with display scaling or
-   zoom — matches NEITHER, the ☰ is hidden and the closed <details> keeps the nav hidden too, so no page
-   is reachable. Range syntax is the one form with no overlap and no gap at any width. The studio twin
-   is BaseLayout.astro (`width >= 66rem` / `width < 66rem`). Accepted regression (M, 2026-09-05): an
-   engine without Media Queries 4 range syntax (Safari before 16.4, Chrome before 104, Firefox before 63)
-   drops both queries, and because this file’s base state is the hidden ☰ with the panel folded, such an
-   engine gets no face nav — the same trade the studio layout made; the fallback for both layouts is
-   beinsiculous/insiculous_web#45, not this change’s work. */
+   The complementary ranges match exactly once at every width, including fractional widths.
+   If neither query is understood, the native disclosure still exposes the links. */
 @media (width >= 40rem) {
+  .menu > summary { display: none; }
   .site-nav .menu, .site-nav .menu-panel { display: contents; }
   .site-nav .menu::details-content { content-visibility: visible; display: contents; }
 
