@@ -29,7 +29,8 @@
    sitting directly under the panel's h1 (the profile's name under "Profile"). */
 .panel > h1 + h2 { margin-top: 0.2em; }
 
-.muted { color: var(--text-dim); font-size: 0.9rem; }
+.muted { color: var(--text-dim); font-size: 0.9rem; overflow-wrap: anywhere; }
+#gameProgressRollup p { overflow-wrap: anywhere; }
 
 /* ---------- controls ---------- */
 /* Buttons as the studio draws them: the primary filled green with dark text, the rest outlined. */
@@ -95,5 +96,5 @@ select {
 
 @media (max-width: 40rem) {
   .panel { padding: 0.9rem; }
-  .button-row button { flex: 1 1 auto; text-align: center; }
+  .button-row button { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; text-align: center; }
 }

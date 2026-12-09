@@ -184,6 +184,37 @@ const isActive = (href: string) =>
     color: var(--accent);
   }
 
+  @media (max-width: 40rem) {
+    header > nav {
+      flex-wrap: wrap;
+      padding-inline: 0.5rem;
+    }
+
+    .nav-side {
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+
+    /* The doubled classes match the child component's Astro-scoped specificity without !important. */
+    :global(header .a11y-controls.a11y-controls) {
+      position: static;
+    }
+
+    :global(header .a11y-panel.a11y-panel) {
+      max-width: 100%;
+      padding: 0.25rem;
+      white-space: normal;
+    }
+
+    :global(header .a11y-row.a11y-row) {
+      flex-wrap: wrap;
+    }
+
+    :global(header .a11y-panel.a11y-panel button) {
+      overflow-wrap: anywhere;
+    }
+  }
+
   .cursor {
     color: var(--accent);
     animation: blink 1.2s steps(1) infinite;
@@ -332,6 +363,10 @@ const isActive = (href: string) =>
 
     .menu[open] > summary {
       color: var(--accent);
+    }
+
+    .menu:not([open]) > .menu-panel {
+      display: none;
     }
 
     /* The wrapper is the positioned panel now, not the list — the list is one of its two children. */

@@ -178,6 +178,13 @@ const openA11yPanel = () => {
   return true;
 };
 
+const openMainMenu = () => {
+  const details = document.querySelector("details.menu");
+  if (!(details instanceof HTMLDetailsElement)) return "details.menu not found";
+  details.open = true;
+  return true;
+};
+
 const openGameProgressRestore = async () => {
   const input = document.getElementById("importGameProgressInput");
   if (!(input instanceof HTMLInputElement) || input.disabled) return "game-progress import is unavailable";
@@ -478,3 +485,12 @@ export const OPENED_ELEMENT_ROUTES = [
     open: openA11yPanel,
   },
 ];
+
+export const STUDIO_MAIN_MENU_SCENARIO = {
+  route: "/",
+  seed: {},
+  label: "main menu panel",
+  shots: true,
+  waitFor: ".menu[open] .menu-panel",
+  open: openMainMenu,
+};

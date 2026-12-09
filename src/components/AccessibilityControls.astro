@@ -135,8 +135,12 @@
     color: var(--accent);
   }
 
-  /* Drops below the header; positioned against the sticky header (the containing block in both
-     layouts), like the mobile menu panel. */
+  /* Drops below the control by default. BaseLayout's narrow rule positions it against the sticky
+     header instead, so right: 0 keeps the whole panel inside the viewport. */
+  .a11y-controls:not([open]) > .a11y-panel {
+    display: none;
+  }
+
   .a11y-panel {
     position: absolute;
     right: 0;

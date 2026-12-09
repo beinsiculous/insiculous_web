@@ -101,7 +101,7 @@ class ServedBundleContractTests(unittest.TestCase):
             "toast-busters/v10": "76b4037f251017730700575b0952523dcc82f245397307bbada01959469da059",
             "bratdog/v9": "e9a29d4d17285e8ec149adfee167eebb097d34fbba570fae6e1f490702cc1458",
             "meatieroids/v9": "6a6a566bc18c5f20913f94853f52c9bad1febd75373743fd8696b453e83c771b",
-            "chicken-coop/v8": "bac60047054be7690cbb7f69926645cb51de4626251b9733ad9e821e0b03c8f7",
+            "chicken-coop/v9": "748b01df99c5c0429206ce89800ad27bd48c3fec978db551fed6b7e69b0ba4f8",
         }
         script = (
             f'import {{ gameBundleRoutes }} from {json.dumps(BUNDLE_ROUTES_MODULE)};'

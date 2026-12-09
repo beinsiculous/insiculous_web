@@ -95,8 +95,9 @@ jobs:
         run: npm run keyboard
 
       # Same gate as local `npm run verify`: every page served from dist/ (the script serves it
-      # itself) answers 200 and scrolls nowhere sideways — desktop, phone, 641px, and the two extra
-      # passes under LARGE_TEXT=1: 125% text on a phone, and 320 CSS px reflow. Reuses the chromium
+      # itself) answers 200 and scrolls nowhere sideways — desktop, phone, 641px, plus 125% text,
+      # root-font 200% at 320/390px on Studio, 320 CSS px reflow and 200% zoom at 160px on Studio.
+      # Opened Studio menu and Aa panels are bounded at the extreme settings. Reuses the chromium
       # the accessibility audit step installed.
       - name: Layout gate (screenshots + overflow)
         run: LARGE_TEXT=1 npm run shots
