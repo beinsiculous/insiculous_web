@@ -8,8 +8,8 @@ controls:
 winConditions:
   - 'Bust the last Toasted to win. You lose if they reach your head height or every cannon runs out of lives.'
 status: 'playable'
-wasm: '/games/toast-busters/v9/game.js'
-editor: '/playground/invaders/v8/game.js'
+wasm: '/games/toast-busters/v10/game.js'
+editor: '/playground/invaders/v9/game.js'
 screenshots: ['/images/toast-busters-2026-10.png']
 capsule: '/images/capsules/ai_toast_busters_capsule_256x256.png'
 namePlate: '/images/capsules/ai_toast_busters_name_256x64.png'
