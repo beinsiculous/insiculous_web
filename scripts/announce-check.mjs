@@ -14,9 +14,8 @@
 //
 // Technical note on desktop face navigation:
 // The <nav> landmarks in the face header live inside a closed <details class="menu"> that is
-// made visible on desktop viewports by `.site-nav .menu::details-content { content-visibility: visible }`
-// (faces.css:118, Chromium's pseudo-element). If a future Playwright bump fails face landmarks,
-// verify details-content pseudo-element support first.
+// flattened above the face's fold. The main sweep uses a wide viewport to audit those landmarks.
+// The opened-element scenarios also check links inside the folded menu.
 //
 // The heading rules cover every page in dist/, including devlog posts: a post that opens
 // with `###` (h3) directly under the page's `h1` will fail this gate by design.
@@ -32,6 +31,7 @@ import { distRoutes, serveDist } from "./lib/serve-dist.mjs";
 import {
   addPopulatedStateInitScript,
   OPENED_ELEMENT_ROUTES,
+  WIDE_FACE_VIEWPORT,
 } from "./lib/a11y-scenarios.mjs";
 import {
   announceFindings,
@@ -101,7 +101,7 @@ const browser = await chromium.launch();
 
 try {
   // 1. Main sweep across routes
-  const mainContext = await browser.newContext();
+  const mainContext = await browser.newContext({ viewport: WIDE_FACE_VIEWPORT });
   const mainPage = await mainContext.newPage();
   await addPopulatedStateInitScript(mainPage);
 

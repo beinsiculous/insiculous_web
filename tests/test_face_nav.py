@@ -4,14 +4,8 @@ This file holds the sprint *Focus in the Bar*’s pins: the fold boundary, the c
 `faceNav()` — each stone’s path to its category key, and the labels against `data/categories.json` —
 and the `focusCategoryKeys` keep reader against the keep fixtures. FaceNav’s own pins are here.
 
-The fold in src/styles/faces.css between the flat bar and the ☰ menu must have no overlap and no gap
-at 40rem. The layout gate’s shots run at 390px, 641px and 1440px, never at 640px, so a boundary where
-both queries match — or neither does — is invisible to every gate; #25 measured a 495px header at
-exactly 640px behind a green pipeline. Range syntax (`width >= 40rem` / `width < 40rem`) is the one
-form that is an exact complement at every width, fractional ones included, so the pin is that each
-fold is written that way and the legacy pair is gone. The studio twin in src/layouts/BaseLayout.astro
-folds at 66rem the same way and is pinned here too — that is the layout the double-match was first
-measured on. Comments are stripped before asserting: both files narrate the old pair in their prose.
+The face uses paired container ranges to follow the root font size set by Aa. The studio uses
+paired media ranges. Both pairs must match exactly once at every width, including fractional widths.
 """
 import json
 import re
@@ -60,8 +54,11 @@ class FoldBoundaryTests(unittest.TestCase):
         self.assertNotIn(f"(min-width: {rem}rem)", code, path.name)
         self.assertNotIn(f"(max-width: {rem}rem)", code, path.name)
 
-    def test_the_face_folds_at_40rem_with_range_syntax(self):
-        self.assert_folds_with_range_syntax(FACES_CSS, 40)
+    def test_the_face_folds_at_120rem_with_container_ranges(self):
+        code = without_comments(FACES_CSS.read_text(encoding="utf-8"))
+        self.assertIn("container: face-layout / inline-size", code)
+        self.assertIn("@container face-layout (width >= 120rem)", code)
+        self.assertIn("@container face-layout (width < 120rem)", code)
 
     def test_the_studio_folds_at_66rem_with_range_syntax(self):
         self.assert_folds_with_range_syntax(BASE_LAYOUT, 66)
