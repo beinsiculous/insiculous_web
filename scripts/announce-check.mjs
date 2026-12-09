@@ -122,7 +122,7 @@ try {
       continue;
     }
 
-    const scenarioContext = await browser.newContext(viewport ? { viewport } : {});
+    const scenarioContext = await browser.newContext({ viewport: viewport ?? WIDE_FACE_VIEWPORT });
     await scenarioContext.addInitScript((records) => {
       for (const [key, value] of Object.entries(records)) {
         localStorage.setItem(key, value);
