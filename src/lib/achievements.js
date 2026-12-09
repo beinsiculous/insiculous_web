@@ -242,6 +242,7 @@ export function renderAchievementsBoard(
       ? `${heading} — ${unlockedGroupCount} of ${rows.length} unlocked`
       : `${heading} — ${unlockedGroupCount} unlocked`;
     const list = document.createElement("ul");
+    list.className = "achievement-list";
     for (const row of rows) {
       const item = document.createElement("li");
       const parts = [row.title];

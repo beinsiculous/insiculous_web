@@ -298,8 +298,10 @@ Gates that keep it true (a regression blocks the deploy, like a broken build):
   step, and Escape handling on disclosures and modal dialogs. Focus-ring contrast stays a visual check.
 - `scripts/screenshot-pages.mjs` (`npm run verify` as `LARGE_TEXT=1 npm run shots`, and CI between
   the keyboard audit and Deploy): serves `dist/` itself, proves every page answers 200 and
-  none scrolls sideways — desktop, phone, 641px, and the two extra passes under `LARGE_TEXT=1`:
-  125% text on a phone, and 320 CSS px reflow (WCAG 1.4.10).
+  none scrolls sideways — desktop, phone, 641px, and the extra passes under `LARGE_TEXT=1`:
+  125% text on a phone, root-font 200% on 320px and 390px Studio viewports, 320 CSS px reflow
+  (WCAG 1.4.10), and 200% zoom on a 160px Studio viewport. The opened Studio menu and Aa panel
+  are bounded at both extreme settings as well as measured for overflow.
 
 axe finds about half of real-world issues. For changes to layouts or interactive
 components, also do the manual pass: visual check of focus-ring contrast against new

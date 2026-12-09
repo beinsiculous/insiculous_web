@@ -52,17 +52,22 @@ const { game, achievementCount } = Astro.props;
 
   .plate {
     width: 256px;
-    height: 64px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 1;
     margin-bottom: 0.5rem;
   }
 
   .art {
     width: 256px;
-    height: 256px;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1;
   }
 
   .progress {
     width: 256px;
+    max-width: 100%;
     margin: 0.5rem 0 0;
     font-family: var(--font-mono);
     font-size: 0.85rem;

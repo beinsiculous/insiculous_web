@@ -4,7 +4,7 @@
 
 ## Checks
 
-- [ ] `npm run verify` passes (type-check + build + postbuild + axe accessibility audit + announce audit + keyboard audit + the layout gate: every page answers 200, none scrolls sideways, 125% text and reflow included)
+- [ ] `npm run verify` passes (type-check + build + postbuild + axe accessibility audit + announce audit + keyboard audit + the layout gate: every page answers 200, none scrolls sideways, 125%/200% text, reflow and 200% Studio zoom included)
 
 <!-- If you touched a layout, a component, styles, or anything interactive, also: -->
 - [ ] Keyboard walkthrough: `npm run verify`'s keyboard gate is green on every page (Tab reaches every control in DOM order, `:focus-visible` matches at every step, Escape closes disclosures and dialogs); focus-ring contrast against new backgrounds is still a look
