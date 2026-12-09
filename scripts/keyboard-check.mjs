@@ -42,9 +42,15 @@ if (only && filteredRoutes.length === 0) {
   process.exit(1);
 }
 
-async function collectExpectedFocusables(page, isModal) {
+const MIDI_EVIL_ROUTE = "/midi-evil/play/";
+// These stops hand focus to the canvas inside the same focus event.
+const MIDI_EVIL_FOCUS_REDIRECTS = ["midi-evil-enter-first", "midi-evil-enter-last"];
+const MIDI_EVIL_LEAVE = "midi-evil-leave";
+const MIDI_EVIL_NOTES = "midi-evil-notes-toggle";
+
+async function collectExpectedFocusables(page, isModal, focusRedirects = []) {
   return page.evaluate(
-    ({ selector, modalOnly }) => {
+    ({ selector, modalOnly, redirects }) => {
       for (const tagged of document.querySelectorAll("[data-keyboard-step-index]")) {
         delete tagged.dataset.keyboardStepIndex;
       }
@@ -86,7 +92,7 @@ async function collectExpectedFocusables(page, isModal) {
       }
 
       for (const element of root.querySelectorAll(selector)) {
-        if (element.getAttribute("tabindex") === "-1") {
+        if (element.getAttribute("tabindex") === "-1" || redirects.includes(element.id)) {
           continue;
         }
         if (element.tagName === "SUMMARY") {
@@ -108,11 +114,32 @@ async function collectExpectedFocusables(page, isModal) {
 
       return expected;
     },
-    { selector: FOCUSABLE_SELECTOR, modalOnly: isModal }
+    { selector: FOCUSABLE_SELECTOR, modalOnly: isModal, redirects: focusRedirects }
   );
 }
 
-async function walkPageByTab(page, expectedCount, isModal) {
+async function walkMidiEvilFocus(page, key, canvasId) {
+  for (let stop = 0; stop < 120; stop += 1) {
+    await page.keyboard.press(key);
+    const { id, focusVisible } = await page.evaluate(async () => {
+      // The toolkit applies the key and moves focus on its animation frame.
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      return { id: document.activeElement?.id, focusVisible: document.activeElement?.matches(":focus-visible") };
+    });
+    if (id !== canvasId && id !== "midi-evil-text-entry") {
+      if (stop === 0 && key === "Shift+Tab") {
+        throw new Error("Shift+Tab from Leave the editor did not enter MIDI Evil");
+      }
+      return id;
+    }
+    if (!focusVisible) {
+      throw new Error(`MIDI Evil focused #${id} without matching :focus-visible`);
+    }
+  }
+  throw new Error(`${key} did not leave the MIDI Evil editor within 120 stops`);
+}
+
+async function walkPageByTab(page, expectedCount, isModal, editorCanvasId) {
   if (!isModal) {
     await page.evaluate(() => {
       if (document.activeElement instanceof HTMLElement) {
@@ -126,7 +153,14 @@ async function walkPageByTab(page, expectedCount, isModal) {
   const maxSteps = expectedCount + 6;
 
   for (let step = 0; step < maxSteps; step += 1) {
-    await page.keyboard.press("Tab");
+    if (editorCanvasId && visited.at(-1)?.id === editorCanvasId) {
+      const exit = await walkMidiEvilFocus(page, "Tab", editorCanvasId);
+      if (exit !== MIDI_EVIL_LEAVE) {
+        throw new Error(`Tab left MIDI Evil at #${exit}, expected #${MIDI_EVIL_LEAVE}`);
+      }
+    } else {
+      await page.keyboard.press("Tab");
+    }
     const activeInfo = await page.evaluate(() => {
       const activeElement = document.activeElement;
       if (!activeElement || activeElement === document.body || activeElement === document.documentElement) {
@@ -185,9 +219,23 @@ try {
     }
 
     await mainPage.goto(`http://localhost:${port}${route}`, { waitUntil: "networkidle" });
-    const expected = await collectExpectedFocusables(mainPage, false);
-    const visited = await walkPageByTab(mainPage, expected.length, false);
+    const isMidiEvil = route === MIDI_EVIL_ROUTE;
+    let editorCanvasId;
+    if (isMidiEvil) {
+      const canvas = mainPage.locator(".midi-evil-shell canvas[data-start='started']");
+      await canvas.waitFor({ state: "attached", timeout: 90_000 });
+      editorCanvasId = await canvas.getAttribute("id");
+    }
+    const expected = await collectExpectedFocusables(mainPage, false, isMidiEvil ? MIDI_EVIL_FOCUS_REDIRECTS : []);
+    const visited = await walkPageByTab(mainPage, expected.length, false, editorCanvasId);
     const findings = keyboardWalkFindings({ expected, visited, isModal: false });
+    if (isMidiEvil) {
+      await mainPage.locator(`#${MIDI_EVIL_LEAVE}`).focus();
+      const exit = await walkMidiEvilFocus(mainPage, "Shift+Tab", editorCanvasId);
+      if (exit !== MIDI_EVIL_NOTES) {
+        findings.push(`Shift+Tab left MIDI Evil at #${exit}, expected #${MIDI_EVIL_NOTES}`);
+      }
+    }
 
     analyzedPages += 1;
     for (const finding of findings) {
