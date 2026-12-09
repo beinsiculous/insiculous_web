@@ -89,6 +89,11 @@ jobs:
       - name: Announce audit
         run: npm run announce
 
+      # Same gate as local `npm run verify`: Playwright Tab walkthrough across every page and
+      # opened-element scenario — DOM order, :focus-visible at every step, and Escape handling.
+      - name: Keyboard walkthrough audit
+        run: npm run keyboard
+
       # Same gate as local `npm run verify`: every page served from dist/ (the script serves it
       # itself) answers 200 and scrolls nowhere sideways — desktop, phone, 641px, and the two extra
       # passes under LARGE_TEXT=1: 125% text on a phone, and 320 CSS px reflow. Reuses the chromium

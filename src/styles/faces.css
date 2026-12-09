@@ -30,6 +30,8 @@ body { margin: 0; font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; 
    here because the face paints a fixed, full-viewport photograph behind the panels. The line above stays as the
    fallback for anything without dvh. */
 body { min-height: 100dvh; }
+
+body { container: face-layout / inline-size; }
 h1, h2 { font-weight: 600; margin: 0 0 0.5rem; }
 h1 { font-size: 1.5rem; }
 h2 { font-size: 1.1rem; }
@@ -83,7 +85,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.8; }
 
 /* ---------- the ☰ menu ---------- */
 /* Twin of the studio's disclosure in src/layouts/BaseLayout.astro: same native <details>, same ☰, same
-   full-width panel under the bar, same 40rem breakpoint. The rules are written twice because the two
+   full-width panel under the bar. The rules are written twice because the two
    live in different token vocabularies — this file's --panel/--ink/--line against global.css's
    --surface/--text/--border — which is the same reason app-widgets.css exists. Change one, look at the
    other. Every selector below is scoped to `.menu`, never bare `summary`: the Aa control is a <details>
@@ -105,16 +107,16 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.8; }
    ::details-content box, so both are overridden. There is deliberately no `order` here: the folded set
    must be contiguous in the markup, and an earlier version restored the old bar with `order` instead,
    which desynced the tab sequence from the visual one (WCAG 2.4.3) in a way axe does not check.
-   The complementary ranges match exactly once at every width, including fractional widths.
-   If neither query is understood, the native disclosure still exposes the links. */
-@media (width >= 40rem) {
+   The 120rem fold covers the widest stone labels and a profile at the select's 20rem cap.
+   A container query follows the Aa control's root font size, which a media query cannot.
+   If container queries are unavailable, the native disclosure still exposes the links. */
+@container face-layout (width >= 120rem) {
   .menu > summary { display: none; }
   .site-nav .menu, .site-nav .menu-panel { display: contents; }
   .site-nav .menu::details-content { content-visibility: visible; display: contents; }
 
   /* A full-width strip under the bar, positioned against the sticky .site-nav like .menu-panel — never
-     anchored to the summary, so it cannot run past the viewport at 641px with four focus pills ahead
-     of it. No white-space: nowrap, for the same reason (the Aa panel has it and must not be copied). */
+     anchored to the summary, so it cannot run past the viewport when focus pills precede it. No white-space: nowrap, for the same reason (the Aa panel has it and must not be copied). */
   .nav-peripheral-panel {
     position: absolute; left: 0; right: 0; top: 100%;
     display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.5rem 1.25rem;
@@ -123,10 +125,10 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.8; }
   }
 }
 
-/* Phone: the ☰ is the only control besides the brand and Aa, and everything else drops as a full-width
+/* Folded: the ☰ is the only control besides the brand and Aa, and everything else drops as a full-width
    panel under the bar. .site-nav is sticky, so it is the containing block the panel resolves against —
    the panel spans the viewport rather than the brand's box. */
-@media (width < 40rem) {
+@container face-layout (width < 120rem) {
   .site-nav { flex-wrap: nowrap; gap: 0.5rem; }
   .site-nav .brand { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .menu > summary {

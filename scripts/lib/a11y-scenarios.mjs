@@ -7,6 +7,8 @@
 
 import { readFileSync } from "node:fs";
 
+export const WIDE_FACE_VIEWPORT = { width: 1920, height: 900 };
+
 export const SEEDED_PROFILE = {
   schemaVersion: 3,
   theme: "fort-knight",
@@ -295,8 +297,13 @@ export const OPENED_ELEMENT_ROUTES = [
   },
   {
     route: "/fortknight/fixknitt/",
-    seed: { "beinsiculous.keep": sampleKeepSeed },
-    label: "peripheral",
+    seed: {
+      "beinsiculous.keep": sampleKeepSeed,
+      "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE),
+    },
+    label: "peripheral with a saved profile at the wide fold",
+    viewport: WIDE_FACE_VIEWPORT,
+    shots: true,
     waitFor: "details.nav-peripheral[open]",
     open: () => {
       const promoted = Array.from(document.querySelectorAll(".nav-links > a[data-category]"));
@@ -319,6 +326,7 @@ export const OPENED_ELEMENT_ROUTES = [
     route: "/fortknight/fixknitt/",
     seed: {},
     label: "peripheral",
+    viewport: WIDE_FACE_VIEWPORT,
     waitFor: "details.nav-peripheral[open]",
     open: () => {
       const promoted = Array.from(document.querySelectorAll(".nav-links > a[data-category]"));
@@ -440,6 +448,7 @@ export const OPENED_ELEMENT_ROUTES = [
     route: "/fortknight/fixknitt/",
     seed: { "beinsiculous.keep": everyStoneKeepSeed },
     label: "peripheral, every stone a focus",
+    viewport: WIDE_FACE_VIEWPORT,
     waitFor: ".nav-links > a[data-category]",
     open: () => {
       const promoted = Array.from(document.querySelectorAll(".nav-links > a[data-category]"));
