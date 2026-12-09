@@ -70,7 +70,7 @@ The edit loop is now just: change `data/` → `npm run validate` → tests. Noth
 nothing to commit alongside.
 Every push to `main` (production) or `dev` (staging) deploys (`.github/workflows/deploy.yml`):
 validate → tests → `astro check` → build → axe-core over every page → the announce gate
-(`npm run announce`) → the layout gate (`LARGE_TEXT=1 npm run shots`) → `wrangler deploy` → a request to the live domain.
+(`npm run announce`) → the keyboard gate (`npm run keyboard`) → the layout gate (`LARGE_TEXT=1 npm run shots`) → `wrangler deploy` → a request to the live domain.
 
 ## Coding conventions (apply to Python, JavaScript, and JSON field names)
 - **Human-readable names, no abbreviations.** `estimatedStartTime`, not `estStart`; `dayKey`, not `dk`; `durationMinutes`, not `dur`. Loop variables included (`activity`, not `a`).
@@ -123,13 +123,15 @@ gates a word glued to an inline tag and a straight apostrophe — Astro drops th
 word and an inline tag on the next source line, so keep the tag on the word’s line),
 `scripts/a11y-check.mjs` (axe-core over
 **every** built page, WCAG 2.2 AA), `scripts/announce-check.mjs` (the browser’s accessibility tree
-over every route and scenario: landmarks, heading levels, named controls and regions), and
+over every route and scenario: landmarks, heading levels, named controls and regions),
+`scripts/keyboard-check.mjs` (Playwright Tab walkthrough over every route and scenario: DOM order,
+`:focus-visible`, and Escape handling),
 `scripts/screenshot-pages.mjs` (every page answers 200 and none scrolls sideways — desktop, phone,
 641px, and the two extra passes under `LARGE_TEXT=1`: 125% text on a phone, and 320 CSS px reflow), and
 `scripts/boot-check.mjs` (headless Chromium with SwiftShader WebGPU verifies `/playground/` fires `playground-ready`, responds on the bridge, mirrors revisioned errors into their live region and copies the last nonempty status through the DOM button without losing focus).
 The target they hold is WCAG 2.2 AA with no separate "blind mode" — one properly semantic
 codebase. After changing a layout or an interactive component, also do the manual pass the PR template
-lists (keyboard-only, one screen-reader run on new interactions, 200% text size look on a phone).
+lists (focus-ring contrast look, one screen-reader run on new interactions, 200% text size look on a phone).
 
 **The keep-fed pages are live; the creation chain is gone from `main`.** `main` is production and
 only receives merges — `dev` integrates, and a `dev → main` pull request is the deploy. Commit on

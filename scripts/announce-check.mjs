@@ -25,10 +25,9 @@
 //   npm run build, then `npm run announce`
 //   ANNOUNCE_ONLY=games node scripts/announce-check.mjs   (substring filter, for iterating)
 
-import { readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { resolve } from "node:path";
 import { chromium } from "playwright";
-import { distRoutes, serveDist } from "./lib/serve-dist.mjs";
+import { distRoutes, isRedirectStub, serveDist } from "./lib/serve-dist.mjs";
 import {
   addPopulatedStateInitScript,
   OPENED_ELEMENT_ROUTES,
@@ -70,19 +69,6 @@ const SENTINELS = {
     "Your fortnight",
   ],
 };
-
-function isRedirectStub(distDir, route) {
-  const relativePath = route.endsWith(".html")
-    ? route.replace(/^\//, "")
-    : join(route.replace(/^\//, ""), "index.html");
-  const fullPath = join(distDir, relativePath);
-  try {
-    const html = readFileSync(fullPath, "utf8");
-    return html.includes('http-equiv="refresh"');
-  } catch {
-    return false;
-  }
-}
 
 const allRoutes = distRoutes(DIST);
 const only = process.env.ANNOUNCE_ONLY;
