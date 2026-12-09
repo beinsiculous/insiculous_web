@@ -92,6 +92,7 @@ h4 {
   line-height: 1.2;
   letter-spacing: -0.02em;
   margin: 0 0 0.6em;
+  overflow-wrap: anywhere;
 }
 
 h1 {
@@ -173,6 +174,8 @@ td a {
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+  inset-inline-start: 0;
+  white-space: nowrap;
 }
 
 /* ---------- the profile switcher, in the studio's chrome (src/components/ProfileSwitcher.astro) ---------- */
@@ -424,6 +427,10 @@ hr {
 /* Here rather than in a page's <style> because the board's DOM is built in script, where a scoped
    selector cannot reach it, and three studio pages draw one: /profile/, /games/ and a game's play
    page. A locked row also says "Locked" in its text, so the dimming is never the only signal. */
+.achievement-list li {
+  overflow-wrap: anywhere;
+}
+
 .achievement-locked {
   color: var(--text-dim);
 }

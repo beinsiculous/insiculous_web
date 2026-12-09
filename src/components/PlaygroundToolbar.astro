@@ -311,6 +311,10 @@ const { editorGames = [], projectControls = true, windowed = false } = Astro.pro
     font-size: 0.8rem;
     cursor: pointer;
     flex-shrink: 0;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
   }
 
   .btn-toolbar:hover:not(:disabled) {
