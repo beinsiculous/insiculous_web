@@ -8,6 +8,7 @@ from helpers import REPOSITORY_ROOT, STDIN_PRELUDE, run_node
 BACKUP_MODULE = (REPOSITORY_ROOT / "src" / "lib" / "games-backup.js").as_uri()
 ACHIEVEMENTS_MODULE = (REPOSITORY_ROOT / "src" / "lib" / "games-achievements.js").as_uri()
 SCORES_MODULE = (REPOSITORY_ROOT / "src" / "lib" / "games-scores.js").as_uri()
+BUNDLE_ROUTES_MODULE = (REPOSITORY_ROOT / "scripts" / "lib" / "game-bundle-boot.mjs").as_uri()
 FIXTURES = REPOSITORY_ROOT / "tests" / "fixtures" / "game-progress-v1"
 
 STORAGE_STUB = """
@@ -97,11 +98,17 @@ class ServedBundleContractTests(unittest.TestCase):
         expected = {
             "tong/v10": "03fa5d5dedeaeb4215bfa477e23570e6419f81d4dad3dea9bb026c4cc5e46ada",
             "food-pyramid/v9": "e813ebd177cf23ef38bc9f861fe22f7afe38c1dc3493010ca0f217269006a807",
-            "toast-busters/v9": "61f5e31f29e67f71ce6dacbccdf49d6ce58a22bb53412834bbe66ea7487de88b",
+            "toast-busters/v10": "76b4037f251017730700575b0952523dcc82f245397307bbada01959469da059",
             "bratdog/v9": "e9a29d4d17285e8ec149adfee167eebb097d34fbba570fae6e1f490702cc1458",
             "meatieroids/v9": "6a6a566bc18c5f20913f94853f52c9bad1febd75373743fd8696b453e83c771b",
             "chicken-coop/v8": "bac60047054be7690cbb7f69926645cb51de4626251b9733ad9e821e0b03c8f7",
         }
+        script = (
+            f'import {{ gameBundleRoutes }} from {json.dumps(BUNDLE_ROUTES_MODULE)};'
+            + 'const served = gameBundleRoutes().filter(({ directory }) => directory.startsWith("games/"));'
+            + 'process.stdout.write(JSON.stringify(served.map(({ directory }) => directory.slice("games/".length))));'
+        )
+        self.assertEqual(set(run_node(script, None)), set(expected))
         for bundle, digest in expected.items():
             with self.subTest(bundle=bundle):
                 contents = (REPOSITORY_ROOT / "public" / "games" / bundle / "game_bg.wasm").read_bytes()

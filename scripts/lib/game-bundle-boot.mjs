@@ -9,7 +9,7 @@ const CONTENT_GAMES = resolve(import.meta.dirname, '../../src/content/games');
 const BOOT_TIMEOUT_MILLISECONDS = 60_000;
 const RESPONSE_TIMEOUT_MILLISECONDS = 15_000;
 
-function gameBundleRoutes() {
+export function gameBundleRoutes() {
   const bundles = [];
   for (const file of globSync('**/*.md', { cwd: CONTENT_GAMES }).sort()) {
     const { frontmatter } = parseFrontmatter(readFileSync(join(CONTENT_GAMES, file), 'utf8'));
