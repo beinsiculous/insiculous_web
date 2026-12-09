@@ -1,0 +1,368 @@
+// Keyboard walkthrough gate: serve dist/ locally, walk every page and opened-element
+// scenario by Tab in Chromium, and assert keyboard accessibility invariants:
+// 1. DOM order: Tab visits every visible focusable element in exact DOM order.
+// 2. Focus visibility: activeElement.matches(":focus-visible") is true at every Tab stop.
+// 3. Escape handling: Escape closes open disclosures (returning focus to summary) and modal dialogs.
+//
+// Focus-ring contrast against custom backgrounds cannot be verified mechanically here and stays
+// a human visual check.
+//
+// Usage:
+//   npm run build, then `npm run keyboard`
+//   KEYBOARD_ONLY=games node scripts/keyboard-check.mjs   (substring filter, for iterating)
+
+import { existsSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { chromium } from "playwright";
+import { distRoutes, isRedirectStub, serveDist } from "./lib/serve-dist.mjs";
+import {
+  addPopulatedStateInitScript,
+  OPENED_ELEMENT_ROUTES,
+} from "./lib/a11y-scenarios.mjs";
+import {
+  escapeDialogFindings,
+  escapeDisclosureFindings,
+  FOCUSABLE_SELECTOR,
+  keyboardWalkFindings,
+} from "./lib/keyboard-walk.mjs";
+
+const DIST = resolve(import.meta.dirname, "..", "dist");
+
+if (!existsSync(join(DIST, "index.html"))) {
+  console.error("dist/ is not built — run `npm run build` first.");
+  process.exit(1);
+}
+
+const allRoutes = distRoutes(DIST);
+const only = process.env.KEYBOARD_ONLY;
+const filteredRoutes = only ? allRoutes.filter((route) => route.includes(only)) : allRoutes;
+
+if (only && filteredRoutes.length === 0) {
+  console.error(`KEYBOARD_ONLY='${only}' matched no route. Routes:\n  ${allRoutes.join("\n  ")}`);
+  process.exit(1);
+}
+
+const MIDI_EVIL_ROUTE = "/midi-evil/play/";
+// These stops hand focus to the canvas inside the same focus event.
+const MIDI_EVIL_FOCUS_REDIRECTS = ["midi-evil-enter-first", "midi-evil-enter-last"];
+const MIDI_EVIL_LEAVE = "midi-evil-leave";
+const MIDI_EVIL_NOTES = "midi-evil-notes-toggle";
+
+async function collectExpectedFocusables(page, isModal, focusRedirects = []) {
+  return page.evaluate(
+    ({ selector, modalOnly, redirects }) => {
+      for (const tagged of document.querySelectorAll("[data-keyboard-step-index]")) {
+        delete tagged.dataset.keyboardStepIndex;
+      }
+
+      const root = modalOnly ? document.querySelector("dialog[open]") : document;
+      if (!root) {
+        return [];
+      }
+
+      const describeElement = (element, index) => ({
+        index,
+        tag: element.tagName.toLowerCase(),
+        id: element.id || "",
+        label: (element.getAttribute("aria-label") || element.textContent || "")
+          .trim()
+          .replace(/\s+/g, " ")
+          .slice(0, 48),
+      });
+
+      const isScrollableContainer = (element) => {
+        if (element.getAttribute("tabindex") === "-1") {
+          return false;
+        }
+        const style = getComputedStyle(element);
+        const verticalScroll =
+          (style.overflowY === "auto" || style.overflowY === "scroll") &&
+          element.scrollHeight > element.clientHeight;
+        const horizontalScroll =
+          (style.overflowX === "auto" || style.overflowX === "scroll") &&
+          element.scrollWidth > element.clientWidth;
+        return verticalScroll || horizontalScroll;
+      };
+
+      const expected = [];
+      if (modalOnly && root instanceof HTMLElement && isScrollableContainer(root)) {
+        const index = expected.length;
+        root.dataset.keyboardStepIndex = String(index);
+        expected.push(describeElement(root, index));
+      }
+
+      for (const element of root.querySelectorAll(selector)) {
+        if (element.getAttribute("tabindex") === "-1" || redirects.includes(element.id)) {
+          continue;
+        }
+        if (element.tagName === "SUMMARY") {
+          const parent = element.parentElement;
+          if (!parent || parent.tagName !== "DETAILS" || parent.querySelector(":scope > summary") !== element) {
+            continue;
+          }
+        }
+        if (!element.checkVisibility({ visibilityProperty: true, contentVisibilityAuto: true })) {
+          continue;
+        }
+        if (element.closest("[inert]")) {
+          continue;
+        }
+        const index = expected.length;
+        element.dataset.keyboardStepIndex = String(index);
+        expected.push(describeElement(element, index));
+      }
+
+      return expected;
+    },
+    { selector: FOCUSABLE_SELECTOR, modalOnly: isModal, redirects: focusRedirects }
+  );
+}
+
+async function walkMidiEvilFocus(page, key, canvasId) {
+  for (let stop = 0; stop < 120; stop += 1) {
+    await page.keyboard.press(key);
+    const { id, focusVisible } = await page.evaluate(async () => {
+      // The toolkit applies the key and moves focus on its animation frame.
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      return { id: document.activeElement?.id, focusVisible: document.activeElement?.matches(":focus-visible") };
+    });
+    if (id !== canvasId && id !== "midi-evil-text-entry") {
+      if (stop === 0 && key === "Shift+Tab") {
+        throw new Error("Shift+Tab from Leave the editor did not enter MIDI Evil");
+      }
+      return id;
+    }
+    if (!focusVisible) {
+      throw new Error(`MIDI Evil focused #${id} without matching :focus-visible`);
+    }
+  }
+  throw new Error(`${key} did not leave the MIDI Evil editor within 120 stops`);
+}
+
+async function walkPageByTab(page, expectedCount, isModal, editorCanvasId) {
+  if (!isModal) {
+    await page.evaluate(() => {
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
+    });
+  }
+
+  const visited = [];
+  const seenIndices = new Set();
+  const maxSteps = expectedCount + 6;
+
+  for (let step = 0; step < maxSteps; step += 1) {
+    if (editorCanvasId && visited.at(-1)?.id === editorCanvasId) {
+      const exit = await walkMidiEvilFocus(page, "Tab", editorCanvasId);
+      if (exit !== MIDI_EVIL_LEAVE) {
+        throw new Error(`Tab left MIDI Evil at #${exit}, expected #${MIDI_EVIL_LEAVE}`);
+      }
+    } else {
+      await page.keyboard.press("Tab");
+    }
+    const activeInfo = await page.evaluate(() => {
+      const activeElement = document.activeElement;
+      if (!activeElement || activeElement === document.body || activeElement === document.documentElement) {
+        return null;
+      }
+      const rawIndex = activeElement.dataset?.keyboardStepIndex;
+      return {
+        index: rawIndex !== undefined ? Number(rawIndex) : -1,
+        tag: activeElement.tagName.toLowerCase(),
+        id: activeElement.id || "",
+        label: (activeElement.getAttribute("aria-label") || activeElement.textContent || "")
+          .trim()
+          .replace(/\s+/g, " ")
+          .slice(0, 48),
+        focusVisible: activeElement.matches(":focus-visible"),
+      };
+    });
+
+    if (!activeInfo) {
+      if (isModal) {
+        continue;
+      }
+      break;
+    }
+
+    if (activeInfo.index !== -1 && seenIndices.has(activeInfo.index)) {
+      break;
+    }
+    if (activeInfo.index !== -1) {
+      seenIndices.add(activeInfo.index);
+    }
+    visited.push(activeInfo);
+  }
+
+  return visited;
+}
+
+const { server, port } = await serveDist(DIST);
+const failures = [];
+let analyzedPages = 0;
+const browser = await chromium.launch();
+
+try {
+  // 1. Main sweep across built routes
+  const mainContext = await browser.newContext();
+  await addPopulatedStateInitScript(mainContext);
+  await mainContext.addInitScript(() => {
+    localStorage.setItem("beinsiculous.achievements.profile-prompt", "dismissed");
+  });
+  const mainPage = await mainContext.newPage();
+
+  for (const route of filteredRoutes) {
+    if (isRedirectStub(DIST, route)) {
+      console.log(`skip ${route} (redirect stub)`);
+      continue;
+    }
+
+    await mainPage.goto(`http://localhost:${port}${route}`, { waitUntil: "networkidle" });
+    const isMidiEvil = route === MIDI_EVIL_ROUTE;
+    let editorCanvasId;
+    if (isMidiEvil) {
+      const canvas = mainPage.locator(".midi-evil-shell canvas[data-start='started']");
+      await canvas.waitFor({ state: "attached", timeout: 90_000 });
+      editorCanvasId = await canvas.getAttribute("id");
+    }
+    const expected = await collectExpectedFocusables(mainPage, false, isMidiEvil ? MIDI_EVIL_FOCUS_REDIRECTS : []);
+    const visited = await walkPageByTab(mainPage, expected.length, false, editorCanvasId);
+    const findings = keyboardWalkFindings({ expected, visited, isModal: false });
+    if (isMidiEvil) {
+      await mainPage.locator(`#${MIDI_EVIL_LEAVE}`).focus();
+      const exit = await walkMidiEvilFocus(mainPage, "Shift+Tab", editorCanvasId);
+      if (exit !== MIDI_EVIL_NOTES) {
+        findings.push(`Shift+Tab left MIDI Evil at #${exit}, expected #${MIDI_EVIL_NOTES}`);
+      }
+    }
+
+    analyzedPages += 1;
+    for (const finding of findings) {
+      failures.push(`${route}: ${finding}`);
+    }
+  }
+  await mainContext.close();
+
+  // 2. Opened-element scenarios sweep
+  for (const { route, seed, label, viewport, fontScale, open, waitFor } of OPENED_ELEMENT_ROUTES) {
+    if (only && !route.includes(only)) {
+      continue;
+    }
+
+    const scenarioContext = await browser.newContext(viewport ? { viewport } : {});
+    await scenarioContext.addInitScript((records) => {
+      for (const [key, value] of Object.entries(records)) {
+        localStorage.setItem(key, value);
+      }
+      if (!Object.hasOwn(records, "beinsiculous.achievements")) {
+        localStorage.setItem("beinsiculous.achievements.profile-prompt", "dismissed");
+      }
+    }, seed);
+    if (fontScale) {
+      await scenarioContext.addInitScript((scale) => {
+        localStorage.setItem("beinsiculous.a11y", JSON.stringify({ fontScale: scale }));
+      }, fontScale);
+    }
+
+    const scenarioPage = await scenarioContext.newPage();
+    try {
+      await scenarioPage.goto(`http://localhost:${port}${route}`, { waitUntil: "networkidle" });
+      const openResult = await scenarioPage.evaluate(open);
+      if (openResult !== true) {
+        failures.push(`${route} (${label} open): failed to open disclosure — ${openResult}`);
+        continue;
+      }
+      try {
+        await scenarioPage.waitForSelector(waitFor, { timeout: 5000 });
+      } catch {
+        failures.push(`${route} (${label} open): did not reach ${waitFor}`);
+        continue;
+      }
+
+      const isModal = await scenarioPage.evaluate(() => Boolean(document.querySelector("dialog[open]")));
+      const expected = await collectExpectedFocusables(scenarioPage, isModal);
+      const visited = await walkPageByTab(scenarioPage, expected.length, isModal);
+      const findings = keyboardWalkFindings({ expected, visited, isModal });
+
+      if (waitFor.includes("nav-peripheral") || waitFor.includes("a11y-controls")) {
+        const disclosureSelector = waitFor.includes("nav-peripheral")
+          ? "details.nav-peripheral"
+          : "details.a11y-controls";
+        const focusedInside = await scenarioPage.evaluate(
+          ({ selector, narrowViewport }) => {
+            if (narrowViewport) {
+              const menu = document.querySelector("details.menu");
+              if (menu instanceof HTMLDetailsElement) {
+                menu.open = true;
+              }
+            }
+            const disclosure = document.querySelector(selector);
+            if (!(disclosure instanceof HTMLDetailsElement)) {
+              return false;
+            }
+            disclosure.open = true;
+            const innerControl = disclosure.querySelector("a[href], button:not(:disabled)");
+            if (!(innerControl instanceof HTMLElement)) {
+              return false;
+            }
+            innerControl.focus();
+            return disclosure.contains(document.activeElement);
+          },
+          { selector: disclosureSelector, narrowViewport: Boolean(viewport && viewport.width < 640) }
+        );
+
+        if (!focusedInside) {
+          findings.push(`Escape on ${disclosureSelector}: failed to focus control inside disclosure`);
+        } else {
+          await scenarioPage.keyboard.press("Escape");
+          const escapeState = await scenarioPage.evaluate((selector) => {
+            const disclosure = document.querySelector(selector);
+            const summary = disclosure?.querySelector(":scope > summary");
+            const current = document.activeElement;
+            return {
+              stillOpen: disclosure instanceof HTMLDetailsElement ? disclosure.open : false,
+              focusOnSummary: current === summary,
+              activeElement:
+                current && current !== document.body && current !== document.documentElement
+                  ? {
+                      tag: current.tagName.toLowerCase(),
+                      id: current.id || "",
+                      label: (current.getAttribute("aria-label") || current.textContent || "")
+                        .trim()
+                        .replace(/\s+/g, " ")
+                        .slice(0, 48),
+                    }
+                  : null,
+            };
+          }, disclosureSelector);
+          findings.push(...escapeDisclosureFindings({ label: disclosureSelector, ...escapeState }));
+        }
+      } else if (isModal) {
+        await scenarioPage.keyboard.press("Escape");
+        const stillOpen = await scenarioPage.evaluate(() => Boolean(document.querySelector("dialog[open]")));
+        findings.push(...escapeDialogFindings({ label, stillOpen }));
+      }
+
+      analyzedPages += 1;
+      for (const finding of findings) {
+        failures.push(`${route} (${label} open): ${finding}`);
+      }
+    } finally {
+      await scenarioContext.close();
+    }
+  }
+} finally {
+  await browser.close();
+  server.close();
+}
+
+if (failures.length > 0) {
+  console.error(`keyboard-check FAILED — ${failures.length} finding(s) across ${analyzedPages} page(s):\n`);
+  for (const failure of failures) {
+    console.error(`  - ${failure}`);
+  }
+  process.exit(1);
+}
+
+console.log(`keyboard-check: OK — ${analyzedPages} page(s) and scenario(s) verified`);
