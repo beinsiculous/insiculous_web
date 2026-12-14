@@ -125,7 +125,8 @@ word and an inline tag on the next source line, so keep the tag on the word’s 
 **every** built page, WCAG 2.2 AA), `scripts/announce-check.mjs` (the browser’s accessibility tree
 over every route and scenario: landmarks, heading levels, named controls and regions),
 `scripts/keyboard-check.mjs` (Playwright Tab walkthrough over every route and scenario: DOM order,
-`:focus-visible`, and Escape handling),
+`:focus-visible`, Escape handling, and MIDI Evil's canvas keeping one height across its stops with
+each stop's name, role and state in sight, also at 320 CSS px),
 `scripts/screenshot-pages.mjs` (every page answers 200 and none scrolls sideways — desktop, phone,
 641px, and the two extra passes under `LARGE_TEXT=1`: 125% text on a phone, and 320 CSS px reflow), and
 `scripts/boot-check.mjs` (headless Chromium with SwiftShader WebGPU verifies `/playground/` fires `playground-ready`, responds on the bridge, mirrors revisioned errors into their live region and copies the last nonempty status through the DOM button without losing focus).

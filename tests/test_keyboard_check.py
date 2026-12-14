@@ -12,7 +12,7 @@ SERVE_DIST_MODULE = (REPOSITORY_ROOT / "scripts" / "lib" / "serve-dist.mjs").as_
 
 def keyboard_script(body):
     return (
-        f"import {{ keyboardWalkFindings, escapeDisclosureFindings, escapeDialogFindings }} from {json.dumps(KEYBOARD_WALK_MODULE)};"
+        f"import {{ keyboardWalkFindings, escapeDisclosureFindings, escapeDialogFindings, editorHeightFindings, firstSentenceFindings }} from {json.dumps(KEYBOARD_WALK_MODULE)};"
         + STDIN_PRELUDE
         + body
     )
@@ -159,6 +159,66 @@ class EscapeFindingsTests(unittest.TestCase):
     def test_dialog_still_open_reports_failure(self):
         findings = self.check_dialog("help dialog", True)
         self.assertEqual(findings, ["Escape on help dialog: dialog remained open"])
+
+
+class EditorHeightFindingsTests(unittest.TestCase):
+    """The editor's canvas keeps one height while the description under it changes length."""
+
+    def check(self, stops):
+        script = keyboard_script(
+            "process.stdout.write(JSON.stringify(editorHeightFindings(inputs)));"
+        )
+        return run_node(script, stops)
+
+    def stop(self, canvas_height, text_lines, text="Project, button"):
+        return {"canvasHeight": canvas_height, "textLines": text_lines, "text": text}
+
+    def test_one_height_across_one_line_and_two_returns_no_findings(self):
+        stops = [self.stop(410.5, 1), self.stop(410.5, 2, "Song, track 1 of 1"), self.stop(410.5, 1)]
+        self.assertEqual(self.check(stops), [])
+
+    def test_a_canvas_that_shrinks_for_a_longer_description_reports_both_stops(self):
+        stops = [self.stop(410.5, 1), self.stop(384.5, 2, "Song, track 1 of 1")]
+        findings = self.check(stops)
+        self.assertEqual(len(findings), 1)
+        self.assertIn("410.5px", findings[0])
+        self.assertIn("384.5px", findings[0])
+        self.assertIn('"Song, track 1 of 1" (2 lines)', findings[0])
+        self.assertIn('"Project, button" (1 line)', findings[0])
+
+    def test_a_walk_whose_descriptions_never_changed_length_cannot_judge(self):
+        findings = self.check([self.stop(410.5, 1), self.stop(410.5, 1)])
+        self.assertEqual(len(findings), 1)
+        self.assertIn("cannot show the canvas holding its height", findings[0])
+
+    def test_an_empty_walk_reports_failure(self):
+        self.assertEqual(self.check([]), ["the walk measured no stop of the editor"])
+
+
+class FirstSentenceFindingsTests(unittest.TestCase):
+    """Each stop's name, role and state stay inside the lines the current element shows."""
+
+    def check(self, stops):
+        script = keyboard_script(
+            "process.stdout.write(JSON.stringify(firstSentenceFindings(inputs)));"
+        )
+        return run_node(script, stops)
+
+    def stop(self, first_sentence_lines, shown_lines, text="Transport, stopped, tempo 120 beats per minute"):
+        return {"text": text, "firstSentenceLines": first_sentence_lines, "shownLines": shown_lines}
+
+    def test_first_sentences_within_the_shown_lines_return_no_findings(self):
+        self.assertEqual(self.check([self.stop(1, 2), self.stop(2, 2), self.stop(4, 4)]), [])
+
+    def test_a_first_sentence_past_the_shown_lines_reports_its_stop_and_both_counts(self):
+        findings = self.check([self.stop(2, 2, "Project, button"), self.stop(4, 2)])
+        self.assertEqual(len(findings), 1)
+        self.assertIn('"Transport, stopped, tempo 120 beats per minute"', findings[0])
+        self.assertIn("take 4 lines", findings[0])
+        self.assertIn("shows 2", findings[0])
+
+    def test_an_empty_walk_has_nothing_to_report(self):
+        self.assertEqual(self.check([]), [])
 
 
 class RedirectStubTests(unittest.TestCase):

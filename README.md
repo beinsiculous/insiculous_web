@@ -295,7 +295,9 @@ Gates that keep it true (a regression blocks the deploy, like a broken build):
   is still asked for when a new interaction lands.
 - `scripts/keyboard-check.mjs` (`npm run keyboard`, and CI between Announce audit and Layout gate):
   walks every route and scenario by Tab in Chromium, asserting DOM order, `:focus-visible` at every
-  step, and Escape handling on disclosures and modal dialogs. Focus-ring contrast stays a visual check.
+  step, Escape handling on disclosures and modal dialogs, and that MIDI Evil's canvas keeps one
+  height across its stops however long the description under it, with each stop's name, role and
+  state in sight, at the sweep's window and again at 320 CSS px. Focus-ring contrast stays a visual check.
 - `scripts/screenshot-pages.mjs` (`npm run verify` as `LARGE_TEXT=1 npm run shots`, and CI between
   the keyboard audit and Deploy): serves `dist/` itself, proves every page answers 200 and
   none scrolls sideways — desktop, phone, 641px, and the extra passes under `LARGE_TEXT=1`:
