@@ -3,6 +3,10 @@
 // 1. DOM order: Tab visits every visible focusable element in exact DOM order.
 // 2. Focus visibility: activeElement.matches(":focus-visible") is true at every Tab stop.
 // 3. Escape handling: Escape closes open disclosures (returning focus to summary) and modal dialogs.
+// 4. MIDI Evil's canvas keeps one height across every stop of its Shift+Tab walk, whatever the
+//    length of the current element's text under it, so the editor does not jump as focus moves,
+//    and every stop's name, role and state, the text's first sentence, stay in sight: at the
+//    sweep's window and again at a phone's width, where the current element reserves four lines.
 //
 // Focus-ring contrast against custom backgrounds cannot be verified mechanically here and stays
 // a human visual check.
@@ -20,8 +24,10 @@ import {
   OPENED_ELEMENT_ROUTES,
 } from "./lib/a11y-scenarios.mjs";
 import {
+  editorHeightFindings,
   escapeDialogFindings,
   escapeDisclosureFindings,
+  firstSentenceFindings,
   FOCUSABLE_SELECTOR,
   keyboardWalkFindings,
 } from "./lib/keyboard-walk.mjs";
@@ -47,6 +53,8 @@ const MIDI_EVIL_ROUTE = "/midi-evil/play/";
 const MIDI_EVIL_FOCUS_REDIRECTS = ["midi-evil-enter-first", "midi-evil-enter-last"];
 const MIDI_EVIL_LEAVE = "midi-evil-leave";
 const MIDI_EVIL_NOTES = "midi-evil-notes-toggle";
+// The narrowest phone the site is held to, where MIDI Evil's current element reserves four lines.
+const MIDI_EVIL_PHONE = { width: 320, height: 568 };
 
 async function collectExpectedFocusables(page, isModal, focusRedirects = []) {
   return page.evaluate(
@@ -118,14 +126,39 @@ async function collectExpectedFocusables(page, isModal, focusRedirects = []) {
   );
 }
 
-async function walkMidiEvilFocus(page, key, canvasId) {
+// Walks the editor's stops by `key` until the focus leaves it, and returns the id it left to.
+// Each stop inside is measured into `stops` for editorHeightFindings and firstSentenceFindings:
+// the canvas's height; the lines the current element's text takes, and its first sentence (to the
+// first ". ", its name, role and state), each counted by the tops of its line boxes because the
+// element's own height is reserved and says nothing of its text; and the lines the element shows.
+async function walkMidiEvilFocus(page, key, canvasId, stops = []) {
   for (let stop = 0; stop < 120; stop += 1) {
     await page.keyboard.press(key);
-    const { id, focusVisible } = await page.evaluate(async () => {
+    const { id, focusVisible, measured } = await page.evaluate(async (canvasIdentifier) => {
       // The toolkit applies the key and moves focus on its animation frame.
       await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-      return { id: document.activeElement?.id, focusVisible: document.activeElement?.matches(":focus-visible") };
-    });
+      const described = JSON.parse(document.querySelector(".midi-evil-play").dataset.shell);
+      const current = document.getElementById(described.current);
+      const text = current.textContent;
+      const linesTo = (end) => {
+        const range = document.createRange();
+        range.selectNodeContents(current);
+        if (current.firstChild?.nodeType === Node.TEXT_NODE) range.setEnd(current.firstChild, end);
+        return new Set([...range.getClientRects()].map((line) => Math.round(line.top))).size;
+      };
+      const sentenceStop = text.indexOf(". ");
+      return {
+        id: document.activeElement?.id,
+        focusVisible: document.activeElement?.matches(":focus-visible"),
+        measured: {
+          canvasHeight: document.getElementById(canvasIdentifier).getBoundingClientRect().height,
+          textLines: linesTo(text.length),
+          firstSentenceLines: linesTo(sentenceStop < 0 ? text.length : sentenceStop + 1),
+          shownLines: Math.round(current.getBoundingClientRect().height / parseFloat(getComputedStyle(current).lineHeight)),
+          text,
+        },
+      };
+    }, canvasId);
     if (id !== canvasId && id !== "midi-evil-text-entry") {
       if (stop === 0 && key === "Shift+Tab") {
         throw new Error("Shift+Tab from Leave the editor did not enter MIDI Evil");
@@ -135,8 +168,30 @@ async function walkMidiEvilFocus(page, key, canvasId) {
     if (!focusVisible) {
       throw new Error(`MIDI Evil focused #${id} without matching :focus-visible`);
     }
+    stops.push(measured);
   }
   throw new Error(`${key} did not leave the MIDI Evil editor within 120 stops`);
+}
+
+// The id of MIDI Evil's canvas once its start has ended in success.
+async function startedMidiEvilCanvas(page) {
+  const canvas = page.locator(".midi-evil-shell canvas[data-start='started']");
+  await canvas.waitFor({ state: "attached", timeout: 90_000 });
+  return canvas.getAttribute("id");
+}
+
+// From Leave the editor back through every stop of MIDI Evil by Shift+Tab: it leaves to the notes'
+// button, its canvas keeps one height, and every stop's name, role and state are in sight.
+async function midiEvilBackwardFindings(page, canvasId) {
+  const findings = [];
+  await page.locator(`#${MIDI_EVIL_LEAVE}`).focus();
+  const editorStops = [];
+  const exit = await walkMidiEvilFocus(page, "Shift+Tab", canvasId, editorStops);
+  if (exit !== MIDI_EVIL_NOTES) {
+    findings.push(`Shift+Tab left MIDI Evil at #${exit}, expected #${MIDI_EVIL_NOTES}`);
+  }
+  findings.push(...editorHeightFindings(editorStops), ...firstSentenceFindings(editorStops));
+  return findings;
 }
 
 async function walkPageByTab(page, expectedCount, isModal, editorCanvasId) {
@@ -222,19 +277,13 @@ try {
     const isMidiEvil = route === MIDI_EVIL_ROUTE;
     let editorCanvasId;
     if (isMidiEvil) {
-      const canvas = mainPage.locator(".midi-evil-shell canvas[data-start='started']");
-      await canvas.waitFor({ state: "attached", timeout: 90_000 });
-      editorCanvasId = await canvas.getAttribute("id");
+      editorCanvasId = await startedMidiEvilCanvas(mainPage);
     }
     const expected = await collectExpectedFocusables(mainPage, false, isMidiEvil ? MIDI_EVIL_FOCUS_REDIRECTS : []);
     const visited = await walkPageByTab(mainPage, expected.length, false, editorCanvasId);
     const findings = keyboardWalkFindings({ expected, visited, isModal: false });
     if (isMidiEvil) {
-      await mainPage.locator(`#${MIDI_EVIL_LEAVE}`).focus();
-      const exit = await walkMidiEvilFocus(mainPage, "Shift+Tab", editorCanvasId);
-      if (exit !== MIDI_EVIL_NOTES) {
-        findings.push(`Shift+Tab left MIDI Evil at #${exit}, expected #${MIDI_EVIL_NOTES}`);
-      }
+      findings.push(...(await midiEvilBackwardFindings(mainPage, editorCanvasId)));
     }
 
     analyzedPages += 1;
@@ -244,7 +293,28 @@ try {
   }
   await mainContext.close();
 
-  // 2. Opened-element scenarios sweep
+  // 2. MIDI Evil at a phone's width, where its current element reserves four lines: the same walk
+  //    back through the editor, at the narrowest width the site is held to.
+  if (filteredRoutes.includes(MIDI_EVIL_ROUTE)) {
+    const phoneContext = await browser.newContext({ viewport: MIDI_EVIL_PHONE });
+    await phoneContext.addInitScript(() => {
+      localStorage.setItem("beinsiculous.achievements.profile-prompt", "dismissed");
+    });
+    try {
+      const phonePage = await phoneContext.newPage();
+      await phonePage.goto(`http://localhost:${port}${MIDI_EVIL_ROUTE}`, { waitUntil: "networkidle" });
+      const canvasId = await startedMidiEvilCanvas(phonePage);
+      const where = `${MIDI_EVIL_PHONE.width} by ${MIDI_EVIL_PHONE.height}`;
+      for (const finding of await midiEvilBackwardFindings(phonePage, canvasId)) {
+        failures.push(`${MIDI_EVIL_ROUTE} (${where}): ${finding}`);
+      }
+      analyzedPages += 1;
+    } finally {
+      await phoneContext.close();
+    }
+  }
+
+  // 3. Opened-element scenarios sweep
   for (const { route, seed, label, viewport, fontScale, open, waitFor } of OPENED_ELEMENT_ROUTES) {
     if (only && !route.includes(only)) {
       continue;

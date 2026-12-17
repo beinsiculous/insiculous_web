@@ -161,3 +161,12 @@ What that means for the items this file used to number 1–9:
   engine’s songs are composed in, desktop-only today. The browser build is tracked in
   `beinsiculous/midi-evil`; it opens with an accessibility spike and ships only when it is
   keyboard and screen-reader operable — every editing workflow, not just the page around it.
+- **Party Rooms (Phase L).** Queued next (Dec 17 2026; `insiculous/wiki/games/multiplayer.md`):
+  privacy-first, browser-hosted multiplayer rooms with **zero persistent storage and zero
+  accounts**. Stage 1 adds an ephemeral RAM-only Cloudflare Durable Object (`PartyRoom`, WebRTC
+  DataChannel with RAM-only WebSocket fallback for corporate VPNs — `#119`), a **Host Room**
+  panel on playable game pages, and an accessible `/join/` phone/keyboard web controller driven
+  by game-declared `controller` metadata (`#120`), paired with the engine’s remote-input WASM
+  bridge (`insiculous_2d#309`) and proved end-to-end on Tong (`pong#12`). Stage 2 reuses the
+  same versioned room transport for optional host-authoritative remote viewing and per-seat
+  private party screens.

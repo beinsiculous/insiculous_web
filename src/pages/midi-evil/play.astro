@@ -15,7 +15,7 @@
  */
 import AppLayout from '../../layouts/AppLayout.astro';
 
-const bundleFiles = import.meta.glob('/public/midi-evil/v1/shell.{html,json}', {
+const bundleFiles = import.meta.glob('/public/midi-evil/v2/shell.{html,json}', {
   eager: true,
   query: '?raw',
   import: 'default',
@@ -156,9 +156,39 @@ const bundleBase = `/midi-evil/${described.version}/`;
     display: none;
   }
 
+  /* The current element is two lines high, and four where its section is 34em wide or less, in
+     the section's own text, which a narrow window, zoom and a larger text size all reach, and
+     the window is at least 30em tall. That 30em is in the browser's own text size, as every
+     media condition's em is, not in the page's root or the section's. A window both narrow and
+     short, a phone on its side, keeps two lines, as it had before the element was given a height
+     of its own, so that Leave the editor stays in it, though a long name may be clipped there:
+     on MIDI Evil's own page, which never scrolls, four lines with the notes open need 29.5em of
+     window at 320 pixels wide. At any one window and text size its height never changes, so the
+     canvas above it keeps one height as the focus moves. Those lines hold every control's name,
+     role and state, the first sentence of what the element says: the widest measured, the
+     transport's at a long position, needs 29em for two lines and 15em for four. The keys after
+     them, which the Keyboard notes list, may be clipped from sight, and the whole text is still
+     the canvas's description, which assistive technology reads. Its line height is its own, so
+     that 3em is two lines. MIDI Evil's own page holds the same rule, in the same words, for the
+     shell: crates/evil-web/index.html in midi-evil. scripts/keyboard-check.mjs holds this copy. */
+  .midi-evil-shell > section:not([tabindex]) {
+    container-type: inline-size;
+  }
+
   .midi-evil-shell > section:not([tabindex]) > p {
     margin: 0;
-    min-height: 1.5em;
+    padding: 0;
+    line-height: 1.5;
+    height: 3em;
+    overflow: hidden;
+  }
+
+  @media (min-height: 30em) {
+    @container (max-width: 34em) {
+      .midi-evil-shell > section:not([tabindex]) > p {
+        height: 6em;
+      }
+    }
   }
 
   .midi-evil-desktop {

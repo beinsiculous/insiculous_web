@@ -1,8 +1,9 @@
 // Pure rules for the keyboard walkthrough gate (scripts/keyboard-check.mjs).
 //
 // Verifies that Tab visits every focusable element in DOM order with :focus-visible
-// matching at each step, and that Escape closes open disclosures and modal dialogs
-// while restoring focus where expected.
+// matching at each step, that Escape closes open disclosures and modal dialogs
+// while restoring focus where expected, that an editor's canvas keeps one height as
+// the focus moves between its stops, and that each stop's name, role and state stay in sight.
 
 export const FOCUSABLE_SELECTOR =
   "a[href], button:not(:disabled), input:not(:disabled):not([type=hidden]), select:not(:disabled), textarea:not(:disabled), summary, [tabindex]";
@@ -107,4 +108,49 @@ export function escapeDialogFindings({ label, stillOpen }) {
     return [`Escape on ${label}: dialog remained open`];
   }
   return [];
+}
+
+/**
+ * Check that an editor canvas kept one height across a walk of its stops while the description
+ * under it changed length. Each stop is `{ canvasHeight, textLines, text }`: the canvas's height in
+ * pixels, the number of lines the description's text takes, and the text. A walk whose
+ * descriptions all took the same number of lines is reported too: it cannot show the height held.
+ */
+export function editorHeightFindings(stops) {
+  if (stops.length === 0) {
+    return ["the walk measured no stop of the editor"];
+  }
+
+  const findings = [];
+  const describe = (stop) =>
+    `"${stop.text.slice(0, 60)}" (${stop.textLines} line${stop.textLines === 1 ? "" : "s"})`;
+  const lineCounts = new Set(stops.map((stop) => stop.textLines));
+  if (lineCounts.size < 2) {
+    findings.push(
+      `every description took ${stops[0].textLines} line${stops[0].textLines === 1 ? "" : "s"}, so the walk cannot show the canvas holding its height as a description grows`
+    );
+  }
+  const first = stops[0];
+  const moved = stops.find((stop) => stop.canvasHeight !== first.canvasHeight);
+  if (moved) {
+    findings.push(
+      `the canvas was ${first.canvasHeight}px high at ${describe(first)} and ${moved.canvasHeight}px at ${describe(moved)}: the description under it moved it`
+    );
+  }
+  return findings;
+}
+
+/**
+ * Check that every stop's first sentence — its name, role and state, the description's text up to
+ * the first ". " — is wholly in sight: it takes no more lines than the current element shows. Each
+ * stop is `{ text, firstSentenceLines, shownLines }`. One finding per stop whose first sentence is
+ * clipped.
+ */
+export function firstSentenceFindings(stops) {
+  return stops
+    .filter((stop) => stop.firstSentenceLines > stop.shownLines)
+    .map(
+      (stop) =>
+        `"${stop.text.slice(0, 60)}": its name, role and state take ${stop.firstSentenceLines} lines and the current element shows ${stop.shownLines}`
+    );
 }
