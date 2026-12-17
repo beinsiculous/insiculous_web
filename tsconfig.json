@@ -13,6 +13,8 @@
     "scripts",
     "source",
     "tests",
+    // Cloudflare Worker script is plain ES JavaScript validated by Wrangler and Node tests.
+    "worker",
     // FortKnight's pages are plain untyped JavaScript, so `astro check` stays pointed at the studio's
     // own TypeScript rather than reporting thousands of strict-mode errors on code written to a
     // different contract. `astro build` type-checks nothing, so this does not weaken the build.

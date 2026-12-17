@@ -1,4 +1,5 @@
 name = "insiculous-web"
+main = "worker/index.js"
 workers_dev = true
 compatibility_date = "2026-07-29"
 
@@ -10,10 +11,22 @@ routes = [
 ]
 
 # Static-assets Worker: `npx wrangler deploy` uploads dist/ as the site.
-# not_found_handling serves our 404.astro page for unknown routes.
+# Only /api/room/* runs the Worker first; all static pages are served directly from edge assets.
 [assets]
 directory = "./dist"
+binding = "ASSETS"
 not_found_handling = "404-page"
+run_worker_first = ["/api/room/*"]
+
+# Ephemeral RAM-only room coordinator (zero ctx.storage calls; SQLite class required on Free plan).
+[durable_objects]
+bindings = [
+  { name = "PARTY_ROOM", class_name = "PartyRoom" },
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["PartyRoom"]
 
 # --- dev environment -------------------------------------------------------
 # `wrangler deploy --env dev` publishes the same dist/ to a SEPARATE Worker
@@ -33,4 +46,11 @@ routes = [
 
 [env.dev.assets]
 directory = "./dist"
+binding = "ASSETS"
 not_found_handling = "404-page"
+run_worker_first = ["/api/room/*"]
+
+[env.dev.durable_objects]
+bindings = [
+  { name = "PARTY_ROOM", class_name = "PartyRoom" },
+]
