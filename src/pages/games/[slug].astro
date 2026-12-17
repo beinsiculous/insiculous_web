@@ -37,11 +37,13 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
     <GameEmbed
       src={game.data.wasm}
       title={game.data.title}
+      gameSlug={game.id}
       width={game.data.width}
       height={game.data.height}
       coordinateProgress={true}
       screenshot={game.data.screenshots[0]}
       screenshotAlt={game.data.screenshots[0] && `${game.data.title} running in a browser`}
+      controller={game.data.controller}
     />
 
     <aside class="game-information" aria-label={`${game.data.title} information`}>

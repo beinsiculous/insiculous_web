@@ -48,6 +48,41 @@ const games = defineCollection({
       // hung above it on the shelf, because the titles' lettering is art, not a font. Required for
       // the same reason capsule is.
       namePlate: z.string().startsWith('/'),
+      // Optional browser party-room controller metadata. When declared on a playable game,
+      // GameEmbed renders the Host Room drawer and /join/ adapts its touch/keyboard layout to match.
+      controller: z
+        .object({
+          maxPlayers: z.number().int().min(2).max(8).default(2),
+          hostPlaysLocally: z.boolean().default(true),
+          layout: z.enum([
+            'vertical-paddle',
+            'dpad-action',
+            'rotate-thrust-fire',
+            'buttons-4',
+          ]),
+          actions: z
+            .array(
+              z.object({
+                action: z.enum([
+                  'move-up',
+                  'move-down',
+                  'move-left',
+                  'move-right',
+                  'action-1',
+                  'action-2',
+                  'action-3',
+                  'action-4',
+                  'menu',
+                  'cancel',
+                  'select',
+                ]),
+                label: z.string().min(1).max(24),
+              })
+            )
+            .max(8)
+            .default([]),
+        })
+        .optional(),
       order: z.number().default(0),
     })
     .refine((game) => game.status !== 'playable' || game.wasm !== undefined, {

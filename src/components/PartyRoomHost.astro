@@ -1,0 +1,319 @@
+---
+interface ControllerAction {
+  action: string;
+  label: string;
+}
+
+interface ControllerConfig {
+  maxPlayers: number;
+  hostPlaysLocally: boolean;
+  layout: string;
+  actions: ControllerAction[];
+}
+
+interface Props {
+  gameSlug: string;
+  title: string;
+  controller: ControllerConfig;
+}
+
+const { gameSlug, title, controller } = Astro.props;
+
+const serializedConfig = JSON.stringify({
+  game: gameSlug,
+  title,
+  maxPlayers: controller.maxPlayers,
+  hostPlaysLocally: controller.hostPlaysLocally,
+  layout: controller.layout,
+  actions: controller.actions,
+});
+---
+
+<section
+  class="party-room-host"
+  id="party-room-host"
+  aria-labelledby="party-room-trigger-label"
+  data-party-room-config={serializedConfig}
+>
+  <div class="party-room-bar">
+    <span id="party-room-trigger-label" class="visually-hidden">Party room multiplayer</span>
+    <button
+      type="button"
+      id="party-room-open"
+      class="party-btn party-btn-primary"
+      aria-expanded="false"
+      aria-controls="party-room-panel"
+    >
+      Host party room
+    </button>
+    <p class="party-room-blurb">
+      Invite friends on phones or laptops — rooms live in memory only and close when you leave.
+    </p>
+  </div>
+
+  <p id="party-room-status" class="party-status" role="status"></p>
+  <p id="party-room-error" class="party-error" role="alert" hidden></p>
+
+  <div id="party-room-panel" class="party-room-panel" hidden>
+    <div class="party-room-grid">
+      <div class="party-room-join-info">
+        <h2 class="party-room-heading">Party room</h2>
+        <p class="party-code-label">Room code</p>
+        <p id="party-room-code" class="party-code" aria-label="Party room code"></p>
+        <p class="party-link-wrap">
+          <a id="party-room-link" href="/join/" target="_blank" rel="noopener noreferrer">/join/</a>
+        </p>
+        <div class="party-actions">
+          <button type="button" id="party-room-copy" class="party-btn">Copy invite link</button>
+          <button type="button" id="party-room-lock" class="party-btn" aria-pressed="false">Lock room</button>
+          <button type="button" id="party-room-end" class="party-btn party-btn-danger">End room</button>
+        </div>
+      </div>
+
+      <div id="party-room-qr" class="party-qr"></div>
+    </div>
+
+    <div class="party-seats-block">
+      <h3 id="party-room-seats-heading" class="party-seats-heading">Players</h3>
+      <ul id="party-room-seats" class="party-seats-list" aria-labelledby="party-room-seats-heading"></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .party-room-host {
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border);
+    min-width: 0;
+  }
+
+  .party-room-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+
+  .party-room-blurb {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    min-width: 0;
+    flex: 1 1 14rem;
+    overflow-wrap: anywhere;
+  }
+
+  .party-status {
+    margin: 0.5rem 0 0;
+    min-height: 1.2em;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-bright);
+    overflow-wrap: anywhere;
+  }
+
+  .party-error {
+    margin: 0.4rem 0 0;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: var(--surface-raised);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--text-bright);
+    overflow-wrap: anywhere;
+  }
+
+  .party-room-panel {
+    margin-top: 0.75rem;
+    padding: 0.9rem;
+    border: 1px solid var(--border-bright);
+    border-radius: 8px;
+    background: var(--surface-raised);
+    min-width: 0;
+  }
+
+  .party-room-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    justify-content: space-between;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .party-room-join-info {
+    flex: 1 1 14rem;
+    min-width: 0;
+  }
+
+  .party-room-heading {
+    margin: 0 0 0.4rem;
+    font-size: 1.05rem;
+  }
+
+  .party-code-label {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+  }
+
+  .party-code {
+    margin: 0.15rem 0 0.45rem;
+    font-family: var(--font-mono);
+    font-size: clamp(1.35rem, 5vw, 2rem);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    overflow-wrap: anywhere;
+  }
+
+  .party-link-wrap {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+  }
+
+  .party-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .party-btn {
+    background: var(--surface);
+    color: var(--text-bright);
+    border: 1px solid var(--border-bright);
+    border-radius: 6px;
+    padding: 0.45rem 0.75rem;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .party-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .party-btn:disabled {
+    opacity: 0.65;
+    cursor: default;
+  }
+
+  .party-btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+  }
+
+  .party-btn-primary:hover:not(:disabled) {
+    filter: brightness(1.1);
+    color: var(--bg);
+  }
+
+  .party-btn-danger {
+    border-color: var(--accent-dim);
+  }
+
+  .party-btn-quiet {
+    min-height: 36px;
+    padding: 0.25rem 0.6rem;
+    font-size: 0.78rem;
+  }
+
+  .party-qr {
+    width: min(10.5rem, 100%);
+    max-width: 100%;
+    flex-shrink: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--border-bright);
+    background: #ffffff;
+  }
+
+  .party-qr :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .party-seats-block {
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    min-width: 0;
+  }
+
+  .party-seats-heading {
+    margin: 0 0 0.45rem;
+    font-size: 0.92rem;
+  }
+
+  .party-seats-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .party-seats-list :global(.party-seat-item) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    min-width: 0;
+  }
+
+  .party-seats-list :global(.party-seat-badge) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--text-bright);
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .party-seats-list :global(.party-seat-badge::before) {
+    content: '';
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 999px;
+    background: var(--seat-color, var(--accent));
+    flex-shrink: 0;
+  }
+
+  .party-seats-list :global(.party-seat-transport) {
+    color: var(--text-dim);
+    font-size: 0.76rem;
+    margin-left: auto;
+  }
+
+  .party-seats-list :global(.party-seat-empty) {
+    color: var(--text-dim);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+  }
+</style>
