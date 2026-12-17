@@ -16,7 +16,7 @@ routes = [
 directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "404-page"
-run_worker_first = ["/api/room/*"]
+run_worker_first = ["/api/room", "/api/room/*"]
 
 # Ephemeral RAM-only room coordinator (zero ctx.storage calls; SQLite class required on Free plan).
 [durable_objects]
@@ -48,7 +48,7 @@ routes = [
 directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "404-page"
-run_worker_first = ["/api/room/*"]
+run_worker_first = ["/api/room", "/api/room/*"]
 
 [env.dev.durable_objects]
 bindings = [
