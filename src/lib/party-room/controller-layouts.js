@@ -1,0 +1,273 @@
+// Pure controller layout presets, input bit mappings, seat identity defaults,
+// multi-source input combiner, and haptic patterns shared by Host Room UI and /join/.
+
+import { REMOTE_ACTION } from './protocol.js';
+
+export const ACTION_NAME_TO_BIT = Object.freeze({
+  'move-up': REMOTE_ACTION.MOVE_UP,
+  'move-down': REMOTE_ACTION.MOVE_DOWN,
+  'move-left': REMOTE_ACTION.MOVE_LEFT,
+  'move-right': REMOTE_ACTION.MOVE_RIGHT,
+  'action-1': REMOTE_ACTION.ACTION_1,
+  'action-2': REMOTE_ACTION.ACTION_2,
+  'action-3': REMOTE_ACTION.ACTION_3,
+  'action-4': REMOTE_ACTION.ACTION_4,
+  menu: REMOTE_ACTION.MENU,
+  cancel: REMOTE_ACTION.CANCEL,
+  select: REMOTE_ACTION.SELECT,
+});
+
+// High-contrast seat accents against dark #0a0f0c / #10170f surfaces (> 7:1 contrast).
+// Color is paired with a text label ("Player 2") so color is never the sole indicator.
+export const DEFAULT_SEAT_PALETTE = Object.freeze([
+  Object.freeze({ label: 'Player 1', colorHex: '#3DFA7E' }),
+  Object.freeze({ label: 'Player 2', colorHex: '#F5C451' }),
+  Object.freeze({ label: 'Player 3', colorHex: '#64D2FF' }),
+  Object.freeze({ label: 'Player 4', colorHex: '#FF7AA2' }),
+  Object.freeze({ label: 'Player 5', colorHex: '#C49BFF' }),
+  Object.freeze({ label: 'Player 6', colorHex: '#FF9E64' }),
+  Object.freeze({ label: 'Player 7', colorHex: '#80ED99' }),
+  Object.freeze({ label: 'Player 8', colorHex: '#FFE066' }),
+]);
+
+export const KEYBOARD_CODE_TO_BIT = Object.freeze({
+  KeyW: REMOTE_ACTION.MOVE_UP,
+  ArrowUp: REMOTE_ACTION.MOVE_UP,
+  KeyS: REMOTE_ACTION.MOVE_DOWN,
+  ArrowDown: REMOTE_ACTION.MOVE_DOWN,
+  KeyA: REMOTE_ACTION.MOVE_LEFT,
+  ArrowLeft: REMOTE_ACTION.MOVE_LEFT,
+  KeyD: REMOTE_ACTION.MOVE_RIGHT,
+  ArrowRight: REMOTE_ACTION.MOVE_RIGHT,
+  Space: REMOTE_ACTION.ACTION_1,
+  KeyJ: REMOTE_ACTION.ACTION_1,
+  KeyZ: REMOTE_ACTION.ACTION_1,
+  KeyK: REMOTE_ACTION.ACTION_2,
+  KeyX: REMOTE_ACTION.ACTION_2,
+  KeyL: REMOTE_ACTION.ACTION_3,
+  KeyC: REMOTE_ACTION.ACTION_3,
+  KeyU: REMOTE_ACTION.ACTION_4,
+  KeyV: REMOTE_ACTION.ACTION_4,
+  Enter: REMOTE_ACTION.MENU,
+  KeyP: REMOTE_ACTION.MENU,
+  Escape: REMOTE_ACTION.CANCEL,
+  Backspace: REMOTE_ACTION.CANCEL,
+  ShiftRight: REMOTE_ACTION.SELECT,
+  KeyE: REMOTE_ACTION.SELECT,
+});
+
+const HAPTIC_PATTERNS = Object.freeze({
+  hit: Object.freeze([25]),
+  score: Object.freeze([40, 35, 65]),
+  eliminate: Object.freeze([90, 40, 90]),
+  default: Object.freeze([30]),
+});
+
+export function actionNameToBit(actionName) {
+  if (typeof actionName !== 'string') return 0;
+  return ACTION_NAME_TO_BIT[actionName.trim().toLowerCase()] ?? 0;
+}
+
+export function keyboardCodeToBit(code) {
+  if (typeof code !== 'string') return 0;
+  return KEYBOARD_CODE_TO_BIT[code] ?? 0;
+}
+
+export function defaultSeatIdentity(seat) {
+  const index = Number.isInteger(seat) && seat >= 0 && seat < DEFAULT_SEAT_PALETTE.length
+    ? seat
+    : 0;
+  return {
+    label: DEFAULT_SEAT_PALETTE[index].label,
+    colorHex: DEFAULT_SEAT_PALETTE[index].colorHex,
+  };
+}
+
+export function hapticPatternMs(patternName) {
+  if (typeof patternName !== 'string') return [...HAPTIC_PATTERNS.default];
+  const pattern = HAPTIC_PATTERNS[patternName.trim().toLowerCase()] ?? HAPTIC_PATTERNS.default;
+  return [...pattern];
+}
+
+export function transportModeLabel(mode) {
+  if (mode === 'webrtc') return 'Direct';
+  if (mode === 'relay') return 'Relay';
+  return 'Connecting…';
+}
+
+export function describeRoomCloseReason(reason) {
+  if (reason === 'host-ended') return 'The host ended this party room.';
+  if (reason === 'host-left') return 'The host disconnected and the room closed.';
+  if (reason === 'kicked') return 'You were removed from the room by the host.';
+  if (reason === 'guest-left') return 'You left the room.';
+  return 'Disconnected from the party room.';
+}
+
+function normalizeDeclaredActions(rawActions) {
+  if (!Array.isArray(rawActions)) return [];
+  const normalized = [];
+  for (const entry of rawActions) {
+    if (!entry || typeof entry !== 'object') continue;
+    const bit = actionNameToBit(entry.action);
+    const label = typeof entry.label === 'string' ? entry.label.trim() : '';
+    if (!bit || !label) continue;
+    normalized.push({ action: entry.action, bit, label });
+  }
+  return normalized;
+}
+
+export function resolveControllerLayout(controller) {
+  const layout = typeof controller?.layout === 'string' ? controller.layout : 'dpad-action';
+  const declaredActions = normalizeDeclaredActions(controller?.actions);
+
+  if (layout === 'vertical-paddle') {
+    const actions = declaredActions.length > 0
+      ? declaredActions
+      : [{ action: 'action-1', bit: REMOTE_ACTION.ACTION_1, label: 'Action' }];
+    return {
+      layout: 'vertical-paddle',
+      directionalMode: 'vertical',
+      directions: [
+        { action: 'move-up', bit: REMOTE_ACTION.MOVE_UP, label: 'Up', symbol: '▲' },
+        { action: 'move-down', bit: REMOTE_ACTION.MOVE_DOWN, label: 'Down', symbol: '▼' },
+      ],
+      actions,
+      keyboardHint: 'Keyboard: W/S or Up/Down to move, A/D or Left/Right for secondary, Space for action, Enter for menu.',
+    };
+  }
+
+  if (layout === 'rotate-thrust-fire') {
+    const actions = declaredActions.length > 0
+      ? declaredActions
+      : [
+        { action: 'move-up', bit: REMOTE_ACTION.MOVE_UP, label: 'Thrust' },
+        { action: 'action-1', bit: REMOTE_ACTION.ACTION_1, label: 'Fire' },
+      ];
+    return {
+      layout: 'rotate-thrust-fire',
+      directionalMode: 'horizontal',
+      directions: [
+        { action: 'move-left', bit: REMOTE_ACTION.MOVE_LEFT, label: 'Rotate Left', symbol: '◀' },
+        { action: 'move-right', bit: REMOTE_ACTION.MOVE_RIGHT, label: 'Rotate Right', symbol: '▶' },
+      ],
+      actions,
+      keyboardHint: 'Keyboard: A/D or Left/Right to turn, W or Up to thrust, Space to fire, Enter for menu.',
+    };
+  }
+
+  if (layout === 'buttons-4') {
+    const defaults = [
+      { action: 'action-1', bit: REMOTE_ACTION.ACTION_1, label: 'A' },
+      { action: 'action-2', bit: REMOTE_ACTION.ACTION_2, label: 'B' },
+      { action: 'action-3', bit: REMOTE_ACTION.ACTION_3, label: 'C' },
+      { action: 'action-4', bit: REMOTE_ACTION.ACTION_4, label: 'D' },
+    ];
+    const actions = declaredActions.length > 0 ? declaredActions : defaults;
+    return {
+      layout: 'buttons-4',
+      directionalMode: 'none',
+      directions: [],
+      actions,
+      keyboardHint: 'Keyboard: Space/J, K, L, U for buttons, Enter for menu.',
+    };
+  }
+
+  const actions = declaredActions.length > 0
+    ? declaredActions
+    : [{ action: 'action-1', bit: REMOTE_ACTION.ACTION_1, label: 'Action' }];
+  return {
+    layout: 'dpad-action',
+    directionalMode: 'dpad',
+    directions: [
+      { action: 'move-up', bit: REMOTE_ACTION.MOVE_UP, label: 'Up', symbol: '▲' },
+      { action: 'move-left', bit: REMOTE_ACTION.MOVE_LEFT, label: 'Left', symbol: '◀' },
+      { action: 'move-right', bit: REMOTE_ACTION.MOVE_RIGHT, label: 'Right', symbol: '▶' },
+      { action: 'move-down', bit: REMOTE_ACTION.MOVE_DOWN, label: 'Down', symbol: '▼' },
+    ],
+    actions,
+    keyboardHint: 'Keyboard: W/A/S/D or arrow keys to move, Space for action, Enter for menu.',
+  };
+}
+
+// Tracks multi-touch pointers, held keyboard codes, focused-button key presses,
+// and synthesized click pulses independently so releasing one source never clears another.
+export function createInputCombiner() {
+  const pointers = new Map();
+  const keys = new Map();
+  const buttonKeys = new Set();
+  const pulses = new Set();
+
+  function currentMask() {
+    let mask = 0;
+    for (const bit of pointers.values()) mask |= bit;
+    for (const bit of keys.values()) mask |= bit;
+    for (const bit of buttonKeys.values()) mask |= bit;
+    for (const bit of pulses.values()) mask |= bit;
+    return mask & REMOTE_ACTION.KNOWN_MASK;
+  }
+
+  function pressPointer(pointerId, bit) {
+    if (!bit) return currentMask();
+    pointers.set(pointerId, bit);
+    return currentMask();
+  }
+
+  function releasePointer(pointerId) {
+    pointers.delete(pointerId);
+    return currentMask();
+  }
+
+  function pressKey(keyCode, bit) {
+    if (!bit) return currentMask();
+    keys.set(keyCode, bit);
+    return currentMask();
+  }
+
+  function releaseKey(keyCode) {
+    keys.delete(keyCode);
+    return currentMask();
+  }
+
+  function pressButtonKey(bit) {
+    if (!bit) return currentMask();
+    buttonKeys.add(bit);
+    return currentMask();
+  }
+
+  function releaseButtonKey(bit) {
+    buttonKeys.delete(bit);
+    return currentMask();
+  }
+
+  function pressPulse(bit) {
+    if (!bit) return currentMask();
+    pulses.add(bit);
+    return currentMask();
+  }
+
+  function releasePulse(bit) {
+    pulses.delete(bit);
+    return currentMask();
+  }
+
+  function clearAll() {
+    pointers.clear();
+    keys.clear();
+    buttonKeys.clear();
+    pulses.clear();
+    return 0;
+  }
+
+  return {
+    currentMask,
+    pressPointer,
+    releasePointer,
+    pressKey,
+    releaseKey,
+    pressButtonKey,
+    releaseButtonKey,
+    pressPulse,
+    releasePulse,
+    clearAll,
+  };
+}

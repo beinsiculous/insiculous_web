@@ -1,0 +1,413 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Join a Party Room — Be Insiculous"
+  description="Join a browser-hosted Be Insiculous party room on your phone or keyboard with zero accounts and zero WebGPU required."
+>
+  <div id="join-root" class="join-page">
+    <h1>Join a party room</h1>
+    <p class="join-intro">
+      Enter the code shown on the host’s screen, or scan their QR code. Your phone or keyboard becomes a controller — no account, no downloads, and no WebGPU needed.
+    </p>
+
+    <p id="join-status" class="join-status" role="status"></p>
+    <p id="join-error" class="join-error" role="alert" hidden></p>
+
+    <section id="join-panel" class="join-card" aria-labelledby="join-card-heading">
+      <h2 id="join-card-heading">Enter room code</h2>
+      <form id="join-form" class="join-form" novalidate>
+        <div class="join-field">
+          <label for="room-code-input">Room code</label>
+          <input
+            id="room-code-input"
+            name="room"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            maxlength="8"
+            placeholder="K9M4P"
+            aria-describedby="room-code-hint"
+          />
+          <p id="room-code-hint" class="join-hint">
+            4 to 6 letters and numbers from the host’s screen.
+          </p>
+        </div>
+        <button type="submit" id="join-submit" class="button">Join room</button>
+      </form>
+    </section>
+
+    <section id="controller-panel" class="controller-panel" aria-labelledby="controller-heading" hidden>
+      <h2 id="controller-heading" class="visually-hidden">Controller</h2>
+
+      <div id="seat-banner" class="seat-banner">
+        <div class="seat-identity">
+          <span class="seat-swatch" aria-hidden="true"></span>
+          <div class="seat-text">
+            <p id="seat-label" class="seat-label">Player 2</p>
+            <p id="controller-game-title" class="seat-game">Party room</p>
+          </div>
+        </div>
+        <span id="controller-transport" class="seat-transport">Connecting…</span>
+      </div>
+
+      <div class="controller-toolbar" role="group" aria-label="Controller options">
+        <button type="button" id="controller-menu" class="toolbar-btn" aria-pressed="false">Menu / Pause</button>
+        <button type="button" id="controller-haptics" class="toolbar-btn" aria-pressed="true" hidden>Haptics: On</button>
+        <button type="button" id="controller-leave" class="toolbar-btn toolbar-btn-leave">Leave room</button>
+      </div>
+
+      <div
+        id="controller-pad"
+        class="controller-pad"
+        role="group"
+        aria-label="Game controller"
+        tabindex="0"
+      ></div>
+
+      <p id="controller-keyboard-hint" class="join-hint"></p>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import { mountJoinController } from '../../lib/party-room/join-controller.js';
+
+  const joinRoot = document.getElementById('join-root');
+  if (joinRoot) {
+    mountJoinController(joinRoot);
+  }
+</script>
+
+<style>
+  .join-page {
+    max-width: 44rem;
+    margin: 0 auto;
+    min-width: 0;
+  }
+
+  .join-intro {
+    color: var(--text);
+    max-width: 42em;
+    overflow-wrap: anywhere;
+  }
+
+  .join-status {
+    min-height: 1.4em;
+    margin: 0 0 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-bright);
+    overflow-wrap: anywhere;
+  }
+
+  .join-error {
+    margin: 0 0 1rem;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: var(--surface-raised);
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    color: var(--text-bright);
+    overflow-wrap: anywhere;
+  }
+
+  .join-card {
+    background: var(--surface);
+    border: 1px solid var(--border-bright);
+    border-radius: 10px;
+    padding: 1.25rem;
+    min-width: 0;
+  }
+
+  .join-card h2 {
+    margin-top: 0;
+  }
+
+  .join-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+  }
+
+  .join-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  .join-field label {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    color: var(--text-bright);
+    font-weight: 600;
+  }
+
+  .join-field input {
+    width: 100%;
+    max-width: 16rem;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border-bright);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text-bright);
+    font-family: var(--font-mono);
+    font-size: clamp(1.1rem, 4vw, 1.45rem);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .join-hint {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    overflow-wrap: anywhere;
+  }
+
+  .join-form .button {
+    align-self: flex-start;
+    min-height: 44px;
+    border: 1px solid var(--accent);
+    cursor: pointer;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .join-form .button:disabled {
+    opacity: 0.65;
+    cursor: default;
+  }
+
+  .controller-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    min-width: 0;
+  }
+
+  .seat-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border: 2px solid var(--seat-color, var(--accent));
+    border-radius: 10px;
+    background: var(--surface);
+    min-width: 0;
+  }
+
+  .seat-identity {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-width: 0;
+  }
+
+  .seat-swatch {
+    width: 1rem;
+    height: 2.2rem;
+    border-radius: 999px;
+    background: var(--seat-color, var(--accent));
+    flex-shrink: 0;
+  }
+
+  .seat-text {
+    min-width: 0;
+  }
+
+  .seat-label {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-bright);
+    overflow-wrap: anywhere;
+  }
+
+  .seat-game {
+    margin: 0.1rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    overflow-wrap: anywhere;
+  }
+
+  .seat-transport {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid var(--border-bright);
+    border-radius: 999px;
+    background: var(--surface-raised);
+    color: var(--text-bright);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .controller-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .toolbar-btn {
+    background: var(--surface-raised);
+    color: var(--text-bright);
+    border: 1px solid var(--border-bright);
+    border-radius: 8px;
+    padding: 0.45rem 0.8rem;
+    min-height: 44px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .toolbar-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .toolbar-btn[data-pressed='true'] {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+  }
+
+  .toolbar-btn-leave {
+    margin-left: auto;
+  }
+
+  .controller-pad {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--border-bright);
+    border-radius: 12px;
+    background: var(--surface);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    min-width: 0;
+  }
+
+  .controller-pad :global(.pad-directions),
+  .controller-pad :global(.pad-actions) {
+    display: grid;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+
+  .controller-pad :global(.pad-directions-vertical) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .controller-pad :global(.pad-directions-horizontal) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .controller-pad :global(.pad-directions-dpad) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      '. up .'
+      'left . right'
+      '. down .';
+  }
+
+  .controller-pad :global(.pad-directions-dpad .pad-dir-move-up) {
+    grid-area: up;
+  }
+
+  .controller-pad :global(.pad-directions-dpad .pad-dir-move-left) {
+    grid-area: left;
+  }
+
+  .controller-pad :global(.pad-directions-dpad .pad-dir-move-right) {
+    grid-area: right;
+  }
+
+  .controller-pad :global(.pad-directions-dpad .pad-dir-move-down) {
+    grid-area: down;
+  }
+
+  .controller-pad :global(.pad-actions-buttons-4) {
+    grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+  }
+
+  .controller-pad :global(.pad-button) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    min-height: 4rem;
+    min-width: 0;
+    max-width: 100%;
+    padding: 0.7rem 0.55rem;
+    border: 2px solid var(--border-bright);
+    border-radius: 10px;
+    background: var(--surface-raised);
+    color: var(--text-bright);
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: none;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .controller-pad :global(.pad-action-btn) {
+    border-color: var(--accent-dim);
+  }
+
+  .controller-pad :global(.pad-button[data-pressed='true']) {
+    background: var(--accent);
+    color: var(--bg);
+    border-color: var(--accent);
+  }
+
+  .controller-pad :global(.pad-symbol) {
+    font-size: 1.1rem;
+    line-height: 1;
+  }
+
+  @media (max-width: 24rem) {
+    .join-card,
+    .controller-pad {
+      padding: 0.7rem;
+    }
+
+    .controller-pad :global(.pad-directions-dpad) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas: none;
+    }
+
+    .controller-pad :global(.pad-directions-dpad .pad-dir-move-up),
+    .controller-pad :global(.pad-directions-dpad .pad-dir-move-left),
+    .controller-pad :global(.pad-directions-dpad .pad-dir-move-right),
+    .controller-pad :global(.pad-directions-dpad .pad-dir-move-down) {
+      grid-area: auto;
+    }
+  }
+</style>

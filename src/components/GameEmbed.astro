@@ -26,10 +26,24 @@
  * running — no lock, no parking, nothing asked of the game's bundle.
  */
 import CompatibilityPanel from './CompatibilityPanel.astro';
+import PartyRoomHost from './PartyRoomHost.astro';
+
+interface ControllerAction {
+  action: string;
+  label: string;
+}
+
+interface ControllerConfig {
+  maxPlayers: number;
+  hostPlaysLocally: boolean;
+  layout: string;
+  actions: ControllerAction[];
+}
 
 interface Props {
   src?: string;
   title: string;
+  gameSlug?: string;
   /** Canvas pixel size — must match the game's native window size. */
   width?: number;
   height?: number;
@@ -44,11 +58,14 @@ interface Props {
   screenshotAlt?: string;
   /** The game's editor window, offered as *Open in a window ↗* when set. */
   windowHref?: string;
+  /** Optional party-room controller metadata declared in game frontmatter. */
+  controller?: ControllerConfig;
 }
 
 const {
   src,
   title,
+  gameSlug = '',
   width = 800,
   height = 600,
   canvasLabel = 'game canvas; focus it to play',
@@ -57,6 +74,7 @@ const {
   screenshot = '/images/pong-in-web.png',
   screenshotAlt = 'The neon-era Pong build running in a browser',
   windowHref,
+  controller,
 } = Astro.props;
 ---
 
@@ -107,6 +125,9 @@ const {
           </slot>
         </p>
       )}
+      {!fill && controller && (
+        <PartyRoomHost gameSlug={gameSlug} title={title} controller={controller} />
+      )}
     </div>
   ) : (
     <div class="game-embed">
@@ -134,6 +155,7 @@ const {
     gameProgressLocksAvailable,
     gameStorageWritable,
   } from '../lib/game-progress-lock.js';
+  import { mountHostPartyRoom } from '../lib/party-room/host-controller.js';
 
   const windowButton = document.getElementById('game-window-button');
   const windowBlocked = document.getElementById('game-window-blocked');
@@ -157,9 +179,20 @@ const {
 
   // A boot that got as far as a resolved init started the engine's event loop, and a
   // page holding one cannot boot a second; a boot that never reached it can retry.
+  type RemoteInputBridge = {
+    set_remote_player_input?: (seat: number, actionMask: number, moveX: number, moveY: number) => void;
+    clear_remote_player?: (seat: number) => void;
+  };
   let booting = false;
   let initResolved = false;
   let pageExited = false;
+  let wasmBridge: RemoteInputBridge | null = null;
+  const partyRoomHostRoot = embed?.querySelector<HTMLElement>('#party-room-host') ?? null;
+  const partyRoomHost = partyRoomHostRoot
+    ? mountHostPartyRoom(partyRoomHostRoot, {
+      getWasmBridge: () => (initResolved ? wasmBridge : null),
+    })
+    : null;
   window.addEventListener('pagehide', () => { pageExited = true; });
   window.addEventListener('pageshow', (event) => {
     if (!event.persisted) return;
@@ -190,6 +223,7 @@ const {
         if (reason) reason.textContent = why;
         if (panel) panel.hidden = false;
         if (stage) stage.hidden = true;
+        partyRoomHost?.notifyGameBootFailed();
         return;
       }
 
@@ -210,12 +244,15 @@ const {
       // the transform pipeline. Built output never had the problem.
       const dynamicImport = new Function('u', 'return import(u)') as (
         u: string
-      ) => Promise<{ default: () => Promise<unknown> }>;
-      const init = (await dynamicImport(source)).default;
+      ) => Promise<RemoteInputBridge & { default: () => Promise<unknown> }>;
+      const wasmModule = await dynamicImport(source);
+      const init = wasmModule.default;
       if (pageExited) throw new Error('The page was closed before the game started.');
       await init();
       if (pageExited) throw new Error('The page was closed before the game started.');
+      wasmBridge = wasmModule;
       initResolved = true;
+      partyRoomHost?.notifyGameBooted(wasmModule);
       if (retry) retry.disabled = true;
       // The engine takes over from here: it swaps its canvas in, clears
       // the status line, and focuses the game.
@@ -229,6 +266,7 @@ const {
       }
       if (panel) panel.hidden = false;
       if (stage) stage.hidden = true;
+      partyRoomHost?.notifyGameBootFailed();
     } finally {
       booting = false;
     }
