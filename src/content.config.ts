@@ -56,6 +56,7 @@ const games = defineCollection({
           hostPlaysLocally: z.boolean().default(true),
           layout: z.enum([
             'vertical-paddle',
+            'horizontal-paddle',
             'dpad-action',
             'rotate-thrust-fire',
             'buttons-4',
