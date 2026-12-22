@@ -31,3 +31,6 @@ npm-debug.log*
 
 # screenshot output (scripts/screenshot-pages.mjs)
 shots/
+
+# A slab is a real household's schedule. No spreadsheet is ever committed here.
+*.xlsx

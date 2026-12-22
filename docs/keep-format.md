@@ -1,5 +1,11 @@
 # The keep format: a fortnight you can write by hand
 
+> **Fort Knight restarted from scratch on 2026-12-21** (M's ruling). What the product is now
+> lives in the working set's `docs/fort-knight.md`: one slab, cut in the browser into JSON
+> stones. The rulings this file cites moved to the working set's `docs/archive/`, superseded.
+> **This file still describes the code as it stands**, which implements those rulings until
+> the rebuild. Do not plan new work from it.
+
 A **keep** is a small JSON file describing one fourteen-day fortnight — what is eaten, what is
 booked, and what each block of each day is for. The writer, `src/lib/champion/keep-writer.js`,
 builds one from a fort's Champion's keep (`scripts/export_keep.py` runs it); `/fortknight/keep/`

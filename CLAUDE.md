@@ -1,5 +1,11 @@
 # beinsiculous.com — agent guide
 
+> **Fort Knight restarted from scratch on 2026-12-21** (M's ruling). What the product is now
+> lives in the working set's `docs/fort-knight.md`: one slab, cut in the browser into JSON
+> stones. The rulings this file cites moved to the working set's `docs/archive/`, superseded.
+> **This file still describes the code as it stands**, which implements those rulings until
+> the rebuild. Do not plan new work from it.
+
 One repository, two surfaces of one site (`docs/app.md`): the **Be Insiculous** studio (`/`,
 `/games/`, `/achievements/`, `/devlog/`, `/engine/`) and the planner face **FortKnight** (`/fortknight/`), with the
 shared profile at `/profile/`. The second face, **Fork Knife** (`/forkknife/`), was removed from the
