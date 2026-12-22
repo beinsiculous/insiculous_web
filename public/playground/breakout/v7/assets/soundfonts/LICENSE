@@ -1,0 +1,11 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Shelf Breaker
+
+Files: ai_food_pyramid.sf2
+Copyright: 2026 Be Insiculous
+Source: music-source/shelf_breaker.evil and original patches; rendered with MIDI Evil
+Comment: Original AI-authored finite synth and drum samples; no third-party recordings.
+License: CC0-1.0
+ To the extent possible under law, Be Insiculous waives all copyright and related
+ rights in this original synthesized bank under CC0 1.0 Universal.
+ https://creativecommons.org/publicdomain/zero/1.0/

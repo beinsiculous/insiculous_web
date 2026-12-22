@@ -2,9 +2,26 @@
 title: 'The Food Pyramid'
 formerSlug: 'breakout'
 blurb: 'A tong that bites, Deion as the ball, and six tiers of food bricks on the kitchen counter.'
+controls:
+  - 'Move: A/D or left/right arrows; P1 can also use the mouse.'
+  - 'Bite: W or up arrow, or hold the right mouse button; pull back to open.'
+  - 'Launch: Space, Enter, left click or gamepad A. Co-op P2 uses arrows and Enter.'
+winConditions:
+  - 'Clear every brick before your three shared lives run out.'
 status: 'playable'
-wasm: '/games/food-pyramid/v5/game.js'
-editor: '/playground/breakout/v4/game.js'
+wasm: '/games/food-pyramid/v10/game.js'
+editor: '/playground/breakout/v8/game.js'
+controller:
+  maxPlayers: 2
+  hostPlaysLocally: true
+  layout: 'horizontal-paddle'
+  actions:
+    - action: 'move-down'
+      label: 'Bite'
+    - action: 'move-up'
+      label: 'Open'
+    - action: 'action-1'
+      label: 'Launch'
 screenshots: ['/images/food-pyramid-2026-09.png']
 capsule: '/images/capsules/ai_food_pyramid_capsule_256x256.png'
 namePlate: '/images/capsules/ai_food_pyramid_name_256x64.png'
@@ -25,6 +42,10 @@ any brick in one hit for ten seconds, or both.
 Eight levels, all hand-authored in the engine's scene editor — **CLASSIC**,
 **THE VAULT**, **PINATA**, and **THE GAUNTLET**, each with a two-player
 co-op variant. Ten achievements, chaos modes included.
+
+*Shelf Breaker*, an original electronic score made in MIDI Evil, drives the
+counter. Bricks, foil and paddle hits have distinct sounds that fit the tune;
+clearing the board gets a bright reward, and tong movement stays quiet.
 
 Built on Insiculous 2D. Playable right here in the browser (WebGPU —
 Chrome/Edge, or Firefox with `dom.webgpu.enabled`); desktop builds

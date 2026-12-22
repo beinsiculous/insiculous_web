@@ -10,11 +10,13 @@ import { KOFI_URL, KOFI_LABEL, KOFI_TITLE } from '../lib/site-links.js';
 interface Props {
   title: string;
   description?: string;
+  wideMain?: boolean;
 }
 
 const {
   title,
   description = 'Be Insiculous — an Artificial Intelligence Development Studio: a Rust game engine and the games that run on it, and planning software driven by your own AI assistant.',
+  wideMain = false,
 } = Astro.props;
 
 // FortKnight is the planner face that lives on this domain under its own
@@ -26,9 +28,9 @@ const {
 const nav = [
   { href: '/', label: 'Home' },
   { href: '/games/', label: 'Games' },
-  { href: '/achievements/', label: 'Achievements' },
   { href: '/devlog/', label: 'Devlog' },
   { href: '/engine/', label: 'Engine' },
+  { href: '/midi-evil/', label: 'MIDI Evil' },
   { href: '/fortknight/', label: 'FortKnight' },
 ];
 
@@ -129,7 +131,7 @@ const isActive = (href: string) =>
       </nav>
     </header>
 
-    <main class="container" id="main" tabindex="-1">
+    <main class:list={["container", { wideMain }]} id="main" tabindex="-1">
       <slot />
     </main>
 
@@ -182,6 +184,37 @@ const isActive = (href: string) =>
     color: var(--accent);
   }
 
+  @media (max-width: 40rem) {
+    header > nav {
+      flex-wrap: wrap;
+      padding-inline: 0.5rem;
+    }
+
+    .nav-side {
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+
+    /* The doubled classes match the child component's Astro-scoped specificity without !important. */
+    :global(header .a11y-controls.a11y-controls) {
+      position: static;
+    }
+
+    :global(header .a11y-panel.a11y-panel) {
+      max-width: 100%;
+      padding: 0.25rem;
+      white-space: normal;
+    }
+
+    :global(header .a11y-row.a11y-row) {
+      flex-wrap: wrap;
+    }
+
+    :global(header .a11y-panel.a11y-panel button) {
+      overflow-wrap: anywhere;
+    }
+  }
+
   .cursor {
     color: var(--accent);
     animation: blink 1.2s steps(1) infinite;
@@ -206,13 +239,13 @@ const isActive = (href: string) =>
      again. The button only exists on a phone; above that breakpoint the list is the plain row it has always been.
      FaceLayout.astro carries the twin of this menu, with its rules in src/styles/faces.css. */
   .menu {
-    /* min-width: 0 lets the row shrink; without it the six links set an unshrinkable min-content floor and the
+    /* min-width: 0 lets the row shrink; without it the links set an unshrinkable min-content floor and the
        whole page scrolls sideways. */
     min-width: 0;
   }
 
   summary {
-    display: none; /* no button at desktop widths */
+    display: list-item;
     list-style: none;
     cursor: pointer;
   }
@@ -271,11 +304,25 @@ const isActive = (href: string) =>
      children, and newer Chrome’s content-visibility on the generated ::details-content box. Override both, so the
      bar reads as an ordinary row here whether the element happens to be open or not. */
   @media (width >= 66rem) {
+    summary {
+      display: none;
+    }
+
     /* Kept as a safety net rather than a working rule: above the fold breakpoint the row is measured to
        fit on one line, and this is what stops an overflow if it ever stops fitting. */
     .menu-panel > ul {
       display: flex;
       flex-wrap: wrap;
+      /* Seven links since MIDI Evil joined the bar. At the list's own 0.9rem gap and 0.9rem type the
+         seventh wrapped onto a second row at every width once a profile was saved, because the
+         container stops growing at 68rem. Measured on the built page with a profile seeded, on the
+         page whose link wears the brackets: 0.45rem and 0.85rem give one row from 1056px up with 8px
+         to spare. Only here: in the folded panel the links are a column and keep their size. */
+      gap: 0.45rem;
+    }
+
+    .menu-panel > ul a {
+      font-size: 0.85rem;
     }
 
     /* Both the disclosure and its panel dissolve, so the list and the icon row become flex items of
@@ -301,14 +348,8 @@ const isActive = (href: string) =>
      a flat 82px at every width; at the old breakpoint the 641–1049 band was a 100–143px header of stacked
      links, which is the thing a fold breakpoint exists to prevent. FaceLayout.astro reaches for the same
      answer at its own width.
-     Range syntax (`width >= 66rem` / `width < 66rem`) rather than the min-width/max-width pair faces.css
-     used until #25, because that pair cannot express a clean boundary and this layout proved it: at 40rem/40rem both
-     queries match at exactly the breakpoint, and the two blocks set different properties, so both applied —
-     measured at 1056px, a 294px header showing the ☰ AND all six links at once. Splitting them to
-     66rem/66.0625rem only trades that for the other half of the bug faces.css already documents: a
-     fractional viewport in the gap (routine with display scaling or zoom) matches NEITHER, the ☰ is hidden,
-     and the closed <details> keeps the links hidden too, so no page is reachable. `>=` and `<` are exact
-     complements — no overlap, no gap, at any fractional width. */
+     The complementary ranges match exactly once at every width, including fractional widths.
+     If neither query is understood, the native disclosure still exposes the links. */
   @media (width < 66rem) {
     summary {
       display: grid;
@@ -322,6 +363,10 @@ const isActive = (href: string) =>
 
     .menu[open] > summary {
       color: var(--accent);
+    }
+
+    .menu:not([open]) > .menu-panel {
+      display: none;
     }
 
     /* The wrapper is the positioned panel now, not the list — the list is one of its two children. */
@@ -417,6 +462,11 @@ const isActive = (href: string) =>
       padding-top: 1.75rem;
       padding-bottom: 2.5rem;
     }
+  }
+
+  main.wideMain {
+    max-width: 90rem;
+    container-type: inline-size;
   }
 
   footer {

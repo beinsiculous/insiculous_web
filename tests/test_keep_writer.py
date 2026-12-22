@@ -384,3 +384,22 @@ class KeepSchemaTests(unittest.TestCase):
         day_properties = set(schema["properties"]["days"]["items"]["properties"])
         for day in built["days"]:
             self.assertLessEqual(set(day), day_properties)
+
+    def test_season_lacking_optional_strings_omits_them_and_conforms_to_the_schema(self):
+        sparse = json.loads(json.dumps(KEEP))
+        current_key = reference.calendar_entry_for_date(sparse, SAMPLE_DATE)["season"]
+        current_season = next(season for season in sparse["seasons"] if season["key"] == current_key)
+        del current_season["gregorianRange"]
+        current_season["startDescription"] = None
+
+        built = build(keep=sparse)
+        self.assertNotIn("gregorianRange", built["season"])
+        self.assertNotIn("startDescription", built["season"])
+        report = check_web_keep(built)
+        self.assertTrue(report.ok, report.render())
+        js_seasons = run_node(
+            module_import("resolve.js", "resolveSeasons") + STDIN_PRELUDE
+            + "process.stdout.write(JSON.stringify(resolveSeasons(inputs.keep, inputs.date)));",
+            {"keep": sparse, "date": SAMPLE_DATE},
+        )
+        self.assertEqual(js_seasons, reference.resolve_seasons(sparse, SAMPLE_DATE))

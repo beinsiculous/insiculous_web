@@ -1,6 +1,5 @@
 """Tests for the announce tree parser, universal accessibility rules, and sentinels."""
 import json
-import shutil
 import unittest
 from pathlib import Path
 
@@ -19,7 +18,6 @@ def announce_script(body):
     )
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class ParseAriaSnapshotTests(unittest.TestCase):
     """The pure ariaSnapshot parser over real captures and format edge cases."""
 
@@ -138,7 +136,6 @@ class ParseAriaSnapshotTests(unittest.TestCase):
         self.assertIn("Unrecognized ariaSnapshot line", str(ctx.exception))
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class AnnounceFindingsTests(unittest.TestCase):
     """Universal accessibility rules for landmarks, headings, controls and regions."""
 
@@ -207,7 +204,6 @@ class AnnounceFindingsTests(unittest.TestCase):
         self.assertTrue(any('named regions and dialogs: "region" has no accessible name' in finding for finding in findings))
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class MissingSentinelsTests(unittest.TestCase):
     """Seed verification: headings expected on seeded pages must exist in the tree."""
 
@@ -230,6 +226,12 @@ class MissingSentinelsTests(unittest.TestCase):
         sample = '- heading "Tong — 8 unlocked" [level=3]'
         missing = self.check("/profile/", sample, sentinels)
         self.assertEqual(missing, [])
+
+    def test_text_sentinel_matches_any_accessible_node(self):
+        sentinels = {"/profile/": ["text:Classic — 1,400", "text:Missing score"]}
+        sample = '- listitem: Classic — 1,400 — 8/25/2025'
+        missing = self.check("/profile/", sample, sentinels)
+        self.assertEqual(missing, ["text:Missing score"])
 
     def test_reports_nothing_for_route_not_in_map(self):
         sentinels = {"/profile/": ["Tong — 8 unlocked"]}

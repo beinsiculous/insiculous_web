@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
 import GameEmbed from '../../components/GameEmbed.astro';
 import { publishedPosts } from '../../lib/devlog-posts.js';
+import { readGameCatalogs } from '../../lib/games-catalog-files.js';
 
 export async function getStaticPaths() {
   const games = await getCollection('games');
@@ -16,27 +17,67 @@ export async function getStaticPaths() {
 const { game } = Astro.props;
 const { Content } = await render(game);
 
+// Only a playable game has a manifest (readGameCatalogs skips the rest), so only it has a board.
+const [catalog] = readGameCatalogs([game]);
+
 const now = new Date();
 const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
   (post) => post.data.game?.id === game.id
 );
 ---
 
-<BaseLayout title={`${game.data.title} — Be Insiculous`} description={game.data.blurb}>
+<BaseLayout title={`${game.data.title} — Be Insiculous`} description={game.data.blurb} wideMain={true}>
   <header class="game-header">
     <h1>{game.data.title}</h1>
     <StatusBadge status={game.data.status} />
   </header>
   <p class="blurb">{game.data.blurb}</p>
 
-  <GameEmbed
-    src={game.data.wasm}
-    title={game.data.title}
-    width={game.data.width}
-    height={game.data.height}
-    screenshot={game.data.screenshots[0]}
-    screenshotAlt={game.data.screenshots[0] && `${game.data.title} running in a browser`}
-  />
+  <div class="game-chrome">
+    <GameEmbed
+      src={game.data.wasm}
+      title={game.data.title}
+      gameSlug={game.id}
+      width={game.data.width}
+      height={game.data.height}
+      coordinateProgress={true}
+      screenshot={game.data.screenshots[0]}
+      screenshotAlt={game.data.screenshots[0] && `${game.data.title} running in a browser`}
+      controller={game.data.controller}
+    />
+
+    <aside class="game-information" aria-label={`${game.data.title} information`}>
+      <section>
+        <h2>Default controls</h2>
+        <p class="muted">Keys you remap in the game take precedence over these defaults.</p>
+        <ul>{game.data.controls.map((control) => <li>{control}</li>)}</ul>
+      </section>
+      <section>
+        <h2>How to win</h2>
+        <ul>{game.data.winConditions.map((condition) => <li>{condition}</li>)}</ul>
+      </section>
+      {
+        catalog && (
+          <section>
+            <h2>High scores</h2>
+            <div id="gameHighScores" data-game-slug={game.id}></div>
+          </section>
+        )
+      }
+      {
+        catalog && (
+          <section class="achievements">
+            <h2>Achievements</h2>
+            <p class="achievements-intro">
+              {catalog.achievements.length} to find. They unlock as you play and are recorded on this
+              device only — your <a href="/profile/#achievements">profile</a> holds every game.
+            </p>
+            <div id="gameAchievementsBoard" data-catalogs={JSON.stringify([catalog])} />
+          </section>
+        )
+      }
+    </aside>
+  </div>
 
   {
     game.data.editor && (
@@ -99,15 +140,72 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
      and a game without a wasm build writes nothing. */
   game.data.wasm && (
     <script>
-      import { maybePromptForProfile, totalAchievementCount } from "../../lib/achievements.js";
+      import { maybePromptForProfile, renderAchievementsBoard, totalAchievementCount } from "../../lib/achievements.js";
+      import { loadGameUnlocks } from "../../lib/games-achievements.js";
+      import { readEmbeddedCatalogs } from "../../lib/games-catalog.js";
+      import { gameStorageKeys } from "../../lib/games-saves.js";
+      import { gameScoresSignature } from "../../lib/games-scores.js";
+      import { renderHighScores } from "../../lib/game-progress-view.js";
 
-      // First-achievement watch. The WASM writes unlocks to localStorage mid-play, and this page is
-      // the only place an achievement can arrive during a session — every other page reads the
-      // stores once, at load. So while this page is open with none recorded, poll every 5s (and on
-      // visibilitychange, because a backgrounded tab's timers are throttled exactly when the person
-      // alt-tabs back to check) until the count moves off zero, then offer the once-ever
-      // create-profile prompt and stop. The interval is cleared on pagehide so a bfcached page does
-      // not keep polling a store it can no longer prompt about.
+      // Same-tab saves arrive through the engine's synchronous event; the listener only schedules
+      // one cheap refresh. Polling remains for older bundles and the once-ever profile prompt.
+      const board = document.getElementById("gameAchievementsBoard");
+      const scoreBoard = document.getElementById("gameHighScores");
+      const catalogs = readEmbeddedCatalogs(board);
+      const gameSlugs = catalogs.map((catalog) => catalog.slug);
+      const relevantSaveKeys = new Set(gameSlugs.flatMap((slug) => [
+        ...gameStorageKeys(slug, "achievements"),
+        ...gameStorageKeys(slug, "scores"),
+      ]));
+      // Ids and dates, not a count: achievements cleared in another tab and a different set of
+      // the same size earned since would leave a count unchanged and the board showing stale rows.
+      const recordedUnlocksSignature = () =>
+        JSON.stringify(gameSlugs.map((slug) =>
+          loadGameUnlocks(slug).map((unlock) => [unlock.id, unlock.unlockedAt?.getTime() ?? null])
+        ));
+
+      let shownUnlocksSignature: string | null = null;
+      let shownScoresSignature: string | null = null;
+      let awaitingFirstAchievement = totalAchievementCount() === 0;
+      let promptInFlight = false;
+      const isGameCanvasFocused = () => {
+        const active = document.activeElement;
+        return active instanceof HTMLCanvasElement && active.id === 'game-canvas';
+      };
+      const check = () => {
+        const unlocksSignature = recordedUnlocksSignature();
+        if (board && unlocksSignature !== shownUnlocksSignature) {
+          renderAchievementsBoard(board, {
+            types: ["game"],
+            includeLocked: true,
+            gameCatalogs: catalogs,
+            gameSlugs,
+          });
+          shownUnlocksSignature = unlocksSignature;
+        }
+        if (scoreBoard) {
+          const scoresSignature = JSON.stringify(gameSlugs.map(gameScoresSignature));
+          if (scoresSignature !== shownScoresSignature) {
+            if (gameSlugs[0]) renderHighScores(scoreBoard, gameSlugs[0]);
+            shownScoresSignature = scoresSignature;
+          }
+        }
+        const gameCanvasFocused = isGameCanvasFocused();
+        if (
+          awaitingFirstAchievement &&
+          !promptInFlight &&
+          totalAchievementCount() > 0 &&
+          !gameCanvasFocused &&
+          !document.hidden
+        ) {
+          awaitingFirstAchievement = false;
+          promptInFlight = true;
+          void maybePromptForProfile({ gameCanvasFocused, pageHidden: document.hidden }).finally(() => {
+            promptInFlight = false;
+          });
+        }
+      };
+
       let watch: ReturnType<typeof setInterval> | null = null;
       const stopWatching = () => {
         if (watch !== null) {
@@ -115,24 +213,87 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
           watch = null;
         }
       };
-      const checkForFirstAchievement = () => {
-        if (totalAchievementCount() > 0) {
-          stopWatching();
-          maybePromptForProfile();
-        }
+      let refreshScheduled = false;
+      const scheduleRefresh = (key: unknown) => {
+        if (typeof key !== "string" || !relevantSaveKeys.has(key) || refreshScheduled) return;
+        refreshScheduled = true;
+        setTimeout(() => {
+          refreshScheduled = false;
+          check();
+        }, 0);
       };
-      if (totalAchievementCount() === 0) {
-        watch = setInterval(checkForFirstAchievement, 5000);
-        document.addEventListener("visibilitychange", () => {
-          if (!document.hidden) checkForFirstAchievement();
-        });
-        window.addEventListener("pagehide", stopWatching);
-      }
+      window.addEventListener("insiculous-save", (event) => {
+        scheduleRefresh((event as CustomEvent).detail);
+      });
+      window.addEventListener("storage", (event) => scheduleRefresh(event.key));
+
+      // pageshow fires after the first load too, so this is the one place the watch starts.
+      window.addEventListener("pageshow", () => {
+        stopWatching();
+        check();
+        watch = setInterval(check, 5000);
+      });
+      window.addEventListener("pagehide", stopWatching);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) check();
+      });
+      document.addEventListener("focusout", (event) => {
+        if ((event.target as Element | null)?.id === 'game-canvas') {
+          setTimeout(check, 0);
+        }
+      });
+      check();
     </script>
   )
 }
 
 <style>
+  .game-chrome {
+    display: grid;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  @container (width >= calc(800px + 2rem + 2px + 20rem + 1.5rem)) {
+    .game-chrome {
+      grid-template-columns: minmax(0, calc(800px + 2rem + 2px)) minmax(0, 20rem);
+    }
+  }
+
+  .game-information {
+    min-width: 0;
+  }
+
+  .game-information section {
+    margin-bottom: 2rem;
+  }
+
+  .game-information h2 {
+    margin-bottom: 0.6rem;
+  }
+
+  .game-information ul {
+    padding-left: 1.25rem;
+  }
+
+  .game-information li {
+    margin-bottom: 0.55rem;
+  }
+
+  .game-information :global(.high-scores) {
+    padding-left: 1.25rem;
+  }
+
+  .game-information :global(.high-scores li) {
+    margin-bottom: 0.55rem;
+    overflow-wrap: anywhere;
+  }
+
+  .muted {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+  }
+
   .game-header {
     display: flex;
     align-items: center;
@@ -160,6 +321,10 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
   .screenshots img {
     border: 1px solid var(--border);
     border-radius: 8px;
+  }
+
+  .achievements-intro {
+    max-width: 42em;
   }
 
   .editor-link,

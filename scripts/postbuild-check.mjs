@@ -6,7 +6,7 @@
 //    generated /games/<slug>/ page in dist/.
 // 2. Cloudflare Pages rejects any single asset over 25 MiB. Catch oversized
 //    files (usually .wasm) locally instead of at deploy time.
-// 3. Every `wasm`/`capsule`/`namePlate`/`screenshots` path referenced in games frontmatter must
+// 3. Every `wasm`/`editor`/`capsule`/`namePlate`/`screenshots` path in games frontmatter must
 //    exist as a file in dist/ — a typo'd path should fail the build, not
 //    surface when a visitor hits Play.
 // 4. Static accessibility checks on every built page: <html lang>, exactly one <h1>, alt on
@@ -33,20 +33,32 @@
 //    sends its visitors to a page or file that exists in dist/. A renamed game's old links are
 //    otherwise a silent 404, and a typo'd destination a redirect to one. The rule lives in
 //    scripts/lib/redirects-check.mjs, pinned by tests/test_postbuild_check.py.
+// 10. Every category key in data/categories.json's order (plus --flexible) is defined as a CSS
+//     custom property (--<key>) in the built FaceLayout stylesheet and dist/app/shared/themes.css.
+// 11. Versioned bundle directories match their recorded content fingerprints, and each embed
+//     points at one of those directories.
+// 12. `public/midi-evil/` holds no index.html, as check 1 for the games, and every page that names
+//     MIDI Evil's bundle in its `midi-evil-bundle` meta names a recorded version, as
+//     `/midi-evil/vN/`, whose shell.json says it is that version: the page's markup and the bundle
+//     it loads are of one release.
 
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { findGluedBoundaries, findStraightApostrophes } from './lib/prose-check.mjs';
 import { findRedirectProblems } from './lib/redirects-check.mjs';
+import {
+  bundleKind, checkBuiltBundles, isBundleFile, MANIFEST, parseVersions, readBundles,
+} from './lib/bundle-versions.mjs';
 
 // Anchor to the project root regardless of cwd.
 const ROOT = resolve(import.meta.dirname, '..');
 const DIST = join(ROOT, 'dist');
 const PUBLIC_GAMES = join(ROOT, 'public', 'games');
 const PUBLIC_PLAYGROUND = join(ROOT, 'public', 'playground');
+const PUBLIC_MIDI_EVIL = join(ROOT, 'public', 'midi-evil');
 const CONTENT_GAMES = join(ROOT, 'src', 'content', 'games');
-// The default bundle PlaygroundEmbed.astro loads (`/playground/v2/game.js`): bump both together.
-const PLAYGROUND_PROJECTS = join(DIST, 'playground', 'v2', 'assets', 'projects.json');
+// The default bundle PlaygroundEmbed.astro loads (`/playground/v9/game.js`): bump both together.
+const PLAYGROUND_PROJECTS = join(DIST, 'playground', 'v9', 'assets', 'projects.json');
 const REDIRECTS = join(DIST, '_redirects');
 // Every renamed game's redirect lines carry this code. Permanent, because the renames have lived
 // on main unreverted; from here a rollback of a rename is forward-fix only, since a browser that
@@ -56,6 +68,9 @@ const REDIRECT_CODE = 301;
 
 const SIZE_LIMIT = 25 * 1024 * 1024; // Cloudflare Pages per-file limit
 const errors = [];
+const bundleEntrypoints = new Set();
+// Every recorded, built bundle, read by check 12.
+let builtBundles = new Map();
 // Filled by check 3's walk of the games entries, read by check 9.
 const renamedGames = [];
 
@@ -70,6 +85,7 @@ function walk(dir, onFile) {
 for (const [dir, label] of [
   [PUBLIC_GAMES, 'public/games/'],
   [PUBLIC_PLAYGROUND, 'public/playground/'],
+  [PUBLIC_MIDI_EVIL, 'public/midi-evil/'],
 ]) {
   if (existsSync(dir)) {
     walk(dir, (path) => {
@@ -78,7 +94,7 @@ for (const [dir, label] of [
       if (basename(path).toLowerCase() === 'index.html') {
         errors.push(
           `${path}: index.html inside ${label} would overwrite the generated page in dist/. ` +
-          `Drop in only the wasm-bindgen output (game.js, game_bg.wasm, assets) — never index.html.`
+          `Drop in only the bundle's own files (wasm-bindgen's output and what its kind adds) — never index.html.`
         );
       }
     });
@@ -97,6 +113,18 @@ if (existsSync(DIST)) {
   });
 }
 
+try {
+  const versions = parseVersions(readFileSync(join(ROOT, MANIFEST), 'utf8'));
+  const bundles = readBundles(DIST);
+  checkBuiltBundles(versions, bundles);
+  builtBundles = bundles;
+  for (const path of bundles.keys()) {
+    if (bundleKind(path).entrypoints.includes('game.js')) bundleEntrypoints.add(`/${path}/game.js`);
+  }
+} catch (error) {
+  errors.push(error.message);
+}
+
 // Frontmatter asset references: naive-but-sufficient extraction for this
 // repo's own frontmatter style (quoted paths; screenshots as an inline
 // [...] array or "- item" lines).
@@ -107,8 +135,12 @@ if (existsSync(DIST) && existsSync(CONTENT_GAMES)) {
     const frontmatter = source.split(/^---\s*$/m)[1] ?? '';
     const refs = [];
 
-    const wasm = frontmatter.match(/^wasm:\s*['"]([^'"]+)['"]/m);
-    if (wasm) refs.push(wasm[1]);
+    for (const field of ['wasm', 'editor']) {
+      const bundle = frontmatter.match(new RegExp(`^${field}:\\s*['"]([^'"]+)['"]`, 'm'));
+      if (bundle && !bundleEntrypoints.has(bundle[1])) {
+        errors.push(`${path}: ${field} '${bundle[1]}' must point to a recorded versioned bundle's game.js.`);
+      }
+    }
 
     for (const field of ['capsule', 'namePlate']) {
       const image = frontmatter.match(new RegExp(`^${field}:\\s*['"]([^'"]+)['"]`, 'm'));
@@ -163,20 +195,30 @@ if (existsSync(DIST) && existsSync(CONTENT_GAMES)) {
 // at all, so the obvious regressions fail fast.
 if (existsSync(DIST)) {
   walk(DIST, (path) => {
-    if (!path.endsWith('.html')) return;
+    if (!path.endsWith('.html') || isBundleFile(path.slice(DIST.length))) return;
     const html = readFileSync(path, 'utf8');
+
+    for (const meta of html.matchAll(/<meta\b[^>]*\bname="midi-evil-bundle"[^>]*>/g)) {
+      const base = meta[0].match(/\bcontent="([^"]*)"/)?.[1] ?? '';
+      const named = /^\/(midi-evil\/v[1-9][0-9]*)\/$/.exec(base)?.[1];
+      if (!named || !builtBundles.has(named)) {
+        errors.push(`${path}: the midi-evil-bundle meta '${base}' must name a recorded bundle as /midi-evil/vN/.`);
+        continue;
+      }
+      const described = JSON.parse(readFileSync(join(DIST, named, 'shell.json'), 'utf8'));
+      if (`midi-evil/${described.version}` !== named) {
+        errors.push(`${path}: the page names ${named}, whose shell.json says it is ${described.version}.`);
+      }
+    }
 
     if (!/<html[^>]*\blang=/.test(html)) {
       errors.push(`${path}: <html> has no lang attribute — screen readers need it to pick a voice.`);
     }
 
-    // Every embed names its wasm glue in data-wasm-src (GameEmbed from frontmatter, PlaygroundEmbed
-    // from its default); a bumped version dir that misses one leaves a page that says "Failed to
-    // start" to every visitor, so the reference must resolve like a frontmatter one does.
+    // Check the rendered reference too, including the standalone playground's default.
     for (const match of html.matchAll(/data-wasm-src="([^"]+)"/g)) {
-      const target = join(DIST, match[1].replace(/^\//, ''));
-      if (!existsSync(target) || !statSync(target).isFile()) {
-        errors.push(`${path}: embeds '${match[1]}' but ${target} does not exist.`);
+      if (!bundleEntrypoints.has(match[1])) {
+        errors.push(`${path}: embed '${match[1]}' must point to a recorded versioned bundle's game.js.`);
       }
     }
 
@@ -295,6 +337,26 @@ if (existsSync(DIST)) {
       },
     });
     for (const problem of problems) errors.push(`${REDIRECTS}: ${problem}`);
+  }
+}
+
+// 10. Category CSS custom properties match data/categories.json order (+ --flexible).
+if (existsSync(DIST)) {
+  const { order } = JSON.parse(readFileSync(join(ROOT, 'data', 'categories.json'), 'utf8'));
+  const expectedProperties = [...order, 'flexible'].map((categoryKey) => `--${categoryKey}`);
+  const astroDir = join(DIST, '_astro');
+  const faceSheets = existsSync(astroDir)
+    ? readdirSync(astroDir).filter((name) => /^FaceLayout\..*\.css$/.test(name)).map((name) => join(astroDir, name))
+    : [];
+  if (faceSheets.length === 0) errors.push(`${astroDir}: no built FaceLayout.*.css found for category property check.`);
+  const faceCss = faceSheets.map((filePath) => readFileSync(filePath, 'utf8')).join('\n');
+  const themesCssPath = join(DIST, 'app', 'shared', 'themes.css');
+  const themesCss = existsSync(themesCssPath) ? readFileSync(themesCssPath, 'utf8') : null;
+  if (themesCss === null) errors.push(`${themesCssPath}: missing built themes.css for category property check.`);
+  for (const property of expectedProperties) {
+    const pattern = new RegExp(`(?:^|[{;\\s])${property}\\s*:`);
+    if (faceSheets.length > 0 && !pattern.test(faceCss)) errors.push(`FaceLayout CSS: missing category custom property ${property}.`);
+    if (themesCss !== null && !pattern.test(themesCss)) errors.push(`${themesCssPath}: missing category custom property ${property}.`);
   }
 }
 

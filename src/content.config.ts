@@ -10,6 +10,8 @@ const games = defineCollection({
     .object({
       title: z.string(),
       blurb: z.string(),
+      controls: z.array(z.string()).min(1),
+      winConditions: z.array(z.string()).min(1),
       // 'playable' = runs in the browser on this site (requires wasm).
       // 'alpha' = full gameplay loop on desktop, still getting polish.
       status: z.enum(['playable', 'alpha', 'in-development', 'prototype']),
@@ -27,7 +29,7 @@ const games = defineCollection({
       // its presence is what builds the game a /playground/<slug>/ page.
       editor: z.string().startsWith('/').optional(),
       // Slug of a Web Playground project on /playground/ whose rules are this game's, as scripts
-      // (tong's is 'pong', the playground project's own slug). Its presence puts an "edit on the
+      // (tong's is 'tong', the playground project's own slug). Its presence puts an "edit on the
       // playground" button on the game's play page; a game whose rules are still compiled in
       // has none. postbuild-check.mjs holds the slug against the bundle's projects.json.
       playgroundProject: z.string().regex(/^[a-z0-9-]+$/).optional(),
@@ -46,6 +48,42 @@ const games = defineCollection({
       // hung above it on the shelf, because the titles' lettering is art, not a font. Required for
       // the same reason capsule is.
       namePlate: z.string().startsWith('/'),
+      // Optional browser party-room controller metadata. When declared on a playable game,
+      // GameEmbed renders the Host Room drawer and /join/ adapts its touch/keyboard layout to match.
+      controller: z
+        .object({
+          maxPlayers: z.number().int().min(2).max(8).default(2),
+          hostPlaysLocally: z.boolean().default(true),
+          layout: z.enum([
+            'vertical-paddle',
+            'horizontal-paddle',
+            'dpad-action',
+            'rotate-thrust-fire',
+            'buttons-4',
+          ]),
+          actions: z
+            .array(
+              z.object({
+                action: z.enum([
+                  'move-up',
+                  'move-down',
+                  'move-left',
+                  'move-right',
+                  'action-1',
+                  'action-2',
+                  'action-3',
+                  'action-4',
+                  'menu',
+                  'cancel',
+                  'select',
+                ]),
+                label: z.string().min(1).max(24),
+              })
+            )
+            .max(8)
+            .default([]),
+        })
+        .optional(),
       order: z.number().default(0),
     })
     .refine((game) => game.status !== 'playable' || game.wasm !== undefined, {

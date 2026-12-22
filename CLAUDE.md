@@ -7,7 +7,7 @@
 > the rebuild. Do not plan new work from it.
 
 One repository, two surfaces of one site (`docs/app.md`): the **Be Insiculous** studio (`/`,
-`/games/`, `/achievements/`, `/devlog/`, `/engine/`) and the planner face **FortKnight** (`/fortknight/`), with the
+`/games/`, `/devlog/`, `/engine/`, `/midi-evil/`) and the planner face **FortKnight** (`/fortknight/`), with the
 shared profile at `/profile/`. The second face, **Fork Knife** (`/forkknife/`), was removed from the
 live site on 2026-08-28; its chain stays as design documents (`docs/meal-plan.md`,
 `docs/fork-knife-chain.md`), and its menu views land under `/fortknight/forkknife/` when that page
@@ -61,6 +61,7 @@ and never uploaded. Never through `data/`.
 python3 scripts/validate.py                       # schemas + referential rules + the schedule sweep; exit 1 on error
 python3 scripts/validate.py --overlay examples/workbook           # the same on the workbook sample set
 python3 -m unittest discover tests                # test suite (also `npm run test:data`)
+npm run test:scripts                             # browser-script unit tests (also in verify)
 npm run dev                                       # the site: / (studio) + /fortknight/ + /profile/
 npm run validate                                  # validate.py alone
 npm run verify                                    # what CI gates the deploy on: validate + tests + check + build + a11y + the layout gate
@@ -75,7 +76,7 @@ The edit loop is now just: change `data/` → `npm run validate` → tests. Noth
 nothing to commit alongside.
 Every push to `main` (production) or `dev` (staging) deploys (`.github/workflows/deploy.yml`):
 validate → tests → `astro check` → build → axe-core over every page → the announce gate
-(`npm run announce`) → the layout gate (`LARGE_TEXT=1 npm run shots`) → `wrangler deploy` → a request to the live domain.
+(`npm run announce`) → the keyboard gate (`npm run keyboard`) → the layout gate (`LARGE_TEXT=1 npm run shots`) → `wrangler deploy` → a request to the live domain.
 
 ## Coding conventions (apply to Python, JavaScript, and JSON field names)
 - **Human-readable names, no abbreviations.** `estimatedStartTime`, not `estStart`; `dayKey`, not `dk`; `durationMinutes`, not `dur`. Loop variables included (`activity`, not `a`).
@@ -128,12 +129,16 @@ gates a word glued to an inline tag and a straight apostrophe — Astro drops th
 word and an inline tag on the next source line, so keep the tag on the word’s line),
 `scripts/a11y-check.mjs` (axe-core over
 **every** built page, WCAG 2.2 AA), `scripts/announce-check.mjs` (the browser’s accessibility tree
-over every route and scenario: landmarks, heading levels, named controls and regions), and
+over every route and scenario: landmarks, heading levels, named controls and regions),
+`scripts/keyboard-check.mjs` (Playwright Tab walkthrough over every route and scenario: DOM order,
+`:focus-visible`, Escape handling, and MIDI Evil's canvas keeping one height across its stops with
+each stop's name, role and state in sight, also at 320 CSS px),
 `scripts/screenshot-pages.mjs` (every page answers 200 and none scrolls sideways — desktop, phone,
-641px, and the two extra passes under `LARGE_TEXT=1`: 125% text on a phone, and 320 CSS px reflow).
+641px, and the two extra passes under `LARGE_TEXT=1`: 125% text on a phone, and 320 CSS px reflow), and
+`scripts/boot-check.mjs` (headless Chromium with SwiftShader WebGPU verifies `/playground/` fires `playground-ready`, responds on the bridge, mirrors revisioned errors into their live region and copies the last nonempty status through the DOM button without losing focus).
 The target they hold is WCAG 2.2 AA with no separate "blind mode" — one properly semantic
 codebase. After changing a layout or an interactive component, also do the manual pass the PR template
-lists (keyboard-only, one screen-reader run on new interactions, 200% text size look on a phone).
+lists (focus-ring contrast look, one screen-reader run on new interactions, 200% text size look on a phone).
 
 **The keep-fed pages are live; the creation chain is gone from `main`.** `main` is production and
 only receives merges — `dev` integrates, and a `dev → main` pull request is the deploy. Commit on
@@ -147,11 +152,11 @@ pins the **2026-08-26** snapshot, before the 2026-08-28/29 naming settlements, s
 removal* comes from `main` history (the removal commit's parent), not the tag. Restoring from the tag
 alone would reintroduce naming drift. The face branches `fortknightdev` and `forknifedev` are that
 chain's playgrounds, never merge, and are local-only as of 2026-08-29 — deleted from origin and kept
-off it by a `pre-push` hook.
+off it by tracked `hooks/pre-push`, installed by the working set's `scripts/setup.sh`.
 
 Live on `main`'s lineage: FortKnight's Overview, `/fortknight/keep/`, the fourteen
-`/fortknight/days/<dayKey>/` pages, `/fortknight/achievements/`, `/profile/`, and the studio pages
-including `/achievements/`. Fork Knife's `/forkknife/*` routes are removed; its menu rendering lands
+`/fortknight/days/<dayKey>/` pages, `/fortknight/achievements/`, `/profile/`, and the studio pages.
+Fork Knife's `/forkknife/*` routes are removed; its menu rendering lands
 under `/fortknight/forkknife/` (`#18`).
 
 **The keep** is a small file written by `src/lib/champion/keep-writer.js` from a Champion's keep — by `scripts/export_keep.py` today (the private keep stays outside this checkout), by the slab-upload builder (`#24`) later, and by the phone when it returns: the fourteen
@@ -194,7 +199,9 @@ also sit under its **former key**, `beinsiculous.games.<formerSlug>.achievements
 `formerSlug`), which its old bundles wrote: the engine reads that former slot at boot, folds it into
 memory and never writes it — the next save lands in the new key only — and the boards show the
 **union** of the two keys (an id in both keeps its earliest date), so progress shows before the
-renamed game is opened; clearing removes both. The site only reads. **Insiculous** (site-wide) and
+renamed game is opened; clearing removes both. Display reads these keys; the Profile's versioned
+backup restore writes only the native shapes under the Web Lock contract in the engine's
+`docs/WEB_SAVES.md`, with bidirectional parser fixtures pinned in both repos. **Insiculous** (site-wide) and
 **FortKnight** achievements are written by the site itself into one store,
 `beinsiculous.achievements`, with the same `{"unlocks": {"<id>": {"unlocked_at": <unix seconds>}}}`
 shape; the registry of ids, titles, descriptions and types lives in `src/lib/achievements.js`. Two stores because
@@ -203,21 +210,30 @@ and sharing a key with the site's own unlocks would let one migrate into the oth
 `keep-store.js` argument). Initial achievements: `player` (insiculous — opened `/games/`) and
 `moved-in` (fortknight — loaded a keep).
 
-`/achievements/` is the every-achievement board — a studio page (BaseLayout, a nav entry after
-Games). Every game’s full list comes from its bundle’s `achievements.json`, the engine’s own registry
+The every-achievement board is the Achievements panel of `/profile/` (`#achievements`). It was
+its own studio page with a nav entry, `/achievements/`, until 2026-11-13; that route is now a
+redirect stub, because the board moved rather than went. Every game’s full list comes from its
+bundle’s `achievements.json`, the engine’s own registry
 exported by the game’s native binary (`--achievements-manifest`, written by the engine repo’s
 `scripts/build_wasm.sh`) and read
-at build time; a playable game without a manifest fails the build. `/achievements/` lists all three
+at build time; a playable game without a manifest fails the build. The profile board lists all three
 types locked **and** unlocked with descriptions, unlocked sorting above locked within each group and
-each game group displaying its full manifest (hidden entries masked until unlocked). `/games/` and
-`/profile/` stay unlocked-only, using the manifests’ names instead of prettified ids;
+each game group displaying its full manifest (hidden entries masked until unlocked); it runs the
+page’s length, with no scroll box. A game’s play page (`/games/<slug>/`) carries that one game’s
+full list beside the embed, together with default controls, win conditions and best-per-mode scores;
+it redraws achievements and scores immediately from the engine’s `insiculous-save` event (polling is
+only the fallback for older bundles). `/profile/` also has a compact per-game progress rollup and a
+versioned game achievement/high-score export/import panel. Scores use the engine’s
+`beinsiculous.games.<slug>.scores` documents, merged across current and former keys with the native
+dedupe/order/ten-entry cap (`src/lib/games-scores.js`). `/games/` stays unlocked-only,
+using the manifests’ names instead of prettified ids;
 `/fortknight/achievements/` narrows to the active profile’s unlocked fortnight achievements, and sits
 in the face nav as the final entry. `/games/` shows the games as a grid in play order — one
 tile per game, its name plate, drawn in its title’s lettering, over its capsule art, the whole tile one link to the game’s play
-page; the “edit on the playground” button is on the play page of a game whose rules are scripts on
+page, with the game’s achievement count under it (this device’s progress once it has an unlock
+there; `gameAchievementProgress` counts it the way the board’s heading does); the “edit on the playground” button is on the play page of a game whose rules are scripts on
 the playground (`playgroundProject` in its frontmatter; Tong today) — and carries a
-game-achievements board under it; `/profile/`’s achievements panel shows all three types
-in a scroll box, keyboard-reachable (tabindex + an accessible name). A visitor with no profile is offered one where
+game-achievements board under it. A visitor with no profile is offered one where
 achievements happen: `/` and `/fortknight/` carry Create-a-profile buttons, and the first time an
 achievement exists with no profile saved, the naming dialog (`askProfileName` in
 `src/lib/profile-name-dialog.js`) opens — once ever, the settled flag riding beside the store under
@@ -271,7 +287,7 @@ Hook behavior is covered by `tests/test_hooks.py`.
 ## Where to look
 | need | file |
 |------|------|
-| why any of this exists — the studio's banner, the two registers (studio professional / the four projects quirky), what each surface argues, and the art policy's wording | `docs/thesis.md` |
+| why any of this exists — the studio's banner, the two registers (studio professional / the four projects quirky), what each surface argues, and the art policy's wording | `insiculous/docs/thesis.md` |
 | concepts and vocabulary | `docs/domain.md` |
 | every JSON file and field | `docs/data-model.md`, `data/schema/*.schema.json` |
 | how the workbook mapped to JSON, known quirks | `docs/workbook-mapping.md` |

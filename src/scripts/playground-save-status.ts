@@ -2,9 +2,8 @@
  * The playground bar's save indicator: what this browser has done with the editor's
  * edits, read from the engine's `playground_save_state` once per poll.
  *
- * The output is a live region, so the text is written only when the reading changes,
- * and a save that lands inside the debounce window is never announced at all — a
- * Ctrl+S that completes in 50 ms should not make the bar say two things.
+ * The first reading populates the bar. Only later changes reach the live region, and
+ * a save that lands inside the debounce window skips the interim “Saving…” message.
  */
 
 export interface SaveStatusBridge {
@@ -21,10 +20,11 @@ const SAVING_ANNOUNCE_MILLISECONDS = 400;
 
 export function createSaveStatus(
   bridge: SaveStatusBridge,
-  element: HTMLElement | null,
+  indicator: HTMLElement | null,
+  announcement: HTMLElement | null,
   extraDirty?: () => boolean
 ): SaveStatus {
-  let lastText = '';
+  let lastText: string | undefined;
   let savingTimerId = 0;
   // Whether the saving period now open has armed its timer or already announced, so
   // the timer is armed once per period rather than re-armed on every poll.
@@ -32,8 +32,9 @@ export function createSaveStatus(
 
   const write = (text: string) => {
     if (text === lastText) return;
+    if (indicator) indicator.textContent = text;
+    if (lastText !== undefined && announcement) announcement.textContent = text;
     lastText = text;
-    if (element) element.textContent = text;
   };
 
   const textFor = (state: string, reason: string): string => {
@@ -99,5 +100,5 @@ export function createSaveStatus(
     applyReading(state, typeof reason === 'string' ? reason : '');
   };
 
-  return { poll, current: () => lastText };
+  return { poll, current: () => lastText ?? '' };
 }

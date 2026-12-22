@@ -1,0 +1,206 @@
+---
+/**
+ * MIDI Evil in the browser: the workstation's bundle, kept in public/midi-evil/vN/, in the site's
+ * application layout. The editor's markup is the bundle's own shell.html, cut from the
+ * application's page when the bundle was synced, and shell.json says what the site needs outside
+ * it: the heading's id, tabindex and text, which this layout renders, and the ids the loader reads.
+ * So the site names none of the application's ids, and a new bundle is the one path below.
+ *
+ * The bundle's base is named once, in the midi-evil-bundle meta: the loader imports the
+ * application from there and the application starts its workers from there.
+ * postbuild-check.mjs holds the meta to a recorded bundle whose shell.json is of that version.
+ *
+ * The site has no client-side router, so every link away is a real navigation and the
+ * application's own guard asks before unsaved work is left.
+ */
+import AppLayout from '../../layouts/AppLayout.astro';
+
+const bundleFiles = import.meta.glob('/public/midi-evil/v2/shell.{html,json}', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+}) as Record<string, string>;
+const fileEnding = (ending: string) => {
+  const found = Object.entries(bundleFiles).find(([path]) => path.endsWith(ending));
+  if (!found) throw new Error(`The MIDI Evil bundle has no shell${ending}.`);
+  return found[1];
+};
+const shell = fileEnding('.html');
+const described = JSON.parse(fileEnding('.json'));
+const bundleBase = `/midi-evil/${described.version}/`;
+---
+
+<AppLayout
+  title="MIDI Evil in the browser — Be Insiculous"
+  description="MIDI Evil, the music workstation, running in the browser: compose with the keyboard and a screen reader, play the song, and save the project."
+  headingId={described.heading.id}
+  headingTabindex={described.heading.tabindex}
+>
+  <meta slot="head" name="midi-evil-bundle" content={bundleBase} />
+  <Fragment slot="heading">{described.heading.text}</Fragment>
+
+  <div class="midi-evil-play" data-shell={JSON.stringify(described)}>
+    <div class="midi-evil-shell">
+      <Fragment set:html={shell} />
+    </div>
+    <section class="midi-evil-desktop" aria-labelledby="desktop-workstation-heading" hidden>
+      <h2 id="desktop-workstation-heading">The desktop workstation</h2>
+      <p>
+        MIDI Evil is a desktop application first, and it needs nothing from a browser: <a href="https://github.com/beinsiculous/midi-evil">get it on GitHub →</a>
+      </p>
+    </section>
+  </div>
+</AppLayout>
+
+<script>
+  import { startMidiEvil } from '../../scripts/midi-evil-play.ts';
+
+  startMidiEvil();
+</script>
+
+<style is:global>
+  /* The editor has the keys: Space, the arrows, Home and End are its own, so the document never
+     scrolls. A window too short for the banner, the shell and the footer scrolls the workspace
+     within itself instead of clipping it. */
+  html:has(.midi-evil-play),
+  html:has(.midi-evil-play) body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  html:has(.midi-evil-play) body {
+    min-height: 0;
+  }
+
+  html:has(.midi-evil-play) .workspace {
+    overflow: auto;
+    padding: 0.5rem 0.75rem;
+  }
+
+  /* The editor's text entry, which its toolkit appends to the body and draws nothing of: in the
+     page's own colours, not the browser's black, so its text, while a field is edited, reads
+     against the page. */
+  html:has(.midi-evil-play) body > input {
+    color: inherit;
+  }
+
+  .midi-evil-play {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    min-width: 0;
+  }
+
+  /* The shell's own elements, by what they are: the notes' button, the notes, the canvas, the
+     current element's section and Leave the editor. */
+  .midi-evil-shell {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.25rem;
+    min-height: 0;
+  }
+
+  .midi-evil-shell > * {
+    flex: none;
+  }
+
+  .midi-evil-shell > button {
+    align-self: flex-start;
+    padding: 0.125rem 0.625rem;
+    color: var(--text-bright);
+    background: var(--surface-raised);
+    border: 1px solid var(--border-bright);
+    font: inherit;
+  }
+
+  /* The notes give up their room long before the editor does, and scroll within themselves. */
+  .midi-evil-shell > section[tabindex] {
+    flex: 0 1000 auto;
+    min-height: 3em;
+    max-height: 40vh;
+    overflow: auto;
+    padding: 0 0.5rem 0.5rem;
+    border: 1px solid var(--border);
+  }
+
+  .midi-evil-shell > section[tabindex] h2 {
+    font-size: 1rem;
+    margin: 0.5rem 0 0;
+  }
+
+  .midi-evil-shell > section[tabindex] h3 {
+    font-size: 0.95rem;
+    margin: 0.5rem 0 0;
+  }
+
+  .midi-evil-shell > section[tabindex] ul {
+    margin: 0;
+    padding-left: 1.25rem;
+  }
+
+  .midi-evil-shell > section[tabindex] p {
+    margin: 0.5rem 0 0;
+  }
+
+  /* The editor keeps at least this much height, in pixels so that it does not grow with the
+     text; the notes give up their height before it does. */
+  .midi-evil-shell > canvas {
+    display: block;
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: min(240px, 40vh);
+  }
+
+  .midi-evil-shell > [hidden] {
+    display: none;
+  }
+
+  /* The current element is two lines high, and four where its section is 34em wide or less, in
+     the section's own text, which a narrow window, zoom and a larger text size all reach, and
+     the window is at least 30em tall. That 30em is in the browser's own text size, as every
+     media condition's em is, not in the page's root or the section's. A window both narrow and
+     short, a phone on its side, keeps two lines, as it had before the element was given a height
+     of its own, so that Leave the editor stays in it, though a long name may be clipped there:
+     on MIDI Evil's own page, which never scrolls, four lines with the notes open need 29.5em of
+     window at 320 pixels wide. At any one window and text size its height never changes, so the
+     canvas above it keeps one height as the focus moves. Those lines hold every control's name,
+     role and state, the first sentence of what the element says: the widest measured, the
+     transport's at a long position, needs 29em for two lines and 15em for four. The keys after
+     them, which the Keyboard notes list, may be clipped from sight, and the whole text is still
+     the canvas's description, which assistive technology reads. Its line height is its own, so
+     that 3em is two lines. MIDI Evil's own page holds the same rule, in the same words, for the
+     shell: crates/evil-web/index.html in midi-evil. scripts/keyboard-check.mjs holds this copy. */
+  .midi-evil-shell > section:not([tabindex]) {
+    container-type: inline-size;
+  }
+
+  .midi-evil-shell > section:not([tabindex]) > p {
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+    height: 3em;
+    overflow: hidden;
+  }
+
+  @media (min-height: 30em) {
+    @container (max-width: 34em) {
+      .midi-evil-shell > section:not([tabindex]) > p {
+        height: 6em;
+      }
+    }
+  }
+
+  .midi-evil-desktop {
+    margin-top: 0.75rem;
+  }
+
+  .midi-evil-desktop h2 {
+    font-size: 1rem;
+    margin: 0;
+  }
+
+  .midi-evil-desktop p {
+    margin: 0.25rem 0 0;
+  }
+</style>

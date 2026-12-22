@@ -2,10 +2,27 @@
 title: 'Tong'
 formerSlug: 'pong'
 blurb: 'Tongs for paddles, a meatball for a ball, grills for goals, all of it from the Deion world — and you work the jaws yourself.'
+controls:
+  - 'Single player: W/A/S/D or the arrow keys move and work your tong; the CPU controls the other.'
+  - 'Two player: P1 uses W/A/S/D and P2 uses the arrow keys.'
+  - 'Up/down moves; left/right works the jaw. Push toward the court to bite and pull away to open.'
+winConditions:
+  - 'First tong to seven goals wins the match.'
 status: 'playable'
-wasm: '/games/tong/v6/game.js'
-editor: '/playground/pong/v5/game.js'
-playgroundProject: 'pong'
+wasm: '/games/tong/v11/game.js'
+editor: '/playground/pong/v9/game.js'
+playgroundProject: 'tong'
+controller:
+  maxPlayers: 2
+  hostPlaysLocally: true
+  layout: 'vertical-paddle'
+  actions:
+    - action: 'move-left'
+      label: 'Bite'
+    - action: 'move-right'
+      label: 'Open'
+    - action: 'action-1'
+      label: 'Serve'
 screenshots: ['/images/tong-rally-2026-09.png']
 capsule: '/images/capsules/ai_tong_capsule_256x256.png'
 namePlate: '/images/capsules/ai_tong_name_256x64.png'
@@ -29,6 +46,10 @@ Like every game in the series, it ships with the engine's signature **chaos
 modes**: Normal, Insane, Ridiculous, and *Insiculous* — all of it at once.
 Twelve achievements to chase, and the whole thing is localized in English and
 Pirate.
+
+*Countertop Circuit*, an original electro-funk score made in MIDI Evil, drives
+the match. Metallic hits and punchy goals answer the tune, with quiet ticks when
+the tongs start moving or reverse direction.
 
 Built on Insiculous 2D. Playable right here in the browser (WebGPU —
 Chrome/Edge, or Firefox with `dom.webgpu.enabled`); desktop builds

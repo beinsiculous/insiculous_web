@@ -1,6 +1,6 @@
 # Roadmap
 
-Why these choices and what each surface argues: `docs/thesis.md`.
+Why these choices and what each surface argues: `insiculous/docs/thesis.md`.
 
 **Scope.** This file tracks only what is specific to *this repository* — FortKnight's web surface
 and the parked Fork Knife chain's documents, and the studio pages. The Fort Knight plan itself
@@ -15,7 +15,7 @@ person's own AI workspace + apply-back), docs, tests.
 **Shipping status.** `main` is production. FortKnight's keep-fed pages are live — the Overview
 (`/fortknight/`), Keep (`/fortknight/keep/`) and the fourteen day pages
 (`/fortknight/days/<dayKey>/`), all reading a visitor-loaded keep — as are the achievements boards:
-the studio's `/achievements/`, listing every achievement the site knows, and the face's
+the Achievements panel of `/profile/`, listing every achievement the site knows, and the face's
 `/fortknight/achievements/`, the active profile's unlocked fortnight achievements. **The face is display-only as of 2026-08-30** (`docs/megaseed/display-only-face.md` in the working
 set): `/fortknight/{build,questionnaire,assistant,ask}/` were deleted outright rather than left as
 placeholders, along with the builder JavaScript, six Python CLIs, half of `fk_core` and the
@@ -25,8 +25,8 @@ until issues #18, #19 and #20 land — so `dev` → `main` is held until they do
 pages built on `fortknightdev` and `forknifedev` belong to the back-burnered creation chain, and
 those branches are its playgrounds — it no longer ships by merging (re-ruled 2026-08-28; the folded
 roadmap in the working set carries the ruling). Keep-fed replacements are built fresh in the `main`
-lineage. Both branches are local-only as of 2026-08-29: deleted from origin and kept off it by a
-`pre-push` hook, they exist on the maintainer's machine alone. The annotated tag
+lineage. Both branches are local-only as of 2026-08-29: deleted from origin and kept off it by
+tracked `hooks/pre-push`, installed by working-set setup; they exist on the maintainer's machine alone. The annotated tag
 `creation-chain-parked` names the same commit on origin, so the parked work survives a fresh clone
 even though the branches do not. Ten files were deleted from `main` with the chain —
 `ApplyFromAssistant.astro`, `MealPlanEditor.astro`, `meal-plan-editor.js`, `forkknife.js` and the
@@ -94,18 +94,20 @@ What that means for the items this file used to number 1–9:
   (`beinsiculous.games.<slug>.achievements`, the engine's save file byte for byte); the site writes
   its own insiculous and fortknight unlocks into one store, `beinsiculous.achievements`, with the
   registry in `src/lib/achievements.js` — initial achievements `player` (opened `/games/`) and
-  `moved-in` (loaded a keep). The studio’s `/achievements/` (nav entry after Games) lists
+  `moved-in` (loaded a keep). The Achievements panel of `/profile/` (the studio page `/achievements/` until 2026-11-13,
+  when its nav entry went and the route became a stub pointing at `/profile/#achievements`) lists
   every achievement the site knows: the registry entries render locked and unlocked with their
   descriptions, unlocked above locked within each group, and each game group shows its full
   manifest from `achievements.json` exported by the native game (hidden entries masked until
-  unlocked). `/games/` and `/profile/` stay unlocked-only, displaying real names from the
-  manifests instead of prettified ids. `/fortknight/achievements/` narrows to the active
+  unlocked). A game’s play page boards that game’s full list the same way, redrawn as unlocks
+  arrive mid-play. `/games/` stays unlocked-only, displaying real names from the
+  manifests instead of prettified ids, and each tile carries the game’s achievement count, which
+  becomes this device’s progress once it has an unlock there. `/fortknight/achievements/` narrows to the active
   profile’s unlocked fortnight achievements and joined the face nav (six pills); `/games/` shows
   the games as a grid in play order — one tile per game, its name plate, drawn in its title’s lettering, over
   its capsule art, the whole tile one link to the game’s play page; the “edit on the playground” button is on the play
   page of a game whose rules are scripts on the playground (`playgroundProject` in its frontmatter;
-  Tong today) — and carries a game-achievements board under it; `/profile/`’s panel
-  shows all three types in a scroll box, keyboard-reachable. A visitor with achievements and no profile is offered one — the
+  Tong today) — and carries a game-achievements board under it. A visitor with achievements and no profile is offered one — the
   naming dialog opens once ever, and `/` and `/fortknight/` carry Create-a-profile buttons.
 - **The `sun-b` starts for `ostara` and `fimbulsumar`** in `data/seasons.json` disagree with Focus
   Key's `sun-a` ruling. Porting it touches `seasons.json`, `docs/domain.md` and the test
@@ -117,15 +119,15 @@ What that means for the items this file used to number 1–9:
 - **Getting files on and off a phone (Cowork).** The assistant flow assumes a person can move files
   between the app and their AI workspace, which is awkward on a phone. Claude's Cowork is a candidate
   answer and a Cowork-centred flagship is one option on the table — weighed against the
-  bring-your-own-model position in `docs/thesis.md`, since it would tie the flow to one vendor.
+  bring-your-own-model position in `insiculous/docs/thesis.md`, since it would tie the flow to one vendor.
   Nothing is designed around it. See `docs/fork-knife-chain.md` (Delivery) and `docs/fortress.md`.
 
 ## The game studio (tracked in its own repositories)
 
 - **Web export.** Shipped — all six games are playable in the browser (WebGPU) through the embeds
   on `/games/`. All six games write `beinsiculous.games.<slug>.achievements` and export an
-  `achievements.json` manifest read at build time, which the boards on `/achievements/`,
-  `/games/` and `/profile/` read (`/fortknight/achievements/` narrows to the site’s fortnight
+  `achievements.json` manifest read at build time, which the boards on `/profile/`,
+  `/games/` and each game’s play page read (`/fortknight/achievements/` narrows to the site’s fortnight
   achievements). What remains is engine-side and tracked over
   there: high scores, and gesture-gated audio.
 - **The browser editor.** Shipped, route `/playground/`: the engine’s editor compiled to
@@ -146,7 +148,8 @@ What that means for the items this file used to number 1–9:
   build. Each of the six Rust games also opens inside that editor at
   `/playground/<slug>/`, as a second bundle of the same game: the entities are live and
   editable, the rules stay compiled in, and nothing there persists.
-- **The two tracks and the art policy** (`docs/thesis.md` is the source of the wording). The games
+  The editor opens in a window of its own (*Open in a window ↗*, the `v6` bundle, Editor UX batch 5): one project in one page by a Web Lock, the move a navigation, the way back the parked page’s *Bring the editor back here*.
+- **The two tracks and the art policy** (`insiculous/docs/thesis.md` is the source of the wording). The games
   listed on this site are free and may use AI art. The games we **sell** are not on this site at all —
   each has its own repository and ships on Steam and/or Android and iOS — and they carry no AI art.
   The free-games half says *may* because the free track is not uniform, so no listing can falsify
@@ -154,3 +157,17 @@ What that means for the items this file used to number 1–9:
   piece it used to stand in for.
 - **Store links.** When the first paid game ships, this site needs somewhere to point at it — the
   games page is currently built around on-site listings only.
+- **MIDI Evil.** Shipped, route `/midi-evil/`: the studio page about the music workstation the
+  engine’s songs are composed in, desktop-only today. The browser build is tracked in
+  `beinsiculous/midi-evil`; it opens with an accessibility spike and ships only when it is
+  keyboard and screen-reader operable — every editing workflow, not just the page around it.
+- **Party Rooms (Phase L).** Stage 1 implemented across all six playable arcade games on `jesse`
+  (Dec 17 2026; `insiculous/wiki/games/multiplayer.md`): privacy-first, browser-hosted multiplayer
+  rooms with **zero persistent storage and zero accounts**. Ships an ephemeral RAM-only Cloudflare
+  Durable Object (`PartyRoom`, WebRTC DataChannel with RAM-only WebSocket fallback for corporate
+  VPNs — `#119`), a **Host Room** panel on every playable game page, and an accessible `/join/`
+  phone/keyboard web controller driven by game-declared `controller` metadata (`#120`), paired with
+  the engine’s remote-input WASM bridge (`insiculous_2d#309`) and proved end-to-end on Tong
+  (`pong#12`). Open follow-ups on the Studio Board: live deploy & real-phone smoke test (`#121`),
+  promoting connected-pad & Wrangler E2E checks into site scripts (`#122`), 4–8 player game modes
+  (`pong#13`, `snake#8`), and Stage 2 remote viewing / private screens (`insiculous_2d#312`).

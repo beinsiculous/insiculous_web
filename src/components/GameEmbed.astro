@@ -20,39 +20,87 @@
  * With `fill` the embed is a workspace cell rather than a figure on a page:
  * no padding, no border and no controls note, and the canvas takes the whole
  * box it is given. That is the /playground/<slug>/ shape.
+ *
+ * With `windowHref` the embed carries *Open in a window ↗*: a game's editor page
+ * stores nothing, so its window is a second, independent editor and this page keeps
+ * running — no lock, no parking, nothing asked of the game's bundle.
  */
 import CompatibilityPanel from './CompatibilityPanel.astro';
+import PartyRoomHost from './PartyRoomHost.astro';
+
+interface ControllerAction {
+  action: string;
+  label: string;
+}
+
+interface ControllerConfig {
+  maxPlayers: number;
+  hostPlaysLocally: boolean;
+  layout: string;
+  actions: ControllerAction[];
+}
 
 interface Props {
   src?: string;
   title: string;
+  gameSlug?: string;
   /** Canvas pixel size — must match the game's native window size. */
   width?: number;
   height?: number;
   /** What the canvas is, after the title, in its accessible name. */
   canvasLabel?: string;
+  /** Hold the origin progress lock while a playable game runs. */
+  coordinateProgress?: boolean;
   /** Fill the box instead of sitting in a padded, bordered card. */
   fill?: boolean;
   /** The still this game shows a browser that cannot run WebGPU, and its alt. */
   screenshot?: string;
   screenshotAlt?: string;
+  /** The game's editor window, offered as *Open in a window ↗* when set. */
+  windowHref?: string;
+  /** Optional party-room controller metadata declared in game frontmatter. */
+  controller?: ControllerConfig;
 }
 
 const {
   src,
   title,
+  gameSlug = '',
   width = 800,
   height = 600,
   canvasLabel = 'game canvas; focus it to play',
+  coordinateProgress = false,
   fill = false,
   screenshot = '/images/pong-in-web.png',
   screenshotAlt = 'The neon-era Pong build running in a browser',
+  windowHref,
+  controller,
 } = Astro.props;
 ---
 
 {
   src ? (
-    <div class={`game-embed playable${fill ? ' fill' : ''}`} data-wasm-src={src}>
+    <div class={`game-embed playable${fill ? ' fill' : ''}`} data-wasm-src={src} data-coordinate-progress={coordinateProgress ? "" : undefined}>
+      {windowHref && (
+        <div class="window-row">
+          <button
+            type="button"
+            id="game-window-button"
+            class="btn-window"
+            data-window-href={windowHref}
+            aria-describedby="game-window-note"
+          >
+            Open in a window ↗
+          </button>
+          <span id="game-window-note" class="window-note">
+            The window starts from the game’s own scene — edits on this page stay on this page.
+          </span>
+          <p id="game-window-blocked" class="window-blocked" role="alert" hidden>
+            Your browser blocked the window.
+            <button type="button" id="game-window-retry" class="btn-window">Try again</button>
+          </p>
+        </div>
+      )}
       <p id="game-loading" class="status" role="status">Checking WebGPU…</p>
       <CompatibilityPanel screenshot={screenshot} screenshotAlt={screenshotAlt} />
       <div class="stage">
@@ -65,7 +113,7 @@ const {
           aria-label={`${title} — ${canvasLabel}`}
         >
           {title} runs on an HTML canvas and needs a keyboard or gamepad. The
-          controls are listed below the game.
+          controls are listed with the game.
         </canvas>
       </div>
       {!fill && (
@@ -76,6 +124,9 @@ const {
             too. All keys are remappable in the game.
           </slot>
         </p>
+      )}
+      {!fill && controller && (
+        <PartyRoomHost gameSlug={gameSlug} title={title} controller={controller} />
       )}
     </div>
   ) : (
@@ -97,8 +148,28 @@ const {
 
 <script>
   import { probeWebGpu, describeWebGpuFailure } from '../scripts/webgpu-gate.ts';
+  import { openIndependentWindow } from '../scripts/playground-window.ts';
+  import {
+    acquireSharedGameProgressLock,
+    fenceGameSaves,
+    gameProgressLocksAvailable,
+    gameStorageWritable,
+  } from '../lib/game-progress-lock.js';
+  import { mountHostPartyRoom } from '../lib/party-room/host-controller.js';
+
+  const windowButton = document.getElementById('game-window-button');
+  const windowBlocked = document.getElementById('game-window-blocked');
+  const openGameWindow = () => {
+    const href = windowButton?.dataset.windowHref;
+    if (!href) return;
+    const opened = openIndependentWindow((url, target, features) => window.open(url, target, features), href);
+    if (windowBlocked) windowBlocked.hidden = opened;
+  };
+  windowButton?.addEventListener('click', openGameWindow);
+  document.getElementById('game-window-retry')?.addEventListener('click', openGameWindow);
 
   const embed = document.querySelector('.game-embed.playable');
+  const coordinateProgress = embed?.hasAttribute('data-coordinate-progress') ?? false;
   const src = embed?.getAttribute('data-wasm-src');
   const status = document.getElementById('game-loading');
   const panel = document.getElementById('compatibility-panel');
@@ -108,12 +179,38 @@ const {
 
   // A boot that got as far as a resolved init started the engine's event loop, and a
   // page holding one cannot boot a second; a boot that never reached it can retry.
+  type RemoteInputBridge = {
+    set_remote_player_input?: (seat: number, actionMask: number, moveX: number, moveY: number) => void;
+    clear_remote_player?: (seat: number) => void;
+  };
   let booting = false;
   let initResolved = false;
+  let pageExited = false;
+  let wasmBridge: RemoteInputBridge | null = null;
+  const partyRoomHostRoot = embed?.querySelector<HTMLElement>('#party-room-host') ?? null;
+  const partyRoomHost = partyRoomHostRoot
+    ? mountHostPartyRoom(partyRoomHostRoot, {
+      getWasmBridge: () => (initResolved ? wasmBridge : null),
+    })
+    : null;
+  window.addEventListener('pagehide', () => { pageExited = true; });
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    if (!initResolved) {
+      pageExited = false;
+      return;
+    }
+    if (coordinateProgress && gameProgressLocksAvailable()) {
+      void acquireSharedGameProgressLock().catch(() => {
+        // The engine's page-exit latch already prevents frames and key handlers from writing.
+      });
+    }
+  });
 
   async function bootGame(source: string) {
     if (booting || initResolved) return;
     booting = true;
+    let progressLock: { release: () => void } | null = null;
     if (panel) panel.hidden = true;
     if (stage) stage.hidden = false;
     try {
@@ -126,7 +223,17 @@ const {
         if (reason) reason.textContent = why;
         if (panel) panel.hidden = false;
         if (stage) stage.hidden = true;
+        partyRoomHost?.notifyGameBootFailed();
         return;
+      }
+
+      if (coordinateProgress && gameProgressLocksAvailable()) {
+        try {
+          progressLock = await acquireSharedGameProgressLock();
+        } catch (error) {
+          if (gameStorageWritable()) throw error;
+          fenceGameSaves();
+        }
       }
 
       if (status) status.textContent = 'Loading game…';
@@ -137,14 +244,20 @@ const {
       // the transform pipeline. Built output never had the problem.
       const dynamicImport = new Function('u', 'return import(u)') as (
         u: string
-      ) => Promise<{ default: () => Promise<unknown> }>;
-      const init = (await dynamicImport(source)).default;
+      ) => Promise<RemoteInputBridge & { default: () => Promise<unknown> }>;
+      const wasmModule = await dynamicImport(source);
+      const init = wasmModule.default;
+      if (pageExited) throw new Error('The page was closed before the game started.');
       await init();
+      if (pageExited) throw new Error('The page was closed before the game started.');
+      wasmBridge = wasmModule;
       initResolved = true;
+      partyRoomHost?.notifyGameBooted(wasmModule);
       if (retry) retry.disabled = true;
       // The engine takes over from here: it swaps its canvas in, clears
       // the status line, and focuses the game.
     } catch (error) {
+      progressLock?.release();
       if (status) status.textContent = 'Failed to start: ' + error;
       if (reason) {
         reason.textContent = initResolved
@@ -153,6 +266,7 @@ const {
       }
       if (panel) panel.hidden = false;
       if (stage) stage.hidden = true;
+      partyRoomHost?.notifyGameBootFailed();
     } finally {
       booting = false;
     }
@@ -254,6 +368,52 @@ const {
     text-align: center;
     min-height: 1.2em;
     margin-bottom: 0.6rem;
+  }
+
+  .window-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.5rem;
+    min-width: 0;
+  }
+
+  .btn-window {
+    background: var(--surface-raised);
+    color: var(--text-bright);
+    border: 1px solid var(--border-bright);
+    border-radius: 4px;
+    padding: 0.3rem 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .btn-window:hover {
+    background: var(--accent);
+    color: var(--bg);
+  }
+
+  .window-note {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    font-style: italic;
+    min-width: 0;
+  }
+
+  .window-blocked {
+    flex: 1 1 100%;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--accent);
   }
 
   .controls-note {

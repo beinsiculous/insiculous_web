@@ -13,7 +13,7 @@ is doing what, and a **community of households** that can share a calendar and a
 > this document is not published, and must not be added to such a list.
 
 The vocabulary here extends the one in `docs/domain.md` and the contract in `docs/weights.md`; the
-positioning it serves is in `docs/thesis.md`. The ground truth for this document is the owner's own
+positioning it serves is in `insiculous/docs/thesis.md`. The ground truth for this document is the owner's own
 description of the model, quoted in the appendix — the prose above it is written *from* that text.
 
 ## Fort and Fortress
@@ -85,7 +85,7 @@ someone posts something they should not.
 
 FortKnight will eventually have a real login. That is the first time this project would hold anyone's
 data on a server, and it contradicts a claim the thesis currently makes without qualification: no
-backend, no accounts, nothing leaves the device (`docs/thesis.md`, FortKnight).
+backend, no accounts, nothing leaves the device (`insiculous/docs/thesis.md`, FortKnight).
 
 The honest position is that this is **unresolved**, and it should stay written down as unresolved
 until someone decides. The options, so the decision is made with them in view:

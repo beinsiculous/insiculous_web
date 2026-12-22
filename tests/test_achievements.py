@@ -11,7 +11,6 @@ the prompt's tests target the exported gating predicate shouldPromptForProfile()
 must be provably right — plus maybePromptForProfile()'s promise that it never throws, dialog or no.
 """
 import json
-import shutil
 import unittest
 
 from helpers import REPOSITORY_ROOT, STDIN_PRELUDE, run_node
@@ -50,7 +49,6 @@ def achievements_script(body, *symbols, storage_stub=STORAGE_STUB):
             + STDIN_PRELUDE + body)
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class RegistryTests(unittest.TestCase):
     def registry(self):
         return run_node(achievements_script("process.stdout.write(JSON.stringify(ACHIEVEMENTS));", "ACHIEVEMENTS"), [])
@@ -64,7 +62,6 @@ class RegistryTests(unittest.TestCase):
             self.assertTrue(entry["description"])
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class UnlockAchievementTests(unittest.TestCase):
     def test_unlocking_is_idempotent_and_records_unix_seconds(self):
         result = run_node(achievements_script(
@@ -95,7 +92,6 @@ class UnlockAchievementTests(unittest.TestCase):
         self.assertFalse(result)
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class LoadSiteAchievementsTests(unittest.TestCase):
     def load(self, raw_values):
         """loadSiteAchievements() for each raw stored value (None = key absent), Dates as ISO or null."""
@@ -139,7 +135,6 @@ class LoadSiteAchievementsTests(unittest.TestCase):
                                    "description": "", "unlockedAt": "2025-08-27T00:00:00.000Z"}])
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class TotalAchievementCountTests(unittest.TestCase):
     def count(self, site_raw, game_saves):
         return run_node(achievements_script(
@@ -159,7 +154,6 @@ class TotalAchievementCountTests(unittest.TestCase):
         self.assertEqual(self.count("not json {", {"bratdog": '{"unlocks": ["foo"]}'}), 0)
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class ClearSiteAchievementsTests(unittest.TestCase):
     def test_clearing_removes_the_store_and_survives_refusal(self):
         result = run_node(achievements_script(
@@ -174,7 +168,6 @@ class ClearSiteAchievementsTests(unittest.TestCase):
                                      "clearSiteAchievements", storage_stub=REFUSING_STORAGE_STUB), [])
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class PromptGatingTests(unittest.TestCase):
     """shouldPromptForProfile(): the dialog cannot run under node, so the gating predicate is the
     exported, tested surface — the conditions are where a bug would pester or silence people."""
@@ -184,15 +177,15 @@ class PromptGatingTests(unittest.TestCase):
     ONE_SITE_UNLOCK = json.dumps({"unlocks": {"player": {"unlocked_at": 1_756_252_800}}})
     ONE_GAME_UNLOCK = json.dumps({"unlocks": {"beat_cpu_easy": {"unlocked_at": 1_756_252_800}}})
 
-    def gate(self, site=None, game=None, settings=None, flag=None):
+    def gate(self, site=None, game=None, settings=None, flag=None, options=None):
         return run_node(achievements_script(
             f"if (inputs.site) store.set({json.dumps(SITE_KEY)}, inputs.site);"
             f"if (inputs.game) store.set('beinsiculous.games.tong.achievements', inputs.game);"
             f"if (inputs.settings) store.set({json.dumps(SETTINGS_KEY)}, inputs.settings);"
             f"if (inputs.flag) store.set({json.dumps(PROMPT_KEY)}, inputs.flag);"
-            "process.stdout.write(JSON.stringify(shouldPromptForProfile()));",
+            "process.stdout.write(JSON.stringify(shouldPromptForProfile(inputs.options)));",
             "shouldPromptForProfile"),
-            {"site": site, "game": game, "settings": settings, "flag": flag})
+            {"site": site, "game": game, "settings": settings, "flag": flag, "options": options})
 
     def test_no_achievements_no_prompt(self):
         self.assertFalse(self.gate())
@@ -207,6 +200,19 @@ class PromptGatingTests(unittest.TestCase):
     def test_a_settled_flag_means_no_prompt_created_or_dismissed(self):
         self.assertFalse(self.gate(site=self.ONE_SITE_UNLOCK, flag="created"))
         self.assertFalse(self.gate(site=self.ONE_SITE_UNLOCK, flag="dismissed"))
+
+    def test_defers_while_game_canvas_focused_or_page_hidden(self):
+        self.assertFalse(self.gate(game=self.ONE_GAME_UNLOCK, options={"gameCanvasFocused": True}))
+        self.assertFalse(self.gate(game=self.ONE_GAME_UNLOCK, options={"pageHidden": True}))
+        self.assertTrue(self.gate(game=self.ONE_GAME_UNLOCK, options={"gameCanvasFocused": False}))
+
+    def test_maybe_prompt_returns_false_without_settling_when_game_canvas_focused(self):
+        result = run_node(achievements_script(
+            f"store.set({json.dumps(SITE_KEY)}, inputs);"
+            "const resolved = await maybePromptForProfile({ gameCanvasFocused: true });"
+            f"process.stdout.write(JSON.stringify({{ resolved, flag: store.get({json.dumps(PROMPT_KEY)}) ?? null }}));",
+            "maybePromptForProfile"), self.ONE_SITE_UNLOCK)
+        self.assertEqual(result, {"resolved": False, "flag": None})
 
     def test_maybe_prompt_never_throws_even_with_no_dialog_available(self):
         """node has no document, so askProfileName cannot open: the promise must still resolve
@@ -240,7 +246,6 @@ const serialize = (node) => ({
 """
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class RenderAchievementsBoardTests(unittest.TestCase):
     """The board renderer under a stub DOM: group shape, the registry spine, and backward
     compatibility for the pages that show unlocked-only."""
@@ -411,6 +416,47 @@ class RenderAchievementsBoardTests(unittest.TestCase):
         self.assertEqual(unlocked_class, "")
         self.assertEqual(locked_text, "Known Achievement — Desc. — Locked")
         self.assertEqual(locked_class, "achievement-locked")
+
+    def test_game_slugs_narrow_the_game_groups_to_the_listed_games(self):
+        """A game's play page boards that one game: another game's slug renders nothing."""
+        catalog = {
+            "slug": "tong",
+            "title": "Tong",
+            "achievements": [
+                {"id": "beat_cpu_easy", "name": "Training Wheels", "description": "Beat the CPU on Easy.", "hidden": False},
+            ],
+        }
+        options = {"types": ["game"], "includeLocked": True, "gameCatalogs": [catalog]}
+        listed = self.render({**options, "gameSlugs": ["tong"]})
+        self.assertEqual(listed["children"][0]["text"], "Tong — 0 of 1 unlocked")
+        unlisted = self.render({**options, "gameSlugs": ["bratdog"]})
+        self.assertFalse(unlisted["rendered"])
+        self.assertEqual(unlisted["children"], [])
+
+    def test_game_progress_counts_what_the_spine_heading_counts(self):
+        """A tile's progress line and the board's heading must agree, an id the manifest does not
+        know included: it counts as unlocked and widens the total."""
+        catalog = {
+            "slug": "tong",
+            "title": "Tong",
+            "achievements": [
+                {"id": "beat_cpu_easy", "name": "Training Wheels", "description": "Beat the CPU on Easy.", "hidden": False},
+                {"id": "marathon_win", "name": "Marathon", "description": "Win a long rally.", "hidden": True},
+            ],
+        }
+        game = json.dumps({"unlocks": {"beat_cpu_easy": {"unlocked_at": 1_756_252_800},
+                                       "retired_id": {"unlocked_at": 1_756_252_900}}})
+        progress = run_node(achievements_script(
+            "if (inputs.game) store.set('beinsiculous.games.tong.achievements', inputs.game);"
+            "process.stdout.write(JSON.stringify(gameAchievementProgress(inputs.catalog)));",
+            "gameAchievementProgress"), {"catalog": catalog, "game": game})
+        self.assertEqual(progress, {"unlockedCount": 2, "totalCount": 3})
+        board = self.render({"types": ["game"], "includeLocked": True, "gameCatalogs": [catalog]}, game=game)
+        self.assertEqual(board["children"][0]["text"], "Tong — 2 of 3 unlocked")
+        untouched = run_node(achievements_script(
+            "process.stdout.write(JSON.stringify(gameAchievementProgress(inputs.catalog)));",
+            "gameAchievementProgress"), {"catalog": catalog, "game": None})
+        self.assertEqual(untouched, {"unlockedCount": 0, "totalCount": 2})
 
     def test_heading_level_is_h2_when_asked_and_h3_by_default(self):
         default_result = self.render({"types": ["insiculous"]}, site=json.dumps({"unlocks": {"player": {"unlocked_at": 1_756_425_600}}}))

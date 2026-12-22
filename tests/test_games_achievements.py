@@ -11,7 +11,6 @@ or nonsense numeric ids on the board.
 """
 import json
 import re
-import shutil
 import unittest
 from pathlib import Path
 
@@ -29,7 +28,6 @@ TITLES = (f'import {{ achievementTitleFromId }} from {json.dumps(ACHIEVEMENTS_MO
           + "process.stdout.write(JSON.stringify(inputs.map(achievementTitleFromId)));")
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class UnlocksFromSaveFileTests(unittest.TestCase):
     def unlocks(self, save_files):
         return run_node(UNLOCKS, save_files)
@@ -66,7 +64,6 @@ class UnlocksFromSaveFileTests(unittest.TestCase):
         self.assertEqual([entry["unlockedAt"] for entry in result[1:]], [None, None])
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class AchievementTitleTests(unittest.TestCase):
     def test_ids_prettify_across_both_separator_styles(self):
         self.assertEqual(run_node(TITLES, ["beat_cpu_easy", "win-normal", "solo"]),
@@ -113,7 +110,6 @@ def save_file(unlocks):
                                    for achievement_id, seconds in unlocks.items()}})
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class LoadGameUnlocksTests(unittest.TestCase):
     def load(self, store, slug="tong"):
         return run_node(LOAD_SEEDED, {"store": store, "slug": slug})
@@ -146,7 +142,6 @@ class LoadGameUnlocksTests(unittest.TestCase):
         self.assertEqual(result, [])
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class FormerKeyUnionTests(unittest.TestCase):
     """loadGameUnlocks for a renamed game: the in-memory union of its key and its former slug's key."""
     def load(self, store):
@@ -217,7 +212,6 @@ def frontmatter_field(frontmatter, field):
     return match.group(1) if match else None
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class GameAchievementsPinsTests(unittest.TestCase):
     """The two pins: GAMES equals the content collection, and every committed manifest parses."""
     def test_games_rows_equal_content_entries_in_order(self):

@@ -25,7 +25,7 @@ missing at each one.
 > (`src/lib/shared/workspace-docs.js`) and must not be added to it.
 
 The concept is small enough to say in a sentence, which is exactly what makes it hard: the thesis is
-in `docs/thesis.md` (Fork Knife — *plan the cooking, not the eating*).
+in `insiculous/docs/thesis.md` (Fork Knife — *plan the cooking, not the eating*).
 
 ## The chain
 
@@ -181,7 +181,7 @@ badly.
 files between the app and their assistant, which is awkward on a phone. Claude's **Cowork** is a
 candidate answer, and a Cowork-centred flagship is one option on the table. The trade-off to weigh:
 it would tie the assistant flow to one vendor, against the umbrella thesis's *bring your own model*
-position (`docs/thesis.md`), and the app's current stance — no credentials, no LLM calls, anything
+position (`insiculous/docs/thesis.md`), and the app's current stance — no credentials, no LLM calls, anything
 that validates against the schema is accepted — is what makes the file-shuffling honest in the first
 place. **No design is committed to this.** Worth checking what Cowork actually offers for file in and
 out on a phone before deciding anything; the same question applies to FortKnight (`docs/fortress.md`).

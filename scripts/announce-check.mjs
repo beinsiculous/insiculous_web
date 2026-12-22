@@ -14,9 +14,8 @@
 //
 // Technical note on desktop face navigation:
 // The <nav> landmarks in the face header live inside a closed <details class="menu"> that is
-// made visible on desktop viewports by `.site-nav .menu::details-content { content-visibility: visible }`
-// (faces.css:118, Chromium's pseudo-element). If a future Playwright bump fails face landmarks,
-// verify details-content pseudo-element support first.
+// flattened above the face's fold. The main sweep uses a wide viewport to audit those landmarks.
+// The opened-element scenarios also check links inside the folded menu.
 //
 // The heading rules cover every page in dist/, including devlog posts: a post that opens
 // with `###` (h3) directly under the page's `h1` will fail this gate by design.
@@ -25,13 +24,13 @@
 //   npm run build, then `npm run announce`
 //   ANNOUNCE_ONLY=games node scripts/announce-check.mjs   (substring filter, for iterating)
 
-import { readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { resolve } from "node:path";
 import { chromium } from "playwright";
-import { distRoutes, serveDist } from "./lib/serve-dist.mjs";
+import { distRoutes, isRedirectStub, serveDist } from "./lib/serve-dist.mjs";
 import {
   addPopulatedStateInitScript,
   OPENED_ELEMENT_ROUTES,
+  WIDE_FACE_VIEWPORT,
 } from "./lib/a11y-scenarios.mjs";
 import {
   announceFindings,
@@ -42,13 +41,23 @@ import {
 const DIST = resolve(import.meta.dirname, "..", "dist");
 
 const SENTINELS = {
+  // The profile board is the full one: the seed's nine Tong unlocks (six of them ids its manifest
+  // does not know) over the manifest's twelve make eighteen rows.
   "/profile/": [
-    "Tong — 9 unlocked",
-    "Be Insiculous — 11 unlocked",
-    "FortKnight — 1 unlocked",
+    "Tong — 9 of 18 unlocked",
+    "Be Insiculous — 11 of 11 unlocked",
+    "FortKnight — 1 of 1 unlocked",
+    "text:Classic — 1,400",
+  ],
+  "/games/food-pyramid/": [
+    "Default controls",
+    "text:Classic — 1,400",
   ],
   "/games/": [
     "Tong — 9 unlocked",
+  ],
+  "/games/tong/": [
+    "Tong — 9 of 18 unlocked",
   ],
   "/fortknight/keep/": [
     "Sunday A",
@@ -60,19 +69,6 @@ const SENTINELS = {
     "Your fortnight",
   ],
 };
-
-function isRedirectStub(distDir, route) {
-  const relativePath = route.endsWith(".html")
-    ? route.replace(/^\//, "")
-    : join(route.replace(/^\//, ""), "index.html");
-  const fullPath = join(distDir, relativePath);
-  try {
-    const html = readFileSync(fullPath, "utf8");
-    return html.includes('http-equiv="refresh"');
-  } catch {
-    return false;
-  }
-}
 
 const allRoutes = distRoutes(DIST);
 const only = process.env.ANNOUNCE_ONLY;
@@ -91,7 +87,7 @@ const browser = await chromium.launch();
 
 try {
   // 1. Main sweep across routes
-  const mainContext = await browser.newContext();
+  const mainContext = await browser.newContext({ viewport: WIDE_FACE_VIEWPORT });
   const mainPage = await mainContext.newPage();
   await addPopulatedStateInitScript(mainPage);
 
@@ -121,17 +117,22 @@ try {
   await mainContext.close();
 
   // 2. Scenarios sweep (each scenario runs in its own context seeded with its own records only)
-  for (const { route, seed, label, viewport, open, waitFor } of OPENED_ELEMENT_ROUTES) {
+  for (const { route, seed, label, viewport, fontScale, open, waitFor } of OPENED_ELEMENT_ROUTES) {
     if (only && !route.includes(only)) {
       continue;
     }
 
-    const scenarioContext = await browser.newContext(viewport ? { viewport } : {});
+    const scenarioContext = await browser.newContext({ viewport: viewport ?? WIDE_FACE_VIEWPORT });
     await scenarioContext.addInitScript((records) => {
       for (const [key, value] of Object.entries(records)) {
         localStorage.setItem(key, value);
       }
     }, seed);
+    if (fontScale) {
+      await scenarioContext.addInitScript((scale) => {
+        localStorage.setItem("beinsiculous.a11y", JSON.stringify({ fontScale: scale }));
+      }, fontScale);
+    }
 
     const scenarioPage = await scenarioContext.newPage();
     try {

@@ -1,6 +1,7 @@
 """Shared test setup: make scripts/ importable, load the data sets once, drive the JavaScript modules through node."""
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -36,8 +37,18 @@ def champion_import(name, *symbols):
     return f"import {{ {', '.join(symbols)} }} from {json.dumps((CHAMPION_DIRECTORY / name).as_uri())};"
 
 
+def require_node():
+    """Fail loudly when Node is missing rather than letting JavaScript parity tests skip silently."""
+    if shutil.which("node") is None:
+        raise RuntimeError(
+            "node is required to run JavaScript parity tests (src/lib is excluded from astro check, "
+            "so skipping parity tests leaves it unchecked)"
+        )
+
+
 def run_node(script, inputs, environment=None):
     """Run an ES-module script in node with `inputs` on stdin (JSON) and return its stdout parsed as JSON."""
+    require_node()
     result = subprocess.run(["node", "--input-type=module", "-e", script], input=json.dumps(inputs), capture_output=True, text=True,
                             cwd=REPOSITORY_ROOT, env={**os.environ, **(environment or {})}, timeout=120)
     if result.returncode != 0:

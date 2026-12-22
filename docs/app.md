@@ -45,7 +45,7 @@ Operation Name Drop (`#24`). That is a new writer, not this chain returning.
 **Deployment status.** Live: the Overview (`/fortknight/`), **Keep** (`/fortknight/keep/`), the
 fourteen day pages (`/fortknight/days/<dayKey>/`) — all reading a visitor-loaded keep (next section)
 — and **Achievements** (`/fortknight/achievements/`), which reads the site's achievement store
-instead of the keep. The studio side has `/achievements/`, the every-achievement board — listing all three types, locked and unlocked, with each game’s full manifest.
+instead of the keep. The every-achievement board — all three types, locked and unlocked, with each game’s full manifest — is the Achievements panel of `/profile/`; it was the studio page `/achievements/` until 2026-11-13, and that route is now a stub pointing at `/profile/#achievements`.
 
 **Recovery, and why the tag alone is not enough.** `creation-chain-parked` lives on origin and
 preserves the functional chain, but it pins the **2026-08-26** snapshot — before the 2026-08-28/29
@@ -53,7 +53,7 @@ naming settlements. So `git show creation-chain-parked:PATH` recovers the parked
 file's state *at removal* comes from `main` history: the removal commit's parent. Restoring from the
 tag alone would reintroduce naming drift. The face branches `fortknightdev` and `forknifedev` are
 that chain's playgrounds, never merge, and have been local-only since 2026-08-29 — deleted from
-origin and kept off it by a `pre-push` hook.
+origin and kept off it by tracked `hooks/pre-push`, installed by the working set's `scripts/setup.sh`.
 
 **Everything below the keep-fed section describes the parked chain**, not the site. It is kept as
 the design record the chain was built against; read it as history, and read `docs/megaseed/` for
@@ -114,7 +114,7 @@ names their commit there instead.
 ## The site
 beinsiculous.com is one Astro 7 build, deployed to Cloudflare as a static-assets Worker. It carries two surfaces
 that deliberately look like two different websites:
-the **Be Insiculous studio** (`/`, `/games/`, `/achievements/`, `/devlog/`, `/engine/` — its own `BaseLayout.astro`),
+the **Be Insiculous studio** (`/`, `/games/`, `/devlog/`, `/engine/` — its own `BaseLayout.astro`),
 and the FortKnight planner face under `FaceLayout.astro`, with its own skin.
 
 Multi-page, no UI framework. `npm install` once, then:

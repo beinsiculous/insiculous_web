@@ -4,19 +4,20 @@ Everything behind [beinsiculous.com](https://beinsiculous.com), in one repositor
 [Astro](https://astro.build), deployed to Cloudflare as a static-assets Worker. Two surfaces that
 deliberately read as two different websites:
 
-- **The studio** (`/`, `/games/`, `/achievements/`, `/devlog/`, `/engine/`) — the game studio. All six games are
+- **The studio** (`/`, `/games/`, `/devlog/`, `/engine/`) — the game studio. All six games are
   playable in the browser through embedded WebAssembly builds from the Insiculous 2D engine
-  (Rust); desktop builds run the same code natively. `/achievements/` boards every achievement the
-  site knows — the site’s own registry entries and each game’s full manifest, locked and unlocked
-  (`/games/` and `/profile/` show unlocked game achievements by name). The games listed on this site are free and may use AI art; the
+  (Rust); desktop builds run the same code natively. `/profile/` boards every achievement the
+  site knows — the site’s own registry entries and each game’s full manifest, locked and unlocked;
+  each game’s play page boards that game’s full list, and `/games/` shows each tile’s progress and
+  the unlocked game achievements by name (`/achievements/`, the board’s old page, is a stub pointing at `/profile/#achievements`). The games listed on this site are free and may use AI art; the
   games we sell carry none, live in their own repositories, and ship on Steam and/or Android and
-  iOS rather than here (`docs/thesis.md` is the source of that policy’s wording).
+  iOS rather than here (`insiculous/docs/thesis.md` is the source of that policy’s wording).
 - **FortKnight** (`/fortknight/`) — an LLM-assisted planner for a repeating 14-day schedule,
   organised by Norse-wheel seasons, five daily blocks and seven life categories. Its keep-fed pages
   are live: the Overview (`/fortknight/`), **Keep** (`/fortknight/keep/`) and the fourteen day
   pages (`/fortknight/days/<dayKey>/`) all read a **keep** the visitor loads from their own
   device, and **Achievements** (`/fortknight/achievements/`) shows the active profile's unlocked
-  fortnight achievements (the studio's `/achievements/` is the every-achievement board). Build,
+  fortnight achievements (`/profile/` holds the every-achievement board). Build,
   Questionnaire and Assistant still answer with a "still being built" page (see Deploying below).
 
 The planner is data-first — JSON files are the source of truth, Markdown docs are the assistant's
@@ -47,8 +48,15 @@ npm run dev   # dev server at http://localhost:4321
 | `npm run check`     | Type-check `.astro` files and content schemas                 |
 | `npm run a11y`      | Accessibility audit of every built page (axe-core; see below) |
 | `npm run announce`  | Screen-reader structure gate across every page (landmarks, heading levels, named controls/regions) |
-| `npm run verify`    | `validate` + `test:data` + `check` + `build` + `a11y` + `announce` + the layout gate (`LARGE_TEXT=1 npm run shots`) — run before pushing; CI gates deploys on the same |
-| `npm run deploy`    | `verify`, then `wrangler deploy` (manual release; see below)  |
+| `npm run keyboard`  | Keyboard walkthrough gate across every page (DOM Tab order, `:focus-visible`, Escape handling) |
+| `npm run boot`      | Boot the built games, their editors, and the standalone playground in Chromium. |
+| `npm run test:windows` | Exercise editor window moves, refusals, and recovery over the built site. |
+| `npm run verify`    | Run validation, tests, type checking, build, accessibility, layout, boot, and editor window checks before pushing. |
+| `npm run deploy`    | Verify, reserve bundle versions, and deploy with Wrangler. |
+
+The boot check runs the game and editor canvases with software Vulkan on Linux CI. On Ubuntu,
+install `mesa-vulkan-drivers` to use the same driver locally. Set `VK_DRIVER_FILES` if its
+manifest is installed outside the default Vulkan driver directory.
 
 ## The planner's data and tooling
 
@@ -120,12 +128,17 @@ Convention for shipping a playable game:
    game’s own binary (`--achievements-manifest`), which needs the host libraries `pkg-config`,
    `libasound2-dev` and `libudev-dev`. The manifest describes the wasm beside it: regenerate the
    two together, never one without the other.
-3. Set the game's frontmatter: `wasm: '/games/<slug>/v1/game.js'` and flip
+3. Stage the version directory and run `npm run bundles:record -- games/<slug>/v1`.
+   Use `playground/<slug>/vN` for a game editor or `playground/vN` for the standalone
+   playground. MIDI Evil's bundle is `midi-evil/vN`, written by that repository's
+   `scripts/sync_web_bundle.sh` together with the shell `/midi-evil/play/` imports from it. Commit `bundle-versions.json` with the staged bundle. The command checks the
+   shared reservation branch before choosing whether a staged version can be recorded.
+4. Set the game's frontmatter: `wasm: '/games/<slug>/v1/game.js'` and flip
    its `status` to `playable`.
-4. Wire up `src/components/GameEmbed.astro` by passing `src` to the
+5. Wire up `src/components/GameEmbed.astro` by passing `src` to the
    component.
 
-Rules (enforced by `scripts/postbuild-check.mjs`, which runs on every build):
+Rules (`scripts/postbuild-check.mjs` enforces the file-layout, size and reference subset on every build):
 
 - **Never put an `index.html` inside `public/games/<slug>/` or `public/playground/`** —
   `public/` is copied over the generated routes, so it would silently replace that
@@ -136,8 +149,16 @@ Rules (enforced by `scripts/postbuild-check.mjs`, which runs on every build):
 - **Don't overwrite builds in place** — bump the version folder
   (`v1/` → `v2/`) and update the `wasm` frontmatter path, so CDN and browser
   caches can't serve a stale `.wasm` against new JS glue.
-- **A renamed game keeps its old bundle directories** — `public/games/<old>/v<N>/`
-  stay, immutable, beside the new slug's. Its entry (renamed to `<new>.md`) sets
+- **Keep the current and previous bundles for each game, each editor and the standalone playground** —
+  the previous version covers pages opened before the latest deploy and gives a bad release a fast
+  rollback target. On the following release, remove the directory that has fallen out of that window;
+  older releases remain in Git history. Keep the fingerprint records when pruning a directory.
+- **Reserve before uploading**. Staging and production share the `bundle-reservations` Git branch.
+  Once a version is reserved its bytes are fixed, including when an upload fails. For a rollback,
+  restore the original files and point the site to their recorded version in a forward commit
+  that keeps the current deploy workflow, or restore the older Cloudflare deployment. For the next release, choose a version above the shared maximum for that
+  game or editor.
+- **A renamed game keeps its old page redirects** — its entry (renamed to `<new>.md`) sets
   `formerSlug: '<old>'`, and `public/_redirects` carries its lines —
   `/games/<old>/` and `/games/<old>`, plus `/playground/<old>/` and `/playground/<old>`
   when the entry has an `editor` bundle — each to the new page with check 9's one
@@ -197,6 +218,31 @@ The Web Playground (`/playground/`) runs the engine’s editor in the browser:
   message contract both sides import. The first-run hint above the stage
   (`PlaygroundHint.astro`, `/playground/` only) remembers its Dismiss in `localStorage` under
   `beinsiculous.playground.hint`.
+- **One project in one page; *Open in a window ↗* is a navigation.** Every Playground editor boot
+  takes the Web Lock `beinsiculous.playground:<slug>` with `ifAvailable`, before the engine starts
+  (`src/scripts/playground-project-lock.ts`), and a page that cannot have it shows the owner card.
+  The window button (`src/scripts/playground-window.ts`) needs everything saved, drains, sends the
+  window to `/playground/window/` and the page to `/playground/parked/`, whose *Bring the editor
+  back here* boots the editor on that tab again once the window is closed; a Rust game’s page opens
+  `/playground/<slug>/window/` as a second, independent editor. The engine’s
+  `docs/WEB_PLAYGROUND.md` § The editor window is the contract.
+- **The picker is read before it is shown; everything else starts at once.** Rows come from the
+  engine’s `playground_refresh_project_list()` promise
+  (`src/scripts/playground-project-transitions.ts`), so fresh Tong, Pong Classic and every
+  `pong-recovered[-N]` copy carry the store’s real state (migrate-on-open, recovery, a reset’s
+  suppression, an unreadable source) rather than descriptor placeholders. Only the Project
+  select, Reset/Delete and recovery wait for that scan: Export, Import, Play ↗, *Open in a window*,
+  the Scripts panel, the Command panel and status polling start immediately on the active
+  project the URL names, and `#game-loading` reads “Reading projects…” until the scan settles.
+  A failed scan reports on the banner and leaves the picker, Reset/Delete and recovery disabled while
+  the editor and Export stay usable; a failed transition restores only the controls the scan
+  proved. **Recover as a copy** refuses while another operation is in flight, freezes the stage,
+  dock, Save and asset import, settles queued commands and asks before discarding unsaved edits,
+  announces progress in its always-rendered live region, calls `playground_recover_source(target)`
+  and navigates after the copy commits (restoring controls and focus on abort or failure). An archive import awaits `playground_archive_slug()` —
+  the engine’s exact destination — before taking that project’s lock. The detailed rules are the
+  engine’s `docs/WEB_MIGRATIONS.md`; `npm run test:migrations` gates the deploy alongside the
+  boot and window suites.
 - **Assets land before the embed’s `src` moves**: `postbuild-check.mjs` resolves every
   `data-wasm-src` against `dist/`, so a bumped version dir must be in `public/` before
   `PlaygroundEmbed.astro`’s default changes.
@@ -242,19 +288,26 @@ Gates that keep it true (a regression blocks the deploy, like a broken build):
 - `scripts/a11y-check.mjs` (`npm run verify`, and CI between Build and Deploy): serves
   `dist/`, runs axe-core (wcag2a/2aa/22aa) on **every** route, exits 1 on any violation.
   `A11Y_ONLY=<substring>` filters routes while iterating.
-- `scripts/announce-check.mjs` (`npm run announce`, and CI between Accessibility audit and Layout gate):
+- `scripts/announce-check.mjs` (`npm run announce`, and CI between Accessibility audit and Keyboard walkthrough audit):
   captures the browser’s accessibility tree (Playwright `ariaSnapshot`) across every route and scenario,
   verifying landmarks, a single `<h1>` with no skipped levels, named interactive controls, and named
   regions and dialogs. It cannot hear pronunciation, verbosity, or live-region timing; a real listen
   is still asked for when a new interaction lands.
+- `scripts/keyboard-check.mjs` (`npm run keyboard`, and CI between Announce audit and Layout gate):
+  walks every route and scenario by Tab in Chromium, asserting DOM order, `:focus-visible` at every
+  step, Escape handling on disclosures and modal dialogs, and that MIDI Evil's canvas keeps one
+  height across its stops however long the description under it, with each stop's name, role and
+  state in sight, at the sweep's window and again at 320 CSS px. Focus-ring contrast stays a visual check.
 - `scripts/screenshot-pages.mjs` (`npm run verify` as `LARGE_TEXT=1 npm run shots`, and CI between
-  the announce audit and Deploy): serves `dist/` itself, proves every page answers 200 and
-  none scrolls sideways — desktop, phone, 641px, and the two extra passes under `LARGE_TEXT=1`:
-  125% text on a phone, and 320 CSS px reflow (WCAG 1.4.10).
+  the keyboard audit and Deploy): serves `dist/` itself, proves every page answers 200 and
+  none scrolls sideways — desktop, phone, 641px, and the extra passes under `LARGE_TEXT=1`:
+  125% text on a phone, root-font 200% on 320px and 390px Studio viewports, 320 CSS px reflow
+  (WCAG 1.4.10), and 200% zoom on a 160px Studio viewport. The opened Studio menu and Aa panel
+  are bounded at both extreme settings as well as measured for overflow.
 
 axe finds about half of real-world issues. For changes to layouts or interactive
-components, also do the manual pass: keyboard-only walkthrough (Tab/Shift-Tab, Enter,
-Escape), one screen-reader run (VoiceOver/NVDA) for new interactions, and a look at 200% text
+components, also do the manual pass: visual check of focus-ring contrast against new
+backgrounds, one screen-reader run (VoiceOver/NVDA) for new interactions, and a look at 200% text
 size on a phone. The PR template lists this.
 
 ## Deploying to Cloudflare (Workers static assets)
@@ -265,7 +318,7 @@ size on a phone. The PR template lists this.
 
 **Deploys happen in GitHub Actions, on every push to `main` (production) or `dev` (staging)**
 (`.github/workflows/deploy.yml`): install → `python3 scripts/validate.py` → the Python suite →
-`npm run check` → `npm run build` → `npm run a11y` → `npm run announce` → `LARGE_TEXT=1 npm run shots` →
+`npm run check` → `npm run build` → `npm run a11y` → `npm run announce` → `npm run keyboard` → `LARGE_TEXT=1 npm run shots` →
 `npx wrangler deploy` → a request to the live
 domain to confirm it serves. The deploy step only runs if every gate passes, so a broken build, a
 broken data rule, an accessibility regression, or a page that scrolls sideways cannot reach the
@@ -277,14 +330,15 @@ integration branch, and a `dev → main` pull request **is** the production depl
 the face apps were built around (questionnaire → weights → generator → import) was re-ruled on
 2026-08-28: its branches, `fortknightdev` and `forknifedev`, are playgrounds that never merge, and
 keep-fed pages are built fresh in the `main` lineage (the ruling is in `docs/roadmap.md`). Both
-branches are local-only as of 2026-08-29: deleted from origin and kept off it by a `pre-push` hook,
+branches are local-only as of 2026-08-29: deleted from origin and kept off it by tracked `hooks/pre-push`
+(installed by working-set setup),
 they exist on the maintainer's machine alone. The annotated tag `creation-chain-parked` names the
 same commit on origin, so the parked work survives a fresh clone even though the branches do not.
 Ten files were deleted from `main` with the chain — `ApplyFromAssistant.astro`,
 `MealPlanEditor.astro`, `meal-plan-editor.js`, `forkknife.js` and the `/forkknife/` pages — and each
 is recoverable with `git show creation-chain-parked:PATH`. On `main`, FortKnight's keep-fed pages
 are live — the Overview, Keep and the fourteen day pages — alongside the achievements boards (the
-studio's `/achievements/` and the face's `/fortknight/achievements/`), while
+one on `/profile/` and the face's `/fortknight/achievements/`), while
 `/fortknight/{build,questionnaire,assistant,ask}/` were deleted outright on 2026-08-30 and hard-404
 by ruling — a redirect stub records a move, and these were removals. Fork Knife's routes
 (`/forkknife/*`) were removed from the live site on 2026-08-28; its menu rendering lands at
@@ -305,11 +359,18 @@ The Cloudflare dashboard's own Workers Builds Git integration must stay
 disconnected — with both wired up, one commit would deploy twice from two
 places. (It was connected once and stopped firing; Actions replaced it.)
 
-Deploying by hand, from a machine with wrangler auth (`npx wrangler login`):
+Deploying by hand requires Wrangler auth (`npx wrangler login`) and Git access that can advance
+the shared reservation branch. The verified build reserves its versioned directories before upload.
 
 ```sh
-npm run deploy   # the full verify chain, then wrangler deploy
+npm run deploy
 ```
 
-Never `wrangler deploy` on its own — that ships whatever happens to be in
-`dist/`, checked or not.
+Use this command or the GitHub deploy workflow for site uploads. Both verify `dist/` against the
+committed fingerprints and advance the shared reservation branch before calling Wrangler.
+
+Before enabling these deploys on a new Git remote, create `bundle-reservations` with the full
+published fingerprint history in a root-level `bundle-versions.json`. The initial Studio seed
+was checked against both live destinations. When migrating an existing remote, copy its current
+reservation branch. Protect the branch from deletion and force-pushes while allowing the deploy
+workflow to advance it with normal fast-forward pushes.

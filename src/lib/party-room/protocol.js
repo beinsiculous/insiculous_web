@@ -1,0 +1,598 @@
+// Shared wire protocol, room-code rules, and envelope validators for browser party rooms.
+//
+// Imported by both the Cloudflare Worker (worker/) and the browser transport modules
+// (src/lib/party-room/) so wire validation lives in one place.
+//
+// DRY twin with the insiculous_2d Rust engine:
+//   - REMOTE_ACTION bitmasks and DEFAULT_REMOTE_INPUT_TIMEOUT_MS mirror
+//     insiculous_2d/crates/input/src/remote.rs (REMOTE_ACTION_*, REMOTE_ACTION_KNOWN_MASK,
+//     DEFAULT_REMOTE_INPUT_TIMEOUT_SECONDS).
+//   - ROOM_PROTOCOL_VERSION, ROOM_CUE_EVENT, and cue payload fields mirror
+//     insiculous_2d/crates/engine_core/src/room_cue.rs (ROOM_PROTOCOL_VERSION,
+//     ROOM_CUE_EVENT, RoomCue, RoomCueKind).
+// Change one side, change the other.
+
+export const ROOM_PROTOCOL_VERSION = 1;
+export const ROOM_CUE_EVENT = 'insiculous-room-cue';
+
+// Digital-only movement bits: senders must never set MOVE_* bits by thresholding
+// analog axes (moveX / moveY), so analog sticks keep full granularity in the engine.
+export const REMOTE_ACTION = Object.freeze({
+  MOVE_UP: 1 << 0,
+  MOVE_DOWN: 1 << 1,
+  MOVE_LEFT: 1 << 2,
+  MOVE_RIGHT: 1 << 3,
+  ACTION_1: 1 << 4,
+  ACTION_2: 1 << 5,
+  ACTION_3: 1 << 6,
+  ACTION_4: 1 << 7,
+  MENU: 1 << 8,
+  CANCEL: 1 << 9,
+  SELECT: 1 << 10,
+  KNOWN_MASK: (1 << 11) - 1,
+});
+
+export const DEFAULT_REMOTE_INPUT_TIMEOUT_MS = 500;
+export const INPUT_HEARTBEAT_INTERVAL_MS = 200;
+
+// 32 unambiguous uppercase symbols (excludes 0/O and 1/I) so random bytes map
+// uniformly with `byte & 31` (modulo bias = 0).
+export const ROOM_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+export const ROOM_CODE_LENGTH = 5;
+export const MIN_ROOM_CODE_LENGTH = 4;
+export const MAX_ROOM_CODE_LENGTH = 6;
+
+export const MIN_ROOM_SEATS = 2;
+export const MAX_ROOM_SEATS = 8;
+export const MAX_PEER_CONNECTIONS_PER_ROOM = 16;
+export const MAX_PAYLOAD_BYTES = 16384;
+export const MAX_ATTACHMENT_BYTES = 1800;
+
+const MAX_GAME_SLUG_LENGTH = 48;
+const MAX_TITLE_LENGTH = 48;
+const MAX_LAYOUT_LENGTH = 32;
+const MAX_ACTION_LABEL_LENGTH = 24;
+const MAX_CONTROLLER_ACTIONS = 8;
+const MAX_CUE_PATTERN_LENGTH = 32;
+const MAX_CUE_LABEL_LENGTH = 64;
+const MAX_PEER_ID_LENGTH = 32;
+const MAX_ERROR_MESSAGE_LENGTH = 160;
+
+const ROOM_CODE_PATTERN = new RegExp(
+  `^[${ROOM_CODE_ALPHABET}]{${MIN_ROOM_CODE_LENGTH},${MAX_ROOM_CODE_LENGTH}}$`
+);
+const GAME_SLUG_PATTERN = /^[a-z0-9-]{0,48}$/;
+const LAYOUT_PATTERN = /^[a-z0-9-]{1,32}$/;
+const COLOR_HEX_PATTERN = /^#[0-9A-Fa-f]{6}$/;
+const PEER_ID_PATTERN = /^[a-zA-Z0-9_-]{1,32}$/;
+
+export const SIGNAL_TYPES = Object.freeze(['offer', 'answer', 'ice']);
+export const HOST_CONTROL_ACTIONS = Object.freeze(['lock', 'unlock', 'kick', 'end']);
+export const ROOM_CLOSE_REASONS = Object.freeze(['host-left', 'host-ended', 'kicked']);
+export const GUEST_TO_HOST_CHANNEL_TYPES = Object.freeze(['input', 'heartbeat']);
+export const HOST_TO_GUEST_CHANNEL_TYPES = Object.freeze(['cue', 'seat', 'heartbeat', 'frame', 'private']);
+
+const TEXT_ENCODER = new TextEncoder();
+
+export function utf8ByteLength(text) {
+  return TEXT_ENCODER.encode(text).length;
+}
+
+export function isPlainObject(value) {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function clampString(value, maxLength) {
+  if (typeof value !== 'string') return '';
+  const trimmed = value.trim();
+  return trimmed.length > maxLength ? trimmed.slice(0, maxLength) : trimmed;
+}
+
+export function sanitizeAxis(value) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return 0;
+  if (value > 1) return 1;
+  if (value < -1) return -1;
+  return value === 0 ? 0 : value;
+}
+
+export function sanitizeActionMask(value) {
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < 0) return 0;
+  return (value >>> 0) & REMOTE_ACTION.KNOWN_MASK;
+}
+
+export function isValidSeat(value, maxSeats = MAX_ROOM_SEATS) {
+  return Number.isInteger(value) && value >= 0 && value < maxSeats;
+}
+
+export function clampMaxSeats(value) {
+  if (typeof value !== 'number' || !Number.isInteger(value)) return MIN_ROOM_SEATS;
+  if (value < MIN_ROOM_SEATS) return MIN_ROOM_SEATS;
+  if (value > MAX_ROOM_SEATS) return MAX_ROOM_SEATS;
+  return value;
+}
+
+export function normalizeRoomCode(rawCode) {
+  if (typeof rawCode !== 'string') return null;
+  const cleaned = rawCode.trim().toUpperCase().replace(/[\s-]+/g, '');
+  if (!ROOM_CODE_PATTERN.test(cleaned)) return null;
+  return cleaned;
+}
+
+export function generateRoomCode(getRandomBytes) {
+  const randomBytes = new Uint8Array(ROOM_CODE_LENGTH);
+  if (typeof getRandomBytes === 'function') {
+    getRandomBytes(randomBytes);
+  } else {
+    crypto.getRandomValues(randomBytes);
+  }
+  let code = '';
+  for (let index = 0; index < ROOM_CODE_LENGTH; index += 1) {
+    code += ROOM_CODE_ALPHABET[randomBytes[index] & 31];
+  }
+  return code;
+}
+
+export function generatePeerId(getRandomBytes) {
+  const randomBytes = new Uint8Array(6);
+  if (typeof getRandomBytes === 'function') {
+    getRandomBytes(randomBytes);
+  } else {
+    crypto.getRandomValues(randomBytes);
+  }
+  let hex = '';
+  for (let index = 0; index < randomBytes.length; index += 1) {
+    hex += randomBytes[index].toString(16).padStart(2, '0');
+  }
+  return `peer_${hex}`;
+}
+
+export function sanitizeGameSlug(rawGame) {
+  if (typeof rawGame !== 'string') return '';
+  const cleaned = rawGame.trim().toLowerCase().slice(0, MAX_GAME_SLUG_LENGTH);
+  return GAME_SLUG_PATTERN.test(cleaned) ? cleaned : '';
+}
+
+export function sanitizeControllerDescriptor(rawController) {
+  if (!isPlainObject(rawController)) return null;
+
+  const rawLayout = clampString(rawController.layout, MAX_LAYOUT_LENGTH).toLowerCase();
+  const layout = LAYOUT_PATTERN.test(rawLayout) ? rawLayout : 'dpad-action';
+  const title = clampString(rawController.title, MAX_TITLE_LENGTH);
+  const actions = [];
+
+  if (Array.isArray(rawController.actions)) {
+    for (const rawEntry of rawController.actions) {
+      if (actions.length >= MAX_CONTROLLER_ACTIONS) break;
+      if (!isPlainObject(rawEntry)) continue;
+      const actionName = clampString(rawEntry.action, MAX_LAYOUT_LENGTH);
+      const label = clampString(rawEntry.label, MAX_ACTION_LABEL_LENGTH);
+      if (!actionName || !label) continue;
+      actions.push({ action: actionName, label });
+    }
+  }
+
+  return {
+    layout,
+    ...(title ? { title } : {}),
+    actions,
+  };
+}
+
+export function createInputEnvelope({ seat, actionMask, moveX = 0, moveY = 0, sequence = 0 }) {
+  return {
+    v: ROOM_PROTOCOL_VERSION,
+    t: 'input',
+    seat: isValidSeat(seat) ? seat : 0,
+    mask: sanitizeActionMask(actionMask),
+    moveX: sanitizeAxis(moveX),
+    moveY: sanitizeAxis(moveY),
+    seq: Number.isInteger(sequence) && sequence >= 0 ? sequence : 0,
+  };
+}
+
+export function createHeartbeatEnvelope(timestamp = Date.now()) {
+  return {
+    v: ROOM_PROTOCOL_VERSION,
+    t: 'heartbeat',
+    timestamp: Number.isFinite(timestamp) && timestamp >= 0 ? Math.floor(timestamp) : 0,
+  };
+}
+
+export function createHostInitEnvelope({ maxSeats = MIN_ROOM_SEATS, hostPlaysLocally = true, game = '', controller = null }) {
+  return {
+    v: ROOM_PROTOCOL_VERSION,
+    t: 'host-init',
+    maxSeats: clampMaxSeats(maxSeats),
+    hostPlaysLocally: Boolean(hostPlaysLocally),
+    game: sanitizeGameSlug(game),
+    controller: sanitizeControllerDescriptor(controller),
+  };
+}
+
+export function createHostControlEnvelope(action, seat) {
+  const envelope = {
+    v: ROOM_PROTOCOL_VERSION,
+    t: 'host-control',
+    action,
+  };
+  if (action === 'kick') {
+    envelope.seat = seat;
+  }
+  return envelope;
+}
+
+export function createSignalEnvelope({ targetPeerId, signalType, payload, fromPeerId, fromSeat }) {
+  const envelope = {
+    v: ROOM_PROTOCOL_VERSION,
+    t: 'signal',
+    targetPeerId,
+    signalType,
+    payload,
+  };
+  if (fromPeerId !== undefined) envelope.fromPeerId = fromPeerId;
+  if (fromSeat !== undefined) envelope.fromSeat = fromSeat;
+  return envelope;
+}
+
+export function createRelayEnvelope({ targetPeerId, targetSeat, payload, fromPeerId, fromSeat }) {
+  const envelope = {
+    v: ROOM_PROTOCOL_VERSION,
+    t: 'relay',
+    payload,
+  };
+  if (targetPeerId !== undefined) envelope.targetPeerId = targetPeerId;
+  if (targetSeat !== undefined) envelope.targetSeat = targetSeat;
+  if (fromPeerId !== undefined) envelope.fromPeerId = fromPeerId;
+  if (fromSeat !== undefined) envelope.fromSeat = fromSeat;
+  return envelope;
+}
+
+export function createErrorEnvelope(code, message) {
+  return {
+    v: ROOM_PROTOCOL_VERSION,
+    t: 'error',
+    code: clampString(code, MAX_LAYOUT_LENGTH) || 'invalid-message',
+    message: clampString(message, MAX_ERROR_MESSAGE_LENGTH) || 'Invalid room message.',
+  };
+}
+
+function validateCueEnvelope(raw) {
+  if (!isValidSeat(raw.seat)) {
+    return { ok: false, error: 'Cue seat must be an integer between 0 and 7.' };
+  }
+  if (raw.cue === 'haptic') {
+    const pattern = clampString(raw.pattern, MAX_CUE_PATTERN_LENGTH);
+    if (!pattern) return { ok: false, error: 'Haptic cue requires a non-empty pattern.' };
+    return {
+      ok: true,
+      message: {
+        v: ROOM_PROTOCOL_VERSION,
+        t: 'cue',
+        seat: raw.seat,
+        cue: 'haptic',
+        pattern,
+      },
+    };
+  }
+  if (raw.cue === 'identity') {
+    const label = clampString(raw.label, MAX_CUE_LABEL_LENGTH);
+    if (!label) return { ok: false, error: 'Identity cue requires a non-empty label.' };
+    if (typeof raw.color_hex !== 'string' || !COLOR_HEX_PATTERN.test(raw.color_hex)) {
+      return { ok: false, error: 'Identity cue requires a #RRGGBB color_hex.' };
+    }
+    return {
+      ok: true,
+      message: {
+        v: ROOM_PROTOCOL_VERSION,
+        t: 'cue',
+        seat: raw.seat,
+        cue: 'identity',
+        label,
+        color_hex: raw.color_hex,
+      },
+    };
+  }
+  return { ok: false, error: 'Unsupported cue kind.' };
+}
+
+function validateChannelEnvelopeObject(raw) {
+  if (!isPlainObject(raw)) {
+    return { ok: false, error: 'Envelope must be a JSON object.' };
+  }
+  if (raw.v !== ROOM_PROTOCOL_VERSION) {
+    return { ok: false, error: `Unsupported protocol version: ${String(raw.v)}.` };
+  }
+
+  switch (raw.t) {
+    case 'input': {
+      if (!isValidSeat(raw.seat)) {
+        return { ok: false, error: 'Input seat must be an integer between 0 and 7.' };
+      }
+      if (!Number.isInteger(raw.seq) || raw.seq < 0) {
+        return { ok: false, error: 'Input seq must be a non-negative integer.' };
+      }
+      if (typeof raw.mask !== 'number' || !Number.isInteger(raw.mask) || raw.mask < 0) {
+        return { ok: false, error: 'Input mask must be a non-negative integer.' };
+      }
+      return {
+        ok: true,
+        message: {
+          v: ROOM_PROTOCOL_VERSION,
+          t: 'input',
+          seat: raw.seat,
+          mask: sanitizeActionMask(raw.mask),
+          moveX: sanitizeAxis(raw.moveX),
+          moveY: sanitizeAxis(raw.moveY),
+          seq: raw.seq,
+        },
+      };
+    }
+
+    case 'cue':
+      return validateCueEnvelope(raw);
+
+    case 'heartbeat': {
+      const timestamp = typeof raw.timestamp === 'number' && Number.isFinite(raw.timestamp) && raw.timestamp >= 0
+        ? Math.floor(raw.timestamp)
+        : 0;
+      return {
+        ok: true,
+        message: {
+          v: ROOM_PROTOCOL_VERSION,
+          t: 'heartbeat',
+          timestamp,
+        },
+      };
+    }
+
+    case 'seat': {
+      if (raw.seat !== null && !isValidSeat(raw.seat)) {
+        return { ok: false, error: 'Seat announcement must carry a valid seat or null.' };
+      }
+      return {
+        ok: true,
+        message: {
+          v: ROOM_PROTOCOL_VERSION,
+          t: 'seat',
+          seat: raw.seat,
+          locked: Boolean(raw.locked),
+          maxSeats: clampMaxSeats(raw.maxSeats),
+          hostPlaysLocally: raw.hostPlaysLocally !== false,
+          game: sanitizeGameSlug(raw.game),
+          controller: sanitizeControllerDescriptor(raw.controller),
+        },
+      };
+    }
+
+    // Stage 2 forward-compatible types: accepted on the same versioned pipe.
+    case 'frame': {
+      if (!Number.isInteger(raw.seq) || raw.seq < 0) {
+        return { ok: false, error: 'Frame seq must be a non-negative integer.' };
+      }
+      if (!isPlainObject(raw.snapshot)) {
+        return { ok: false, error: 'Frame envelope requires a snapshot object.' };
+      }
+      return {
+        ok: true,
+        message: {
+          v: ROOM_PROTOCOL_VERSION,
+          t: 'frame',
+          seq: raw.seq,
+          snapshot: raw.snapshot,
+        },
+      };
+    }
+
+    case 'private': {
+      if (!isValidSeat(raw.seat)) {
+        return { ok: false, error: 'Private envelope requires a valid target seat.' };
+      }
+      if (!isPlainObject(raw.data)) {
+        return { ok: false, error: 'Private envelope requires a data object.' };
+      }
+      return {
+        ok: true,
+        message: {
+          v: ROOM_PROTOCOL_VERSION,
+          t: 'private',
+          seat: raw.seat,
+          data: raw.data,
+        },
+      };
+    }
+
+    default:
+      return null;
+  }
+}
+
+export function validateEnvelopeObject(raw) {
+  const channelResult = validateChannelEnvelopeObject(raw);
+  if (channelResult !== null) return channelResult;
+
+  if (!isPlainObject(raw) || raw.v !== ROOM_PROTOCOL_VERSION) {
+    return { ok: false, error: 'Envelope must be a version 1 JSON object.' };
+  }
+
+  switch (raw.t) {
+    case 'host-init':
+      return {
+        ok: true,
+        message: createHostInitEnvelope({
+          maxSeats: raw.maxSeats,
+          hostPlaysLocally: raw.hostPlaysLocally !== false,
+          game: raw.game,
+          controller: raw.controller,
+        }),
+      };
+
+    case 'host-control': {
+      if (!HOST_CONTROL_ACTIONS.includes(raw.action)) {
+        return { ok: false, error: 'Unsupported host-control action.' };
+      }
+      if (raw.action === 'kick') {
+        if (!isValidSeat(raw.seat)) {
+          return { ok: false, error: 'Kick requires a valid integer seat.' };
+        }
+        return {
+          ok: true,
+          message: { v: ROOM_PROTOCOL_VERSION, t: 'host-control', action: 'kick', seat: raw.seat },
+        };
+      }
+      return {
+        ok: true,
+        message: { v: ROOM_PROTOCOL_VERSION, t: 'host-control', action: raw.action },
+      };
+    }
+
+    case 'signal': {
+      if (!SIGNAL_TYPES.includes(raw.signalType)) {
+        return { ok: false, error: 'Unsupported WebRTC signalType.' };
+      }
+      if (typeof raw.targetPeerId !== 'string' || !PEER_ID_PATTERN.test(raw.targetPeerId)) {
+        return { ok: false, error: 'Signal targetPeerId is invalid.' };
+      }
+      if (!isPlainObject(raw.payload)) {
+        return { ok: false, error: 'Signal payload must be an object.' };
+      }
+      const message = {
+        v: ROOM_PROTOCOL_VERSION,
+        t: 'signal',
+        targetPeerId: raw.targetPeerId,
+        signalType: raw.signalType,
+        payload: raw.payload,
+      };
+      if (typeof raw.fromPeerId === 'string' && PEER_ID_PATTERN.test(raw.fromPeerId)) {
+        message.fromPeerId = raw.fromPeerId;
+      }
+      if (isValidSeat(raw.fromSeat)) {
+        message.fromSeat = raw.fromSeat;
+      }
+      return { ok: true, message };
+    }
+
+    case 'relay': {
+      const hasTargetPeer = typeof raw.targetPeerId === 'string' && PEER_ID_PATTERN.test(raw.targetPeerId);
+      const hasTargetSeat = isValidSeat(raw.targetSeat);
+      if (!hasTargetPeer && !hasTargetSeat) {
+        return { ok: false, error: 'Relay requires a valid targetPeerId or targetSeat.' };
+      }
+      const innerResult = validateChannelEnvelopeObject(raw.payload);
+      if (innerResult === null || !innerResult.ok) {
+        return { ok: false, error: innerResult?.error ?? 'Relay payload is not a valid channel envelope.' };
+      }
+      const message = {
+        v: ROOM_PROTOCOL_VERSION,
+        t: 'relay',
+        payload: innerResult.message,
+      };
+      if (hasTargetPeer) message.targetPeerId = raw.targetPeerId;
+      if (hasTargetSeat) message.targetSeat = raw.targetSeat;
+      if (typeof raw.fromPeerId === 'string' && PEER_ID_PATTERN.test(raw.fromPeerId)) {
+        message.fromPeerId = raw.fromPeerId;
+      }
+      if (isValidSeat(raw.fromSeat)) {
+        message.fromSeat = raw.fromSeat;
+      }
+      return { ok: true, message };
+    }
+
+    case 'room-state': {
+      const normalizedCode = normalizeRoomCode(raw.roomCode);
+      if (!normalizedCode) {
+        return { ok: false, error: 'Room state requires a valid roomCode.' };
+      }
+      if (raw.role !== 'host' && raw.role !== 'guest') {
+        return { ok: false, error: 'Room state role must be host or guest.' };
+      }
+      if (typeof raw.peerId !== 'string' || !PEER_ID_PATTERN.test(raw.peerId)) {
+        return { ok: false, error: 'Room state peerId is invalid.' };
+      }
+      const seats = [];
+      if (Array.isArray(raw.seats)) {
+        for (const entry of raw.seats) {
+          if (!isPlainObject(entry)) continue;
+          if (!isValidSeat(entry.seat)) continue;
+          if (typeof entry.peerId !== 'string' || !PEER_ID_PATTERN.test(entry.peerId)) continue;
+          seats.push({ seat: entry.seat, peerId: entry.peerId });
+        }
+      }
+      return {
+        ok: true,
+        message: {
+          v: ROOM_PROTOCOL_VERSION,
+          t: 'room-state',
+          roomCode: normalizedCode,
+          role: raw.role,
+          peerId: raw.peerId,
+          seat: raw.seat === null ? null : (isValidSeat(raw.seat) ? raw.seat : null),
+          locked: Boolean(raw.locked),
+          maxSeats: clampMaxSeats(raw.maxSeats),
+          hostPlaysLocally: raw.hostPlaysLocally !== false,
+          game: sanitizeGameSlug(raw.game),
+          controller: sanitizeControllerDescriptor(raw.controller),
+          seats,
+        },
+      };
+    }
+
+    case 'room-closed': {
+      if (!ROOM_CLOSE_REASONS.includes(raw.reason)) {
+        return { ok: false, error: 'Unsupported room-closed reason.' };
+      }
+      return {
+        ok: true,
+        message: {
+          v: ROOM_PROTOCOL_VERSION,
+          t: 'room-closed',
+          reason: raw.reason,
+        },
+      };
+    }
+
+    case 'error':
+      return {
+        ok: true,
+        message: createErrorEnvelope(raw.code, raw.message),
+      };
+
+    default:
+      return { ok: false, error: `Unknown room envelope type: ${String(raw.t)}.` };
+  }
+}
+
+export function parseEnvelope(rawText) {
+  if (typeof rawText !== 'string') {
+    return { ok: false, error: 'Room envelope must be a UTF-8 text frame.' };
+  }
+  if (utf8ByteLength(rawText) > MAX_PAYLOAD_BYTES) {
+    return { ok: false, error: `Room envelope exceeds ${MAX_PAYLOAD_BYTES} byte limit.` };
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(rawText);
+  } catch {
+    return { ok: false, error: 'Room envelope is not valid JSON.' };
+  }
+  return validateEnvelopeObject(parsed);
+}
+
+export function parseChannelEnvelope(rawText) {
+  if (typeof rawText !== 'string') {
+    return { ok: false, error: 'Channel envelope must be a UTF-8 text frame.' };
+  }
+  if (utf8ByteLength(rawText) > MAX_PAYLOAD_BYTES) {
+    return { ok: false, error: `Channel envelope exceeds ${MAX_PAYLOAD_BYTES} byte limit.` };
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(rawText);
+  } catch {
+    return { ok: false, error: 'Channel envelope is not valid JSON.' };
+  }
+  const result = validateChannelEnvelopeObject(parsed);
+  if (result === null) {
+    return { ok: false, error: `Message type is not allowed on the game channel: ${String(parsed?.t)}.` };
+  }
+  return result;
+}

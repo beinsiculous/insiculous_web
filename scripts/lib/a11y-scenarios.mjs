@@ -7,6 +7,8 @@
 
 import { readFileSync } from "node:fs";
 
+export const WIDE_FACE_VIEWPORT = { width: 1920, height: 900 };
+
 export const SEEDED_PROFILE = {
   schemaVersion: 3,
   theme: "fort-knight",
@@ -55,12 +57,10 @@ export const everyStoneKeepSeed = JSON.stringify({
   season: { ...sampleKeep.season, focus: everyStoneFocus },
 });
 
-// The /profile/ achievements board renders its headings, lists and delete button only when a game
-// has recorded unlocks — seed invented saves so audits test the populated board, not just the
-// empty state (the value is the engine's save-file shape, games-achievements.js). There are this
-// many on purpose: enough rows that the board's 75vh scroll box genuinely overflows, so axe's
-// scrollable-region-focusable rule has a real scrollable region to test rather than passing as
-// inapplicable.
+// The /profile/ achievements board renders its unlocked rows and delete button, and /games/ its
+// board and a tile's progress line, only when a game has recorded unlocks — seed invented saves so
+// audits test the populated state, not just the empty one (the value is the engine's save-file
+// shape, games-achievements.js).
 export const tongAchievements = JSON.stringify({
   unlocks: {
     win_normal: { unlocked_at: 1756252800 },
@@ -83,13 +83,25 @@ export const formerKeyAchievements = JSON.stringify({
   },
 });
 
+export const foodPyramidScores = JSON.stringify({
+  modes: {
+    classic: [{ score: 1200, at: 1756252800 }],
+    averylongunknownmodenamethatmustwrapwithoutanyseparatorsatall: [{ score: 900, at: 1756339200 }],
+  },
+});
+
+export const formerKeyScores = JSON.stringify({
+  modes: {
+    classic: [{ score: 1400, at: 1756166400 }],
+  },
+});
+
 // The /fortknight/achievements/ page and the /profile/ panel group every achievement by type, and
 // the site's own two types (insiculous and fortknight, registry in src/lib/achievements.js) render
 // populated only when their one store has unlocks — seed the two initial achievements invented,
 // in the same save-file shape the games write (games-achievements.js). The ids past those two are
 // invented and deliberately not in the registry: unknown ids still render, prettified, in the
-// insiculous group (loadSiteAchievements), and they are what makes the /profile/ board
-// long enough to overflow its 75vh box for the rule named above.
+// insiculous group (loadSiteAchievements), so the gates see that fallback too.
 export const siteAchievements = JSON.stringify({
   unlocks: {
     player: { unlocked_at: 1756425600 },
@@ -110,14 +122,16 @@ export const siteAchievements = JSON.stringify({
 // Plant the five standard localStorage stores before navigation so pages see returning user state.
 export async function addPopulatedStateInitScript(target) {
   await target.addInitScript(
-    ([settings, seed, gameUnlocks, formerKeyUnlocks, siteUnlocks]) => {
+    ([settings, seed, gameUnlocks, formerKeyUnlocks, siteUnlocks, gameScores, formerGameScores]) => {
       localStorage.setItem("fortknight.user-settings", settings);
       localStorage.setItem("beinsiculous.keep", seed);
       localStorage.setItem("beinsiculous.games.tong.achievements", gameUnlocks);
       localStorage.setItem("beinsiculous.games.pong.achievements", formerKeyUnlocks);
+      localStorage.setItem("beinsiculous.games.food-pyramid.scores", gameScores);
+      localStorage.setItem("beinsiculous.games.breakout.scores", formerGameScores);
       localStorage.setItem("beinsiculous.achievements", siteUnlocks);
     },
-    [JSON.stringify({ schemaVersion: 2 }), sampleKeepSeed, tongAchievements, formerKeyAchievements, siteAchievements]
+    [JSON.stringify({ schemaVersion: 2 }), sampleKeepSeed, tongAchievements, formerKeyAchievements, siteAchievements, foodPyramidScores, formerKeyScores]
   );
 }
 
@@ -157,7 +171,91 @@ const openHelpDialog = () => {
   return true;
 };
 
+const openA11yPanel = () => {
+  const details = document.querySelector("details.a11y-controls");
+  if (!(details instanceof HTMLDetailsElement)) return "details.a11y-controls not found";
+  details.open = true;
+  return true;
+};
+
+const openMainMenu = () => {
+  const details = document.querySelector("details.menu");
+  if (!(details instanceof HTMLDetailsElement)) return "details.menu not found";
+  details.open = true;
+  return true;
+};
+
+const openGameProgressRestore = async () => {
+  const input = document.getElementById("importGameProgressInput");
+  if (!(input instanceof HTMLInputElement) || input.disabled) return "game-progress import is unavailable";
+  const backup = {
+    format: "beinsiculous.game-progress",
+    version: 1,
+    saves: { "beinsiculous.games.bratdog.scores": { modes: { solo: [{ score: 42, at: 1756252800 }] } } },
+  };
+  const file = new File([JSON.stringify(backup)], "progress.json", { type: "application/json" });
+  const transfer = new DataTransfer();
+  transfer.items.add(file);
+  input.files = transfer.files;
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+  return true;
+};
+
+const expectStackedGameChrome = () => {
+  const chrome = document.querySelector(".game-chrome");
+  if (!chrome) return "no game chrome";
+  return getComputedStyle(chrome).gridTemplateColumns.split(" ").length === 1
+    ? true
+    : "expected stacked game chrome";
+};
+
+const expectGridGameChrome = () => {
+  const chrome = document.querySelector(".game-chrome");
+  if (!chrome) return "no game chrome";
+  return getComputedStyle(chrome).gridTemplateColumns.split(" ").length === 2
+    ? true
+    : "expected side-by-side game chrome";
+};
+
 export const OPENED_ELEMENT_ROUTES = [
+  {
+    route: "/games/food-pyramid/",
+    seed: { "beinsiculous.games.food-pyramid.scores": foodPyramidScores, "beinsiculous.games.breakout.scores": formerKeyScores },
+    label: "game chrome below container transition",
+    shots: true,
+    viewport: { width: 1217, height: 900 },
+    waitFor: ".game-chrome",
+    open: expectStackedGameChrome,
+  },
+  {
+    route: "/games/food-pyramid/",
+    seed: { "beinsiculous.games.food-pyramid.scores": foodPyramidScores, "beinsiculous.games.breakout.scores": formerKeyScores },
+    label: "game chrome at container transition",
+    shots: true,
+    viewport: { width: 1218, height: 900 },
+    waitFor: ".game-chrome",
+    open: expectGridGameChrome,
+  },
+  {
+    route: "/games/food-pyramid/",
+    seed: { "beinsiculous.games.food-pyramid.scores": foodPyramidScores, "beinsiculous.games.breakout.scores": formerKeyScores },
+    label: "game chrome below enlarged-text transition",
+    shots: true,
+    viewport: { width: 1321, height: 900 },
+    fontScale: 1.25,
+    waitFor: ".game-chrome",
+    open: expectStackedGameChrome,
+  },
+  {
+    route: "/games/food-pyramid/",
+    seed: { "beinsiculous.games.food-pyramid.scores": foodPyramidScores, "beinsiculous.games.breakout.scores": formerKeyScores },
+    label: "game chrome at enlarged-text transition",
+    shots: true,
+    viewport: { width: 1322, height: 900 },
+    fontScale: 1.25,
+    waitFor: ".game-chrome",
+    open: expectGridGameChrome,
+  },
   {
     route: "/profile/",
     seed: { "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE) },
@@ -172,6 +270,23 @@ export const OPENED_ELEMENT_ROUTES = [
       button.click();
       return true;
     },
+  },
+  {
+    route: "/profile/",
+    seed: {},
+    label: "game progress restored",
+    shots: true,
+    waitFor: "#gameProgressStatus:not(:empty)",
+    open: openGameProgressRestore,
+  },
+  {
+    route: "/profile/",
+    seed: {},
+    label: "game progress restored, phone",
+    shots: true,
+    viewport: { width: 390, height: 844 },
+    waitFor: "#gameProgressStatus:not(:empty)",
+    open: openGameProgressRestore,
   },
   {
     route: "/fortknight/achievements/",
@@ -189,8 +304,13 @@ export const OPENED_ELEMENT_ROUTES = [
   },
   {
     route: "/fortknight/fixknitt/",
-    seed: { "beinsiculous.keep": sampleKeepSeed },
-    label: "peripheral",
+    seed: {
+      "beinsiculous.keep": sampleKeepSeed,
+      "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE),
+    },
+    label: "peripheral with a saved profile at the wide fold",
+    viewport: WIDE_FACE_VIEWPORT,
+    shots: true,
     waitFor: "details.nav-peripheral[open]",
     open: () => {
       const promoted = Array.from(document.querySelectorAll(".nav-links > a[data-category]"));
@@ -213,6 +333,7 @@ export const OPENED_ELEMENT_ROUTES = [
     route: "/fortknight/fixknitt/",
     seed: {},
     label: "peripheral",
+    viewport: WIDE_FACE_VIEWPORT,
     waitFor: "details.nav-peripheral[open]",
     open: () => {
       const promoted = Array.from(document.querySelectorAll(".nav-links > a[data-category]"));
@@ -232,6 +353,7 @@ export const OPENED_ELEMENT_ROUTES = [
     route: "/fortknight/fixknitt/",
     seed: { "beinsiculous.keep": sampleKeepSeed },
     label: "peripheral, phone",
+    shots: true,
     viewport: { width: 390, height: 844 },
     waitFor: "details.nav-peripheral[open]",
     open: () => {
@@ -252,6 +374,7 @@ export const OPENED_ELEMENT_ROUTES = [
     route: "/playground/",
     seed: {},
     label: "help dialog",
+    shots: true,
     waitFor: "dialog#playground-help[open]",
     open: openHelpDialog,
   },
@@ -260,6 +383,7 @@ export const OPENED_ELEMENT_ROUTES = [
     route: "/playground/",
     seed: {},
     label: "help dialog, phone",
+    shots: true,
     viewport: { width: 390, height: 844 },
     waitFor: "dialog#playground-help[open]",
     open: openHelpDialog,
@@ -272,11 +396,37 @@ export const OPENED_ELEMENT_ROUTES = [
     open: openHelpDialog,
   },
   {
+    // The owner card and the moving panel appear only when another page holds the project or a
+    // move is under way, which no audit browser reaches; shown here so axe and the tree see them.
+    route: "/playground/",
+    seed: {},
+    label: "owner card and moving panel",
+    waitFor: "#owner-card:not([hidden])",
+    open: () => {
+      const owner = document.getElementById("owner-card");
+      const moving = document.getElementById("moving-panel");
+      const blocked = document.getElementById("window-blocked");
+      if (!owner || !moving || !blocked) return "the window cards are not on the page";
+      owner.hidden = false;
+      moving.hidden = false;
+      blocked.hidden = false;
+      return true;
+    },
+  },
+  {
+    route: "/playground/parked/?project=pong",
+    seed: {},
+    label: "parked card",
+    waitFor: "#parked-moved:not([hidden])",
+    open: () => (document.getElementById("parked-moved")?.hidden === false ? true : "the parked card did not name the project"),
+  },
+  {
     // axe prunes a closed <details>, so the dock's two panels are audited only open — at both
     // widths, because the dock lays out in two columns from 66rem and one below it.
     route: "/playground/",
     seed: {},
     label: "dock",
+    shots: true,
     waitFor: "details#dock[open]",
     open: () => {
       const dock = document.getElementById("dock");
@@ -289,6 +439,7 @@ export const OPENED_ELEMENT_ROUTES = [
     route: "/playground/",
     seed: {},
     label: "dock, phone",
+    shots: true,
     viewport: { width: 390, height: 844 },
     waitFor: "details#dock[open]",
     open: () => {
@@ -304,6 +455,7 @@ export const OPENED_ELEMENT_ROUTES = [
     route: "/fortknight/fixknitt/",
     seed: { "beinsiculous.keep": everyStoneKeepSeed },
     label: "peripheral, every stone a focus",
+    viewport: WIDE_FACE_VIEWPORT,
     waitFor: ".nav-links > a[data-category]",
     open: () => {
       const promoted = Array.from(document.querySelectorAll(".nav-links > a[data-category]"));
@@ -316,4 +468,29 @@ export const OPENED_ELEMENT_ROUTES = [
       return true;
     },
   },
+  {
+    route: "/",
+    seed: {},
+    label: "a11y panel",
+    shots: true,
+    waitFor: ".a11y-controls[open] .a11y-panel",
+    open: openA11yPanel,
+  },
+  {
+    route: "/fortknight/",
+    seed: { "beinsiculous.keep": sampleKeepSeed },
+    label: "a11y panel",
+    shots: true,
+    waitFor: ".a11y-controls[open] .a11y-panel",
+    open: openA11yPanel,
+  },
 ];
+
+export const STUDIO_MAIN_MENU_SCENARIO = {
+  route: "/",
+  seed: {},
+  label: "main menu panel",
+  shots: true,
+  waitFor: ".menu[open] .menu-panel",
+  open: openMainMenu,
+};

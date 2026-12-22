@@ -46,25 +46,8 @@ const favicon = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' view
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-nav">
-    {/* Below 40rem the bar does not fit: the pages (Keep, up to four focus stones, Peripheral,
-        Achievements), a profile dropdown and two site links push it to three rows and
-        about a sixth of a phone screen. They fold behind a ☰ instead, leaving the brand and the
-        Aa control as a single row. The disclosure is native, like the studio's in BaseLayout.astro —
-        no JavaScript: ☰ toggles it, Enter and Space toggle it from the keyboard, and every navigation
-        resets it because each page is a fresh document. Escape does NOT close a plain <details>,
-        measured in Chrome with focus on the summary, on a panel link and on the body — that would
-        need script, and a disclosure is not a modal, so it does not owe you one.
-        Above 40rem the wrapper is display: contents and the bar is one flat row again. The source
-        order below IS the painted order at both widths, and no CSS `order` reorders any of it. A
-        folded set has to be contiguous in the markup, and the first version of this kept the old bar
-        with `order` instead — which left the tab sequence running switch, nav, profile, brand, Aa
-        while the eye read switch, brand, nav, Aa, profile. axe cannot see that, because it checks no
-        order at all; it is WCAG 2.4.3, and it is why the bar reads brand-first now. Aa sits before the
-        disclosure for the same reason, and the same way BaseLayout does it: the panel drops BELOW the
-        bar, so a button after the <details> in the markup would be painted in the bar but tabbed after
-        everything in the panel. An open Peripheral panel in FaceNav makes the same compromise: it is
-        painted below the bar but tabbed before Achievements.
-        "Site links" rather than "Switch app": the row carries the tip jar as well as the way out. */}
+    {/* Aa precedes the menu so the folded header's visual and keyboard orders match.
+        At wide widths CSS flattens the same disclosure into the bar. */}
     <a class="brand" href={facePath(face)}>
       <span class="logo" aria-hidden="true">{currentFace.logo}</span> {currentFace.label}
     </a>
@@ -80,6 +63,12 @@ const favicon = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' view
         </ProfileSwitcher>
         <nav class="face-switch" aria-label="Site links">
           <a class="face-link face-home" href={studioPath()} title={`${STUDIO.label} — the studio site`} aria-label={STUDIO.label}>{STUDIO.logo}</a>
+          {/* The studio's other part with a door of its own. A face's bar has no room for a seventh
+              word, so it is an icon like its neighbours, and icon-only, so the label names it.
+              Drawn rather than the 🎵 emoji: the emoji is slate blue, and at .face-link's opacity it
+              measured about 2:1 against the fort's dark bar. A shape in the bar's own ink holds 3:1
+              in every skin and in high contrast, because it is whatever colour the text is. */}
+          <a class="face-link face-midi-evil" href={withBase("midi-evil/")} title="MIDI Evil — the studio’s music workstation" aria-label="MIDI Evil"><svg viewBox="0 0 24 24" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9 3v11.1A3.5 3.5 0 1 0 11 17.5V8h7v6.1a3.5 3.5 0 1 0 2 3.4V3z" /></svg></a>
           {otherFaces.map((other) => (
             <a class="face-link" href={facePath(other.id)} title={`${other.label} — ${other.blurb}`} aria-label={other.label}>{other.logo}</a>
           ))}

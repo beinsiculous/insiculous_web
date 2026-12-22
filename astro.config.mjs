@@ -8,10 +8,12 @@ export default defineConfig({
   site: 'https://beinsiculous.com',
   integrations: [
     // The planner face is an on-device app whose prerendered HTML is an empty no-JS shell,
-    // and the preview window is only ever reached from the editor that opens it — keep
-    // both out of the sitemap so crawlers see only real content.
+    // the preview window is only ever reached from the editor that opens it, /join/ is an
+    // interactive party-room controller reached by room code or QR link, and /achievements/
+    // is a redirect stub for a board that moved into /profile/ — keep them out of the
+    // sitemap so crawlers see only real content.
     sitemap({
-      filter: (page) => !/\/(fortknight|profile|playground\/preview)\//.test(page),
+      filter: (page) => !/\/(fortknight|profile|achievements|join|playground\/preview)\//.test(page),
     }),
   ],
 });

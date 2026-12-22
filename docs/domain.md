@@ -66,7 +66,7 @@ shape, so their sections drive date → day-key resolution the same way.
 |---|---|---|---|---|---|
 | Ostara | Mar–Apr | 2nd Sunday of March (DST starts): `nth-weekday` 3 / sunday / 2 | 2026-03-08 | sun-b | outdoor |
 | Fimbulsumar | Apr–Sep | Easter Sunday: `easter` | 2026-04-05 | sun-b | **indoor** |
-| Spooky Season | Sep–Nov | Sunday before Labor Day: `nth-weekday` 9 / monday / 1, snap sunday on-or-before | 2026-09-06 | sun-a | mixed |
+| Samhain | Sep–Nov | Sunday before Labor Day: `nth-weekday` 9 / monday / 1, snap sunday on-or-before | 2026-09-06 | sun-a | mixed |
 | Christmas | Nov–Jan | 1st Sunday of November (DST ends): `nth-weekday` 11 / sunday / 1 | 2026-11-01 | sun-a | outdoor |
 | Hogmanay | Jan–Mar | first Sunday after Christmas: `fixed-date` 12/26, snap sunday on-or-after | 2026-12-27 | sun-a | outdoor |
 

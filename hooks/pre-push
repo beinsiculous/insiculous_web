@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# The creation-chain playgrounds are local-only; cleanup of an old remote ref stays allowed.
+set -euo pipefail
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+    case "$remote_ref" in
+        refs/heads/fortknightdev|refs/heads/forknifedev)
+            if [[ "$local_sha" =~ ^0+$ ]]; then
+                continue
+            fi
+            printf 'error: %s is a parked local-only branch and cannot be pushed\n' "$remote_ref" >&2
+            exit 1
+            ;;
+    esac
+done

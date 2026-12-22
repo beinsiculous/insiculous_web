@@ -2,12 +2,24 @@
 title: 'Chicken Coop'
 formerSlug: 'frogger'
 blurb: 'Five conveyor lanes of carts, a soup river of rafts and sinking crackers, and a bun in a nest.'
+controls:
+  - 'P1 hops with WASD and P2 with the arrow keys; single player accepts both sets.'
+  - 'Gamepads use stick/D-pad. Space/Enter confirms and Escape pauses.'
+winConditions:
+  - 'Fill all five nests to clear the round, then keep going as the board speeds up.'
 status: 'playable'
-wasm: '/games/chicken-coop/v5/game.js'
-editor: '/playground/frogger/v4/game.js'
+wasm: '/games/chicken-coop/v10/game.js'
+editor: '/playground/frogger/v8/game.js'
+controller:
+  maxPlayers: 2
+  hostPlaysLocally: true
+  layout: 'dpad-action'
+  actions:
+    - action: 'action-1'
+      label: 'Start'
 width: 720
 height: 768
-screenshots: ['/images/chicken-coop-2026-09.png']
+screenshots: ['/images/chicken-coop-2026-12.png']
 capsule: '/images/capsules/ai_chicken_coop_capsule_256x256.png'
 namePlate: '/images/capsules/ai_chicken_coop_name_256x64.png'
 order: 6
@@ -24,6 +36,10 @@ Game 6 of the series and the first built on the engine's tilemap component
 — the board is four tilemap entities, one per tile sheet: the floor, the coop
 wall, the soup and the conveyor belt. Two-chicken co-op, localized in English
 and Pirate, chaos modes included.
+
+The chickens hop to *Crosswalk Carnival*, an original electro-swing score made
+in MIDI Evil. Each chicken has its own hop sound, while filled nests and cleared
+rounds get bright rewards that fit the melody.
 
 Built on Insiculous 2D. Playable right here in the browser (WebGPU —
 Chrome/Edge, or Firefox with `dom.webgpu.enabled`); desktop builds

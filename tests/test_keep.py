@@ -10,7 +10,6 @@ from a newer format must be refused with a message that names the real remedy.
 """
 import json
 import re
-import shutil
 import unittest
 from pathlib import Path
 
@@ -47,7 +46,6 @@ OTHER_HOUSEHOLD_FIXTURE = json.loads(
     (REPOSITORY_ROOT / "tests" / "fixtures" / "keep.other-household.json").read_text(encoding="utf-8"))
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class ValidateKeepTests(unittest.TestCase):
     def validate(self, candidates):
         return run_node(VALIDATE, candidates)
@@ -118,7 +116,6 @@ class ValidateKeepTests(unittest.TestCase):
         self.assertEqual(self.validate([sparse]), [{"ok": True}])
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class ExportAgeTests(unittest.TestCase):
     def describe(self, keep, today):
         script = (f'import {{ describeExportAge }} from {json.dumps(KEEP_MODULE)};' + STDIN_PRELUDE
@@ -140,7 +137,6 @@ class ExportAgeTests(unittest.TestCase):
                 self.assertIsNone(self.describe(keep, "2026-08-27"))
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class SliceColourTests(unittest.TestCase):
     """The year wheel's palette: positional, not keyed to one household's season ids.
 
@@ -181,7 +177,6 @@ class SliceColourTests(unittest.TestCase):
         self.assertEqual(self.colours(slices), ["#4d7c0f", "#c2410c", "#4d7c0f"])
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class MenuGroupingTests(unittest.TestCase):
     """Fork Knife's two views (/fortknight/forkknife/), at the only layer that can be tested without a browser.
 
@@ -349,7 +344,6 @@ class KeepFedPageTests(unittest.TestCase):
                 self.assertNotIn(symbol, source, f"{page.name} names {symbol}")
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class StoredKeepBootTests(unittest.TestCase):
     """readStoredKeep(): the two ways a stored keep cannot be drawn, and why only one deletes.
 
@@ -435,7 +429,6 @@ RUN_KEEP_STORE = (
 )
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class KeepStoreEventTests(unittest.TestCase):
     """storeKeep and clearKeep notify document when present, and stay silent in node."""
 
@@ -476,7 +469,6 @@ DESCRIBE = (f'import {{ describeSection }} from {json.dumps(KEEP_MODULE)};' + ST
             + "process.stdout.write(JSON.stringify(inputs.map(([keep, name]) => describeSection(keep, name))));")
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class DescribeSectionTests(unittest.TestCase):
     """Absent is not empty, and the format has said so in writing since 2026-08-29 with nothing
     implementing it. This is the implementation: the one place a reader can tell the two apart.
@@ -801,7 +793,6 @@ RENDER_DAY_PANEL_SCRIPT = (
 )
 
 
-@unittest.skipIf(shutil.which("node") is None, "node not installed")
 class RenderDayPanelTests(unittest.TestCase):
     """The day panel renderer under a stub DOM: heading level selection for keep vs day pages."""
 

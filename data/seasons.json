@@ -93,8 +93,8 @@
       "sourceRow": 3
     },
     {
-      "id": "spooky-season",
-      "name": "Spooky Season",
+      "id": "samhain",
+      "name": "Samhain",
       "gregorianRange": "September – November",
       "durationWeeks": {
         "min": 9,
