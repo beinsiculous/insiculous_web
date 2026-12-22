@@ -1,6 +1,6 @@
 {
   "version": "v3",
-  "buildIdentity": "midi-evil-build-b7aa60a9c0b439fad9e2085d10baa5e7",
+  "buildIdentity": "midi-evil-build-3f834f93020add930ed311c660e1d6e3",
   "heading": {
     "id": "midi-evil-heading",
     "tabindex": "-1",
@@ -9,6 +9,12 @@
   "canvas": "midi-evil-canvas",
   "current": "midi-evil-current",
   "live": "midi-evil-live",
+  "notesToggle": "midi-evil-notes-toggle",
+  "leave": "midi-evil-leave",
+  "sentinels": [
+    "midi-evil-enter-first",
+    "midi-evil-enter-last"
+  ],
   "startAttribute": "data-start",
   "loading": "Loading the editor"
 }

@@ -25,7 +25,7 @@ self.onmessage = (event) => answer(event.data);
 
 // The release this script is, written in by scripts/build_wasm.sh. Every file it loads carries
 // it, so a cache holding another release's files is never asked for these.
-const RELEASE = "midi-evil-build-b7aa60a9c0b439fad9e2085d10baa5e7";
+const RELEASE = "midi-evil-build-3f834f93020add930ed311c660e1d6e3";
 
 // How long the gate's slow read waits before it begins: long enough for a row to walk the
 // editor by Tab during it.

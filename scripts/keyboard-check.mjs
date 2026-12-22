@@ -49,12 +49,15 @@ if (only && filteredRoutes.length === 0) {
 }
 
 const MIDI_EVIL_ROUTE = "/midi-evil/play/";
-// These stops hand focus to the canvas inside the same focus event.
-const MIDI_EVIL_FOCUS_REDIRECTS = ["midi-evil-enter-first", "midi-evil-enter-last"];
-const MIDI_EVIL_LEAVE = "midi-evil-leave";
-const MIDI_EVIL_NOTES = "midi-evil-notes-toggle";
 // The narrowest phone the site is held to, where MIDI Evil's current element reserves four lines.
 const MIDI_EVIL_PHONE = { width: 320, height: 568 };
+
+// What the bundle's shell.json says of the editor's page, carried on the page's wrapper: every id
+// of the application's this check needs. Its sentinels hand focus to the canvas inside the same
+// focus event, so they are no stops of their own.
+function describedMidiEvil(page) {
+  return page.evaluate(() => JSON.parse(document.querySelector(".midi-evil-play").dataset.shell));
+}
 
 async function collectExpectedFocusables(page, isModal, focusRedirects = []) {
   return page.evaluate(
@@ -134,7 +137,7 @@ async function collectExpectedFocusables(page, isModal, focusRedirects = []) {
 async function walkMidiEvilFocus(page, key, canvasId, stops = []) {
   for (let stop = 0; stop < 120; stop += 1) {
     await page.keyboard.press(key);
-    const { id, focusVisible, measured } = await page.evaluate(async (canvasIdentifier) => {
+    const { id, inEditor, focusVisible, measured } = await page.evaluate(async (canvasIdentifier) => {
       // The toolkit applies the key and moves focus on its animation frame.
       await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
       const described = JSON.parse(document.querySelector(".midi-evil-play").dataset.shell);
@@ -149,6 +152,8 @@ async function walkMidiEvilFocus(page, key, canvasId, stops = []) {
       const sentenceStop = text.indexOf(". ");
       return {
         id: document.activeElement?.id,
+        // The canvas, and the text entry the toolkit adds, are described by the current element.
+        inEditor: document.activeElement?.getAttribute("aria-describedby") === described.current,
         focusVisible: document.activeElement?.matches(":focus-visible"),
         measured: {
           canvasHeight: document.getElementById(canvasIdentifier).getBoundingClientRect().height,
@@ -159,7 +164,7 @@ async function walkMidiEvilFocus(page, key, canvasId, stops = []) {
         },
       };
     }, canvasId);
-    if (id !== canvasId && id !== "midi-evil-text-entry") {
+    if (!inEditor) {
       if (stop === 0 && key === "Shift+Tab") {
         throw new Error("Shift+Tab from Leave the editor did not enter MIDI Evil");
       }
@@ -184,17 +189,66 @@ async function startedMidiEvilCanvas(page) {
 // button, its canvas keeps one height, and every stop's name, role and state are in sight.
 async function midiEvilBackwardFindings(page, canvasId) {
   const findings = [];
-  await page.locator(`#${MIDI_EVIL_LEAVE}`).focus();
+  const described = await describedMidiEvil(page);
+  await page.locator(`#${described.leave}`).focus();
   const editorStops = [];
   const exit = await walkMidiEvilFocus(page, "Shift+Tab", canvasId, editorStops);
-  if (exit !== MIDI_EVIL_NOTES) {
-    findings.push(`Shift+Tab left MIDI Evil at #${exit}, expected #${MIDI_EVIL_NOTES}`);
+  if (exit !== described.notesToggle) {
+    findings.push(`Shift+Tab left MIDI Evil at #${exit}, expected #${described.notesToggle}`);
   }
   findings.push(...editorHeightFindings(editorStops), ...firstSentenceFindings(editorStops));
+  findings.push(...(await midiEvilWholeDescriptionFindings(page, canvasId, described)));
   return findings;
 }
 
-async function walkPageByTab(page, expectedCount, isModal, editorCanvasId) {
+// Full description, opened: the canvas keeps one height at every stop back through the editor, and
+// Page Down, with the focus still in the editor, brings the last line of what is written under it
+// into sight without passing any by.
+async function midiEvilWholeDescriptionFindings(page, canvasId, described) {
+  const findings = [];
+  const canvasHeight = () => page.evaluate((id) => document.getElementById(id).getBoundingClientRect().height, canvasId);
+  const closedHeight = await canvasHeight();
+  await page.locator(`button[aria-controls="${described.current}"]`).press("Enter");
+  // Opened, the description is a stop between the editor and Leave the editor.
+  await page.locator(`#${described.current}`).focus();
+  const stops = [];
+  await walkMidiEvilFocus(page, "Shift+Tab", canvasId, stops);
+  findings.push(...editorHeightFindings(stops).map((finding) => `with Full description open, ${finding}`));
+  await page.locator(`#${canvasId}`).focus();
+  const sight = () =>
+    page.evaluate((id) => {
+      const current = document.getElementById(id);
+      return { top: current.scrollTop, bottom: current.scrollTop + current.clientHeight, whole: current.scrollHeight };
+    }, described.current);
+  let seen = await sight();
+  for (let presses = 0; presses < 120 && seen.bottom < seen.whole - 1; presses += 1) {
+    await page.keyboard.press("PageDown");
+    const next = await sight();
+    if (next.top > seen.bottom) findings.push(`Page Down passed text by in the open description, from ${seen.bottom} to ${next.top}`);
+    if (next.bottom <= seen.bottom) break;
+    seen = next;
+  }
+  if (seen.bottom < seen.whole - 1) {
+    findings.push(`Page Down shows ${seen.bottom} of the open description's ${seen.whole} pixels`);
+  }
+  const sideways = await page.evaluate((id) => {
+    const current = document.getElementById(id);
+    const says = current.textContent;
+    current.textContent = "x".repeat(400);
+    const wide = current.scrollWidth > current.clientWidth;
+    current.textContent = says;
+    return wide;
+  }, described.current);
+  if (sideways) findings.push("a long name with no spaces runs out of the open description sideways, where no key scrolls it");
+  await page.locator(`button[aria-controls="${described.current}"]`).press("Enter");
+  // The toolkit draws the canvas at its new height over the next frames.
+  await page.waitForTimeout(500);
+  const closedAgain = await canvasHeight();
+  if (closedAgain !== closedHeight) findings.push(`Full description closed leaves the canvas ${closedAgain} pixels high, not ${closedHeight}`);
+  return findings;
+}
+
+async function walkPageByTab(page, expectedCount, isModal, editorCanvasId, editorLeave) {
   if (!isModal) {
     await page.evaluate(() => {
       if (document.activeElement instanceof HTMLElement) {
@@ -210,8 +264,8 @@ async function walkPageByTab(page, expectedCount, isModal, editorCanvasId) {
   for (let step = 0; step < maxSteps; step += 1) {
     if (editorCanvasId && visited.at(-1)?.id === editorCanvasId) {
       const exit = await walkMidiEvilFocus(page, "Tab", editorCanvasId);
-      if (exit !== MIDI_EVIL_LEAVE) {
-        throw new Error(`Tab left MIDI Evil at #${exit}, expected #${MIDI_EVIL_LEAVE}`);
+      if (exit !== editorLeave) {
+        throw new Error(`Tab left MIDI Evil at #${exit}, expected #${editorLeave}`);
       }
     } else {
       await page.keyboard.press("Tab");
@@ -276,11 +330,13 @@ try {
     await mainPage.goto(`http://localhost:${port}${route}`, { waitUntil: "networkidle" });
     const isMidiEvil = route === MIDI_EVIL_ROUTE;
     let editorCanvasId;
+    let described;
     if (isMidiEvil) {
       editorCanvasId = await startedMidiEvilCanvas(mainPage);
+      described = await describedMidiEvil(mainPage);
     }
-    const expected = await collectExpectedFocusables(mainPage, false, isMidiEvil ? MIDI_EVIL_FOCUS_REDIRECTS : []);
-    const visited = await walkPageByTab(mainPage, expected.length, false, editorCanvasId);
+    const expected = await collectExpectedFocusables(mainPage, false, described?.sentinels ?? []);
+    const visited = await walkPageByTab(mainPage, expected.length, false, editorCanvasId, described?.leave);
     const findings = keyboardWalkFindings({ expected, visited, isModal: false });
     if (isMidiEvil) {
       findings.push(...(await midiEvilBackwardFindings(mainPage, editorCanvasId)));

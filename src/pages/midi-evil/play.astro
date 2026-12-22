@@ -105,7 +105,8 @@ const bundleBase = `/midi-evil/${described.version}/`;
     flex: none;
   }
 
-  .midi-evil-shell > button {
+  .midi-evil-shell > button,
+  .midi-evil-shell > div > button {
     align-self: flex-start;
     padding: 0.125rem 0.625rem;
     color: var(--text-bright);
@@ -167,9 +168,9 @@ const bundleBase = `/midi-evil/${described.version}/`;
      canvas above it keeps one height as the focus moves. Those lines hold every control's name,
      role and state, the first sentence of what the element says: the widest measured, the
      transport's at a long position, needs 29em for two lines and 15em for four. The keys after
-     them, which the Keyboard notes list, may be clipped from sight, and the whole text is still
-     the canvas's description, which assistive technology reads. Its line height is its own, so
-     that 3em is two lines. MIDI Evil's own page holds the same rule, in the same words, for the
+     them, which the Keyboard notes list, may be clipped from sight until Full description opens
+     them, and the whole text is still the canvas's description, which assistive technology reads.
+     Its line height is its own, so that 3em is two lines. MIDI Evil's own page holds the same rule, in the same words, for the
      shell: crates/evil-web/index.html in midi-evil. scripts/keyboard-check.mjs holds this copy. */
   .midi-evil-shell > section:not([tabindex]) {
     container-type: inline-size;
@@ -189,6 +190,55 @@ const bundleBase = `/midi-evil/${described.version}/`;
         height: 6em;
       }
     }
+  }
+
+  /* Opened whole by Full description, the element is nine lines high, six where its section is
+     wide, or half a window too short for that, whatever it says, and scrolls within itself, so
+     the canvas still keeps one height as the focus moves. It scrolls one way only: a name with no
+     spaces breaks where the line ends, since no key scrolls it sideways. The canvas gives up that
+     room once, when the person asks, down to a lower floor, and the page is held to the
+     workspace's height, so in a window with no room for both the element gives up some of its own
+     before a button below it is pushed out of sight. MIDI Evil's own page holds the same rule. */
+  .midi-evil-play:has([data-whole]) {
+    height: 100%;
+  }
+
+  .midi-evil-shell > canvas:has(~ [data-whole]) {
+    flex-basis: 0;
+    min-height: 20vh;
+  }
+
+  .midi-evil-shell > section[data-whole] {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 3em;
+  }
+
+  .midi-evil-shell > section[data-whole] > p {
+    flex: 0 1 auto;
+    height: min(50vh, 13.5em);
+    min-height: 3em;
+    overflow-wrap: anywhere;
+    overflow: auto;
+  }
+
+  @container (min-width: 60em) {
+    .midi-evil-shell > section[data-whole] > p {
+      height: min(50vh, 9em);
+    }
+  }
+
+  /* A start that failed hides the canvas, and its reason then takes the lines it needs. */
+  .midi-evil-shell > canvas[hidden] ~ section:not([tabindex]) > p {
+    height: auto;
+  }
+
+  /* Leave the editor and Full description, side by side where they fit. */
+  .midi-evil-shell > div:not([aria-live]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
   }
 
   .midi-evil-desktop {
