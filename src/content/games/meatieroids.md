@@ -8,8 +8,17 @@ controls:
 winConditions:
   - 'Survive endless waves and score as highly as you can before every ship is lost.'
 status: 'playable'
-wasm: '/games/meatieroids/v9/game.js'
+wasm: '/games/meatieroids/v12/game.js'
 editor: '/playground/asteroids/v8/game.js'
+controller:
+  maxPlayers: 2
+  hostPlaysLocally: true
+  layout: 'rotate-thrust-fire'
+  actions:
+    - action: 'move-up'
+      label: 'Thrust'
+    - action: 'action-1'
+      label: 'Fire'
 screenshots: ['/images/meatieroids-2026-10.png']
 capsule: '/images/capsules/ai_meatieroids_capsule_256x256.png'
 namePlate: '/images/capsules/ai_meatieroids_name_256x64.png'

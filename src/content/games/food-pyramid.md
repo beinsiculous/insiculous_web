@@ -9,8 +9,19 @@ controls:
 winConditions:
   - 'Clear every brick before your three shared lives run out.'
 status: 'playable'
-wasm: '/games/food-pyramid/v9/game.js'
+wasm: '/games/food-pyramid/v12/game.js'
 editor: '/playground/breakout/v8/game.js'
+controller:
+  maxPlayers: 2
+  hostPlaysLocally: true
+  layout: 'horizontal-paddle'
+  actions:
+    - action: 'move-down'
+      label: 'Bite'
+    - action: 'move-up'
+      label: 'Open'
+    - action: 'action-1'
+      label: 'Launch'
 screenshots: ['/images/food-pyramid-2026-09.png']
 capsule: '/images/capsules/ai_food_pyramid_capsule_256x256.png'
 namePlate: '/images/capsules/ai_food_pyramid_name_256x64.png'

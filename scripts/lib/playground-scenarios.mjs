@@ -7,6 +7,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { crc32, deflateRawSync } from "node:zlib";
 import { AxeBuilder } from "@axe-core/playwright";
+import { paceFramesToGpu } from "./webgpu-browser.mjs";
 
 export const BOOT_TIMEOUT_MS = 180_000;
 export const ANSWER_TIMEOUT_MS = 30_000;
@@ -19,6 +20,7 @@ export const LARGE_ASSET_PATH = "assets/sprites/large-source.bin";
 /** A context whose pages never meet the first-achievement profile dialog. */
 export async function freshContext(browser) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+  await context.addInitScript(paceFramesToGpu);
   await context.addInitScript(() => {
     try {
       localStorage.setItem("beinsiculous.achievements.profile-prompt", "dismissed");
@@ -473,9 +475,10 @@ export function freezeStoreReadCompletions({ freezeScanOnReady = false } = {}) {
 /**
  * Hold readonly store completion callbacks from `playground-ready` until
  * `window.__releaseProjectScan()` is called, so a test can deterministically resolve the
- * picker scan mid-transition.
+ * picker scan mid-transition. With `{ armOnReady: false }` nothing is held until the test sets
+ * `window.__deferProjectScan = true`, which holds whichever store read comes next.
  */
-export function deferProjectScanOnReady() {
+export function deferProjectScanOnReady({ armOnReady = true } = {}) {
   window.__deferProjectScan = false;
   window.__deferredScans = [];
   window.__releaseProjectScan = () => {
@@ -484,9 +487,11 @@ export function deferProjectScanOnReady() {
       release();
     }
   };
-  window.addEventListener("playground-ready", () => {
-    window.__deferProjectScan = true;
-  });
+  if (armOnReady) {
+    window.addEventListener("playground-ready", () => {
+      window.__deferProjectScan = true;
+    });
+  }
   const descriptor = Object.getOwnPropertyDescriptor(IDBTransaction.prototype, "oncomplete");
   const originalTransaction = IDBDatabase.prototype.transaction;
   IDBDatabase.prototype.transaction = function (...args) {

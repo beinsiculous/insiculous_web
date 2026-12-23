@@ -24,7 +24,6 @@ import {
   open,
   ready,
   saveStatus,
-  seedLargeSource,
   seedSource,
   startPlay,
   storedManifest,
@@ -38,13 +37,16 @@ const origin = `http://localhost:${port}`;
 const browser = await launchWebGpuChromium();
 const only = process.env.TRANSITION_ONLY;
 
-/** No frame is delivered after the ready event, so the editor can never answer a snapshot. */
-function freezeEditorFramesOnReady() {
+/** No frame is delivered once `window.__freezeEditorFrames` is set, so the editor can never answer
+ * a snapshot. `playground-ready` sets it, before the editor's first frame, unless told not to. */
+function freezeEditorFrames({ freezeOnReady = true } = {}) {
   window.__freezeEditorFrames = false;
   const pendingFrames = [];
-  window.addEventListener("playground-ready", () => {
-    window.__freezeEditorFrames = true;
-  });
+  if (freezeOnReady) {
+    window.addEventListener("playground-ready", () => {
+      window.__freezeEditorFrames = true;
+    });
+  }
   const requestFrame = window.requestAnimationFrame.bind(window);
   window.requestAnimationFrame = (callback) => {
     if (!window.__freezeEditorFrames) return requestFrame(callback);
@@ -117,10 +119,10 @@ async function scenario(name, body) {
 
 try {
   await scenario("recovery confirms dirty work, freezes input while it copies, and navigates after the commit", async (context) => {
-    const seed = await openClassicWithNewerSource(context, "newer source state");
-    // A slower copy gives the freeze an observable window; no raw record read follows it.
-    await seedLargeSource(seed, 20 * 1024 * 1024);
-    const page = await open(context, origin, `/playground/?project=${TARGET_SLUG}`);
+    await openClassicWithNewerSource(context, "newer source state");
+    const page = await open(context, origin, `/playground/?project=${TARGET_SLUG}`, deferProjectScanOnReady, {
+      armOnReady: false,
+    });
     await ready(page);
     assert.equal(await page.locator("#recover-button").isVisible(), true);
 
@@ -195,7 +197,12 @@ try {
     });
 
     // Accepting discards the acknowledged text through the normal copy and navigation — with
-    // the stable stage and dock inert, and Save and asset import disabled.
+    // the stable stage and dock inert, and Save and asset import disabled. The copy's first store
+    // read is held until the freeze has been observed: a finished copy navigates away at once,
+    // and how long a copy takes is the machine's business.
+    await page.evaluate(() => {
+      window.__deferProjectScan = true;
+    });
     const acceptDialog = page.waitForEvent("dialog");
     const acceptedClick = page.locator("#recover-button").click();
     const accepted = await acceptDialog;
@@ -225,6 +232,8 @@ try {
     );
     await page.keyboard.type("this must not land");
     assert.equal(await page.locator("#script-source").inputValue(), dirtyValue, "input is frozen while the copy is made");
+    assert.ok(await page.evaluate(() => window.__deferredScans.length > 0), "the copy was still being made");
+    await page.evaluate(() => window.__releaseProjectScan());
 
     await waitForProject(page, "pong-recovered", 120_000);
     const copiedPaddle = await callBridge(page, "playground_read_file", "assets/scripts/paddle.rhai");
@@ -294,8 +303,13 @@ try {
 
   await scenario("every transition guards the same controls and restores only what the scan proved", async (context) => {
     // Export holds the shared controls until its snapshot settles.
-    const exportPage = await open(context, origin, `/playground/?project=${FRESH_SLUG}`, freezeEditorFramesOnReady);
+    const exportPage = await open(context, origin, `/playground/?project=${FRESH_SLUG}`, freezeEditorFrames, {
+      freezeOnReady: false,
+    });
     await ready(exportPage);
+    await exportPage.evaluate(() => {
+      window.__freezeEditorFrames = true;
+    });
     // The freeze stops future frames; one already queued must pass before Export asks for one.
     await exportPage.waitForTimeout(150);
     // A page whose frames are frozen never satisfies Playwright's stability check, so the
@@ -353,7 +367,7 @@ try {
   await scenario("a late project scan resolving during Export keeps every transition control disabled until Export finishes", async (context) => {
     const page = await context.newPage();
     await page.addInitScript(deferProjectScanOnReady);
-    await page.addInitScript(freezeEditorFramesOnReady);
+    await page.addInitScript(freezeEditorFrames);
     await page.goto(`${origin}/playground/?project=${FRESH_SLUG}`);
     await editorReady(page);
     await page.waitForFunction(() => window.__deferredScans.length > 0, null, {

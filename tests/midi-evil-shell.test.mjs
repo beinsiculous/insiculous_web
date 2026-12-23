@@ -1,7 +1,7 @@
-// The site names none of MIDI Evil's ids by hand: its page, loader and styles take them from the
-// bundle's shell.json or reach the shell through a wrapper of the site's own, so a bundle that
+// The site names none of MIDI Evil's ids by hand: its page, loader, styles and checks take them from
+// the bundle's shell.json or reach the shell through a wrapper of the site's own, so a bundle that
 // renames an id cannot leave the site holding the old one. Every id any synced shell carries, and
-// every id its shell.json names, is looked for in every file under src/. Only version directories
+// every id its shell.json names, is looked for in every file under src/ and scripts/. Only version directories
 // are read: a sync's staging directory, a candidate set aside, or any other file is not a bundle.
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -49,10 +49,10 @@ test('every synced shell carries ids for the site to keep out of its source', ()
   assert.ok(applicationIds().size > 0, 'no MIDI Evil shell is synced under public/midi-evil/');
 });
 
-test('the site’s source names none of MIDI Evil’s ids', () => {
+test('the site’s source and its scripts name none of MIDI Evil’s ids', () => {
   const ids = [...applicationIds()];
   const named = [];
-  for (const path of filesUnder(join(ROOT, 'src'))) {
+  for (const path of ['src', 'scripts'].flatMap((directory) => filesUnder(join(ROOT, directory)))) {
     const source = readFileSync(path, 'utf8');
     for (const id of ids) {
       if (new RegExp(`(?<![\\w-])${id}(?![\\w-])`).test(source)) named.push(`${path.slice(ROOT.length + 1)}: ${id}`);

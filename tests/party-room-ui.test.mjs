@@ -100,6 +100,17 @@ test('controller layouts resolve all four presets and custom action declarations
     REMOTE_ACTION.MOVE_RIGHT,
   ]);
 
+  const horizontal = resolveControllerLayout({
+    layout: 'horizontal-paddle',
+    actions: [{ action: 'action-1', label: 'Fire' }],
+  });
+  assert.equal(horizontal.directionalMode, 'horizontal');
+  assert.deepEqual(horizontal.directions.map((entry) => entry.bit), [
+    REMOTE_ACTION.MOVE_LEFT,
+    REMOTE_ACTION.MOVE_RIGHT,
+  ]);
+  assert.deepEqual(horizontal.actions.map((entry) => entry.label), ['Fire']);
+
   const ship = resolveControllerLayout({ layout: 'rotate-thrust-fire' });
   assert.equal(ship.directionalMode, 'horizontal');
   assert.deepEqual(ship.actions.map((entry) => entry.label), ['Thrust', 'Fire']);

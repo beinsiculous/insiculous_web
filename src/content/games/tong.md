@@ -9,7 +9,7 @@ controls:
 winConditions:
   - 'First tong to seven goals wins the match.'
 status: 'playable'
-wasm: '/games/tong/v11/game.js'
+wasm: '/games/tong/v12/game.js'
 editor: '/playground/pong/v9/game.js'
 playgroundProject: 'tong'
 controller:

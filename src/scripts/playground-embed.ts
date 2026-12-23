@@ -147,7 +147,6 @@ function wireControls(wasm: PlaygroundModule, bootLock: BootLock) {
     // slow or failed scan can never take Save, Export, Play, the window or the scripts
     // away from the visitor.
     previewLaunch.enable();
-    windowButton.enable({ holdsLock: bootLock.holdsLock(), storagePersists: wasm.playground_storage_persists() });
     fileImport.enable();
     commands.enable();
     scriptsPanel.enable();
@@ -155,10 +154,25 @@ function wireControls(wasm: PlaygroundModule, bootLock: BootLock) {
     // Every glue export dereferences the module; before init resolves a poll throws.
     if (!pollIntervalId) pollIntervalId = window.setInterval(pollEditor, 100);
 
+    // This event comes before the renderer exists, and the engine reads no command until it
+    // does, which on a busy machine is many seconds later. A move or a recovery started before
+    // then could only run out its deadline, so both wait for the editor's first answer.
+    let answering = false;
+    const windowState = { holdsLock: bootLock.holdsLock(), storagePersists: wasm.playground_storage_persists() };
+    windowButton.explain(windowState);
+    const firstAnswer = (async () => {
+      // Refused is not answered: the bridge took nothing, so it is asked again.
+      while ((await barrier()) !== 'answered') await new Promise((resolve) => setTimeout(resolve, 100));
+      answering = true;
+      windowButton.enable(windowState);
+      transitions.enableRecovery();
+    })();
+
     // The picker and its notice come from the store. The status says the scan is under
     // way — the engine's renderer-init clear can land after this listener, so it is held
-    // until the read settles — and then ours is cleared.
+    // until the read settles — and then that the editor is still starting, until it answers.
     const readingProjects = 'Reading projects…';
+    const startingEditor = 'Starting the editor…';
     const keepReading = () => {
       // The engine's renderer-init clear writes "", which would wipe the message once;
       // restore it only then, so the live region is not re-announced every tick.
@@ -170,8 +184,11 @@ function wireControls(wasm: PlaygroundModule, bootLock: BootLock) {
       await transitions.refreshProjectList();
     } finally {
       window.clearInterval(readingIntervalId);
-      if (status && status.textContent === readingProjects) status.textContent = '';
+      // A renderer that failed has written its own reason here, which stays.
+      if (status && status.textContent === readingProjects) status.textContent = answering ? '' : startingEditor;
     }
+    await firstAnswer;
+    if (status && status.textContent === startingEditor) status.textContent = '';
   });
 }
 

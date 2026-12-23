@@ -108,6 +108,11 @@ jobs:
           sudo apt-get install -y --no-install-recommends mesa-vulkan-drivers
           npm run boot
 
+      # Same gate as local `npm run verify`: the built site behind the real Worker, with a WebRTC
+      # guest, a relay guest and every connected controller layout.
+      - name: Party Room gate
+        run: npm run party-room
+
       - name: Playground migration browser tests
         run: npm run test:migrations
         env:

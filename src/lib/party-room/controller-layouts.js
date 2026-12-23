@@ -136,6 +136,22 @@ export function resolveControllerLayout(controller) {
     };
   }
 
+  if (layout === 'horizontal-paddle') {
+    const actions = declaredActions.length > 0
+      ? declaredActions
+      : [{ action: 'action-1', bit: REMOTE_ACTION.ACTION_1, label: 'Action' }];
+    return {
+      layout: 'horizontal-paddle',
+      directionalMode: 'horizontal',
+      directions: [
+        { action: 'move-left', bit: REMOTE_ACTION.MOVE_LEFT, label: 'Left', symbol: '◀' },
+        { action: 'move-right', bit: REMOTE_ACTION.MOVE_RIGHT, label: 'Right', symbol: '▶' },
+      ],
+      actions,
+      keyboardHint: 'Keyboard: A/D or Left/Right to move, W/S or Up/Down for secondary, Space for action, Enter for menu.',
+    };
+  }
+
   if (layout === 'rotate-thrust-fire') {
     const actions = declaredActions.length > 0
       ? declaredActions
