@@ -8,7 +8,7 @@ controls:
 winConditions:
   - 'Survive endless waves and score as highly as you can before every ship is lost.'
 status: 'playable'
-wasm: '/games/meatieroids/v10/game.js'
+wasm: '/games/meatieroids/v11/game.js'
 editor: '/playground/asteroids/v8/game.js'
 controller:
   maxPlayers: 2

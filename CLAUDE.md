@@ -122,7 +122,7 @@ switched from the nav dropdown; that part is live and is `src/lib/shared/user-se
 ## The site (Astro 7, Node 24)
 Static build, deployed to Cloudflare as a static-assets Worker. No UI framework; the face pages are
 plain untyped JavaScript, so `tsconfig.json` excludes them from `astro check` and the Python parity
-tests are what keep them honest. **Accessibility is a top priority at Be Insiculous**, and four
+tests are what keep them honest. **Accessibility is a top priority at Be Insiculous**, and these
 gates hold it in every `npm run verify` and in CI, so a regression blocks the deploy:
 `scripts/postbuild-check.mjs` (every build — structure + static a11y + prose: `scripts/lib/prose-check.mjs`
 gates a word glued to an inline tag and a straight apostrophe — Astro drops the newline between a
@@ -134,7 +134,11 @@ over every route and scenario: landmarks, heading levels, named controls and reg
 `:focus-visible`, Escape handling, and MIDI Evil's canvas keeping one height across its stops with
 each stop's name, role and state in sight, also at 320 CSS px),
 `scripts/screenshot-pages.mjs` (every page answers 200 and none scrolls sideways — desktop, phone,
-641px, and the two extra passes under `LARGE_TEXT=1`: 125% text on a phone, and 320 CSS px reflow), and
+641px, and the two extra passes under `LARGE_TEXT=1`: 125% text on a phone, and 320 CSS px reflow),
+`scripts/party-room-check.mjs` (`npm run party-room`: the built site behind the real Worker in `wrangler dev` —
+the room API, a WebRTC guest and a relay guest each moving player 2's tong in Tong and receiving a cue, and the
+connected `/join/` controller in all five layouts at 390, 320 and 160px for axe, sideways scroll and overlap;
+`PARTY_ROOM_SHOTS=<dir>` keeps the pictures), and
 `scripts/boot-check.mjs` (headless Chromium with SwiftShader WebGPU verifies `/playground/` fires `playground-ready`, responds on the bridge, mirrors revisioned errors into their live region and copies the last nonempty status through the DOM button without losing focus).
 The target they hold is WCAG 2.2 AA with no separate "blind mode" — one properly semantic
 codebase. After changing a layout or an interactive component, also do the manual pass the PR template

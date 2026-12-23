@@ -9,7 +9,7 @@ controls:
 winConditions:
   - 'Clear every brick before your three shared lives run out.'
 status: 'playable'
-wasm: '/games/food-pyramid/v10/game.js'
+wasm: '/games/food-pyramid/v11/game.js'
 editor: '/playground/breakout/v8/game.js'
 controller:
   maxPlayers: 2

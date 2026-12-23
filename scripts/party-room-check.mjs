@@ -1,0 +1,296 @@
+// Party Room gate: the built site behind the real Worker (`wrangler dev`), with real guests.
+//
+//   api       POST /api/room and GET /api/room/:code, answered by workerd, not by a mock
+//   play      Tong hosts a room; a guest joins over WebRTC, another over the WebSocket relay; each
+//             moves player 2's tong and only player 2's, and each receives a cue
+//   pads      the connected /join/ controller in every layout at 390, 320 and 160 px: axe, no
+//             sideways scroll, and no control overlapping another
+//
+// Usage: npm run build, then `npm run party-room`. PARTY_ROOM_SHOTS=<dir> keeps a picture of each pad.
+import assert from "node:assert/strict";
+import { mkdirSync } from "node:fs";
+import { join } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
+import { AxeBuilder } from "@axe-core/playwright";
+import { createHostRoomSession } from "../src/lib/party-room/host-session.js";
+import { ROOM_CUE_EVENT } from "../src/lib/party-room/protocol.js";
+import { watchTong } from "./lib/tong-watch.mjs";
+import { launchWebGpuChromium, observeWebGpuSubmissions, waitForWebGpuFrames } from "./lib/webgpu-browser.mjs";
+import { startWranglerDev } from "./lib/wrangler-dev.mjs";
+
+const WAIT_MILLISECONDS = 20_000;
+const BOOT_TIMEOUT_MILLISECONDS = 60_000;
+/** Rows of the 600-row frame: a held button carries a tong this far, and an idle one only fidgets. */
+const MOVED_ROWS = 30;
+const FIDGET_ROWS = 10;
+const FRAME_MILLISECONDS = 10_000;
+/** A healthy run takes well under a minute. Past this a check has hung, and must fail and clean up. */
+const CHECK_MILLISECONDS = 180_000;
+const PAD_WIDTHS = [390, 320, 160];
+/** Every controller layout, with the longest labels the games give it. */
+const CONTROLLERS = [
+  { layout: "vertical-paddle", actions: [["move-left", "Bite"], ["move-right", "Open"], ["action-1", "Serve"]] },
+  { layout: "horizontal-paddle", actions: [["move-up", "Bite"], ["move-down", "Open"], ["action-1", "Launch"]] },
+  { layout: "dpad-action", actions: [["action-1", "Start"]] },
+  { layout: "rotate-thrust-fire", actions: [["move-up", "Thrust"], ["action-1", "Fire"]] },
+  { layout: "buttons-4", actions: [] },
+];
+
+/** `work`, or a failure naming `what` once `milliseconds` have passed. */
+async function within(milliseconds, what, work) {
+  const timer = new AbortController();
+  const expiry = delay(milliseconds, null, { signal: timer.signal }).then(() => { throw new Error(`${what} took over ${milliseconds / 1000} s`); });
+  try {
+    return await Promise.race([work, expiry]);
+  } finally {
+    timer.abort();
+    expiry.catch(() => {});
+  }
+}
+
+/**
+ * Installed before a page loads: counts the play messages it sends over each transport. The badge
+ * says which one a peer means to use, and a failed channel falls back to the relay under it.
+ */
+function countPlayMessages() {
+  window.playMessages = { channel: 0, relay: 0 };
+  window.openChannels = 0;
+  const createDataChannel = window.RTCPeerConnection?.prototype.createDataChannel;
+  if (createDataChannel) {
+    RTCPeerConnection.prototype.createDataChannel = function (...parameters) {
+      const channel = createDataChannel.apply(this, parameters);
+      channel.addEventListener("open", () => { window.openChannels += 1; });
+      return channel;
+    };
+  }
+  const channelSend = window.RTCDataChannel?.prototype.send;
+  if (channelSend) {
+    RTCDataChannel.prototype.send = function (data) {
+      channelSend.call(this, data);
+      window.playMessages.channel += 1;
+    };
+  }
+  const socketSend = WebSocket.prototype.send;
+  WebSocket.prototype.send = function (data) {
+    if (typeof data === "string" && JSON.parse(data).t === "relay") window.playMessages.relay += 1;
+    socketSend.call(this, data);
+  };
+}
+
+async function checkApi(origin) {
+  const wrongMethod = await fetch(`${origin}/api/room`);
+  assert.equal(wrongMethod.status, 405, "GET /api/room reaches the Worker and is refused");
+  const crossOrigin = await fetch(`${origin}/api/room`, { method: "POST", headers: { origin: "https://elsewhere.example" } });
+  assert.equal(crossOrigin.status, 403, "another site cannot create a room");
+
+  const created = await fetch(`${origin}/api/room`, { method: "POST" });
+  assert.equal(created.status, 201);
+  const { roomCode } = await created.json();
+  assert.match(roomCode, /^[A-HJ-NP-Z2-9]{4,6}$/);
+  assert.equal((await fetch(`${origin}/api/room/${roomCode}`)).status, 404, "a code with no host is no room");
+
+  const session = createHostRoomSession({ origin, game: "tong", maxSeats: 2, PeerConnectionCtor: null });
+  const { roomCode: hosted } = await session.open();
+  const info = await (await fetch(`${origin}/api/room/${hosted}`)).json();
+  assert.deepEqual(
+    { joinable: info.joinable, roomCode: info.roomCode, availableSeats: info.availableSeats, game: info.game },
+    { joinable: true, roomCode: hosted, availableSeats: 1, game: "tong" }
+  );
+  session.endRoom();
+  console.log("party-room-check: OK api");
+}
+
+/** Tong in a two-player match, waiting for the serve, with its room open. */
+async function hostTong(browser, origin, errors) {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
+  await context.addInitScript(observeWebGpuSubmissions);
+  await context.addInitScript(watchTong);
+  await context.addInitScript(countPlayMessages);
+  // Beats ripple the table and glow; a still table leaves the tongs as the only thing that moves.
+  await context.addInitScript(() => localStorage.setItem("beinsiculous.games.settings",
+    JSON.stringify({ version: 1, bloom_enabled: false, screen_shake: "off" })));
+  const page = await context.newPage();
+  watchErrors(page, "host", errors);
+  await page.goto(`${origin}/games/tong/`);
+  await waitForWebGpuFrames(page, 2, BOOT_TIMEOUT_MILLISECONDS);
+  await page.click("#party-room-open");
+  await page.locator("#party-room-panel").waitFor({ timeout: WAIT_MILLISECONDS });
+  const roomCode = (await page.locator("#party-room-code").textContent()).trim();
+
+  await page.locator("#game-canvas").focus();
+  const tap = async (key) => {
+    const drawn = await page.evaluate(() => window.renderSubmissions);
+    await page.keyboard.down(key);
+    await waitForWebGpuFrames(page, drawn + 3, WAIT_MILLISECONDS);
+    await page.keyboard.up(key);
+    await waitForWebGpuFrames(page, drawn + 6, WAIT_MILLISECONDS);
+  };
+  // A key skips each startup card, and Escape does nothing on the title under them.
+  for (let card = 0; card < 4; card += 1) { await tap("Escape"); await delay(250); }
+  await tap("ArrowDown"); // Two Player
+  await tap("Enter");
+  await tap("Enter"); // chaos mode: Normal
+  await readTongs(page);
+  return { page, roomCode };
+}
+
+/** Where both tongs stand. A tong that cannot be seen fails here, never passes as one that moved. */
+async function readTongs(page) {
+  const rows = await within(FRAME_MILLISECONDS, "Tong's next frame", page.evaluate(() => window.tongRows()));
+  assert.ok(rows.left !== null && rows.right !== null, `both tongs stand in view (rows ${rows.left} and ${rows.right})`);
+  return rows;
+}
+
+async function joinRoom(browser, origin, roomCode, { direct, viewport = { width: 390, height: 844 } }, errors) {
+  const context = await browser.newContext({ viewport });
+  await context.addInitScript(countPlayMessages);
+  await context.addInitScript(() => {
+    window.vibrations = [];
+    navigator.vibrate = (pattern) => { window.vibrations.push(pattern); return true; };
+  });
+  if (!direct) await context.addInitScript(() => { delete window.RTCPeerConnection; });
+  const page = await context.newPage();
+  watchErrors(page, "guest", errors);
+  await page.goto(`${origin}/join/?room=${roomCode}`);
+  await page.locator("#controller-panel").waitFor({ timeout: WAIT_MILLISECONDS });
+  return { context, page };
+}
+
+function watchErrors(page, name, errors) {
+  page.on("pageerror", (error) => errors.push(`${name}: ${error.message}`));
+  page.on("console", (message) => { if (message.type() === "error") errors.push(`${name}: ${message.text()}`); });
+}
+
+async function checkGuestPlays(browser, origin, host, { direct, action }, errors) {
+  const transport = direct ? "Direct" : "Relay";
+  const { context, page } = await joinRoom(browser, origin, host.roomCode, { direct }, errors);
+  try {
+    await page.locator("#controller-transport", { hasText: transport }).waitFor({ timeout: WAIT_MILLISECONDS });
+    await host.page.locator("#party-room-seats", { hasText: transport }).waitFor({ timeout: WAIT_MILLISECONDS });
+
+    // Direct shows once the first of the two channels opens; the cue travels by the other.
+    if (direct) await host.page.waitForFunction(() => window.openChannels === 2, null, { timeout: WAIT_MILLISECONDS });
+    const sent = () => Promise.all([page, host.page].map((peer) => peer.evaluate(() => ({ ...window.playMessages }))));
+    const sentBefore = await sent();
+    const before = await readTongs(host.page);
+    const button = page.locator(`#controller-pad [data-action="${action}"]`);
+    await button.hover();
+    await page.mouse.down();
+    const direction = action === "move-up" ? -1 : 1;
+    const moved = (rows) => (rows.right - before.right) * direction >= MOVED_ROWS;
+    let after = before;
+    for (const deadline = Date.now() + WAIT_MILLISECONDS; Date.now() < deadline && !moved(after);) {
+      await delay(20);
+      after = await readTongs(host.page);
+    }
+    await page.mouse.up();
+    assert.ok(moved(after),
+      `${transport}: ${action} moves player 2's tong (row ${before.right} to ${after.right})`);
+    assert.ok(Math.abs(after.left - before.left) < FIDGET_ROWS, `${transport}: player 1's tong stays (row ${before.left} to ${after.left})`);
+
+    await host.page.evaluate((name) => window.dispatchEvent(new CustomEvent(name, {
+      detail: { v: 1, t: "cue", seat: 1, cue: "haptic", pattern: "score" },
+    })), ROOM_CUE_EVENT);
+    await page.waitForFunction(() => window.vibrations.length > 0, null, { timeout: WAIT_MILLISECONDS });
+
+    const [carrier, idle] = direct ? ["channel", "relay"] : ["relay", "channel"];
+    (await sent()).forEach((counts, peer) => {
+      const name = ["guest", "host"][peer];
+      assert.ok(counts[carrier] > sentBefore[peer][carrier], `${transport}: the ${name}'s messages went by ${carrier}`);
+      assert.equal(counts[idle], sentBefore[peer][idle], `${transport}: none of the ${name}'s went by ${idle}`);
+    });
+
+    await page.click("#controller-leave");
+    await host.page.locator("#party-room-seats", { hasText: "Waiting for friends" }).waitFor({ timeout: WAIT_MILLISECONDS });
+    console.log(`party-room-check: OK ${transport} guest moved player 2 (${action}, row ${Math.round(before.right)} to ${Math.round(after.right)}) and felt a cue`);
+  } finally {
+    // Closing the page also lets go of a button a failed check left held.
+    await context.close();
+  }
+}
+
+async function checkPlay(browser, origin) {
+  const errors = [];
+  const host = await hostTong(browser, origin, errors);
+  // Down first: the top of the table is behind the score's own tongs, where a tong cannot be read.
+  await checkGuestPlays(browser, origin, host, { direct: true, action: "move-down" }, errors);
+  await checkGuestPlays(browser, origin, host, { direct: false, action: "move-up" }, errors);
+  assert.deepEqual(errors, [], "no page or console errors");
+}
+
+/** What a sighted thumb would hit wrong: controls off the page, or over one another. */
+function layoutFaults() {
+  const faults = [];
+  const root = document.documentElement;
+  if (root.scrollWidth > root.clientWidth) faults.push(`scrolls sideways by ${root.scrollWidth - root.clientWidth} px`);
+  const controls = [...document.querySelectorAll("#controller-panel button")]
+    .filter((button) => button.offsetParent !== null)
+    .map((button) => ({ name: button.textContent.trim(), box: button.getBoundingClientRect() }));
+  controls.forEach(({ name, box }, index) => {
+    if (box.left < 0 || box.right > root.clientWidth) faults.push(`'${name}' leaves the page`);
+    for (const other of controls.slice(index + 1)) {
+      const across = Math.min(box.right, other.box.right) - Math.max(box.left, other.box.left);
+      const down = Math.min(box.bottom, other.box.bottom) - Math.max(box.top, other.box.top);
+      if (across > 0.5 && down > 0.5) faults.push(`'${name}' overlaps '${other.name}'`);
+    }
+  });
+  return faults;
+}
+
+async function checkPad(browser, origin, { layout, actions }) {
+  const session = createHostRoomSession({
+    origin,
+    game: layout,
+    maxSeats: 2,
+    controller: { layout, title: layout, actions: actions.map(([action, label]) => ({ action, label })) },
+    PeerConnectionCtor: null,
+  });
+  const { roomCode } = await session.open();
+  const errors = [];
+  const { context, page } = await joinRoom(browser, origin, roomCode, { direct: false }, errors);
+  try {
+    assert.equal(await page.locator("#controller-pad").getAttribute("data-layout"), layout, "the pad is this layout's");
+    for (const width of PAD_WIDTHS) {
+      await page.setViewportSize({ width, height: 844 });
+      const faults = await page.evaluate(layoutFaults);
+      const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
+      for (const violation of violations) {
+        faults.push(`[${violation.id}] ${violation.help}: ${violation.nodes.map((node) => node.target.join(" ")).join("; ")}`);
+      }
+      if (process.env.PARTY_ROOM_SHOTS) {
+        await page.screenshot({ path: join(process.env.PARTY_ROOM_SHOTS, `${layout}-${width}.png`), fullPage: true });
+      }
+      assert.deepEqual(faults, [], `${layout} at ${width} px`);
+    }
+    assert.deepEqual(errors, [], `${layout}: no page or console errors`);
+    console.log(`party-room-check: OK ${layout} pad at ${PAD_WIDTHS.join(", ")} px`);
+  } finally {
+    await context.close();
+    session.endRoom();
+  }
+}
+
+if (process.env.PARTY_ROOM_SHOTS) mkdirSync(process.env.PARTY_ROOM_SHOTS, { recursive: true });
+const { origin, stop } = await startWranglerDev();
+// Wrangler runs in its own process group, so an interrupted gate has to take it down itself.
+for (const signal of ["SIGINT", "SIGTERM"]) {
+  process.once(signal, async () => {
+    await stop();
+    process.exit(1);
+  });
+}
+let browser;
+try {
+  browser = await launchWebGpuChromium();
+  const outcomes = await Promise.allSettled([
+    checkApi(origin),
+    checkPlay(browser, origin),
+    ...CONTROLLERS.map((controller) => checkPad(browser, origin, controller)),
+  ].map((check) => within(CHECK_MILLISECONDS, "a check", check)));
+  const failures = outcomes.filter((outcome) => outcome.status === "rejected");
+  for (const { reason } of failures) console.error(`party-room-check: FAILED ${reason.message}`);
+  if (failures.length > 0) process.exitCode = 1;
+} finally {
+  await browser?.close();
+  await stop();
+}
