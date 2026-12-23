@@ -47,6 +47,7 @@ export function createGuestRoomSession(options = {}) {
 
   let socket = null;
   let peerChannel = null;
+  let turnServers = [];
   let roomState = null;
   let status = 'idle';
   let cancelPendingConnect = null;
@@ -126,6 +127,7 @@ export function createGuestRoomSession(options = {}) {
       peerId: 'host',
       PeerConnectionCtor,
       iceServers,
+      turnServers,
       iceTimeoutMs,
       setTimer,
       clearTimer,
@@ -263,6 +265,11 @@ export function createGuestRoomSession(options = {}) {
             cancelPendingConnect = null;
             resolve(getState());
           }
+          return;
+        }
+
+        if (message.t === 'ice-servers') {
+          turnServers = message.iceServers;
           return;
         }
 

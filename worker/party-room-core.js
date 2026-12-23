@@ -14,6 +14,7 @@ import {
   ROOM_PROTOCOL_VERSION,
   clampMaxSeats,
   createErrorEnvelope,
+  createIceServersEnvelope,
   createRelayEnvelope,
   createSignalEnvelope,
   generatePeerId,
@@ -103,6 +104,7 @@ export class PartyRoomCore {
       new Response(null, { status: 101, webSocket: clientSocket })
     ));
     this.getRandomBytes = options.getRandomBytes;
+    this.turnPasses = options.turnPasses ?? { issue: async () => null, revoke: async () => {} };
   }
 
   getActiveSockets(tag, excludedSocket = null) {
@@ -176,6 +178,17 @@ export class PartyRoomCore {
     }
   }
 
+  /** Cancels a guest's TURN pass, once, without keeping anybody waiting for Cloudflare. */
+  revokePass(username) {
+    if (username) this.context.waitUntil(this.turnPasses.revoke(username));
+  }
+
+  /** A guest told to go can keep its socket closing for as long as it likes, so its pass ends here. */
+  dismissGuest({ socket, meta }) {
+    socket.serializeAttachment({ ...meta, closing: true, turnUsername: null });
+    this.revokePass(meta.turnUsername);
+  }
+
   closeAllGuests(reason, excludedSocket = null) {
     const closeEnvelope = {
       v: ROOM_PROTOCOL_VERSION,
@@ -183,7 +196,7 @@ export class PartyRoomCore {
       reason,
     };
     for (const guestEntry of this.getGuestEntries(excludedSocket)) {
-      guestEntry.socket.serializeAttachment({ ...guestEntry.meta, closing: true });
+      this.dismissGuest(guestEntry);
       safeSend(guestEntry.socket, closeEnvelope);
       safeClose(guestEntry.socket, 1000, reason);
     }
@@ -236,7 +249,25 @@ export class PartyRoomCore {
     }, 200);
   }
 
-  handleWebSocketUpgrade(request, url) {
+  /** The seat a guest would get now, or the response that turns them away. */
+  findSeatForGuest() {
+    const refuse = (code, message, status) => ({ refusal: jsonResponse({ ok: false, code, message }, status) });
+    if (this.getActiveSockets().length >= MAX_PEER_CONNECTIONS_PER_ROOM) {
+      return refuse('room-busy', 'Room connection limit reached.', 503);
+    }
+    const hostEntry = this.getHostEntry();
+    if (!hostEntry || !hostEntry.meta.initialized) {
+      return refuse('room-not-found', 'No active room with that code.', 404);
+    }
+    if (hostEntry.meta.locked) {
+      return refuse('room-locked', 'This room is locked by the host.', 423);
+    }
+    const seat = this.findFreeSeat(hostEntry.meta, this.getGuestEntries());
+    if (seat === null) return refuse('room-full', 'This room is full.', 409);
+    return { hostEntry, seat };
+  }
+
+  async handleWebSocketUpgrade(request, url) {
     const upgradeHeader = request.headers.get('upgrade');
     if (!upgradeHeader || upgradeHeader.toLowerCase() !== 'websocket') {
       return jsonResponse({ ok: false, code: 'upgrade-required', message: 'Expected a WebSocket upgrade request.' }, 426);
@@ -275,17 +306,14 @@ export class PartyRoomCore {
     }
 
     if (role === 'guest') {
-      const hostEntry = this.getHostEntry();
-      if (!hostEntry || !hostEntry.meta.initialized) {
-        return jsonResponse({ ok: false, code: 'room-not-found', message: 'No active room with that code.' }, 404);
-      }
-      if (hostEntry.meta.locked) {
-        return jsonResponse({ ok: false, code: 'room-locked', message: 'This room is locked by the host.' }, 423);
-      }
-      const existingGuests = this.getGuestEntries();
-      const assignedSeat = this.findFreeSeat(hostEntry.meta, existingGuests);
-      if (assignedSeat === null) {
-        return jsonResponse({ ok: false, code: 'room-full', message: 'This room is full.' }, 409);
+      const refusal = this.findSeatForGuest().refusal;
+      if (refusal) return refusal;
+      const pass = await this.turnPasses.issue();
+      // The room may have filled, locked or closed meanwhile. From here to the seat, nothing waits.
+      const { hostEntry, seat: assignedSeat, refusal: lateRefusal } = this.findSeatForGuest();
+      if (lateRefusal) {
+        this.revokePass(pass?.username);
+        return lateRefusal;
       }
 
       const peerId = generatePeerId(this.getRandomBytes);
@@ -296,8 +324,14 @@ export class PartyRoomCore {
         role: 'guest',
         peerId,
         seat: assignedSeat,
+        turnUsername: pass?.username ?? null,
       });
 
+      // Only the two ends of this connection get the pass, and before the state that starts it.
+      if (pass) {
+        safeSend(hostEntry.socket, createIceServersEnvelope(peerId, [pass]));
+        safeSend(serverSocket, createIceServersEnvelope('host', [pass]));
+      }
       this.broadcastRoomState();
       return this.createUpgradeResponse(clientSocket);
     }
@@ -393,7 +427,7 @@ export class PartyRoomCore {
         safeSend(socket, createErrorEnvelope('seat-not-found', 'No guest is currently connected in that seat.'));
         return;
       }
-      guestEntry.socket.serializeAttachment({ ...guestEntry.meta, closing: true });
+      this.dismissGuest(guestEntry);
       safeSend(guestEntry.socket, {
         v: ROOM_PROTOCOL_VERSION,
         t: 'room-closed',
@@ -508,6 +542,7 @@ export class PartyRoomCore {
     }
     if (meta.role === 'guest') {
       this.broadcastRoomState(socket);
+      this.revokePass(meta.turnUsername);
     }
   }
 

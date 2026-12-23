@@ -167,7 +167,7 @@ test('action, keyboard, seat palette, haptic, and status helpers cover all defau
   assert.deepEqual(hapticPatternMs('hit'), [25]);
   assert.deepEqual(hapticPatternMs('score'), [40, 35, 65]);
   assert.deepEqual(hapticPatternMs('unknown'), [30]);
-  assert.equal(transportModeLabel('webrtc'), 'Direct');
+  assert.equal(transportModeLabel('webrtc'), 'Connected');
   assert.equal(transportModeLabel('relay'), 'Relay');
   assert.match(describeRoomCloseReason('kicked'), /removed/i);
   assert.match(describeRoomCloseReason('host-ended'), /ended/i);

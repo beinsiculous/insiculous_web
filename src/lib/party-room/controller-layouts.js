@@ -90,7 +90,7 @@ export function hapticPatternMs(patternName) {
 }
 
 export function transportModeLabel(mode) {
-  if (mode === 'webrtc') return 'Direct';
+  if (mode === 'webrtc') return 'Connected';
   if (mode === 'relay') return 'Relay';
   return 'Connecting…';
 }

@@ -14,6 +14,8 @@ export const DEFAULT_ICE_SERVERS = Object.freeze([
 ]);
 
 export const DEFAULT_ICE_TIMEOUT_MS = 4000;
+/** With TURN to fall back on, a blocked network takes longer to find its way and is worth the wait. */
+export const TURN_ICE_TIMEOUT_MS = 10000;
 export const INPUT_CHANNEL_LABEL = 'party-room-input';
 export const RELIABLE_CHANNEL_LABEL = 'party-room-reliable';
 
@@ -30,8 +32,9 @@ export class PeerChannel {
     // The guest's incoming media stream, and null once the connection carrying it is gone.
     this.onStream = options.onStream ?? (() => {});
     this.PeerConnectionCtor = options.PeerConnectionCtor ?? globalThis.RTCPeerConnection ?? null;
-    this.iceServers = options.iceServers ?? DEFAULT_ICE_SERVERS;
-    this.iceTimeoutMs = options.iceTimeoutMs ?? DEFAULT_ICE_TIMEOUT_MS;
+    const turnServers = options.turnServers ?? [];
+    this.iceServers = [...(options.iceServers ?? DEFAULT_ICE_SERVERS), ...turnServers];
+    this.iceTimeoutMs = options.iceTimeoutMs ?? (turnServers.length > 0 ? TURN_ICE_TIMEOUT_MS : DEFAULT_ICE_TIMEOUT_MS);
     this.setTimer = options.setTimer ?? ((callback, delayMs) => setTimeout(callback, delayMs));
     this.clearTimer = options.clearTimer ?? ((timerId) => clearTimeout(timerId));
 

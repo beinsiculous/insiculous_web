@@ -222,7 +222,7 @@ async function checkLiveView(page) {
 }
 
 async function checkGuestPlays(browser, origin, host, { direct, action }, errors) {
-  const transport = direct ? "Direct" : "Relay";
+  const transport = direct ? "Connected" : "Relay";
   const { context, page } = await joinRoom(browser, origin, host.roomCode, { direct }, errors);
   try {
     await page.locator("#controller-transport", { hasText: transport }).waitFor({ timeout: WAIT_MILLISECONDS });

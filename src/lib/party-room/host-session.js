@@ -51,6 +51,8 @@ export function createHostRoomSession(options = {}) {
   const onClosed = options.onClosed ?? (() => {});
 
   const peers = new Map();
+  /** TURN servers by peerId, which arrive just before the room state that names the peer. */
+  const turnServers = new Map();
   let socket = null;
   let roomCode = options.roomCode ? normalizeRoomCode(options.roomCode) : null;
   let roomState = null;
@@ -121,6 +123,7 @@ export function createHostRoomSession(options = {}) {
         peerId: entry.peerId,
         PeerConnectionCtor,
         iceServers,
+        turnServers: turnServers.get(entry.peerId),
         iceTimeoutMs,
         setTimer,
         clearTimer,
@@ -147,6 +150,7 @@ export function createHostRoomSession(options = {}) {
           emitState();
         },
       });
+      turnServers.delete(entry.peerId);
       peers.set(entry.peerId, peerEntry);
       peerEntry.channel.start();
     }
@@ -287,6 +291,11 @@ export function createHostRoomSession(options = {}) {
             cancelPendingOpen = null;
             resolve(getState());
           }
+          return;
+        }
+
+        if (message.t === 'ice-servers') {
+          turnServers.set(message.peerId, message.iceServers);
           return;
         }
 

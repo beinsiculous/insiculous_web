@@ -28,6 +28,15 @@ bindings = [
 tag = "v1"
 new_sqlite_classes = ["PartyRoom"]
 
+# Passes to Cloudflare's TURN service (worker/turn-passes.js), counted per Cloudflare location. They
+# need two secrets, set once per environment; without them rooms run and no pass is issued:
+#   npx wrangler secret put TURN_KEY_ID [--env dev]
+#   npx wrangler secret put TURN_KEY_API_TOKEN [--env dev]
+[[ratelimits]]
+name = "TURN_PASS_LIMITER"
+namespace_id = "13001"
+simple = { limit = 20, period = 60 }
+
 # --- dev environment -------------------------------------------------------
 # `wrangler deploy --env dev` publishes the same dist/ to a SEPARATE Worker
 # (insiculous-web-dev) that serves only on its workers.dev URL — no custom
@@ -54,3 +63,8 @@ run_worker_first = ["/api/room", "/api/room/*"]
 bindings = [
   { name = "PARTY_ROOM", class_name = "PartyRoom" },
 ]
+
+[[env.dev.ratelimits]]
+name = "TURN_PASS_LIMITER"
+namespace_id = "13002"
+simple = { limit = 20, period = 60 }
