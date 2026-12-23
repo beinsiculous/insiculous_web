@@ -203,7 +203,10 @@ export function createWindowButton(options: {
   drain: (slug: string) => Promise<unknown>;
   banner: HTMLElement | null;
   leaving: () => void;
-}): { enable: (state: { holdsLock: boolean; storagePersists: boolean }) => void } {
+}): {
+  explain: (state: { holdsLock: boolean; storagePersists: boolean }) => void;
+  enable: (state: { holdsLock: boolean; storagePersists: boolean }) => void;
+} {
   const button = document.getElementById('window-button') as HTMLButtonElement | null;
   const note = document.getElementById('window-note');
   const blocked = document.getElementById('window-blocked');
@@ -247,10 +250,12 @@ export function createWindowButton(options: {
   document.getElementById('window-retry')?.addEventListener('click', () => void move());
 
   return {
+    // Why this visitor will never have the button, which is known before the editor answers.
+    explain(state) {
+      if (note) note.textContent = windowButtonState(state).note;
+    },
     enable(state) {
-      const { enabled, note: reason } = windowButtonState(state);
-      if (button) button.disabled = !enabled;
-      if (note) note.textContent = reason;
+      if (button) button.disabled = !windowButtonState(state).enabled;
     },
   };
 }

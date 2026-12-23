@@ -376,6 +376,12 @@ try {
     );
     assert.ok(tong.url().includes(`?project=${FRESH_SLUG}`), "the refused import stayed on Tong");
     await holder.close();
+    // A closed page's lock is let go some time after close() returns.
+    await tong.waitForFunction(
+      async () => !(await navigator.locks.query()).held.some((lock) => lock.name === "beinsiculous.playground:pong-classic"),
+      null,
+      { timeout: ANSWER_TIMEOUT_MS, polling: 100 }
+    );
 
     await tong.setInputFiles("#import-input", archivePath);
     await waitForProject(tong, TARGET_SLUG);

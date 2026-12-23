@@ -86,6 +86,9 @@ export function createProjectTransitions(
   // Whether the real picker rows have arrived. Picker-derived controls stay disabled until
   // they have, and a failed transition must not enable what the scan never proved.
   let pickerReady = false;
+  // Whether the editor has answered its first command. Recovery asks it one, so before then the
+  // button could only fail.
+  let editorAnswers = false;
   // A confirmed transition should not prompt again in beforeunload.
   let leavingByChoice = false;
   // A successful transition navigates away, so only a failure gives its count back.
@@ -115,7 +118,7 @@ export function createProjectTransitions(
     }
     // A control the scan left hidden is not an available action: keep it disabled.
     if (resetButton) resetButton.disabled = resetButton.hidden;
-    if (recoverButton) recoverButton.disabled = recoverButton.hidden;
+    if (recoverButton) recoverButton.disabled = recoverButton.hidden || !editorAnswers;
   };
   const beginTransitionControls = () => {
     activeTransitions += 1;
@@ -234,6 +237,11 @@ export function createProjectTransitions(
     if (activeTransitions > 0) return;
     if (exportButton) exportButton.disabled = false;
     if (importInput) importInput.disabled = false;
+  }
+
+  function enableRecovery() {
+    editorAnswers = true;
+    if (activeTransitions === 0) restoreTransitionControls();
   }
 
   // Recovery copies the source while the active project stays live. Freezing the stable stage
@@ -539,6 +547,7 @@ export function createProjectTransitions(
   return {
     refreshProjectList,
     enableActiveProjectActions,
+    enableRecovery,
     slug: () => currentSlug,
     // Until the real rows arrive the Project select still holds no project option, and
     // the URL is the only truthful identity. Afterward the entry's own title is.
