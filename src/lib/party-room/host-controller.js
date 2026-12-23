@@ -4,6 +4,7 @@
 // accessible status announcements, QR rendering, copy-link, lock, kick, and end.
 
 import { defaultSeatIdentity, transportModeLabel } from './controller-layouts.js';
+import { createGameBroadcast } from './game-broadcast.js';
 import { createHostRoomSession } from './host-session.js';
 import { ROOM_CUE_EVENT } from './protocol.js';
 import { renderQrSvg } from './qr-svg.js';
@@ -34,6 +35,8 @@ export function mountHostPartyRoom(root, options = {}) {
 
   const getWasmBridge = options.getWasmBridge ?? (() => null);
   const createSession = options.createHostRoomSession ?? createHostRoomSession;
+  const createBroadcast = options.createGameBroadcast ?? createGameBroadcast;
+  const findCanvas = options.findCanvas ?? (() => null);
   const origin = options.origin ?? globalThis.location?.origin ?? 'https://beinsiculous.com';
   const clipboard = options.clipboard ?? globalThis.navigator?.clipboard ?? null;
   const eventTarget = options.eventTarget ?? globalThis.window ?? null;
@@ -48,6 +51,7 @@ export function mountHostPartyRoom(root, options = {}) {
   if (!config) return null;
 
   let session = null;
+  let broadcast = null;
   let currentInviteUrl = '';
   let previousSeatIds = new Set();
   let openAnnouncementSent = false;
@@ -120,7 +124,9 @@ export function mountHostPartyRoom(root, options = {}) {
 
       const transport = documentTarget.createElement('span');
       transport.className = 'party-seat-transport';
-      transport.textContent = transportModeLabel(entry.transport);
+      transport.textContent = entry.transport === 'relay'
+        ? `${transportModeLabel(entry.transport)} — controller only, no picture`
+        : transportModeLabel(entry.transport);
 
       const kickButton = documentTarget.createElement('button');
       kickButton.type = 'button';
@@ -161,6 +167,8 @@ export function mountHostPartyRoom(root, options = {}) {
 
   function resetToIdle(statusMessage, returnFocus = false) {
     detachCueListener();
+    broadcast?.stop();
+    broadcast = null;
     session = null;
     currentInviteUrl = '';
     previousSeatIds = new Set();
@@ -181,6 +189,7 @@ export function mountHostPartyRoom(root, options = {}) {
     bootedBridge = bridge ?? null;
     if (bridgeSupportsRemoteInput(bootedBridge)) {
       gameBootState = 'ready';
+      broadcast?.start();
       if (session && openAnnouncementSent) {
         announceStatus('Game ready — controller input connected.');
       }
@@ -232,6 +241,10 @@ export function mountHostPartyRoom(root, options = {}) {
     openAnnouncementSent = false;
     announceStatus('Creating party room…');
 
+    const activeBroadcast = createBroadcast({ findCanvas });
+    broadcast = activeBroadcast;
+    if (gameBootState === 'ready') activeBroadcast.start();
+
     const activeSession = createSession({
       origin,
       maxSeats: config.maxPlayers,
@@ -267,6 +280,9 @@ export function mountHostPartyRoom(root, options = {}) {
         if (typeof bridge?.clear_remote_player === 'function') {
           bridge.clear_remote_player(seat);
         }
+      },
+      onPeerConnection(peerConnection) {
+        activeBroadcast.addGuest(peerConnection);
       },
       onError(error) {
         showError(error?.message || 'Party room error.');

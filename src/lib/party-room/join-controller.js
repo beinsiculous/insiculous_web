@@ -12,6 +12,7 @@ import {
   resolveControllerLayout,
   transportModeLabel,
 } from './controller-layouts.js';
+import { mountGameView } from './game-view.js';
 import { createGuestRoomSession } from './guest-session.js';
 import { REMOTE_ACTION, normalizeRoomCode } from './protocol.js';
 
@@ -58,6 +59,8 @@ export function mountJoinController(root, options = {}) {
   const clickPulseMs = options.clickPulseMs ?? 120;
   const setTimer = options.setTimer ?? ((callback, delayMs) => setTimeout(callback, delayMs));
   const clearTimer = options.clearTimer ?? ((timerId) => clearTimeout(timerId));
+
+  const gameView = mountGameView(root, { announce: announceStatus, focusFallback: controllerPad, documentTarget });
 
   const combiner = createInputCombiner();
   const pulseTimersByBit = new Map();
@@ -288,6 +291,7 @@ export function mountJoinController(root, options = {}) {
   }
 
   function showJoinView({ focusInput = true } = {}) {
+    gameView.reset();
     controllerPanel.hidden = true;
     joinPanel.hidden = false;
     if (submitButton) {
@@ -308,6 +312,7 @@ export function mountJoinController(root, options = {}) {
     if (transportBadge) {
       transportBadge.textContent = transportModeLabel(state.transport);
     }
+    gameView.setTransport(state.transport);
     renderControllerPad(state.controller);
     controllerPad.focus();
   }
@@ -357,8 +362,13 @@ export function mountJoinController(root, options = {}) {
           }
         }
       },
+      onStream(stream) {
+        if (session !== activeSession) return;
+        gameView.setStream(stream);
+      },
       onTransportMode(mode) {
         if (session !== activeSession) return;
+        gameView.setTransport(mode);
         if (transportBadge) {
           transportBadge.textContent = transportModeLabel(mode);
         }
@@ -425,11 +435,13 @@ export function mountJoinController(root, options = {}) {
     registerPadButton(menuButton, REMOTE_ACTION.MENU);
   }
 
-  hapticsButton?.addEventListener('click', () => {
+  hapticsButton?.addEventListener('click', (event) => {
     hapticsEnabled = !hapticsEnabled;
     hapticsButton.setAttribute('aria-pressed', hapticsEnabled ? 'true' : 'false');
     hapticsButton.textContent = hapticsEnabled ? 'Haptics: On' : 'Haptics: Off';
     announceStatus(hapticsEnabled ? 'Haptics enabled.' : 'Haptics muted.');
+    // Pressed by a mouse or finger, the button would keep focus and swallow the game's keys.
+    if (event.detail > 0) controllerPad.focus({ preventScroll: true });
   });
 
   leaveButton?.addEventListener('click', () => {

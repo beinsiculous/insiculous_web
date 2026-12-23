@@ -187,10 +187,17 @@ const {
   let initResolved = false;
   let pageExited = false;
   let wasmBridge: RemoteInputBridge | null = null;
+  const placeholderCanvas = document.getElementById('game-canvas');
   const partyRoomHostRoot = embed?.querySelector<HTMLElement>('#party-room-host') ?? null;
   const partyRoomHost = partyRoomHostRoot
     ? mountHostPartyRoom(partyRoomHostRoot, {
       getWasmBridge: () => (initResolved ? wasmBridge : null),
+      // The engine swaps its own canvas in a moment after its init resolves. Until then the
+      // element under this id is the placeholder, which nothing ever draws on.
+      findCanvas: () => {
+        const canvas = document.getElementById('game-canvas');
+        return canvas === placeholderCanvas ? null : canvas;
+      },
     })
     : null;
   window.addEventListener('pagehide', () => { pageExited = true; });

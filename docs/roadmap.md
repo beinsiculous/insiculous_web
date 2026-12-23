@@ -170,4 +170,6 @@ What that means for the items this file used to number 1–9:
   the engine’s remote-input WASM bridge (`insiculous_2d#309`) and proved end-to-end on Tong
   (`pong#12`). Open follow-ups on the Studio Board: live deploy & real-phone smoke test (`#121`),
   promoting connected-pad & Wrangler E2E checks into site scripts (`#122`), 4–8 player game modes
-  (`pong#13`, `snake#8`), and Stage 2 remote viewing / private screens (`insiculous_2d#312`).
+  (`pong#13`, `snake#8`), and private per-player screens (`insiculous_2d#312`). Guests on a direct
+  connection see and hear the host’s game live on `/join/` (Dec 23 2026), so nobody has to share a
+  screen; a guest on the relay still gets the controller alone.

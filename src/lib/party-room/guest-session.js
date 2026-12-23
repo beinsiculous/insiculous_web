@@ -40,6 +40,7 @@ export function createGuestRoomSession(options = {}) {
   const onCue = options.onCue ?? (() => {});
   const onFrame = options.onFrame ?? (() => {});
   const onPrivate = options.onPrivate ?? (() => {});
+  const onStream = options.onStream ?? (() => {});
   const onTransportMode = options.onTransportMode ?? (() => {});
   const onClosed = options.onClosed ?? (() => {});
   const onError = options.onError ?? (() => {});
@@ -150,6 +151,7 @@ export function createGuestRoomSession(options = {}) {
           onPrivate(envelope);
         }
       },
+      onStream,
       onModeChange: (mode) => {
         onTransportMode(mode);
       },

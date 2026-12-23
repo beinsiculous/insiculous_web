@@ -45,6 +45,7 @@ export function createHostRoomSession(options = {}) {
   const onRoomState = options.onRoomState ?? (() => {});
   const onRemoteInput = options.onRemoteInput ?? (() => {});
   const onSeatCleared = options.onSeatCleared ?? (() => {});
+  const onPeerConnection = options.onPeerConnection ?? (() => {});
   const onTransportChange = options.onTransportChange ?? (() => {});
   const onError = options.onError ?? (() => {});
   const onClosed = options.onClosed ?? (() => {});
@@ -140,6 +141,7 @@ export function createHostRoomSession(options = {}) {
         onMessage: (envelope) => {
           handlePeerChannelMessage(peerEntry, envelope);
         },
+        onPeerConnection,
         onModeChange: (mode) => {
           onTransportChange(entry.seat, mode, entry.peerId);
           emitState();

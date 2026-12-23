@@ -25,6 +25,10 @@ export class PeerChannel {
     this.sendRelay = options.sendRelay;
     this.onMessage = options.onMessage ?? (() => {});
     this.onModeChange = options.onModeChange ?? (() => {});
+    // The host adds its media here, before the offer that has to describe it.
+    this.onPeerConnection = options.onPeerConnection ?? (() => {});
+    // The guest's incoming media stream, and null once the connection carrying it is gone.
+    this.onStream = options.onStream ?? (() => {});
     this.PeerConnectionCtor = options.PeerConnectionCtor ?? globalThis.RTCPeerConnection ?? null;
     this.iceServers = options.iceServers ?? DEFAULT_ICE_SERVERS;
     this.iceTimeoutMs = options.iceTimeoutMs ?? DEFAULT_ICE_TIMEOUT_MS;
@@ -142,6 +146,17 @@ export class PeerChannel {
       if (this.closed || !event?.channel) return;
       this.bindChannel(event.channel);
     };
+
+    peerConnection.ontrack = (event) => {
+      if (this.closed || !event?.streams?.[0]) return;
+      this.onStream(event.streams[0]);
+    };
+
+    try {
+      this.onPeerConnection(peerConnection);
+    } catch {
+      // Media is an extra: a browser that refuses it still gets the controller link.
+    }
 
     return peerConnection;
   }
@@ -288,12 +303,14 @@ export class PeerChannel {
       this.peerConnection.oniceconnectionstatechange = null;
       this.peerConnection.onconnectionstatechange = null;
       this.peerConnection.ondatachannel = null;
+      this.peerConnection.ontrack = null;
       try {
         this.peerConnection.close();
       } catch {
         // Connection may already be closed.
       }
       this.peerConnection = null;
+      this.onStream(null);
     }
   }
 
