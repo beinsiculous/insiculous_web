@@ -9,7 +9,7 @@ winConditions:
   - 'Solo: eat, grow and score without hitting the counter or yourself.'
   - 'Versus: the lone survivor wins; simultaneous deaths draw.'
 status: 'playable'
-wasm: '/games/bratdog/v11/game.js'
+wasm: '/games/bratdog/v12/game.js'
 editor: '/playground/snake/v8/game.js'
 controller:
   maxPlayers: 2
