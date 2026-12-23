@@ -144,13 +144,16 @@ const bundleBase = `/midi-evil/${described.version}/`;
     margin: 0.5rem 0 0;
   }
 
-  /* The editor keeps at least this much height, in pixels so that it does not grow with the
-     text; the notes give up their height before it does. */
+  /* The editor takes the room the rest leaves and keeps at least this much height, in pixels so
+     that it does not grow with the text; the notes give up their height before it does. The share
+     of the window is what leaves the buttons under it in view when the page opens on a small
+     phone, upright or on its side: scripts/keyboard-check.mjs holds both. At a larger text size
+     a phone's workspace scrolls to them. */
   .midi-evil-shell > canvas {
     display: block;
     width: 100%;
-    flex: 1 1 auto;
-    min-height: min(240px, 40vh);
+    flex: 1 1 0;
+    min-height: min(240px, 30vh);
   }
 
   .midi-evil-shell > [hidden] {

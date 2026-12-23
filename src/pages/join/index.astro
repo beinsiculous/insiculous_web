@@ -410,4 +410,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       grid-area: auto;
     }
   }
+
+  /* A small phone at twice the zoom: one button to a row, since two leave no room for a word. */
+  @media (max-width: 12rem) {
+    .controller-pad :global(.pad-directions-horizontal),
+    .controller-pad :global(.pad-directions-dpad) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 </style>

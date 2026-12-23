@@ -4,7 +4,7 @@
 //   play      Tong hosts a room; a guest joins over WebRTC, another over the WebSocket relay; each
 //             moves player 2's tong and only player 2's, and each receives a cue
 //   pads      the connected /join/ controller in every layout at 390, 320 and 160 px: axe, no
-//             sideways scroll, and no control overlapping another
+//             sideways scroll, no control overlapping another, and no word split across lines
 //
 // Usage: npm run build, then `npm run party-room`. PARTY_ROOM_SHOTS=<dir> keeps a picture of each pad.
 import assert from "node:assert/strict";
@@ -218,7 +218,7 @@ async function checkPlay(browser, origin) {
   assert.deepEqual(errors, [], "no page or console errors");
 }
 
-/** What a sighted thumb would hit wrong: controls off the page, or over one another. */
+/** What a sighted thumb would hit or read wrong: controls off the page or over one another, words split. */
 function layoutFaults() {
   const faults = [];
   const root = document.documentElement;
@@ -234,6 +234,18 @@ function layoutFaults() {
       if (across > 0.5 && down > 0.5) faults.push(`'${name}' overlaps '${other.name}'`);
     }
   });
+  for (const button of document.querySelectorAll("#controller-pad button")) {
+    const texts = document.createTreeWalker(button, NodeFilter.SHOW_TEXT);
+    while (texts.nextNode()) {
+      for (const word of texts.currentNode.data.matchAll(/\S+/g)) {
+        const range = document.createRange();
+        range.setStart(texts.currentNode, word.index);
+        range.setEnd(texts.currentNode, word.index + word[0].length);
+        const lines = new Set([...range.getClientRects()].map((box) => Math.round(box.top)));
+        if (lines.size > 1) faults.push(`'${word[0]}' is split across ${lines.size} lines`);
+      }
+    }
+  }
   return faults;
 }
 

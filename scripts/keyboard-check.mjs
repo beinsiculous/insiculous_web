@@ -49,6 +49,8 @@ if (only && filteredRoutes.length === 0) {
 }
 
 const MIDI_EVIL_ROUTE = "/midi-evil/play/";
+// The smallest phones the buttons under its canvas stay in view on, upright and on its side.
+const MIDI_EVIL_SMALL_PHONES = [[320, 568], [640, 360]];
 // The narrowest phone the site is held to, where MIDI Evil's current element reserves four lines.
 const MIDI_EVIL_PHONE = { width: 320, height: 568 };
 
@@ -183,6 +185,19 @@ async function startedMidiEvilCanvas(page) {
   const canvas = page.locator(".midi-evil-shell canvas[data-start='started']");
   await canvas.waitFor({ state: "attached", timeout: 90_000 });
   return canvas.getAttribute("id");
+}
+
+// The buttons under MIDI Evil's canvas that a window of this size does not show when the page opens.
+async function midiEvilFoldFindings(page) {
+  return page.evaluate(() => {
+    const workspace = document.querySelector(".workspace");
+    const bottom = Math.min(workspace.getBoundingClientRect().bottom, window.innerHeight);
+    const canvas = document.querySelector(".midi-evil-shell canvas").getBoundingClientRect();
+    return [...document.querySelectorAll(".midi-evil-shell button")]
+      .map((button) => ({ name: button.textContent.trim(), box: button.getBoundingClientRect() }))
+      .filter(({ box }) => box.top >= canvas.bottom && box.bottom > bottom + 0.5)
+      .map(({ name, box }) => `'${name}' ends ${Math.round(box.bottom - bottom)} px below what the page shows when it opens`);
+  });
 }
 
 // From Leave the editor back through every stop of MIDI Evil by Shift+Tab: it leaves to the notes'
@@ -361,6 +376,16 @@ try {
       await phonePage.goto(`http://localhost:${port}${MIDI_EVIL_ROUTE}`, { waitUntil: "networkidle" });
       const canvasId = await startedMidiEvilCanvas(phonePage);
       const where = `${MIDI_EVIL_PHONE.width} by ${MIDI_EVIL_PHONE.height}`;
+      for (const [width, height] of MIDI_EVIL_SMALL_PHONES) {
+        await phonePage.setViewportSize({ width, height });
+        // The toolkit draws the canvas at its new height over the next frames.
+        await phonePage.waitForTimeout(500);
+        for (const finding of await midiEvilFoldFindings(phonePage)) {
+          failures.push(`${MIDI_EVIL_ROUTE} (${width} by ${height}): ${finding}`);
+        }
+      }
+      await phonePage.setViewportSize(MIDI_EVIL_PHONE);
+      await phonePage.waitForTimeout(500);
       for (const finding of await midiEvilBackwardFindings(phonePage, canvasId)) {
         failures.push(`${MIDI_EVIL_ROUTE} (${where}): ${finding}`);
       }
