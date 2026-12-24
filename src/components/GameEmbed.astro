@@ -80,7 +80,7 @@ const {
 
 {
   src ? (
-    <div class={`game-embed playable${fill ? ' fill' : ''}`} data-wasm-src={src} data-coordinate-progress={coordinateProgress ? "" : undefined}>
+    <div class={`game-embed playable${fill ? ' fill' : ''}`} style={fill ? undefined : `--game-aspect: ${width} / ${height}`} data-wasm-src={src} data-coordinate-progress={coordinateProgress ? "" : undefined}>
       {windowHref && (
         <div class="window-row">
           <button
@@ -112,8 +112,8 @@ const {
           role="img"
           aria-label={`${title} — ${canvasLabel}`}
         >
-          {title} runs on an HTML canvas and needs a keyboard or gamepad. The
-          controls are listed with the game.
+          {title} runs on an HTML canvas and needs a keyboard, a gamepad or a
+          touch screen. The controls are listed with the game.
         </canvas>
       </div>
       {!fill && (
@@ -121,7 +121,9 @@ const {
           <slot name="controls">
             Click the game to give it keyboard focus. Menus: W/S or arrows to
             navigate, Space/Enter to confirm, Esc to go back — a gamepad works
-            too. All keys are remappable in the game.
+            too. All keys are remappable in the game. On a touch screen the
+            controls are on the screen: tap a menu row to choose it, and tap
+            Menu to pause or go back.
           </slot>
         </p>
       )}
@@ -337,6 +339,65 @@ const {
     max-width: 100%;
     background: #000;
     outline: none;
+  }
+
+  /* !important because winit writes width and height inline: a canvas narrowed by the
+     page keeps the game's shape. */
+  .game-embed.playable:not(.fill) :global(canvas) {
+    height: auto !important;
+    aspect-ratio: var(--game-aspect);
+  }
+
+  /* A finger on the canvas plays, a laptop's touch screen included: the browser neither
+     scrolls, zooms nor selects with it, which would also cancel the touch. */
+  @media (any-pointer: coarse) {
+    .game-embed.playable:not(.fill) :global(canvas) {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+  }
+
+  /* A finger's device: the canvas is its column's width and nearly the screen's height, and the
+     engine draws the game whole, at its own shape, with its on-screen controls in what
+     is left (engine_core's `touch` module, which asks the browser this same question).
+     4rem of page stays in view to scroll by, since the canvas does not scroll. The browser
+     keeps the page clear of a notch itself: this page does not opt out with viewport-fit. */
+  @media (pointer: coarse) {
+    .game-embed.playable:not(.fill) {
+      --shown-width: 50rem;
+    }
+
+    .game-embed.playable:not(.fill) :global(canvas) {
+      width: 100% !important;
+      max-width: none;
+      height: calc(100vh - 4rem) !important;
+      height: calc(100dvh - 4rem) !important;
+      /* A tall screen needs only the picture and the strip of controls under it. */
+      max-height: calc(var(--shown-width) / (var(--game-aspect)) + 12rem);
+      aspect-ratio: auto;
+    }
+
+    .game-embed.playable:not(.fill) .controls-note {
+      padding-inline: 1rem;
+    }
+  }
+
+  /* Until the page puts the information beside the game, the game takes the screen's whole
+     width. The width is the one `games/[slug].astro` goes to two columns at, asked the same
+     way: a media query's rem would ignore the reader's text size. */
+  @media (pointer: coarse) {
+    @container (width < calc(800px + 2rem + 2px + 20rem + 1.5rem)) {
+      .game-embed.playable:not(.fill) {
+        --shown-width: 100vw;
+        border-inline: none;
+        border-radius: 0;
+        margin-inline: calc(50% - 50vw);
+        padding-inline: 0;
+      }
+    }
   }
 
   /* :global for the same reason, and !important because winit writes width and

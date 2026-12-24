@@ -50,7 +50,10 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
       <section>
         <h2>Default controls</h2>
         <p class="muted">Keys you remap in the game take precedence over these defaults.</p>
-        <ul>{game.data.controls.map((control) => <li>{control}</li>)}</ul>
+        <ul>
+          {game.data.controls.map((control) => <li>{control}</li>)}
+          <li>Touch screen: play one player with the controls on the screen. Menu pauses and goes back.</li>
+        </ul>
       </section>
       <section>
         <h2>How to win</h2>
@@ -257,6 +260,15 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
   @container (width >= calc(800px + 2rem + 2px + 20rem + 1.5rem)) {
     .game-chrome {
       grid-template-columns: minmax(0, calc(800px + 2rem + 2px)) minmax(0, 20rem);
+    }
+  }
+
+  /* On a finger's device the site's bar scrolls away with the page instead of covering
+     the picture. It stays positioned, because its menus are placed against it. */
+  @media (pointer: coarse) {
+    :global(:root body > header) {
+      position: relative;
+      top: auto;
     }
   }
 
