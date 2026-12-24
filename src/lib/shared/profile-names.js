@@ -15,14 +15,14 @@ export const NOUNS = Object.freeze([
   "library", "kitchen", "earth", "forest", "market", "penthouse", "club", "garden", "campus",
   "cloud", "field", "studio", "at-home", "restaurant", "commute", "couch", "pool-side", "downtown",
   "farmhouse", "airport", "community", "intention", "computer", "memory", "office", "committee",
-  "university", "obligation",
+  "university", "obligation", "diner", "stage",
 ]);
 
 export const TITLES = Object.freeze([
   "poet", "champion", "director", "inspector", "trainer", "buyer", "worker", "teacher", "editor",
-  "passenger", "winner", "user", "manufacturer", "owner", "player", "member", "manager", "writer",
+  "miner", "winner", "user", "manufacturer", "owner", "player", "member", "manager", "writer",
   "leader", "employer", "farmer", "secretary", "historian", "artisan", "assistant", "analyst",
-  "professor", "customer", "driver", "employee",
+  "professor", "architect", "driver", "visionary",
 ]);
 
 /** How many rolls before falling back to a suffix; a collision needs the same three words twice. */
