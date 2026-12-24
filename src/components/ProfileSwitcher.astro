@@ -21,7 +21,7 @@
   <slot />
 </div>
 <script>
-  import { loadSettings, profileIds, saveSettings, switchProfile } from "../lib/shared/user-settings.js";
+  import { PROFILES_CHANGED_EVENT, loadSettings, profileIds, saveSettings, switchProfile } from "../lib/shared/user-settings.js";
 
   const container = document.getElementById("navProfile");
   const select = document.getElementById("navProfileSelect");
@@ -58,5 +58,7 @@
       select.value = previousId;
     }
   });
+  // Saving a keep can save a profile without a reload; the dropdown must not go on saying "not saved yet".
+  document.addEventListener(PROFILES_CHANGED_EVENT, renderNavProfile);
   renderNavProfile();
 </script>

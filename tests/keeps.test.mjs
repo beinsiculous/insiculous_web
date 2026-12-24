@@ -1,0 +1,341 @@
+// Keeps: who is given one, what each holds, what a handed-over file must be, and how a keep stays with
+// its profile when the browser refuses a write half-way.
+import assert from 'node:assert/strict';
+import { beforeEach, test } from 'node:test';
+import { forgetKeep, keepKey, keepProfileIds, readStoredKeep, storedKeepText } from '../src/lib/keeps/keep-store.js';
+import { keepHolders, makeKeep } from '../src/lib/keeps/make-keep.js';
+import {
+  activeProfileKeep, deleteProfileWithKeep, keepsWithoutAProfile, renameProfileWithKeep, saveKeepToActiveProfile,
+} from '../src/lib/keeps/profile-keeps.js';
+import { readKeep, readKeepText, tabsOfKeep } from '../src/lib/keeps/read-keep.js';
+import { loadSettings, profileIds } from '../src/lib/shared/user-settings.js';
+import { chisel } from '../src/lib/slab/chisel.js';
+import { readSlab } from '../src/lib/slab/read-slab.js';
+import { buildSlabFile, inventedTabs, rowsOf } from './slab_fixture.mjs';
+
+const SETTINGS_KEY_PATTERN = /settings/;
+
+/** A stand-in for the browser's storage, which can be told to refuse the next writes to chosen keys. */
+class FakeStorage {
+  constructor() {
+    this.items = new Map();
+    this.refuses = () => false;
+  }
+  get length() { return this.items.size; }
+  key(index) { return [...this.items.keys()][index] ?? null; }
+  getItem(key) { return this.items.has(key) ? this.items.get(key) : null; }
+  setItem(key, value) {
+    if (this.refuses(key)) throw new Error('The quota has been exceeded.');
+    this.items.set(key, String(value));
+  }
+  removeItem(key) { this.items.delete(key); }
+}
+
+/** What was announced on the page, in order, each with what storage held at that moment. */
+let announced;
+
+beforeEach(() => {
+  globalThis.localStorage = new FakeStorage();
+  announced = [];
+  globalThis.Event = class { constructor(type) { this.type = type; } };
+  globalThis.document = {
+    dispatchEvent(event) {
+      announced.push({ type: event.type, keeps: keepProfileIds(), profiles: profileIds(loadSettings()) });
+    },
+  };
+});
+
+async function stonesOf(tabs = inventedTabs()) {
+  const slab = await readSlab(buildSlabFile(tabs));
+  assert.equal(slab.ok, true, slab.reason);
+  return chisel(slab.tabs);
+}
+
+async function keepFor(person, tabs) {
+  const stones = await stonesOf(tabs);
+  return makeKeep(stones, keepHolders(stones).find((holder) => holder.person === person));
+}
+
+function settingsKeyOf(storage) {
+  return [...storage.items.keys()].find((key) => SETTINGS_KEY_PATTERN.test(key) && !key.includes('fort-knight-keep'));
+}
+
+// ----- who is given a keep -----
+
+test('the Keep column decides who is given a keep, and which types are made yet', async () => {
+  assert.deepEqual(keepHolders(await stonesOf()), [
+    { person: 'Rowan Vale', type: 'Champion', made: true },
+    { person: 'Juniper Vale', type: 'Knight', made: true },
+    { person: 'Ash Vale', type: 'Knight', made: true },
+    { person: 'Grandma Fern', type: 'Royal', made: false },
+    { person: 'Cousin Reed', type: 'Guest', made: false },
+  ]);
+});
+
+test('a fort that names nobody is given a Champion\'s keep with no name on it', async () => {
+  const tabs = inventedTabs();
+  for (const tab of ['Friends&Family', 'Events', 'Tasks']) rowsOf(tabs, tab).length = 1;
+  const stones = await stonesOf(tabs);
+  assert.deepEqual(keepHolders(stones), [{ person: null, type: 'Champion', made: true }]);
+  assert.deepEqual(makeKeep(stones, keepHolders(stones)[0]).meta, { format: 'fort-knight-keep', version: 1, type: 'Champion', person: null });
+});
+
+test('a keep of a type not made yet is refused, not guessed at', async () => {
+  const stones = await stonesOf();
+  assert.throws(() => makeKeep(stones, { person: 'Grandma Fern', type: 'Royal', made: false }), /Royal's keep is not made yet/);
+});
+
+// ----- what each keep holds -----
+
+test('the Champion\'s keep is every stone whole', async () => {
+  const stones = await stonesOf();
+  const keep = makeKeep(stones, keepHolders(stones)[0]);
+  assert.deepEqual(keep.meta, { format: 'fort-knight-keep', version: 1, type: 'Champion', person: 'Rowan Vale' });
+  assert.deepEqual(keep.stones, stones);
+});
+
+test('a Knight\'s keep holds their own row, the rows that name them, and what every knight shares', async () => {
+  const stones = await stonesOf();
+  const tabs = tabsOfKeep(await keepFor('Juniper Vale'));
+  assert.deepEqual(Object.keys(tabs).sort(), ['Events', 'Friends&Family', 'Operations', 'Shopping', 'Tasks', 'Work']);
+  assert.deepEqual(tabs['Friends&Family'].map((row) => row.Recipient), ['Juniper Vale']);
+  assert.deepEqual(tabs.Tasks.map((row) => row.Task), ['Pack the library bag', 'Brush Biscuit']);
+  assert.deepEqual(tabs.Events.map((row) => row["Description"]), ['Library story hour']);
+  const whole = tabsOfKeep({ stones });
+  for (const shared of ['Operations', 'Work', 'Shopping']) assert.deepEqual(tabs[shared], whole[shared], shared);
+});
+
+test('nothing that is not a knight\'s own travels in their keep', async () => {
+  const text = JSON.stringify(await keepFor('Juniper Vale'));
+  // Other people's rows, the fort's category rows, and the stones a knight is not given at all.
+  for (const notTheirs of [
+    'Rowan Vale', 'Ash Vale', 'Grandma Fern', 'Cousin Reed', 'The dog', 'Prefers wool', 'Deep winter',
+    'Water the tomatoes', 'Write to Grandma Fern', 'Choir practice', 'Boiler service', 'Recycling to the kerb', 'Shake out the mats',
+    'Pollen count high', 'Leek and potato soup', 'Midwinter', 'Bookshelves',
+    'fun-knee', 'fork-knife', 'foe-kiss', 'fresh-keep',
+  ]) assert.equal(text.includes(notTheirs), false, notTheirs);
+});
+
+test('a knight is matched by name whatever the letter case and spacing of the cell that names them', async () => {
+  const tabs = inventedTabs();
+  rowsOf(tabs, 'Tasks')[3][1] = 'juniper  VALE';
+  assert.deepEqual(tabsOfKeep(await keepFor('Juniper Vale', tabs)).Tasks.map((row) => row.Task), ['Pack the library bag', 'Brush Biscuit']);
+});
+
+test('a knight nothing names still gets a keep, with empty tabs where their rows would be', async () => {
+  const tabs = inventedTabs();
+  rowsOf(tabs, 'Tasks').splice(4, 1);
+  const kept = tabsOfKeep(await keepFor('Ash Vale', tabs));
+  assert.deepEqual(kept.Tasks, []);
+  assert.deepEqual(kept.Events, []);
+  assert.equal(kept.Operations.length, 14);
+});
+
+// ----- reading a keep someone was handed -----
+
+test('every keep this site makes reads back, through text, as itself', async () => {
+  const stones = await stonesOf();
+  for (const holder of keepHolders(stones).filter((entry) => entry.made)) {
+    const keep = makeKeep(stones, holder);
+    const result = readKeepText(JSON.stringify(keep));
+    assert.equal(result.ok, true, result.reason);
+    assert.deepEqual(result.keep, keep);
+  }
+});
+
+test('a file that is not a keep is refused in one sentence, and nothing throws', async () => {
+  const keep = await keepFor('Juniper Vale');
+  const withMeta = (meta) => ({ ...keep, meta: { ...keep.meta, ...meta } });
+  const withoutFixKnit = { ...keep, stones: keep.stones.filter((stone) => stone.meta.stone !== 'fix-knit') };
+  const fixKnit = keep.stones.find((stone) => stone.meta.stone === 'fix-knit');
+  const withFixKnit = (changed) => ({ ...keep, stones: keep.stones.map((stone) => (stone === fixKnit ? { ...fixKnit, ...changed } : stone)) });
+  const notAKeep = /^That file is not a Fort Knight keep\.$/;
+  for (const [refused, pattern] of [
+    [null, notAKeep], [[], notAKeep], ['keep', notAKeep], [{}, notAKeep], [{ meta: [] }, notAKeep],
+    [withMeta({ format: 'stone' }), notAKeep],
+    [withMeta({ version: '1' }), notAKeep],
+    [withMeta({ version: 0 }), notAKeep],
+    [withMeta({ person: 7 }), notAKeep],
+    [withMeta({ type: null }), notAKeep],
+    [withMeta({ type: '' }), notAKeep],
+    [withMeta({ type: 'Commander' }), notAKeep],
+    [{ ...keep, stones: [...keep.stones, { ...fixKnit, tabs: { Operations: [] } }] }, notAKeep],
+    [withFixKnit({ tabs: { Operations: [{ 'Day Key': 0 }] } }), notAKeep],
+    [withFixKnit({ tabs: { Operations: [{ 'Day Key': 15 }] } }), notAKeep],
+    [{ ...keep, stones: 'all of them' }, notAKeep],
+    [{ ...keep, stones: [null] }, notAKeep],
+    [{ ...keep, stones: [{ meta: { stone: 'fix-knit' } }] }, notAKeep],
+    [withoutFixKnit, notAKeep],
+    [withFixKnit({ fortnight: undefined }), notAKeep],
+    [withFixKnit({ fortnight: { startWeekday: 'Someday' } }), notAKeep],
+    [withFixKnit({ tabs: {} }), notAKeep],
+    [withFixKnit({ tabs: { Operations: [] } }), notAKeep],
+    [withFixKnit({ tabs: { Operations: [{ 'Day Key': 'one' }] } }), notAKeep],
+    [withFixKnit({ tabs: { Operations: 'fourteen' } }), notAKeep],
+    [withFixKnit({ tabs: { Operations: [{ 'Day Key': 1, Weekday: { nested: true } }] } }), notAKeep],
+    [withMeta({ format: 'keep' }), /before Fort Knight was rebuilt/],
+    [withMeta({ format: 'myfort' }), /before Fort Knight was rebuilt/],
+    [withMeta({ version: 2 }), /newer version of this site/],
+    [withMeta({ type: 'Royal' }), /Royal's keep, which this site does not show yet/],
+  ]) {
+    const result = readKeep(refused);
+    assert.equal(result.ok, false, JSON.stringify(refused)?.slice(0, 80));
+    assert.match(result.reason, pattern);
+  }
+  assert.deepEqual(readKeepText('{ not json'), { ok: false, reason: 'That file is not readable JSON.' });
+});
+
+test('a stone or tab this site does not know is left out, so a page never draws it', async () => {
+  const keep = await keepFor('Rowan Vale');
+  const later = {
+    ...keep,
+    stones: [
+      ...keep.stones.map((stone) => (stone.meta.stone === 'fun-knee' ? { ...stone, tabs: { ...stone.tabs, Tasks: [{ Task: 'smuggled' }], Later: 'anything' } } : stone)),
+      { meta: { stone: 'a-ninth-stone' }, tabs: { Anything: 'at all' } },
+    ],
+  };
+  const result = readKeep(later);
+  assert.equal(result.ok, true, result.reason);
+  assert.deepEqual(result.keep.stones, keep.stones);
+});
+
+// ----- a keep and its profile -----
+
+test('saving a keep saves the profile it is saved onto, under the name it already had', async () => {
+  const keep = await keepFor('Rowan Vale');
+  const { profileId, hasKeep } = activeProfileKeep();
+  assert.equal(hasKeep, false);
+  assert.deepEqual(profileIds(loadSettings()), []);
+  assert.equal(saveKeepToActiveProfile(keep), profileId);
+  assert.deepEqual(profileIds(loadSettings()), [profileId]);
+  assert.deepEqual(readStoredKeep(profileId), { status: 'keep', keep });
+  assert.deepEqual(keepsWithoutAProfile(), []);
+  assert.equal(activeProfileKeep().hasKeep, true);
+  // Both announcements come after both writes: a listener never sees a keep whose profile is not saved.
+  assert.deepEqual(announced, [
+    { type: 'beinsiculous:profiles-changed', keeps: [profileId], profiles: [profileId] },
+    { type: 'beinsiculous:fort-knight-keep-changed', keeps: [profileId], profiles: [profileId] },
+  ]);
+});
+
+test('a refused keep write changes nothing', async () => {
+  const keep = await keepFor('Rowan Vale');
+  localStorage.refuses = (key) => key.includes('fort-knight-keep');
+  assert.throws(() => saveKeepToActiveProfile(keep), /quota/);
+  assert.deepEqual(profileIds(loadSettings()), []);
+  assert.deepEqual(keepProfileIds(), []);
+});
+
+test('a refused profile write takes the keep back out, or puts back the one that was there', async () => {
+  const first = await keepFor('Rowan Vale');
+  const second = await keepFor('Juniper Vale');
+  const { profileId } = activeProfileKeep();
+  localStorage.refuses = (key) => !key.includes('fort-knight-keep');
+  assert.throws(() => saveKeepToActiveProfile(first), /quota/);
+  assert.deepEqual(keepProfileIds(), [], 'no keep is left under a name no profile has');
+
+  // An unsaved profile can already hold a keep that an earlier interruption left; a failed save must not eat it.
+  localStorage.items.set(keepKey(profileId), JSON.stringify(first));
+  assert.throws(() => saveKeepToActiveProfile(second), /quota/);
+  assert.deepEqual(readStoredKeep(profileId), { status: 'keep', keep: first });
+  assert.deepEqual(announced, [], 'a save that was undone is one no listener saw');
+});
+
+test('renaming a profile moves its keep with it', async () => {
+  const keep = await keepFor('Rowan Vale');
+  const fromId = saveKeepToActiveProfile(keep);
+  const newId = renameProfileWithKeep(fromId, 'Stone Keeper');
+  assert.equal(newId, 'stone-keeper');
+  assert.deepEqual(profileIds(loadSettings()), ['stone-keeper']);
+  assert.equal(loadSettings().activeWeightsId, 'stone-keeper');
+  assert.deepEqual(keepProfileIds(), ['stone-keeper']);
+  assert.deepEqual(readStoredKeep('stone-keeper'), { status: 'keep', keep });
+});
+
+test('a rename the browser refuses at either write leaves the profile and its keep where they were', async () => {
+  const keep = await keepFor('Rowan Vale');
+  const fromId = saveKeepToActiveProfile(keep);
+  for (const refuses of [(key) => key === keepKey('stone-keeper'), (key) => !key.includes('fort-knight-keep')]) {
+    localStorage.refuses = refuses;
+    assert.throws(() => renameProfileWithKeep(fromId, 'Stone Keeper'), /quota/);
+    localStorage.refuses = () => false;
+    assert.deepEqual(profileIds(loadSettings()), [fromId]);
+    assert.deepEqual(keepProfileIds(), [fromId]);
+  }
+});
+
+test('a rename never takes over a keep stranded under the new name', async () => {
+  const keep = await keepFor('Rowan Vale');
+  const stranded = JSON.stringify(await keepFor('Juniper Vale'));
+  const fromId = saveKeepToActiveProfile(keep);
+  localStorage.items.set(keepKey('stone-keeper'), stranded);
+  assert.throws(() => renameProfileWithKeep(fromId, 'Stone Keeper'), /A keep is already saved here under the name stone-keeper/);
+  assert.equal(storedKeepText('stone-keeper'), stranded);
+  assert.deepEqual(profileIds(loadSettings()), [fromId]);
+  assert.deepEqual(readStoredKeep(fromId), { status: 'keep', keep });
+});
+
+test('a rename of a profile another tab has already removed is refused', async () => {
+  saveKeepToActiveProfile(await keepFor('Rowan Vale'));
+  localStorage.items.set(keepKey('gone-already'), '{}');
+  assert.throws(() => renameProfileWithKeep('gone-already', 'Stone Keeper'), /no profile called gone-already any more/);
+  assert.deepEqual(keepProfileIds().includes('stone-keeper'), false);
+});
+
+test('a rename to a name already taken touches nothing', async () => {
+  const fromId = saveKeepToActiveProfile(await keepFor('Rowan Vale'));
+  assert.throws(() => renameProfileWithKeep(fromId, fromId), /already a profile/);
+  assert.deepEqual(keepProfileIds(), [fromId]);
+});
+
+test('deleting a profile deletes its keep, and a refused delete deletes neither', async () => {
+  const profileId = saveKeepToActiveProfile(await keepFor('Rowan Vale'));
+  localStorage.refuses = (key) => !key.includes('fort-knight-keep');
+  assert.throws(() => deleteProfileWithKeep(profileId), /quota/);
+  localStorage.refuses = () => false;
+  assert.deepEqual(profileIds(loadSettings()), [profileId]);
+  assert.deepEqual(keepProfileIds(), [profileId]);
+
+  deleteProfileWithKeep(profileId);
+  assert.deepEqual(profileIds(loadSettings()), []);
+  assert.deepEqual(keepProfileIds(), []);
+});
+
+test('a keep left under a name no profile has is listed, so it can be deleted', async () => {
+  saveKeepToActiveProfile(await keepFor('Rowan Vale'));
+  localStorage.items.set(keepKey('left-behind'), '{}');
+  assert.deepEqual(keepsWithoutAProfile(), ['left-behind']);
+});
+
+// ----- what is already in storage -----
+
+test('stored wreckage is forgotten, and a keep this page cannot draw is kept', async () => {
+  assert.deepEqual(readStoredKeep('nobody'), { status: 'none' });
+
+  localStorage.items.set(keepKey('torn'), '{"meta": ');
+  assert.equal(readStoredKeep('torn').status, 'cleared');
+  assert.equal(storedKeepText('torn'), null);
+  assert.deepEqual(announced, [], 'clearing wreckage while reading does not call a redrawing listener back in');
+
+  // A browser that will not remove it must not send a listener round in circles.
+  localStorage.items.set(keepKey('stuck'), 'not json');
+  localStorage.removeItem = () => { throw new Error('storage is read-only'); };
+  document.dispatchEvent = () => readStoredKeep('stuck');
+  assert.equal(readStoredKeep('stuck').status, 'cleared');
+  forgetKeep('stuck');
+  delete localStorage.removeItem;
+
+  const newer = JSON.stringify({ ...(await keepFor('Rowan Vale')), meta: { format: 'fort-knight-keep', version: 2, type: 'Champion', person: null } });
+  localStorage.items.set(keepKey('ahead'), newer);
+  const kept = readStoredKeep('ahead');
+  assert.equal(kept.status, 'kept');
+  assert.match(kept.reason, /newer version of this site.*nothing was deleted/);
+  assert.equal(storedKeepText('ahead'), newer);
+});
+
+test('the keep the site read before the rebuild is never read as one of these', async () => {
+  localStorage.items.set('beinsiculous.keep', JSON.stringify({ meta: { format: 'keep', version: 1 }, days: {} }));
+  assert.deepEqual(keepProfileIds(), []);
+  assert.equal(activeProfileKeep().hasKeep, false);
+  assert.equal(settingsKeyOf(localStorage), undefined);
+});

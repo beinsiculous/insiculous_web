@@ -193,6 +193,10 @@ export function saveSettings(settings) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
 }
 
+/** Dispatched on document by code that saves a profile without reloading the page, so the header's
+ *  profile switcher can redraw. Pages that reload after saving have no need of it. */
+export const PROFILES_CHANGED_EVENT = "beinsiculous:profiles-changed";
+
 // ----- profiles (pure operations on a settings object; callers save) -----
 
 /** Saved profile ids in stored order; the active one is `settings.activeWeightsId` (which may not be saved yet). */

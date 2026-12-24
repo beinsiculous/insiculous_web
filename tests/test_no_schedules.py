@@ -40,6 +40,10 @@ class DescribeScheduleDocumentTests(unittest.TestCase):
         stone = {"meta": {"format": "stone", "version": 1, "stone": "fun-knee"}, "tabs": {"Health": []}}
         self.assertEqual(describe_schedule_document(stone), 'a stone (meta.format is "stone")')
 
+    def test_it_names_a_keep_made_from_stones(self):
+        keep = {"meta": {"format": "fort-knight-keep", "version": 1, "type": "Knight", "person": "Juniper Vale"}, "stones": []}
+        self.assertEqual(describe_schedule_document(keep), 'a Fort Knight keep (meta.format is "fort-knight-keep")')
+
     def test_it_names_a_champion_keep(self):
         self.assertIn("Fort Knight champion keep", describe_schedule_document(KEEP_SEED))
 

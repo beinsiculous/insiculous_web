@@ -1,0 +1,25 @@
+{
+  "$comment": "A keep made from a fort's stones for one person (src/lib/keeps/make-keep.js). Each entry of stones is a stone, certified by stone.schema.json; tests/test_fort_knight_keep.py checks both. Uses only the keywords scripts/fk_core/validate.py's check_schema supports. Never committed: a keep is a household's plan.",
+  "type": "object",
+  "required": ["meta", "stones"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["format", "version", "type", "person"],
+      "additionalProperties": false,
+      "properties": {
+        "format": { "const": "fort-knight-keep" },
+        "version": { "type": "integer", "const": 1 },
+        "type": { "enum": ["Champion", "Knight"] },
+        "person": { "type": ["string", "null"] }
+      }
+    },
+    "stones": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": { "type": "object", "required": ["meta", "tabs"] }
+    }
+  }
+}
