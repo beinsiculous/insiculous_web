@@ -136,8 +136,9 @@ export async function addPopulatedStateInitScript(target) {
   );
 }
 
-// Keep-fed routes audited a second time with a Knight's keep saved. A Knight's keep carries three of
-// the eight stones and only the knight's own rows, so these pages take their other states: a stone the
+// Keep-fed routes audited a second time with a Knight's keep saved. A Knight's keep carries four of
+// the eight stones, and of Events, Tasks and Friends&Family only the knight's own rows, so these pages
+// take their other states: a stone the
 // keep does not carry, and tabs with a single row.
 export const KNIGHT_KEEP_ROUTES = new Set([
   "/fortknight/",
