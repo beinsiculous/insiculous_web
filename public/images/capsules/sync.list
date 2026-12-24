@@ -14,7 +14,7 @@
 # files. The .sheet.ron sidecars beside the PNGs are the sync's contract; the site
 # never reads them. The quarantined `ai_` prefix stays on the copies.
 #
-# deion_assets 08ae1b7e7f3fbfe26efcff64b175fb97e9d0fdcf
+# deion_assets e1d0a0adacdd5c3427e2f713976e7a8f52eca5cb
 ai/capsules/tong/ai_tong_capsule_256x256.png
 ai/capsules/food_pyramid/ai_food_pyramid_capsule_256x256.png
 ai/capsules/toast_busters/ai_toast_busters_capsule_256x256.png

@@ -56,6 +56,14 @@ export const KEYBOARD_CODE_TO_BIT = Object.freeze({
   KeyE: REMOTE_ACTION.SELECT,
 });
 
+/** Where a pad has aim, the arrows are its keys and W/A/S/D alone move. */
+const AIM_KEYS = Object.freeze({
+  ArrowUp: REMOTE_ACTION.AIM_UP,
+  ArrowDown: REMOTE_ACTION.AIM_DOWN,
+  ArrowLeft: REMOTE_ACTION.AIM_LEFT,
+  ArrowRight: REMOTE_ACTION.AIM_RIGHT,
+});
+
 const HAPTIC_PATTERNS = Object.freeze({
   hit: Object.freeze([25]),
   score: Object.freeze([40, 35, 65]),
@@ -68,8 +76,9 @@ export function actionNameToBit(actionName) {
   return ACTION_NAME_TO_BIT[actionName.trim().toLowerCase()] ?? 0;
 }
 
-export function keyboardCodeToBit(code) {
+export function keyboardCodeToBit(code, layout) {
   if (typeof code !== 'string') return 0;
+  if (layout === 'move-aim-action' && Object.hasOwn(AIM_KEYS, code)) return AIM_KEYS[code];
   return KEYBOARD_CODE_TO_BIT[code] ?? 0;
 }
 
@@ -191,6 +200,28 @@ export function resolveControllerLayout(controller) {
   const actions = declaredActions.length > 0
     ? declaredActions
     : [{ action: 'action-1', bit: REMOTE_ACTION.ACTION_1, label: 'Action' }];
+
+  if (layout === 'move-aim-action') {
+    return {
+      layout: 'move-aim-action',
+      directionalMode: 'dpad',
+      directions: [
+        { action: 'move-up', bit: REMOTE_ACTION.MOVE_UP, label: 'Move up', symbol: '▲' },
+        { action: 'move-left', bit: REMOTE_ACTION.MOVE_LEFT, label: 'Move left', symbol: '◀' },
+        { action: 'move-right', bit: REMOTE_ACTION.MOVE_RIGHT, label: 'Move right', symbol: '▶' },
+        { action: 'move-down', bit: REMOTE_ACTION.MOVE_DOWN, label: 'Move down', symbol: '▼' },
+      ],
+      aims: [
+        { action: 'aim-up', bit: REMOTE_ACTION.AIM_UP, label: 'Aim up', symbol: '▲' },
+        { action: 'aim-left', bit: REMOTE_ACTION.AIM_LEFT, label: 'Aim left', symbol: '◀' },
+        { action: 'aim-right', bit: REMOTE_ACTION.AIM_RIGHT, label: 'Aim right', symbol: '▶' },
+        { action: 'aim-down', bit: REMOTE_ACTION.AIM_DOWN, label: 'Aim down', symbol: '▼' },
+      ],
+      actions,
+      keyboardHint: 'Keyboard: W/A/S/D to move, arrow keys to aim, Space for action, Enter for menu.',
+    };
+  }
+
   return {
     layout: 'dpad-action',
     directionalMode: 'dpad',

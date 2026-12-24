@@ -1,46 +1,44 @@
 ---
 title: 'Tong'
 formerSlug: 'pong'
-blurb: 'Tongs for paddles, a meatball for a ball, grills for goals, all of it from the Deion world — and you work the jaws yourself.'
+blurb: 'Two living tongs, one hot patty, and a grill behind each of them. Move, aim, grab the patty and carry or throw it onto your own.'
 controls:
-  - 'Single player: W/A/S/D or the arrow keys move and work your tong; the CPU controls the other.'
-  - 'Two player: P1 uses W/A/S/D and P2 uses the arrow keys.'
-  - 'Up/down moves; left/right works the jaw. Push toward the court to bite and pull away to open.'
+  - 'Player 1: W/A/S/D move, the arrow keys aim, Space or a mouse click works the jaws.'
+  - 'Player 2: I/J/K/L move, T/F/G/H aim, Enter works the jaws. In single player the CPU takes this tong.'
+  - 'Gamepad: the left stick or D-pad moves, the right stick aims, A works the jaws.'
+  - 'Hold to grip and release to throw, or choose Toggle in Settings. Every control can be changed there.'
 winConditions:
-  - 'First tong to seven goals wins the match.'
+  - 'A patty on your own grill is your point, whoever put it there. First to seven wins the match.'
 status: 'playable'
-wasm: '/games/tong/v12/game.js'
-editor: '/playground/pong/v9/game.js'
+wasm: '/games/tong/v13/game.js'
+editor: '/playground/pong/v10/game.js'
 playgroundProject: 'tong'
 controller:
   maxPlayers: 2
   hostPlaysLocally: true
-  layout: 'vertical-paddle'
+  layout: 'move-aim-action'
   actions:
-    - action: 'move-left'
-      label: 'Bite'
-    - action: 'move-right'
-      label: 'Open'
     - action: 'action-1'
-      label: 'Serve'
-screenshots: ['/images/tong-rally-2026-09.png']
+      label: 'Grip'
+screenshots: ['/images/tong-scramble-2026-12.png']
 capsule: '/images/capsules/ai_tong_capsule_256x256.png'
 namePlate: '/images/capsules/ai_tong_name_256x64.png'
 order: 1
 ---
 
 Game 1 of the 20 Games Challenge run, and the first of the Deion re-skins:
-the paddles are **living tongs**, the ball is a **meatball with eyes**, the
-goals are **grills** behind them, the floor is countertop tile and the walls
-are rails.
+the paddles are **living tongs**, the ball is a **burger patty with eyes**, and
+the goals are **grills**, one behind each tong. The floor is countertop tile and
+the walls are rails.
 
-Play against the CPU on three difficulties or grab a second player locally.
-Up and down move a tong, and left and right work its jaw — pushing it toward
-the court shuts it and pulling it away opens it. A meatball off an open arm
-leaves at an angle, off a shut face flat, and the CPU works its jaw too.
-Power-ups drop mid-rally — a flame toasts the meatball, a knife splits it in
-two — and the whole match plays out over a spring-mass grid background that
-deforms with the action.
+Play against the CPU on three difficulties, grab a second player on the same
+machine, or open a party room and let a friend play from a phone. The patty
+starts at midfield and either tong can go anywhere. Close your jaws with the
+tips near the patty to grab it, or to steal it, and throw it where you aim.
+Swing with the jaws already shut to bat it. Every point sends a burger dancing
+along the winner's side of the floor. A flame toasts the patty, a knife splits
+it in two, and the whole match plays out over a spring-mass grid that deforms
+with the action.
 
 Like every game in the series, it ships with the engine's signature **chaos
 modes**: Normal, Insane, Ridiculous, and *Insiculous* — all of it at once.

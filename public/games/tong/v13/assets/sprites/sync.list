@@ -1,0 +1,27 @@
+# Tong's art, copied from deion_assets by scripts/sync_sprites.py — the only way
+# art enters this game. Run it from this repo's root:
+#
+#     python3 deion_assets/scripts/sync_sprites.py .
+#
+# and `--check` to prove the copies still match the pinned commit below (the
+# working set's scripts/check-sprite-sync.sh runs that over every game).
+#
+# The quarantined `ai_` prefix stays on the copies (D3): a paid build's
+# check_no_ai_assets.sh gate must still find them until Jesse's cleanup pass
+# turns them into hand-cleaned masters in deion_assets/sidescroller/.
+#
+# deion_assets 6e8071060c8e8ec03cea8b2e7023eefc2b0e461d
+ai/sidescroller/tong_left/ai_tong_left.aseprite
+ai/sidescroller/tong_right/ai_tong_right.aseprite
+ai/sidescroller/tong_patty/ai_tong_patty.aseprite
+ai/sidescroller/tong_burger/ai_tong_burger.aseprite
+ai/sidescroller/props/tong_grill_left/ai_tong_grill_left_96x192.aseprite
+ai/sidescroller/props/tong_grill_right/ai_tong_grill_right_96x192.aseprite
+ai/sidescroller/props/tong_pickup_flame/ai_tong_pickup_flame_32x32.aseprite
+ai/sidescroller/props/tong_pickup_knife/ai_tong_pickup_knife_32x32.aseprite
+ai/sidescroller/props/tong_court_edge/ai_tong_court_edge_64x16.aseprite
+ai/sidescroller/tiles/tong_court/ai_tong_court_64x64.aseprite
+ai/branding/be_insiculous/ai_be_insiculous_320x192.aseprite
+ai/branding/insiculous_2d_cubert/ai_insiculous_2d_cubert_splash_320x192.aseprite
+ai/branding/insiculous_2d_cubert/ai_insiculous_2d_cubert_icon_64x64.aseprite
+ai/title_screens/tong/ai_tong_title_480x288.aseprite

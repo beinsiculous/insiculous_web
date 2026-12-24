@@ -1,8 +1,8 @@
 // Real-browser cutover coverage for the Tong playground re-pin: fresh Tong playing, old-Pong
 // migration, concurrent boots, changed-source recovery, reset suppression, old-archive import,
 // failure independence and current-only saves, and the ~40 MiB source measurement. Every
-// scenario gets a fresh browser context except the tabs that deliberately share one. The real
-// v9 wasm and IndexedDB run throughout; nothing mocks the engine's bridge.
+// scenario gets a fresh browser context except the tabs that deliberately share one. The built
+// wasm and IndexedDB run throughout; nothing mocks the engine's bridge.
 import assert from "node:assert/strict";
 import { writeFileSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -44,7 +44,7 @@ import {
 } from "./lib/playground-scenarios.mjs";
 
 const DIST = resolve(import.meta.dirname, "..", "dist");
-const BUNDLE_V9_PROJECTS = join(DIST, "playground", "v9", "assets", "projects");
+const BUNDLED_PROJECTS = join(DIST, "playground", "v10", "assets", "projects");
 const LARGE_SOURCE_BYTES = 40 * 1024 * 1024;
 
 const { server, port } = await serveDist(DIST);
@@ -164,7 +164,7 @@ try {
     const owner = await context.newPage();
     const gate = Promise.withResolvers();
     const requested = Promise.withResolvers();
-    await owner.route("**/playground/v9/game.js*", async (route) => {
+    await owner.route("**/playground/v10/game.js*", async (route) => {
       requested.resolve();
       await gate.promise;
       await route.continue();
@@ -336,7 +336,7 @@ try {
           path: "assets/scripts/stale.rhai",
           bytes: utf8("// a stale tab's save\n"),
           revision: 1,
-          bundle_version: "v9",
+          bundle_version: "v10",
           deleted: false,
         },
       ],
@@ -350,7 +350,7 @@ try {
 
   await scenario("an old archive imports to the first free Classic slug and fences its exact destination", async (context) => {
     const archivePath = join(mkdtempSync(join(tmpdir(), "old-pong-")), "pong.zip");
-    writeFileSync(archivePath, oldPongArchive(join(BUNDLE_V9_PROJECTS, SOURCE_SLUG)));
+    writeFileSync(archivePath, oldPongArchive(join(BUNDLED_PROJECTS, SOURCE_SLUG)));
 
     const tong = await open(context, origin, `/playground/?project=${FRESH_SLUG}`);
     await ready(tong);

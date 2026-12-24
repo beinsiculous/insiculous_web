@@ -379,20 +379,28 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       '. down .';
   }
 
-  .controller-pad :global(.pad-directions-dpad .pad-dir-move-up) {
+  .controller-pad :global(.pad-directions-dpad .pad-dir-up) {
     grid-area: up;
   }
 
-  .controller-pad :global(.pad-directions-dpad .pad-dir-move-left) {
+  .controller-pad :global(.pad-directions-dpad .pad-dir-left) {
     grid-area: left;
   }
 
-  .controller-pad :global(.pad-directions-dpad .pad-dir-move-right) {
+  .controller-pad :global(.pad-directions-dpad .pad-dir-right) {
     grid-area: right;
   }
 
-  .controller-pad :global(.pad-directions-dpad .pad-dir-move-down) {
+  .controller-pad :global(.pad-directions-dpad .pad-dir-down) {
     grid-area: down;
+  }
+
+  /* Movement and aim side by side, each round its name, with the action across the foot. Six
+     buttons across leave room for an arrow and no word; a screen reader still hears the word. */
+  .controller-pad :global(.pad-heading) {
+    grid-area: name;
+    place-self: center;
+    font-size: 0.8rem;
   }
 
   .controller-pad :global(.pad-actions-buttons-4) {
@@ -472,9 +480,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   }
 
   @media (orientation: portrait) and (min-width: 20rem) {
-    /* 16.5rem holds the tallest compact pad, three rows of buttons, with room for a larger font. */
+    /* 16.5rem holds a compact pad of three rows of buttons, with room for a larger font. */
     .game-view video {
-      max-height: calc(100dvh - 2 * var(--view-margin) - 16.5rem - 0.9rem);
+      max-height: calc(100dvh - 2 * var(--view-margin) - var(--pad-room, 16.5rem) - 0.9rem);
+    }
+
+    :global(.controller-panel:has([data-layout='move-aim-action'])) {
+      --pad-room: 18.5rem;
     }
   }
 
@@ -524,10 +536,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       grid-template-areas: none;
     }
 
-    .controller-pad :global(.pad-directions-dpad .pad-dir-move-up),
-    .controller-pad :global(.pad-directions-dpad .pad-dir-move-left),
-    .controller-pad :global(.pad-directions-dpad .pad-dir-move-right),
-    .controller-pad :global(.pad-directions-dpad .pad-dir-move-down) {
+    .controller-pad :global(.pad-directions-dpad .pad-dir-up),
+    .controller-pad :global(.pad-directions-dpad .pad-dir-left),
+    .controller-pad :global(.pad-directions-dpad .pad-dir-right),
+    .controller-pad :global(.pad-directions-dpad .pad-dir-down) {
       grid-area: auto;
     }
   }
@@ -538,5 +550,44 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     .controller-pad :global(.pad-directions-dpad) {
       grid-template-columns: minmax(0, 1fr);
     }
+  }
+
+  /* Last and named through the panel, so it outweighs every rule above at every width. */
+  .controller-panel .controller-pad:global([data-layout='move-aim-action'][data-layout]) {
+    /* One above the other once two no longer fit, on a narrow screen or at a larger text size. */
+    grid-template-columns: repeat(auto-fit, minmax(min(7.5rem, 100%), 1fr));
+    gap: 0.6rem;
+  }
+
+  .controller-panel .controller-pad:global([data-layout='move-aim-action']) :global(.pad-directions-dpad) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      '. up .'
+      'left name right'
+      '. down .';
+    gap: 0.35rem;
+  }
+
+  .controller-panel .controller-pad:global([data-layout='move-aim-action']) :global(.pad-dir-up) { grid-area: up; }
+  .controller-panel .controller-pad:global([data-layout='move-aim-action']) :global(.pad-dir-left) { grid-area: left; }
+  .controller-panel .controller-pad:global([data-layout='move-aim-action']) :global(.pad-dir-right) { grid-area: right; }
+  .controller-panel .controller-pad:global([data-layout='move-aim-action']) :global(.pad-dir-down) { grid-area: down; }
+
+  .controller-panel .controller-pad:global([data-layout='move-aim-action']) :global(.pad-directions .pad-button) {
+    min-height: 2.75rem;
+    padding: 0.2rem;
+  }
+
+  .controller-panel .controller-pad:global([data-layout='move-aim-action']) :global(.pad-label) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .controller-panel .controller-pad:global([data-layout='move-aim-action']) :global(.pad-actions) {
+    grid-column: 1 / -1;
   }
 </style>

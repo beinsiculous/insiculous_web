@@ -37,7 +37,11 @@ test('REMOTE_ACTION bitmask and constants stay pinned to the insiculous_2d Rust 
   assert.equal(REMOTE_ACTION.MENU, 1 << 8);
   assert.equal(REMOTE_ACTION.CANCEL, 1 << 9);
   assert.equal(REMOTE_ACTION.SELECT, 1 << 10);
-  assert.equal(REMOTE_ACTION.KNOWN_MASK, (1 << 11) - 1);
+  assert.equal(REMOTE_ACTION.AIM_LEFT, 1 << 11);
+  assert.equal(REMOTE_ACTION.AIM_RIGHT, 1 << 12);
+  assert.equal(REMOTE_ACTION.AIM_DOWN, 1 << 13);
+  assert.equal(REMOTE_ACTION.AIM_UP, 1 << 14);
+  assert.equal(REMOTE_ACTION.KNOWN_MASK, (1 << 15) - 1);
 });
 
 test('room code alphabet has 32 unambiguous symbols and excludes 0, O, 1, and I', () => {

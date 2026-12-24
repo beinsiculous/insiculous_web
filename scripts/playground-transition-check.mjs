@@ -1,6 +1,6 @@
 // Second-pass browser coverage for the playground's project transitions: recovery's dirty
 // confirmation and in-flight input freeze, a picker scan that never answers, and the shared
-// control guard every switch/reset/export/import/recovery runs through. Real v9 wasm and
+// control guard every switch/reset/export/import/recovery runs through. Real wasm and
 // IndexedDB throughout; the storage-boundary freezes below are test harnesses, never mocks.
 import assert from "node:assert/strict";
 import { writeFileSync, mkdtempSync } from "node:fs";
@@ -31,7 +31,7 @@ import {
 } from "./lib/playground-scenarios.mjs";
 
 const DIST = resolve(import.meta.dirname, "..", "dist");
-const BUNDLE_V9_PROJECTS = join(DIST, "playground", "v9", "assets", "projects");
+const BUNDLED_PROJECTS = join(DIST, "playground", "v10", "assets", "projects");
 const { server, port } = await serveDist(DIST);
 const origin = `http://localhost:${port}`;
 const browser = await launchWebGpuChromium();
@@ -248,7 +248,10 @@ try {
       freezeScanOnReady: true,
     });
     await editorReady(page);
-    assert.equal((await page.locator("#game-loading").textContent()).trim(), "Reading projects…");
+    // The engine clears the line once as its renderer starts, and the page then puts it back. The
+    // scan never answers here, so the line it comes back to is the one it keeps.
+    await page.waitForFunction(() => document.getElementById("game-loading").textContent.trim() === "Reading projects…",
+      null, { timeout: ANSWER_TIMEOUT_MS });
     assert.equal(await page.locator("#project-select").isDisabled(), true, "the picker waits for the scan");
     assert.equal(await page.locator("#project-select-data option").count(), 0, "no placeholder rows are shown");
     assert.equal(await page.locator("#project-select").inputValue(), "", "pending scan does not select a Rust game");
@@ -333,7 +336,7 @@ try {
 
     // Import holds them until its awaited archive-destination read answers.
     const archivePath = join(mkdtempSync(join(tmpdir(), "old-pong-")), "pong.zip");
-    writeFileSync(archivePath, oldPongArchive(join(BUNDLE_V9_PROJECTS, SOURCE_SLUG)));
+    writeFileSync(archivePath, oldPongArchive(join(BUNDLED_PROJECTS, SOURCE_SLUG)));
     const importPage = await open(context, origin, `/playground/?project=${FRESH_SLUG}`, freezeStoreReadCompletions);
     await ready(importPage);
     await importPage.evaluate(() => {

@@ -49,7 +49,7 @@ export function watchTong() {
     });
   };
 
-  // Each tong's grips are the only strong red (left) or cyan (right) in its strip of the table.
+  // Each tong's grips are the only strong red (left) or cyan (right) in its part of the table.
   const isRed = (red, green, blue) => red > 150 && green < 90 && blue < 110;
   const isCyan = (red, green, blue) => red < 90 && green > 140 && blue > 170;
   function meanRow({ data, height, bytesPerRow, blueFirst }, fromX, toX, matches) {
@@ -67,6 +67,7 @@ export function watchTong() {
   /** The mean row, from the top of the 800 by 600 frame, of each tong's grips. */
   window.tongRows = async () => {
     const frame = await new Promise((resolveFrame) => waiting.push(resolveFrame));
-    return { left: meanRow(frame, 0, 130, isRed), right: meanRow(frame, 670, 800, isCyan) };
+    // Round where each tong starts. The coals to its left are red too, and so is a flame, drawn from x = 193 on.
+    return { left: meanRow(frame, 150, 192, isRed), right: meanRow(frame, 500, 700, isCyan) };
   };
 }
