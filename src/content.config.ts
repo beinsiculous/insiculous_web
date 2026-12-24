@@ -58,6 +58,7 @@ const games = defineCollection({
             'vertical-paddle',
             'horizontal-paddle',
             'dpad-action',
+            'move-aim-action',
             'rotate-thrust-fire',
             'buttons-4',
           ]),

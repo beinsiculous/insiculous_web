@@ -243,19 +243,29 @@ export function mountJoinController(root, options = {}) {
     controllerPad.replaceChildren();
     controllerPad.dataset.layout = resolved.layout;
 
-    if (resolved.directionalMode !== 'none') {
+    const directionGroups = [[resolved.directions, 'Movement controls'], [resolved.aims ?? [], 'Aim controls']];
+    for (const [directions, name] of directionGroups) {
+      if (directions.length === 0) continue;
       const directionGroup = documentTarget.createElement('div');
       directionGroup.className = `pad-directions pad-directions-${resolved.directionalMode}`;
       directionGroup.setAttribute('role', 'group');
-      directionGroup.setAttribute('aria-label', 'Movement controls');
+      directionGroup.setAttribute('aria-label', name);
 
-      for (const control of resolved.directions) {
+      if (resolved.aims) {
+        // The two sets look alike and their buttons show arrows alone, so each says which it is.
+        const heading = documentTarget.createElement('span');
+        heading.className = 'pad-heading';
+        heading.setAttribute('aria-hidden', 'true');
+        heading.textContent = directions === resolved.aims ? 'Aim' : 'Move';
+        directionGroup.append(heading);
+      }
+      for (const control of directions) {
         directionGroup.append(createPadButton({
           label: control.label,
           symbol: control.symbol,
           action: control.action,
           bit: control.bit,
-          extraClass: `pad-dir-${control.action}`,
+          extraClass: `pad-dir-${control.action.split('-')[1]}`,
         }));
       }
       controllerPad.append(directionGroup);
@@ -455,7 +465,7 @@ export function mountJoinController(root, options = {}) {
     if (event.target?.classList?.contains('pad-button') && (event.code === 'Space' || event.code === 'Enter')) {
       return;
     }
-    const bit = keyboardCodeToBit(event.code);
+    const bit = keyboardCodeToBit(event.code, controllerPad.dataset.layout);
     if (!bit) return;
     event.preventDefault();
     if (event.repeat) return;
@@ -464,7 +474,7 @@ export function mountJoinController(root, options = {}) {
 
   const handleKeyUp = (event) => {
     if (!session || controllerPanel.hidden) return;
-    const bit = keyboardCodeToBit(event.code);
+    const bit = keyboardCodeToBit(event.code, controllerPad.dataset.layout);
     if (!bit) return;
     pushInputMask(combiner.releaseKey(event.code));
   };

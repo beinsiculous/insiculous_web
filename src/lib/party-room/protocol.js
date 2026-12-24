@@ -29,7 +29,12 @@ export const REMOTE_ACTION = Object.freeze({
   MENU: 1 << 8,
   CANCEL: 1 << 9,
   SELECT: 1 << 10,
-  KNOWN_MASK: (1 << 11) - 1,
+  // The engine's REMOTE_ACTION_CUSTOM: a game's own four directions beside movement.
+  AIM_LEFT: 1 << 11,
+  AIM_RIGHT: 1 << 12,
+  AIM_DOWN: 1 << 13,
+  AIM_UP: 1 << 14,
+  KNOWN_MASK: (1 << 15) - 1,
 });
 
 export const DEFAULT_REMOTE_INPUT_TIMEOUT_MS = 500;

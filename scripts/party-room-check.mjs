@@ -25,6 +25,9 @@ const BOOT_TIMEOUT_MILLISECONDS = 60_000;
 /** Rows of the 600-row frame: a held button carries a tong this far, and an idle one only fidgets. */
 const MOVED_ROWS = 30;
 const FIDGET_ROWS = 10;
+/** How far apart a tong's grips stand when it aims up and when it aims down: they sit just behind its middle. */
+const AIMED_ROWS = 8;
+const AIM_TURN_MILLISECONDS = 600;
 const FRAME_MILLISECONDS = 10_000;
 /** A healthy run takes well under a minute. Past this a check has hung, and must fail and clean up. */
 const CHECK_MILLISECONDS = 180_000;
@@ -38,6 +41,7 @@ const CONTROLLERS = [
   { layout: "vertical-paddle", actions: [["move-left", "Bite"], ["move-right", "Open"], ["action-1", "Serve"]] },
   { layout: "horizontal-paddle", actions: [["move-up", "Bite"], ["move-down", "Open"], ["action-1", "Launch"]] },
   { layout: "dpad-action", actions: [["action-1", "Start"]] },
+  { layout: "move-aim-action", actions: [["action-1", "Grip"]] },
   { layout: "rotate-thrust-fire", actions: [["move-up", "Thrust"], ["action-1", "Fire"]] },
   { layout: "buttons-4", actions: [] },
 ];
@@ -254,6 +258,19 @@ async function checkGuestPlays(browser, origin, host, { direct, action }, errors
       `${transport}: ${action} moves player 2's tong (row ${before.right} to ${after.right})`);
     assert.ok(Math.abs(after.left - before.left) < FIDGET_ROWS, `${transport}: player 1's tong stays (row ${before.left} to ${after.left})`);
 
+    // Aim turns the tong about its middle, so its grips stand below it aiming up and above it aiming down. The aim stays
+    // when its button is let go, which is what leaves a thumb free for the jaws.
+    const aimed = async (aim) => {
+      await page.locator(`#controller-pad [data-action="${aim}"]`).hover();
+      await page.mouse.down();
+      await delay(AIM_TURN_MILLISECONDS);
+      await page.mouse.up();
+      await delay(AIM_TURN_MILLISECONDS);
+      return (await readTongs(host.page)).right;
+    };
+    const [up, down] = [await aimed("aim-up"), await aimed("aim-down")];
+    assert.ok(up - down >= AIMED_ROWS, `${transport}: aim turns player 2's tong (grips at row ${up} aiming up, ${down} aiming down)`);
+
     await host.page.evaluate((name) => window.dispatchEvent(new CustomEvent(name, {
       detail: { v: 1, t: "cue", seat: 1, cue: "haptic", pattern: "score" },
     })), ROOM_CUE_EVENT);
@@ -328,18 +345,21 @@ async function checkPad(browser, origin, { layout, actions }) {
   const { context, page } = await joinRoom(browser, origin, roomCode, { direct: false }, errors);
   try {
     assert.equal(await page.locator("#controller-pad").getAttribute("data-layout"), layout, "the pad is this layout's");
-    for (const width of PAD_WIDTHS) {
+    // The older layouts split a word at twice the text, which is known and not yet mended.
+    for (const [width, textPixels] of [...PAD_WIDTHS.map((each) => [each, 16]), ...(layout === "move-aim-action" ? [[320, 32]] : [])]) {
       await page.setViewportSize({ width, height: 844 });
+      await page.evaluate((pixels) => { document.documentElement.style.fontSize = `${pixels}px`; }, textPixels);
       const faults = await page.evaluate(layoutFaults);
       const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
       for (const violation of violations) {
         faults.push(`[${violation.id}] ${violation.help}: ${violation.nodes.map((node) => node.target.join(" ")).join("; ")}`);
       }
       if (process.env.PARTY_ROOM_SHOTS) {
-        await page.screenshot({ path: join(process.env.PARTY_ROOM_SHOTS, `${layout}-${width}.png`), fullPage: true });
+        await page.screenshot({ path: join(process.env.PARTY_ROOM_SHOTS, `${layout}-${width}-${textPixels}.png`), fullPage: true });
       }
-      assert.deepEqual(faults, [], `${layout} at ${width} px`);
+      assert.deepEqual(faults, [], `${layout} at ${width} px, text at ${textPixels} px`);
     }
+    await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
     // This session sends no media; the tallest picture any game draws stands in for it.
     await page.evaluate(async () => {
       const canvas = Object.assign(document.createElement("canvas"), { width: 720, height: 768 });
