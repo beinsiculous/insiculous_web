@@ -10,7 +10,7 @@ controls:
 winConditions:
   - 'A patty on your own grill is your point, whoever put it there. First to seven wins the match.'
 status: 'playable'
-wasm: '/games/tong/v14/game.js'
+wasm: '/games/tong/v15/game.js'
 editor: '/playground/pong/v10/game.js'
 playgroundProject: 'tong'
 controller:

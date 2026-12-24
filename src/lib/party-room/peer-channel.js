@@ -31,6 +31,8 @@ export class PeerChannel {
     this.onPeerConnection = options.onPeerConnection ?? (() => {});
     // The guest's incoming media stream, and null once the connection carrying it is gone.
     this.onStream = options.onStream ?? (() => {});
+    this.MediaStreamCtor = options.MediaStreamCtor ?? globalThis.MediaStream;
+    this.remoteStream = null;
     this.PeerConnectionCtor = options.PeerConnectionCtor ?? globalThis.RTCPeerConnection ?? null;
     const turnServers = options.turnServers ?? [];
     this.iceServers = [...(options.iceServers ?? DEFAULT_ICE_SERVERS), ...turnServers];
@@ -151,8 +153,13 @@ export class PeerChannel {
     };
 
     peerConnection.ontrack = (event) => {
-      if (this.closed || !event?.streams?.[0]) return;
-      this.onStream(event.streams[0]);
+      if (this.closed || !event?.track || typeof this.MediaStreamCtor !== 'function') return;
+      // Play each frame as it comes: smoothing holds a picture back, and this one is answered.
+      if (event.track.kind === 'video' && event.receiver && 'jitterBufferTarget' in event.receiver) event.receiver.jitterBufferTarget = 0;
+      // The host sends picture and sound apart; the page plays them as one.
+      this.remoteStream ??= new this.MediaStreamCtor();
+      this.remoteStream.addTrack(event.track);
+      if (this.remoteStream.getVideoTracks().length > 0) this.onStream(this.remoteStream);
     };
 
     try {
@@ -313,6 +320,7 @@ export class PeerChannel {
         // Connection may already be closed.
       }
       this.peerConnection = null;
+      this.remoteStream = null;
       this.onStream(null);
     }
   }
