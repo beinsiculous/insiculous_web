@@ -32,6 +32,7 @@ const NO_STORE_HEADERS = Object.freeze({
 });
 
 const MAX_ROOM_CODE_ATTEMPTS = 4;
+export const TURN_OUTCOME_HEADER = 'x-turn-pass';
 
 export function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -100,11 +101,11 @@ export class PartyRoomCore {
   constructor(context, options = {}) {
     this.context = context;
     this.createWebSocketPair = options.createWebSocketPair ?? (() => new WebSocketPair());
-    this.createUpgradeResponse = options.createUpgradeResponse ?? ((clientSocket) => (
-      new Response(null, { status: 101, webSocket: clientSocket })
+    this.createUpgradeResponse = options.createUpgradeResponse ?? ((clientSocket, headers) => (
+      new Response(null, { status: 101, webSocket: clientSocket, headers })
     ));
     this.getRandomBytes = options.getRandomBytes;
-    this.turnPasses = options.turnPasses ?? { issue: async () => null, revoke: async () => {} };
+    this.turnPasses = options.turnPasses ?? { issue: async () => ({ pass: null, outcome: 'off' }), revoke: async () => {} };
   }
 
   getActiveSockets(tag, excludedSocket = null) {
@@ -308,7 +309,7 @@ export class PartyRoomCore {
     if (role === 'guest') {
       const refusal = this.findSeatForGuest().refusal;
       if (refusal) return refusal;
-      const pass = await this.turnPasses.issue();
+      const { pass, outcome } = await this.turnPasses.issue();
       // The room may have filled, locked or closed meanwhile. From here to the seat, nothing waits.
       const { hostEntry, seat: assignedSeat, refusal: lateRefusal } = this.findSeatForGuest();
       if (lateRefusal) {
@@ -333,7 +334,8 @@ export class PartyRoomCore {
         safeSend(serverSocket, createIceServersEnvelope('host', [pass]));
       }
       this.broadcastRoomState();
-      return this.createUpgradeResponse(clientSocket);
+      // Read by the deployed-site check. It says what happened and holds nothing secret.
+      return this.createUpgradeResponse(clientSocket, { [TURN_OUTCOME_HEADER]: outcome });
     }
 
     return jsonResponse({ ok: false, code: 'invalid-role', message: 'Role must be host or guest.' }, 400);

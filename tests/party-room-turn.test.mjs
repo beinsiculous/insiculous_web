@@ -11,7 +11,7 @@ import {
   createIceServersEnvelope,
   validateEnvelopeObject,
 } from '../src/lib/party-room/protocol.js';
-import { PartyRoomCore } from '../worker/party-room-core.js';
+import { PartyRoomCore, TURN_OUTCOME_HEADER } from '../worker/party-room-core.js';
 import { createTurnPasses } from '../worker/turn-passes.js';
 
 const ALLOW = { limit: async () => ({ success: true }) };
@@ -31,7 +31,7 @@ function recordingFetch(reply) {
 test('a pass is asked for with the key, expires, and carries only the two addresses worth trying', async () => {
   const { calls, fetchImpl } = recordingFetch(() => Response.json(CLOUDFLARE_REPLY, { status: 201 }));
   const passes = createTurnPasses(SECRETS, fetchImpl);
-  assert.deepEqual(await passes.issue(), {
+  assert.deepEqual((await passes.issue()).pass, {
     urls: ['turn:turn.cloudflare.com:3478?transport=udp', 'turns:turn.cloudflare.com:443?transport=tcp'],
     username: 'user/one',
     credential: 'secret',
@@ -46,16 +46,16 @@ test('a pass is asked for with the key, expires, and carries only the two addres
 
 test('no secret, no limiter, a spent limit and a failing Cloudflare all mean no pass and no error', async () => {
   const good = () => Response.json(CLOUDFLARE_REPLY, { status: 201 });
-  for (const [env, reply, asked] of [
-    [{}, good, 0],
-    [{ ...SECRETS, TURN_PASS_LIMITER: undefined }, good, 0],
-    [{ ...SECRETS, TURN_PASS_LIMITER: { limit: async () => ({ success: false }) } }, good, 0],
-    [SECRETS, () => new Response('no', { status: 401 }), 1],
-    [SECRETS, () => Response.json({}), 1],
-    [SECRETS, () => { throw new Error('unreachable'); }, 1],
+  for (const [env, reply, asked, outcome] of [
+    [{}, good, 0, 'missing-key-id-key-token-limiter'],
+    [{ ...SECRETS, TURN_PASS_LIMITER: undefined }, good, 0, 'missing-limiter'],
+    [{ ...SECRETS, TURN_PASS_LIMITER: { limit: async () => ({ success: false }) } }, good, 0, 'rate-limited'],
+    [SECRETS, () => new Response('no', { status: 401 }), 1, 'cloudflare-401'],
+    [SECRETS, () => Response.json({}), 1, 'failed-answer'],
+    [SECRETS, () => { throw new Error('unreachable'); }, 1, 'failed-request'],
   ]) {
     const { calls, fetchImpl } = recordingFetch(reply);
-    assert.equal(await createTurnPasses(env, fetchImpl).issue(), null);
+    assert.deepEqual(await createTurnPasses(env, fetchImpl).issue(), { pass: null, outcome });
     assert.equal(calls.length, asked);
   }
 });
@@ -78,7 +78,7 @@ function createRoom(turnPasses) {
       };
       return { 0: socket, 1: socket };
     },
-    createUpgradeResponse: (socket) => ({ status: 101, socket }),
+    createUpgradeResponse: (socket, headers) => ({ status: 101, socket, headers }),
   });
   const join = (role) => core.handleFetch(new Request(`https://room.internal/ws?role=${role}&code=ABCDE`, { headers: { upgrade: 'websocket' } }));
   const say = (socket, envelope) => core.handleMessage(socket, JSON.stringify(envelope));
@@ -90,7 +90,7 @@ function countingPasses() {
   let issued = 0;
   return {
     revoked,
-    issue: async () => { issued += 1; return { urls: ['turn:relay.example'], username: `user-${issued}`, credential: `secret-${issued}` }; },
+    issue: async () => { issued += 1; return { pass: { urls: ['turn:relay.example'], username: `user-${issued}`, credential: `secret-${issued}` }, outcome: 'issued' }; },
     revoke: async (username) => { if (username) revoked.push(username); },
   };
 }
@@ -120,6 +120,18 @@ test('a pass goes to its guest and the host alone, before the state that starts 
   assert.deepEqual(passes.revoked, ['user-1'], 'and is not revoked twice');
   core.handleClose(second);
   assert.deepEqual(passes.revoked, ['user-1', 'user-2'], 'a guest who leaves gives theirs up too');
+});
+
+test('a guest joining is told why there is a pass or none', async () => {
+  for (const [passes, outcome] of [
+    [countingPasses(), 'issued'],
+    [createTurnPasses({ TURN_PASS_LIMITER: ALLOW }), 'missing-key-id-key-token'],
+  ]) {
+    const { join, say } = createRoom(passes);
+    const { socket: host } = await join('host');
+    say(host, createHostInitEnvelope({ maxSeats: 2 }));
+    assert.equal((await join('guest')).headers[TURN_OUTCOME_HEADER], outcome);
+  }
 });
 
 test('a room that ends, or loses its host, revokes every pass at once', async () => {

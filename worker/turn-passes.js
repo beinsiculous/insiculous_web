@@ -20,13 +20,18 @@ const RELAY_URLS = [
   'turns:turn.cloudflare.com:443?transport=tcp',
 ];
 
-/** Returns { issue, revoke }. Neither ever throws: without a pass a room still works. */
+/**
+ * Returns { issue, revoke }. Neither ever throws: without a pass a room still works. issue()
+ * answers { pass, outcome }, and the outcome says why there is none, since nothing here is logged.
+ */
 export function createTurnPasses(env, fetchImpl = (...parameters) => fetch(...parameters)) {
   const keyId = env?.TURN_KEY_ID;
   const keyToken = env?.TURN_KEY_API_TOKEN;
   const limiter = env?.TURN_PASS_LIMITER;
   // No limiter means no passes: a deploy that loses the binding must not issue without limit.
-  const configured = Boolean(keyId && keyToken && limiter);
+  const missing = [[keyId, 'key-id'], [keyToken, 'key-token'], [limiter, 'limiter']]
+    .filter(([value]) => !value).map(([, name]) => name);
+  const without = (outcome) => ({ pass: null, outcome });
 
   function post(path, body) {
     return fetchImpl(`${KEYS_URL}/${keyId}/credentials/${path}`, {
@@ -37,27 +42,30 @@ export function createTurnPasses(env, fetchImpl = (...parameters) => fetch(...pa
     });
   }
 
-  /** One ICE server entry with its username and credential, or null. */
+  /** The pass is one ICE server entry with its username and credential, or null. */
   async function issue() {
-    if (!configured) return null;
+    if (missing.length > 0) return without(`missing-${missing.join('-')}`);
+    let step = 'limiter';
     try {
       // One count for everybody: the limit protects the bill, so nobody's address is looked at.
       const { success } = await limiter.limit({ key: 'turn-pass' });
-      if (!success) return null;
+      if (!success) return without('rate-limited');
+      step = 'request';
       const response = await post('generate-ice-servers', { ttl: PASS_SECONDS });
-      if (!response.ok) return null;
+      if (!response.ok) return without(`cloudflare-${response.status}`);
+      step = 'answer';
       const { iceServers } = await response.json();
       const relay = iceServers.find((server) => server.username && server.credential);
       const urls = RELAY_URLS.filter((url) => relay.urls.includes(url));
-      if (urls.length === 0) return null;
-      return { urls, username: relay.username, credential: relay.credential };
+      if (urls.length === 0) return without('no-known-address');
+      return { pass: { urls, username: relay.username, credential: relay.credential }, outcome: 'issued' };
     } catch {
-      return null;
+      return without(`failed-${step}`);
     }
   }
 
   async function revoke(username) {
-    if (!configured || !username) return;
+    if (missing.length > 0 || !username) return;
     try {
       await post(`${encodeURIComponent(username)}/revoke`);
     } catch {
