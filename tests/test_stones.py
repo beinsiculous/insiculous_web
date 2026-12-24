@@ -19,14 +19,14 @@ SUPPORTED_KEYWORDS = {
 }
 
 CUT_THE_INVENTED_SLAB = STDIN_PRELUDE + f"""
-import {{ buildSlabFile, inventedTabs, rowsOf }} from {json.dumps((REPOSITORY_ROOT / "tests" / "slab_fixture.mjs").as_uri())};
+import {{ buildSlabFile, inventedTabsWithStars, rowsOf }} from {json.dumps((REPOSITORY_ROOT / "tests" / "slab_fixture.mjs").as_uri())};
 import {{ readSlab }} from {json.dumps((REPOSITORY_ROOT / "src" / "lib" / "slab" / "read-slab.js").as_uri())};
 import {{ chisel }} from {json.dumps((REPOSITORY_ROOT / "src" / "lib" / "slab" / "chisel.js").as_uri())};
-const tabs = inventedTabs();
+const tabs = inventedTabsWithStars();
 for (const emptied of inputs.emptyTabs) rowsOf(tabs, emptied).length = 1;
 const slab = await readSlab(buildSlabFile(tabs));
 if (!slab.ok) throw new Error(slab.reason);
-process.stdout.write(JSON.stringify(chisel(slab.tabs)));
+process.stdout.write(JSON.stringify(chisel(slab.tabs, slab.starred)));
 """
 
 
@@ -83,6 +83,10 @@ class StoneSchemaTest(unittest.TestCase):
             rows = tabs[tab["tab"]]["items"]
             self.assertEqual(rows["required"], tab["headers"], tab["tab"])
             self.assertEqual(list(rows["properties"]), tab["headers"], tab["tab"])
+        starred = self.schema["properties"]["starred"]["properties"]
+        self.assertEqual(list(starred), [tab["tab"] for tab in contract["tabs"]])
+        for tab in contract["tabs"]:
+            self.assertEqual(starred[tab["tab"]]["items"]["enum"], tab["headers"], tab["tab"])
         meta = self.schema["properties"]["meta"]["properties"]
         self.assertEqual(meta["stone"]["enum"], [stone["key"] for stone in contract["stones"]])
         self.assertEqual(meta["name"]["enum"], [stone["name"] for stone in contract["stones"]])
@@ -95,6 +99,12 @@ class StoneSchemaTest(unittest.TestCase):
         self.assertTrue(self.problems({**stone, "meta": {**stone["meta"], "stone": "fix-knitt"}}))
         self.assertTrue(self.problems({**stone, "meta": {**stone["meta"], "version": True}}))
         self.assertTrue(self.problems({**stone, "days": []}))
+        self.assertEqual(self.problems({**stone, "starred": {"Tasks": ["Subject"]}}), [])
+        self.assertTrue(self.problems({**stone, "starred": {"Tasks": ["Subject*"]}}), "a starred header is named without its star")
+        self.assertTrue(self.problems({**stone, "starred": {"Tasks": ["Not A Header"]}}))
+        self.assertTrue(self.problems({**stone, "starred": {"Tasks": []}}), "a tab with no starred column is left out")
+        self.assertTrue(self.problems({**stone, "starred": {"Chores": ["Task"]}}))
+        self.assertTrue(self.problems({**stone, "starred": ["Task"]}))
         self.assertTrue(self.problems({**stone, "tabs": {"Tasks": [{**task, "Task": {"nested": True}}]}}))
         self.assertTrue(self.problems({**stone, "tabs": {"Tasks": [{**task, "rowNumber": 2}]}}), "a reader's row number is not a stone's")
         self.assertTrue(self.problems({**stone, "tabs": {"Tasks": [{"Task": "a row missing its other headers"}]}}))

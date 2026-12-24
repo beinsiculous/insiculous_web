@@ -9,7 +9,7 @@ import { keepKey } from "../../src/lib/keeps/keep-store.js";
 import { keepHolders, makeKeep } from "../../src/lib/keeps/make-keep.js";
 import { chisel } from "../../src/lib/slab/chisel.js";
 import { readSlab } from "../../src/lib/slab/read-slab.js";
-import { buildSlabFile, inventedTabs } from "../../tests/slab_fixture.mjs";
+import { buildSlabFile, inventedTabsWithStars } from "../../tests/slab_fixture.mjs";
 
 export const WIDE_FACE_VIEWPORT = { width: 1920, height: 900 };
 
@@ -38,10 +38,11 @@ export const SEEDED_SITE_ACHIEVEMENTS = JSON.stringify({
 // The keeps the gates audit are made here, from the invented household's slab, by the site's own
 // reader, chisel and keep maker. Nothing keep-shaped is committed, and a gate can never drift from
 // what the site really writes. The slab's bytes are kept too, for the scenario that uploads it.
-const inventedSlabBytes = buildSlabFile(inventedTabs());
+// The household stars some of its columns, so the gates audit a page that leaves columns out.
+const inventedSlabBytes = buildSlabFile(inventedTabsWithStars());
 const inventedSlab = await readSlab(inventedSlabBytes);
 if (!inventedSlab.ok) throw new Error(`the invented slab was refused: ${inventedSlab.reason}`);
-const inventedStones = chisel(inventedSlab.tabs);
+const inventedStones = chisel(inventedSlab.tabs, inventedSlab.starred);
 const [championHolder, knightHolder] = keepHolders(inventedStones);
 export const championKeepSeed = JSON.stringify(makeKeep(inventedStones, championHolder));
 export const knightKeepSeed = JSON.stringify(makeKeep(inventedStones, knightHolder));

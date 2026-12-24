@@ -60,9 +60,9 @@ const keepPage = facePath("fortknight", "keep/");
 </FaceLayout>
 
 <script>
-  import { describeKeep, element } from "../../lib/keeps/keep-view.js";
+  import { describeKeep, element, shownValue } from "../../lib/keeps/keep-view.js";
   import { readActiveKeep } from "../../lib/keeps/profile-keeps.js";
-  import { tabsOfKeep } from "../../lib/keeps/read-keep.js";
+  import { starredOfKeep, tabsOfKeep } from "../../lib/keeps/read-keep.js";
   import { facePath } from "../../lib/faces.js";
 
   // "none" draws nothing extra: the prose below is already the right thing to show. "cleared" and "kept"
@@ -81,15 +81,17 @@ const keepPage = facePath("fortknight", "keep/");
     container.appendChild(element("p", "muted", `From ${describeKeep(stored.keep)}.`));
     const grid = element("ol", "fortnight-grid");
     grid.setAttribute("aria-labelledby", heading.id);
+    const starredOperations = starredOfKeep(stored.keep).Operations ?? [];
     const days = [...tabsOfKeep(stored.keep).Operations].sort((first, second) => first["Day Key"] - second["Day Key"]);
     for (const day of days) {
       // The whole cell is the link, and its text reads as one sentence of parts: day, weekday, marks.
       const cell = element("a", "panel fortnight-cell");
       cell.href = facePath("fortknight", `days/${day["Day Key"]}/`);
       cell.appendChild(element("span", "fortnight-day", `Day ${day["Day Key"]}`));
-      if (day.Weekday) cell.appendChild(element("span", "fortnight-weekday", String(day.Weekday)));
+      const shown = (header) => shownValue(day[header], starredOperations.includes(header));
+      if (shown("Weekday")) cell.appendChild(element("span", "fortnight-weekday", String(shown("Weekday"))));
       for (const header of ["Day Type", "MEAL/TASK"]) {
-        if (day[header] !== null && day[header] !== undefined) cell.appendChild(element("span", "fortnight-mark muted", String(day[header])));
+        if (shown(header) !== null && shown(header) !== undefined) cell.appendChild(element("span", "fortnight-mark muted", String(shown(header))));
       }
       const item = element("li");
       item.appendChild(cell);

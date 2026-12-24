@@ -13,7 +13,9 @@
 import { normalizeName } from "../slab/normalize.js";
 
 export const KEEP_FORMAT = "fort-knight-keep";
-export const KEEP_VERSION = 1;
+/** 2 since a keep's stones can list starred columns. An open page that knows only version 1 refuses a
+ *  version 2 keep and asks for a reload, where it would otherwise draw the starred columns in full. */
+export const KEEP_VERSION = 2;
 
 /** The keep types this site makes today. */
 export const KEEP_TYPES_MADE = Object.freeze(["Champion", "Knight"]);
@@ -51,7 +53,13 @@ function knightsStones(stones, person) {
     }
     // A stone none of whose tabs a knight receives does not travel at all, not even as an empty shell:
     // an empty Health tab in a knight's keep would read as "this fort has no health reminders".
-    if (Object.keys(tabs).length > 0) kept.push({ ...stone, tabs });
+    if (Object.keys(tabs).length === 0) continue;
+    const cut = { ...stone, tabs };
+    // The stars of a tab travel only with the tab.
+    const starred = Object.entries(stone.starred ?? {}).filter(([tab]) => Object.hasOwn(tabs, tab));
+    if (stone.starred !== undefined) delete cut.starred;
+    if (starred.length > 0) cut.starred = Object.fromEntries(starred);
+    kept.push(cut);
   }
   return kept;
 }

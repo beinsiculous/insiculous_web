@@ -7,9 +7,8 @@
 //
 // The page says which of four things is true rather than drawing nothing: no keep is saved; the keep
 // saved here does not carry this stone (a Knight's keep carries four of the eight); a tab is empty;
-// or here are its rows. Folk Knowledge is the exception by ruling: its page shows who is in the fort,
-// the keep each receives and their code. Everything else people have told the fort about themselves
-// travels in a keep for an assistant to read, never onto a screen.
+// or here are its rows. A column whose header the fort starred in its slab is not drawn, except for a
+// cell the fort ended with a star; the page says how many columns it is leaving out.
 import FaceLayout from "../../layouts/FaceLayout.astro";
 import { facePath, stonePath } from "../../lib/faces.js";
 import { SLAB_TABS, STONES } from "../../lib/slab/contract.js";
@@ -39,6 +38,7 @@ const keepPage = facePath("fortknight", "keep/");
 <script>
   import { describeKeep, element, renderTabTable } from "../../lib/keeps/keep-view.js";
   import { readActiveKeep } from "../../lib/keeps/profile-keeps.js";
+  import { starredOfKeep } from "../../lib/keeps/read-keep.js";
   import { STONES } from "../../lib/slab/contract.js";
 
   const panel = document.getElementById("stonePanel");
@@ -54,9 +54,6 @@ const keepPage = facePath("fortknight", "keep/");
     return `The ${tab} tab is empty. What an empty tab should default to is not decided yet.`;
   }
 
-  /** The only columns of a tab this page may show, for the one tab that is mostly kept off the screen. */
-  const COLUMNS_SHOWN = { "Friends&Family": ["Recipient", "Keep", "Code"] };
-
   function draw(keep) {
     prompt.hidden = true;
     const cut = keep.stones.find((entry) => entry.meta.stone === stone.key);
@@ -64,9 +61,8 @@ const keepPage = facePath("fortknight", "keep/");
       status.textContent = `This is ${describeKeep(keep)}, which does not carry the ${stone.name} stone.`;
       return;
     }
-    status.textContent = stone.key === "folk-knowledge"
-      ? `From ${describeKeep(keep)}. This page shows who is in the fort, the keep each receives and their code. The rest of ${stone.name} is not shown on a screen.`
-      : `From ${describeKeep(keep)}.`;
+    status.textContent = `From ${describeKeep(keep)}.`;
+    const starred = starredOfKeep(keep);
     for (const tab of stone.tabs) {
       const rows = cut.tabs[tab];
       if (rows === undefined) continue;
@@ -77,8 +73,12 @@ const keepPage = facePath("fortknight", "keep/");
       if (tab === "Operations" && cut.fortnight?.operationsAreDefault) {
         section.appendChild(element("p", "stone-note muted", "The slab’s Operations tab is empty, so these are the default fourteen days: they start on Sunday and carry no marks."));
       }
+      const starredCount = (starred[tab] ?? []).length;
+      if (starredCount > 0) {
+        section.appendChild(element("p", "stone-note muted", `${starredCount === 1 ? "One column of this tab is" : `${starredCount} columns of this tab are`} starred in the slab and not shown here, except a cell that ends in a star.`));
+      }
       if (rows.length === 0) section.appendChild(element("p", "stone-note", emptyTabNote(keep, tab)));
-      else section.appendChild(renderTabTable(tab, rows, { labelledBy: heading.id, only: COLUMNS_SHOWN[tab] }));
+      else section.appendChild(renderTabTable(tab, rows, { labelledBy: heading.id, starred: starred[tab] }) ?? element("p", "stone-note", "Every column of this tab is starred, so none of it is shown here."));
       body.appendChild(section);
     }
   }

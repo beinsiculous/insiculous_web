@@ -30,6 +30,18 @@ function cellText(value) {
   return String(value);
 }
 
+/** What a screen shows of a cell. A fort stars a header to keep that column off the screen, and ends a
+ *  cell of it with a star to show that one cell after all; the cell's own star is a mark and is not
+ *  shown. Returns null for a cell that is not shown. */
+export function shownValue(value, columnIsStarred) {
+  if (!columnIsStarred) return value;
+  if (typeof value !== "string") return null;
+  const written = value.trimEnd();
+  if (!written.endsWith("*")) return null;
+  const shown = written.slice(0, -1).trimEnd();
+  return shown === "" ? null : shown;
+}
+
 function cell(header, value) {
   const node = element("td");
   node.setAttribute("role", "cell");
@@ -47,10 +59,15 @@ function cell(header, value) {
 }
 
 /** A tab's rows as a table named by `labelledBy`, the id of its heading. `omit` lists headers a page
- *  has already said another way, such as the day on a day's own page. `only` lists the headers a
- *  page may show at all, in the order it shows them, for a tab most of which stays off the screen. */
-export function renderTabTable(tab, rows, { labelledBy, omit = [], only } = {}) {
-  const headers = (only ?? headersOfTab(tab)).filter((header) => !omit.includes(header));
+ *  has already said another way, such as the day on a day's own page. `starred` lists the headers the
+ *  fort starred: such a column is drawn only when one of these rows has a cell that shownValue shows,
+ *  and then with those cells alone. Returns null when that leaves no column to draw. */
+export function renderTabTable(tab, rows, { labelledBy, omit = [], starred = [] } = {}) {
+  const isStarred = (header) => starred.includes(header);
+  const headers = headersOfTab(tab)
+    .filter((header) => !omit.includes(header))
+    .filter((header) => !isStarred(header) || rows.some((row) => shownValue(row[header], true) !== null));
+  if (headers.length === 0) return null;
   const table = element("table", "stone-table");
   table.setAttribute("role", "table");
   if (labelledBy) table.setAttribute("aria-labelledby", labelledBy);
@@ -74,7 +91,7 @@ export function renderTabTable(tab, rows, { labelledBy, omit = [], only } = {}) 
   for (const row of rows) {
     const line = element("tr");
     line.setAttribute("role", "row");
-    for (const header of headers) line.appendChild(cell(header, row[header]));
+    for (const header of headers) line.appendChild(cell(header, shownValue(row[header], isStarred(header))));
     body.appendChild(line);
   }
   table.appendChild(body);

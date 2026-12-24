@@ -10,7 +10,7 @@
       "additionalProperties": false,
       "properties": {
         "format": { "const": "stone" },
-        "version": { "type": "integer", "const": 1 },
+        "version": { "type": "integer", "const": 2 },
         "stone": { "enum": ["fort-knight", "fix-knit", "fork-knife", "fresh-keep", "folk-knowledge", "foe-kiss", "fun-knee", "fret-knot"] },
         "name": { "enum": ["Fort Knight", "Fix Knit", "Fork Knife", "Fresh Keep", "Folk Knowledge", "Foe Kiss", "Fun Knee", "Fret Knot"] },
         "categories": {
@@ -193,6 +193,23 @@
             }
           }
         }
+      }
+    },
+    "starred": {
+      "$comment": "The headers the fort starred in its slab, by tab: columns a screen does not show.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Cleaning": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Area", "Bagua", "Room"] } },
+        "Friends&Family": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Recipient", "Date Verified", "Code", "Keep", "Shirt", "Pants", "Shoe", "Height", "Sun-sign", "Venus-rising", "Physical Coloring", "Waist", "Inseam", "Bust", "Style", "Body Type", "Notes"] } },
+        "Health": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Conditions", "Reminder"] } },
+        "Meals": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Season", "Veg - Hero", "Veg - Secondary", "Veg - Tertiary", "Veg - Quaternary", "Fruit - Hero", "Fruit - Secondary", "Fruit - Tertiary", "Starch Hero", "Protein Hero", "Flavor Hero", "Special Occasion Meals", "Salad Dressings", "Soup - Sandwich - Salad on Cooking Saturdays", "Desserts", "Special Occasion Desserts"] } },
+        "Operations": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Day Key", "Weekday", "MEAL/TASK", "Day Type", "7:30 AM Inspection"] } },
+        "Spirituality&Development": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Season", "Season Start On The Sunday...", "Gregorian Equivalent", "Celebrated Heritage", "Bible Concept Focus", "Other Themes"] } },
+        "Work": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Block", "Timeframe"] } },
+        "Events": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Day Key", "Description", "Estimated Start", "Estimated End", "Flexibility", "Travel/Prep Complete", "Time Start", "Time Finished", "Category", "Link"] } },
+        "Shopping": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Points", "Requirements"] } },
+        "Tasks": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Day Key", "Category", "Subject", "Task"] } }
       }
     },
     "fortnight": {

@@ -35,9 +35,9 @@ const dayPath = (number) => facePath("fortknight", `days/${number}/`);
 </FaceLayout>
 
 <script>
-  import { describeKeep, element, renderTabTable } from "../../../lib/keeps/keep-view.js";
+  import { describeKeep, element, renderTabTable, shownValue } from "../../../lib/keeps/keep-view.js";
   import { readActiveKeep } from "../../../lib/keeps/profile-keeps.js";
-  import { tabsOfKeep } from "../../../lib/keeps/read-keep.js";
+  import { starredOfKeep, tabsOfKeep } from "../../../lib/keeps/read-keep.js";
 
   const panel = document.getElementById("dayPanel");
   const status = document.getElementById("dayStatus");
@@ -59,12 +59,14 @@ const dayPath = (number) => facePath("fortknight", `days/${number}/`);
     }
     status.textContent = `From ${describeKeep(keep)}.`;
     const list = element("dl", "fortnight-facts");
+    const starred = starredOfKeep(keep);
     for (const [header, label] of DAY_FACTS) {
-      if (operations[header] === null || operations[header] === undefined) continue;
+      const shown = shownValue(operations[header], (starred.Operations ?? []).includes(header));
+      if (shown === null || shown === undefined) continue;
       list.appendChild(element("dt", null, label));
-      list.appendChild(element("dd", null, String(operations[header])));
+      list.appendChild(element("dd", null, String(shown)));
     }
-    facts.appendChild(list);
+    if (list.children.length > 0) facts.appendChild(list);
 
     for (const tab of ["Events", "Tasks"]) {
       if (tabs[tab] === undefined) continue;
@@ -74,7 +76,7 @@ const dayPath = (number) => facePath("fortknight", `days/${number}/`);
       heading.id = `day-${tab.toLowerCase()}`;
       section.appendChild(heading);
       if (rows.length === 0) section.appendChild(element("p", "stone-note muted", `No ${tab.toLowerCase()} on day ${day}.`));
-      else section.appendChild(renderTabTable(tab, rows, { labelledBy: heading.id, omit: ["Day Key"] }));
+      else section.appendChild(renderTabTable(tab, rows, { labelledBy: heading.id, omit: ["Day Key"], starred: starred[tab] }) ?? element("p", "stone-note muted", `Every column of the ${tab} tab is starred in the slab, so none of it is shown here.`));
       body.appendChild(section);
     }
   }

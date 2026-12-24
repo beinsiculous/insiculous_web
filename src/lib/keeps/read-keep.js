@@ -22,6 +22,21 @@ function isCell(value) {
   return value === null || ["string", "number", "boolean"].includes(typeof value);
 }
 
+/** The starred headers a stone lists, for the tabs given, or null when the list is not one. A list that
+ *  cannot be read refuses the whole keep: guessing would put on a screen what a fort starred to keep off it. */
+function readStarred(starred, tabNames) {
+  if (starred === undefined) return {};
+  if (!isPlainObject(starred)) return null;
+  const known = {};
+  for (const tab of tabNames) {
+    const headers = starred[tab];
+    if (headers === undefined) continue;
+    if (!Array.isArray(headers) || !headers.every((header) => typeof header === "string")) return null;
+    known[tab] = headers;
+  }
+  return known;
+}
+
 /** The known stones of a keep, each with only its known tabs, or null when one is not the shape the pages
  *  draw. A stone given twice is refused: the check below would pass on the first and a page would draw the second. */
 function readStones(stones) {
@@ -40,7 +55,9 @@ function readStones(stones) {
       if (!Array.isArray(rows) || !rows.every((row) => isPlainObject(row) && Object.values(row).every(isCell))) return null;
       tabs[tab] = rows;
     }
-    known.push({ ...stone, tabs });
+    const starred = readStarred(stone.starred, Object.keys(tabs));
+    if (starred === null) return null;
+    known.push(stone.starred === undefined ? { ...stone, tabs } : { ...stone, tabs, starred });
   }
   return known;
 }
@@ -62,6 +79,9 @@ export function readKeep(parsed) {
     return refuse("That is a keep from before Fort Knight was rebuilt, which this site no longer reads; upload your slab to make a new one.");
   }
   if (format !== KEEP_FORMAT || !Number.isInteger(version) || version < 1) return refuse(NOT_A_KEEP);
+  // A keep from before a slab could star its columns says nothing about which to keep off the screen.
+  // Drawing it would show every column, so it is refused and the slab asked for again.
+  if (version < KEEP_VERSION) return refuse("That keep was made before a slab could star the columns it keeps off the screen; upload your slab to make a new one.");
   if (version > KEEP_VERSION) return refuse("That keep was made by a newer version of this site than the one open here; reload the page and try again.");
   if (!KEEP_TYPES.includes(type) || !(person === null || typeof person === "string")) return refuse(NOT_A_KEEP);
   if (!KEEP_TYPES_MADE.includes(type)) return refuse(`That is a ${type}'s keep, which this site does not show yet.`);
@@ -80,6 +100,13 @@ export function readKeepText(text) {
     return { ok: false, reason: "That file is not readable JSON." };
   }
   return readKeep(parsed);
+}
+
+/** The headers a keep's fort starred, by tab name, whichever stone each tab is in. A tab with none is absent. */
+export function starredOfKeep(keep) {
+  const starred = {};
+  for (const stone of keep.stones) Object.assign(starred, stone.starred ?? {});
+  return starred;
 }
 
 /** The tabs a keep carries, by tab name, whichever stone each is in. A tab the keep does not carry is absent. */

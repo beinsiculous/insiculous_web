@@ -7,13 +7,14 @@ import { keepHolders, makeKeep } from '../src/lib/keeps/make-keep.js';
 import {
   ProfileChanged, activeProfileKeep, deleteProfileWithKeep, keepsWithoutAProfile, renameProfileWithKeep, saveKeepToActiveProfile,
 } from '../src/lib/keeps/profile-keeps.js';
-import { readKeep, readKeepText, tabsOfKeep } from '../src/lib/keeps/read-keep.js';
+import { shownValue } from '../src/lib/keeps/keep-view.js';
+import { readKeep, readKeepText, starredOfKeep, tabsOfKeep } from '../src/lib/keeps/read-keep.js';
 import {
   createProfile, duplicateProfile, loadSettings, newProfileId, profileIds, saveSettings, switchProfile, takenProfileIds,
 } from '../src/lib/shared/user-settings.js';
 import { chisel } from '../src/lib/slab/chisel.js';
 import { readSlab } from '../src/lib/slab/read-slab.js';
-import { buildSlabFile, inventedTabs, rowsOf } from './slab_fixture.mjs';
+import { buildSlabFile, INVENTED_STARRED_HEADERS, inventedTabs, inventedTabsWithStars, rowsOf } from './slab_fixture.mjs';
 
 const SETTINGS_KEY_PATTERN = /settings/;
 
@@ -50,7 +51,7 @@ beforeEach(() => {
 async function stonesOf(tabs = inventedTabs()) {
   const slab = await readSlab(buildSlabFile(tabs));
   assert.equal(slab.ok, true, slab.reason);
-  return chisel(slab.tabs);
+  return chisel(slab.tabs, slab.starred);
 }
 
 async function keepFor(person, tabs) {
@@ -79,7 +80,7 @@ test('a fort that names nobody is given a Champion\'s keep with no name on it', 
   for (const tab of ['Friends&Family', 'Events', 'Tasks']) rowsOf(tabs, tab).length = 1;
   const stones = await stonesOf(tabs);
   assert.deepEqual(keepHolders(stones), [{ person: null, type: 'Champion', made: true }]);
-  assert.deepEqual(makeKeep(stones, keepHolders(stones)[0]).meta, { format: 'fort-knight-keep', version: 1, type: 'Champion', person: null });
+  assert.deepEqual(makeKeep(stones, keepHolders(stones)[0]).meta, { format: 'fort-knight-keep', version: 2, type: 'Champion', person: null });
 });
 
 test('a keep of a type not made yet is refused, not guessed at', async () => {
@@ -92,7 +93,7 @@ test('a keep of a type not made yet is refused, not guessed at', async () => {
 test('the Champion\'s keep is every stone whole', async () => {
   const stones = await stonesOf();
   const keep = makeKeep(stones, keepHolders(stones)[0]);
-  assert.deepEqual(keep.meta, { format: 'fort-knight-keep', version: 1, type: 'Champion', person: 'Rowan Vale' });
+  assert.deepEqual(keep.meta, { format: 'fort-knight-keep', version: 2, type: 'Champion', person: 'Rowan Vale' });
   assert.deepEqual(keep.stones, stones);
 });
 
@@ -177,7 +178,8 @@ test('a file that is not a keep is refused in one sentence, and nothing throws',
     [withFixKnit({ tabs: { Operations: [{ 'Day Key': 1, Weekday: { nested: true } }] } }), notAKeep],
     [withMeta({ format: 'keep' }), /before Fort Knight was rebuilt/],
     [withMeta({ format: 'myfort' }), /before Fort Knight was rebuilt/],
-    [withMeta({ version: 2 }), /newer version of this site/],
+    [withMeta({ version: 3 }), /newer version of this site/],
+    [withMeta({ version: 1 }), /made before a slab could star the columns/],
     [withMeta({ type: 'Royal' }), /Royal's keep, which this site does not show yet/],
   ]) {
     const result = readKeep(refused);
@@ -355,7 +357,7 @@ test('stored wreckage is forgotten, and a keep this page cannot draw is kept', a
   forgetKeep('stuck');
   delete localStorage.removeItem;
 
-  const newer = JSON.stringify({ ...(await keepFor('Rowan Vale')), meta: { format: 'fort-knight-keep', version: 2, type: 'Champion', person: null } });
+  const newer = JSON.stringify({ ...(await keepFor('Rowan Vale')), meta: { format: 'fort-knight-keep', version: 3, type: 'Champion', person: null } });
   localStorage.items.set(keepKey('ahead'), newer);
   const kept = readStoredKeep('ahead');
   assert.equal(kept.status, 'kept');
@@ -368,4 +370,42 @@ test('the keep the site read before the rebuild is never read as one of these', 
   assert.deepEqual(keepProfileIds(), []);
   assert.equal(activeProfileKeep().hasKeep, false);
   assert.equal(settingsKeyOf(localStorage), undefined);
+});
+
+test('the stars travel in a keep with the tab they mark, and are read back', async () => {
+  const tabs = inventedTabsWithStars();
+  rowsOf(tabs, 'Meals')[0][0] = `${rowsOf(tabs, 'Meals')[0][0]}*`;
+  const champions = await keepFor('Rowan Vale', tabs);
+  const knights = await keepFor('Juniper Vale', tabs);
+  assert.deepEqual(Object.keys(starredOfKeep(champions)).sort(), ['Friends&Family', 'Meals']);
+  // A Knight's keep does not carry the Meals tab, so it does not carry that tab's stars either.
+  assert.deepEqual(starredOfKeep(knights), { 'Friends&Family': [...INVENTED_STARRED_HEADERS] });
+  for (const keep of [champions, knights]) {
+    const read = readKeep(JSON.parse(JSON.stringify(keep)));
+    assert.equal(read.ok, true, read.reason);
+    assert.deepEqual(starredOfKeep(read.keep), starredOfKeep(keep));
+  }
+});
+
+test('a keep whose list of starred columns cannot be read is refused, not drawn in full', async () => {
+  for (const damaged of ['Shirt', ['Shirt'], { 'Friends&Family': 'Shirt' }, { 'Friends&Family': [1] }]) {
+    const keep = JSON.parse(JSON.stringify(await keepFor('Rowan Vale', inventedTabsWithStars())));
+    keep.stones.find((stone) => stone.meta.stone === 'folk-knowledge').starred = damaged;
+    assert.equal(readKeep(keep).ok, false, JSON.stringify(damaged));
+  }
+});
+
+test('a starred column shows only a cell that ends in a star, without the star', () => {
+  assert.equal(shownValue('Leo', true), null);
+  assert.equal(shownValue('Leo*', true), 'Leo');
+  assert.equal(shownValue('Leo * ', true), 'Leo');
+  assert.equal(shownValue('*Leo', true), null);
+  // A star alone shows nothing: there is no value beside it to show.
+  assert.equal(shownValue('*', true), null);
+  assert.equal(shownValue(' * ', true), null);
+  assert.equal(shownValue(32, true), null);
+  assert.equal(shownValue(null, true), null);
+  // A column that is not starred shows every cell as written, a star included.
+  assert.equal(shownValue('Leo*', false), 'Leo*');
+  assert.equal(shownValue(32, false), 32);
 });

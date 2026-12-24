@@ -4,12 +4,12 @@ import { test } from 'node:test';
 import { chisel } from '../src/lib/slab/chisel.js';
 import { SLAB_TABS, STONES } from '../src/lib/slab/contract.js';
 import { readSlab } from '../src/lib/slab/read-slab.js';
-import { buildSlabFile, inventedTabs, rowsOf } from './slab_fixture.mjs';
+import { buildSlabFile, INVENTED_STARRED_CELL, INVENTED_STARRED_HEADERS, inventedTabs, inventedTabsWithStars, rowsOf } from './slab_fixture.mjs';
 
 async function stonesOf(tabs) {
   const slab = await readSlab(buildSlabFile(tabs));
   assert.equal(slab.ok, true, slab.reason);
-  return { slab, stones: chisel(slab.tabs) };
+  return { slab, stones: chisel(slab.tabs, slab.starred) };
 }
 
 test('every tab is cut into exactly one stone, and every row with it', async () => {
@@ -64,4 +64,19 @@ test('any other empty tab is cut as an empty tab', async () => {
   rowsOf(tabs, 'Health').length = 0;
   const { stones } = await stonesOf(tabs);
   assert.deepEqual(stones.find((stone) => stone.meta.stone === 'fun-knee').tabs, { Health: [] });
+});
+
+test('a stone lists the columns its fort starred, and keeps every cell as written', async () => {
+  const { stones } = await stonesOf(inventedTabsWithStars());
+  const folkKnowledge = stones.find((stone) => stone.meta.stone === 'folk-knowledge');
+  assert.deepEqual(folkKnowledge.starred, { 'Friends&Family': [...INVENTED_STARRED_HEADERS] });
+  const row = folkKnowledge.tabs['Friends&Family'].find((entry) => entry.Recipient === INVENTED_STARRED_CELL.person);
+  assert.equal(row[INVENTED_STARRED_CELL.header], INVENTED_STARRED_CELL.written);
+  assert.equal(Object.keys(row).some((header) => header.includes('*')), false);
+  for (const stone of stones) if (stone !== folkKnowledge) assert.equal(Object.hasOwn(stone, 'starred'), false, stone.meta.stone);
+});
+
+test('a slab with no star cuts stones with no starred list', async () => {
+  const { stones } = await stonesOf(inventedTabs());
+  assert.equal(stones.some((stone) => Object.hasOwn(stone, 'starred')), false);
 });

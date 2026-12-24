@@ -36,10 +36,13 @@ their own device. **Nothing is uploaded, and there is no backend to upload to.**
   carry this stone (a Knight's keep carries only some of them); a tab is empty; or here are the
   rows. When the slab's `Operations` tab was empty, the Fix Knit page says the fourteen days are
   the default ones.
-- **Folk Knowledge shows three columns.** Its page lists everyone in the fort with the keep each
-  receives and their code. The rest of the tab is what people have told the fort about
-  themselves: it travels in a keep for an assistant to read and is never drawn, and the page
-  says so. A Knight's keep carries only the knight's own row, so that is all their page lists.
+- **A starred column is not drawn.** A fort puts a star in a column's header in its slab to keep
+  that column off the screen, and ends a cell of it with a star to show that one cell anyway
+  (`shownValue` in `src/lib/keeps/keep-view.js`). The stone lists its starred columns under
+  `starred`, the Overview, the day pages and the stone pages all honour it, and a stone page
+  says how many columns it leaves out. The column still travels whole in the keep for an
+  assistant to read. Folk Knowledge is where a fort is expected to use it: a Knight's keep
+  carries only the knight's own row there.
 - **Tables stack.** A tab is drawn as a table with explicit table roles. Below a tablet's width
   each row stacks into a list of header and value, and a tab with more than six columns is
   stacked at every width.

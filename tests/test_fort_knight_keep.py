@@ -18,15 +18,15 @@ def source_uri(*parts):
 
 
 MAKE_EVERY_KEEP = STDIN_PRELUDE + f"""
-import {{ buildSlabFile, inventedTabs, rowsOf }} from {source_uri("tests", "slab_fixture.mjs")};
+import {{ buildSlabFile, inventedTabsWithStars, rowsOf }} from {source_uri("tests", "slab_fixture.mjs")};
 import {{ readSlab }} from {source_uri("src", "lib", "slab", "read-slab.js")};
 import {{ chisel }} from {source_uri("src", "lib", "slab", "chisel.js")};
 import {{ keepHolders, makeKeep }} from {source_uri("src", "lib", "keeps", "make-keep.js")};
-const tabs = inventedTabs();
+const tabs = inventedTabsWithStars();
 for (const emptied of inputs.emptyTabs) rowsOf(tabs, emptied).length = 1;
 const slab = await readSlab(buildSlabFile(tabs));
 if (!slab.ok) throw new Error(slab.reason);
-const stones = chisel(slab.tabs);
+const stones = chisel(slab.tabs, slab.starred);
 process.stdout.write(JSON.stringify(keepHolders(stones).filter((holder) => holder.made).map((holder) => makeKeep(stones, holder))));
 """
 
@@ -56,7 +56,7 @@ class FortKnightKeepSchemaTest(unittest.TestCase):
 
     def test_the_keep_of_a_fort_that_names_nobody_conforms(self):
         keeps = run_node(MAKE_EVERY_KEEP, {"emptyTabs": ["Friends&Family", "Events", "Tasks"]})
-        self.assertEqual([keep["meta"] for keep in keeps], [{"format": "fort-knight-keep", "version": 1, "type": "Champion", "person": None}])
+        self.assertEqual([keep["meta"] for keep in keeps], [{"format": "fort-knight-keep", "version": 2, "type": "Champion", "person": None}])
         self.assertEqual(self.problems(keeps[0]), [])
 
     def test_the_schema_refuses_what_is_not_a_keep(self):

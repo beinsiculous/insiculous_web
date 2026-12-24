@@ -62,6 +62,17 @@ export const STONES = Object.freeze([
   { key: "fret-knot", name: "Fret Knot", tabs: ["Work"] },
 ]);
 
+/** Headers a fort cannot star. The site reads these columns to lay out the fortnight, to match a room to
+ *  its inspection, to know who a row is for and to make each person's keep, so a cell of one is never
+ *  only for display, and a star at its end would change what it says. */
+export const HEADERS_THE_SITE_READS = Object.freeze({
+  Cleaning: ["Room"],
+  "Friends&Family": ["Recipient", "Keep"],
+  Operations: ["Day Key", "Weekday", "7:30 AM Inspection"],
+  Events: ["Day Key", "Category"],
+  Tasks: ["Day Key", "Category"],
+});
+
 /** The weekday a fortnight starts on when the slab's `Operations` tab is empty. */
 export const DEFAULT_START_WEEKDAY = "Sunday";
 
