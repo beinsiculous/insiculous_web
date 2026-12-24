@@ -9,7 +9,8 @@ const SLUG = '[a-z0-9]+(?:-[a-z0-9]+)*';
 const GAME_FILES = ['game.js', 'game_bg.wasm'];
 // Every kind of bundle the site serves, each in a section of its own: whether its versions sit
 // under a slug (section/<slug>/vN), directly in the section (section/vN), or either, and the
-// files every version must hold. A new kind is a row here.
+// files every version must hold, with the version each later one is needed from: a reserved
+// version's bytes are fixed, so an older one goes without. A new kind is a row here.
 const KINDS = [
   { section: 'games', slugged: true, standalone: false, entrypoints: GAME_FILES },
   { section: 'playground', slugged: true, standalone: true, entrypoints: GAME_FILES },
@@ -19,6 +20,7 @@ const KINDS = [
       'evil_web.js', 'evil_web_bg.wasm', 'worker.js', 'evil_render_worker.js',
       'evil_render_worker_bg.wasm', 'shell.html', 'shell.json',
     ],
+    laterEntrypoints: { 'live-worklet.js': 6, 'evil_live_worklet.wasm': 6 },
   },
 ];
 const FAMILIES = KINDS.map(({ section, slugged, standalone }) => {
@@ -85,7 +87,10 @@ export function fileDigest(bytes) {
 
 export function bundleDigest(path, fileDigests) {
   const files = new Map(fileDigests);
-  for (const entrypoint of bundleKind(path).entrypoints) {
+  const { entrypoints, laterEntrypoints = {} } = bundleKind(path);
+  const { version } = parseBundlePath(path);
+  const later = Object.keys(laterEntrypoints).filter((file) => version >= laterEntrypoints[file]);
+  for (const entrypoint of [...entrypoints, ...later]) {
     if (!files.has(entrypoint)) throw new Error(`Missing bundle entrypoint ${entrypoint}.`);
   }
   return fileDigest(JSON.stringify([...files].sort(byPath)));
