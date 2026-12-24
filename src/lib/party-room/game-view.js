@@ -107,6 +107,11 @@ export function mountGameView(root, {
     stillTimerId = null;
   }
 
+  /** Bring the picture to the top of the screen, which leaves the pad in reach under it. */
+  function showWithPad() {
+    if (live && pictureOn) frame.scrollIntoView?.({ block: 'start' });
+  }
+
   function goLive(arrived) {
     if (stream !== arrived || live) return;
     live = true;
@@ -114,7 +119,9 @@ export function mountGameView(root, {
     render();
     void play();
     watchFrames();
-    frame.scrollIntoView?.({ block: 'start' });
+    showWithPad();
+    // The picture has no height until its first frame, and a page that short cannot scroll.
+    if (!video.videoWidth) video.addEventListener?.('resize', showWithPad, { once: true });
     announce('Live picture connected. Sound is off until you turn it on.');
   }
 

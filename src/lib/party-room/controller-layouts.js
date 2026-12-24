@@ -205,6 +205,7 @@ export function resolveControllerLayout(controller) {
     return {
       layout: 'move-aim-action',
       directionalMode: 'dpad',
+      diagonals: true,
       directions: [
         { action: 'move-up', bit: REMOTE_ACTION.MOVE_UP, label: 'Move up', symbol: '▲' },
         { action: 'move-left', bit: REMOTE_ACTION.MOVE_LEFT, label: 'Move left', symbol: '◀' },
@@ -234,6 +235,24 @@ export function resolveControllerLayout(controller) {
     actions,
     keyboardHint: 'Keyboard: W/A/S/D or arrow keys to move, Space for action, Enter for menu.',
   };
+}
+
+/**
+ * The directions a thumb holds at `offset` from the middle of a pad `size` big, so it can slide
+ * from one to the next. The same rule as the pad the game draws on a phone of its own:
+ * insiculous_2d's crates/engine_core/src/touch/placement.rs, `Control::held_by`.
+ */
+export function directionBitsAt(directions, { mode, diagonals = false }, offset, size) {
+  if (Math.hypot(offset.x, offset.y) < Math.min(size.width, size.height) * 0.08) return 0;
+  const bitOf = (side) => directions.find(({ action }) => action.endsWith(`-${side}`))?.bit ?? 0;
+  const across = bitOf(offset.x < 0 ? 'left' : 'right');
+  const along = bitOf(offset.y < 0 ? 'up' : 'down');
+  if (mode === 'horizontal') return across;
+  if (mode === 'vertical') return along;
+  const [reachX, reachY] = [Math.abs(offset.x), Math.abs(offset.y)];
+  // An eighth of a turn each: past tan(22.5°) the lesser axis counts too.
+  if (diagonals && Math.min(reachX, reachY) > Math.max(reachX, reachY) * 0.414) return across | along;
+  return reachX > reachY ? across : along;
 }
 
 // Tracks multi-touch pointers, held keyboard codes, focused-button key presses,
