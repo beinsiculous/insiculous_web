@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { serveDist } from "./lib/serve-dist.mjs";
-import { launchWebGpuChromium, observeWebGpuSubmissions, paceFramesToGpu, waitForWebGpuFrames } from "./lib/webgpu-browser.mjs";
+import { launchWebGpuChromium, observeWebGpuSubmissions, waitForWebGpuFrames } from "./lib/webgpu-browser.mjs";
 
 const DIST = resolve(import.meta.dirname, "..", "dist");
 const BOOT_TIMEOUT_MS = 180_000;
@@ -38,7 +38,6 @@ async function exportProject(page) {
 async function freshContext() {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   await context.addInitScript(observeWebGpuSubmissions);
-  await context.addInitScript(paceFramesToGpu);
   await context.addInitScript(() => {
     try {
       localStorage.setItem("beinsiculous.achievements.profile-prompt", "dismissed");

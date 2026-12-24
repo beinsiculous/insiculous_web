@@ -125,6 +125,21 @@ test('controller layouts resolve all four presets and custom action declarations
   assert.equal(fallback.directions.length, 4);
 });
 
+test('a pad with aim sends it apart from movement, by button and by key', () => {
+  const tong = resolveControllerLayout({ layout: 'move-aim-action', actions: [{ action: 'action-1', label: 'Grip' }] });
+  assert.deepEqual(tong.directions.map((entry) => entry.label), ['Move up', 'Move left', 'Move right', 'Move down']);
+  assert.deepEqual(tong.aims.map((entry) => entry.bit), [
+    REMOTE_ACTION.AIM_UP,
+    REMOTE_ACTION.AIM_LEFT,
+    REMOTE_ACTION.AIM_RIGHT,
+    REMOTE_ACTION.AIM_DOWN,
+  ]);
+  assert.deepEqual(tong.actions.map((entry) => entry.label), ['Grip']);
+  assert.equal(keyboardCodeToBit('ArrowUp', 'move-aim-action'), REMOTE_ACTION.AIM_UP);
+  assert.equal(keyboardCodeToBit('KeyW', 'move-aim-action'), REMOTE_ACTION.MOVE_UP);
+  assert.equal(keyboardCodeToBit('ArrowUp', 'dpad-action'), REMOTE_ACTION.MOVE_UP);
+});
+
 test('multi-source input combiner keeps pointers and keys independent and clears cleanly', () => {
   const combiner = createInputCombiner();
   assert.equal(combiner.currentMask(), 0);
@@ -167,7 +182,7 @@ test('action, keyboard, seat palette, haptic, and status helpers cover all defau
   assert.deepEqual(hapticPatternMs('hit'), [25]);
   assert.deepEqual(hapticPatternMs('score'), [40, 35, 65]);
   assert.deepEqual(hapticPatternMs('unknown'), [30]);
-  assert.equal(transportModeLabel('webrtc'), 'Direct');
+  assert.equal(transportModeLabel('webrtc'), 'Connected');
   assert.equal(transportModeLabel('relay'), 'Relay');
   assert.match(describeRoomCloseReason('kicked'), /removed/i);
   assert.match(describeRoomCloseReason('host-ended'), /ended/i);

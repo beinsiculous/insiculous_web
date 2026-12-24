@@ -6,11 +6,12 @@
 
 import { DurableObject } from 'cloudflare:workers';
 import { PartyRoomCore, handleWorkerFetch } from './party-room-core.js';
+import { createTurnPasses } from './turn-passes.js';
 
 export class PartyRoom extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
-    this.core = new PartyRoomCore(ctx);
+    this.core = new PartyRoomCore(ctx, { turnPasses: createTurnPasses(env) });
   }
 
   fetch(request) {

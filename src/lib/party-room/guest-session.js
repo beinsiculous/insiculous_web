@@ -40,12 +40,14 @@ export function createGuestRoomSession(options = {}) {
   const onCue = options.onCue ?? (() => {});
   const onFrame = options.onFrame ?? (() => {});
   const onPrivate = options.onPrivate ?? (() => {});
+  const onStream = options.onStream ?? (() => {});
   const onTransportMode = options.onTransportMode ?? (() => {});
   const onClosed = options.onClosed ?? (() => {});
   const onError = options.onError ?? (() => {});
 
   let socket = null;
   let peerChannel = null;
+  let turnServers = [];
   let roomState = null;
   let status = 'idle';
   let cancelPendingConnect = null;
@@ -125,6 +127,7 @@ export function createGuestRoomSession(options = {}) {
       peerId: 'host',
       PeerConnectionCtor,
       iceServers,
+      turnServers,
       iceTimeoutMs,
       setTimer,
       clearTimer,
@@ -150,6 +153,7 @@ export function createGuestRoomSession(options = {}) {
           onPrivate(envelope);
         }
       },
+      onStream,
       onModeChange: (mode) => {
         onTransportMode(mode);
       },
@@ -261,6 +265,11 @@ export function createGuestRoomSession(options = {}) {
             cancelPendingConnect = null;
             resolve(getState());
           }
+          return;
+        }
+
+        if (message.t === 'ice-servers') {
+          turnServers = message.iceServers;
           return;
         }
 

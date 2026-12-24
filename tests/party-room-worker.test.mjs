@@ -167,7 +167,7 @@ function createFakeEnv(options = {}) {
 }
 
 test('worker source never touches durable storage or logs user traffic', () => {
-  for (const relativePath of ['worker/index.js', 'worker/party-room-core.js']) {
+  for (const relativePath of ['worker/index.js', 'worker/party-room-core.js', 'worker/turn-passes.js']) {
     const source = readFileSync(join(ROOT, relativePath), 'utf8');
     // Strip comment lines before checking identifiers so policy comments do not trip the check.
     const codeOnly = source.replace(/\/\/.*$/gm, '');

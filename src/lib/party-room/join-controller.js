@@ -12,6 +12,7 @@ import {
   resolveControllerLayout,
   transportModeLabel,
 } from './controller-layouts.js';
+import { mountGameView } from './game-view.js';
 import { createGuestRoomSession } from './guest-session.js';
 import { REMOTE_ACTION, normalizeRoomCode } from './protocol.js';
 
@@ -58,6 +59,8 @@ export function mountJoinController(root, options = {}) {
   const clickPulseMs = options.clickPulseMs ?? 120;
   const setTimer = options.setTimer ?? ((callback, delayMs) => setTimeout(callback, delayMs));
   const clearTimer = options.clearTimer ?? ((timerId) => clearTimeout(timerId));
+
+  const gameView = mountGameView(root, { announce: announceStatus, focusFallback: controllerPad, documentTarget });
 
   const combiner = createInputCombiner();
   const pulseTimersByBit = new Map();
@@ -240,19 +243,29 @@ export function mountJoinController(root, options = {}) {
     controllerPad.replaceChildren();
     controllerPad.dataset.layout = resolved.layout;
 
-    if (resolved.directionalMode !== 'none') {
+    const directionGroups = [[resolved.directions, 'Movement controls'], [resolved.aims ?? [], 'Aim controls']];
+    for (const [directions, name] of directionGroups) {
+      if (directions.length === 0) continue;
       const directionGroup = documentTarget.createElement('div');
       directionGroup.className = `pad-directions pad-directions-${resolved.directionalMode}`;
       directionGroup.setAttribute('role', 'group');
-      directionGroup.setAttribute('aria-label', 'Movement controls');
+      directionGroup.setAttribute('aria-label', name);
 
-      for (const control of resolved.directions) {
+      if (resolved.aims) {
+        // The two sets look alike and their buttons show arrows alone, so each says which it is.
+        const heading = documentTarget.createElement('span');
+        heading.className = 'pad-heading';
+        heading.setAttribute('aria-hidden', 'true');
+        heading.textContent = directions === resolved.aims ? 'Aim' : 'Move';
+        directionGroup.append(heading);
+      }
+      for (const control of directions) {
         directionGroup.append(createPadButton({
           label: control.label,
           symbol: control.symbol,
           action: control.action,
           bit: control.bit,
-          extraClass: `pad-dir-${control.action}`,
+          extraClass: `pad-dir-${control.action.split('-')[1]}`,
         }));
       }
       controllerPad.append(directionGroup);
@@ -288,6 +301,7 @@ export function mountJoinController(root, options = {}) {
   }
 
   function showJoinView({ focusInput = true } = {}) {
+    gameView.reset();
     controllerPanel.hidden = true;
     joinPanel.hidden = false;
     if (submitButton) {
@@ -308,6 +322,7 @@ export function mountJoinController(root, options = {}) {
     if (transportBadge) {
       transportBadge.textContent = transportModeLabel(state.transport);
     }
+    gameView.setTransport(state.transport);
     renderControllerPad(state.controller);
     controllerPad.focus();
   }
@@ -357,8 +372,13 @@ export function mountJoinController(root, options = {}) {
           }
         }
       },
+      onStream(stream) {
+        if (session !== activeSession) return;
+        gameView.setStream(stream);
+      },
       onTransportMode(mode) {
         if (session !== activeSession) return;
+        gameView.setTransport(mode);
         if (transportBadge) {
           transportBadge.textContent = transportModeLabel(mode);
         }
@@ -425,11 +445,13 @@ export function mountJoinController(root, options = {}) {
     registerPadButton(menuButton, REMOTE_ACTION.MENU);
   }
 
-  hapticsButton?.addEventListener('click', () => {
+  hapticsButton?.addEventListener('click', (event) => {
     hapticsEnabled = !hapticsEnabled;
     hapticsButton.setAttribute('aria-pressed', hapticsEnabled ? 'true' : 'false');
     hapticsButton.textContent = hapticsEnabled ? 'Haptics: On' : 'Haptics: Off';
     announceStatus(hapticsEnabled ? 'Haptics enabled.' : 'Haptics muted.');
+    // Pressed by a mouse or finger, the button would keep focus and swallow the game's keys.
+    if (event.detail > 0) controllerPad.focus({ preventScroll: true });
   });
 
   leaveButton?.addEventListener('click', () => {
@@ -443,7 +465,7 @@ export function mountJoinController(root, options = {}) {
     if (event.target?.classList?.contains('pad-button') && (event.code === 'Space' || event.code === 'Enter')) {
       return;
     }
-    const bit = keyboardCodeToBit(event.code);
+    const bit = keyboardCodeToBit(event.code, controllerPad.dataset.layout);
     if (!bit) return;
     event.preventDefault();
     if (event.repeat) return;
@@ -452,7 +474,7 @@ export function mountJoinController(root, options = {}) {
 
   const handleKeyUp = (event) => {
     if (!session || controllerPanel.hidden) return;
-    const bit = keyboardCodeToBit(event.code);
+    const bit = keyboardCodeToBit(event.code, controllerPad.dataset.layout);
     if (!bit) return;
     pushInputMask(combiner.releaseKey(event.code));
   };

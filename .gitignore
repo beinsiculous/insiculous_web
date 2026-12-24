@@ -7,8 +7,9 @@ dist/
 # astro generated types/cache
 .astro/
 
-# wrangler local state
+# wrangler local state, and the secrets it reads in development
 .wrangler/
+.dev.vars*
 
 # python
 __pycache__/

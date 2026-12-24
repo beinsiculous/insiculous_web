@@ -136,9 +136,12 @@ each stop's name, role and state in sight, also at 320 CSS px),
 `scripts/screenshot-pages.mjs` (every page answers 200 and none scrolls sideways — desktop, phone,
 641px, and the two extra passes under `LARGE_TEXT=1`: 125% text on a phone, and 320 CSS px reflow),
 `scripts/party-room-check.mjs` (`npm run party-room`: the built site behind the real Worker in `wrangler dev` —
-the room API, a WebRTC guest and a relay guest each moving player 2's tong in Tong and receiving a cue, and the
-connected `/join/` controller in all five layouts at 390, 320 and 160px for axe, sideways scroll and overlap;
-`PARTY_ROOM_SHOTS=<dir>` keeps the pictures), and
+the room API, a WebRTC guest and a relay guest each moving player 2's tong in Tong and receiving a cue, the
+WebRTC guest also getting the host's live picture and sound, and the connected `/join/` controller in all five
+layouts at 390, 320 and 160px, and sharing one screen with the picture on phones, a tablet and a laptop, for axe,
+sideways scroll and overlap; the picture's content is not checked, since the software driver draws it blank;
+`PARTY_ROOM_SHOTS=<dir>` keeps the pictures; `npm run party-room:turn` is separate and runs against a deployed
+site, checking that the picture still arrives over Cloudflare TURN when no direct connection is allowed), and
 `scripts/boot-check.mjs` (headless Chromium with SwiftShader WebGPU verifies `/playground/` fires `playground-ready`, responds on the bridge, mirrors revisioned errors into their live region and copies the last nonempty status through the DOM button without losing focus).
 The target they hold is WCAG 2.2 AA with no separate "blind mode" — one properly semantic
 codebase. After changing a layout or an interactive component, also do the manual pass the PR template

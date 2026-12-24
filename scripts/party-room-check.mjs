@@ -2,7 +2,9 @@
 //
 //   api       POST /api/room and GET /api/room/:code, answered by workerd, not by a mock
 //   play      Tong hosts a room; a guest joins over WebRTC, another over the WebSocket relay; each
-//             moves player 2's tong and only player 2's, and each receives a cue
+//             moves player 2's tong and only player 2's, and each receives a cue. The direct guest
+//             gets the live picture and sound above a pad that stays in view; the relay guest is
+//             told there is none
 //   pads      the connected /join/ controller in every layout at 390, 320 and 160 px: axe, no
 //             sideways scroll, no control overlapping another, and no word split across lines
 //
@@ -23,15 +25,23 @@ const BOOT_TIMEOUT_MILLISECONDS = 60_000;
 /** Rows of the 600-row frame: a held button carries a tong this far, and an idle one only fidgets. */
 const MOVED_ROWS = 30;
 const FIDGET_ROWS = 10;
+/** How far apart a tong's grips stand when it aims up and when it aims down: they sit just behind its middle. */
+const AIMED_ROWS = 8;
+const AIM_TURN_MILLISECONDS = 600;
 const FRAME_MILLISECONDS = 10_000;
 /** A healthy run takes well under a minute. Past this a check has hung, and must fail and clean up. */
 const CHECK_MILLISECONDS = 180_000;
 const PAD_WIDTHS = [390, 320, 160];
+/** What a browser's own bars leave of a phone, upright and on its side; a small phone at twice the zoom; a tablet; a laptop. */
+const LIVE_VIEW_SIZES = [[390, 664], [360, 640], [320, 568], [844, 340], [160, 664], [1024, 768], [1280, 720]];
+/** One of each shape the page takes: under the picture, beside it, and stacked. */
+const LIVE_VIEW_AXE_WIDTHS = [390, 844, 160];
 /** Every controller layout, with the longest labels the games give it. */
 const CONTROLLERS = [
   { layout: "vertical-paddle", actions: [["move-left", "Bite"], ["move-right", "Open"], ["action-1", "Serve"]] },
   { layout: "horizontal-paddle", actions: [["move-up", "Bite"], ["move-down", "Open"], ["action-1", "Launch"]] },
   { layout: "dpad-action", actions: [["action-1", "Start"]] },
+  { layout: "move-aim-action", actions: [["action-1", "Grip"]] },
   { layout: "rotate-thrust-fire", actions: [["move-up", "Thrust"], ["action-1", "Fire"]] },
   { layout: "buttons-4", actions: [] },
 ];
@@ -161,8 +171,62 @@ function watchErrors(page, name, errors) {
   page.on("console", (message) => { if (message.type() === "error") errors.push(`${name}: ${message.text()}`); });
 }
 
+/** The picture and the whole pad share the screen. Only the narrowest one, at twice the zoom, may scroll. */
+async function checkLiveSizes(page, layout) {
+  for (const [width, height] of LIVE_VIEW_SIZES) {
+    await page.setViewportSize({ width, height });
+    await page.evaluate(() => document.getElementById("game-view").scrollIntoView({ block: "start" }));
+    const faults = await page.evaluate(layoutFaults);
+    if (LIVE_VIEW_AXE_WIDTHS.includes(width)) {
+      const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
+      for (const violation of violations) faults.push(`[${violation.id}] ${violation.help}`);
+    }
+    const covered = await page.evaluate(() => document.querySelector("header").getBoundingClientRect().bottom
+      - document.getElementById("game-view").getBoundingClientRect().top);
+    if (covered > 0) faults.push(`the site header covers ${Math.round(covered)} px of the picture`);
+    if (width > PAD_WIDTHS.at(-1)) {
+      // Upright, the rest of the toolbar may wrap out of sight; Menu / Pause may not.
+      const needed = ["#game-view", "#controller-pad", width > height ? ".controller-toolbar" : "#controller-menu"];
+      for (const selector of needed) {
+        const bottom = await page.locator(selector).evaluate((part) => part.getBoundingClientRect().bottom);
+        if (bottom > height) faults.push(`${selector} ends ${Math.round(bottom - height)} px below the screen`);
+      }
+    }
+    if (process.env.PARTY_ROOM_SHOTS) await page.screenshot({ path: join(process.env.PARTY_ROOM_SHOTS, `live-${layout}-${width}.png`) });
+    assert.deepEqual(faults, [], `${layout} under the live view at ${width}x${height}`);
+  }
+}
+
+/**
+ * The picture and sound arrive, and the page around them still works. What the picture shows is not
+ * checked: the software Vulkan driver never composites the canvas, so every frame of it is blank.
+ */
+async function checkLiveView(page) {
+  await page.locator("#game-view").waitFor({ timeout: WAIT_MILLISECONDS });
+  await page.waitForFunction(() => {
+    const video = document.getElementById("game-view-video");
+    const tracks = video.srcObject.getTracks();
+    return video.videoWidth === 800 && video.videoHeight === 600 && !video.paused
+      && video.getVideoPlaybackQuality().totalVideoFrames >= 10
+      && tracks.length === 2 && tracks.every((track) => !track.muted);
+  }, null, { timeout: WAIT_MILLISECONDS });
+
+  await checkLiveSizes(page, "tong");
+  await page.setViewportSize({ width: 390, height: 844 });
+
+  const muted = () => page.locator("#game-view-video").evaluate((video) => video.muted);
+  assert.equal(await muted(), true, "the sound waits to be asked for");
+  await page.click("#controller-sound");
+  assert.equal(await muted(), false, "Sound turns it on");
+  assert.equal(await page.evaluate(() => document.activeElement.id), "controller-pad", "the game's keys are heard after a click");
+  await page.click("#controller-picture");
+  await page.locator("#game-view").waitFor({ state: "hidden", timeout: WAIT_MILLISECONDS });
+  await page.click("#controller-picture");
+  await page.locator("#game-view").waitFor({ timeout: WAIT_MILLISECONDS });
+}
+
 async function checkGuestPlays(browser, origin, host, { direct, action }, errors) {
-  const transport = direct ? "Direct" : "Relay";
+  const transport = direct ? "Connected" : "Relay";
   const { context, page } = await joinRoom(browser, origin, host.roomCode, { direct }, errors);
   try {
     await page.locator("#controller-transport", { hasText: transport }).waitFor({ timeout: WAIT_MILLISECONDS });
@@ -170,6 +234,12 @@ async function checkGuestPlays(browser, origin, host, { direct, action }, errors
 
     // Direct shows once the first of the two channels opens; the cue travels by the other.
     if (direct) await host.page.waitForFunction(() => window.openChannels === 2, null, { timeout: WAIT_MILLISECONDS });
+    if (direct) await checkLiveView(page);
+    else {
+      await page.locator("#game-view-note").waitFor({ timeout: WAIT_MILLISECONDS });
+      assert.equal(await page.locator("#game-view").isVisible(), false, "Relay: no empty picture");
+    }
+
     const sent = () => Promise.all([page, host.page].map((peer) => peer.evaluate(() => ({ ...window.playMessages }))));
     const sentBefore = await sent();
     const before = await readTongs(host.page);
@@ -187,6 +257,19 @@ async function checkGuestPlays(browser, origin, host, { direct, action }, errors
     assert.ok(moved(after),
       `${transport}: ${action} moves player 2's tong (row ${before.right} to ${after.right})`);
     assert.ok(Math.abs(after.left - before.left) < FIDGET_ROWS, `${transport}: player 1's tong stays (row ${before.left} to ${after.left})`);
+
+    // Aim turns the tong about its middle, so its grips stand below it aiming up and above it aiming down. The aim stays
+    // when its button is let go, which is what leaves a thumb free for the jaws.
+    const aimed = async (aim) => {
+      await page.locator(`#controller-pad [data-action="${aim}"]`).hover();
+      await page.mouse.down();
+      await delay(AIM_TURN_MILLISECONDS);
+      await page.mouse.up();
+      await delay(AIM_TURN_MILLISECONDS);
+      return (await readTongs(host.page)).right;
+    };
+    const [up, down] = [await aimed("aim-up"), await aimed("aim-down")];
+    assert.ok(up - down >= AIMED_ROWS, `${transport}: aim turns player 2's tong (grips at row ${up} aiming up, ${down} aiming down)`);
 
     await host.page.evaluate((name) => window.dispatchEvent(new CustomEvent(name, {
       detail: { v: 1, t: "cue", seat: 1, cue: "haptic", pattern: "score" },
@@ -262,18 +345,34 @@ async function checkPad(browser, origin, { layout, actions }) {
   const { context, page } = await joinRoom(browser, origin, roomCode, { direct: false }, errors);
   try {
     assert.equal(await page.locator("#controller-pad").getAttribute("data-layout"), layout, "the pad is this layout's");
-    for (const width of PAD_WIDTHS) {
+    // The older layouts split a word at twice the text, which is known and not yet mended.
+    for (const [width, textPixels] of [...PAD_WIDTHS.map((each) => [each, 16]), ...(layout === "move-aim-action" ? [[320, 32]] : [])]) {
       await page.setViewportSize({ width, height: 844 });
+      await page.evaluate((pixels) => { document.documentElement.style.fontSize = `${pixels}px`; }, textPixels);
       const faults = await page.evaluate(layoutFaults);
       const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
       for (const violation of violations) {
         faults.push(`[${violation.id}] ${violation.help}: ${violation.nodes.map((node) => node.target.join(" ")).join("; ")}`);
       }
       if (process.env.PARTY_ROOM_SHOTS) {
-        await page.screenshot({ path: join(process.env.PARTY_ROOM_SHOTS, `${layout}-${width}.png`), fullPage: true });
+        await page.screenshot({ path: join(process.env.PARTY_ROOM_SHOTS, `${layout}-${width}-${textPixels}.png`), fullPage: true });
       }
-      assert.deepEqual(faults, [], `${layout} at ${width} px`);
+      assert.deepEqual(faults, [], `${layout} at ${width} px, text at ${textPixels} px`);
     }
+    await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
+    // This session sends no media; the tallest picture any game draws stands in for it.
+    await page.evaluate(async () => {
+      const canvas = Object.assign(document.createElement("canvas"), { width: 720, height: 768 });
+      canvas.getContext("2d").fillRect(0, 0, 720, 768);
+      const video = document.getElementById("game-view-video");
+      video.srcObject = canvas.captureStream();
+      document.getElementById("game-view").hidden = false;
+      document.getElementById("game-view-note").hidden = true;
+      document.getElementById("controller-panel").dataset.picture = "on";
+      for (const id of ["controller-sound", "controller-picture"]) document.getElementById(id).hidden = false;
+      if (video.videoWidth === 0) await new Promise((resolve) => video.addEventListener("resize", resolve, { once: true }));
+    });
+    await checkLiveSizes(page, layout);
     assert.deepEqual(errors, [], `${layout}: no page or console errors`);
     console.log(`party-room-check: OK ${layout} pad at ${PAD_WIDTHS.join(", ")} px`);
   } finally {

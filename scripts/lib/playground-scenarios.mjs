@@ -7,7 +7,6 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { crc32, deflateRawSync } from "node:zlib";
 import { AxeBuilder } from "@axe-core/playwright";
-import { paceFramesToGpu } from "./webgpu-browser.mjs";
 
 export const BOOT_TIMEOUT_MS = 180_000;
 export const ANSWER_TIMEOUT_MS = 30_000;
@@ -20,7 +19,6 @@ export const LARGE_ASSET_PATH = "assets/sprites/large-source.bin";
 /** A context whose pages never meet the first-achievement profile dialog. */
 export async function freshContext(browser) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
-  await context.addInitScript(paceFramesToGpu);
   await context.addInitScript(() => {
     try {
       localStorage.setItem("beinsiculous.achievements.profile-prompt", "dismissed");
@@ -233,7 +231,7 @@ export async function seedLargeSource(page, sizeBytes) {
         const digest = await crypto.subtle.digest("SHA-256", typed);
         hex = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
       }
-      // The built v9 bundle's serde_wasm_bindgen Vec<u8> deserializer expects a JS Array.
+      // The built bundle's serde_wasm_bindgen Vec<u8> deserializer expects a JS Array.
       const bytes = new Array(sizeBytes);
       for (let index = 0; index < sizeBytes; index += 1) bytes[index] = index & 0xff;
       const database = await new Promise((done, fail) => {

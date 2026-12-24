@@ -9,7 +9,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   <div id="join-root" class="join-page">
     <h1>Join a party room</h1>
     <p class="join-intro">
-      Enter the code shown on the host’s screen, or scan their QR code. Your phone or keyboard becomes a controller — no account, no downloads, and no WebGPU needed.
+      Enter the code shown on the host’s screen, or scan their QR code. You see the host’s game live, and your phone or keyboard is the controller — no account, no downloads, and no WebGPU needed.
     </p>
 
     <p id="join-status" class="join-status" role="status"></p>
@@ -55,11 +55,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <span id="controller-transport" class="seat-transport">Connecting…</span>
       </div>
 
-      <div class="controller-toolbar" role="group" aria-label="Controller options">
-        <button type="button" id="controller-menu" class="toolbar-btn" aria-pressed="false">Menu / Pause</button>
-        <button type="button" id="controller-haptics" class="toolbar-btn" aria-pressed="true" hidden>Haptics: On</button>
-        <button type="button" id="controller-leave" class="toolbar-btn toolbar-btn-leave">Leave room</button>
+      <div id="game-view" class="game-view" hidden>
+        <video
+          id="game-view-video"
+          aria-label="Live view of the host’s game"
+          autoplay
+          muted
+          playsinline
+          disablepictureinpicture
+        ></video>
       </div>
+      <p id="game-view-note" class="join-hint" role="status" hidden></p>
 
       <div
         id="controller-pad"
@@ -68,6 +74,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         aria-label="Game controller"
         tabindex="0"
       ></div>
+
+      <div class="controller-toolbar" role="group" aria-label="Controller options">
+        <button type="button" id="controller-menu" class="toolbar-btn" aria-pressed="false">Menu / Pause</button>
+        <button type="button" id="controller-sound" class="toolbar-btn" aria-pressed="false" hidden>Sound: Off</button>
+        <button type="button" id="controller-picture" class="toolbar-btn" aria-pressed="true" hidden>Picture: On</button>
+        <button type="button" id="controller-haptics" class="toolbar-btn" aria-pressed="true" hidden>Haptics: On</button>
+        <button type="button" id="controller-leave" class="toolbar-btn toolbar-btn-leave">Leave room</button>
+      </div>
 
       <p id="controller-keyboard-hint" class="join-hint"></p>
     </section>
@@ -296,6 +310,37 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     margin-left: auto;
   }
 
+  .game-view {
+    min-width: 0;
+    scroll-margin-top: var(--view-margin);
+  }
+
+  .game-view video {
+    display: block;
+    width: 100%;
+    object-fit: contain;
+  }
+
+  .join-page:has(.controller-panel[data-picture='on']) {
+    --view-margin: 0.5rem;
+    max-width: 75rem;
+  }
+
+  /* The site header scrolls away with the page while a game is live, or it would cover the picture. */
+  :global(body:has(.controller-panel[data-picture='on']) > header) {
+    position: relative;
+  }
+
+  /* Once there is a game to look at, the way in only pushes it down the page. */
+  .join-page:has(.controller-panel[data-picture='on']) > .join-intro {
+    display: none;
+  }
+
+  .join-page:has(.controller-panel[data-picture='on']) > h1 {
+    margin: 0 0 0.25rem;
+    font-size: 1.1rem;
+  }
+
   .controller-pad {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
@@ -334,20 +379,28 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       '. down .';
   }
 
-  .controller-pad :global(.pad-directions-dpad .pad-dir-move-up) {
+  .controller-pad :global(.pad-directions-dpad .pad-dir-up) {
     grid-area: up;
   }
 
-  .controller-pad :global(.pad-directions-dpad .pad-dir-move-left) {
+  .controller-pad :global(.pad-directions-dpad .pad-dir-left) {
     grid-area: left;
   }
 
-  .controller-pad :global(.pad-directions-dpad .pad-dir-move-right) {
+  .controller-pad :global(.pad-directions-dpad .pad-dir-right) {
     grid-area: right;
   }
 
-  .controller-pad :global(.pad-directions-dpad .pad-dir-move-down) {
+  .controller-pad :global(.pad-directions-dpad .pad-dir-down) {
     grid-area: down;
+  }
+
+  /* Movement and aim side by side, each round its name, with the action across the foot. Six
+     buttons across leave room for an arrow and no word; a screen reader still hears the word. */
+  .controller-pad :global(.pad-heading) {
+    grid-area: name;
+    place-self: center;
+    font-size: 0.8rem;
   }
 
   .controller-pad :global(.pad-actions-buttons-4) {
@@ -392,6 +445,86 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     line-height: 1;
   }
 
+  /* Thumbs have to reach the pad while eyes are on the picture, so the two share one screen:
+     a compact pad under the picture on an upright screen, and beside it on a wide one. */
+  @media (min-width: 20rem) {
+    .controller-panel[data-picture='on'] .controller-pad {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+      padding: 0.6rem;
+    }
+
+    /* Three buttons across need the wider half, and a pad with no directions needs all of it. */
+    .controller-panel[data-picture='on'] :global(.controller-pad:has(.pad-directions-dpad)) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+
+    .controller-panel[data-picture='on'] .controller-pad :global(.pad-directions-dpad) {
+      gap: 0.4rem;
+    }
+
+    .controller-panel[data-picture='on'] .controller-pad :global(.pad-actions-buttons-4) {
+      grid-column: 1 / -1;
+    }
+
+    .controller-panel[data-picture='on'] .controller-pad :global(.pad-button) {
+      min-height: 3.25rem;
+      padding: 0.35rem 0.15rem;
+    }
+  }
+
+  @media (min-width: 20rem) and (max-width: 23rem) {
+    .controller-panel[data-picture='on'] .controller-pad :global(.pad-button) {
+      font-size: 0.8rem;
+    }
+  }
+
+  @media (orientation: portrait) and (min-width: 20rem) {
+    /* 16.5rem holds a compact pad of three rows of buttons, with room for a larger font. */
+    .game-view video {
+      max-height: calc(100dvh - 2 * var(--view-margin) - var(--pad-room, 16.5rem) - 0.9rem);
+    }
+
+    :global(.controller-panel:has([data-layout='move-aim-action'])) {
+      --pad-room: 18.5rem;
+    }
+  }
+
+  @media (orientation: landscape) and (min-width: 30rem) {
+    .controller-panel[data-picture='on'] {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      align-items: start;
+    }
+
+    .controller-panel[data-picture='on'] > :not(.game-view, .controller-pad, .controller-toolbar) {
+      grid-column: 1 / -1;
+    }
+
+    /* The picture runs down the left, with the pad and then the toolbar beside it. */
+    .controller-panel[data-picture='on'] > .game-view {
+      grid-row: 2 / span 2;
+    }
+
+    .controller-panel[data-picture='on'] > .controller-pad,
+    .controller-panel[data-picture='on'] > .controller-toolbar {
+      grid-column: 2;
+    }
+
+    .controller-panel[data-picture='on'] {
+      grid-template-rows: auto auto 1fr;
+      row-gap: 0.6rem;
+    }
+
+    .controller-panel[data-picture='on'] .toolbar-btn {
+      padding-inline: 0.35rem;
+    }
+
+    .game-view video {
+      max-height: calc(100dvh - 2 * var(--view-margin));
+    }
+  }
+
   @media (max-width: 24rem) {
     .join-card,
     .controller-pad {
@@ -403,10 +536,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       grid-template-areas: none;
     }
 
-    .controller-pad :global(.pad-directions-dpad .pad-dir-move-up),
-    .controller-pad :global(.pad-directions-dpad .pad-dir-move-left),
-    .controller-pad :global(.pad-directions-dpad .pad-dir-move-right),
-    .controller-pad :global(.pad-directions-dpad .pad-dir-move-down) {
+    .controller-pad :global(.pad-directions-dpad .pad-dir-up),
+    .controller-pad :global(.pad-directions-dpad .pad-dir-left),
+    .controller-pad :global(.pad-directions-dpad .pad-dir-right),
+    .controller-pad :global(.pad-directions-dpad .pad-dir-down) {
       grid-area: auto;
     }
   }
@@ -417,5 +550,44 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     .controller-pad :global(.pad-directions-dpad) {
       grid-template-columns: minmax(0, 1fr);
     }
+  }
+
+  /* Last and named through the panel, so it outweighs every rule above at every width. */
+  .controller-panel .controller-pad:global([data-layout='move-aim-action'][data-layout]) {
+    /* One above the other once two no longer fit, on a narrow screen or at a larger text size. */
+    grid-template-columns: repeat(auto-fit, minmax(min(7.5rem, 100%), 1fr));
+    gap: 0.6rem;
+  }
+
+  .controller-panel .controller-pad:global([data-layout='move-aim-action']) :global(.pad-directions-dpad) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      '. up .'
+      'left name right'
+      '. down .';
+    gap: 0.35rem;
+  }
+
+  .controller-panel .controller-pad:global([data-layout='move-aim-action']) :global(.pad-dir-up) { grid-area: up; }
+  .controller-panel .controller-pad:global([data-layout='move-aim-action']) :global(.pad-dir-left) { grid-area: left; }
+  .controller-panel .controller-pad:global([data-layout='move-aim-action']) :global(.pad-dir-right) { grid-area: right; }
+  .controller-panel .controller-pad:global([data-layout='move-aim-action']) :global(.pad-dir-down) { grid-area: down; }
+
+  .controller-panel .controller-pad:global([data-layout='move-aim-action']) :global(.pad-directions .pad-button) {
+    min-height: 2.75rem;
+    padding: 0.2rem;
+  }
+
+  .controller-panel .controller-pad:global([data-layout='move-aim-action']) :global(.pad-label) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .controller-panel .controller-pad:global([data-layout='move-aim-action']) :global(.pad-actions) {
+    grid-column: 1 / -1;
   }
 </style>

@@ -1,0 +1,20 @@
+[
+  {
+    "target": "pong-classic",
+    "source": "pong",
+    "title": "Pong Classic",
+    "fresh": "tong",
+    "entry_scene": "assets/scenes/pong.scene.ron",
+    "files": [
+      "assets/scenes/pong.scene.ron",
+      "assets/scripts/ball.rhai",
+      "assets/scripts/goal.rhai",
+      "assets/scripts/paddle.rhai",
+      "assets/scripts/scoreboard.rhai",
+      "assets/sprites/ball_8px.png",
+      "assets/sprites/ball_8px.sheet.ron",
+      "assets/sprites/paddle_16px.png",
+      "assets/sprites/paddle_16px.sheet.ron"
+    ]
+  }
+]

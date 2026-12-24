@@ -165,7 +165,7 @@ class ProfileNamesTests(unittest.TestCase):
 
     def test_every_word_is_a_valid_id_fragment(self):
         tables = self.tables()
-        self.assertEqual([len(tables["ADJECTIVES"]), len(tables["NOUNS"]), len(tables["TITLES"])], [30, 28, 30])
+        self.assertEqual([len(tables["ADJECTIVES"]), len(tables["NOUNS"]), len(tables["TITLES"])], [30, 30, 30])
         for table_name, words in tables.items():
             self.assertEqual(len(set(words)), len(words), f"{table_name} has a duplicate")
             for word in words:
@@ -184,7 +184,7 @@ class ProfileNamesTests(unittest.TestCase):
         """
         result = run_node(script, {})
         self.assertEqual(result["lowest"], "humorous-library-poet", "random() -> 0 takes the first of each table")
-        self.assertEqual(result["highest"], "super-obligation-employee", "random() just under 1 takes the last")
+        self.assertEqual(result["highest"], "super-stage-visionary", "random() just under 1 takes the last")
         for name in result["names"]:
             self.assertRegex(name, self.WEIGHTS_ID_PATTERN, name)
 

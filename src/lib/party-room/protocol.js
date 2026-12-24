@@ -29,7 +29,12 @@ export const REMOTE_ACTION = Object.freeze({
   MENU: 1 << 8,
   CANCEL: 1 << 9,
   SELECT: 1 << 10,
-  KNOWN_MASK: (1 << 11) - 1,
+  // The engine's REMOTE_ACTION_CUSTOM: a game's own four directions beside movement.
+  AIM_LEFT: 1 << 11,
+  AIM_RIGHT: 1 << 12,
+  AIM_DOWN: 1 << 13,
+  AIM_UP: 1 << 14,
+  KNOWN_MASK: (1 << 15) - 1,
 });
 
 export const DEFAULT_REMOTE_INPUT_TIMEOUT_MS = 500;
@@ -245,6 +250,25 @@ export function createRelayEnvelope({ targetPeerId, targetSeat, payload, fromPee
   if (fromPeerId !== undefined) envelope.fromPeerId = fromPeerId;
   if (fromSeat !== undefined) envelope.fromSeat = fromSeat;
   return envelope;
+}
+
+/** TURN servers for the connection to one peer, with the pass that only its two ends may hold. */
+export function createIceServersEnvelope(peerId, iceServers) {
+  return {
+    v: ROOM_PROTOCOL_VERSION,
+    t: 'ice-servers',
+    peerId,
+    iceServers,
+  };
+}
+
+function isTurnServer(server) {
+  return isPlainObject(server)
+    && typeof server.username === 'string'
+    && typeof server.credential === 'string'
+    && Array.isArray(server.urls)
+    && server.urls.length > 0
+    && server.urls.every((url) => typeof url === 'string' && /^turns?:/.test(url));
 }
 
 export function createErrorEnvelope(code, message) {
@@ -533,6 +557,21 @@ export function validateEnvelopeObject(raw) {
           controller: sanitizeControllerDescriptor(raw.controller),
           seats,
         },
+      };
+    }
+
+    case 'ice-servers': {
+      if (typeof raw.peerId !== 'string' || !PEER_ID_PATTERN.test(raw.peerId)) {
+        return { ok: false, error: 'ICE servers require a valid peerId.' };
+      }
+      if (!Array.isArray(raw.iceServers) || !raw.iceServers.every(isTurnServer)) {
+        return { ok: false, error: 'ICE servers must be TURN entries with a username and credential.' };
+      }
+      return {
+        ok: true,
+        message: createIceServersEnvelope(raw.peerId, raw.iceServers.map(
+          ({ urls, username, credential }) => ({ urls, username, credential })
+        )),
       };
     }
 
