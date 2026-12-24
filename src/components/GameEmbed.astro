@@ -181,7 +181,9 @@ const {
   // page holding one cannot boot a second; a boot that never reached it can retry.
   type RemoteInputBridge = {
     set_remote_player_input?: (seat: number, actionMask: number, moveX: number, moveY: number) => void;
+    set_room_guests?: (first: boolean, second: boolean) => void;
     clear_remote_player?: (seat: number) => void;
+    set_room_picture_listener?: (listener?: (enabled: boolean) => void) => void;
   };
   let booting = false;
   let initResolved = false;

@@ -6,13 +6,14 @@
 const PICTURE_WAIT_MILLISECONDS = 6000;
 const STILL_CHECK_MILLISECONDS = 2000;
 const RELAY_NOTE = 'Your network only lets the controller through, so there is no live picture here. Watch the host’s screen instead.';
+const PRIVATE_NOTE = 'Picture paused. The host may be using Players or another tab. The picture returns automatically.';
 const WAITING_NOTE = 'No live picture from the host yet. It appears here once their game is running and their browser can send it. Until then, watch the host’s screen.';
 const BLOCKED_NOTE = 'Your browser is holding the picture back. Press any control to start it.';
 const STILL_NOTE = 'The picture has stopped. The game pauses while the host’s tab is hidden, so ask the host to bring it to the front.';
 
 /**
  * Wires the view inside `root`. `focusFallback` takes focus when a focused button goes away.
- * Returns { setStream, setTransport, reset }.
+ * Returns { setStream, setTransport, setPictureHeld, reset }.
  */
 export function mountGameView(root, {
   announce = () => {},
@@ -30,11 +31,15 @@ export function mountGameView(root, {
   const soundButton = root.querySelector('#controller-sound');
   const pictureButton = root.querySelector('#controller-picture');
   if (!panel || !frame || !video || !soundButton || !pictureButton) {
-    return { setStream() {}, setTransport() {}, reset() {} };
+    return { setStream() {}, setTransport() {}, setPictureHeld() {}, reset() {} };
   }
 
   let stream = null;
   let live = false;
+  let audioReady = false;
+  let pictureHeld = false;
+  let waitingForFrame = false;
+  let transport = null;
   let pictureOn = true;
   let soundOn = false;
   let waitTimerId = null;
@@ -46,20 +51,26 @@ export function mountGameView(root, {
     const pictureShown = live && pictureOn;
     frame.hidden = !pictureShown;
     panel.dataset.picture = pictureShown ? 'on' : 'off';
-    soundButton.hidden = !live;
+    soundButton.hidden = !live && !audioReady;
     pictureButton.hidden = !live;
     soundButton.setAttribute('aria-pressed', String(soundOn));
     soundButton.textContent = `Sound: ${soundOn ? 'On' : 'Off'}`;
     pictureButton.setAttribute('aria-pressed', String(pictureOn));
     pictureButton.textContent = `Picture: ${pictureOn ? 'On' : 'Off'}`;
+    // A held track can freeze the last decoded frame. Keep the controller
+    // in place and let the audio continue while the image is covered.
+    video.style.opacity = pictureHeld || waitingForFrame ? '0' : '';
     video.muted = !soundOn;
-    if (!live && (focused === soundButton || focused === pictureButton)) focusFallback?.focus();
+    if ((soundButton.hidden && focused === soundButton) || (pictureButton.hidden && focused === pictureButton)) {
+      focusFallback?.focus();
+    }
   }
 
   function showNote(text) {
     if (waitTimerId !== null) clearTimer(waitTimerId);
     waitTimerId = null;
     if (!note) return;
+    if (pictureHeld && transport !== 'relay' && text !== BLOCKED_NOTE) text = PRIVATE_NOTE;
     note.textContent = text;
     note.hidden = !text;
   }
@@ -71,22 +82,30 @@ export function mountGameView(root, {
 
   /** A phone saving power, or a browser told to, refuses even a silent video until a key or touch. */
   async function play() {
+    const source = stream;
     try {
       await video.play();
+      if (source !== stream) return;
       if (note?.textContent === BLOCKED_NOTE) showNote('');
     } catch (error) {
-      if (live && error?.name === 'NotAllowedError') showNote(BLOCKED_NOTE);
+      if (source === stream && (live || audioReady) && error?.name === 'NotAllowedError') showNote(BLOCKED_NOTE);
     }
   }
 
   function playIfHeldBack() {
-    if (live && video.paused) void play();
+    if ((live || audioReady) && video.paused) void play();
   }
 
   /** The game draws all the time it runs, so a picture with no new frames is a game that stopped. */
   function watchFrames() {
     if (stillTimerId !== null || typeof video.requestVideoFrameCallback !== 'function') return;
+    const watched = stream;
     const countFrame = () => {
+      if (watched !== stream) return;
+      if (waitingForFrame && !pictureHeld) {
+        waitingForFrame = false;
+        render();
+      }
       framesSinceCheck += 1;
       if (note?.textContent === STILL_NOTE) showNote('');
       if (stillTimerId !== null) video.requestVideoFrameCallback(countFrame);
@@ -94,7 +113,7 @@ export function mountGameView(root, {
     let watching = false;
     stillTimerId = setRepeat(() => {
       // An unwatched page or a hidden picture gets no frames either, and that says nothing.
-      const watchable = pictureOn && !video.paused && !documentTarget?.hidden;
+      const watchable = !pictureHeld && pictureOn && !video.paused && !documentTarget?.hidden;
       if (watchable && watching && framesSinceCheck === 0 && !note?.textContent) showNote(STILL_NOTE);
       watching = watchable;
       framesSinceCheck = 0;
@@ -115,18 +134,33 @@ export function mountGameView(root, {
     void play();
     watchFrames();
     frame.scrollIntoView?.({ block: 'start' });
-    announce('Live picture connected. Sound is off until you turn it on.');
+    if (!pictureHeld) {
+      announce(soundOn ? 'Live picture connected.' : 'Live picture connected. Sound is off until you turn it on.');
+    }
   }
 
   function setStream(nextStream) {
     if (nextStream === stream) return;
     stream = nextStream;
+    waitingForFrame = false;
     if (live) showNote('');
     live = false;
+    audioReady = false;
     stopWatchingFrames();
     soundOn = false;
     video.srcObject = stream;
     render();
+    // The host can send sound before the first public image arrives.
+    const audio = stream?.getAudioTracks()[0];
+    if (audio) {
+      const ready = () => {
+        if (stream !== nextStream) return;
+        audioReady = true;
+        render();
+      };
+      if (audio.muted) audio.addEventListener('unmute', ready, { once: true });
+      else ready();
+    }
     const track = stream?.getVideoTracks()[0];
     if (!track) return;
     // A track is muted until its first packet: the host's game may still be loading.
@@ -134,9 +168,25 @@ export function mountGameView(root, {
     else goLive(nextStream);
   }
 
+  function setPictureHeld(held) {
+    if (pictureHeld === held || transport === 'relay') return;
+    pictureHeld = held;
+    waitingForFrame = !held && live && stillTimerId !== null;
+    framesSinceCheck = 0;
+    setTransport(transport);
+    if (!held) playIfHeldBack();
+  }
+
   function setTransport(mode) {
-    showNote(mode === 'relay' ? RELAY_NOTE : '');
-    if (mode === 'webrtc' && !live) waitTimerId = setTimer(() => showNote(WAITING_NOTE), PICTURE_WAIT_MILLISECONDS);
+    transport = mode;
+    if (mode === 'relay') {
+      pictureHeld = false;
+      waitingForFrame = false;
+    }
+    render();
+    const blocked = video.paused && (live || audioReady) && note?.textContent === BLOCKED_NOTE;
+    showNote(mode === 'relay' ? RELAY_NOTE : blocked ? BLOCKED_NOTE : '');
+    if (mode === 'webrtc' && !live && !pictureHeld && !blocked) waitTimerId = setTimer(() => showNote(WAITING_NOTE), PICTURE_WAIT_MILLISECONDS);
   }
 
   soundButton.addEventListener('click', (event) => {
@@ -159,7 +209,9 @@ export function mountGameView(root, {
   return {
     setStream,
     setTransport,
+    setPictureHeld,
     reset() {
+      pictureHeld = false;
       pictureOn = true;
       setStream(null);
       setTransport(null);

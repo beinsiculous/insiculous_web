@@ -41,6 +41,55 @@ function fakeCanvas(width = 800, height = 600) {
   return { width, height, track, captureStream: () => new FakeStream([track]) };
 }
 
+test('a local Players menu hides the picture from current and late guests until the next public frame', async () => {
+  const canvas = fakeCanvas();
+  let listener;
+  const broadcast = createGameBroadcast({
+    findCanvas: () => canvas,
+    getPictureListener: () => callback => {
+      if (callback) assert.equal(canvas.track.enabled, false, 'the last frame may contain a nickname');
+      else assert.equal(canvas.track.stopped, true, 'stop sharing before restoring local names');
+      listener = callback;
+    },
+    tapSound: () => () => {},
+    MediaStreamCtor: FakeStream,
+  });
+  const early = fakeConnection();
+  broadcast.addGuest(early);
+  broadcast.start();
+  await settle();
+  assert.equal(early.senders.video.track.enabled, false);
+  listener(true);
+  assert.equal(early.senders.video.track.enabled, true);
+  listener(false);
+  const late = fakeConnection();
+  broadcast.addGuest(late);
+  await settle();
+  assert.equal(early.senders.video.track.enabled, false);
+  assert.equal(late.senders.video.track.enabled, false);
+  listener(true);
+  assert.equal(late.senders.video.track.enabled, true);
+  broadcast.stop();
+  assert.equal(listener, undefined);
+});
+
+test('a refused picture listener leaves guests without video', async () => {
+  const canvas = fakeCanvas();
+  const broadcast = createGameBroadcast({
+    findCanvas: () => canvas,
+    getPictureListener: () => () => { throw new Error('unavailable'); },
+    tapSound: () => () => {},
+    MediaStreamCtor: FakeStream,
+  });
+  const guest = fakeConnection();
+  broadcast.addGuest(guest);
+  broadcast.start();
+  await settle();
+  assert.equal(canvas.track.stopped, true);
+  assert.equal(guest.senders.video.track, null);
+  broadcast.stop();
+});
+
 test('a guest who joins before the game has booted gets the picture and sound once they exist', async () => {
   let canvas = null;
   let playSound = null;
@@ -150,7 +199,7 @@ test('the sound tap copies only what reaches the speakers, and lets go afterward
 
 function mountFakeView() {
   const element = (tag) => Object.assign(new EventTarget(), {
-    tag, hidden: true, dataset: {}, attributes: {}, textContent: '', scrolled: 0,
+    tag, hidden: true, style: {}, dataset: {}, attributes: {}, textContent: '', scrolled: 0,
     setAttribute(name, value) { this.attributes[name] = value; },
     scrollIntoView() { this.scrolled += 1; },
     focus() { page.activeElement = this; },
@@ -302,4 +351,188 @@ test('a peer connection that refuses media still opens as a controller link, and
   channel.fallbackToRelay();
   assert.deepEqual(streams, [stream, null]);
   assert.deepEqual(modes, ['relay']);
+});
+
+test('a partial registration is retired before a bounded retry with a fresh track', async () => {
+  const timers = [];
+  const tracks = [];
+  const registrations = [];
+  const failures = [];
+  let reject = true;
+  const broadcast = createGameBroadcast({
+    findCanvas() {
+      const canvas = fakeCanvas();
+      tracks.push(canvas.track);
+      return canvas;
+    },
+    getPictureListener: () => listener => {
+      registrations.push(listener);
+      if (reject && listener) throw new Error('unavailable');
+    },
+    setTimer: run => timers.push(run),
+    clearTimer: () => {},
+    onPictureError: text => failures.push(text),
+    MediaStreamCtor: FakeStream,
+    tapSound: () => () => {},
+  });
+  const guest = fakeConnection();
+  broadcast.addGuest(guest);
+  broadcast.start();
+  assert.equal(tracks[0].stopped, true);
+  assert.equal(registrations.at(-1), undefined);
+  assert.equal(guest.senders.video.track, null);
+  reject = false;
+  timers.shift()();
+  await settle();
+  assert.equal(guest.senders.video.track, tracks[1]);
+  assert.equal(tracks[1].enabled, false);
+  registrations[0](true);
+  assert.equal(tracks[0].enabled, false);
+  registrations.at(-1)(true);
+  assert.equal(tracks[1].enabled, true);
+  assert.deepEqual(failures, []);
+  broadcast.stop();
+});
+
+test('a failed bridge lookup never shares a frame and reports a permanent failure', () => {
+  const timers = [];
+  const errors = [];
+  const tracks = [];
+  const broadcast = createGameBroadcast({
+    findCanvas() {
+      const canvas = fakeCanvas();
+      tracks.push(canvas.track);
+      return canvas;
+    },
+    getPictureListener() { throw new Error('stale bridge'); },
+    onPictureError: message => errors.push(message),
+    setTimer: run => timers.push(run),
+    clearTimer: () => {},
+    MediaStreamCtor: FakeStream,
+    tapSound: () => () => {},
+  });
+  const guest = fakeConnection();
+  broadcast.addGuest(guest);
+  broadcast.start();
+  timers.shift()();
+  timers.shift()();
+  assert.deepEqual(timers, []);
+  assert.equal(tracks.length, 3);
+  assert.ok(tracks.every(track => track.stopped));
+  assert.equal(guest.senders.video.track, null);
+  assert.match(errors[0], /picture is off/);
+  broadcast.stop();
+});
+
+test('a broken listener cannot leave the host track live or prevent sound cleanup', () => {
+  let detached = 0;
+  let toggle;
+  const held = [];
+  const errors = [];
+  const canvas = fakeCanvas();
+  const broadcast = createGameBroadcast({
+    findCanvas: () => canvas,
+    getPictureListener: () => listener => {
+      if (!listener) throw new Error('unregister failed');
+      toggle = listener;
+      toggle(false);
+    },
+    tapSound: () => () => { detached += 1; },
+    MediaStreamCtor: FakeStream,
+    onPictureHeld: value => held.push(value),
+    onPictureError: text => errors.push(text),
+  });
+  broadcast.start();
+  toggle(true);
+  assert.deepEqual(held, [true, false]);
+  Object.defineProperty(canvas.track, 'enabled', { set() { throw new Error('setter failed'); } });
+  toggle(false);
+  assert.equal(canvas.track.stopped, true);
+  broadcast.stop();
+  broadcast.stop();
+  assert.equal(detached, 1);
+  assert.equal(errors.length, 2);
+});
+
+test('sound works on a private screen before video and remains available through a long hold', () => {
+  const { view, video, elements, repeats, timers, click, page } = mountFakeView();
+  const note = elements['game-view-note'];
+  const sound = fakeTrack('audio', true);
+  const picture = fakeTrack('video', true);
+  view.setTransport('webrtc');
+  view.setPictureHeld(true);
+  view.setStream(new FakeStream([picture, sound]));
+  sound.dispatchEvent(new Event('unmute'));
+  assert.equal(elements['controller-sound'].hidden, false);
+  click('controller-sound', 0);
+  assert.equal(video.muted, false);
+  for (const expire of timers) expire();
+  assert.match(note.textContent, /Players/);
+  video.requestVideoFrameCallback = () => {};
+  picture.dispatchEvent(new Event('unmute'));
+  repeats[0]();
+  repeats[0]();
+  assert.match(note.textContent, /Players/);
+  assert.equal(video.muted, false);
+  assert.equal(page.activeElement, elements['controller-sound']);
+  view.setPictureHeld(false);
+  assert.equal(note.hidden, true);
+  view.setPictureHeld(true);
+  view.setTransport('relay');
+  assert.match(note.textContent, /network/);
+  view.reset();
+  assert.equal(note.hidden, true);
+});
+
+test('a late sound packet from a departed room cannot reveal a stale control', () => {
+  const { view, elements } = mountFakeView();
+  const audio = fakeTrack('audio', true);
+  view.setStream(new FakeStream([audio]));
+  view.reset();
+  audio.dispatchEvent(new Event('unmute'));
+  assert.equal(elements['controller-sound'].hidden, true);
+});
+
+test('a hold covers frozen pixels without stopping sound and waits for a new frame', () => {
+  const { view, elements, video, click } = mountFakeView();
+  let nextFrame;
+  video.requestVideoFrameCallback = (callback) => { nextFrame = callback; };
+  view.setTransport('webrtc');
+  view.setStream(new FakeStream([fakeTrack('video'), fakeTrack('audio')]));
+  click('controller-sound');
+  view.setPictureHeld(true);
+  nextFrame();
+  assert.equal(video.style.opacity, '0');
+  assert.equal(elements['game-view'].hidden, false);
+  assert.equal(video.muted, false);
+  view.setPictureHeld(false);
+  assert.equal(video.style.opacity, '0');
+  nextFrame();
+  assert.equal(video.style.opacity, '');
+  assert.equal(video.muted, false);
+  view.setPictureHeld(true);
+  view.reset();
+  assert.equal(video.style.opacity, '');
+  assert.equal(elements['game-view'].hidden, true);
+});
+
+test('a hold preserves the play prompt and a release retries blocked playback', async () => {
+  const { view, elements, video } = mountFakeView();
+  const note = elements['game-view-note'];
+  const { play } = video;
+  video.play = async () => { throw Object.assign(new Error('blocked'), { name: 'NotAllowedError' }); };
+  view.setTransport('webrtc');
+  view.setStream(new FakeStream([fakeTrack('video')]));
+  await settle();
+  view.setPictureHeld(true);
+  assert.match(note.textContent, /press any control/i);
+  view.setPictureHeld(false);
+  await settle();
+  assert.match(note.textContent, /press any control/i);
+  view.setPictureHeld(true);
+  video.play = play;
+  view.setPictureHeld(false);
+  await settle();
+  assert.equal(video.paused, false);
+  assert.equal(note.hidden, true);
 });

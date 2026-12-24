@@ -1,5 +1,5 @@
 // The host's side of the live view: the game's canvas and sound as WebRTC media, sent to every
-// guest on the peer connection the room already opens. The game itself knows nothing about it.
+// guest on the peer connection the room already opens. Games with local profiles grant permission for public frames.
 //
 // Both tracks are promised before they exist. A room can open while its game is still loading, and
 // the sound only shows itself once the game plays some; a sender with no track negotiates all the
@@ -12,6 +12,7 @@ const AUDIO_MAX_BITS_PER_SECOND = 96_000;
 /** A dense display doubles the canvas, and every guest's copy is encoded on the host's machine. */
 const LONGEST_SIDE_PIXELS = 1280;
 const CANVAS_RETRY_MILLISECONDS = 100;
+const PICTURE_ATTEMPTS = 3;
 
 /**
  * Hands `onTrack` a track of everything the page plays, once it plays something. The engine keeps
@@ -47,6 +48,9 @@ export function tapPageSound(onTrack, AudioNodeCtor = globalThis.AudioNode) {
 
 export function createGameBroadcast({
   findCanvas = () => null,
+  getPictureListener = () => null,
+  onPictureHeld = () => {},
+  onPictureError = () => {},
   tapSound = tapPageSound,
   MediaStreamCtor = globalThis.MediaStream,
   setTimer = (callback, delayMs) => setTimeout(callback, delayMs),
@@ -59,6 +63,8 @@ export function createGameBroadcast({
   let audioTrack = null;
   let videoScale = 1;
   let untapSound = null;
+  let clearPictureListener = null;
+  let pictureAttempts = 0;
   let canvasTimerId = null;
 
   async function setSenderTrack(sender, track, scale) {
@@ -110,27 +116,79 @@ export function createGameBroadcast({
     if (audioTrack) void setSenderTrack(guest.audio, audioTrack, 1);
   }
 
+  function releasePicture() {
+    const clear = clearPictureListener;
+    clearPictureListener = null;
+    try {
+      clear?.();
+    } catch {
+      onPictureError('The picture stopped. Reload the game if player names stay hidden.');
+    }
+  }
+
+  function protectPicture(track) {
+    try {
+      const watchPicture = getPictureListener();
+      if (!watchPicture) return true; // Older games have no profiles on screen.
+      track.enabled = false;
+      let active = true;
+      clearPictureListener = () => {
+        active = false;
+        watchPicture(undefined);
+      };
+      watchPicture(allowed => {
+        if (!active) return;
+        try {
+          track.enabled = allowed === true;
+        } catch {
+          active = false;
+          track.stop();
+          onPictureError('Picture sharing stopped. End the room and try again.');
+          return;
+        }
+        onPictureHeld(!track.enabled);
+      });
+      if (active) return true;
+      releasePicture();
+    } catch {
+      // A setter may register the callback and then throw. Retire it before retrying.
+      track.stop();
+      releasePicture();
+      pictureAttempts += 1;
+      if (pictureAttempts < PICTURE_ATTEMPTS) {
+        canvasTimerId = setTimer(filmCanvas, CANVAS_RETRY_MILLISECONDS);
+      } else {
+        onPictureError('Guests can use their controllers, but the picture is off. End the room and try again.');
+      }
+    }
+    return false;
+  }
+
   function filmCanvas() {
     canvasTimerId = null;
+    if (!untapSound) return;
     const canvas = findCanvas();
     if (canvas && typeof canvas.captureStream !== 'function') return;
+    let track;
     try {
-      const [track] = canvas?.captureStream().getVideoTracks() ?? [];
+      [track] = canvas?.captureStream().getVideoTracks() ?? [];
       if (!track) throw new Error('nothing to film yet');
-      // Under 'motion' the encoder shrank the picture to 300 pixels wide as the connection warmed
-      // up and never grew it back. Pixel art and score text need every pixel.
-      if ('contentHint' in track) track.contentHint = 'detail';
-      videoScale = Math.max(1, canvas.width / LONGEST_SIDE_PIXELS, canvas.height / LONGEST_SIDE_PIXELS);
-      setVideoTrack(track);
     } catch {
-      // The game has not drawn yet, and Firefox throws on a canvas nothing has drawn on.
+      // Firefox throws on a canvas nothing has drawn on.
       canvasTimerId = setTimer(filmCanvas, CANVAS_RETRY_MILLISECONDS);
+      return;
     }
+    if (!protectPicture(track)) return;
+    // Under 'motion' the encoder shrank the picture as the connection warmed up.
+    if ('contentHint' in track) track.contentHint = 'detail';
+    videoScale = Math.max(1, canvas.width / LONGEST_SIDE_PIXELS, canvas.height / LONGEST_SIDE_PIXELS);
+    setVideoTrack(track);
   }
 
   /** Start sending, as soon as `findCanvas` has the canvas the game draws on. */
   function start() {
     if (!stream || untapSound) return;
+    pictureAttempts = 0;
     untapSound = tapSound(setAudioTrack);
     filmCanvas();
   }
@@ -138,12 +196,16 @@ export function createGameBroadcast({
   function stop() {
     if (canvasTimerId !== null) clearTimer(canvasTimerId);
     canvasTimerId = null;
-    untapSound?.();
-    untapSound = null;
     videoTrack?.stop();
     videoTrack = null;
-    audioTrack = null;
-    guests.clear();
+    try {
+      releasePicture();
+    } finally {
+      untapSound?.();
+      untapSound = null;
+      audioTrack = null;
+      guests.clear();
+    }
   }
 
   return { addGuest, start, stop };

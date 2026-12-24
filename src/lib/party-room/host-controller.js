@@ -6,7 +6,7 @@
 import { defaultSeatIdentity, transportModeLabel } from './controller-layouts.js';
 import { createGameBroadcast } from './game-broadcast.js';
 import { createHostRoomSession } from './host-session.js';
-import { ROOM_CUE_EVENT } from './protocol.js';
+import { ROOM_CUE_EVENT, ROOM_PROTOCOL_VERSION } from './protocol.js';
 import { renderQrSvg } from './qr-svg.js';
 
 export function buildInviteUrl(origin, roomCode) {
@@ -68,6 +68,12 @@ export function mountHostPartyRoom(root, options = {}) {
 
   function announceStatus(text) {
     if (statusLine) statusLine.textContent = text;
+  }
+
+  let pictureError = '';
+  function clearPictureError() {
+    if (pictureError && errorLine?.textContent === pictureError) showError('');
+    pictureError = '';
   }
 
   function showError(text) {
@@ -165,10 +171,32 @@ export function mountHostPartyRoom(root, options = {}) {
     eventTarget?.removeEventListener?.(ROOM_CUE_EVENT, handleRoomCue);
   }
 
+  // A controller only sends heartbeats while a button is held. Profiles
+  // follow the assigned seats even during stretches of silence.
+  function publishSeats(seats = [], teardown = false) {
+    try {
+      resolveBridge()?.set_room_guests?.(
+        seats.some((entry) => entry.seat === 0),
+        seats.some((entry) => entry.seat === 1),
+      );
+      return true;
+    } catch {
+      // An unusable game instance must not leave an active room or stop cleanup.
+      if (!teardown) {
+        session?.endRoom();
+        showError('The game could not reserve the guest seat. Reload before hosting again.');
+      }
+      return false;
+    }
+  }
+
   function resetToIdle(statusMessage, returnFocus = false) {
     detachCueListener();
-    broadcast?.stop();
+    const closing = broadcast;
     broadcast = null;
+    closing?.stop();
+    clearPictureError();
+    publishSeats([], true);
     session = null;
     currentInviteUrl = '';
     previousSeatIds = new Set();
@@ -186,9 +214,11 @@ export function mountHostPartyRoom(root, options = {}) {
   }
 
   function notifyGameBooted(bridge) {
+    if (bootedBridge && bootedBridge !== bridge) publishSeats([], true);
     bootedBridge = bridge ?? null;
     if (bridgeSupportsRemoteInput(bootedBridge)) {
       gameBootState = 'ready';
+      if (session && !publishSeats(session.getState()?.seats)) return;
       broadcast?.start();
       if (session && openAnnouncementSent) {
         announceStatus('Game ready — controller input connected.');
@@ -208,6 +238,7 @@ export function mountHostPartyRoom(root, options = {}) {
   }
 
   function notifyGameBootFailed() {
+    if (bootedBridge) publishSeats([], true);
     bootedBridge = null;
     gameBootState = 'failed';
     if (session) {
@@ -241,7 +272,41 @@ export function mountHostPartyRoom(root, options = {}) {
     openAnnouncementSent = false;
     announceStatus('Creating party room…');
 
-    const activeBroadcast = createBroadcast({ findCanvas });
+    // Disabled tracks may still deliver black frames. Tell direct guests why
+    // the picture is held without sending anything about a profile.
+    let pictureHeld = false;
+    // A reliable relay delivery can arrive after a newer direct message.
+    let pictureRevision = 0;
+    function sharePictureState(seat) {
+      session?.sendToSeat(seat, {
+        v: ROOM_PROTOCOL_VERSION, t: 'private', seat, data: { pictureHeld, pictureRevision: ++pictureRevision },
+      }, { reliable: true });
+    }
+
+    const activeBroadcast = createBroadcast({
+      findCanvas,
+      getPictureListener() {
+        const bridge = resolveBridge();
+        if (bridge?.set_room_guests && !bridge.set_room_picture_listener) {
+          throw new Error('Missing picture permissions');
+        }
+        return bridge?.set_room_picture_listener;
+      },
+      onPictureError(text) {
+        if (broadcast !== activeBroadcast) return;
+        pictureError = text;
+        showError(text);
+      },
+      onPictureHeld(held) {
+        if (broadcast !== activeBroadcast) return;
+        clearPictureError();
+        if (pictureHeld === held) return;
+        pictureHeld = held;
+        for (const entry of session?.getState()?.seats ?? []) {
+          if (entry.transport === 'webrtc') sharePictureState(entry.seat);
+        }
+      },
+    });
     broadcast = activeBroadcast;
     if (gameBootState === 'ready') activeBroadcast.start();
 
@@ -256,6 +321,7 @@ export function mountHostPartyRoom(root, options = {}) {
         actions: config.actions,
       },
       onRoomState(state) {
+        if (broadcast !== activeBroadcast || !publishSeats(state.seats)) return;
         const nextSeatIds = new Set(state.seats.map((entry) => entry.peerId));
         if (openAnnouncementSent) {
           for (const entry of state.seats) {
@@ -270,21 +336,28 @@ export function mountHostPartyRoom(root, options = {}) {
         renderSeats(state);
       },
       onRemoteInput(seat, actionMask, moveX, moveY) {
+        if (broadcast !== activeBroadcast) return;
         const bridge = resolveBridge();
         if (bridgeSupportsRemoteInput(bridge)) {
           bridge.set_remote_player_input(seat, actionMask, moveX, moveY);
         }
       },
       onSeatCleared(seat) {
+        if (broadcast !== activeBroadcast) return;
         const bridge = resolveBridge();
         if (typeof bridge?.clear_remote_player === 'function') {
           bridge.clear_remote_player(seat);
         }
       },
+      onTransportChange(seat, mode) {
+        if (broadcast === activeBroadcast && mode === 'webrtc') sharePictureState(seat);
+      },
       onPeerConnection(peerConnection) {
+        if (broadcast !== activeBroadcast) return;
         activeBroadcast.addGuest(peerConnection);
       },
       onError(error) {
+        if (broadcast !== activeBroadcast) return;
         showError(error?.message || 'Party room error.');
       },
       onClosed(reason) {
@@ -299,7 +372,10 @@ export function mountHostPartyRoom(root, options = {}) {
     session = activeSession;
 
     try {
-      const initialState = await activeSession.open();
+      const opened = await activeSession.open();
+      if (session !== activeSession) return;
+      const initialState = activeSession.getState?.() ?? opened;
+      if (!publishSeats(initialState.seats)) return;
       currentInviteUrl = buildInviteUrl(origin, initialState.roomCode);
 
       if (codeValue) codeValue.textContent = initialState.roomCode;
@@ -340,9 +416,8 @@ export function mountHostPartyRoom(root, options = {}) {
         announceStatus(`Party room ${initialState.roomCode} open. ${seatSummary}`);
       }
     } catch (error) {
-      if (session === activeSession) {
-        session = null;
-      }
+      if (session !== activeSession) return;
+      session = null;
       activeSession.endRoom();
       resetToIdle('', false);
       showError(error?.message || 'Unable to start a party room right now.');

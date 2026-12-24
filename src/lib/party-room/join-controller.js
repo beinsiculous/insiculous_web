@@ -347,6 +347,7 @@ export function mountJoinController(root, options = {}) {
     showError('');
     announceStatus(`Joining room ${normalized}…`);
 
+    let latestPicture = 0;
     const activeSession = createSession({
       origin,
       onRoomState(state) {
@@ -371,6 +372,13 @@ export function mountJoinController(root, options = {}) {
             // Vibration can be blocked before a user gesture.
           }
         }
+      },
+      onPrivate(envelope) {
+        if (session !== activeSession || typeof envelope.data?.pictureHeld !== 'boolean') return;
+        const { pictureHeld, pictureRevision } = envelope.data;
+        if (!Number.isSafeInteger(pictureRevision) || pictureRevision <= latestPicture) return;
+        latestPicture = pictureRevision;
+        gameView.setPictureHeld(pictureHeld);
       },
       onStream(stream) {
         if (session !== activeSession) return;
