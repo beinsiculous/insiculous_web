@@ -36,8 +36,10 @@ their own device. **Nothing is uploaded, and there is no backend to upload to.**
   carry this stone (a Knight's keep carries only some of them); a tab is empty; or here are the
   rows. When the slab's `Operations` tab was empty, the Fix Knit page says the fourteen days are
   the default ones.
-- **Folk Knowledge is never drawn on a screen.** It holds what people have told the fort about
-  themselves. It travels in a keep for an assistant to read, and its page says so.
+- **Folk Knowledge shows three columns.** Its page lists everyone in the fort with the keep each
+  receives and their code. The rest of the tab is what people have told the fort about
+  themselves: it travels in a keep for an assistant to read and is never drawn, and the page
+  says so. A Knight's keep carries only the knight's own row, so that is all their page lists.
 - **Tables stack.** A tab is drawn as a table with explicit table roles. Below a tablet's width
   each row stacks into a list of header and value, and a tab with more than six columns is
   stacked at every width.

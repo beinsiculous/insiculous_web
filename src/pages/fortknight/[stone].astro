@@ -7,8 +7,9 @@
 //
 // The page says which of four things is true rather than drawing nothing: no keep is saved; the keep
 // saved here does not carry this stone (a Knight's keep carries four of the eight); a tab is empty;
-// or here are its rows. Folk Knowledge is the exception by ruling: it holds what people have told the
-// fort about themselves, and it travels in a keep for an assistant to read, never onto a screen.
+// or here are its rows. Folk Knowledge is the exception by ruling: its page shows who is in the fort,
+// the keep each receives and their code. Everything else people have told the fort about themselves
+// travels in a keep for an assistant to read, never onto a screen.
 import FaceLayout from "../../layouts/FaceLayout.astro";
 import { facePath, stonePath } from "../../lib/faces.js";
 import { SLAB_TABS, STONES } from "../../lib/slab/contract.js";
@@ -53,6 +54,9 @@ const keepPage = facePath("fortknight", "keep/");
     return `The ${tab} tab is empty. What an empty tab should default to is not decided yet.`;
   }
 
+  /** The only columns of a tab this page may show, for the one tab that is mostly kept off the screen. */
+  const COLUMNS_SHOWN = { "Friends&Family": ["Recipient", "Keep", "Code"] };
+
   function draw(keep) {
     prompt.hidden = true;
     const cut = keep.stones.find((entry) => entry.meta.stone === stone.key);
@@ -60,11 +64,9 @@ const keepPage = facePath("fortknight", "keep/");
       status.textContent = `This is ${describeKeep(keep)}, which does not carry the ${stone.name} stone.`;
       return;
     }
-    if (stone.key === "folk-knowledge") {
-      status.textContent = `${stone.name} is not shown on a screen. It travels in ${describeKeep(keep)} for an assistant to read.`;
-      return;
-    }
-    status.textContent = `From ${describeKeep(keep)}.`;
+    status.textContent = stone.key === "folk-knowledge"
+      ? `From ${describeKeep(keep)}. This page shows who is in the fort, the keep each receives and their code. The rest of ${stone.name} is not shown on a screen.`
+      : `From ${describeKeep(keep)}.`;
     for (const tab of stone.tabs) {
       const rows = cut.tabs[tab];
       if (rows === undefined) continue;
@@ -76,7 +78,7 @@ const keepPage = facePath("fortknight", "keep/");
         section.appendChild(element("p", "stone-note muted", "The slab’s Operations tab is empty, so these are the default fourteen days: they start on Sunday and carry no marks."));
       }
       if (rows.length === 0) section.appendChild(element("p", "stone-note", emptyTabNote(keep, tab)));
-      else section.appendChild(renderTabTable(tab, rows, { labelledBy: heading.id }));
+      else section.appendChild(renderTabTable(tab, rows, { labelledBy: heading.id, only: COLUMNS_SHOWN[tab] }));
       body.appendChild(section);
     }
   }

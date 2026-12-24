@@ -47,9 +47,10 @@ function cell(header, value) {
 }
 
 /** A tab's rows as a table named by `labelledBy`, the id of its heading. `omit` lists headers a page
- *  has already said another way, such as the day on a day's own page. */
-export function renderTabTable(tab, rows, { labelledBy, omit = [] } = {}) {
-  const headers = headersOfTab(tab).filter((header) => !omit.includes(header));
+ *  has already said another way, such as the day on a day's own page. `only` lists the headers a
+ *  page may show at all, in the order it shows them, for a tab most of which stays off the screen. */
+export function renderTabTable(tab, rows, { labelledBy, omit = [], only } = {}) {
+  const headers = (only ?? headersOfTab(tab)).filter((header) => !omit.includes(header));
   const table = element("table", "stone-table");
   table.setAttribute("role", "table");
   if (labelledBy) table.setAttribute("aria-labelledby", labelledBy);

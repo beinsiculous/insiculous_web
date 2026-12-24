@@ -180,5 +180,5 @@ A refusal is one plain sentence and changes nothing that was already saved.
   That file is what a Champion hands a knight, and what a person gives to an AI assistant. A knight
   loads it through the same file input the Champion uses for the slab.
 - **Shown.** The Overview, the day pages and the stone pages draw the keep saved on the active
-  profile. Folk Knowledge is never drawn on a screen: it travels in the keep for an assistant to
+  profile. Of Folk Knowledge only `Recipient`, `Keep` and `Code` are drawn: the rest travels in the keep for an assistant to
   read.
