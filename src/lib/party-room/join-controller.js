@@ -7,6 +7,7 @@ import {
   createInputCombiner,
   defaultSeatIdentity,
   describeRoomCloseReason,
+  directionBitsAt,
   hapticPatternMs,
   keyboardCodeToBit,
   resolveControllerLayout,
@@ -69,6 +70,16 @@ export function mountJoinController(root, options = {}) {
   let hapticsEnabled = typeof vibrate === 'function';
   let customIdentity = null;
   let activeButtonsByBit = new Map();
+
+  /** Pointers pressed on the directions, which steer until they lift or everything is let go. */
+  const thumbs = new Set();
+
+  /** Lets go of every input. Returns the mask that leaves. */
+  function clearInputs() {
+    clearAllPulseTimers();
+    thumbs.clear();
+    return combiner.clearAll();
+  }
 
   function clearAllPulseTimers() {
     for (const timerId of pulseTimersByBit.values()) {
@@ -176,7 +187,11 @@ export function mountJoinController(root, options = {}) {
     const releasePointer = (event) => {
       pushInputMask(combiner.releasePointer(event.pointerId));
     };
-    button.addEventListener('pointerup', releasePointer);
+    button.addEventListener('pointerup', (event) => {
+      // The click comes with the release, however long the button was held.
+      markDirectActivation();
+      releasePointer(event);
+    });
     button.addEventListener('pointercancel', releasePointer);
     button.addEventListener('lostpointercapture', releasePointer);
 
@@ -212,6 +227,44 @@ export function mountJoinController(root, options = {}) {
     button.addEventListener('blur', () => {
       pushInputMask(combiner.releaseButtonKey(bit));
     });
+  }
+
+  /** A thumb that lands anywhere on the directions holds the one it is over, and changes it by sliding. */
+  function letThumbSlide(group, directions, pad) {
+    const buttons = [...group.children].filter((child) => child.dataset.action);
+    const directionsAt = ({ clientX, clientY }) => {
+      const boxes = buttons.map((button) => button.getBoundingClientRect());
+      const under = boxes.findIndex(({ left, top, width, height }) => clientX >= left && clientX <= left + width
+        && clientY >= top && clientY <= top + height);
+      // On a button is that button, however tall or narrow the page has made the pad.
+      if (under >= 0) return directions.find(({ action }) => action === buttons[under].dataset.action).bit;
+      const box = group.getBoundingClientRect();
+      const across = clientX - box.left - box.width / 2;
+      const down = clientY - box.top - box.height / 2;
+      // The narrowest page stacks Left over Right, where only the height tells them apart.
+      const stacked = pad.mode === 'horizontal' && boxes[1].top >= boxes[0].top + boxes[0].height;
+      return directionBitsAt(directions, pad, stacked ? { x: down, y: across } : { x: across, y: down }, box);
+    };
+    const hold = (event) => {
+      const bits = directionsAt(event);
+      pushInputMask(bits ? combiner.pressPointer(event.pointerId, bits) : combiner.releasePointer(event.pointerId));
+    };
+    group.addEventListener('pointerdown', (event) => {
+      thumbs.add(event.pointerId);
+      if (event.target.closest?.('button')) return;
+      // Between the buttons, or on the pad's name, where no button takes the press and its release.
+      event.preventDefault();
+      group.setPointerCapture?.(event.pointerId);
+      hold(event);
+    });
+    group.addEventListener('pointermove', (event) => {
+      if (thumbs.has(event.pointerId)) hold(event);
+    });
+    for (const end of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      group.addEventListener(end, (event) => {
+        if (thumbs.delete(event.pointerId)) pushInputMask(combiner.releasePointer(event.pointerId));
+      });
+    }
   }
 
   function createPadButton({ label, symbol = '', action, bit, extraClass = '' }) {
@@ -268,6 +321,7 @@ export function mountJoinController(root, options = {}) {
           extraClass: `pad-dir-${control.action.split('-')[1]}`,
         }));
       }
+      letThumbSlide(directionGroup, directions, { mode: resolved.directionalMode, diagonals: resolved.diagonals });
       controllerPad.append(directionGroup);
     }
 
@@ -391,8 +445,7 @@ export function mountJoinController(root, options = {}) {
         if (session !== activeSession) return;
         session = null;
         connecting = false;
-        clearAllPulseTimers();
-        combiner.clearAll();
+        clearInputs();
         syncPressedVisuals(0);
         const description = describeRoomCloseReason(reason);
         showJoinView({ focusInput: true });
@@ -421,8 +474,7 @@ export function mountJoinController(root, options = {}) {
         session = null;
       }
       connecting = false;
-      clearAllPulseTimers();
-      combiner.clearAll();
+      clearInputs();
       if (alreadyClosedByUser) return;
       showJoinView({ focusInput: true });
       const message = error?.message || 'Unable to join that party room.';
@@ -481,8 +533,7 @@ export function mountJoinController(root, options = {}) {
 
   const releaseAll = () => {
     if (!session) return;
-    clearAllPulseTimers();
-    pushInputMask(combiner.clearAll());
+    pushInputMask(clearInputs());
     session.releaseAllInputs();
   };
 
