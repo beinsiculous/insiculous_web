@@ -185,6 +185,19 @@ test('a MIDI Evil bundle needs all seven of its files and none of a game’s', (
   assert.throws(() => readBundles(root), /Missing bundle entrypoint evil_web.js/);
 });
 
+test('a MIDI Evil bundle needs its live sound’s two files from v6 on, and none before', (context) => {
+  const root = fixture(context);
+  const liveSound = ['live-worklet.js', 'evil_live_worklet.wasm'];
+  writeMidiEvilBundle(root, 'midi-evil/v5', 'before them');
+  writeMidiEvilBundle(root, 'midi-evil/v6', 'whole', [...MIDI_EVIL_FILES, ...liveSound]);
+  assert.equal(readBundles(root).size, 2);
+  for (const missing of liveSound) {
+    rmSync(join(root, 'midi-evil/v6'), { recursive: true });
+    writeMidiEvilBundle(root, 'midi-evil/v6', 'short', [...MIDI_EVIL_FILES, ...liveSound].filter((file) => file !== missing));
+    assert.throws(() => readBundles(root), new RegExp(`Missing bundle entrypoint ${missing}`));
+  }
+});
+
 test('MIDI Evil’s files at its section’s root are refused, as a game’s are', (context) => {
   const root = fixture(context);
   writeMidiEvilBundle(root, 'midi-evil', 'unversioned');
