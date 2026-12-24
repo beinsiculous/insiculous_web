@@ -1,0 +1,105 @@
+"""The stone schema, held to what the chisel really writes.
+
+data/schema/stone.schema.json is checked against stones cut from the invented slab the JavaScript tests
+build (tests/slab_fixture.mjs), by the same check_schema that validates everything else here. No stone
+is committed to validate instead: a stone is a household's plan.
+"""
+import json
+import unittest
+
+from tests.helpers import REPOSITORY_ROOT, STDIN_PRELUDE, run_node
+
+from fk_core.validate import ValidationReport, check_schema
+
+# What check_schema implements. A keyword outside this set would be ignored without a word, and a schema
+# that looks strict would certify anything.
+SUPPORTED_KEYWORDS = {
+    "$comment", "type", "enum", "const", "pattern", "minimum", "maximum", "minItems", "maxItems", "uniqueItems",
+    "items", "properties", "required", "dependentRequired", "additionalProperties",
+}
+
+CUT_THE_INVENTED_SLAB = STDIN_PRELUDE + f"""
+import {{ buildSlabFile, inventedTabs, rowsOf }} from {json.dumps((REPOSITORY_ROOT / "tests" / "slab_fixture.mjs").as_uri())};
+import {{ readSlab }} from {json.dumps((REPOSITORY_ROOT / "src" / "lib" / "slab" / "read-slab.js").as_uri())};
+import {{ chisel }} from {json.dumps((REPOSITORY_ROOT / "src" / "lib" / "slab" / "chisel.js").as_uri())};
+const tabs = inventedTabs();
+for (const emptied of inputs.emptyTabs) rowsOf(tabs, emptied).length = 1;
+const slab = await readSlab(buildSlabFile(tabs));
+if (!slab.ok) throw new Error(slab.reason);
+process.stdout.write(JSON.stringify(chisel(slab.tabs)));
+"""
+
+
+DUMP_THE_CONTRACT = f"""
+import {{ SLAB_TABS, STONES }} from {json.dumps((REPOSITORY_ROOT / "src" / "lib" / "slab" / "contract.js").as_uri())};
+process.stdout.write(JSON.stringify({{ tabs: SLAB_TABS, stones: STONES }}));
+"""
+
+
+def schema_keywords(schema):
+    """Every keyword a schema uses, at any depth. The names under `properties` are data, not keywords."""
+    if not isinstance(schema, dict):
+        return set()
+    found = set(schema)
+    for keyword, value in schema.items():
+        if keyword == "properties":
+            for property_schema in value.values():
+                found |= schema_keywords(property_schema)
+        elif isinstance(value, dict):
+            found |= schema_keywords(value)
+    return found
+
+
+class StoneSchemaTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.schema = json.loads((REPOSITORY_ROOT / "data" / "schema" / "stone.schema.json").read_text(encoding="utf-8"))
+
+    def problems(self, stone):
+        report = ValidationReport()
+        check_schema(stone, self.schema, "stone", report)
+        return report.errors
+
+    def test_the_schema_uses_only_keywords_the_checker_implements(self):
+        self.assertEqual(schema_keywords(self.schema) - SUPPORTED_KEYWORDS, set())
+
+    def test_every_stone_cut_from_the_invented_slab_conforms(self):
+        stones = run_node(CUT_THE_INVENTED_SLAB, {"emptyTabs": []})
+        self.assertEqual(len(stones), 8)
+        for stone in stones:
+            self.assertEqual(self.problems(stone), [], stone["meta"]["stone"])
+
+    def test_stones_cut_from_empty_tabs_conform(self):
+        for stone in run_node(CUT_THE_INVENTED_SLAB, {"emptyTabs": ["Operations", "Health", "Shopping"]}):
+            self.assertEqual(self.problems(stone), [], stone["meta"]["stone"])
+
+    def test_the_schema_names_the_tabs_and_headers_the_slab_contract_does(self):
+        # The schema is a static file and the contract is a module, so the tabs and headers are written
+        # twice. This is what makes that safe: change one alone and this fails.
+        contract = run_node(DUMP_THE_CONTRACT, {})
+        tabs = self.schema["properties"]["tabs"]["properties"]
+        self.assertEqual(list(tabs), [tab["tab"] for tab in contract["tabs"]])
+        for tab in contract["tabs"]:
+            rows = tabs[tab["tab"]]["items"]
+            self.assertEqual(rows["required"], tab["headers"], tab["tab"])
+            self.assertEqual(list(rows["properties"]), tab["headers"], tab["tab"])
+        meta = self.schema["properties"]["meta"]["properties"]
+        self.assertEqual(meta["stone"]["enum"], [stone["key"] for stone in contract["stones"]])
+        self.assertEqual(meta["name"]["enum"], [stone["name"] for stone in contract["stones"]])
+        self.assertEqual(meta["categories"]["items"]["enum"], [tab["category"] for tab in contract["tabs"]])
+
+    def test_the_schema_refuses_what_is_not_a_stone(self):
+        stone = run_node(CUT_THE_INVENTED_SLAB, {"emptyTabs": []})[0]
+        task = stone["tabs"]["Tasks"][0]
+        self.assertTrue(self.problems({**stone, "meta": {**stone["meta"], "format": "keep"}}))
+        self.assertTrue(self.problems({**stone, "meta": {**stone["meta"], "stone": "fix-knitt"}}))
+        self.assertTrue(self.problems({**stone, "meta": {**stone["meta"], "version": True}}))
+        self.assertTrue(self.problems({**stone, "days": []}))
+        self.assertTrue(self.problems({**stone, "tabs": {"Tasks": [{**task, "Task": {"nested": True}}]}}))
+        self.assertTrue(self.problems({**stone, "tabs": {"Tasks": [{**task, "rowNumber": 2}]}}), "a reader's row number is not a stone's")
+        self.assertTrue(self.problems({**stone, "tabs": {"Tasks": [{"Task": "a row missing its other headers"}]}}))
+        self.assertTrue(self.problems({**stone, "tabs": {"Friends & Family": []}}), "a tab is named as the slab names it")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -48,6 +48,23 @@ export const SLAB_TABS = Object.freeze([
   { tab: "Tasks", category: "Tasks", headers: ["Day Key", "Category", "Subject", "Task"] },
 ]);
 
+/** The eight stones a slab is chiselled into, and the tabs each one is cut from. Ten categories make
+ *  eight stones because the Fort Knight stone, the agenda itself, takes three. `key` is the stone's
+ *  name in a file and in an address; it is immutable once published. */
+export const STONES = Object.freeze([
+  { key: "fort-knight", name: "Fort Knight", tabs: ["Shopping", "Events", "Tasks"] },
+  { key: "fix-knit", name: "Fix Knit", tabs: ["Operations"] },
+  { key: "fork-knife", name: "Fork Knife", tabs: ["Meals"] },
+  { key: "fresh-keep", name: "Fresh Keep", tabs: ["Cleaning"] },
+  { key: "folk-knowledge", name: "Folk Knowledge", tabs: ["Friends&Family"] },
+  { key: "foe-kiss", name: "Foe Kiss", tabs: ["Spirituality&Development"] },
+  { key: "fun-knee", name: "Fun Knee", tabs: ["Health"] },
+  { key: "fret-knot", name: "Fret Knot", tabs: ["Work"] },
+]);
+
+/** The weekday a fortnight starts on when the slab's `Operations` tab is empty. */
+export const DEFAULT_START_WEEKDAY = "Sunday";
+
 /** The keep a `Friends&Family` row can name in its `Keep` cell, as the site writes each one. */
 export const KEEP_TYPES = Object.freeze(["Champion", "Knight", "Royal", "Guest"]);
 
