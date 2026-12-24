@@ -20,7 +20,7 @@ controller:
   actions:
     - action: 'action-1'
       label: 'Grip'
-screenshots: ['/images/tong-rally-2026-09.png']
+screenshots: ['/images/tong-scramble-2026-12.png']
 capsule: '/images/capsules/ai_tong_capsule_256x256.png'
 namePlate: '/images/capsules/ai_tong_name_256x64.png'
 order: 1
