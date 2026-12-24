@@ -452,11 +452,14 @@
           "enum": [
             "meals",
             "cleaning",
-            "working",
+            "work",
             "spirituality-development",
             "friends-family",
             "health",
             "operations",
+            "events",
+            "shopping",
+            "tasks",
             "flexible"
           ]
         }

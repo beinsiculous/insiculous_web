@@ -1,0 +1,85 @@
+---
+// A day of the fortnight, drawn from the keep saved on the active profile.
+//
+// Fourteen static shells, Day 1 to Day 14. A day is a number and a weekday and nothing more: the
+// fortnight starts on the weekday the fort chose in its slab, and no page here ties a day to a date.
+// The previous and next links only count.
+import FaceLayout from "../../../layouts/FaceLayout.astro";
+import { facePath } from "../../../lib/faces.js";
+import { DAYS_IN_A_FORTNIGHT } from "../../../lib/slab/contract.js";
+
+export function getStaticPaths() {
+  return Array.from({ length: DAYS_IN_A_FORTNIGHT }, (unused, index) => ({ params: { day: String(index + 1) } }));
+}
+
+const day = Number(Astro.params.day);
+const keepPage = facePath("fortknight", "keep/");
+const dayPath = (number) => facePath("fortknight", `days/${number}/`);
+---
+<FaceLayout title={`Day ${day}`} face="fortknight">
+  <section class="panel" id="dayPanel" data-day={day}>
+    <h1>Day {day}</h1>
+    <p id="dayStatus" role="status" aria-live="polite">No keep is saved on this profile yet.</p>
+    <div class="button-row" id="dayPrompt">
+      <a class="button" href={keepPage}>Upload a slab or load a keep</a>
+    </div>
+    <noscript><p class="muted">This page needs JavaScript to read your keep.</p></noscript>
+    <div id="dayFacts"></div>
+  </section>
+  <div id="dayBody"></div>
+  <nav class="panel fortnight-day-nav" aria-label="Days of the fortnight">
+    {day > 1 ? <a href={dayPath(day - 1)}>← Day {day - 1}</a> : <span></span>}
+    <a href={facePath("fortknight")}>All fourteen days</a>
+    {day < DAYS_IN_A_FORTNIGHT ? <a href={dayPath(day + 1)}>Day {day + 1} →</a> : <span></span>}
+  </nav>
+</FaceLayout>
+
+<script>
+  import { describeKeep, element, renderTabTable } from "../../../lib/keeps/keep-view.js";
+  import { readActiveKeep } from "../../../lib/keeps/profile-keeps.js";
+  import { tabsOfKeep } from "../../../lib/keeps/read-keep.js";
+
+  const panel = document.getElementById("dayPanel");
+  const status = document.getElementById("dayStatus");
+  const prompt = document.getElementById("dayPrompt");
+  const facts = document.getElementById("dayFacts");
+  const body = document.getElementById("dayBody");
+  const day = Number(panel.dataset.day);
+
+  /** The Operations cells worth a line on a day's page, in the slab's order, under plain names. */
+  const DAY_FACTS = [["Weekday", "Weekday"], ["Day Type", "Day type"], ["MEAL/TASK", "Meal or task"], ["7:30 AM Inspection", "7:30 AM inspection"]];
+
+  function draw(keep) {
+    prompt.hidden = true;
+    const tabs = tabsOfKeep(keep);
+    const operations = tabs.Operations.find((row) => row["Day Key"] === day);
+    if (!operations) {
+      status.textContent = `${describeKeep(keep)} has no day ${day}.`;
+      return;
+    }
+    status.textContent = `From ${describeKeep(keep)}.`;
+    const list = element("dl", "fortnight-facts");
+    for (const [header, label] of DAY_FACTS) {
+      if (operations[header] === null || operations[header] === undefined) continue;
+      list.appendChild(element("dt", null, label));
+      list.appendChild(element("dd", null, String(operations[header])));
+    }
+    facts.appendChild(list);
+
+    for (const tab of ["Events", "Tasks"]) {
+      if (tabs[tab] === undefined) continue;
+      const rows = tabs[tab].filter((row) => row["Day Key"] === day);
+      const section = element("section", "panel");
+      const heading = element("h2", null, tab);
+      heading.id = `day-${tab.toLowerCase()}`;
+      section.appendChild(heading);
+      if (rows.length === 0) section.appendChild(element("p", "stone-note muted", `No ${tab.toLowerCase()} on day ${day}.`));
+      else section.appendChild(renderTabTable(tab, rows, { labelledBy: heading.id, omit: ["Day Key"] }));
+      body.appendChild(section);
+    }
+  }
+
+  const stored = readActiveKeep();
+  if (stored.status === "cleared" || stored.status === "kept") status.textContent = stored.reason;
+  else if (stored.status === "keep") draw(stored.keep);
+</script>

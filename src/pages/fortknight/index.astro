@@ -1,72 +1,57 @@
 ---
-// FortKnight's Overview: the thesis front door, and — once the visitor has a keep — their fortnight grid.
+// FortKnight's Overview: what the product is, and, once a keep is saved on the active profile, the
+// fortnight in it.
 //
-// The claims below are condensed from the private insiculous admin repo's docs/thesis.md — this page says what the face argues. That argument
-// is also the no-keep state and the no-JS fallback, on purpose: a crawler, a build artefact and a stranger
-// all see the front door, because everything personal comes from the visitor's own keep in
-// localStorage. When a keep is there, the script draws a compact grid of the fourteen days ABOVE the front
-// door — the keep is the overview, the thesis is the footnote.
+// The prose is the no-keep state and the no-JavaScript fallback at once: a crawler, a build artefact
+// and a stranger all see what Fort Knight does, because everything personal comes from the visitor's
+// own keep in their own browser. With a keep saved, the script draws the fourteen days above it.
 //
-// It resolves nothing. The keep arrives pre-joined by day key, so the grid shows the keep's own words in
-// the keep's own order and links each cell to the day page; keep.astro's header says why running this
-// repository's date evaluator over a keep would be wrong for half the year.
+// A day is a number and a weekday. The fortnight starts on the weekday the fort chose in its slab, and
+// nothing here ties a day to a date.
 //
-// Two actions live under "What is here now", and the order is the argument. The primary one is loading a
-// keep: it is what makes this page an Overview. The secondary one is creating a profile — a permanent home
-// for it, not a stopgap. The creation chain that would have owned it left main on 2026-08-30 (preserved at
-// the tag `creation-chain-parked`), so a profile is made where achievements happen: here and on the studio
-// home page. It writes a real, saved profile rather than only making one active, which is also why the nav
-// offers no "New profile…" (src/components/ProfileSwitcher.astro).
+// Creating a profile lives here and on the studio home page. It writes a real, saved profile rather
+// than only making one active, which is why the nav offers no "New profile…"
+// (src/components/ProfileSwitcher.astro).
 import FaceLayout from "../../layouts/FaceLayout.astro";
-import KeepStyles from "../../components/KeepStyles.astro";
 import { facePath } from "../../lib/faces.js";
 
-const keep = facePath("fortknight", "keep/");
+const keepPage = facePath("fortknight", "keep/");
 ---
 <FaceLayout title="FortKnight" face="fortknight">
-  <KeepStyles />
   <section class="panel">
     <h1>FortKnight</h1>
-    <div id="keepGrid" hidden></div>
+    <div id="fortnight" hidden></div>
     <p class="lede">
-      A week is the wrong unit of life, and a calendar is the wrong shape for a plan.
-      Decide the proportions; let the schedule be derived.
+      A fort plans its fortnight in one spreadsheet. This site turns that spreadsheet into a plan each
+      person can carry, without the spreadsheet ever leaving your device.
     </p>
 
-    <h2>What it argues</h2>
-    <ul>
+    <h2>How it works</h2>
+    <ol>
       <li>
-        <strong>Fourteen days, not seven.</strong> The variant letter alternates every day, so week two is
-        the mirror of week one. That is the smallest cycle that can hold both “every day” and “every other
-        day” things without one of them lying.
+        <strong>The slab.</strong> A fort plans its fortnight, fourteen days, in one spreadsheet with ten
+        tabs, one for each category. Its Champion uploads it here.
       </li>
       <li>
-        <strong>Allocation precedes schedule.</strong> A calendar can answer “what is at 3pm Thursday”. It
-        cannot answer “am I spending my life the way I said I would”.
+        <strong>The stones.</strong> Your browser chisels the slab into eight stones, each one a part of
+        the plan.
       </li>
       <li>
-        <strong>Open time is declared, not left over.</strong> Naming the unclaimed part of the fortnight is
-        what stops it being quietly eaten.
+        <strong>The keeps.</strong> From the stones it makes a keep for each person the slab names one
+        for: a file to save to a profile here, or to give to an AI assistant.
       </li>
       <li>
-        <strong>The year moves, so the rules move with it.</strong> Season starts are computed — equinox,
-        nth weekday, Easter — never typed in. A plan that cannot be recomputed for next year has an expiry
-        date.
+        <strong>The fortnight.</strong> A saved keep is shown as fourteen days, starting on the weekday the
+        fort chose.
       </li>
       <li>
-        <strong>Your schedule is the most sensitive file you own.</strong> No backend, no accounts, no
-        server holding it. This site holds nobody’s schedule.
+        <strong>Never uploaded.</strong> The slab, the stones and the keeps stay on your device. There is
+        no Insiculous database.
       </li>
-    </ul>
+    </ol>
 
-    <h2>What is here now</h2>
-    <p>
-      <a href={keep}>Keep</a> shows a fortnight exported from the Fort Knight app: what is being eaten,
-      what is booked, and the shape of each day. The keep stays on this device and is never uploaded.
-      The planner itself runs on a profile kept on this device, and one can be created here.
-    </p>
     <div class="button-row">
-      <a class="button" href={keep}>Open your keep →</a>
+      <a class="button" href={keepPage}>Slabs to keep →</a>
       <button type="button" id="createProfileButton" hidden>Create a profile →</button>
     </div>
     <p class="muted" id="profileStatus"></p>
@@ -75,43 +60,40 @@ const keep = facePath("fortknight", "keep/");
 </FaceLayout>
 
 <script>
-  import { readStoredKeep } from "../../lib/keep-access.js";
-  import { readableDays } from "../../lib/keep.js";
-  import { element } from "../../lib/keep-view.js";
+  import { describeKeep, element } from "../../lib/keeps/keep-view.js";
+  import { readActiveKeep } from "../../lib/keeps/profile-keeps.js";
+  import { tabsOfKeep } from "../../lib/keeps/read-keep.js";
   import { facePath } from "../../lib/faces.js";
 
-  // Boot is readStoredKeep()'s decision, like every keep-fed page. "none" renders nothing extra —
-  // the front door below is already the right thing to show. "cleared" and "kept" both only report, in
-  // the same spot beside the load link: one says the wreckage was forgotten, the other that an intact but
-  // undrawable keep was NOT deleted. Only "keep" draws.
-  const container = document.getElementById("keepGrid");
+  // "none" draws nothing extra: the prose below is already the right thing to show. "cleared" and "kept"
+  // only report. Only "keep" draws.
+  const container = document.getElementById("fortnight");
   const status = document.getElementById("keepOverviewStatus");
 
-  const stored = readStoredKeep();
+  const stored = readActiveKeep();
   if (stored.status === "cleared" || stored.status === "kept") {
     status.textContent = stored.reason;
   } else if (stored.status === "keep") {
-    // Compact by design: the full panels live on Keep and on the day pages; here a cell is a label, a
-    // focus and the meals, and the whole cell is the link. The classes are keep-grid-* and global for
-    // the same reason as the rest of KeepStyles.astro — this DOM is built here, not stamped by Astro.
-    // The heading is an h2: the prerendered <h1>FortKnight</h1> above is the document's one h1 in every
-    // state, keeped or not.
-    container.appendChild(element("h2", null, "Your fortnight"));
-    const grid = element("div", "keep-grid");
-    for (const day of readableDays(stored.keep)) {
-      const cell = element("a", "panel keep-grid-cell");
-      cell.href = facePath("fortknight", `days/${day.dayKey}/`);
-      cell.appendChild(element("span", "keep-grid-day", day.label ?? day.dayKey));
-      if (day.mainFocusLabel) cell.appendChild(element("span", "keep-grid-focus muted", day.mainFocusLabel));
-      const meals = day.meals ?? {};
-      const named = [["Brunch", meals.brunch], ["Snack", meals.snack], ["Dinner", meals.dinner]]
-        .filter(([, dish]) => typeof dish === "string" && dish.length > 0);
-      if (named.length) {
-        const list = element("ul", "keep-grid-meals");
-        for (const [name, dish] of named) list.appendChild(element("li", null, `${name}: ${dish}`));
-        cell.appendChild(list);
+    // An h2: the prerendered h1 above is the document's one h1 in every state.
+    const heading = element("h2", null, "Your fortnight");
+    heading.id = "fortnightHeading";
+    container.appendChild(heading);
+    container.appendChild(element("p", "muted", `From ${describeKeep(stored.keep)}.`));
+    const grid = element("ol", "fortnight-grid");
+    grid.setAttribute("aria-labelledby", heading.id);
+    const days = [...tabsOfKeep(stored.keep).Operations].sort((first, second) => first["Day Key"] - second["Day Key"]);
+    for (const day of days) {
+      // The whole cell is the link, and its text reads as one sentence of parts: day, weekday, marks.
+      const cell = element("a", "panel fortnight-cell");
+      cell.href = facePath("fortknight", `days/${day["Day Key"]}/`);
+      cell.appendChild(element("span", "fortnight-day", `Day ${day["Day Key"]}`));
+      if (day.Weekday) cell.appendChild(element("span", "fortnight-weekday", String(day.Weekday)));
+      for (const header of ["Day Type", "MEAL/TASK"]) {
+        if (day[header] !== null && day[header] !== undefined) cell.appendChild(element("span", "fortnight-mark muted", String(day[header])));
       }
-      grid.appendChild(cell);
+      const item = element("li");
+      item.appendChild(cell);
+      grid.appendChild(item);
     }
     container.appendChild(grid);
     container.hidden = false;
@@ -119,7 +101,7 @@ const keep = facePath("fortknight", "keep/");
 </script>
 
 <script>
-  import { loadSettings, newProfileId, profileIds, saveSettings, setActiveWeights } from "../../lib/shared/user-settings.js";
+  import { loadSettings, newProfileId, profileIds, saveSettings, setActiveWeights, takenProfileIds } from "../../lib/shared/user-settings.js";
   import { unusedProfileName } from "../../lib/shared/profile-names.js";
   import { PROFILE_PATH } from "../../lib/faces.js";
   import { withBase } from "../../lib/paths.js";
@@ -146,7 +128,7 @@ const keep = facePath("fortknight", "keep/");
   createButton.addEventListener("click", () => {
     const settings = loadSettings(); // re-read: another tab may have saved since this page loaded
     try {
-      const id = newProfileId(settings, unusedProfileName([...profileIds(settings), settings.activeWeightsId]));
+      const id = newProfileId(settings, unusedProfileName(takenProfileIds(settings)));
       setActiveWeights(settings, { id, questionnaire: { answers: {} } });
       saveSettings(settings);
       // withBase, not the bare PROFILE_PATH: it is site-root relative, and from /fortknight/ the bare

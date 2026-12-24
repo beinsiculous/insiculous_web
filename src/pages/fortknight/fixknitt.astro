@@ -1,19 +1,6 @@
 ---
-// Fix Knitt: Operations, one of Name Drop's eight stones (docs/megaseed/name-drop.md in the working set).
-//
-// Its slab holds subjects only today, so there is no keep section to draw and the honest empty state
-// is the whole page until its domain grows data.
-//
-// The page, its empty states and its boot are all StoneEmptyState.astro — five stones share one contract,
-// so they share one component rather than repeating it five times.
-import FaceLayout from "../../layouts/FaceLayout.astro";
-import StoneEmptyState from "../../components/StoneEmptyState.astro";
+// Fix Knitt was respelled Fix Knit on 2026-12-24. The page moved, so the old address still works.
+import { facePath } from "../../lib/faces.js";
+const target = facePath("fortknight", "fixknit/");
 ---
-<FaceLayout title="Fix Knitt" face="fortknight">
-  <StoneEmptyState
-    stone="Fix Knitt"
-    domain="Operations"
-    section="operations"
-    blurb="The fortnight’s operations: the running of the household itself."
-  />
-</FaceLayout>
+<html lang="en"><head><meta charset="utf-8" /><meta http-equiv="refresh" content={`0; url=${target}`} /><title>Moved to Fix Knit</title></head><body><h1>Moved to Fix Knit</h1><p>This page moved to <a href={target}>Fix Knit</a>.</p></body></html>

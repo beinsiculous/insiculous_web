@@ -27,8 +27,9 @@
   --nav-ink: #e8e1d1;
   --grain: rgba(0, 0, 0, 0.16);
   --shadow: 0 2px 4px rgba(0, 0, 0, 0.45), 0 10px 26px rgba(0, 0, 0, 0.5);
-  --meals: #c98a3a; --cleaning: #6c8fa8; --working: #7f9a5c; --spirituality-development: #9a7fb0;
+  --meals: #c98a3a; --cleaning: #6c8fa8; --work: #7f9a5c; --spirituality-development: #9a7fb0;
   --friends-family: #b86a6a; --health: #5f9a8b; --operations: #a09582;
+  --events: #c2a04a; --shopping: #6a9aa6; --tasks: #a8805f;
 }
 
 [data-theme="fort-knight"] body {

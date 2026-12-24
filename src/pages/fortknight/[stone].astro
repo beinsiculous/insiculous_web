@@ -1,0 +1,87 @@
+---
+// A stone's page: the tabs of one stone, drawn from the keep saved on the active profile.
+//
+// Eight static shells are prerendered, one per stone, and every one says the same thing until the
+// script runs: the plan lives only in the visitor's own browser, so a crawler, a build artefact and a
+// stranger all see a page that names the stone and asks for a keep.
+//
+// The page says which of four things is true rather than drawing nothing: no keep is saved; the keep
+// saved here does not carry this stone (a Knight's keep carries three of the eight); a tab is empty;
+// or here are its rows. Folk Knowledge is the exception by ruling: it holds what people have told the
+// fort about themselves, and it travels in a keep for an assistant to read, never onto a screen.
+import FaceLayout from "../../layouts/FaceLayout.astro";
+import { facePath, stonePath } from "../../lib/faces.js";
+import { SLAB_TABS, STONES } from "../../lib/slab/contract.js";
+
+export function getStaticPaths() {
+  return STONES.map((stone) => ({ params: { stone: stonePath(stone.key).slice(0, -1) }, props: { stone } }));
+}
+
+const { stone } = Astro.props;
+const categories = stone.tabs.map((tab) => SLAB_TABS.find((contract) => contract.tab === tab).category);
+const categoryList = categories.length === 1 ? categories[0] : `${categories.slice(0, -1).join(", ")} and ${categories.at(-1)}`;
+const keepPage = facePath("fortknight", "keep/");
+---
+<FaceLayout title={stone.name} face="fortknight">
+  <section class="panel" id="stonePanel" data-stone={stone.key}>
+    <h1>{stone.name}</h1>
+    <p class="muted">The {stone.name} stone is cut from the slab’s {categoryList} {categories.length === 1 ? "tab" : "tabs"}.</p>
+    <p id="stoneStatus" role="status" aria-live="polite">No keep is saved on this profile yet.</p>
+    <div class="button-row" id="stonePrompt">
+      <a class="button" href={keepPage}>Upload a slab or load a keep</a>
+    </div>
+    <noscript><p class="muted">This page needs JavaScript to read your keep.</p></noscript>
+  </section>
+  <div id="stoneBody"></div>
+</FaceLayout>
+
+<script>
+  import { describeKeep, element, renderTabTable } from "../../lib/keeps/keep-view.js";
+  import { readActiveKeep } from "../../lib/keeps/profile-keeps.js";
+  import { STONES } from "../../lib/slab/contract.js";
+
+  const panel = document.getElementById("stonePanel");
+  const status = document.getElementById("stoneStatus");
+  const prompt = document.getElementById("stonePrompt");
+  const body = document.getElementById("stoneBody");
+  const stone = STONES.find((entry) => entry.key === panel.dataset.stone);
+
+  /** Why a tab has no rows, in the keep's own terms. */
+  function emptyTabNote(keep, tab) {
+    const isAKnightsOwnTab = keep.meta.type === "Knight" && (tab === "Events" || tab === "Tasks");
+    if (isAKnightsOwnTab) return `Nothing on the ${tab} tab names ${keep.meta.person}.`;
+    return `The ${tab} tab is empty. What an empty tab should default to is not decided yet.`;
+  }
+
+  function draw(keep) {
+    prompt.hidden = true;
+    const cut = keep.stones.find((entry) => entry.meta.stone === stone.key);
+    if (!cut) {
+      status.textContent = `This is ${describeKeep(keep)}, which does not carry the ${stone.name} stone.`;
+      return;
+    }
+    if (stone.key === "folk-knowledge") {
+      status.textContent = `${stone.name} is not shown on a screen. It travels in ${describeKeep(keep)} for an assistant to read.`;
+      return;
+    }
+    status.textContent = `From ${describeKeep(keep)}.`;
+    for (const tab of stone.tabs) {
+      const rows = cut.tabs[tab];
+      if (rows === undefined) continue;
+      const section = element("section", "panel");
+      const heading = element("h2", null, tab);
+      heading.id = `tab-${stone.tabs.indexOf(tab)}`;
+      section.appendChild(heading);
+      if (tab === "Operations" && cut.fortnight?.operationsAreDefault) {
+        section.appendChild(element("p", "stone-note muted", "The slab’s Operations tab is empty, so these are the default fourteen days: they start on Sunday and carry no marks."));
+      }
+      if (rows.length === 0) section.appendChild(element("p", "stone-note", emptyTabNote(keep, tab)));
+      else section.appendChild(renderTabTable(tab, rows, { labelledBy: heading.id }));
+      body.appendChild(section);
+    }
+  }
+
+  const stored = readActiveKeep();
+  if (stored.status === "cleared" || stored.status === "kept") status.textContent = stored.reason;
+  else if (stored.status === "keep") draw(stored.keep);
+</script>

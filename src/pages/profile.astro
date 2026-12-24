@@ -39,18 +39,30 @@ const catalogs = readGameCatalogs(games);
       <button type="button" id="duplicateProfileButton">Duplicate as…</button>
       <button type="button" id="deleteProfileButton">Delete</button>
     </div>
-    <p class="muted">The name becomes the profile’s id — <code>family</code> gives the weights file <code>weights.family.json</code>. Renaming moves the saved answers under the new id. Profiles are switched from the dropdown in the header menu. Your fortnight is on FortKnight’s <a href={facePath("fortknight")}>Overview</a>, rendered from the keep you load.</p>
+    <p class="muted">The name becomes the profile’s id — <code>family</code> gives the weights file <code>weights.family.json</code>. Renaming moves the saved answers under the new id. Profiles are switched from the dropdown in the header menu. A keep saved on a profile moves with it when it is renamed and is deleted with it. Your fortnight is on FortKnight’s <a href={facePath("fortknight")}>Overview</a>, shown from the keep saved on the active profile.</p>
   </section>
 
   <section class="panel">
     <h2>Keep</h2>
     <p class="muted">
-      Your keep — the fortnight exported from the Fort Knight app and loaded on the Keep page. It stays on this device only —
-      it was never uploaded and this site holds no copy of it.
+      A keep is made from your fort’s slab on FortKnight’s <a href={facePath("fortknight", "keep/")}>Slabs to keep</a> page
+      and saved onto a profile. It stays on this device only: it was never uploaded and this site holds no copy of it.
     </p>
     <p class="muted" id="keepStatus">Checking…</p>
     <div class="button-row" id="keepActions" hidden>
-      <button type="button" id="deleteKeepButton">Delete the keep from this device</button>
+      <button type="button" id="deleteKeepButton">Delete this profile’s keep from this device</button>
+    </div>
+    <div id="strandedKeeps" hidden>
+      <h3>Keeps without a profile</h3>
+      <p class="muted">These keeps are stored on this device under a name no saved profile has. Nothing shows them, and they can be deleted here.</p>
+      <ul id="strandedKeepsList"></ul>
+    </div>
+    <div id="oldKeep" hidden>
+      <h3>A keep from before the rebuild</h3>
+      <p class="muted">A keep in the format this site read before Fort Knight was rebuilt is still stored on this device. The site no longer reads it. Upload your slab to make a new one.</p>
+      <div class="button-row">
+        <button type="button" id="deleteOldKeepButton">Delete the old keep from this device</button>
+      </div>
     </div>
   </section>
 
@@ -91,10 +103,12 @@ const catalogs = readGameCatalogs(games);
 </BaseLayout>
 
 <script>
-  import { activeWeights, deleteProfile, duplicateProfile, loadSettings, profileIds, renameProfile, saveSettings } from "../lib/shared/user-settings.js";
+  import { activeWeights, duplicateProfile, loadSettings, profileIds, saveSettings, takenProfileIds } from "../lib/shared/user-settings.js";
   import { unusedProfileName } from "../lib/shared/profile-names.js";
   import { askProfileName } from "../lib/profile-name-dialog.js";
-  import { clearKeep, describeKeep } from "../lib/keep-store.js";
+  import { forgetKeep, forgetOldKeep, hasOldKeep } from "../lib/keeps/keep-store.js";
+  import { describeKeep } from "../lib/keeps/keep-view.js";
+  import { deleteProfileWithKeep, keepsWithoutAProfile, readActiveKeep, renameProfileWithKeep } from "../lib/keeps/profile-keeps.js";
   import { clearGameAchievements } from "../lib/games-achievements.js";
   import { clearSiteAchievements, renderAchievementsBoard } from "../lib/achievements.js";
   import { readEmbeddedCatalogs } from "../lib/games-catalog.js";
@@ -108,6 +122,10 @@ const catalogs = readGameCatalogs(games);
     keepStatus: document.getElementById("keepStatus"),
     keepActions: document.getElementById("keepActions"),
     deleteKeepButton: document.getElementById("deleteKeepButton"),
+    strandedKeeps: document.getElementById("strandedKeeps"),
+    strandedKeepsList: document.getElementById("strandedKeepsList"),
+    oldKeep: document.getElementById("oldKeep"),
+    deleteOldKeepButton: document.getElementById("deleteOldKeepButton"),
     profileHeading: document.getElementById("profileHeading"),
     profileNameForm: document.getElementById("profileNameForm"),
     profileNameInput: document.getElementById("profileNameInput"),
@@ -129,8 +147,13 @@ const catalogs = readGameCatalogs(games);
     gameProgressStatus: document.getElementById("gameProgressStatus"),
   };
 
+  /** The profile this page is showing. Another tab can switch, rename or delete profiles while this one
+   *  is open, so every action below names this id and never "whichever is active now". */
+  let shownProfileId = null;
+
   function renderProfile() {
     const settings = loadSettings();
+    shownProfileId = settings.activeWeightsId;
     const active = activeWeights(settings);
     const savedCount = profileIds(settings).length;
     elements.profileHeading.textContent = settings.activeWeightsId;
@@ -147,39 +170,30 @@ const catalogs = readGameCatalogs(games);
     }
   }
 
-  /** Re-read the device's settings (another tab may have saved), run the operation, save; errors go to the status line. */
-  function withProfiles(operation, statusElement = elements.profileStatus) {
-    const settings = loadSettings();
-    try {
-      operation(settings);
-      saveSettings(settings);
-      return true;
-    } catch (error) {
-      statusElement.textContent = error.message;
-      return false;
-    }
-  }
-
   elements.regenerateNameButton.addEventListener("click", () => {
     const current = loadSettings();
     // Every id newProfileId would reject, the active one included even when it is not saved yet —
     // otherwise a roll can hand back the name already in force and Rename silently does nothing.
-    elements.profileNameInput.value = unusedProfileName([...profileIds(current), current.activeWeightsId]);
+    elements.profileNameInput.value = unusedProfileName(takenProfileIds(current));
     elements.renameStatus.textContent = "";
   });
 
   elements.profileNameForm.addEventListener("submit", (event) => {
     event.preventDefault();
-    const current = loadSettings();
     const name = elements.profileNameInput.value;
     elements.renameStatus.textContent = "";
-    if (!name.trim() || name.trim() === current.activeWeightsId) return;
+    if (!name.trim() || name.trim() === shownProfileId) return;
     // The name is the id (weights.<id>.json): everything saved under the old id moves; the nav dropdown follows on reload.
-    if (withProfiles((settings) => renameProfile(settings, settings.activeWeightsId, name), elements.renameStatus)) location.reload();
+    try {
+      renameProfileWithKeep(shownProfileId, name);
+      location.reload();
+    } catch (error) {
+      elements.renameStatus.textContent = error.message;
+    }
   });
   elements.duplicateProfileButton.addEventListener("click", async () => {
     const current = loadSettings();
-    const takenIds = [...profileIds(current), current.activeWeightsId];
+    const takenIds = takenProfileIds(current);
     const copied = await askProfileName({
       title: `Name the copy of ${current.activeWeightsId}`,
       name: unusedProfileName(takenIds),
@@ -196,26 +210,59 @@ const catalogs = readGameCatalogs(games);
     if (copied) location.reload();
   });
   elements.deleteProfileButton.addEventListener("click", () => {
-    const current = loadSettings();
-    if (!confirm(`Delete profile ${current.activeWeightsId} from this device? Its saved answers are removed.`)) return;
-    if (withProfiles((settings) => deleteProfile(settings, settings.activeWeightsId))) {
+    if (!confirm(`Delete profile ${shownProfileId} from this device? Its saved answers and its keep are removed.`)) return;
+    let deleted = false;
+    try {
+      deleteProfileWithKeep(shownProfileId);
+      deleted = true;
+    } catch (error) {
+      elements.profileStatus.textContent = error.message;
+    }
+    if (deleted) {
       // Reload either way: with no profile left, this page's own empty state is the honest answer and it
       // names the two places that make one.
       location.reload();
     }
   });
-  /** What is on this device, never what is in it: whether a keep is here and when it was exported. */
+  /** The profile whose keep the Keep panel is describing, for the same reason as shownProfileId. */
+  let shownKeepProfileId = null;
+
+  /** What is on this device, never what is in it: whose keep the active profile holds, any keep no
+   *  profile holds, and whether a keep from before the rebuild is still stored. */
   function renderKeep() {
-    const { present, exportedAt } = describeKeep();
-    elements.keepActions.hidden = !present;
-    elements.keepStatus.textContent = present
-      ? `A keep is stored on this device${exportedAt ? `, exported ${exportedAt}` : ""}.`
-      : "No keep on this device yet. Export one from Fort Knight and load it on the Keep page.";
+    const stored = readActiveKeep();
+    shownKeepProfileId = stored.profileId;
+    elements.keepActions.hidden = stored.status === "none" || stored.status === "cleared";
+    if (stored.status === "keep") elements.keepStatus.textContent = `Profile ${stored.profileId} holds ${describeKeep(stored.keep)}.`;
+    else if (stored.status === "none") elements.keepStatus.textContent = `No keep is saved on profile ${stored.profileId} yet.`;
+    else elements.keepStatus.textContent = stored.reason;
+
+    const stranded = keepsWithoutAProfile().filter((profileId) => profileId !== stored.profileId);
+    elements.strandedKeeps.hidden = stranded.length === 0;
+    elements.strandedKeepsList.replaceChildren(...stranded.map((profileId) => {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = `Delete the keep saved as ${profileId}`;
+      button.addEventListener("click", () => {
+        if (!confirm(`Delete the keep saved as ${profileId} from this device?`)) return;
+        forgetKeep(profileId);
+        renderKeep();
+      });
+      item.appendChild(button);
+      return item;
+    }));
+    elements.oldKeep.hidden = !hasOldKeep();
   }
 
   elements.deleteKeepButton.addEventListener("click", () => {
-    if (!confirm("Delete the keep from this device? Load it again to bring it back.")) return;
-    clearKeep();
+    if (!confirm(`Delete the keep saved on profile ${shownKeepProfileId} from this device? Upload your slab again to bring it back.`)) return;
+    forgetKeep(shownKeepProfileId);
+    renderKeep();
+  });
+  elements.deleteOldKeepButton.addEventListener("click", () => {
+    if (!confirm("Delete the old keep from this device? This site can no longer show it.")) return;
+    forgetOldKeep();
     renderKeep();
   });
 

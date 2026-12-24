@@ -26,7 +26,7 @@
       "focus": [
         "meals",
         "cleaning",
-        "working",
+        "work",
         "health"
       ],
       "menuId": null,
@@ -71,7 +71,7 @@
         "meals",
         "spirituality-development",
         "cleaning",
-        "working"
+        "work"
       ],
       "menuId": null,
       "knownStarts": {
@@ -120,7 +120,7 @@
       "focus": [
         "meals",
         "cleaning",
-        "working",
+        "work",
         "spirituality-development"
       ],
       "menuId": null,
@@ -215,7 +215,7 @@
       },
       "focus": [
         "meals",
-        "working",
+        "work",
         "cleaning",
         "operations"
       ],

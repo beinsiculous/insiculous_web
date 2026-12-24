@@ -7,7 +7,8 @@ Either one deploys a household's fortnight to a public website, and git history 
 
 The shapes it knows, and why they are that specific:
 
-  * `meta.format == "keep"` — a keep, written by src/lib/champion/keep-writer.js. It says what it is.
+  * `meta.format == "keep"` — a keep in the format the site read before it was rebuilt around slabs
+    (the writer is preserved at the tag `web-keep-parked`). Files of it exist on the household's devices.
   * `meta.format == "myfort"` — a keep under the format's pre-2026-08-28 name. The validator stopped
     reading this string when the format was renamed, but this guard never does: old exports exist on
     the household's devices, and the keep deliberately omits `calendar` and `tasks`, so the shape
@@ -42,19 +43,10 @@ SKIPPED_DIRECTORIES = {".git", ".astro", "node_modules", "dist", "__pycache__", 
 #: This is a statement about tooling formats, not a permission for anything to hide in them.
 JSONC_CONFIG_NAMES = {"tsconfig.json", "jsconfig.json"}
 
-#: The fabricated fixtures allowed to look like a keep. `keep.sample.json` is loaded into the browser by
-#: scripts/a11y-check.mjs so axe audits the Keep page with fourteen real panels rather than an empty file
-#: picker — the page's one hard requirement is being legible, and a gate that only ever sees the empty state
-#: checks nothing. `keep.other-household.json` is a second invented household, read by the rendering tests
-#: and by that same gate's second pass over the keep-fed pages: the year wheel's colours are assigned
-#: positionally, and proving that takes a keep whose season ids are NOT the ones the original palette was
-#: keyed to — the a11y pass is what certifies the palette's contrast on such a keep.
-#:
-#: An earlier version listed the sample's path BEFORE the fixture existed, which was a pre-approved hole at
-#: exactly the path and name a real export would be given by someone trying the import flow. Each entry is
-#: here now because the file is here and something reads it, and tests assert both: that the exemptions are
-#: exactly these paths, and that every file they name is invented rather than anybody's.
-ALLOWED_FIXTURES = {"tests/fixtures/keep.sample.json", "tests/fixtures/keep.other-household.json"}
+#: No file is exempt. The tests that need a slab, a stone or a keep build an invented household's in
+#: memory (tests/slab_fixture.mjs), so nothing keep-shaped is committed and there is no path at which a
+#: real one would pass. Two fixtures were exempt by exact path until the keep-fed pages they fed were
+#: rebuilt; an exemption is a pre-approved hole, and the list went when its last reader did.
 
 
 def describe_schedule_document(parsed):
@@ -87,8 +79,6 @@ def find_schedule_documents(root=REPOSITORY_ROOT):
             continue
         relative = path.relative_to(root)
         if SKIPPED_DIRECTORIES & set(relative.parts):
-            continue
-        if relative.as_posix() in ALLOWED_FIXTURES:
             continue
         try:
             # utf-8-sig, because a keep saved by Notepad carries a BOM and json.loads refuses it outright.

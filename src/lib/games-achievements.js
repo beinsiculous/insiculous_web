@@ -11,7 +11,7 @@ export { GAMES };
 // `beinsiculous.games.<slug>.achievements`. Its own key per game, deliberately separate from
 // `fortknight.user-settings` and the keep — different documents from different apps, and
 // sharing a key would let one migrate into the other the first time either changed shape
-// (keep-store.js makes the argument). The value is the engine's native achievement save file,
+// (keeps/keep-store.js makes the argument). The value is the engine's native achievement save file,
 // byte for byte: {"unlocks": {"<achievement id>": {"unlocked_at": <unix seconds>}}} — the
 // `engine_core` achievements module's on-disk JSON — so a wasm build persists exactly what it
 // already writes on desktop. The games write these keys; this module reads them for the

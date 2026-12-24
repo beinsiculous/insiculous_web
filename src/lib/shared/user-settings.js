@@ -2,6 +2,7 @@
 // The questionnaire IS the settings: named weights profiles (the answers ride inside each at
 // weights.questionnaire.answers), one of them active, plus device-only extras. Nothing secret lives here.
 import { DAY_KEY_ORDER } from "./fortknight-rules.js";
+import { keepProfileIds } from "../keeps/keep-store.js";
 import { randomProfileName } from "./profile-names.js";
 
 const STORAGE_KEY = "fortknight.user-settings";
@@ -217,7 +218,16 @@ export function newProfileId(settings, typedName) {
   const id = slugifyId(typedName || "");
   if (!id || !String(typedName || "").trim()) throw new Error("A profile needs a name.");
   if (profileIds(settings).includes(id) || id === settings.activeWeightsId) throw new Error(`There is already a profile called ${id}.`);
+  // A keep can be left stored under a name no profile has. A profile created, copied or renamed into
+  // that name would show that keep as its own, so the name is not free until the keep is deleted.
+  if (keepProfileIds().includes(id)) throw new Error(`A keep is already saved on this device under the name ${id}. Choose another name, or delete that keep on the Profile page.`);
   return id;
+}
+
+/** Every id newProfileId would refuse: the saved profiles, the active one even when it is not saved
+ *  yet, and any name a keep is stored under. What a generated name must avoid. */
+export function takenProfileIds(settings) {
+  return [...new Set([...profileIds(settings), settings.activeWeightsId, ...keepProfileIds()])];
 }
 
 /** Make `id` the active profile (it need not be saved yet — an unsaved profile shows typical defaults). */

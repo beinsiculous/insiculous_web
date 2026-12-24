@@ -5,10 +5,12 @@ import { beforeEach, test } from 'node:test';
 import { forgetKeep, keepKey, keepProfileIds, readStoredKeep, storedKeepText } from '../src/lib/keeps/keep-store.js';
 import { keepHolders, makeKeep } from '../src/lib/keeps/make-keep.js';
 import {
-  activeProfileKeep, deleteProfileWithKeep, keepsWithoutAProfile, renameProfileWithKeep, saveKeepToActiveProfile,
+  ProfileChanged, activeProfileKeep, deleteProfileWithKeep, keepsWithoutAProfile, renameProfileWithKeep, saveKeepToActiveProfile,
 } from '../src/lib/keeps/profile-keeps.js';
 import { readKeep, readKeepText, tabsOfKeep } from '../src/lib/keeps/read-keep.js';
-import { loadSettings, profileIds } from '../src/lib/shared/user-settings.js';
+import {
+  createProfile, duplicateProfile, loadSettings, newProfileId, profileIds, saveSettings, switchProfile, takenProfileIds,
+} from '../src/lib/shared/user-settings.js';
 import { chisel } from '../src/lib/slab/chisel.js';
 import { readSlab } from '../src/lib/slab/read-slab.js';
 import { buildSlabFile, inventedTabs, rowsOf } from './slab_fixture.mjs';
@@ -269,10 +271,38 @@ test('a rename never takes over a keep stranded under the new name', async () =>
   const stranded = JSON.stringify(await keepFor('Juniper Vale'));
   const fromId = saveKeepToActiveProfile(keep);
   localStorage.items.set(keepKey('stone-keeper'), stranded);
-  assert.throws(() => renameProfileWithKeep(fromId, 'Stone Keeper'), /A keep is already saved here under the name stone-keeper/);
+  assert.throws(() => renameProfileWithKeep(fromId, 'Stone Keeper'), /A keep is already saved on this device under the name stone-keeper/);
   assert.equal(storedKeepText('stone-keeper'), stranded);
   assert.deepEqual(profileIds(loadSettings()), [fromId]);
   assert.deepEqual(readStoredKeep(fromId), { status: 'keep', keep });
+});
+
+test('no new profile can take the name a stranded keep is stored under', async () => {
+  const fromId = saveKeepToActiveProfile(await keepFor('Rowan Vale'));
+  const stranded = JSON.stringify(await keepFor('Juniper Vale'));
+  localStorage.items.set(keepKey('stone-keeper'), stranded);
+  const refused = /A keep is already saved on this device under the name stone-keeper/;
+  assert.throws(() => newProfileId(loadSettings(), 'Stone Keeper'), refused);
+  assert.throws(() => createProfile(loadSettings(), 'Stone Keeper'), refused);
+  assert.throws(() => duplicateProfile(loadSettings(), fromId, 'Stone Keeper'), refused);
+  // A generated name avoids it too, so Regenerate never offers a name that will be refused.
+  assert.deepEqual(takenProfileIds(loadSettings()).sort(), [fromId, 'stone-keeper'].sort());
+  assert.equal(storedKeepText('stone-keeper'), stranded);
+});
+
+test('a save is refused when the active profile is not the one the person was shown', async () => {
+  const first = await keepFor('Rowan Vale');
+  const shownProfileId = saveKeepToActiveProfile(first);
+  // Another tab makes a second profile and switches to it while this tab's question is still open.
+  const settings = loadSettings();
+  switchProfile(settings, 'another-profile');
+  saveSettings(settings);
+  const knightsKeep = await keepFor('Juniper Vale');
+  announced.length = 0;
+  assert.throws(() => saveKeepToActiveProfile(knightsKeep, shownProfileId), ProfileChanged);
+  assert.deepEqual(keepProfileIds(), [shownProfileId]);
+  assert.deepEqual(readStoredKeep(shownProfileId), { status: 'keep', keep: first });
+  assert.deepEqual(announced, []);
 });
 
 test('a rename of a profile another tab has already removed is refused', async () => {

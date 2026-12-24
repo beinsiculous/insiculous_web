@@ -11,11 +11,14 @@
 import {
   PROFILES_CHANGED_EVENT, activeWeights, deleteProfile, loadSettings, newProfileId, profileIds, renameProfile, saveSettings, setActiveWeights,
 } from "../shared/user-settings.js";
-import { announceKeepChange, keepKey, keepProfileIds, storedKeepText } from "./keep-store.js";
+import { announceKeepChange, keepKey, keepProfileIds, readStoredKeep, storedKeepText } from "./keep-store.js";
 
 function announceProfiles() {
   if (typeof document !== "undefined") document.dispatchEvent(new Event(PROFILES_CHANGED_EVENT));
 }
+
+/** Thrown when the active profile is no longer the one the person was shown and agreed to. */
+export class ProfileChanged extends Error {}
 
 /** Put back what a key held before an operation that did not finish. Nothing is announced by this
  *  module until an operation has finished, so an undone write is one no listener ever saw. */
@@ -28,6 +31,13 @@ function restoreKeepText(profileId, earlierText) {
   }
 }
 
+/** The active profile's keep, as readStoredKeep reports it, with the profile's id. What every page that
+ *  draws a keep boots from. */
+export function readActiveKeep() {
+  const profileId = loadSettings().activeWeightsId;
+  return { profileId, ...readStoredKeep(profileId) };
+}
+
 /** The profile a keep would be saved onto now, and whether a keep is already saved there. */
 export function activeProfileKeep() {
   const settings = loadSettings();
@@ -36,10 +46,17 @@ export function activeProfileKeep() {
 
 /** Save a keep onto the active profile and return that profile's id. A profile that is active but not
  *  saved yet is saved first, under the name it already has, so the keep is never stored under a name
- *  the profile list does not hold. Throws when the browser refuses storage, having changed nothing. */
-export function saveKeepToActiveProfile(keep) {
+ *  the profile list does not hold. Throws when the browser refuses storage, having changed nothing.
+ *
+ *  `expectedProfileId` is the profile the person was shown, and asked about when it already held a
+ *  keep. Another tab can switch profiles while that question is open; the save is then refused with
+ *  ProfileChanged, because the profile it would land on is not the one they agreed to replace. */
+export function saveKeepToActiveProfile(keep, expectedProfileId) {
   const settings = loadSettings();
   const profileId = settings.activeWeightsId;
+  if (expectedProfileId !== undefined && profileId !== expectedProfileId) {
+    throw new ProfileChanged(`The active profile changed from ${expectedProfileId} to ${profileId} in another tab. Nothing was saved. Choose Save again to save to ${profileId}.`);
+  }
   const earlierText = storedKeepText(profileId);
   const profileIsNew = !activeWeights(settings);
   localStorage.setItem(keepKey(profileId), JSON.stringify(keep));
@@ -62,17 +79,15 @@ export function saveKeepToActiveProfile(keep) {
  *  leaves the profile and its keep where they were.
  *
  *  Throws, having changed nothing, when the profile is no longer there (another tab renamed or deleted
- *  it), and when a keep is already stored under the new name: that keep is a household's, left by an
- *  interrupted operation, and a rename must neither overwrite it nor hand it to this profile. */
+ *  it), and, through newProfileId, when a keep is already stored under the new name: that keep is a
+ *  household's, left by an interrupted operation, and a rename must neither overwrite it nor hand it
+ *  to this profile. */
 export function renameProfileWithKeep(fromId, typedName) {
   const settings = loadSettings();
   if (!profileIds(settings).includes(fromId) && settings.activeWeightsId !== fromId) {
     throw new Error(`There is no profile called ${fromId} any more. Reload the page and try again.`);
   }
   const newId = newProfileId(settings, typedName);
-  if (storedKeepText(newId) !== null) {
-    throw new Error(`A keep is already saved here under the name ${newId}. Choose another name, or delete that keep first.`);
-  }
   renameProfile(settings, fromId, typedName);
   const keepText = storedKeepText(fromId);
   if (keepText !== null) localStorage.setItem(keepKey(newId), keepText);

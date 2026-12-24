@@ -1,148 +1,184 @@
 ---
-// Keep: where the keep is uploaded — the fortnight the Fort Knight app exports, on a screen you can
-// read across a kitchen.
+// Slabs to keep: where a slab becomes keeps, and where a keep someone was handed is loaded.
 //
-// Fort Knight shows one day on a phone. This shows all fourteen, from a file the Fort Knight app exports and the person
-// who owns it loads here. Nothing is uploaded, nothing is held server-side, and this repository contains no
-// keep — scripts/fk_core/no_schedules.py makes that a check rather than a promise.
+// One file input takes either. A slab is read, checked and chiselled into stones here in the browser,
+// and the page lists the keeps the slab names: each can be downloaded as a file, or saved to the
+// profile active on this device. A keep file, the kind a Champion hands a knight, is checked and
+// offered for saving the same way.
 //
-// The server renders an empty shell on purpose. Everything real comes from the visitor's own file, so a
-// crawler, a build artefact and a stranger all see the same thing: a page asking for a file.
+// Nothing is uploaded. The reading, the chiselling and the keeps are all src/lib/slab and
+// src/lib/keeps, which make no request; scripts/offline-check.mjs runs this whole page with the
+// network cut and fails on any request at all.
 //
-// It resolves nothing. The keep arrives pre-joined by day key — Fort Knight did the joining, where its parity
-// suite covers it — so this page looks things up and draws them. That is not a shortcut: the site's own
-// FortKnight evaluator resolves Ostara and Fimbulsumar on sun-b and has no transition weeks, so a page that
-// resolved this data itself would be wrong for half the year.
-//
-// The drawing is not here: src/lib/keep-view.js builds the panels (shared with every keep-fed page),
-// src/components/KeepStyles.astro carries their styles (is:global, because the DOM is built in script),
-// and src/lib/keep-access.js decides what the stored keep is. What remains below is this page's own
-// wiring: its file picker, its Forget button, and its status line.
+// A file that is refused changes nothing: whatever was listed stays listed and whatever was saved stays
+// saved. Only the status line says why.
 import FaceLayout from "../../layouts/FaceLayout.astro";
-import KeepStyles from "../../components/KeepStyles.astro";
 ---
-<FaceLayout title="Keep" face="fortknight">
-  <KeepStyles />
+<FaceLayout title="Slabs to keep" face="fortknight">
   <section class="panel">
-    <h1>Keep</h1>
-    <p class="muted" id="keepIntro">
-      A fortnight from the Fort Knight app: what is being eaten, what is booked, and the shape of each day.
-      Load the keep the app exported — it stays on this device and is never uploaded.
+    <h1>Slabs to keep</h1>
+    <p>
+      Choose your fort’s slab, the Fort Knight spreadsheet, to make its keeps. Or choose a keep someone
+      gave you, to save it here. The file is read in your browser and is never uploaded.
     </p>
     <div class="button-row">
-      <label class="file-button">Fort Knight →
-        <span class="visually-hidden"> (choose your keep file)</span>
-        <input type="file" id="keepFileInput" accept="application/json" class="visually-hidden" /></label>
-      <button type="button" id="keepForgetButton" hidden>Forget this keep</button>
+      <label class="file-button">Choose a slab or a keep
+        <span class="visually-hidden"> (an .xlsx spreadsheet or a .json keep file)</span>
+        <input type="file" id="fileInput" accept=".xlsx,.json,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="visually-hidden" /></label>
     </div>
-    <p class="muted" id="keepStatus" role="status" aria-live="polite"></p>
-    <noscript><p class="muted">This page needs JavaScript to read your keep.</p></noscript>
+    <p id="fileStatus" role="status" aria-live="polite"></p>
+    <noscript><p class="muted">This page needs JavaScript to read your slab.</p></noscript>
   </section>
 
-  <div id="keepBody"></div>
+  <section class="panel" id="keepsPanel" aria-labelledby="keepsHeading" hidden>
+    <h2 id="keepsHeading">Keeps</h2>
+    <ul class="keeps-list" id="keepsList"></ul>
+  </section>
+
+  <section class="panel" aria-labelledby="savedHeading">
+    <h2 id="savedHeading">Saved on this profile</h2>
+    <p id="savedStatus">Checking…</p>
+  </section>
 </FaceLayout>
 
 <script>
-  import { validateKeep, readableDays, describeExportAge } from "../../lib/keep.js";
-  import { storeKeep, clearKeep } from "../../lib/keep-store.js";
-  import { readStoredKeep } from "../../lib/keep-access.js";
-  import { renderDayPanel, renderSeasonPanel, renderYearPanel } from "../../lib/keep-view.js";
-  import { localTodayIsoDate } from "../../lib/shared/clock.js";
-  import { maybePromptForProfile, unlockAchievement } from "../../lib/achievements.js";
+  import { unlockAchievement } from "../../lib/achievements.js";
+  import { KEEP_CHANGED_EVENT } from "../../lib/keeps/keep-store.js";
+  import { describeKeep, element } from "../../lib/keeps/keep-view.js";
+  import { keepHolders, makeKeep } from "../../lib/keeps/make-keep.js";
+  import { ProfileChanged, activeProfileKeep, readActiveKeep, saveKeepToActiveProfile } from "../../lib/keeps/profile-keeps.js";
+  import { readKeepText } from "../../lib/keeps/read-keep.js";
+  import { chisel } from "../../lib/slab/chisel.js";
+  import { readSlab } from "../../lib/slab/read-slab.js";
+  import { slugifyId } from "../../lib/shared/user-settings.js";
+  import { facePath } from "../../lib/faces.js";
 
-  const intro = document.getElementById("keepIntro");
-  const fileInput = document.getElementById("keepFileInput");
-  const forgetButton = document.getElementById("keepForgetButton");
-  const status = document.getElementById("keepStatus");
-  const body = document.getElementById("keepBody");
+  const fileInput = document.getElementById("fileInput");
+  const fileStatus = document.getElementById("fileStatus");
+  const keepsPanel = document.getElementById("keepsPanel");
+  const keepsList = document.getElementById("keepsList");
+  const savedStatus = document.getElementById("savedStatus");
 
-  function render(keep) {
-    body.replaceChildren();
-    const days = readableDays(keep);
-    for (const day of days) body.appendChild(renderDayPanel(day, { headingLevel: 2 }));
-    if (keep.season) body.appendChild(renderSeasonPanel(keep.season));
-    const yearPanel = keep.year ? renderYearPanel(keep.year) : null;
-    if (yearPanel) body.appendChild(yearPanel);
-
-    forgetButton.hidden = false;
-    intro.hidden = true;
-    const age = describeExportAge(keep, localTodayIsoDate());
-    status.textContent = `${days.length} days.` + (age
-      ? ` Exported ${age.exportedDay}.${age.stale ? " The season and the year are from that day — re-export to refresh them." : ""}`
-      : "");
-  }
-
-  function showLoadPrompt(message) {
-    body.replaceChildren();
-    forgetButton.hidden = true;
-    intro.hidden = false;
-    status.textContent = message ?? "";
-  }
-
-  function adopt(candidate) {
-    const check = validateKeep(candidate);
-    if (!check.ok) {
-      // A refused PICK leaves everything alone. The stored keep is still good and still on screen, so
-      // wiping the fortnight to report a bad file would take away the thing that was working — and the
-      // Forget button with it. Only the status line changes.
-      status.textContent = check.reason;
-      return false;
+  function describeSaved() {
+    const stored = readActiveKeep();
+    savedStatus.replaceChildren();
+    if (stored.status === "keep") {
+      savedStatus.append(`Profile ${stored.profileId} holds ${describeKeep(stored.keep)}. Its fortnight is on the `);
+      const overview = element("a", null, "Overview");
+      overview.href = facePath("fortknight");
+      savedStatus.append(overview, ".");
+    } else if (stored.status === "none") {
+      savedStatus.textContent = `No keep is saved on profile ${stored.profileId} yet.`;
+    } else {
+      savedStatus.textContent = stored.reason;
     }
-    render(check.keep);
-    // A keep that drew is a keep loaded: the "Moved In" achievement. Idempotent, so repeat loads
-    // cost nothing; and earning an achievement is what the once-ever create-profile prompt waits
-    // for. The stored-keep boot branch below does the same — it must, because a keep stored before
-    // this feature shipped never passed through here.
-    unlockAchievement("moved-in");
-    maybePromptForProfile();
-    return true;
   }
 
-  fileInput.addEventListener("change", async (event) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
+  function save(keep) {
+    const { profileId, hasKeep } = activeProfileKeep();
+    if (hasKeep && !confirm(`Profile ${profileId} already holds a keep. Replace it with ${describeKeep(keep)}?`)) return;
     try {
-      const text = await file.text();
-      const parsed = JSON.parse(text);
-      if (adopt(parsed)) {
-        try {
-          storeKeep(text);
-        } catch (error) {
-          // Drawn but not remembered — worth saying, because a reload would lose it.
-          status.textContent += " (This browser would not store it, so it will need loading again.)";
-        }
-      }
+      // The profile named in the question above is passed along, so a profile switched in another tab
+      // while the question was open is refused, not silently written to.
+      saveKeepToActiveProfile(keep, profileId);
     } catch (error) {
-      // Same reasoning as a refused pick: whatever is on screen stays there.
-      status.textContent = "That file is not readable JSON.";
+      fileStatus.textContent = error instanceof ProfileChanged
+        ? error.message
+        : "This browser would not store the keep. Nothing was changed. You can still download it.";
+      describeSaved();
+      return;
     }
-    event.target.value = "";
-  });
-
-  forgetButton.addEventListener("click", () => {
-    clearKeep();
-    showLoadPrompt("Forgotten. Load a keep to show the fortnight again.");
-  });
-
-  // Boot is readStoredKeep()'s decision, not this page's: every keep-fed page reloads into the same
-  // endings, and that module's header says why unreadable storage is forgotten but a readable keep the
-  // validator refuses is KEPT — a newer Fort Knight export must survive until the website deploys the
-  // update, and the person holding the phone cannot redeploy the site.
-  const stored = readStoredKeep();
-  if (stored.status === "none") {
-    showLoadPrompt("");
-  } else if (stored.status === "cleared") {
-    showLoadPrompt(stored.reason);
-  } else if (stored.status === "kept") {
-    // Reported, not forgotten: the keep stays stored, and the Forget button stays visible because it is
-    // now the only way this page offers to delete a keep it cannot draw.
-    showLoadPrompt(stored.reason);
-    forgetButton.hidden = false;
-  } else {
-    render(stored.keep);
-    // The stored-keep route earns "Moved In" too — it is the only way a keep stored before the
-    // achievements feature shipped can ever earn it. Idempotent, so every later boot is a no-op.
     unlockAchievement("moved-in");
-    maybePromptForProfile();
+    fileStatus.textContent = `Saved ${describeKeep(keep)} to profile ${profileId}.`;
   }
+
+  function download(keep) {
+    const name = `fort-knight-keep-${slugifyId(`${keep.meta.type} ${keep.meta.person ?? ""}`)}.json`;
+    const address = URL.createObjectURL(new Blob([JSON.stringify(keep, null, 2) + "\n"], { type: "application/json" }));
+    const link = element("a");
+    link.href = address;
+    link.download = name;
+    link.click();
+    // Not revoked at once: outside Chromium the download starts after this function returns, and an
+    // address revoked by then downloads nothing.
+    setTimeout(() => URL.revokeObjectURL(address), 60_000);
+    fileStatus.textContent = `Downloaded ${describeKeep(keep)} as ${name}.`;
+  }
+
+  /** One row of the list: whose keep, and what can be done with it. A button's name carries whose keep it
+   *  acts on, so a list of them is not a list of identical "Save" buttons. */
+  function keepRow(keep, { canDownload }) {
+    const row = element("li");
+    row.appendChild(element("span", "keeps-who", describeKeep(keep)));
+    const saveButton = element("button", null, "Save to this profile");
+    saveButton.type = "button";
+    saveButton.setAttribute("aria-label", `Save ${describeKeep(keep)} to this profile`);
+    saveButton.addEventListener("click", () => save(keep));
+    row.appendChild(saveButton);
+    if (canDownload) {
+      const downloadButton = element("button", null, "Download");
+      downloadButton.type = "button";
+      downloadButton.setAttribute("aria-label", `Download ${describeKeep(keep)}`);
+      downloadButton.addEventListener("click", () => download(keep));
+      row.appendChild(downloadButton);
+    }
+    return row;
+  }
+
+  function listKeeps(rows) {
+    keepsList.replaceChildren(...rows);
+    keepsPanel.hidden = false;
+  }
+
+  async function readChosenSlab(bytes) {
+    const slab = await readSlab(bytes);
+    if (!slab.ok) {
+      fileStatus.textContent = slab.reason;
+      return;
+    }
+    const stones = chisel(slab.tabs);
+    const holders = keepHolders(stones);
+    listKeeps(holders.map((holder) => {
+      if (holder.made) return keepRow(makeKeep(stones, holder), { canDownload: true });
+      const row = element("li");
+      row.appendChild(element("span", "keeps-who", `${holder.person}: a ${holder.type}’s keep is not made yet.`));
+      return row;
+    }));
+    const made = holders.filter((holder) => holder.made).length;
+    fileStatus.textContent = `Read the slab. ${made} keep${made === 1 ? "" : "s"} can be made from it.`;
+  }
+
+  function readChosenKeep(text) {
+    const result = readKeepText(text);
+    if (!result.ok) {
+      fileStatus.textContent = result.reason;
+      return;
+    }
+    listKeeps([keepRow(result.keep, { canDownload: false })]);
+    fileStatus.textContent = `Read ${describeKeep(result.keep)}.`;
+  }
+
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files?.[0];
+    if (!file) return;
+    fileStatus.textContent = "Reading…";
+    // One file at a time. A second file chosen while a large slab was still being read could finish
+    // first and then be replaced on screen by the slower, earlier one.
+    fileInput.disabled = true;
+    try {
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      // Told apart by content, not by name: a spreadsheet is a zip, and every zip starts "PK".
+      const isASpreadsheet = bytes[0] === 0x50 && bytes[1] === 0x4b;
+      if (isASpreadsheet) await readChosenSlab(bytes);
+      else readChosenKeep(new TextDecoder().decode(bytes));
+    } catch {
+      fileStatus.textContent = "That file could not be read.";
+    }
+    fileInput.disabled = false;
+    // Cleared so that choosing the same file again, after fixing it, is still a change.
+    fileInput.value = "";
+  });
+
+  document.addEventListener(KEEP_CHANGED_EVENT, describeSaved);
+  describeSaved();
 </script>

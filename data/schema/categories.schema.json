@@ -15,15 +15,18 @@
         "enum": [
           "meals",
           "cleaning",
-          "working",
+          "work",
           "spirituality-development",
           "friends-family",
           "health",
-          "operations"
+          "operations",
+          "events",
+          "shopping",
+          "tasks"
         ]
       },
-      "minItems": 7,
-      "maxItems": 7
+      "minItems": 10,
+      "maxItems": 10
     },
     "categories": {
       "type": "object",
@@ -81,11 +84,14 @@
             "enum": [
               "meals",
               "cleaning",
-              "working",
+              "work",
               "spirituality-development",
               "friends-family",
               "health",
-              "operations"
+              "operations",
+              "events",
+              "shopping",
+              "tasks"
             ]
           },
           "sourceRow": {

@@ -94,6 +94,11 @@ jobs:
       - name: Keyboard walkthrough audit
         run: npm run keyboard
 
+      # Same gate as local `npm run verify`: with the network cut, an invented slab becomes keeps, a
+      # keep is saved, downloaded and loaded back, and the fortnight is drawn. Any request fails it.
+      - name: Offline gate (a slab is never uploaded)
+        run: npm run offline
+
       # Same gate as local `npm run verify`: every page served from dist/ (the script serves it
       # itself) answers 200 and scrolls nowhere sideways — desktop, phone, 641px, plus 125% text,
       # root-font 200% at 320/390px on Studio, 320 CSS px reflow and 200% zoom at 160px on Studio.

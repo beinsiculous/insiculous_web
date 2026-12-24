@@ -1664,7 +1664,7 @@
   },
   "defaultAnswers": {
     "sentiment": {
-      "working": "struggle",
+      "work": "struggle",
       "friends-family": "enjoy"
     },
     "delegable": [
@@ -1672,7 +1672,7 @@
     ],
     "essential": [
       "health",
-      "working"
+      "work"
     ],
     "meals": {
       "perDay": 3,
