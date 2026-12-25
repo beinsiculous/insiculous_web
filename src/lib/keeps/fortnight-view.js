@@ -234,7 +234,7 @@ function listSection(plan, list, dayKey, level) {
   // The count in the day's card links here, and a heading takes no focus of its own accord.
   title.tabIndex = -1;
   section.appendChild(title);
-  const everyColumnStarred = `Every column of the ${list.tab} tab is starred in the slab, so none of it is shown here.`;
+  const everyColumnStarred = `Every column of the ${list.tab} tab is marked with ! in the slab, so none of it is shown here.`;
   if (list.rows.length === 0) section.appendChild(element("p", "stone-note muted", `No ${list.tab.toLowerCase()} on day ${dayKey}.`));
   else if (list.tab === "Tasks") section.appendChild(drawTaskGroups(plan, list.rows, level + 1) ?? element("p", "stone-note muted", everyColumnStarred));
   else section.appendChild(renderTabTable(list.tab, list.rows, { labelledBy: title.id, omit: ["Day Key"], starred: plan.starred[list.tab] }) ?? element("p", "stone-note muted", everyColumnStarred));

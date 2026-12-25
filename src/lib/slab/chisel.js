@@ -18,9 +18,9 @@
 import { DAYS_IN_A_FORTNIGHT, DEFAULT_START_WEEKDAY, SLAB_TABS, STONES, WEEKDAYS } from "./contract.js";
 
 export const STONE_FORMAT = "stone";
-/** 3 since a stone can list starred tabs, as 2 was for starred columns: a reader that knows only the
- *  version before would draw them. */
-export const STONE_VERSION = 3;
+/** 4 since the mark became an exclamation point, as 3 was for starred tabs and 2 for starred columns: a
+ *  reader that knows only the version before would draw what the fort starred. */
+export const STONE_VERSION = 4;
 
 /** A tab's row as a stone holds it: the contract's headers, in order, and nothing else. */
 function stoneRow(contract, row) {

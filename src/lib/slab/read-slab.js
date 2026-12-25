@@ -10,7 +10,7 @@
 //
 // What comes out is keyed by the contract's header text, never the file's, so a stray space after a
 // header in the spreadsheet does not reach a stone.
-import { DAYS_IN_A_FORTNIGHT, KEEP_TYPES, MOST_BLOCKS_IN_A_DAY, SLAB_TABS, WEEKDAYS, HEADERS_THE_SITE_READS } from "./contract.js";
+import { DAYS_IN_A_FORTNIGHT, FORMER_OFF_SCREEN_MARK, KEEP_TYPES, MOST_BLOCKS_IN_A_DAY, OFF_SCREEN_MARK, SLAB_TABS, WEEKDAYS, HEADERS_THE_SITE_READS } from "./contract.js";
 import { normalizeName } from "./normalize.js";
 import { SlabRefusal } from "./refusal.js";
 import { readWorkbook } from "./xlsx.js";
@@ -47,10 +47,17 @@ function trimmedRows(sheet) {
   return rows;
 }
 
-/** A header as the contract has it: a fort stars a header to keep that column off the screen, and the
- *  star is a mark on the column, never part of its name. */
+/** A header as the contract has it: a fort marks a header to keep that column off the screen, and the
+ *  mark is on the column, never part of its name. */
 function withoutStars(header) {
-  return typeof header === "string" ? header.replaceAll("*", "").trim() : header;
+  return typeof header === "string" ? header.replaceAll(OFF_SCREEN_MARK, "").trim() : header;
+}
+
+/** What to tell a fort whose header would be right but for the mark the site read before this one. */
+function formerMarkNote(found, header, tab) {
+  if (typeof found !== "string" || found.replaceAll(FORMER_OFF_SCREEN_MARK, "").trim() !== header) return "";
+  if ((HEADERS_THE_SITE_READS[tab] ?? []).includes(header)) return ` Remove the \`${FORMER_OFF_SCREEN_MARK}\`: the site reads that column, so it cannot be kept off the screen.`;
+  return ` The mark that keeps a column off the screen is now \`${OFF_SCREEN_MARK}\`: write \`${header}${OFF_SCREEN_MARK}\`.`;
 }
 
 /** One tab's data rows, each an object keyed by the contract's headers with null for a blank cell, and
@@ -77,13 +84,13 @@ function readTab(contract, sheet, starredHeaders) {
       if (found === header) return;
       if ((HEADERS_THE_SITE_READS[contract.tab] ?? []).includes(header)) {
         throw new SlabRefusal(
-          `Cell ${cellName(index + 1, headerRow.number)} of the \`${contract.tab}\` tab stars the \`${header}\` column, which cannot be starred: the site reads that column to build the fortnight and the keeps. Remove the star.`,
+          `Cell ${cellName(index + 1, headerRow.number)} of the \`${contract.tab}\` tab marks the \`${header}\` column with \`${OFF_SCREEN_MARK}\`, which cannot be kept off the screen: the site reads that column to build the fortnight and the keeps. Remove the mark.`,
         );
       }
       starredHeaders.push(header);
     } else {
       throw new SlabRefusal(
-        `Cell ${cellName(index + 1, headerRow.number)} of the \`${contract.tab}\` tab must be the header \`${header}\`${found === undefined ? ", and it is blank" : `, and it says \`${found}\``}.`,
+        `Cell ${cellName(index + 1, headerRow.number)} of the \`${contract.tab}\` tab must be the header \`${header}\`${found === undefined ? ", and it is blank" : `, and it says \`${found}\``}.${formerMarkNote(found, header, contract.tab)}`,
       );
     }
   });
@@ -248,10 +255,10 @@ function checkRooms(tabs) {
   }
 }
 
-/** A sheet's name as the contract has its tab: a fort stars a tab's name to keep the whole tab off the
- *  screen, and the star is a mark on the tab, never part of its name. */
+/** A sheet's name as the contract has its tab: a fort ends a tab's name with the mark to keep the whole
+ *  tab off the screen, and the mark is on the tab, never part of its name. */
 function tabOfSheet(sheet) {
-  return sheet.name.endsWith("*") ? sheet.name.slice(0, -1).trimEnd() : sheet.name;
+  return sheet.name.endsWith(OFF_SCREEN_MARK) ? sheet.name.slice(0, -1).trimEnd() : sheet.name;
 }
 
 function checkTabNames(workbook) {
@@ -259,6 +266,10 @@ function checkTabNames(workbook) {
   const found = workbook.sheets.map(tabOfSheet);
   const missing = expected.filter((tab) => !found.includes(tab));
   const extra = found.filter((tab) => !expected.includes(tab));
+  const formerlyMarked = missing.find((tab) => workbook.sheets.some((sheet) => sheet.name.endsWith(FORMER_OFF_SCREEN_MARK) && sheet.name.slice(0, -1).trimEnd() === tab));
+  if (formerlyMarked !== undefined) {
+    throw new SlabRefusal(`The slab has a tab named \`${formerlyMarked}${FORMER_OFF_SCREEN_MARK}\`. The mark that keeps a tab off the screen is now \`${OFF_SCREEN_MARK}\`: name it \`${formerlyMarked}${OFF_SCREEN_MARK}\`.`);
+  }
   if (missing.length > 0) {
     throw new SlabRefusal(`The slab has no ${quoted(missing)} tab${missing.length === 1 ? "" : "s"}; a Fort Knight slab has ten tabs, one for each category.`);
   }

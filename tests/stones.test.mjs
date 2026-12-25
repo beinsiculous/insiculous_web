@@ -72,7 +72,7 @@ test('a stone lists the columns its fort starred, and keeps every cell as writte
   assert.deepEqual(folkKnowledge.starred, { 'Friends&Family': [...INVENTED_STARRED_HEADERS] });
   const row = folkKnowledge.tabs['Friends&Family'].find((entry) => entry.Recipient === INVENTED_STARRED_CELL.person);
   assert.equal(row[INVENTED_STARRED_CELL.header], INVENTED_STARRED_CELL.written);
-  assert.equal(Object.keys(row).some((header) => header.includes('*')), false);
+  assert.equal(Object.keys(row).some((header) => header.includes('!')), false);
   for (const stone of stones) if (stone !== folkKnowledge) assert.equal(Object.hasOwn(stone, 'starred'), false, stone.meta.stone);
 });
 

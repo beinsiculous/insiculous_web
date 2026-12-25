@@ -10,7 +10,7 @@
       "additionalProperties": false,
       "properties": {
         "format": { "const": "stone" },
-        "version": { "type": "integer", "const": 3 },
+        "version": { "type": "integer", "const": 4 },
         "stone": { "enum": ["fort-knight", "fix-knit", "fork-knife", "fresh-keep", "folk-knowledge", "foe-kiss", "fun-knee", "fret-knot"] },
         "name": { "enum": ["Fort Knight", "Fix Knit", "Fork Knife", "Fresh Keep", "Folk Knowledge", "Foe Kiss", "Fun Knee", "Fret Knot"] },
         "categories": {
