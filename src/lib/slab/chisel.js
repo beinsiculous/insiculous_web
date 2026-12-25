@@ -45,7 +45,7 @@ function defaultOperations(headers) {
 
 /** Cut what readSlab returned into the eight stones, in the order of STONES: its `tabs`, the `headers`
  *  of each in the slab's order, the headers the fort `starred`, by tab, and the `starredTabs`. */
-export function chisel({ tabs, headers, starred = {}, starredTabs = [] }) {
+export function chisel({ tabs, headers, starred = {}, starredTabs = [], shared = {}, sharedTabs = [] }) {
   const contracts = new Map(SLAB_TABS.map((contract) => [contract.tab, contract]));
   return STONES.map((stone) => {
     const cut = {
@@ -65,6 +65,11 @@ export function chisel({ tabs, headers, starred = {}, starredTabs = [] }) {
     if (starredHere.length > 0) cut.starred = Object.fromEntries(starredHere);
     const starredTabsHere = stone.tabs.filter((tab) => starredTabs.includes(tab));
     if (starredTabsHere.length > 0) cut.starredTabs = starredTabsHere;
+    // What the fort marked for every keep, listed the way its stars are: the keep maker reads them.
+    const sharedHere = stone.tabs.filter((tab) => (shared[tab] ?? []).length > 0).map((tab) => [tab, [...shared[tab]]]);
+    if (sharedHere.length > 0) cut.shared = Object.fromEntries(sharedHere);
+    const sharedTabsHere = stone.tabs.filter((tab) => sharedTabs.includes(tab));
+    if (sharedTabsHere.length > 0) cut.sharedTabs = sharedTabsHere;
     if (stone.key === "fix-knit") {
       const operationsAreDefault = cut.tabs.Operations.length === 0;
       if (operationsAreDefault) {

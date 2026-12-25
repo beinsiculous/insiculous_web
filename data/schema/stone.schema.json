@@ -343,6 +343,112 @@
         "enum": ["Cleaning", "Friends&Family", "Health", "Meals", "Operations", "Spirituality&Development", "Work", "Events", "Shopping", "Tasks"]
       }
     },
+    "shared": {
+      "$comment": "The headers the fort marked with @ in its slab, by tab: columns every keep carries, with every row of the tab.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Cleaning": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Friends&Family": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Health": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Meals": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Operations": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Spirituality&Development": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Work": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Events": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Shopping": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Tasks": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        }
+      }
+    },
+    "sharedTabs": {
+      "$comment": "The tabs whose names the fort marked with @ in its slab: tabs every keep carries whole.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": ["Cleaning", "Friends&Family", "Health", "Meals", "Operations", "Spirituality&Development", "Work", "Events", "Shopping", "Tasks"]
+      }
+    },
     "fortnight": {
       "type": "object",
       "required": ["startWeekday", "operationsAreDefault"],

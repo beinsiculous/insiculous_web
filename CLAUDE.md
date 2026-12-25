@@ -212,8 +212,11 @@ the default ones starting on a Sunday.
 `{ meta: { format: "fort-knight-keep", version, type, person }, stones }`. Who receives which type
 is the `Keep` column of the slab's `Friends&Family` tab. Two types are made today. A **Champion's**
 keep is every stone whole. A **Knight's** keep holds their own `Friends&Family` row, the `Events`
-and `Tasks` rows whose `Category` cell names them, `Operations`, `Work` and `Shopping` whole, and of the seasons tab only the columns the site reads
-(`Season`, `Season Start On The Sunday...` and `Emoji`), which is what gives a knight's days their dates;
+and `Tasks` rows whose `Category` cell names them, `Operations`, `Work` and `Shopping` whole, and of every other tab the columns the site reads
+(`required` and `readWhenPresent`; the seasons' are what give a knight's days their dates). A fort
+adds to that with `@` (`SHARED_MARK`): a column whose header ends in it travels in every keep with
+every row of its tab, and a tab whose name ends in it travels whole. The mark is never part of the
+name, and a stone lists what was marked under `shared` and `sharedTabs`;
 a stone none of whose tabs a knight receives does not travel at all. `read-keep.js` is the one
 check a loaded or stored keep gets before a page draws it, and it is looser than the schema on
 purpose: it ignores a field, stone or tab it does not know, and it refuses a `meta.version`

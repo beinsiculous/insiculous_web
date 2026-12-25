@@ -47,6 +47,10 @@ export const STONES = Object.freeze([
  *  stay one: a spreadsheet file allows no asterisk in a tab's name, so Google Sheets drops it on export
  *  and the tab arrives unmarked. */
 export const OFF_SCREEN_MARK = "!";
+/** The mark a fort ends a tab's name or a header with to say that every keep carries it: a marked
+ *  column travels with every row of its tab, and a marked tab travels whole, whoever the keep is for.
+ *  The mark is on the tab or the column, never part of its name. */
+export const SHARED_MARK = "@";
 /** The mark before this one, named only to tell a fort that still writes it what to write instead. */
 export const FORMER_OFF_SCREEN_MARK = "*";
 

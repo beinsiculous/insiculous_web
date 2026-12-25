@@ -11,7 +11,7 @@
 // A tab's columns are the fort's own, but for the ones the contract requires: those must be there under
 // their exact headers, in any column. What comes out is keyed by each header's name, trimmed and without
 // its mark, so a stray space after a header in the spreadsheet does not reach a stone.
-import { DAYS_IN_A_FORTNIGHT, FORMER_OFF_SCREEN_MARK, KEEP_TYPES, MOST_BLOCKS_IN_A_DAY, OFF_SCREEN_MARK, SLAB_TABS, WEEKDAYS, HEADERS_THE_SITE_READS } from "./contract.js";
+import { DAYS_IN_A_FORTNIGHT, FORMER_OFF_SCREEN_MARK, KEEP_TYPES, MOST_BLOCKS_IN_A_DAY, OFF_SCREEN_MARK, SHARED_MARK, SLAB_TABS, WEEKDAYS, HEADERS_THE_SITE_READS } from "./contract.js";
 import { normalizeName } from "./normalize.js";
 import { SlabRefusal } from "./refusal.js";
 import { readWorkbook } from "./xlsx.js";
@@ -51,6 +51,13 @@ function trimmedRows(sheet) {
   return rows;
 }
 
+/** `text` without the marks for every keep that end it, and whether it had any. */
+function withoutSharedMarks(text) {
+  let name = text.trimEnd();
+  while (name.endsWith(SHARED_MARK)) name = name.slice(0, -SHARED_MARK.length).trimEnd();
+  return { name, isShared: name !== text.trimEnd() };
+}
+
 /** A header's name: a fort marks a header to keep that column off the screen, and the mark is on the
  *  column, never part of its name. */
 function withoutStars(header) {
@@ -65,7 +72,9 @@ function listed(names) {
 /** Refuse a header that carries the mark the site read before this one. Left alone it would be a
  *  column of that very name, shown on the screen its fort meant to keep it off. */
 function refuseTheFormerMark(tab, cellAt, written) {
-  const isMarked = written.endsWith(FORMER_OFF_SCREEN_MARK) || written.startsWith(FORMER_OFF_SCREEN_MARK);
+  // The mark for every keep may follow it: `Shirt*@` still carries the former mark.
+  const marked = withoutSharedMarks(written).name;
+  const isMarked = marked.endsWith(FORMER_OFF_SCREEN_MARK) || marked.startsWith(FORMER_OFF_SCREEN_MARK);
   if (!isMarked) return;
   const name = written.replaceAll(FORMER_OFF_SCREEN_MARK, "").trim();
   throw new SlabRefusal(
@@ -77,8 +86,9 @@ function refuseTheFormerMark(tab, cellAt, written) {
 
 /** The columns of a tab from its header row, as a map from each header's name to its column, in the
  *  slab's order. A header is whatever the fort wrote, but for the required ones, which must be there
- *  exactly. Every header the fort starred is added to `starredHeaders`, by its name. */
-function readHeaders(contract, headerRow, starredHeaders) {
+ *  exactly. Every header the fort starred is added to `starredHeaders`, by its name, and every header
+ *  it marked for every keep to `sharedHeaders`. */
+function readHeaders(contract, headerRow, starredHeaders, sharedHeaders) {
   const { tab } = contract;
   const columnOf = new Map();
   const cellOfName = new Map();
@@ -86,16 +96,18 @@ function readHeaders(contract, headerRow, starredHeaders) {
     const written = String(value);
     const cellAt = cellName(column, headerRow.number);
     refuseTheFormerMark(tab, cellAt, written);
-    const name = withoutStars(written);
+    const unstarred = withoutStars(written);
+    const { name, isShared } = withoutSharedMarks(unstarred);
     if (name === "") {
-      throw new SlabRefusal(`Cell ${cellAt} of the \`${tab}\` tab is a mark with no header; write the column's name before the \`${OFF_SCREEN_MARK}\`.`);
+      throw new SlabRefusal(`Cell ${cellAt} of the \`${tab}\` tab is a mark with no header; write the column's name before the \`${isShared ? SHARED_MARK : OFF_SCREEN_MARK}\`.`);
     }
+    if (isShared) sharedHeaders.push(name);
     const earlier = cellOfName.get(normalizeName(name));
     if (earlier !== undefined) {
       throw new SlabRefusal(`The \`${tab}\` tab has two columns headed \`${name}\`, in cells ${earlier} and ${cellAt}; give each column its own header.`);
     }
     cellOfName.set(normalizeName(name), cellAt);
-    if (name !== written) {
+    if (unstarred !== written) {
       if ((HEADERS_THE_SITE_READS[tab] ?? []).includes(name)) {
         throw new SlabRefusal(
           `Cell ${cellAt} of the \`${tab}\` tab marks the \`${name}\` column with \`${OFF_SCREEN_MARK}\`, which cannot be kept off the screen: the site reads that column to build the fortnight and the keeps. Remove the mark.`,
@@ -123,7 +135,7 @@ function readHeaders(contract, headerRow, starredHeaders) {
 /** One tab as `{ rows, columnOf }`. `rows` are its data rows, each an object keyed by the tab's headers
  *  in the slab's order, with null for a blank cell, and carrying its spreadsheet row number under
  *  ROW_NUMBER for the checks that follow. `columnOf` maps each header to its column. */
-function readTab(contract, sheet, starredHeaders) {
+function readTab(contract, sheet, starredHeaders, sharedHeaders) {
   const rows = trimmedRows(sheet);
   if (rows.length === 0) return { rows: [], columnOf: new Map() };
   const [headerRow, ...dataRows] = rows;
@@ -138,7 +150,7 @@ function readTab(contract, sheet, starredHeaders) {
     );
   }
 
-  const columnOf = readHeaders(contract, headerRow, starredHeaders);
+  const columnOf = readHeaders(contract, headerRow, starredHeaders, sharedHeaders);
   const headedColumns = new Set(columnOf.values());
   for (const row of dataRows) {
     for (const column of row.cells.keys()) {
@@ -301,10 +313,21 @@ function checkRooms(tabs) {
   }
 }
 
-/** A sheet's name as the contract has its tab: a fort ends a tab's name with the mark to keep the whole
- *  tab off the screen, and the mark is on the tab, never part of its name. */
+/** The marks a sheet's name ends with, in whatever order the fort wrote them. */
+function marksOfSheet(sheet) {
+  let name = sheet.name;
+  const marks = [];
+  while (name.endsWith(OFF_SCREEN_MARK) || name.endsWith(SHARED_MARK)) {
+    marks.push(name.at(-1));
+    name = name.slice(0, -1).trimEnd();
+  }
+  return { name, marks };
+}
+
+/** A sheet's name as the contract has its tab: a fort ends a tab's name with a mark to keep the whole
+ *  tab off the screen or to give it to every keep, and a mark is on the tab, never part of its name. */
 function tabOfSheet(sheet) {
-  return sheet.name.endsWith(OFF_SCREEN_MARK) ? sheet.name.slice(0, -1).trimEnd() : sheet.name;
+  return marksOfSheet(sheet).name;
 }
 
 function checkTabNames(workbook) {
@@ -312,7 +335,10 @@ function checkTabNames(workbook) {
   const found = workbook.sheets.map(tabOfSheet);
   const missing = expected.filter((tab) => !found.includes(tab));
   const extra = found.filter((tab) => !expected.includes(tab));
-  const formerlyMarked = missing.find((tab) => workbook.sheets.some((sheet) => sheet.name.endsWith(FORMER_OFF_SCREEN_MARK) && sheet.name.slice(0, -1).trimEnd() === tab));
+  const formerlyMarked = missing.find((tab) => workbook.sheets.some((sheet) => {
+    const { name } = marksOfSheet(sheet);
+    return name.endsWith(FORMER_OFF_SCREEN_MARK) && marksOfSheet({ name: name.slice(0, -1).trimEnd() }).name === tab;
+  }));
   if (formerlyMarked !== undefined) {
     throw new SlabRefusal(`The slab has a tab named \`${formerlyMarked}${FORMER_OFF_SCREEN_MARK}\`. The mark that keeps a tab off the screen is now \`${OFF_SCREEN_MARK}\`: name it \`${formerlyMarked}${OFF_SCREEN_MARK}\`.`);
   }
@@ -331,7 +357,8 @@ function checkTabNames(workbook) {
  *  a header that is a whole number sorts itself to the front of an object), and
  *  `tabs` has one array of rows for each of the ten tabs, in the contract's order, each row keyed by the
  *  tab's headers in the slab's order, with the row it came from under ROW_NUMBER, and `starred` lists, for each tab that has any,
- *  the headers the fort starred, and `starredTabs` the tabs whose own names it starred; or
+ *  the headers the fort starred, and `starredTabs` the tabs whose own names it starred; `shared` and
+ *  `sharedTabs` list the same way the headers and the tabs it marked for every keep; or
  *  `{ ok: false, reason }`, one sentence. */
 export async function readSlab(bytes) {
   try {
@@ -344,12 +371,18 @@ export async function readSlab(bytes) {
     const contracts = {};
     const starred = {};
     const starredTabs = [];
+    const shared = {};
+    const sharedTabs = [];
     for (const contract of SLAB_TABS) {
       contracts[contract.tab] = contract;
       const starredHeaders = [];
       const sheet = workbook.sheets.find((candidate) => tabOfSheet(candidate) === contract.tab);
-      if (sheet.name !== contract.tab) starredTabs.push(contract.tab);
-      read[contract.tab] = readTab(contract, sheet, starredHeaders);
+      const { marks } = marksOfSheet(sheet);
+      if (marks.includes(OFF_SCREEN_MARK)) starredTabs.push(contract.tab);
+      if (marks.includes(SHARED_MARK)) sharedTabs.push(contract.tab);
+      const sharedHeaders = [];
+      read[contract.tab] = readTab(contract, sheet, starredHeaders, sharedHeaders);
+      if (sharedHeaders.length > 0) shared[contract.tab] = sharedHeaders;
       tabs[contract.tab] = read[contract.tab].rows;
       headers[contract.tab] = [...read[contract.tab].columnOf.keys()];
       if (starredHeaders.length > 0) starred[contract.tab] = starredHeaders;
@@ -363,7 +396,7 @@ export async function readSlab(bytes) {
     if (tabs.Work.length > MOST_BLOCKS_IN_A_DAY) {
       throw new SlabRefusal(`The \`Work\` tab has ${tabs.Work.length} blocks; a day has from 1 to ${MOST_BLOCKS_IN_A_DAY}.`);
     }
-    return { ok: true, tabs, headers, starred, starredTabs };
+    return { ok: true, tabs, headers, starred, starredTabs, shared, sharedTabs };
   } catch (error) {
     if (error instanceof SlabRefusal) return { ok: false, reason: error.message };
     throw error;

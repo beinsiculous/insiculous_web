@@ -353,8 +353,8 @@ test("a tab whose name is starred is read like any other, and nothing of it reac
   assert.deepEqual(slab.starredTabs, ["Meals", "Work", "Tasks"]);
   const { champion, knight } = await keepsOf(tabs);
   assert.deepEqual(champion.stones.find((stone) => stone.meta.stone === "fort-knight").starredTabs, ["Tasks"]);
-  // A Knight's keep carries Work and Tasks, not Meals, and a tab's star travels only with the tab.
-  assert.deepEqual(knight.stones.flatMap((stone) => stone.starredTabs ?? []).sort(), ["Tasks", "Work"]);
+  // A tab's star travels with the tab, and a Knight's keep carries some of all three.
+  assert.deepEqual(knight.stones.flatMap((stone) => stone.starredTabs ?? []).sort(), ["Meals", "Tasks", "Work"]);
 
   const read = readKeep(JSON.parse(JSON.stringify(champion)));
   assert.equal(read.ok, true, read.reason);

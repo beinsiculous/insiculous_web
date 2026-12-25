@@ -204,11 +204,13 @@ export function drawTaskGroups(plan, rows, level) {
   for (const row of rows) {
     const subject = plan.shown("Tasks", row, "Subject");
     const said = [plan.shown("Tasks", row, "Task"), plan.shown("Tasks", row, "Category")].filter((part) => part !== null);
-    if (said.length === 0) continue;
+    // A row may be all columns of the fort's own: another person's task, of which this keep was given
+    // only those.
     for (const header of ownHeaders) {
       const value = plan.shown("Tasks", row, header);
       if (value !== null) said.push(`${header}: ${value}`);
     }
+    if (said.length === 0) continue;
     const key = subject === null ? "" : String(subject);
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(said);

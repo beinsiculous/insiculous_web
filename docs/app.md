@@ -97,7 +97,9 @@ None of these makes a request. The two formats are specified in `docs/keep-forma
 
 - **Two types are made.** A Champion's keep is every stone whole. A Knight's keep holds their own
   `Friends&Family` row, the `Events` and `Tasks` rows that name them, `Operations`, `Work` and
-  `Shopping` whole, and of `Spirituality&Development` only `Season`, `Season Start On The Sunday...` and `Emoji`. Royal's, Guest's and Public keeps are not made yet.
+  `Shopping` whole, and of every other tab only the columns the site reads. A column or a tab the
+  fort ends with `@` in its slab travels in every keep, a column with every row of its tab and a
+  tab whole. Royal's, Guest's and Public keeps are not made yet.
 - **One keep per profile.** A keep is stored in `localStorage` under
   `beinsiculous.fort-knight-keep.<profileId>`, apart from the settings record that holds the
   profiles. Saving onto a profile that already holds a keep asks first. A profile that is active

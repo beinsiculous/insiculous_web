@@ -28,7 +28,9 @@ function drawFortKnightGroups(plan, level, table) {
   fortKnightGroups(plan.tabs[PEOPLE_TAB]).forEach((group, index) => {
     const heading = element(`h${level}`, null, group.title);
     heading.id = `fortKnights-${index}`;
-    wrapper.append(heading, table(group.rows, { labelledBy: heading.id }));
+    // Rows that carry only some columns are drawn with those columns, not with a blank under every other.
+    const headers = group.sharedOnly ? plan.headers[PEOPLE_TAB].filter((header) => group.rows.some((row) => Object.hasOwn(row, header))) : plan.headers[PEOPLE_TAB];
+    wrapper.append(heading, table(group.rows, { labelledBy: heading.id, headers }));
   });
   return wrapper;
 }

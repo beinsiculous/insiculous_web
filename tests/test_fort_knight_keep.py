@@ -4,6 +4,7 @@ A keep is checked in two layers, because check_schema has no way for one schema 
 data/schema/fort-knight-keep.schema.json certifies the envelope, and every stone inside is checked
 against data/schema/stone.schema.json. The keeps come from the invented slab the JavaScript tests build.
 """
+import copy
 import json
 import unittest
 
@@ -24,11 +25,14 @@ import {{ chisel }} from {source_uri("src", "lib", "slab", "chisel.js")};
 import {{ keepHolders, makeKeep }} from {source_uri("src", "lib", "keeps", "make-keep.js")};
 const tabs = inventedTabsWithStars();
 for (const emptied of inputs.emptyTabs) rowsOf(tabs, emptied).length = 1;
+for (const [tab, column] of inputs.markedForEveryKeep ?? []) rowsOf(tabs, tab)[0][column] += "@";
 const slab = await readSlab(buildSlabFile(tabs));
 if (!slab.ok) throw new Error(slab.reason);
 const stones = chisel(slab);
 process.stdout.write(JSON.stringify(keepHolders(stones).filter((holder) => holder.made).map((holder) => makeKeep(stones, holder))));
 """
+
+TABS_WHOSE_ROWS_BELONG_TO_PEOPLE = ("Friends&Family", "Events", "Tasks")
 
 
 class FortKnightKeepSchemaTest(unittest.TestCase):
@@ -38,11 +42,23 @@ class FortKnightKeepSchemaTest(unittest.TestCase):
         cls.keep_schema = json.loads((schema_directory / "fort-knight-keep.schema.json").read_text(encoding="utf-8"))
         cls.stone_schema = json.loads((schema_directory / "stone.schema.json").read_text(encoding="utf-8"))
 
+    def stone_schema_for(self, keep):
+        """The stone schema as a keep of this type meets it. In a Knight's keep another person's row of a
+        tab whose rows belong to people carries only the columns the fort marked for every keep, so the
+        headers a whole row must have are not required of it."""
+        if not isinstance(keep, dict) or keep.get("meta", {}).get("type") != "Knight":
+            return self.stone_schema
+        schema = copy.deepcopy(self.stone_schema)
+        for tab in TABS_WHOSE_ROWS_BELONG_TO_PEOPLE:
+            schema["properties"]["tabs"]["properties"][tab]["items"]["required"] = []
+        return schema
+
     def problems(self, keep):
         report = ValidationReport()
         check_schema(keep, self.keep_schema, "keep", report)
+        stone_schema = self.stone_schema_for(keep)
         for index, stone in enumerate(keep.get("stones", []) if isinstance(keep, dict) else []):
-            check_schema(stone, self.stone_schema, f"keep.stones[{index}]", report)
+            check_schema(stone, stone_schema, f"keep.stones[{index}]", report)
         return report.errors
 
     def test_the_schema_uses_only_keywords_the_checker_implements(self):
@@ -53,6 +69,17 @@ class FortKnightKeepSchemaTest(unittest.TestCase):
         self.assertEqual([keep["meta"]["type"] for keep in keeps], ["Champion", "Knight", "Knight"])
         for keep in keeps:
             self.assertEqual(self.problems(keep), [], keep["meta"]["person"])
+
+    def test_keeps_made_from_a_slab_that_marks_columns_for_every_keep_conform(self):
+        keeps = run_node(MAKE_EVERY_KEEP, {"emptyTabs": [], "markedForEveryKeep": [["Tasks", 3], ["Friends&Family", 16], ["Meals", 1]]})
+        champion, knight = keeps[0], keeps[1]
+        self.assertEqual(self.problems(champion), [])
+        self.assertEqual(self.problems(knight), [])
+        champions_stone = next(stone for stone in champion["stones"] if stone["meta"]["stone"] == "fort-knight")
+        self.assertEqual(champions_stone["shared"], {"Tasks": ["Task"]})
+        knights_tasks = next(stone for stone in knight["stones"] if stone["meta"]["stone"] == "fort-knight")["tabs"]["Tasks"]
+        self.assertEqual(len(knights_tasks), len(champions_stone["tabs"]["Tasks"]))
+        self.assertTrue(any(list(row) == ["Task"] for row in knights_tasks))
 
     def test_the_keep_of_a_fort_that_names_nobody_conforms(self):
         keeps = run_node(MAKE_EVERY_KEEP, {"emptyTabs": ["Friends&Family", "Events", "Tasks"]})

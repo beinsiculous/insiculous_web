@@ -174,11 +174,23 @@ Every stone, whole: all eight, in the order of the table above.
 | Folk Knowledge | `Friends&Family` | the knight's own row |
 | Fret Knot | `Work` | every row |
 | Foe Kiss | `Spirituality&Development` | every row, but only the columns the site reads: `Season`, `Season Start On The Sunday...` and `Emoji`. They are what date a knight's days. A tab that has columns but not both of the first two does not travel |
+| Fork Knife | `Meals` | every row, but only `Season` |
+| Fresh Keep | `Cleaning` | every row, but only `Room` |
+| any | a tab whose name ends in `@` in the slab | every row, whole |
+| any | a column whose header ends in `@` in the slab | every row of its tab, other people's included, with that column |
 
 - A knight is matched by name whatever the letter case and spacing of the cell that names them.
 - A row whose `Category` cell names a category, not a person, belongs to the fort and stays in the
   Champion's keep.
-- The Fork Knife, Fresh Keep and Fun Knee stones do not travel at all, not even as empty
+- A stone lists what its fort marked with `@` under `shared` (headers, by tab) and `sharedTabs`, as
+  it lists stars. The mark is not part of a header or a tab's name. A Knight's keep carries neither
+  list: what it holds was settled when it was made.
+- On `Events`, `Tasks` and `Friends&Family`, a row that is not the knight's own travels only as its
+  `@` columns, and not at all when they are blank. Such a row has no `Category` or `Recipient`, so
+  in a Knight's keep the rows of these three tabs are the one place a row may lack a required header
+  or any other header of its tab; `tests/test_fort_knight_keep.py` checks a Knight's keep against
+  the stone schema with exactly that allowance.
+- The Fun Knee stone, with no column the site reads, does not travel unless the fort marks some of it: no stone travels at all, not even as empty
   shells: an empty `Health` tab in a knight's keep would read as "this fort has no health
   reminders".
 - A knight no event or task names still gets a keep, with empty `Events` and `Tasks` arrays.

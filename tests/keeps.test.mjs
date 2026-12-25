@@ -8,7 +8,7 @@ import {
   ProfileChanged, activeProfileKeep, deleteProfileWithKeep, keepsWithoutAProfile, renameProfileWithKeep, saveKeepToActiveProfile,
 } from '../src/lib/keeps/profile-keeps.js';
 import { shownValue } from '../src/lib/keeps/keep-view.js';
-import { readKeep, readKeepText, starredOfKeep, tabsOfKeep } from '../src/lib/keeps/read-keep.js';
+import { headersOfKeep, readKeep, readKeepText, starredOfKeep, tabsOfKeep } from '../src/lib/keeps/read-keep.js';
 import {
   createProfile, duplicateProfile, loadSettings, newProfileId, profileIds, saveSettings, switchProfile, takenProfileIds,
 } from '../src/lib/shared/user-settings.js';
@@ -100,7 +100,11 @@ test('the Champion\'s keep is every stone whole', async () => {
 test('a Knight\'s keep holds their own row, the rows that name them, and what every knight shares', async () => {
   const stones = await stonesOf();
   const tabs = tabsOfKeep(await keepFor('Juniper Vale'));
-  assert.deepEqual(Object.keys(tabs).sort(), ['Events', 'Friends&Family', 'Operations', 'Shopping', 'Spirituality&Development', 'Tasks', 'Work']);
+  assert.deepEqual(Object.keys(tabs).sort(), ['Cleaning', 'Events', 'Friends&Family', 'Meals', 'Operations', 'Shopping', 'Spirituality&Development', 'Tasks', 'Work']);
+  // Of a tab that is the fort's, only the columns the site reads.
+  assert.deepEqual(tabs.Meals, [{ Season: 'Winter' }, { Season: 'Summer' }]);
+  assert.deepEqual(tabs.Cleaning.map((row) => Object.keys(row)), tabs.Cleaning.map(() => ['Room']));
+  assert.deepEqual(headersOfKeep(await keepFor('Juniper Vale')).Meals, ['Season']);
   // Of the seasons, only what dates the days: each one's name and the words for its start.
   assert.deepEqual(tabs['Spirituality&Development'], [
     { Season: 'Winter', 'Season Start On The Sunday...': 'On or after December 1' },
@@ -120,8 +124,56 @@ test('nothing that is not a knight\'s own travels in their keep', async () => {
     'Rowan Vale', 'Ash Vale', 'Grandma Fern', 'Cousin Reed', 'The dog', 'Prefers wool', 'Deep winter',
     'Water the tomatoes', 'Write to Grandma Fern', 'Choir practice', 'Boiler service', 'Recycling to the kerb', 'Shake out the mats',
     'Pollen count high', 'Leek and potato soup', 'Midwinter', 'Midsummer', 'Generosity', 'Garden journal', 'December to February', 'Celebrated Heritage', 'Bookshelves',
-    'fun-knee', 'fork-knife', 'fresh-keep',
+    'Cabbage', 'Roast with trimmings', 'Veg - Hero', 'Stove and counters', 'Bagua', 'fun-knee',
   ]) assert.equal(text.includes(notTheirs), false, notTheirs);
+});
+
+test('a column or a tab the fort marks with @ travels in every keep, with every row', async () => {
+  const tabs = inventedTabs();
+  rowsOf(tabs, 'Meals')[0][1] = 'Veg - Hero@';
+  rowsOf(tabs, 'Tasks')[0][3] = 'Task @';
+  rowsOf(tabs, 'Friends&Family')[0][16] = 'Notes!@';
+  tabs.find((entry) => entry.tab === 'Health').tab = 'Health@';
+  tabs.find((entry) => entry.tab === 'Cleaning').tab = 'Cleaning!@';
+  const slab = await readSlab(buildSlabFile(tabs));
+  assert.equal(slab.ok, true, slab.reason);
+  // The mark is on the column, never part of its name.
+  assert.deepEqual(slab.shared, { 'Friends&Family': ['Notes'], Meals: ['Veg - Hero'], Tasks: ['Task'] });
+  assert.deepEqual(slab.sharedTabs, ['Cleaning', 'Health']);
+  assert.deepEqual(slab.starredTabs, ['Cleaning']);
+  assert.deepEqual(slab.starred['Friends&Family'], ['Notes']);
+  assert.equal(slab.headers.Meals[1], 'Veg - Hero');
+
+  const stones = chisel(slab);
+  const whole = tabsOfKeep({ stones });
+  const knights = makeKeep(stones, keepHolders(stones).find((holder) => holder.person === 'Juniper Vale'));
+  const kept = tabsOfKeep(knights);
+  assert.deepEqual(kept.Health, whole.Health);
+  assert.deepEqual(kept.Cleaning, whole.Cleaning);
+  assert.deepEqual(kept.Meals, [{ Season: 'Winter', 'Veg - Hero': 'Cabbage' }, { Season: 'Summer', 'Veg - Hero': 'Tomato' }]);
+  // On a tab whose rows belong to people, a marked column travels in everyone's rows, and the rest of a
+  // row only where the row is the knight's own.
+  assert.deepEqual(kept.Tasks.map((row) => row.Task), whole.Tasks.map((row) => row.Task));
+  assert.deepEqual(kept.Tasks.filter((row) => Object.hasOwn(row, 'Category')).map((row) => row.Task), ['Pack the library bag', 'Brush Biscuit']);
+  assert.deepEqual(kept['Friends&Family'].filter((row) => Object.hasOwn(row, 'Recipient')).map((row) => row.Recipient), ['Juniper Vale']);
+  // Another person's row with nothing in its marked column does not travel as an empty row.
+  const notesWritten = whole['Friends&Family'].filter((row) => row.Notes !== null || row.Recipient === 'Juniper Vale').length;
+  assert.equal(kept['Friends&Family'].length, notesWritten);
+  assert.equal(notesWritten < whole['Friends&Family'].length, true);
+  assert.equal(JSON.stringify(knights).includes('Rowan Vale'), false);
+  // What a keep carries is settled when it is made: it does not carry the fort's marks for it.
+  for (const stone of knights.stones) assert.equal(stone.shared ?? stone.sharedTabs, undefined);
+  assert.equal(readKeep(JSON.parse(JSON.stringify(knights))).ok, true);
+  assert.equal(readKeep(JSON.parse(JSON.stringify(makeKeep(stones, keepHolders(stones)[0])))).ok, true);
+
+  const refusal = async (change) => (await readSlab(buildSlabFile((() => { const changed = inventedTabs(); change(changed); return changed; })()))).reason;
+  for (const markOnly of ['@', '@@']) assert.equal(await refusal((changed) => { rowsOf(changed, 'Meals')[0][1] = markOnly; }), 'Cell B1 of the `Meals` tab is a mark with no header; write the column\'s name before the `@`.');
+  // The mark before the exclamation point is still refused when the new mark follows it.
+  assert.match(await refusal((changed) => { rowsOf(changed, 'Friends&Family')[0][4] = 'Shirt*@'; }), /^Cell E1 of the `Friends&Family` tab says `Shirt\*@`\. The mark that keeps a column off the screen is now `!`/);
+  assert.match(await refusal((changed) => { changed.find((entry) => entry.tab === 'Meals').tab = 'Meals*@'; }), /^The slab has a tab named `Meals\*`\. The mark that keeps a tab off the screen is now `!`/);
+  const doubled = inventedTabs();
+  rowsOf(doubled, 'Meals')[0][1] = 'Veg - Hero@@';
+  assert.deepEqual((await readSlab(buildSlabFile(doubled))).shared, { Meals: ['Veg - Hero'] });
 });
 
 test('a knight is matched by name whatever the letter case and spacing of the cell that names them', async () => {
@@ -408,8 +460,8 @@ test('the stars travel in a keep with the tab they mark, and are read back', asy
   const champions = await keepFor('Rowan Vale', tabs);
   const knights = await keepFor('Juniper Vale', tabs);
   assert.deepEqual(Object.keys(starredOfKeep(champions)).sort(), ['Friends&Family', 'Meals']);
-  // A Knight's keep does not carry the Meals tab, so it does not carry that tab's stars either.
-  assert.deepEqual(starredOfKeep(knights), { 'Friends&Family': [...INVENTED_STARRED_HEADERS] });
+  // A star travels with its column: a Knight's keep carries the one column of Meals the site reads.
+  assert.deepEqual(starredOfKeep(knights), { 'Friends&Family': [...INVENTED_STARRED_HEADERS], Meals: ['Season'] });
   for (const keep of [champions, knights]) {
     const read = readKeep(JSON.parse(JSON.stringify(keep)));
     assert.equal(read.ok, true, read.reason);

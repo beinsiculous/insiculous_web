@@ -28,14 +28,11 @@ export const OLDEST_KEEP_VERSION_READ = 4;
 /** The keep types this site makes today. */
 export const KEEP_TYPES_MADE = Object.freeze(["Champion", "Knight"]);
 
-/** The tabs a Knight's keep carries whole, by the stone each is cut into. */
-const SHARED_WITH_EVERY_KNIGHT = { "fix-knit": ["Operations"], "fret-knot": ["Work"], "fort-knight": ["Shopping"] };
-/** The tabs a Knight's keep carries only some columns of: the ones the site reads. A knight's days
- *  take their dates from the fort's seasons, so each season's name, the words for its start and its
- *  emoji travel, and nothing else the fort wrote about a season. */
-const COLUMNS_SHARED_WITH_EVERY_KNIGHT = { "foe-kiss": [SEASONS_TAB] };
-/** The tabs a Knight's keep carries only their own rows of, and the header that says whose a row is. */
-const A_KNIGHTS_OWN_ROWS = { "folk-knowledge": { "Friends&Family": "Recipient" }, "fort-knight": { Events: "Category", Tasks: "Category" } };
+/** The tabs a Knight's keep carries whole. */
+const SHARED_WITH_EVERY_KNIGHT = ["Operations", "Work", "Shopping"];
+/** The tabs whose rows each belong to someone, and the header that says whose a row is. A Knight's
+ *  keep carries their own rows of these. */
+const A_KNIGHTS_OWN_ROWS = { "Friends&Family": "Recipient", Events: "Category", Tasks: "Category" };
 
 function headersTheSiteReads(tab) {
   const contract = SLAB_TABS.find((candidate) => candidate.tab === tab);
@@ -57,46 +54,61 @@ export function keepHolders(stones) {
     .map((row) => ({ person: String(row.Recipient), type: row.Keep, made: KEEP_TYPES_MADE.includes(row.Keep) }));
 }
 
+function onlyColumns(row, headers) {
+  return Object.fromEntries(Object.entries(row).filter(([header]) => headers.includes(header)));
+}
+
+/** What a Knight's keep carries of one tab of a stone, as `{ rows, headers }`, or null when none of
+ *  it travels. Every keep carries a tab the fort marked with @ whole, a column it marked with @ in
+ *  every row, and the columns the site reads. Of a tab whose rows belong to people, the columns the
+ *  site reads travel only in the knight's own rows. */
+function knightsTab(stone, tab, isTheirs) {
+  const rows = stone.tabs[tab];
+  // A stone cut before stones listed their headers has them only as its rows' keys.
+  const headers = stone.headers?.[tab] ?? [...new Set(rows.flatMap((row) => Object.keys(row)))];
+  const markedForEveryKeep = (stone.shared?.[tab] ?? []).filter((header) => headers.includes(header));
+  if (SHARED_WITH_EVERY_KNIGHT.includes(tab) || (stone.sharedTabs ?? []).includes(tab)) return { rows, headers };
+  if (Object.hasOwn(A_KNIGHTS_OWN_ROWS, tab)) {
+    const kept = rows.map((row) => (isTheirs(row, A_KNIGHTS_OWN_ROWS[tab]) ? row : onlyColumns(row, markedForEveryKeep)));
+    // Another person's row with nothing written in its marked columns says nothing, and does not travel.
+    return { rows: kept.filter((row) => Object.values(row).some((value) => value !== null)), headers };
+  }
+  // The seasons' own columns travel only where they date the days: a tab with columns and not both of
+  // them dates nothing, and a tab with no columns at all is a fort that names no seasons, which is
+  // given the twelve months.
+  const isBlank = rows.length === 0 && headers.length === 0;
+  const datesNothing = tab === SEASONS_TAB && !isBlank && ![SEASON_HEADER, SEASON_START_HEADER].every((header) => headers.includes(header));
+  const read = datesNothing ? [] : headersTheSiteReads(tab);
+  const travelling = headers.filter((header) => read.includes(header) || markedForEveryKeep.includes(header));
+  if (travelling.length === 0 && !(tab === SEASONS_TAB && isBlank)) return null;
+  return { rows: rows.map((row) => onlyColumns(row, travelling)), headers: travelling };
+}
+
 function knightsStones(stones, person) {
   const isTheirs = (row, header) => normalizeName(row[header]) === normalizeName(person);
   const kept = [];
   for (const stone of stones) {
-    const shared = SHARED_WITH_EVERY_KNIGHT[stone.meta.stone] ?? [];
-    const own = A_KNIGHTS_OWN_ROWS[stone.meta.stone] ?? {};
-    const columnsOnly = COLUMNS_SHARED_WITH_EVERY_KNIGHT[stone.meta.stone] ?? [];
-    const travels = (tab, header) => !columnsOnly.includes(tab) || headersTheSiteReads(tab).includes(header);
-    // A seasons tab that cannot date the days does not travel: cut down to the columns the site reads
-    // it would be rows of nothing, and a tab with no columns left reads as a fort that names no
-    // seasons, which is given the twelve months.
-    const datesTheDays = (tab) => {
-      const headers = stone.headers?.[tab] ?? [];
-      const isBlank = stone.tabs[tab].length === 0 && headers.length === 0;
-      return isBlank || [SEASON_HEADER, SEASON_START_HEADER].every((header) => headers.includes(header));
-    };
     const tabs = {};
-    for (const [tab, rows] of Object.entries(stone.tabs)) {
-      if (shared.includes(tab)) tabs[tab] = rows;
-      else if (columnsOnly.includes(tab) && !datesTheDays(tab)) continue;
-      else if (columnsOnly.includes(tab)) tabs[tab] = rows.map((row) => Object.fromEntries(Object.entries(row).filter(([header]) => travels(tab, header))));
-      else if (Object.hasOwn(own, tab)) tabs[tab] = rows.filter((row) => isTheirs(row, own[tab]));
+    const headers = {};
+    for (const tab of Object.keys(stone.tabs)) {
+      const travelling = knightsTab(stone, tab, isTheirs);
+      if (travelling === null) continue;
+      tabs[tab] = travelling.rows;
+      headers[tab] = travelling.headers;
     }
     // A stone none of whose tabs a knight receives does not travel at all, not even as an empty shell:
     // an empty Health tab in a knight's keep would read as "this fort has no health reminders".
     if (Object.keys(tabs).length === 0) continue;
     const cut = { ...stone, tabs };
-    // The headers of a tab travel only with the tab, like its stars.
-    if (stone.headers !== undefined) {
-      cut.headers = Object.fromEntries(Object.entries(stone.headers).filter(([tab]) => Object.hasOwn(tabs, tab)).map(([tab, headers]) => [tab, headers.filter((header) => travels(tab, header))]));
-    }
-    // The stars of a tab travel only with the tab.
+    // The headers of a tab travel only with the tab, like its stars, and only for the columns that do.
+    if (stone.headers !== undefined) cut.headers = headers;
+    for (const field of ["starred", "starredTabs", "shared", "sharedTabs"]) delete cut[field];
     const starred = Object.entries(stone.starred ?? {})
       .filter(([tab]) => Object.hasOwn(tabs, tab))
-      .map(([tab, headers]) => [tab, headers.filter((header) => travels(tab, header))])
-      .filter(([, headers]) => headers.length > 0);
-    if (stone.starred !== undefined) delete cut.starred;
+      .map(([tab, starredHeaders]) => [tab, starredHeaders.filter((header) => headers[tab].includes(header))])
+      .filter(([, starredHeaders]) => starredHeaders.length > 0);
     if (starred.length > 0) cut.starred = Object.fromEntries(starred);
     const starredTabs = (stone.starredTabs ?? []).filter((tab) => Object.hasOwn(tabs, tab));
-    if (stone.starredTabs !== undefined) delete cut.starredTabs;
     if (starredTabs.length > 0) cut.starredTabs = starredTabs;
     kept.push(cut);
   }
