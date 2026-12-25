@@ -154,7 +154,10 @@ the video blank, so the gate checks delivery and layout only on the receiving si
 scroll and overlap on the connected `/join/` controller in all six layouts at 390, 320 and 160px and
 with the picture on phones, a tablet and a laptop.
 `PARTY_ROOM_SHOTS=<dir>` keeps the pictures; `npm run party-room:turn` is separate and runs against a deployed
-site, checking that the picture still arrives over Cloudflare TURN when no direct connection is allowed), and
+site, checking that the picture still arrives over Cloudflare TURN when no direct connection is allowed),
+`scripts/party-modes-check.mjs` (`npm run party-modes [-- tong bratdog chicken-coop]`: each game's party mode with a
+full room, every seat's badge moving as it is steered and the match reaching a result the phones are told;
+`PARTY_MODES_SHOTS=<dir>` keeps the pictures), and
 `scripts/boot-check.mjs` (headless Chromium with SwiftShader WebGPU verifies `/playground/` fires `playground-ready`, responds on the bridge, mirrors revisioned errors into their live region and copies the last nonempty status through the DOM button without losing focus).
 The target they hold is WCAG 2.2 AA with no separate "blind mode" — one properly semantic
 codebase. After changing a layout or an interactive component, also do the manual pass the PR template

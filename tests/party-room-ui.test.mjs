@@ -405,6 +405,42 @@ test('mountHostPartyRoom handles long preview origins, cleans up on post-open er
   assert.equal(crashElements.panel.hidden, true);
 });
 
+test('mountHostPartyRoom tells the game who holds each seat, whatever they press', async () => {
+  const { root } = createFakeHostRoot({ game: 'tong', title: 'Tong', maxPlayers: 4, hostPlaysLocally: true, layout: 'move-aim-action', actions: [] });
+  let current;
+  let session = null;
+  const hostUi = mountHostPartyRoom(root, {
+    origin: 'https://beinsiculous.com',
+    eventTarget: new FakeElement('window'),
+    documentTarget: { createElement: (tag) => new FakeElement(tag) },
+    createHostRoomSession(options) {
+      session = options;
+      return {
+        open: async () => ({ roomCode: 'K9M4P', locked: false, maxSeats: 4, hostPlaysLocally: true, seats: [] }),
+        getState: () => current,
+        endRoom() {},
+      };
+    },
+  });
+  await hostUi.startRoom();
+  const state = (...seats) => ({
+    locked: false, maxSeats: 4, hostPlaysLocally: true, seats: seats.map(([seat, peerId]) => ({ seat, peerId, transport: 'relay' })),
+  });
+  const reported = [];
+  current = state([1, 'a']);
+  session.onRoomState(current);
+  hostUi.notifyGameBooted({ set_remote_player_input() {}, set_remote_seats: (seatMask) => reported.push(seatMask) });
+  assert.deepEqual(reported, [0b10], 'a guest who joined before the game loaded is told of when it has');
+
+  session.onRoomState(state([1, 'a'], [3, 'b']));
+  // The session clears a leaver's seat, then sends one state that already names who took it.
+  session.onSeatCleared(1);
+  session.onRoomState(state([1, 'c'], [3, 'b']));
+  assert.deepEqual(reported.slice(1), [0b1010, 0b1000, 0b1010], 'the newcomer is seen to arrive');
+  session.onClosed('host-ended');
+  hostUi.destroy();
+});
+
 test('mountJoinController clears Space held across focus shift, pulses synthesized clicks, and suppresses alert on mid-join cancel', async () => {
   const root = new FakeElement('div', 'join-root');
   const joinPanel = new FakeElement('section', 'join-panel');
@@ -763,6 +799,17 @@ test('late direct guests get the current picture state and a former room cannot 
   assert.deepEqual(messages[2][1].data, { pictureHeld: false, pictureRevision: 1 });
   assert.throws(() => context.picture.getPictureListener(), /Missing picture permissions/);
   host.destroy();
+});
+
+test('a game with party seats is not filmed until it can hold its picture', async () => {
+  const context = roomHarness();
+  const listener = () => {};
+  context.host.notifyGameBooted({ set_remote_player_input() {}, set_remote_seats() {} });
+  await context.host.startRoom();
+  assert.throws(() => context.picture.getPictureListener(), /Missing picture permissions/);
+  context.host.notifyGameBooted({ set_remote_player_input() {}, set_remote_seats() {}, set_room_picture_listener: listener });
+  assert.equal(context.picture.getPictureListener(), listener);
+  context.host.destroy();
 });
 
 test('recovering and leaving clear picture errors without clearing separate room errors', async () => {

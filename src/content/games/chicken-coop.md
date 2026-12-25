@@ -1,17 +1,19 @@
 ---
 title: 'Chicken Coop'
 formerSlug: 'frogger'
-blurb: 'Dodge the sushi carts, hop across the soup and bring five chickens home. Try to keep your chef hat dry.'
+blurb: 'Dodge the sushi carts, hop across the soup and bring five chickens home. Try to keep your chef hat dry. Or race up to seven friends for one basket too few.'
 controls:
   - 'P1 hops with WASD and P2 with the arrow keys. In solo play, use either set.'
   - 'Hop with the stick or D-pad on a gamepad. Press Space, Enter or A to confirm.'
+  - 'In Rotten Egg, each phone in the Party Room hops its own chicken. As an egg, up and down change lanes and left and right roll.'
 winConditions:
   - 'Fill all five nests to start a faster round. Play until the last chicken runs out of lives.'
+  - 'Rotten Egg takes three to eight players. Reach a basket before they run out. The last chicken left wins.'
 status: 'playable'
-wasm: '/games/chicken-coop/v16/game.js'
+wasm: '/games/chicken-coop/v17/game.js'
 editor: '/playground/frogger/v9/game.js'
 controller:
-  maxPlayers: 2
+  maxPlayers: 8
   hostPlaysLocally: true
   layout: 'dpad-action'
   actions:
@@ -43,6 +45,11 @@ look out for a snapping bun in the nest.
 
 Play solo or share the nests and score with a second chicken. Each bird
 has its own lives. English and Pirate are available.
+
+**Rotten Egg** is a prototype for three to eight players: there is always one basket
+fewer than there are chickens, and the last one there is a rotten egg. Dying only costs
+time. An egg spends the rest of the match rolling along the lanes, knocking chickens
+back a row. Friends join from their phones through a Party Room.
 
 The chickens hop to *Crosswalk Carnival*, an original electro-swing score made
 in MIDI Evil. Each chicken has its own hop sound, while filled nests and cleared

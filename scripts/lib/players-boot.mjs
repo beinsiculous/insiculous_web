@@ -102,15 +102,13 @@ async function checkFocus(page, element) {
 }
 
 async function openPlayers(page) {
-  // Startup suppresses the first presses until enough simulation time has elapsed.
+  // Startup suppresses the first presses until enough simulation time has elapsed, and a game
+  // with a party mode has one more row above Players.
   const choice = page.locator('#arcade-menu-choice');
-  const initial = await choice.textContent();
   const deadline = Date.now() + 5000;
-  do {
-    await press(page, 'ArrowDown');
-  } while (await choice.textContent() === initial && Date.now() < deadline);
-  assert.notEqual(await choice.textContent(), initial, 'title must accept navigation');
-  await press(page, 'ArrowDown');
+  const isPlayers = async () => /^players\b/i.test((await choice.textContent()).trim());
+  while (!await isPlayers() && Date.now() < deadline) await press(page, 'ArrowDown');
+  assert.ok(await isPlayers(), `the title offers Players (stopped on "${await choice.textContent()}")`);
   await press(page, 'Enter');
 }
 

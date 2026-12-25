@@ -18,6 +18,8 @@ import { setTimeout as delay } from "node:timers/promises";
 import { AxeBuilder } from "@axe-core/playwright";
 import { createHostRoomSession } from "../src/lib/party-room/host-session.js";
 import { ROOM_CUE_EVENT } from "../src/lib/party-room/protocol.js";
+import { watchFrames } from "./lib/frame-watch.mjs";
+import { within } from "./lib/within.mjs";
 import { watchTong } from "./lib/tong-watch.mjs";
 import { launchWebGpuChromium, observeWebGpuSubmissions, waitForWebGpuFrames } from "./lib/webgpu-browser.mjs";
 import { startWranglerDev } from "./lib/wrangler-dev.mjs";
@@ -47,18 +49,6 @@ const CONTROLLERS = [
   { layout: "rotate-thrust-fire", actions: [["move-up", "Thrust"], ["action-1", "Fire"]] },
   { layout: "buttons-4", actions: [] },
 ];
-
-/** `work`, or a failure naming `what` once `milliseconds` have passed. */
-async function within(milliseconds, what, work) {
-  const timer = new AbortController();
-  const expiry = delay(milliseconds, null, { signal: timer.signal }).then(() => { throw new Error(`${what} took over ${milliseconds / 1000} s`); });
-  try {
-    return await Promise.race([work, expiry]);
-  } finally {
-    timer.abort();
-    expiry.catch(() => {});
-  }
-}
 
 /**
  * Installed before a page loads: counts the play messages it sends over each transport. The badge
@@ -116,6 +106,7 @@ async function checkApi(origin) {
 async function hostTong(browser, origin, errors) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
   await context.addInitScript(observeWebGpuSubmissions);
+  await context.addInitScript(watchFrames);
   await context.addInitScript(watchTong);
   await context.addInitScript(countPlayMessages);
   // Beats ripple the table and glow; a still table leaves the tongs as the only thing that moves.

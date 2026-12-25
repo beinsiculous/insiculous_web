@@ -96,12 +96,12 @@ class FixtureContractTests(unittest.TestCase):
 class ServedBundleContractTests(unittest.TestCase):
     def test_served_wasm_digests_match_the_progress_compatibility_contract(self):
         expected = {
-            "tong/v16": "a1043379a50e81634795a12217501b9b524874ca0a857f1f301ce62db6767820",
+            "tong/v17": "13bd61d5ce1fcc2175567dece8cd582e05fd2ca314788ec722241694d2a39d37",
             "food-pyramid/v16": "ffe5d764f233590e7acf664521bb5277ad3c9a14853fc874079408e37999e04a",
             "toast-busters/v17": "651a103a89fdc5bf9562120e5a5dcdfb1c29cc56267d4c1db1cd2e601028cdf2",
-            "bratdog/v16": "b67050450b3374864c6fa059cc21eb43fe1d367f17a77743cb3b6f3a6c7bd611",
+            "bratdog/v17": "461698c0cb988a7ba2be44a042a0bbe73ff5c2358b6c2075b5be3f2cca8acb4b",
             "meatieroids/v16": "0b11f284e8c7d5abd36a63b0897c0b6cf35b6815cf741091cbce2dc3bd6536bc",
-            "chicken-coop/v16": "76f654e1dbc2f9ea68ea706b5fce097776bc7d95c8de1278e98fc272a7f546a3",
+            "chicken-coop/v17": "778ce9339d773e368bfc74543f1527aa58e22b368666b172cb9d71b17d20dea3",
         }
         script = (
             f'import {{ gameBundleRoutes }} from {json.dumps(BUNDLE_ROUTES_MODULE)};'

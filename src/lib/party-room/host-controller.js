@@ -54,6 +54,7 @@ export function mountHostPartyRoom(root, options = {}) {
   let broadcast = null;
   let currentInviteUrl = '';
   let previousSeatIds = new Set();
+  let publishedSeats = [];
   let openAnnouncementSent = false;
   let gameBootState = options.initialBootState ?? 'booting';
   let bootedBridge = null;
@@ -171,11 +172,15 @@ export function mountHostPartyRoom(root, options = {}) {
     eventTarget?.removeEventListener?.(ROOM_CUE_EVENT, handleRoomCue);
   }
 
-  // A controller only sends heartbeats while a button is held. Profiles
-  // follow the assigned seats even during stretches of silence.
+  // A controller only sends heartbeats while a button is held. Profiles and party
+  // modes follow the assigned seats even during stretches of silence.
   function publishSeats(seats = [], teardown = false) {
+    publishedSeats = seats;
     try {
-      resolveBridge()?.set_room_guests?.(
+      const bridge = resolveBridge();
+      bridge?.set_remote_seats?.(seats.reduce((seatMask, entry) => seatMask | (1 << entry.seat), 0));
+      // Bundles built before the party modes know only two seats.
+      bridge?.set_room_guests?.(
         seats.some((entry) => entry.seat === 0),
         seats.some((entry) => entry.seat === 1),
       );
@@ -287,7 +292,8 @@ export function mountHostPartyRoom(root, options = {}) {
       findCanvas,
       getPictureListener() {
         const bridge = resolveBridge();
-        if (bridge?.set_room_guests && !bridge.set_room_picture_listener) {
+        const keepsProfiles = bridge?.set_remote_seats || bridge?.set_room_guests;
+        if (keepsProfiles && !bridge.set_room_picture_listener) {
           throw new Error('Missing picture permissions');
         }
         return bridge?.set_room_picture_listener;
@@ -350,6 +356,9 @@ export function mountHostPartyRoom(root, options = {}) {
           // A stopped game must not interrupt the rest of the room's teardown.
           showError('The game could not release the guest seat. Reload before hosting again.');
         }
+        // Published at once, so a guest who takes over this seat is seen to be someone new.
+        // Seats clear during teardown too, and a failure here must not end the room again.
+        publishSeats(publishedSeats.filter((entry) => entry.seat !== seat), true);
       },
       onTransportChange(seat, mode) {
         if (broadcast === activeBroadcast && mode === 'webrtc') sharePictureState(seat);

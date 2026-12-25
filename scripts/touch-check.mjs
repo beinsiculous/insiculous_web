@@ -156,6 +156,13 @@ async function playByTouch(browser, origin, route, { orientation, viewport }) {
     assert.deepEqual(onTheGame.pinched, onTheGame.before, 'a pinch on the canvas does not zoom the page');
 
     await page.waitForTimeout(STARTUP_CARDS_MILLISECONDS);
+    // The drag above crossed the title and highlighted a row under it. Which one differs by game.
+    if (controls.down) {
+      const choice = page.locator('#arcade-menu-choice');
+      const isFirstRow = async () => /^(single|one|1)\b/i.test((await choice.textContent()).trim());
+      for (let press = 0; press < 10 && !await isFirstRow(); press += 1) await tap(controls.down);
+      assert.ok(await isFirstRow(), `Down reaches the title's first row (stopped on "${await choice.textContent()}")`);
+    }
     // The menus, by the action button: the first row of each leads to a match.
     const title = await look('title');
     let screen = title;

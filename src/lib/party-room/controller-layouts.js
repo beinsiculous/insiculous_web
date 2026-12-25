@@ -19,6 +19,8 @@ export const ACTION_NAME_TO_BIT = Object.freeze({
 
 // High-contrast seat accents against dark #0a0f0c / #10170f surfaces (> 7:1 contrast).
 // Color is paired with a text label ("Player 2") so color is never the sole indicator.
+// The engine draws the same eight on the host's screen: `SEAT_COLORS` in insiculous_2d's
+// crates/engine_core/src/party_seats.rs. Change both together.
 export const DEFAULT_SEAT_PALETTE = Object.freeze([
   Object.freeze({ label: 'Player 1', colorHex: '#3DFA7E' }),
   Object.freeze({ label: 'Player 2', colorHex: '#F5C451' }),
