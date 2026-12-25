@@ -115,11 +115,14 @@
               "enum": [
                 "meals",
                 "cleaning",
-                "working",
+                "work",
                 "spirituality-development",
                 "friends-family",
                 "health",
-                "operations"
+                "operations",
+                "events",
+                "shopping",
+                "tasks"
               ]
             },
             "minItems": 1

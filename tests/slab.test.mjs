@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { readSlab } from '../src/lib/slab/read-slab.js';
 import { decodeEntities } from '../src/lib/slab/xml.js';
 import { SLAB_TABS } from '../src/lib/slab/contract.js';
-import { buildSlabFile, inventedTabs, rowsOf } from './slab_fixture.mjs';
+import { buildSlabFile, inventedTabs, rowsOf, INVENTED_STARRED_HEADERS, inventedTabsWithStars } from './slab_fixture.mjs';
 
 async function read(tabs, options) {
   return readSlab(buildSlabFile(tabs, options));
@@ -215,4 +215,51 @@ test('an archive that inflates past the limit is refused, whatever size it decla
   rowsOf(tabs, 'Health').push(['Storm warning', 'x'.repeat(70 * 1024 * 1024)]);
   const result = await read(tabs);
   assert.deepEqual(result, { ok: false, reason: 'That spreadsheet is too large to read here.' });
+});
+
+test('a starred header is the same header, and the slab says which columns are starred', async () => {
+  const plain = await read(inventedTabs());
+  const result = await read(inventedTabsWithStars());
+  assert.equal(result.ok, true, result.reason);
+  assert.deepEqual(result.starred, { 'Friends&Family': [...INVENTED_STARRED_HEADERS] });
+  assert.deepEqual(plain.starred, {});
+  assert.deepEqual(Object.keys(result.tabs['Friends&Family'][0]), Object.keys(plain.tabs['Friends&Family'][0]));
+});
+
+test('a star may sit anywhere in a header, and any tab may have one', async () => {
+  const tabs = inventedTabs();
+  rowsOf(tabs, 'Events')[0][9] = '* Link';
+  rowsOf(tabs, 'Health')[0][0] = `${rowsOf(tabs, 'Health')[0][0]} *`;
+  const result = await read(tabs);
+  assert.equal(result.ok, true, result.reason);
+  assert.deepEqual(Object.keys(result.starred).sort(), ['Events', 'Health']);
+  assert.deepEqual(result.starred.Events, ['Link']);
+});
+
+test('a star does not excuse a header that is otherwise wrong', async () => {
+  const tabs = inventedTabs();
+  rowsOf(tabs, 'Friends&Family')[0][4] = 'Shirts*';
+  const result = await read(tabs);
+  assert.equal(result.ok, false);
+  assert.match(result.reason, /must be the header `Shirt`, and it says `Shirts\*`/);
+});
+
+test('a column the site reads cannot be starred', async () => {
+  for (const [tab, column, header] of [['Operations', 1, 'Weekday'], ['Friends&Family', 0, 'Recipient'], ['Tasks', 1, 'Category'], ['Cleaning', 2, 'Room']]) {
+    const tabs = inventedTabs();
+    rowsOf(tabs, tab)[0][column] = `${header}*`;
+    const result = await read(tabs);
+    assert.equal(result.ok, false, header);
+    assert.match(result.reason, new RegExp(`of the \`${tab}\` tab stars the \`${header}\` column, which cannot be starred`));
+  }
+});
+
+test('a starred first header alone on a tab is a damaged header row, not a category slab', async () => {
+  const tabs = inventedTabs();
+  const health = rowsOf(tabs, 'Health');
+  health.length = 1;
+  health[0] = [`${health[0][0]}*`];
+  const result = await read(tabs);
+  assert.equal(result.ok, false);
+  assert.match(result.reason, /Cell B1 of the `Health` tab must be the header/);
 });

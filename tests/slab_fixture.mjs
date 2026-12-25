@@ -290,6 +290,22 @@ export function inventedTabs() {
   }));
 }
 
+/** The headers of `Friends&Family` the invented household stars, and the one cell of them it shows anyway. */
+export const INVENTED_STARRED_HEADERS = Object.freeze(["Shirt", "Pants", "Shoe", "Height", "Sun-sign", "Venus-rising", "Physical Coloring", "Waist", "Inseam", "Bust", "Style", "Body Type"]);
+export const INVENTED_STARRED_CELL = Object.freeze({ person: "Rowan Vale", header: "Sun-sign", written: "Leo*", shown: "Leo" });
+
+/** inventedTabs with stars: the personal columns of `Friends&Family` are starred, to keep them off the
+ *  screen, and one cell in them ends with a star, to show it anyway. */
+export function inventedTabsWithStars() {
+  const tabs = inventedTabs();
+  const rows = rowsOf(tabs, "Friends&Family");
+  const [headers] = rows;
+  for (const header of INVENTED_STARRED_HEADERS) headers[headers.indexOf(header)] = `${header}*`;
+  const shownRow = rows.find((row) => row[0] === INVENTED_STARRED_CELL.person);
+  shownRow[headers.indexOf(`${INVENTED_STARRED_CELL.header}*`)] = INVENTED_STARRED_CELL.written;
+  return tabs;
+}
+
 /** The rows of one tab of a slab built by inventedTabs, header row first. */
 export function rowsOf(tabs, tabName) {
   return tabs.find((entry) => entry.tab === tabName).rows;

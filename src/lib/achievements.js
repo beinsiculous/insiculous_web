@@ -3,7 +3,7 @@
 // key, deliberately separate from the games' per-slug saves (`beinsiculous.games.<slug>.achievements`)
 // and from `fortknight.user-settings` — different documents from different writers, and sharing a
 // key would let one migrate into the other the first time either changed shape (games-achievements.js
-// and keep-store.js make the argument). The value keeps the games' save shape,
+// and keeps/keep-store.js make the argument). The value keeps the games' save shape,
 // {"unlocks": {"<achievement id>": {"unlocked_at": <unix seconds>}}}, so one tolerant reader rule
 // serves both stores: this module reuses games-achievements.js's unlocksFromSaveFile rather than
 // re-deciding what counts as a date.
@@ -23,7 +23,7 @@ import {
 } from "./games-achievements.js";
 import { askProfileName } from "./profile-name-dialog.js";
 import { unusedProfileName } from "./shared/profile-names.js";
-import { createProfile, loadSettings, profileIds, saveSettings } from "./shared/user-settings.js";
+import { createProfile, loadSettings, profileIds, saveSettings, takenProfileIds } from "./shared/user-settings.js";
 
 const SITE_ACHIEVEMENTS_KEY = "beinsiculous.achievements";
 const PROFILE_PROMPT_KEY = "beinsiculous.achievements.profile-prompt";
@@ -36,7 +36,7 @@ export const ACHIEVEMENT_TYPES = Object.freeze(["insiculous", "game", "fortknigh
  *  (stored unlock records name them); type is one of ACHIEVEMENT_TYPES minus "game". */
 export const ACHIEVEMENTS = Object.freeze([
   { id: "player", type: "insiculous", title: "Player", description: "Opened the games page." },
-  { id: "moved-in", type: "fortknight", title: "Moved In", description: "Loaded a keep." },
+  { id: "moved-in", type: "fortknight", title: "Moved In", description: "Saved a keep." },
 ]);
 
 /** This browser's site unlock records, [{id, unlockedAt: Date|null}] — malformed storage reads as
@@ -148,7 +148,7 @@ export async function maybePromptForProfile(options = {}) {
   try {
     if (!shouldPromptForProfile(options)) return false;
     const current = loadSettings();
-    const takenIds = [...profileIds(current), current.activeWeightsId];
+    const takenIds = takenProfileIds(current);
     const chosen = await askProfileName({
       title: "You earned your first achievement",
       name: unusedProfileName(takenIds),

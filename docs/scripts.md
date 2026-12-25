@@ -1,11 +1,10 @@
 # Scripts
 
-All scripts are Python 3 standard library only (one drives node), run from the repository root, exit non-zero on error, and support `--help`.
+All scripts are Python 3 standard library only, run from the repository root, exit non-zero on error, and support `--help`.
 
 | script | purpose | typical use |
 |---|---|---|
 | `scripts/validate.py [data-dir] [--overlay DIR]` | schema-subset check + referential rules (day keys, blocks, categories, meal refs, menu completeness, monotonic times, appointment-block warnings), plus the no-schedules privacy sweep | after every data edit |
-| `scripts/export_keep.py --champion PATH [--date YYYY-MM-DD] [--out PATH \| --check]` | build the web keep from a Champion's keep kept **outside** this checkout (or under the ignored `source/`), validate it against `data/schema/keep.schema.json`, and write it whole — or `--check` and write nothing. **The one script here that needs node**: the writer is `src/lib/champion/keep-writer.js` | making your keep for `/fortknight/keep/`; the working set's `check-keep-format.sh` and fortknight's gate call `--check` |
 | `python3 -m unittest discover tests` | tests | always |
 
 That is the whole list. There is no build step: `validate.py` checks `data/`, and nothing turns
@@ -16,13 +15,15 @@ The `.mjs` gates are the other half of `npm run verify`, and they are Node, not 
 `scripts/a11y-check.mjs` (axe-core, WCAG 2.2 AA, over every built page) and
 `scripts/screenshot-pages.mjs` (every page answers 200 and none scrolls sideways, at four viewport
 passes). All three walk `dist/`, so a new page is covered the moment it builds.
+`scripts/offline-check.mjs` (`npm run offline`) is the Fort Knight gate: with the network cut it
+turns an invented slab into keeps on the built site and fails on any request.
 
 Shared logic is in `scripts/fk_core/` — one module per responsibility (see its `__init__.py`).
 `scripts/importers/` holds only the interface for future calendar/spreadsheet/photo importers.
 
 ## The six CLIs that are gone
 
-Removed on 2026-08-30 with the creation chain (`docs/megaseed/display-only-face.md` in the working
+Removed on 2026-08-30 with the creation chain (`docs/archive/megaseed/display-only-face.md` in the working
 set), along with `npm run data`, and preserved at the annotated tag `creation-chain-parked`:
 
 | script | what it did |

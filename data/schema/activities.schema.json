@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://fortknight.local/schema/activities.schema.json",
   "title": "FortKnight activities",
-  "description": "Every scheduled activity of the baseline fortnight (one row per day-key \u00d7 block \u00d7 activity).",
+  "description": "Every scheduled activity of the baseline fortnight (one row per day-key × block × activity).",
   "type": "object",
   "properties": {
     "$schema": {
@@ -47,11 +47,14 @@
               "enum": [
                 "meals",
                 "cleaning",
-                "working",
+                "work",
                 "spirituality-development",
                 "friends-family",
                 "health",
-                "operations"
+                "operations",
+                "events",
+                "shopping",
+                "tasks"
               ]
             },
             "minItems": 1

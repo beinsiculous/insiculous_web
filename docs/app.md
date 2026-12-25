@@ -6,46 +6,129 @@ beinsiculous.com). (The zero-install legacy viewer was removed on 2026-08-16; th
 onto beinsiculous.com on 2026-08-17, and the FortKnight repository that had stayed canonical for the
 data was folded in here on 2026-08-18 — one project, one repo, no sync step.)
 
-## The face is display-only
+## The face: slabs in, keeps out, a fortnight shown
 
-**Ruled 2026-08-30** (`docs/megaseed/display-only-face.md` in the working set, and
-`docs/megaseed/name-drop.md` for the vocabulary). The face reads a keep the visitor loads and renders
-it. **Nothing on this site builds a keep.** The creation chain that did — the Build, Questionnaire
-and Assistant pages, the builder JavaScript graph in `src/lib/shared/`, six Python CLIs and half of
-`fk_core`, the committed bundle and its `/bundle.json` endpoint — was removed from `main` on
-2026-08-30 and is preserved at the annotated tag `creation-chain-parked`.
+Rebuilt on 2026-12-24, in what is called the transition stage. What the product is, its words and
+its rulings are in the working set's `docs/fort-knight.md`; this section says what the code does.
 
-That removal has a consequence worth stating plainly: **nothing under `src/` reads `data/` any
-more.** The committed bundle was the only path from the repository's data to a rendered page. `data/`
-is now a person-neutral vocabulary that `validate.py` checks and that ships nowhere.
+A fort plans its fortnight in one spreadsheet, the **slab**: ten tabs, one per category. Its
+Champion chooses that file on the face. The browser reads it, chisels it into eight **stones**,
+and makes a **keep** for each person the slab names one for. A keep is a JSON file. It is saved
+onto the profile active in that browser, or downloaded and handed to someone, who loads it on
+their own device. **Nothing is uploaded, and there is no backend to upload to.**
 
-The face's nav shows the stored keep’s focus stones, labelled by category; the rest sit behind
-**Peripheral** (with no keep loaded, every stone is peripheral). The mapping is `faceNav()`’s
-`category`. Fort Knight itself has no entry: it is the agenda stone, and the agenda is what the
-Overview, Keep and the day pages already are.
+### The pages
 
-Four of those stones — Fix Knitt, Foe Kiss, Fun Knee and Fret Knot — have subjects-only slabs and no
-keep section, and Fresh Keep's cleaning deliberately never travels, so those five pages are honest
-empty states sharing one component (`src/components/StoneEmptyState.astro`). Fork Knife draws the
-menu; Folk Knowledge draws the season card and the year wheel.
+| route | what it does |
+|---|---|
+| `/fortknight/` | **Overview.** Prose saying what the product is, which is also the no-keep state and the no-JavaScript fallback. With a keep saved on the active profile, the fourteen days are drawn above the prose as a grid, Day 1 to Day 14, each with its weekday and its `Day Type` and `MEAL/TASK` marks, each linking to its day page. Carries the Create-a-profile button. |
+| `/fortknight/keep/` | **Slabs to keep.** One file input takes a slab (`.xlsx`) or a keep (`.json`), told apart by content. A slab is read and chiselled, and the page lists the keeps it names: each can be saved to the active profile or downloaded. A keep file is checked and offered for saving. A type not made yet is listed as not made yet. A refused file changes nothing; the status line says why. |
+| `/fortknight/days/1/` to `/fortknight/days/14/` | **A day.** That day's `Operations` row as a list of facts (weekday, day type, meal or task, the 7:30 AM inspection), then its `Events` and its `Tasks` as tables. Previous and next links count from 1 to 14. |
+| `/fortknight/<stone>/` | **A stone.** One page per stone through `src/pages/fortknight/[stone].astro`: `fortknight`, `fixknit`, `forkknife`, `freshkeep`, `folkknowledge`, `foekiss`, `funknee`, `fretknot`. Each tab of the stone is a table with the slab's own headers. |
+| `/fortknight/achievements/` | **Achievements.** The active profile's unlocked fortnight achievements, read from the site's achievement store. |
 
-**Every entry has a page, and that is now checked.** `scripts/postbuild-check.mjs` fails the build
-when a `faceNav()` entry has no route in `dist/`. It was added on 2026-08-31, after three pills spent
-a day pointing at pages that did not exist behind nothing but a written `dev → main` hold.
+- **No dates.** A day is a number and a weekday. The fortnight starts on the weekday the fort
+  wrote for day 1 on its `Operations` tab. There are no real dates, no "today" and no seasons on
+  the face yet, and no page resolves one. `fk_core/dates.py` and
+  `src/lib/shared/fortknight-rules.js` still evaluate the archived season rules, and no face page
+  imports them.
+- **A page with nothing to show says which case it is.** No keep is saved; the saved keep does not
+  carry this stone (a Knight's keep carries only some of them); a tab is empty; or here are the
+  rows. When the slab's `Operations` tab was empty, the Fix Knit page says the fourteen days are
+  the default ones.
+- **A starred column is not drawn.** A fort puts a star in a column's header in its slab to keep
+  that column off the screen, and ends a cell of it with a star to show that one cell anyway
+  (`shownValue` in `src/lib/keeps/keep-view.js`). The stone lists its starred columns under
+  `starred`, the Overview, the day pages and the stone pages all honour it, and a stone page
+  says how many columns it leaves out. The column still travels whole in the keep for an
+  assistant to read. Folk Knowledge is where a fort is expected to use it: a Knight's keep
+  carries only the knight's own row there.
+- **Tables stack.** A tab is drawn as a table with explicit table roles. Below a tablet's width
+  each row stacks into a list of header and value, and a tab with more than six columns is
+  stacked at every width.
+- **A keep is never treated as markup.** `src/lib/keeps/keep-view.js` builds with `createElement`
+  and `textContent`, and a `Link` cell is drawn as a link only when it is plainly a web address.
+
+### The menu
+
+`faceNav()` in `src/lib/faces.js` is the menu, and `src/components/FaceNav.astro` draws it:
+**Slabs to keep**, a **Stones** dropdown holding the eight stones, and **Achievements**. The
+Overview has no entry: the brand at the left of the bar is its link. The dropdown is a `<details>`
+that closes on Escape, on a click outside it and when focus leaves it.
+
+**Every entry has a page, and that is checked.** `scripts/postbuild-check.mjs` fails the build
+when a `faceNav()` entry has no route in `dist/`.
 
 **Removed URLs hard-404.** `/fortknight/{build,questionnaire,assistant,ask}/` and every
-`/forkknife/*` URL return 404. Redirect stubs are scoped to *moves*, not removals: `myfort` →
-`keep/`, `settings` → `/profile/`, and `allocations`/`fortnight` → the Overview all still have live
-targets and keep their stubs. `ask` pointed at the Assistant, which is gone, so it went too — a stub
-aimed at a page that absorbed nothing would record a move that never happened.
+`/forkknife/*` URL return 404. Redirect stubs are scoped to moves, not removals: `myfort` →
+`keep/`, `settings` → `/profile/`, `allocations` and `fortnight` → the Overview, and `fixknitt` →
+`fixknit/` (Fix Knitt was respelled Fix Knit on 2026-12-24).
 
-`/fortknight/keep/` **will regain building**: slab uploads producing a downloadable keep, per
-Operation Name Drop (`#24`). That is a new writer, not this chain returning.
+### The code
 
-**Deployment status.** Live: the Overview (`/fortknight/`), **Keep** (`/fortknight/keep/`), the
-fourteen day pages (`/fortknight/days/<dayKey>/`) — all reading a visitor-loaded keep (next section)
-— and **Achievements** (`/fortknight/achievements/`), which reads the site's achievement store
-instead of the keep. The every-achievement board — all three types, locked and unlocked, with each game’s full manifest — is the Achievements panel of `/profile/`; it was the studio page `/achievements/` until 2026-11-13, and that route is now a stub pointing at `/profile/#achievements`.
+| step | module | what it does |
+|---|---|---|
+| the contract | `src/lib/slab/contract.js` | the ten tabs and the exact header text of each, the eight stones and the tabs each is cut from. Its twin is the `slab-contract` block of the working set's `docs/fort-knight.md`, held by the working set's `scripts/check-slab-contract.sh` |
+| the file | `src/lib/slab/zip.js`, `xml.js`, `xlsx.js` | read an `.xlsx` in the browser with no dependency; a time arrives as `"HH:MM"` and a date as `"YYYY-MM-DD"` |
+| the reader | `src/lib/slab/read-slab.js` | checks the workbook against the contract and returns the ten tabs as plain rows, or one plain sentence naming the tab and the cell. It refuses and never repairs |
+| the chisel | `src/lib/slab/chisel.js` | cuts the tabs into the eight stones |
+| the keeps | `src/lib/keeps/make-keep.js` | lists who the slab names a keep for and makes a Champion's or a Knight's |
+| the check | `src/lib/keeps/read-keep.js` | decides whether a picked or stored keep can be drawn |
+| the storage | `src/lib/keeps/keep-store.js`, `profile-keeps.js` | one keep per profile, and a profile and its keep kept together |
+| the drawing | `src/lib/keeps/keep-view.js` | the table and the wording every keep-fed page shares |
+
+None of these makes a request. The two formats are specified in `docs/keep-format.md`.
+
+### Keeps and storage
+
+- **Two types are made.** A Champion's keep is every stone whole. A Knight's keep holds their own
+  `Friends&Family` row, the `Events` and `Tasks` rows that name them, and `Operations`, `Work` and
+  `Shopping` whole. Royal's, Guest's and Public keeps are not made yet.
+- **One keep per profile.** A keep is stored in `localStorage` under
+  `beinsiculous.fort-knight-keep.<profileId>`, apart from the settings record that holds the
+  profiles. Saving onto a profile that already holds a keep asks first. A profile that is active
+  but not saved yet is saved with the keep.
+- **A profile and its keep stay together.** Renaming a profile moves its keep, deleting a profile
+  deletes its keep, and no new profile can take a name a keep is stored under. Each operation is
+  ordered so that a write the browser refuses leaves the person with what they had.
+- **`/profile/` shows what is on the device.** The Keep panel says whose keep the active profile
+  holds and deletes it, lists any keep stored under a name no saved profile has so it can be
+  deleted, and, when a keep from before the rebuild is still stored, says so and offers to delete
+  it.
+- **The old web keep is not read.** The key `beinsiculous.keep` is only ever removed. A file in
+  the old format chosen on Slabs to keep is refused with a sentence saying so. That format's
+  reader, writer, pages and schema are preserved at the git tag `web-keep-parked`.
+- **Stored wreckage is forgotten; a keep the page cannot draw is kept.** Stored text that does
+  not parse is removed. A keep that parses and is refused is usually one from a newer version of
+  the site open in an older tab, so it is left alone and the page says so.
+
+### What holds "never uploaded"
+
+- `scripts/fk_core/no_schedules.py`, run by `validate.py`, refuses any committed JSON that is a
+  stone, a keep in the new format or either old one, or a champion keep, and exempts no file.
+  `*.xlsx` is gitignored. The tests and gates build an invented household's slab in memory
+  (`tests/slab_fixture.mjs`) and make their keeps from it.
+- `scripts/offline-check.mjs` (`npm run offline`, in `npm run verify` and the deploy workflow)
+  cuts the network, uploads the invented slab, saves the Champion's keep, downloads a Knight's
+  keep, loads that file back and opens the pages that draw the saved keep. Any request made while
+  a page holds a household's file fails the gate.
+- The accessibility, announce, keyboard and layout gates audit the keep-fed pages with a
+  Champion's keep made the same way (`scripts/lib/a11y-scenarios.mjs`). Only the accessibility
+  gate, `scripts/a11y-check.mjs`, audits them a second time with a Knight's keep.
+
+### Not built yet
+
+Category slabs (a tab that points at one is refused with a plain message), Royal's, Guest's and
+Public keeps, real dates and seasons, and defaults for an empty tab other than `Operations`.
+
+### What came before
+
+The creation chain (the Build, Questionnaire and Assistant pages, the builder JavaScript graph in
+`src/lib/shared/`, six Python CLIs and half of `fk_core`, the committed bundle and its
+`/bundle.json` endpoint) was removed from `main` on 2026-08-30 and is preserved at the annotated
+tag `creation-chain-parked`. **Nothing under `src/` reads `data/`**: the committed bundle was the
+only path from the repository's data to a rendered page, so `data/` is a person-neutral vocabulary
+that `validate.py` checks and that ships nowhere.
 
 **Recovery, and why the tag alone is not enough.** `creation-chain-parked` lives on origin and
 preserves the functional chain, but it pins the **2026-08-26** snapshot — before the 2026-08-28/29
@@ -55,61 +138,8 @@ tag alone would reintroduce naming drift. The face branches `fortknightdev` and 
 that chain's playgrounds, never merge, and have been local-only since 2026-08-29 — deleted from
 origin and kept off it by tracked `hooks/pre-push`, installed by the working set's `scripts/setup.sh`.
 
-**Everything below the keep-fed section describes the parked chain**, not the site. It is kept as
-the design record the chain was built against; read it as history, and read `docs/megaseed/` for
-what replaces it.
-
-## The keep-fed pages: Overview, Keep and the day pages
-
-The live face routes are neither placeholders nor built from a profile. They render a **Keep
-keep**: a small file `src/lib/champion/keep-writer.js` writes from a Champion's keep
-(`scripts/export_keep.py` drives it; the phone app that used to is gone — Operation MVP, 2026-09-02),
-carrying fourteen day keys with their meals, appointments and
-block shapes, plus a season card and a year wheel.
-
-**The format is written down.** `docs/keep-format.md` is its specification, written for a person
-making a keep by hand in a text editor, and `data/schema/keep.schema.json` is the machine schema.
-Both are canonical here rather than in the private app repository, because a hand-maker cannot see
-that one. This section describes what the pages do with a keep; the format's own rules — the
-fourteen canonical day keys, what a keep should omit, why adding a field is not a version bump —
-live in the spec and are not restated here.
-
-- **Three pages, one keep.** `/fortknight/keep/` draws the whole fortnight — fourteen day panels,
-  the season card and the year wheel — and sits in the face nav (`src/lib/faces.js`). With no keep
-  stored, `/fortknight/` keeps its thesis front-door content and its primary action is **Load your
-  keep** (to `/fortknight/keep/`); with a keep stored it renders a compact fortnight grid linking
-  to the day pages. Each `/fortknight/days/<dayKey>/` page renders that day key's blocks, meals and
-  appointments, falling back to the load-your-keep message. The rendering is factored into
-  `src/lib/keep-view.js` — season colours come from a **positional palette** (position pinned to
-  first appearance in `year.slices`), never keyed to a household's season ids — and the stored-keep
-  boot logic is shared by all three pages.
-
-- **The visitor loads their own file.** It is kept in `localStorage` under
-  `beinsiculous.keep` (`src/lib/keep-store.js`), deleted from `/profile/`, and **never
-  uploaded**. It is stored under its own key, separate from the profile, so neither document can
-  migrate into the other.
-- **The pages resolve nothing.** The keep arrives pre-joined by day key. This is deliberate rather
-  than lazy: Fort Knight anchors every season on `sun-a` and has transition weeks, while
-  `fk_core/dates.py` and `src/lib/shared/fortknight-rules.js` still evaluate the archived `sun-b`
-  starts for Ostara and Fimbulsumar — so **running this repository's date evaluator over a Keep
-  keep would be wrong for half the year.** `src/lib/keep.js` validates and the pages draw.
-- **Validation is tolerant within a major version.** Unknown fields are ignored and only a *higher*
-  `meta.version` is refused, because the two halves ship on different cadences and the person holding
-  the phone cannot redeploy the website. Fort Knight's side of that bargain: the version bumps only for
-  a breaking change, so adding a field is not a bump.
-- **A keep is somebody's real schedule and must never be committed here.**
-  `scripts/fk_core/no_schedules.py` enforces it, `validate.py` runs it, and the exact-path
-  exemptions are `tests/fixtures/keep.sample.json` — invented, and loaded by `a11y-check.mjs` so axe
-  audits a page with fourteen real panels instead of an empty file picker — and
-  `tests/fixtures/keep.other-household.json`, a second invented household the rendering tests use for
-  the year wheel's positional colours.
-
-The earlier gaps are closed: Keep is in the face nav, the season colours are positional rather than
-keyed to Jesse's season ids, and the face branches no longer matter to these pages — `fortknightdev`
-and `forknifedev` were re-ruled the creation chain's playgrounds on 2026-08-28, never absorbed or
-merged, and **keep-fed pages are built fresh in the `main` lineage** (see `docs/roadmap.md`). Both
-branches are local-only as of 2026-08-29 and are not on origin; the tag `creation-chain-parked`
-names their commit there instead.
+**In "The site" below, the bullets marked as the parked design describe that chain**, not the
+site. They are kept as the design record the chain was built against; read them as history.
 
 ## The site
 beinsiculous.com is one Astro 7 build, deployed to Cloudflare as a static-assets Worker. It carries two surfaces
@@ -128,10 +158,9 @@ Multi-page, no UI framework. `npm install` once, then:
   surviving JS modules live in `src/lib/shared/` — three of them are twins `tests/helpers.py` drives
   through node against their Python counterparts (see "Shared modules" below).
 - **One face live, one profile** (`src/lib/faces.js`, `FaceLayout.astro`): **FortKnight** under `/fortknight/`
-  (🏰🛡️: the fortnight schedule) is the live face. Its menu is the six pills **Overview · Keep ·
-  Fork Knife · Fresh Keep · Folk Knowledge · Achievements**, of which the middle three 404 until
-  issues #18, #19 and #20 land — see "The face is display-only" above, including the deploy hold that
-  follows from it. Achievements boards the active profile's unlocked fortnight achievements.
+  (🏰🛡️) is the live face. Its menu is **Slabs to keep**, a **Stones** dropdown of the eight
+  stones, and **Achievements** (see "The menu" above). Achievements boards the active profile's
+  unlocked fortnight achievements.
   **Fork Knife** under `/forkknife/` (🍴: the fortnight menu) had its routes removed on
   2026-08-28, and everything about it in this bullet — and the profile-driven FortKnight pages in the next two —
   is the parked creation chain's design, kept here as its contract. That design gave each face the same
@@ -165,7 +194,7 @@ Multi-page, no UI framework. `npm install` once, then:
   `/fortknight/allocations/` and `/fortknight/fortnight/` → `/fortknight/`. **`/fortknight/ask/` no
   longer redirects** — it pointed at the Assistant, which is removed, so it was deleted with it and
   now 404s.
-- FortKnight pages (the parked design — the live Overview and day pages are the keep-fed ones of the previous section): `/fortknight/` **Overview** — the fortnight grid + date resolver (navigates to the resolved day) and, below it,
+- FortKnight pages (the parked design — the live pages are the ones in "The pages" above): `/fortknight/` **Overview** — the fortnight grid + date resolver (navigates to the resolved day) and, below it,
   time by category (bars rendered from the active profile by `src/lib/shared/allocations-rules.js` — the "Weights"
   view always, the "Focus grid" view once the profile has a grid, "Proposed grid" for the generator's proposal
   recomputed for the resolver's date) — **rendered from the
@@ -260,7 +289,7 @@ creation chain's removal:
 |---|---|---|
 | `fortknight-rules.js` | `fk_core/dates.py` | day keys, season start rules; `tests/test_dates.py` runs both |
 | `astronomy.js` | `fk_core/astronomy.py` | equinoxes, solstices, new moons; `tests/test_dates.py` runs both |
-| `clock.js` | `fk_core/timeconv.py` | **the pair is no longer exercised** — its test went with the chain (`#10`) |
+| `clock.js` | `fk_core/timeconv.py` | time parsing and display; `tests/test_timeconv.py` runs both, and `tests/test_clock.py` drives `clock.js` |
 | `user-settings.js` | none | on-device settings, migration, the profile operations |
 | `profile-names.js` | none | the generated `adjective-noun-title` profile name |
 
@@ -298,7 +327,8 @@ that one (`activeWeights(settings)` in `src/lib/shared/weights-rules.js`; null w
 profile has not been saved). The questionnaire answers ride inside each profile at
 `questionnaire.answers` and are the source of truth — the app re-derives the weights from them on
 every save/import. Device extras (`epochOverride`, `timezone`, …) are device-wide, not per profile.
-Nothing secret lives in the file, so export is never redacted.
+Nothing secret lives in the file, so export is never redacted. A profile's keep is not in this
+file: it is stored under a key of its own (see "Keeps and storage" above).
 
 A device with no saved profile shows a generated `[Adjective]-[Noun]-[Title]` name —
 `lucky-garden-poet` — instead of a shared placeholder: the tables live in

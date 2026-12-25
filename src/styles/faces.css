@@ -7,8 +7,9 @@
   --line: #d9d4c7;
   --accent: #8b4a2b;
   --on-accent: #ffffff;
-  --meals: #d98c3f; --cleaning: #5b8fb9; --working: #6f8f4f; --spirituality-development: #8c6bb1;
-  --friends-family: #d16d7c; --health: #3ea88f; --operations: #8a8a8a; --flexible: #e2ddd0;
+  --meals: #d98c3f; --cleaning: #5b8fb9; --work: #6f8f4f; --spirituality-development: #8c6bb1;
+  --friends-family: #d16d7c; --health: #3ea88f; --operations: #8a8a8a;
+  --events: #c9a227; --shopping: #4f9bb0; --tasks: #a86f4f; --flexible: #e2ddd0;
   --radius: 10px;
   --shadow: 0 1px 2px rgba(35, 35, 31, 0.06), 0 4px 14px rgba(35, 35, 31, 0.06);
   /* The mouse, Fort Knight's: a large wooden arrow; a sword where a pointer would show; a shield where the
@@ -95,11 +96,11 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.8; }
 .menu > summary::-webkit-details-marker { display: none; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-.nav-peripheral { min-width: 0; }
-.nav-peripheral > summary { list-style: none; }
-.nav-peripheral > summary::-webkit-details-marker { display: none; }
+.nav-stones { min-width: 0; }
+.nav-stones > summary { list-style: none; }
+.nav-stones > summary::-webkit-details-marker { display: none; }
 .nav-caret { display: inline-block; margin-left: 0.3rem; }
-.nav-peripheral[open] > summary .nav-caret { transform: rotate(180deg); }
+.nav-stones[open] > summary .nav-caret { transform: rotate(180deg); }
 
 /* Wide: the wrapper disappears and the bar is one flat row — brand, pages, profile, site links, Aa, in
    that order, because that is the markup's order. A closed <details> hides its content two different
@@ -117,7 +118,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.8; }
 
   /* A full-width strip under the bar, positioned against the sticky .site-nav like .menu-panel — never
      anchored to the summary, so it cannot run past the viewport when focus pills precede it. No white-space: nowrap, for the same reason (the Aa panel has it and must not be copied). */
-  .nav-peripheral-panel {
+  .nav-stones-panel {
     position: absolute; left: 0; right: 0; top: 100%;
     display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.5rem 1.25rem;
     background: var(--background); border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
@@ -152,7 +153,7 @@ input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.8; }
   .menu-panel .nav-links { flex-direction: column; gap: 0.25rem; }   /* full-width rows, not pills in a gap */
   .menu-panel .nav-link { display: flex; align-items: center; min-height: 44px; border-radius: 8px; }
   /* Inside the ☰ panel: a static, indented column of the 44px rows .menu-panel .nav-link already gives. */
-  .menu-panel .nav-peripheral-panel {
+  .menu-panel .nav-stones-panel {
     display: flex; flex-direction: column; gap: 0.25rem;
     margin-left: 0.75rem; padding-left: 0.5rem; border-left: 2px solid var(--line);
   }
@@ -270,6 +271,55 @@ main > * { min-width: 0; }
   .button-row button, .button-row .file-button { flex: 1 1 auto; text-align: center; }
 
 }
+
+/* ---------- a keep, drawn ---------- */
+/* The DOM these rules style is built in script (src/lib/keeps/keep-view.js and the pages), so it carries no
+   Astro scope and the rules live here. Every selector is prefixed stone- or fortnight-. */
+.stone-table { width: 100%; border-collapse: collapse; margin: 0 0 1.25rem; }
+.stone-table th, .stone-table td { padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.stone-table th { font-size: 0.9rem; letter-spacing: 0.03em; }
+.stone-note { margin: 0 0 1.25rem; }
+/* Stacked: each row is a block of header and value pairs. The header row stays in the accessibility
+   tree, clipped like .visually-hidden, so a screen reader still announces columns. The printed label is
+   given empty alternative text where the browser supports it, so it is not read a second time.
+   An empty cell is clipped the same way and never removed with display: none. A removed cell leaves the
+   tree, every cell after it slides one column to the left, and a screen reader reads the category
+   under "Travel/Prep Complete". */
+.stone-table-stacked, .stone-table-stacked tbody, .stone-table-stacked tr, .stone-table-stacked td { display: block; }
+.stone-table-stacked thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.stone-table-stacked tr { padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.stone-table-stacked td { display: grid; grid-template-columns: minmax(7rem, 14rem) 1fr; gap: 0.75rem; padding: 0.2rem 0; border-bottom: 0; }
+.stone-table-stacked td:empty { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.stone-table-stacked td:empty::before { content: none; }
+.stone-table-stacked td::before { content: attr(data-label); font-size: 0.9rem; font-weight: 700; }
+@supports (content: "x" / "") {
+  .stone-table-stacked td::before { content: attr(data-label) / ""; }
+}
+@media (width < 48rem) {
+  .stone-table, .stone-table tbody, .stone-table tr, .stone-table td { display: block; }
+  .stone-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stone-table tr { padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+  .stone-table td { display: grid; grid-template-columns: minmax(6rem, 40%) 1fr; gap: 0.75rem; padding: 0.2rem 0; border-bottom: 0; }
+  .stone-table td:empty { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+  .stone-table td:empty::before { content: none; }
+  .stone-table td::before { content: attr(data-label); font-size: 0.9rem; font-weight: 700; }
+  @supports (content: "x" / "") {
+    .stone-table td::before { content: attr(data-label) / ""; }
+  }
+}
+.fortnight-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 0.75rem; margin: 0 0 1.25rem; padding: 0; list-style: none; }
+.fortnight-cell { display: block; height: 100%; color: inherit; text-decoration: none; }
+.fortnight-cell:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fortnight-day { display: block; font-size: 1.1rem; font-weight: 700; }
+.fortnight-weekday { display: block; }
+.fortnight-mark { display: block; font-size: 0.9rem; letter-spacing: 0.03em; }
+.fortnight-day-nav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.fortnight-facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; margin: 0 0 1.25rem; }
+.fortnight-facts dt { font-weight: 700; }
+.fortnight-facts dd { margin: 0; overflow-wrap: anywhere; }
+.keeps-list { margin: 0 0 1rem; padding: 0; list-style: none; }
+.keeps-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
+.keeps-list .keeps-who { flex: 1 1 14rem; overflow-wrap: anywhere; }
 
 /* ---------- touch ---------- */
 /* Keyed to the pointer, not the viewport: a touchscreen laptop needs these and a narrow desktop window does not.

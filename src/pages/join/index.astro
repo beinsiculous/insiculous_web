@@ -440,6 +440,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     border-color: var(--accent);
   }
 
+  /* A finger belongs to the smallest part it lands on, and taking it over from there may read as a
+     lift, which would end the slide. So it only ever lands on a button or the group round them. */
+  .controller-pad :global(.pad-symbol),
+  .controller-pad :global(.pad-label),
+  .controller-pad :global(.pad-heading) {
+    pointer-events: none;
+  }
+
   .controller-pad :global(.pad-symbol) {
     font-size: 1.1rem;
     line-height: 1;
@@ -530,24 +538,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     .controller-pad {
       padding: 0.7rem;
     }
-
-    .controller-pad :global(.pad-directions-dpad) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-areas: none;
-    }
-
-    .controller-pad :global(.pad-directions-dpad .pad-dir-up),
-    .controller-pad :global(.pad-directions-dpad .pad-dir-left),
-    .controller-pad :global(.pad-directions-dpad .pad-dir-right),
-    .controller-pad :global(.pad-directions-dpad .pad-dir-down) {
-      grid-area: auto;
-    }
   }
 
   /* A small phone at twice the zoom: one button to a row, since two leave no room for a word. */
   @media (max-width: 12rem) {
-    .controller-pad :global(.pad-directions-horizontal),
-    .controller-pad :global(.pad-directions-dpad) {
+    .controller-pad :global(.pad-directions-horizontal) {
       grid-template-columns: minmax(0, 1fr);
     }
   }
@@ -578,7 +573,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     padding: 0.2rem;
   }
 
-  .controller-panel .controller-pad:global([data-layout='move-aim-action']) :global(.pad-label) {
+  /* A cross says its directions by where they are. The words stay for a screen reader. */
+  .controller-panel .controller-pad :global(.pad-directions-dpad .pad-label) {
     position: absolute;
     width: 1px;
     height: 1px;

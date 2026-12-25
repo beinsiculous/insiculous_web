@@ -10,9 +10,8 @@
 //
 // The studio pages wear BaseLayout's dark mono look (the Profile page among them); FortKnight brings
 // its own skin from public/app/shared/themes.css (the page's face picks it — see src/lib/faces.js).
-// The keep-fed pages render from the invented keep fixture seeded below (the same one the a11y
-// gate uses) — without it they would all measure the empty file-picker state instead of the
-// fourteen panels.
+// The keep-fed pages render from the invented household's keep seeded below (the same one the a11y
+// gate uses); without it they would all measure the no-keep state instead of the fortnight.
 //
 // Every pass measures the document's horizontal overflow: a viewport that scrolls sideways is a
 // layout bug at any size, not a preference, so a non-zero reading is reported per page and makes
@@ -67,7 +66,7 @@ const shotNames = {
   "/playground/": "studio-playground",
   "/profile/": "profile",
   "/fortknight/": "fortknight-overview",
-  "/fortknight/days/wed-b/": "fortknight-day",
+  "/fortknight/days/3/": "fortknight-day",
   "/fortknight/achievements/": "fortknight-achievements",
   "/fortknight/folkknowledge/": "fortknight-folkknowledge",
   "/fortknight/forkknife/": "fortknight-forkknife",
@@ -156,8 +155,8 @@ for (const [label, { suffix, context: contextOptions, initScript, shots = true, 
   routePassCount += measuredRoutes.length;
   const context = await browser.newContext(contextOptions);
   await addPopulatedStateInitScript(context);
-  // The shared seed carries achievements and no profile, which opens the create-profile dialog
-  // on three routes. A shot is of the page; the dialog has its own audited scenario.
+  // Settled up front, so no route's shot can be of the once-ever create-profile dialog, which has
+  // its own audited scenario.
   await context.addInitScript(() => {
     localStorage.setItem("beinsiculous.achievements.profile-prompt", "dismissed");
   });

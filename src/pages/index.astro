@@ -65,7 +65,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </section>
 
   <section class="cta">
-    <a class="button" href="/fortknight/keep/">open your keep →</a>
+    <a class="button" href="/fortknight/keep/">make your keep →</a>
     <a class="button" href="/games/">browse the games →</a>
     <a class="button secondary" href="/playground/">play on the playground →</a>
     <a class="button secondary" href="/midi-evil/">meet MIDI Evil →</a>
@@ -78,7 +78,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   import { PROFILE_PATH } from "../lib/faces.js";
   import { withBase } from "../lib/paths.js";
   import { unusedProfileName } from "../lib/shared/profile-names.js";
-  import { createProfile, loadSettings, profileIds, saveSettings } from "../lib/shared/user-settings.js";
+  import { createProfile, loadSettings, profileIds, saveSettings, takenProfileIds } from "../lib/shared/user-settings.js";
 
   // The button starts hidden and is revealed here: it does nothing without JavaScript, and a dead
   // button is worse than no button (the FortKnight overview's create-profile button sets the rule).
@@ -91,7 +91,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   createButton?.addEventListener("click", async () => {
     const current = loadSettings();
     /** @type {string[]} */
-    const takenIds = [...profileIds(current), current.activeWeightsId];
+    const takenIds = takenProfileIds(current);
     const created = await askProfileName({
       title: "Create a profile",
       name: unusedProfileName(takenIds),

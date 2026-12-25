@@ -49,7 +49,8 @@ FOCUS_LABEL_TO_CATEGORY = {
     "meal prep": "meals",
     "meals": "meals",
     "cleaning": "cleaning",
-    "working": "working",
+    "work": "work",
+    "working": "work",  # the category's name before 2026-12-21, still what an old Days sheet says
     "learning": "spirituality-development",
     "teaching": "spirituality-development",
     "flexible": FLEXIBLE_FOCUS,

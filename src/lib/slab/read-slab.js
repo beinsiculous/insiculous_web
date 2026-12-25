@@ -10,7 +10,7 @@
 //
 // What comes out is keyed by the contract's header text, never the file's, so a stray space after a
 // header in the spreadsheet does not reach a stone.
-import { DAYS_IN_A_FORTNIGHT, KEEP_TYPES, MOST_BLOCKS_IN_A_DAY, SLAB_TABS, WEEKDAYS } from "./contract.js";
+import { DAYS_IN_A_FORTNIGHT, KEEP_TYPES, MOST_BLOCKS_IN_A_DAY, SLAB_TABS, WEEKDAYS, HEADERS_THE_SITE_READS } from "./contract.js";
 import { normalizeName } from "./normalize.js";
 import { SlabRefusal } from "./refusal.js";
 import { readWorkbook } from "./xlsx.js";
@@ -47,9 +47,16 @@ function trimmedRows(sheet) {
   return rows;
 }
 
+/** A header as the contract has it: a fort stars a header to keep that column off the screen, and the
+ *  star is a mark on the column, never part of its name. */
+function withoutStars(header) {
+  return typeof header === "string" ? header.replaceAll("*", "").trim() : header;
+}
+
 /** One tab's data rows, each an object keyed by the contract's headers with null for a blank cell, and
- *  carrying its spreadsheet row number under `rowNumber` for the checks that follow. */
-function readTab(contract, sheet) {
+ *  carrying its spreadsheet row number under `rowNumber` for the checks that follow. Every header the
+ *  fort starred is added to `starredHeaders`, by its contract name. */
+function readTab(contract, sheet, starredHeaders) {
   const rows = trimmedRows(sheet);
   if (rows.length === 0) return [];
   const [headerRow, ...dataRows] = rows;
@@ -58,7 +65,7 @@ function readTab(contract, sheet) {
   // is looked for before the headers are, or the person would be told their header is wrong. Any other
   // lone cell is a damaged header row, and the header check below says which cell.
   const onlyCell = rows.length === 1 && headerRow.number === 1 && headerRow.cells.size === 1 ? headerRow.cells.get(1) : undefined;
-  if (typeof onlyCell === "string" && onlyCell !== contract.headers[0]) {
+  if (typeof onlyCell === "string" && withoutStars(onlyCell) !== contract.headers[0]) {
     throw new SlabRefusal(
       `The \`${contract.tab}\` tab points at a category slab (${onlyCell}), and category slabs are not accepted yet; put that category's rows on the tab itself.`,
     );
@@ -66,7 +73,15 @@ function readTab(contract, sheet) {
 
   contract.headers.forEach((header, index) => {
     const found = headerRow.cells.get(index + 1);
-    if (found !== header) {
+    if (withoutStars(found) === header) {
+      if (found === header) return;
+      if ((HEADERS_THE_SITE_READS[contract.tab] ?? []).includes(header)) {
+        throw new SlabRefusal(
+          `Cell ${cellName(index + 1, headerRow.number)} of the \`${contract.tab}\` tab stars the \`${header}\` column, which cannot be starred: the site reads that column to build the fortnight and the keeps. Remove the star.`,
+        );
+      }
+      starredHeaders.push(header);
+    } else {
       throw new SlabRefusal(
         `Cell ${cellName(index + 1, headerRow.number)} of the \`${contract.tab}\` tab must be the header \`${header}\`${found === undefined ? ", and it is blank" : `, and it says \`${found}\``}.`,
       );
@@ -248,9 +263,10 @@ function checkTabNames(workbook) {
   if (twice) throw new SlabRefusal(`The slab has two tabs named \`${twice}\`.`);
 }
 
-/** Read a Fort Knight slab from the bytes of an .xlsx file. Resolves `{ ok: true, tabs }`, where `tabs`
- *  has one array of rows for each of the ten tabs, in the contract's order, each row keyed by the
- *  contract's headers plus the `rowNumber` it came from; or `{ ok: false, reason }`, one sentence. */
+/** Read a Fort Knight slab from the bytes of an .xlsx file. Resolves `{ ok: true, tabs, starred }`, where
+ *  `tabs` has one array of rows for each of the ten tabs, in the contract's order, each row keyed by the
+ *  contract's headers plus the `rowNumber` it came from, and `starred` lists, for each tab that has any,
+ *  the headers the fort starred; or `{ ok: false, reason }`, one sentence. */
 export async function readSlab(bytes) {
   try {
     const workbook = await readWorkbook(bytes);
@@ -258,9 +274,12 @@ export async function readSlab(bytes) {
 
     const tabs = {};
     const contracts = {};
+    const starred = {};
     for (const contract of SLAB_TABS) {
       contracts[contract.tab] = contract;
-      tabs[contract.tab] = readTab(contract, workbook.sheets.find((sheet) => sheet.name === contract.tab));
+      const starredHeaders = [];
+      tabs[contract.tab] = readTab(contract, workbook.sheets.find((sheet) => sheet.name === contract.tab), starredHeaders);
+      if (starredHeaders.length > 0) starred[contract.tab] = starredHeaders;
     }
 
     for (const tab of ["Operations", "Events", "Tasks"]) checkDayKeys(contracts[tab], tabs[tab]);
@@ -271,7 +290,7 @@ export async function readSlab(bytes) {
     if (tabs.Work.length > MOST_BLOCKS_IN_A_DAY) {
       throw new SlabRefusal(`The \`Work\` tab has ${tabs.Work.length} blocks; a day has from 1 to ${MOST_BLOCKS_IN_A_DAY}.`);
     }
-    return { ok: true, tabs };
+    return { ok: true, tabs, starred };
   } catch (error) {
     if (error instanceof SlabRefusal) return { ok: false, reason: error.message };
     throw error;
