@@ -96,12 +96,12 @@ class FixtureContractTests(unittest.TestCase):
 class ServedBundleContractTests(unittest.TestCase):
     def test_served_wasm_digests_match_the_progress_compatibility_contract(self):
         expected = {
-            "tong/v13": "6f2ec876e8ec0c13c88720b70f3842097dd5ae3cb14d3f37fa24232a0ff1f9ee",
-            "food-pyramid/v13": "5224acbb2e04f52aa98b5dc5eb6f303cdbd0fe756008d572db1fc32cae0a4a02",
-            "toast-busters/v14": "bf7a079a18f9643e35951d3e2317ab59b47b254d2bed2c2ce4d4797e9ada8339",
-            "bratdog/v13": "6a953eee146ccc6e8ca8131d083ce8312e3cd777ec47f8a902743026df958cfe",
-            "meatieroids/v13": "4a2331385af4be2b305988d048a199e291f65d666945acf10539500ad7ece565",
-            "chicken-coop/v13": "763f41131410add1b201c11aff91957515bfa3f5d7de34dc3ff6bcc259b2adf7",
+            "tong/v16": "a1043379a50e81634795a12217501b9b524874ca0a857f1f301ce62db6767820",
+            "food-pyramid/v16": "ffe5d764f233590e7acf664521bb5277ad3c9a14853fc874079408e37999e04a",
+            "toast-busters/v17": "651a103a89fdc5bf9562120e5a5dcdfb1c29cc56267d4c1db1cd2e601028cdf2",
+            "bratdog/v16": "b67050450b3374864c6fa059cc21eb43fe1d367f17a77743cb3b6f3a6c7bd611",
+            "meatieroids/v16": "0b11f284e8c7d5abd36a63b0897c0b6cf35b6815cf741091cbce2dc3bd6536bc",
+            "chicken-coop/v16": "76f654e1dbc2f9ea68ea706b5fce097776bc7d95c8de1278e98fc272a7f546a3",
         }
         script = (
             f'import {{ gameBundleRoutes }} from {json.dumps(BUNDLE_ROUTES_MODULE)};'
@@ -116,6 +116,19 @@ class ServedBundleContractTests(unittest.TestCase):
 
 
 class ExportTests(unittest.TestCase):
+    def test_nicknames_and_outfits_never_enter_a_progress_download(self):
+        script = (
+            f'import {{ exportGameProgress }} from {json.dumps(BACKUP_MODULE)};'
+            + STORAGE_STUB
+            + 'store.set("beinsiculous.games.tong.players", JSON.stringify({profiles:[{name:"Bramble"}]}));'
+            + 'store.set("beinsiculous.games.tong.scores", JSON.stringify({modes:{duel:[{score:7,at:9}]}}));'
+            + 'process.stdout.write(JSON.stringify(exportGameProgress()));'
+        )
+        result = run_node(script, None)
+        self.assertNotIn("Bramble", result["text"])
+        self.assertEqual(list(json.loads(result["text"])["saves"]), ["beinsiculous.games.tong.scores"])
+        self.assertEqual(result["skipped"], [])
+
     def test_export_preserves_supported_records_and_names_skipped_documents(self):
         key = "beinsiculous.games.bratdog.scores"
         script = (
@@ -170,6 +183,19 @@ class RestoreTests(unittest.TestCase):
         )
         return run_node(script, {"initial": initial, "text": incoming,
                                  "failAt": fail_at, "failRemaining": fail_remaining})
+
+    def test_import_skips_player_slots_even_in_a_backup_with_valid_scores(self):
+        players = "beinsiculous.games.tong.players"
+        scores = "beinsiculous.games.tong.scores"
+        original = json.dumps({"profiles": [{"name": "Bramble"}]})
+        incoming = envelope({
+            players: {"profiles": []},
+            scores: {"modes": {"duel": [{"score": 7, "at": 9}]}},
+        })
+        outcome = self.restore({players: original}, incoming)
+        self.assertEqual(outcome["store"][players], original)
+        self.assertEqual(json.loads(outcome["store"][scores])["modes"]["duel"][0]["score"], 7)
+        self.assertIn(players, outcome["result"]["skipped"])
 
     def test_restore_merges_and_preserves_displayable_dates(self):
         key = "beinsiculous.games.bratdog.achievements"

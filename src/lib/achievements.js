@@ -150,10 +150,10 @@ export async function maybePromptForProfile(options = {}) {
     const current = loadSettings();
     const takenIds = [...profileIds(current), current.activeWeightsId];
     const chosen = await askProfileName({
-      title: "You earned your first achievement",
+      title: "You earned your first achievement. Choose a site name?",
       name: unusedProfileName(takenIds),
       takenIds,
-      confirmLabel: "Create profile",
+      confirmLabel: "Use site name",
       canCancel: true,
       commit(typedName) {
         const settings = loadSettings(); // re-read here: the dialog may have been open a while

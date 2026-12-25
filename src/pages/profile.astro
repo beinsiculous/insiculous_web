@@ -56,7 +56,9 @@ const catalogs = readGameCatalogs(games);
 
   <section class="panel" id="gameProgress">
     <h2>Game progress</h2>
-    <p class="muted">Achievements and best scores recorded by the games on this device.</p>
+    <p class="muted">All players in this browser share scores and achievements, including guests.
+      To change a player’s name or outfit, open <strong>Players</strong> on that game’s title screen.
+      Each game keeps its own player list, separate from your site profile.</p>
     <div id="gameProgressRollup"></div>
     <div class="button-row">
       <button type="button" id="exportGameProgressButton">Export game progress</button>
@@ -64,7 +66,7 @@ const catalogs = readGameCatalogs(games);
       <input type="file" id="importGameProgressInput" accept="application/json,.json" />
       <button type="button" id="deleteScoresButton">Delete recorded high scores</button>
     </div>
-    <p class="muted">Backups contain game achievements and high scores only. Close or reload old game tabs before importing or deleting.</p>
+    <p class="muted">Backups contain game achievements and high scores only. Importing or deleting progress leaves players and outfits in place. Close or reload old game tabs before importing or deleting.</p>
     <p class="muted" id="gameProgressStatus" role="status"></p>
   </section>
 
@@ -143,7 +145,7 @@ const catalogs = readGameCatalogs(games);
     } else if (savedCount) {
       elements.profileStatus.textContent = `Not saved yet. ${savedCount} other profile${savedCount === 1 ? " is" : "s are"} saved on this device; switch with the dropdown in the header menu.`;
     } else {
-      elements.profileStatus.textContent = "No profile saved yet — create one from the Be Insiculous home page or FortKnight’s Overview.";
+      elements.profileStatus.textContent = "This is your current site name. No answers are saved for it. You can choose a different name in each game.";
     }
   }
 

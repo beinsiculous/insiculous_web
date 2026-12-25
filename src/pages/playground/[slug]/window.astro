@@ -32,9 +32,9 @@ const { game, otherEditorGames } = Astro.props;
 
 // The same clamp as the editor page: the editor enlarges any window under its usable
 // minimum, and winit sizes its canvas from that config.
-const canvasWidth = Math.max(game.data.width ?? 800, 1024);
-const canvasHeight = Math.max(game.data.height ?? 600, 720);
-const screenshot = game.data.screenshots[0];
+const canvasWidth = Math.max(game.data.width, 1024);
+const canvasHeight = Math.max(game.data.height, 720);
+const screenshot = game.data.editorScreenshot ?? game.data.screenshots[0];
 ---
 
 <AppLayout
@@ -68,8 +68,8 @@ const screenshot = game.data.screenshots[0];
     width={canvasWidth}
     height={canvasHeight}
     fill
-    screenshot={screenshot}
-    screenshotAlt={screenshot && `${game.data.title} running in a browser`}
+    screenshot={screenshot?.src}
+    screenshotAlt={screenshot?.alt}
   />
 </AppLayout>
 

@@ -27,11 +27,11 @@ const { game, otherEditorGames } = Astro.props;
 // MIN_EDITOR_WINDOW_HEIGHT), and winit sizes its canvas from that config — so
 // the placeholder must carry the CLAMPED size, not the game's own. The engine's
 // build_wasm.sh test page derives it the same way from the same constants.
-const canvasWidth = Math.max(game.data.width ?? 800, 1024);
-const canvasHeight = Math.max(game.data.height ?? 600, 720);
+const canvasWidth = Math.max(game.data.width, 1024);
+const canvasHeight = Math.max(game.data.height, 720);
 
 // A game with no still of its own takes GameEmbed's default — Pong, with Pong's alt.
-const screenshot = game.data.screenshots[0];
+const screenshot = game.data.editorScreenshot ?? game.data.screenshots[0];
 ---
 
 <AppLayout
@@ -72,8 +72,8 @@ const screenshot = game.data.screenshots[0];
     width={canvasWidth}
     height={canvasHeight}
     fill
-    screenshot={screenshot}
-    screenshotAlt={screenshot && `${game.data.title} running in a browser`}
+    screenshot={screenshot?.src}
+    screenshotAlt={screenshot?.alt}
     windowHref={`/playground/${game.id}/window/`}
   />
 </AppLayout>

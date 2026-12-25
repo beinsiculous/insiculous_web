@@ -45,8 +45,8 @@ interface Props {
   title: string;
   gameSlug?: string;
   /** Canvas pixel size — must match the game's native window size. */
-  width?: number;
-  height?: number;
+  width: number;
+  height: number;
   /** What the canvas is, after the title, in its accessible name. */
   canvasLabel?: string;
   /** Hold the origin progress lock while a playable game runs. */
@@ -66,8 +66,8 @@ const {
   src,
   title,
   gameSlug = '',
-  width = 800,
-  height = 600,
+  width,
+  height,
   canvasLabel = 'game canvas; focus it to play',
   coordinateProgress = false,
   fill = false,
@@ -80,7 +80,7 @@ const {
 
 {
   src ? (
-    <div class={`game-embed playable${fill ? ' fill' : ''}`} data-wasm-src={src} data-coordinate-progress={coordinateProgress ? "" : undefined}>
+    <div class={`game-embed playable${fill ? ' fill' : ''}`} style={fill ? undefined : `--game-aspect: ${width} / ${height}`} data-wasm-src={src} data-coordinate-progress={coordinateProgress ? "" : undefined}>
       {windowHref && (
         <div class="window-row">
           <button
@@ -101,9 +101,15 @@ const {
           </p>
         </div>
       )}
-      <p id="game-loading" class="status" role="status">Checking WebGPU…</p>
+      {/* Orca treats a status bar as static UI even with explicit aria-live. */}
+      <p id="game-loading" class="status" aria-live="polite" aria-atomic="true">Checking WebGPU…</p>
       <CompatibilityPanel screenshot={screenshot} screenshotAlt={screenshotAlt} />
-      <div class="stage">
+      <div
+        class="stage"
+        role={gameSlug ? 'application' : undefined}
+        aria-label={gameSlug ? title : undefined}
+        style={gameSlug ? { '--game-preview-height': `${100 * height / width}cqi` } : undefined}
+      >
         <canvas
           id="game-canvas"
           width={width}
@@ -112,16 +118,18 @@ const {
           role="img"
           aria-label={`${title} — ${canvasLabel}`}
         >
-          {title} runs on an HTML canvas and needs a keyboard or gamepad. The
-          controls are listed with the game.
+          {title} runs on an HTML canvas and needs a keyboard, a gamepad or a
+          touch screen. The controls are listed with the game.
         </canvas>
       </div>
       {!fill && (
         <p class="controls-note">
           <slot name="controls">
-            Click the game to give it keyboard focus. Menus: W/S or arrows to
-            navigate, Space/Enter to confirm, Esc to go back — a gamepad works
-            too. All keys are remappable in the game.
+            Click the game or press Tab to focus it. Use the arrows and Enter
+            or the D-pad and A to choose. Press Esc or Start to pause.
+            Close Players before using Tab to leave the game.
+            On a touch screen, tap a row to choose it and Menu to pause or go back.
+            You can remap the keys in Settings.
           </slot>
         </p>
       )}
@@ -220,16 +228,26 @@ const {
     if (booting || initResolved) return;
     booting = true;
     let progressLock: { release: () => void } | null = null;
-    if (panel) panel.hidden = true;
-    if (stage) stage.hidden = false;
+    let retryHadFocus = false;
+    if (panel && !panel.hidden) {
+      // Keep the focused control mounted during an asynchronous probe.
+      retry?.setAttribute('aria-disabled', 'true');
+      if (status) status.textContent = 'Checking WebGPU…';
+      if (reason) reason.textContent = 'Checking WebGPU…';
+    }
     try {
       const probe = await probeWebGpu();
       if (!probe.ok) {
-        // The status is the live region, so the reason is announced there; the panel
-        // repeats it beside what to do about it, in the canvas's place.
+        // Keep the live region mounted. The visible reason belongs beside the retry button.
         const why = describeWebGpuFailure(probe.reason);
         if (status) status.textContent = `This game needs WebGPU. ${why}`;
-        if (reason) reason.textContent = why;
+        if (reason) {
+          reason.textContent = why;
+          if (status) {
+            status.classList.add('visually-hidden');
+            reason.setAttribute('aria-hidden', 'true');
+          }
+        }
         if (panel) panel.hidden = false;
         if (stage) stage.hidden = true;
         partyRoomHost?.notifyGameBootFailed();
@@ -246,6 +264,7 @@ const {
       }
 
       if (status) status.textContent = 'Loading game…';
+      if (reason && panel && !panel.hidden) reason.textContent = 'Loading game…';
       // The Function indirection keeps this import NATIVE in every mode.
       // A bare import() breaks under `astro dev`: esbuild strips the
       // @vite-ignore pragma, Vite's analyzer then rewrites the request
@@ -257,6 +276,11 @@ const {
       const wasmModule = await dynamicImport(source);
       const init = wasmModule.default;
       if (pageExited) throw new Error('The page was closed before the game started.');
+      // Startup measures the canvas. Reveal it only once the bundle is ready.
+      retryHadFocus = document.activeElement === retry;
+      if (panel) panel.hidden = true;
+      status?.classList.remove('visually-hidden');
+      if (stage) stage.hidden = false;
       await init();
       if (pageExited) throw new Error('The page was closed before the game started.');
       wasmBridge = wasmModule;
@@ -267,6 +291,8 @@ const {
       // the status line, and focuses the game.
     } catch (error) {
       progressLock?.release();
+      status?.classList.remove('visually-hidden');
+      reason?.removeAttribute('aria-hidden');
       if (status) status.textContent = 'Failed to start: ' + error;
       if (reason) {
         reason.textContent = initResolved
@@ -278,6 +304,10 @@ const {
       partyRoomHost?.notifyGameBootFailed();
     } finally {
       booting = false;
+      retry?.removeAttribute('aria-disabled');
+      if (retryHadFocus && !initResolved && !pageExited && document.activeElement === document.body) {
+        retry?.focus();
+      }
     }
   }
 
@@ -341,6 +371,65 @@ const {
     outline: none;
   }
 
+  /* !important because winit writes width and height inline: a canvas narrowed by the
+     page keeps the game's shape. */
+  .game-embed.playable:not(.fill) :global(canvas) {
+    height: auto !important;
+    aspect-ratio: var(--game-aspect);
+  }
+
+  /* A finger on the canvas plays, a laptop's touch screen included: the browser neither
+     scrolls, zooms nor selects with it, which would also cancel the touch. */
+  @media (any-pointer: coarse) {
+    .game-embed.playable:not(.fill) :global(canvas) {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+  }
+
+  /* A finger's device: the canvas is its column's width and nearly the screen's height, and the
+     engine draws the game whole, at its own shape, with its on-screen controls in what
+     is left (engine_core's `touch` module, which asks the browser this same question).
+     4rem of page stays in view to scroll by, since the canvas does not scroll. The browser
+     keeps the page clear of a notch itself: this page does not opt out with viewport-fit. */
+  @media (pointer: coarse) {
+    .game-embed.playable:not(.fill) {
+      --shown-width: 50rem;
+    }
+
+    .game-embed.playable:not(.fill) :global(canvas) {
+      width: 100% !important;
+      max-width: none;
+      height: calc(100vh - 4rem) !important;
+      height: calc(100dvh - 4rem) !important;
+      /* A tall screen needs only the picture and the strip of controls under it. */
+      max-height: calc(var(--shown-width) / (var(--game-aspect)) + 12rem);
+      aspect-ratio: auto;
+    }
+
+    .game-embed.playable:not(.fill) .controls-note {
+      padding-inline: 1rem;
+    }
+  }
+
+  /* Until the page puts the information beside the game, the game takes the screen's whole
+     width. The width is the one `games/[slug].astro` goes to two columns at, asked the same
+     way: a media query's rem would ignore the reader's text size. */
+  @media (pointer: coarse) {
+    @container (width < calc(800px + 2rem + 2px + 20rem + 1.5rem)) {
+      .game-embed.playable:not(.fill) {
+        --shown-width: 100vw;
+        border-inline: none;
+        border-radius: 0;
+        margin-inline: calc(50% - 50vw);
+        padding-inline: 0;
+      }
+    }
+  }
+
   /* :global for the same reason, and !important because winit writes width and
      height inline once at creation — only !important beats an inline declaration.
      The canvas box is then the stage's grid area, so a resize or a fullscreen
@@ -366,7 +455,6 @@ const {
 
   .status {
     font-family: var(--font-mono);
-    text-transform: uppercase;
     letter-spacing: 0.1em;
     font-size: 0.85rem;
     color: var(--text-bright);

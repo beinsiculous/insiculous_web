@@ -6,6 +6,9 @@ export default defineConfig({
   // The custom domain; wrangler.toml routes it at the Worker. Canonical URLs and sitemaps
   // are built from this, so it must be the address visitors actually use.
   site: 'https://beinsiculous.com',
+  // Astro aims its CSS at browsers that need no prefixes and strips them, but every browser on an
+  // iPhone still reads only -webkit-user-select: without it a held button is selected as text.
+  vite: { build: { cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4'] } },
   integrations: [
     // The planner face is an on-device app whose prerendered HTML is an empty no-JS shell,
     // the preview window is only ever reached from the editor that opens it, /join/ is an

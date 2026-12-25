@@ -5,6 +5,8 @@
 //             moves player 2's tong and only player 2's, and each receives a cue. The direct guest
 //             gets the live picture and sound above a pad that stays in view; the relay guest is
 //             told there is none
+//   phone     a phone hosts with its controls on screen; its guest gets the picture without them,
+//             upright and turned, under a pad whose cross answers a sliding thumb
 //   pads      the connected /join/ controller in every layout at 390, 320 and 160 px: axe, no
 //             sideways scroll, no control overlapping another, and no word split across lines
 //
@@ -140,19 +142,19 @@ async function hostTong(browser, origin, errors) {
   await tap("ArrowDown"); // Two Player
   await tap("Enter");
   await tap("Enter"); // chaos mode: Normal
-  await readTongs(page);
-  return { page, roomCode };
+  await readTongs(page, "local");
+  return { page, roomCode, tap };
 }
 
 /** Where both tongs stand. A tong that cannot be seen fails here, never passes as one that moved. */
-async function readTongs(page) {
-  const rows = await within(FRAME_MILLISECONDS, "Tong's next frame", page.evaluate(() => window.tongRows()));
-  assert.ok(rows.left !== null && rows.right !== null, `both tongs stand in view (rows ${rows.left} and ${rows.right})`);
+async function readTongs(page, playerTwo) {
+  const rows = await within(FRAME_MILLISECONDS, "Tong's next frame", page.evaluate((seat) => window.tongRows(seat), playerTwo));
+  assert.ok(rows.left !== null && rows.right !== null, `both tongs stand in view with ${playerTwo} P2 (rows ${rows.left} and ${rows.right})`);
   return rows;
 }
 
 async function joinRoom(browser, origin, roomCode, { direct, viewport = { width: 390, height: 844 } }, errors) {
-  const context = await browser.newContext({ viewport });
+  const context = await browser.newContext({ viewport, hasTouch: true });
   await context.addInitScript(countPlayMessages);
   await context.addInitScript(() => {
     window.vibrations = [];
@@ -225,6 +227,30 @@ async function checkLiveView(page) {
   await page.locator("#game-view").waitFor({ timeout: WAIT_MILLISECONDS });
 }
 
+/** Hold a real direct guest's picture across a visit to the wardrobe during a match. */
+async function checkPrivateEdit(host, guest) {
+  await host.page.locator("#game-canvas").focus();
+  for (const key of ["Escape", "ArrowDown", "Enter"]) await host.tap(key);
+  const dialog = host.page.getByRole("dialog");
+  await dialog.waitFor({ timeout: WAIT_MILLISECONDS });
+  await guest.locator("#game-view-note", { hasText: "Players" }).waitFor({ timeout: WAIT_MILLISECONDS });
+  const before = await guest.locator("#game-view-video").evaluate((video) => ({
+    opacity: getComputedStyle(video).opacity,
+    frames: video.getVideoPlaybackQuality().totalVideoFrames,
+  }));
+  assert.equal(before.opacity, "0", "the guest cannot see private controls");
+  await host.tap("Escape");
+  await dialog.waitFor({ state: "detached", timeout: WAIT_MILLISECONDS });
+  await host.tap("Escape");
+  await guest.waitForFunction((previous) => {
+    const video = document.getElementById("game-view-video");
+    return document.getElementById("game-view-note").hidden && getComputedStyle(video).opacity === "1"
+      && video.getVideoPlaybackQuality().totalVideoFrames > previous;
+  }, before.frames, { timeout: WAIT_MILLISECONDS });
+  await readTongs(host.page, "remote");
+  console.log("party-room-check: OK a direct guest gets a fresh picture after Players");
+}
+
 async function checkGuestPlays(browser, origin, host, { direct, action }, errors) {
   const transport = direct ? "Connected" : "Relay";
   const { context, page } = await joinRoom(browser, origin, host.roomCode, { direct }, errors);
@@ -242,7 +268,7 @@ async function checkGuestPlays(browser, origin, host, { direct, action }, errors
 
     const sent = () => Promise.all([page, host.page].map((peer) => peer.evaluate(() => ({ ...window.playMessages }))));
     const sentBefore = await sent();
-    const before = await readTongs(host.page);
+    const before = await readTongs(host.page, "remote");
     const button = page.locator(`#controller-pad [data-action="${action}"]`);
     await button.hover();
     await page.mouse.down();
@@ -251,7 +277,7 @@ async function checkGuestPlays(browser, origin, host, { direct, action }, errors
     let after = before;
     for (const deadline = Date.now() + WAIT_MILLISECONDS; Date.now() < deadline && !moved(after);) {
       await delay(20);
-      after = await readTongs(host.page);
+      after = await readTongs(host.page, "remote");
     }
     await page.mouse.up();
     assert.ok(moved(after),
@@ -266,7 +292,7 @@ async function checkGuestPlays(browser, origin, host, { direct, action }, errors
       await delay(AIM_TURN_MILLISECONDS);
       await page.mouse.up();
       await delay(AIM_TURN_MILLISECONDS);
-      return (await readTongs(host.page)).right;
+      return (await readTongs(host.page, "remote")).right;
     };
     const [up, down] = [await aimed("aim-up"), await aimed("aim-down")];
     assert.ok(up - down >= AIMED_ROWS, `${transport}: aim turns player 2's tong (grips at row ${up} aiming up, ${down} aiming down)`);
@@ -283,8 +309,10 @@ async function checkGuestPlays(browser, origin, host, { direct, action }, errors
       assert.equal(counts[idle], sentBefore[peer][idle], `${transport}: none of the ${name}'s went by ${idle}`);
     });
 
+    if (direct) await checkPrivateEdit(host, page);
     await page.click("#controller-leave");
     await host.page.locator("#party-room-seats", { hasText: "Waiting for friends" }).waitFor({ timeout: WAIT_MILLISECONDS });
+    await readTongs(host.page, "local");
     console.log(`party-room-check: OK ${transport} guest moved player 2 (${action}, row ${Math.round(before.right)} to ${Math.round(after.right)}) and felt a cue`);
   } finally {
     // Closing the page also lets go of a button a failed check left held.
@@ -299,6 +327,51 @@ async function checkPlay(browser, origin) {
   await checkGuestPlays(browser, origin, host, { direct: true, action: "move-down" }, errors);
   await checkGuestPlays(browser, origin, host, { direct: false, action: "move-up" }, errors);
   assert.deepEqual(errors, [], "no page or console errors");
+}
+
+/** A phone's canvas holds its own controls too, which are no use to a guest and take half the picture's room. */
+async function checkPhoneHost(browser, origin) {
+  const errors = [];
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 3 });
+  await context.addInitScript(observeWebGpuSubmissions);
+  const host = await context.newPage();
+  watchErrors(host, "phone host", errors);
+  await host.goto(`${origin}/games/bratdog/`);
+  await waitForWebGpuFrames(host, 2, BOOT_TIMEOUT_MILLISECONDS);
+  await host.locator("#party-room-open").click();
+  await host.locator("#party-room-panel").waitFor({ timeout: WAIT_MILLISECONDS });
+  const roomCode = (await host.locator("#party-room-code").textContent()).trim();
+  const guest = await joinRoom(browser, origin, roomCode, { direct: true }, errors);
+  try {
+    await guest.page.locator("#game-view").waitFor({ timeout: WAIT_MILLISECONDS });
+    for (const [width, height] of [[390, 844], [844, 390]]) {
+      await host.setViewportSize({ width, height });
+      await host.waitForFunction((upright) => {
+        const canvas = document.getElementById("game-canvas");
+        return Math.abs(canvas.width / canvas.height - 4 / 3) > 0.1 && (canvas.height > canvas.width) === upright;
+      }, height > width, { timeout: WAIT_MILLISECONDS });
+      await guest.page.waitForFunction(() => {
+        const { videoWidth, videoHeight } = document.getElementById("game-view-video");
+        return videoWidth >= 700 && videoWidth <= 800 && Math.abs(videoWidth / videoHeight - 4 / 3) < 0.02;
+      }, null, { timeout: WAIT_MILLISECONDS });
+    }
+    await checkLiveSizes(guest.page, "phone-host");
+    await guest.page.setViewportSize({ width: 390, height: 844 });
+    const pressed = () => heldDirections(guest.page);
+    const [up, right] = await Promise.all(["move-up", "move-right"].map((action) => guest.page.locator(`#controller-pad [data-action="${action}"]`).boundingBox()));
+    await guest.page.mouse.move(up.x + up.width / 2, up.y + up.height / 2);
+    await guest.page.mouse.down();
+    assert.deepEqual(await pressed(), ["move-up"], "a thumb on Up holds it");
+    await guest.page.mouse.move(right.x + right.width / 2, right.y + right.height / 2, { steps: 5 });
+    assert.deepEqual(await pressed(), ["move-right"], "sliding to Right holds that alone");
+    await guest.page.mouse.up();
+    assert.deepEqual(await pressed(), [], "lifting lets go");
+    assert.deepEqual(errors, [], "no page or console errors with a phone hosting");
+    console.log("party-room-check: OK a phone host's guest gets the picture alone, and a cross to slide on");
+  } finally {
+    await guest.context.close();
+    await context.close();
+  }
 }
 
 /** What a sighted thumb would hit or read wrong: controls off the page or over one another, words split. */
@@ -317,6 +390,12 @@ function layoutFaults() {
       if (across > 0.5 && down > 0.5) faults.push(`'${name}' overlaps '${other.name}'`);
     }
   });
+  for (const cross of document.querySelectorAll("#controller-pad .pad-directions-dpad")) {
+    const [up, down, left, right] = ["up", "down", "left", "right"].map((side) => cross.querySelector(`.pad-dir-${side}`).getBoundingClientRect());
+    if (!(left.right <= up.left + 0.5 && up.right <= right.left + 0.5 && up.bottom <= left.top + 0.5 && left.bottom <= down.top + 0.5)) {
+      faults.push("the directions are not a cross");
+    }
+  }
   for (const button of document.querySelectorAll("#controller-pad button")) {
     const texts = document.createTreeWalker(button, NodeFilter.SHOW_TEXT);
     while (texts.nextNode()) {
@@ -330,6 +409,46 @@ function layoutFaults() {
     }
   }
   return faults;
+}
+
+function heldDirections(page) {
+  return page.locator("#controller-pad .pad-directions [data-pressed='true']").evaluateAll((buttons) => buttons.map((button) => button.dataset.action));
+}
+
+/**
+ * A finger, unlike a mouse, starts out held by whatever small part it lands on: an arrow, a name.
+ * From there it must still slide to every direction of its group, and let go when it lifts.
+ */
+async function checkFingerSlides(page, layout) {
+  const finger = await page.context().newCDPSession(page);
+  const middle = async (part) => {
+    const { x, y, width, height } = await part.boundingBox();
+    return { x: x + width / 2, y: y + height / 2 };
+  };
+  const touch = (type, ...touchPoints) => finger.send("Input.dispatchTouchEvent", { type, touchPoints });
+  // A finger's move reaches the page with its next frame, after the command that sent it.
+  const holdsOnly = async (expected, message) => {
+    let held = await heldDirections(page);
+    for (const deadline = Date.now() + 1000; Date.now() < deadline && held.join() !== expected.join();) {
+      await delay(10);
+      held = await heldDirections(page);
+    }
+    assert.deepEqual(held, expected, message);
+  };
+  for (const group of await page.locator("#controller-pad .pad-directions").all()) {
+    await group.scrollIntoViewIfNeeded();
+    const buttons = await group.locator("button").all();
+    for (const start of await group.locator(".pad-heading, .pad-symbol").all()) {
+      await touch("touchStart", await middle(start));
+      for (const button of buttons) {
+        const action = await button.getAttribute("data-action");
+        await touch("touchMove", await middle(button));
+        await holdsOnly([action], `${layout}: a finger slides to ${action}`);
+      }
+      await touch("touchEnd");
+      await holdsOnly([], `${layout}: a finger lifts and lets go`);
+    }
+  }
 }
 
 async function checkPad(browser, origin, { layout, actions }) {
@@ -358,8 +477,31 @@ async function checkPad(browser, origin, { layout, actions }) {
         await page.screenshot({ path: join(process.env.PARTY_ROOM_SHOTS, `${layout}-${width}-${textPixels}.png`), fullPage: true });
       }
       assert.deepEqual(faults, [], `${layout} at ${width} px, text at ${textPixels} px`);
+      for (const button of await page.locator("#controller-pad .pad-directions button").all()) {
+        await button.scrollIntoViewIfNeeded();
+        const { x, y, width: across, height: down } = await button.boundingBox();
+        await page.mouse.move(x + across / 2, y + down / 2);
+        await page.mouse.down();
+        for (const [right, below] of [[0.08, 0.08], [0.92, 0.08], [0.92, 0.92], [0.08, 0.92]]) {
+          await page.mouse.move(x + across * right, y + down * below);
+          assert.deepEqual(await heldDirections(page), [await button.getAttribute("data-action")],
+            `${layout} at ${width} px: a thumb anywhere on a button holds that button alone`);
+        }
+        await page.mouse.up();
+      }
     }
     await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
+    for (const heading of await page.locator("#controller-pad .pad-heading").all()) {
+      await heading.scrollIntoViewIfNeeded();
+      // The name itself lets a press through to the group behind it.
+      await heading.hover({ force: true });
+      await page.mouse.down();
+      await page.mouse.move(0, 0, { steps: 4 });
+      await page.mouse.up();
+      await heading.hover({ position: { x: 1, y: 1 }, force: true });
+      assert.deepEqual(await heldDirections(page), [], `${layout}: a press on a pad's name lets go wherever it ends`);
+    }
+    await checkFingerSlides(page, layout);
     // This session sends no media; the tallest picture any game draws stands in for it.
     await page.evaluate(async () => {
       const canvas = Object.assign(document.createElement("canvas"), { width: 720, height: 768 });
@@ -396,6 +538,7 @@ try {
   const outcomes = await Promise.allSettled([
     checkApi(origin),
     checkPlay(browser, origin),
+    checkPhoneHost(browser, origin),
     ...CONTROLLERS.map((controller) => checkPad(browser, origin, controller)),
   ].map((check) => within(CHECK_MILLISECONDS, "a check", check)));
   const failures = outcomes.filter((outcome) => outcome.status === "rejected");

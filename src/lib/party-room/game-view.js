@@ -19,6 +19,7 @@ export function mountGameView(root, {
   announce = () => {},
   focusFallback = null,
   documentTarget = globalThis.document,
+  MediaStreamCtor = globalThis.MediaStream,
   setTimer = (callback, delayMs) => setTimeout(callback, delayMs),
   clearTimer = (timerId) => clearTimeout(timerId),
   setRepeat = (callback, intervalMs) => setInterval(callback, intervalMs),
@@ -37,8 +38,11 @@ export function mountGameView(root, {
   let stream = null;
   let live = false;
   let audioReady = false;
+  let observedAudio = null;
   let pictureHeld = false;
   let waitingForFrame = false;
+  let freshTimerId = null;
+  let connectedAnnounced = false;
   let transport = null;
   let pictureOn = true;
   let soundOn = false;
@@ -82,13 +86,23 @@ export function mountGameView(root, {
 
   /** A phone saving power, or a browser told to, refuses even a silent video until a key or touch. */
   async function play() {
-    const source = stream;
+    if (live && pictureOn && video.srcObject !== stream) {
+      // WebKit can decode indefinitely with no visible video if the stream
+      // is first attached before the player has been laid out.
+      showWithPad();
+      video.srcObject = stream;
+      watchFrames();
+    } else if (soundOn && audioReady && !video.srcObject) {
+      video.srcObject = new MediaStreamCtor([observedAudio]);
+    }
+    const source = video.srcObject;
+    if (!source) return;
     try {
       await video.play();
-      if (source !== stream) return;
+      if (source !== video.srcObject) return;
       if (note?.textContent === BLOCKED_NOTE) showNote('');
     } catch (error) {
-      if (source === stream && (live || audioReady) && error?.name === 'NotAllowedError') showNote(BLOCKED_NOTE);
+      if (source === video.srcObject && (live || audioReady) && error?.name === 'NotAllowedError') showNote(BLOCKED_NOTE);
     }
   }
 
@@ -96,34 +110,80 @@ export function mountGameView(root, {
     if ((live || audioReady) && video.paused) void play();
   }
 
+  function announceConnection() {
+    if (connectedAnnounced || !live || pictureHeld || waitingForFrame || !pictureOn) return;
+    connectedAnnounced = true;
+    announce(soundOn ? 'Live picture connected.' : 'Live picture connected. Sound is off until you turn it on.');
+  }
+
+  function displayedFrames() {
+    const quality = video.getVideoPlaybackQuality?.();
+    return quality ? quality.totalVideoFrames - quality.droppedVideoFrames : null;
+  }
+
+  function stopWaiting() {
+    if (freshTimerId !== null) clearTimer(freshTimerId);
+    freshTimerId = null;
+    waitingForFrame = false;
+  }
+
+  function receivedFrame() {
+    if (waitingForFrame && !pictureHeld) {
+      stopWaiting();
+      render();
+      announceConnection();
+    }
+    framesSinceCheck += 1;
+    if (note?.textContent === STILL_NOTE) showNote('');
+  }
+
+  // WebKit can display incoming frames without delivering frame callbacks.
+  // Only an advance since release counts, even after a long wait.
+  function waitForPublicFrame() {
+    waitingForFrame = true;
+    const before = displayedFrames();
+    if (before === null) return;
+    const check = () => {
+      if (displayedFrames() > before) receivedFrame();
+      else freshTimerId = setTimer(check, 50);
+    };
+    freshTimerId = setTimer(check, 50);
+  }
+
   /** The game draws all the time it runs, so a picture with no new frames is a game that stopped. */
   function watchFrames() {
-    if (stillTimerId !== null || typeof video.requestVideoFrameCallback !== 'function') return;
+    let previousCount = displayedFrames();
+    if (stillTimerId !== null || (previousCount === null && !video.requestVideoFrameCallback)) return;
     const watched = stream;
     const countFrame = () => {
-      if (watched !== stream) return;
-      if (waitingForFrame && !pictureHeld) {
-        waitingForFrame = false;
-        render();
-      }
-      framesSinceCheck += 1;
-      if (note?.textContent === STILL_NOTE) showNote('');
-      if (stillTimerId !== null) video.requestVideoFrameCallback(countFrame);
+      if (watched !== stream || stillTimerId === null) return;
+      receivedFrame();
+      video.requestVideoFrameCallback(countFrame);
     };
     let watching = false;
     stillTimerId = setRepeat(() => {
       // An unwatched page or a hidden picture gets no frames either, and that says nothing.
       const watchable = !pictureHeld && pictureOn && !video.paused && !documentTarget?.hidden;
-      if (watchable && watching && framesSinceCheck === 0 && !note?.textContent) showNote(STILL_NOTE);
+      const count = displayedFrames();
+      if (count !== previousCount && note?.textContent === STILL_NOTE) showNote('');
+      if (watchable && watching && count === previousCount && framesSinceCheck === 0 && !note?.textContent) showNote(STILL_NOTE);
+      previousCount = count;
       watching = watchable;
       framesSinceCheck = 0;
     }, STILL_CHECK_MILLISECONDS);
-    video.requestVideoFrameCallback(countFrame);
+    video.requestVideoFrameCallback?.(countFrame);
   }
 
   function stopWatchingFrames() {
+    stopWaiting();
+    framesSinceCheck = 0;
     if (stillTimerId !== null) clearRepeat(stillTimerId);
     stillTimerId = null;
+  }
+
+  /** Bring the picture to the top of the screen, which leaves the pad in reach under it. */
+  function showWithPad() {
+    if (live && pictureOn) frame.scrollIntoView?.({ block: 'start' });
   }
 
   function goLive(arrived) {
@@ -132,35 +192,40 @@ export function mountGameView(root, {
     showNote('');
     render();
     void play();
-    watchFrames();
-    frame.scrollIntoView?.({ block: 'start' });
-    if (!pictureHeld) {
-      announce(soundOn ? 'Live picture connected.' : 'Live picture connected. Sound is off until you turn it on.');
-    }
+    announceConnection();
+    // The picture has no height until its first frame, and a page that short cannot scroll.
+    if (!video.videoWidth) video.addEventListener?.('resize', showWithPad, { once: true });
+  }
+
+  // The guest combines video and sound as the two tracks arrive. A late sound
+  // track can join the same stream while the first picture is still private.
+  function watchAudio() {
+    const audio = stream?.getAudioTracks()[0] ?? null;
+    if (audio === observedAudio) return;
+    observedAudio = audio;
+    if (!audio) return;
+    const ready = () => {
+      if (audio !== observedAudio) return;
+      audioReady = true;
+      render();
+    };
+    if (audio.muted) audio.addEventListener('unmute', ready, { once: true });
+    else ready();
   }
 
   function setStream(nextStream) {
-    if (nextStream === stream) return;
+    if (nextStream === stream) return watchAudio();
     stream = nextStream;
-    waitingForFrame = false;
+    connectedAnnounced = false;
     if (live) showNote('');
     live = false;
     audioReady = false;
     stopWatchingFrames();
     soundOn = false;
-    video.srcObject = stream;
+    video.srcObject = null;
     render();
-    // The host can send sound before the first public image arrives.
-    const audio = stream?.getAudioTracks()[0];
-    if (audio) {
-      const ready = () => {
-        if (stream !== nextStream) return;
-        audioReady = true;
-        render();
-      };
-      if (audio.muted) audio.addEventListener('unmute', ready, { once: true });
-      else ready();
-    }
+    observedAudio = null;
+    watchAudio();
     const track = stream?.getVideoTracks()[0];
     if (!track) return;
     // A track is muted until its first packet: the host's game may still be loading.
@@ -171,17 +236,21 @@ export function mountGameView(root, {
   function setPictureHeld(held) {
     if (pictureHeld === held || transport === 'relay') return;
     pictureHeld = held;
-    waitingForFrame = !held && live && stillTimerId !== null;
+    stopWaiting();
+    if (!held && live && stillTimerId !== null) waitForPublicFrame();
     framesSinceCheck = 0;
     setTransport(transport);
-    if (!held) playIfHeldBack();
+    if (!held) {
+      playIfHeldBack();
+      announceConnection();
+    }
   }
 
   function setTransport(mode) {
     transport = mode;
     if (mode === 'relay') {
       pictureHeld = false;
-      waitingForFrame = false;
+      stopWaiting();
     }
     render();
     const blocked = video.paused && (live || audioReady) && note?.textContent === BLOCKED_NOTE;
@@ -200,6 +269,7 @@ export function mountGameView(root, {
     pictureOn = !pictureOn;
     render();
     void play();
+    announceConnection();
     announce(pictureOn ? 'Live picture shown.' : 'Live picture hidden.');
     returnFocus(event);
   });

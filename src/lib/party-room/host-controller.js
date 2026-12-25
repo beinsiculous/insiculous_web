@@ -192,10 +192,10 @@ export function mountHostPartyRoom(root, options = {}) {
 
   function resetToIdle(statusMessage, returnFocus = false) {
     detachCueListener();
-    const closing = broadcast;
-    broadcast = null;
-    closing?.stop();
     clearPictureError();
+    // Stopping can report a failed listener release before we retire its callbacks.
+    broadcast?.stop();
+    broadcast = null;
     publishSeats([], true);
     session = null;
     currentInviteUrl = '';
@@ -344,9 +344,11 @@ export function mountHostPartyRoom(root, options = {}) {
       },
       onSeatCleared(seat) {
         if (broadcast !== activeBroadcast) return;
-        const bridge = resolveBridge();
-        if (typeof bridge?.clear_remote_player === 'function') {
-          bridge.clear_remote_player(seat);
+        try {
+          resolveBridge()?.clear_remote_player?.(seat);
+        } catch {
+          // A stopped game must not interrupt the rest of the room's teardown.
+          showError('The game could not release the guest seat. Reload before hosting again.');
         }
       },
       onTransportChange(seat, mode) {

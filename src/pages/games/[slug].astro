@@ -1,4 +1,5 @@
 ---
+import '../../styles/game-players.css';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StatusBadge from '../../components/StatusBadge.astro';
@@ -41,8 +42,8 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
       width={game.data.width}
       height={game.data.height}
       coordinateProgress={true}
-      screenshot={game.data.screenshots[0]}
-      screenshotAlt={game.data.screenshots[0] && `${game.data.title} running in a browser`}
+      screenshot={game.data.screenshots[0]?.src}
+      screenshotAlt={game.data.screenshots[0]?.alt}
       controller={game.data.controller}
     />
 
@@ -50,8 +51,28 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
       <section>
         <h2>Default controls</h2>
         <p class="muted">Keys you remap in the game take precedence over these defaults.</p>
-        <ul>{game.data.controls.map((control) => <li>{control}</li>)}</ul>
+        <ul>
+          {game.data.controls.map((control) => <li>{control}</li>)}
+          <li>The on-screen controls move P1. Tap Menu to pause or go back. P2 can use a keyboard, a controller or a Party Room seat.</li>
+          <li>Using touch and one controller? Press a button on the controller so the browser can detect it. In <strong>Settings → Controls</strong>, set <strong>Player</strong> to P2, then <strong>Gamepad</strong> to Pad 1.</li>
+        </ul>
       </section>
+      {game.data.wasm && (
+        <section>
+          <h2>Players</h2>
+          <p>Jump straight in as a guest. To save a look, open <strong>Players</strong> at the title.</p>
+          <ol>
+            <li>Pick P1 or P2. Choose a player or select <strong>New player</strong>.</li>
+            <li>For a new player, type a name or pick letters with the D-pad and A. Choose <strong>Use name</strong>.</li>
+            <li>Set <strong>Look</strong> and <strong>Gear</strong>. Try a <strong>Pose</strong> to see it move.</li>
+            <li>Choose <strong>Apply</strong> to keep your changes or <strong>Cancel</strong> to discard them. For a named player, wait for <strong>Saved</strong> before leaving.</li>
+          </ol>
+          <p>Pick the other player’s name to swap seats. Pause and open Players to change outfits during a match. Set Gear to <strong>None</strong> to take it off.</p>
+          <p>On a phone, use the arrows at the top of Players to turn the page. You can also scroll below the game to reach the same controls. Apply keeps changes. Menu cancels them.</p>
+          <p class="muted">Anyone using this browser can choose your character. Use a nickname. Each game keeps its own players. Everyone shares scores and achievements.</p>
+          <p class="muted">Guest outfits reset on reload. If you see <strong>Session only</strong>, changes last until you leave the page.</p>
+        </section>
+      )}
       <section>
         <h2>How to win</h2>
         <ul>{game.data.winConditions.map((condition) => <li>{condition}</li>)}</ul>
@@ -70,7 +91,7 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
             <h2>Achievements</h2>
             <p class="achievements-intro">
               {catalog.achievements.length} to find. They unlock as you play and are recorded on this
-              device only — your <a href="/profile/#achievements">profile</a> holds every game.
+              device. <a href="/profile/#achievements">See achievements for every game</a>.
             </p>
             <div id="gameAchievementsBoard" data-catalogs={JSON.stringify([catalog])} />
           </section>
@@ -97,6 +118,9 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
 
   <article>
     <Content />
+    {game.data.wasm && (
+      <p>Built on <a href="/engine/">Insiculous 2D</a>. The browser game needs WebGPU. Desktop builds run the same code natively.</p>
+    )}
   </article>
 
   <section>
@@ -105,7 +129,9 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
       game.data.screenshots.length > 0 ? (
         <div class="screenshots">
           {game.data.screenshots.map((shot) => (
-            <img src={shot} alt={`${game.data.title} screenshot`} loading="lazy" />
+            <a href={shot.src}>
+              <img src={shot.src} alt={shot.alt} width={game.data.width} height={game.data.height} loading="lazy" />
+            </a>
           ))}
         </div>
       ) : (
@@ -168,10 +194,80 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
       let shownScoresSignature: string | null = null;
       let awaitingFirstAchievement = totalAchievementCount() === 0;
       let promptInFlight = false;
-      const isGameCanvasFocused = () => {
-        const active = document.activeElement;
-        return active instanceof HTMLCanvasElement && active.id === 'game-canvas';
+      const gameStage = document.querySelector<HTMLElement>('.stage[role="application"]');
+      // A canvas takes focus on load and on pointer-down without scrolling.
+      // Allow keyboard navigation to reveal it after Tab has moved focus.
+      let readingControls = false;
+      // A canvas tap focuses its matching button. Keep the picture under
+      // the finger until the player chooses a page control or uses a key.
+      let touchingCanvas = false;
+      let mouseButton: HTMLButtonElement | null = null;
+      gameStage?.addEventListener('pointerdown', event => {
+        touchingCanvas = event.target instanceof HTMLCanvasElement && event.pointerType === 'touch';
+        mouseButton = event.pointerType === 'mouse' && event.target instanceof HTMLButtonElement ? event.target : null;
+      }, true);
+      const revealControl = (reason: 'focus' | 'keyboard' | 'turn' = 'focus') => {
+        const control = document.activeElement;
+        if (!(control instanceof HTMLElement) || !gameStage?.contains(control)) return;
+        // Focusing on mouse-down must leave the target under the pointer until release.
+        if (gameStage.querySelector('button:active')) return;
+        const dialog = control.closest('[role="dialog"]');
+        const followPicture = touchingCanvas && dialog && !(control instanceof HTMLInputElement);
+        if (followPicture && reason !== 'turn') return;
+        const readable = dialog && dialog.clientWidth > 1;
+        if (!readable && reason !== 'keyboard' && !readingControls) return;
+        readingControls = Boolean(readable);
+        const target = readable && !followPicture ? control : gameStage.querySelector('canvas');
+        target?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
       };
+      const revealAfterLayout = () => requestAnimationFrame(() => revealControl());
+      // Changing gear can wrap a longer label onto a second line without moving focus.
+      const labelChanges = new MutationObserver(() => {
+        // Leave the clicked row in place for the next click at the same coordinates.
+        if (mouseButton === document.activeElement) mouseButton = null;
+        else revealAfterLayout();
+      });
+      gameStage?.addEventListener('focusin', ({ target }) => {
+        labelChanges.disconnect();
+        if (target instanceof HTMLButtonElement) labelChanges.observe(target, { childList: true });
+        if (target !== mouseButton) {
+          mouseButton = null;
+          revealAfterLayout();
+        }
+      });
+      document.addEventListener('keydown', event => {
+        if (event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+        touchingCanvas = false;
+        mouseButton = null;
+        if (event.key === 'Tab' || gameStage?.matches(':focus-within')) {
+          requestAnimationFrame(() => revealControl('keyboard'));
+        }
+      }, true);
+      // Rotation can reflow the button grid. The browser bar changing height while
+      // someone reads below the game must leave their scroll position alone.
+      if (gameStage) {
+        // The canvas and button grid can settle on different frames. Follow their
+        // actual layout until the player takes over or a height-only resize starts.
+        const turning = new ResizeObserver(() => revealControl('turn'));
+        const stopFollowing = () => turning.disconnect();
+        const revealAfterTurn = () => {
+          stopFollowing();
+          if (gameStage.matches(':focus-within')) turning.observe(gameStage);
+        };
+        for (const event of ['wheel', 'pointerdown', 'keydown', 'focusout']) {
+          document.addEventListener(event, stopFollowing, { capture: true, passive: true });
+        }
+        let width = window.innerWidth;
+        window.addEventListener('resize', () => {
+          if (width === window.innerWidth) return stopFollowing();
+          width = window.innerWidth;
+          revealAfterTurn();
+        });
+        window.matchMedia('(orientation: landscape)').addEventListener('change', revealAfterTurn);
+      }
+
+      // Players inserts its controls beside the canvas. Focusing one still belongs to the game.
+      const isPlaying = () => Boolean(gameStage?.matches(':focus-within') || gameStage?.querySelector('[role="dialog"]'));
       const check = () => {
         const unlocksSignature = recordedUnlocksSignature();
         if (board && unlocksSignature !== shownUnlocksSignature) {
@@ -190,7 +286,7 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
             shownScoresSignature = scoresSignature;
           }
         }
-        const gameCanvasFocused = isGameCanvasFocused();
+        const gameCanvasFocused = isPlaying();
         if (
           awaitingFirstAchievement &&
           !promptInFlight &&
@@ -237,10 +333,8 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
       document.addEventListener("visibilitychange", () => {
         if (!document.hidden) check();
       });
-      document.addEventListener("focusout", (event) => {
-        if ((event.target as Element | null)?.id === 'game-canvas') {
-          setTimeout(check, 0);
-        }
+      gameStage?.addEventListener("focusout", (event) => {
+        if (!(event.relatedTarget instanceof Node && gameStage.contains(event.relatedTarget))) setTimeout(check, 0);
       });
       check();
     </script>
@@ -260,6 +354,15 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
     }
   }
 
+  /* On a finger's device the site's bar scrolls away with the page instead of covering
+     the picture. It stays positioned, because its menus are placed against it. */
+  @media (pointer: coarse) {
+    :global(:root body > header) {
+      position: relative;
+      top: auto;
+    }
+  }
+
   .game-information {
     min-width: 0;
   }
@@ -272,6 +375,7 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
     margin-bottom: 0.6rem;
   }
 
+  .game-information ol,
   .game-information ul {
     padding-left: 1.25rem;
   }
@@ -314,11 +418,16 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
 
   .screenshots {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
     gap: 1rem;
   }
 
   .screenshots img {
+    display: block;
+    height: auto;
+    width: 100%;
+    max-width: 800px;
+    image-rendering: pixelated;
     border: 1px solid var(--border);
     border-radius: 8px;
   }

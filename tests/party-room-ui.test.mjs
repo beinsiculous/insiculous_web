@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
+  directionBitsAt,
   actionNameToBit,
   createInputCombiner,
   defaultSeatIdentity,
@@ -190,6 +191,10 @@ test('action, keyboard, seat palette, haptic, and status helpers cover all defau
 
 // Minimal DOM harness for testing mountHostPartyRoom and mountJoinController in Node.
 class FakeElement {
+  getBoundingClientRect() {
+    return { left: 0, top: 0, width: 200, height: 200 };
+  }
+
   constructor(tagName = 'div', id = '') {
     this.tagName = tagName.toUpperCase();
     this.id = id;
@@ -509,6 +514,60 @@ test('mountJoinController clears Space held across focus shift, pulses synthesiz
   upButton.dispatch('click');
   assert.deepEqual(sentMasks, [REMOTE_ACTION.MOVE_UP, 0]);
 
+  // Nor may a long hold, whose click comes after the press has been forgotten.
+  sentMasks.length = 0;
+  upButton.dispatch('pointerdown', { pointerId: 8 });
+  scheduled.findLast((item) => !item.cleared && item.delayMs === 400).callback();
+  upButton.dispatch('pointerup', { pointerId: 8 });
+  upButton.dispatch('click');
+  assert.deepEqual(sentMasks, [REMOTE_ACTION.MOVE_UP, 0]);
+
+  // A thumb slides from Up to Down without being lifted, and lifting it lets go.
+  sentMasks.length = 0;
+  const directions = controllerPad.children[0];
+  const [upBox, downBox] = [{ left: 0, top: 0, width: 200, height: 90 }, { left: 0, top: 110, width: 200, height: 90 }];
+  directions.children[0].getBoundingClientRect = () => upBox;
+  directions.children[1].getBoundingClientRect = () => downBox;
+  directions.dispatch('pointermove', { pointerId: 9, clientX: 100, clientY: 20 });
+  assert.deepEqual(sentMasks, [], 'a pointer that never pressed holds nothing');
+  directions.dispatch('pointerdown', { pointerId: 9, clientX: 100, clientY: 20 });
+  directions.dispatch('pointermove', { pointerId: 9, clientX: 100, clientY: 180 });
+  directions.dispatch('pointerup', { pointerId: 9 });
+  assert.deepEqual(sentMasks, [REMOTE_ACTION.MOVE_UP, REMOTE_ACTION.MOVE_DOWN, 0]);
+
+  // Leaving the page lets go for good: the same mouse coming back over the pad steers nothing.
+  directions.dispatch('pointerdown', { pointerId: 1, clientX: 100, clientY: 20 });
+  windowTarget.dispatch('blur');
+  sentMasks.length = 0;
+  directions.dispatch('pointermove', { pointerId: 1, clientX: 100, clientY: 180 });
+  assert.deepEqual(sentMasks, []);
+
+  // A phone that takes a touch for itself reports no lift. The next finger holds only its own
+  // control, and once no finger is left nothing is held.
+  const finger = (pointerId, clientY) => {
+    windowTarget.dispatch('pointerdown', { pointerId, pointerType: 'touch' });
+    directions.dispatch('pointerdown', { pointerId, clientX: 100, clientY });
+  };
+  finger(21, 20);
+  windowTarget.dispatch('touchstart', { type: 'touchstart', touches: [{}] });
+  assert.equal(sentMasks.at(-1), REMOTE_ACTION.MOVE_UP);
+  finger(22, 180);
+  windowTarget.dispatch('touchstart', { type: 'touchstart', touches: [{}, {}] });
+  assert.equal(sentMasks.at(-1), REMOTE_ACTION.MOVE_UP | REMOTE_ACTION.MOVE_DOWN, 'two fingers hold two controls');
+  windowTarget.dispatch('touchend', { type: 'touchend', touches: [{}] });
+  assert.equal(sentMasks.at(-1), REMOTE_ACTION.MOVE_UP | REMOTE_ACTION.MOVE_DOWN, 'one finger is still down');
+  finger(23, 180);
+  windowTarget.dispatch('touchstart', { type: 'touchstart', touches: [{}] });
+  assert.equal(sentMasks.at(-1), REMOTE_ACTION.MOVE_DOWN, 'the lost Up is let go');
+  windowTarget.dispatch('touchcancel', { type: 'touchcancel', touches: [] });
+  assert.equal(sentMasks.at(-1), 0, 'no finger, nothing held');
+  directions.dispatch('pointerdown', { pointerId: 1, clientX: 100, clientY: 20 });
+  finger(24, 180);
+  windowTarget.dispatch('touchstart', { type: 'touchstart', touches: [{}] });
+  windowTarget.dispatch('touchend', { type: 'touchend', touches: [] });
+  assert.equal(sentMasks.at(-1), REMOTE_ACTION.MOVE_UP, 'a mouse still holds what it pressed');
+  directions.dispatch('pointerup', { pointerId: 1 });
+
   joinUi.destroy();
 
   // Mid-join disconnect ('session-closed') must not surface an alert in #join-error.
@@ -537,7 +596,7 @@ test('mountJoinController clears Space held across focus shift, pulses synthesiz
   assert.equal(joinError.textContent, '');
 });
 
-function roomHarness({ pending } = {}) {
+function roomHarness({ pending, brokenRelease = false } = {}) {
   const { root, elements } = createFakeHostRoot({
     game: 'toast-busters', title: 'Toast Busters', maxPlayers: 2, hostPlaysLocally: true,
   });
@@ -553,7 +612,12 @@ function roomHarness({ pending } = {}) {
   const host = mountHostPartyRoom(root, {
     createGameBroadcast(options) {
       picture = options;
-      return { start() {}, stop() {} };
+      return {
+        start() {},
+        stop() {
+          if (brokenRelease) options.onPictureError('Reload the game if player names stay hidden.');
+        },
+      };
     },
     eventTarget: new FakeElement('window'),
     documentTarget: { createElement: (tag) => new FakeElement(tag) },
@@ -567,7 +631,10 @@ function roomHarness({ pending } = {}) {
         async open() { return sessions.length === 1 && pending ? pending : room; },
         getState() { return room; },
         sendToSeat(...args) { messages.push(args); },
-        endRoom() { events.onClosed('host-ended'); },
+        endRoom() {
+          for (const { seat } of room.seats) events.onSeatCleared(seat);
+          events.onClosed('host-ended');
+        },
         seat(...numbers) {
           room.seats = numbers.map((seat) => ({ seat, peerId: String(seat), transport: 'webrtc' }));
           events.onRoomState(room);
@@ -764,4 +831,37 @@ test('a delayed picture message cannot cover a newer frame or reveal a held one'
   assert.equal(video.style.opacity, '0');
   sessions[1].onClosed('host-ended');
   guest.destroy();
+});
+
+test('a thumb on a cross holds the direction it is over, and two of them only where the game reads diagonals', () => {
+  const { directions } = resolveControllerLayout({ layout: 'dpad-action' });
+  const size = { width: 150, height: 150 };
+  const { MOVE_UP, MOVE_LEFT, MOVE_RIGHT } = REMOTE_ACTION;
+  const held = (x, y, pad = { mode: 'dpad' }) => directionBitsAt(directions, pad, { x, y }, size);
+  assert.equal(held(0, 5), 0, 'resting on the middle means nothing yet');
+  assert.equal(held(60, 10), MOVE_RIGHT);
+  assert.equal(held(-40, -50), MOVE_UP);
+  assert.equal(held(-40, -50, { mode: 'dpad', diagonals: true }), MOVE_UP | MOVE_LEFT);
+  assert.equal(held(-20, 70, { mode: 'horizontal' }), MOVE_LEFT);
+  assert.equal(held(70, -20, { mode: 'vertical' }), MOVE_UP);
+});
+
+test('dual export failure during teardown closes the room', async () => {
+  const { host, sessions, boot, elements } = roomHarness();
+  host.notifyGameBooted(boot);
+  await host.startRoom();
+  boot.clear_remote_player = boot.set_room_guests = () => { throw new Error('Terminated game'); };
+  sessions[0].seat(1);
+  assert.equal(elements.panel.hidden, true);
+  assert.equal(elements.openButton.disabled, false);
+  assert.match(elements.errorLine.textContent, /guest seat/);
+});
+
+test('room teardown reports an unsuccessful listener release', async () => {
+  const { host, boot, elements } = roomHarness({ brokenRelease: true });
+  host.notifyGameBooted(boot);
+  await host.startRoom();
+  elements.endButton.dispatch('click');
+  assert.equal(elements.errorLine.hidden, false);
+  assert.match(elements.errorLine.textContent, /Reload the game/);
 });
