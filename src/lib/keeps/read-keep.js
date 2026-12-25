@@ -37,6 +37,21 @@ function readStarred(starred, tabNames) {
   return known;
 }
 
+/** The headers a stone lists for the tabs given, in each tab's own order, or null when the list is not
+ *  one. A stone from before tabs had columns of their fort's own lists none. */
+function readHeaders(headers, tabNames) {
+  if (headers === undefined) return {};
+  if (!isPlainObject(headers)) return null;
+  const known = {};
+  for (const tab of tabNames) {
+    const listed = headers[tab];
+    if (listed === undefined) continue;
+    if (!Array.isArray(listed) || !listed.every((header) => typeof header === "string")) return null;
+    known[tab] = listed;
+  }
+  return known;
+}
+
 /** The starred tabs a stone lists, among the tabs given, or null when the list is not one. */
 function readStarredTabs(starredTabs, tabNames) {
   if (starredTabs === undefined) return [];
@@ -64,8 +79,10 @@ function readStones(stones) {
     }
     const starred = readStarred(stone.starred, Object.keys(tabs));
     const starredTabs = readStarredTabs(stone.starredTabs, Object.keys(tabs));
-    if (starred === null || starredTabs === null) return null;
+    const headers = readHeaders(stone.headers, Object.keys(tabs));
+    if (starred === null || starredTabs === null || headers === null) return null;
     const read = { ...stone, tabs };
+    if (stone.headers !== undefined) read.headers = headers;
     if (stone.starred !== undefined) read.starred = starred;
     if (stone.starredTabs !== undefined) read.starredTabs = starredTabs;
     known.push(read);
@@ -132,7 +149,27 @@ export function tabsOfKeep(keep) {
   return tabs;
 }
 
-/** The headers of a tab, for a page drawing one as a table. */
-export function headersOfTab(tab) {
-  return SLAB_TABS.find((contract) => contract.tab === tab).headers;
+/** The headers a keep lists, by tab name, whichever stone each tab is in. */
+export function headersOfKeep(keep) {
+  const headers = {};
+  for (const stone of keep.stones) Object.assign(headers, stone.headers ?? {});
+  return headers;
+}
+
+/** The headers of some rows of a tab, for a page drawing them as a table: the ones the keep `listed`
+ *  for the tab, in its order, then any other a row has, in the order first met. An older keep lists
+ *  none, and a keep is a file someone may have edited, so the rows are always asked too. */
+export function headersOfRows(rows, listed = []) {
+  return [...new Set([...listed, ...rows.flatMap((row) => Object.keys(row))])];
+}
+
+/** A row's cell under a header, or null when the row has no such cell. A header is the fort's own
+ *  text, and `constructor` is text too. */
+export function cellOf(row, header) {
+  return Object.hasOwn(row, header) ? row[header] : null;
+}
+
+/** The headers of a tab the site reads, which every fort's tab has. */
+export function requiredHeadersOfTab(tab) {
+  return SLAB_TABS.find((contract) => contract.tab === tab).required;
 }

@@ -26,7 +26,7 @@ const tabs = inventedTabsWithStars();
 for (const emptied of inputs.emptyTabs) rowsOf(tabs, emptied).length = 1;
 const slab = await readSlab(buildSlabFile(tabs));
 if (!slab.ok) throw new Error(slab.reason);
-const stones = chisel(slab.tabs, slab.starred, slab.starredTabs);
+const stones = chisel(slab);
 process.stdout.write(JSON.stringify(keepHolders(stones).filter((holder) => holder.made).map((holder) => makeKeep(stones, holder))));
 """
 
@@ -56,7 +56,7 @@ class FortKnightKeepSchemaTest(unittest.TestCase):
 
     def test_the_keep_of_a_fort_that_names_nobody_conforms(self):
         keeps = run_node(MAKE_EVERY_KEEP, {"emptyTabs": ["Friends&Family", "Events", "Tasks"]})
-        self.assertEqual([keep["meta"] for keep in keeps], [{"format": "fort-knight-keep", "version": 4, "type": "Champion", "person": None}])
+        self.assertEqual([keep["meta"] for keep in keeps], [{"format": "fort-knight-keep", "version": 5, "type": "Champion", "person": None}])
         self.assertEqual(self.problems(keeps[0]), [])
 
     def test_the_schema_refuses_what_is_not_a_keep(self):

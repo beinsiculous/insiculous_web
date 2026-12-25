@@ -281,12 +281,37 @@ const INVENTED_ROWS = {
   ],
 };
 
+/** The invented household's columns, tab by tab: the ones the contract requires and its own beside them. */
+export const INVENTED_HEADERS = Object.freeze({
+  Cleaning: ["Area", "Bagua", "Room"],
+  "Friends&Family": [
+    "Recipient", "Date Verified", "Code", "Keep", "Shirt", "Pants", "Shoe", "Height", "Sun-sign",
+    "Venus-rising", "Physical Coloring", "Waist", "Inseam", "Bust", "Style", "Body Type", "Notes",
+  ],
+  Health: ["Conditions", "Reminder"],
+  Meals: [
+    "Season", "Veg - Hero", "Veg - Secondary", "Veg - Tertiary", "Veg - Quaternary", "Fruit - Hero",
+    "Fruit - Secondary", "Fruit - Tertiary", "Starch Hero", "Protein Hero", "Flavor Hero",
+    "Special Occasion Meals", "Salad Dressings", "Soup - Sandwich - Salad on Cooking Saturdays",
+    "Desserts", "Special Occasion Desserts",
+  ],
+  Operations: ["Day Key", "Weekday", "MEAL/TASK", "Day Type", "7:30 AM Inspection"],
+  "Spirituality&Development": ["Season", "Season Start On The Sunday...", "Gregorian Equivalent", "Celebrated Heritage", "Bible Concept Focus", "Other Themes"],
+  Work: ["Block", "Timeframe"],
+  Events: [
+    "Day Key", "Description", "Estimated Start", "Estimated End", "Flexibility", "Travel/Prep Complete",
+    "Time Start", "Time Finished", "Category", "Link",
+  ],
+  Shopping: ["Points", "Requirements"],
+  Tasks: ["Day Key", "Category", "Subject", "Task"],
+});
+
 /** An invented household's slab as `[{ tab, rows }]`, header rows included, in the contract's tab order.
  *  A fresh copy every call, so a test may change any cell of it. */
 export function inventedTabs() {
   return SLAB_TABS.map((contract) => ({
     tab: contract.tab,
-    rows: [[...contract.headers], ...INVENTED_ROWS[contract.tab].map((row) => [...row])],
+    rows: [[...INVENTED_HEADERS[contract.tab]], ...INVENTED_ROWS[contract.tab].map((row) => [...row])],
   }));
 }
 

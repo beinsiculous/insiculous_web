@@ -51,7 +51,7 @@ beforeEach(() => {
 async function stonesOf(tabs = inventedTabs()) {
   const slab = await readSlab(buildSlabFile(tabs));
   assert.equal(slab.ok, true, slab.reason);
-  return chisel(slab.tabs, slab.starred, slab.starredTabs);
+  return chisel(slab);
 }
 
 async function keepFor(person, tabs) {
@@ -80,7 +80,7 @@ test('a fort that names nobody is given a Champion\'s keep with no name on it', 
   for (const tab of ['Friends&Family', 'Events', 'Tasks']) rowsOf(tabs, tab).length = 1;
   const stones = await stonesOf(tabs);
   assert.deepEqual(keepHolders(stones), [{ person: null, type: 'Champion', made: true }]);
-  assert.deepEqual(makeKeep(stones, keepHolders(stones)[0]).meta, { format: 'fort-knight-keep', version: 4, type: 'Champion', person: null });
+  assert.deepEqual(makeKeep(stones, keepHolders(stones)[0]).meta, { format: 'fort-knight-keep', version: 5, type: 'Champion', person: null });
 });
 
 test('a keep of a type not made yet is refused, not guessed at', async () => {
@@ -93,7 +93,7 @@ test('a keep of a type not made yet is refused, not guessed at', async () => {
 test('the Champion\'s keep is every stone whole', async () => {
   const stones = await stonesOf();
   const keep = makeKeep(stones, keepHolders(stones)[0]);
-  assert.deepEqual(keep.meta, { format: 'fort-knight-keep', version: 4, type: 'Champion', person: 'Rowan Vale' });
+  assert.deepEqual(keep.meta, { format: 'fort-knight-keep', version: 5, type: 'Champion', person: 'Rowan Vale' });
   assert.deepEqual(keep.stones, stones);
 });
 
@@ -178,7 +178,7 @@ test('a file that is not a keep is refused in one sentence, and nothing throws',
     [withFixKnit({ tabs: { Operations: [{ 'Day Key': 1, Weekday: { nested: true } }] } }), notAKeep],
     [withMeta({ format: 'keep' }), /before Fort Knight was rebuilt/],
     [withMeta({ format: 'myfort' }), /before Fort Knight was rebuilt/],
-    [withMeta({ version: 5 }), /newer version of this site/],
+    [withMeta({ version: 6 }), /newer version of this site/],
     [withMeta({ version: 1 }), /became an exclamation point/],
     [withMeta({ version: 3 }), /became an exclamation point/],
     [withMeta({ type: 'Royal' }), /Royal's keep, which this site does not show yet/],
@@ -188,6 +188,30 @@ test('a file that is not a keep is refused in one sentence, and nothing throws',
     assert.match(result.reason, pattern);
   }
   assert.deepEqual(readKeepText('{ not json'), { ok: false, reason: 'That file is not readable JSON.' });
+  // A keep from when every column was fixed is one whose fort happens to have those columns.
+  assert.equal(readKeep(withMeta({ version: 4 })).ok, true);
+});
+
+test('a table takes its columns from the keep\'s list, then from the rows it is given', async () => {
+  const { cellOf, headersOfKeep, headersOfRows } = await import('../src/lib/keeps/read-keep.js');
+  const rows = [{ Season: 'Winter', Emoji: '🌱' }, { Season: 'Summer', Emoji: null, Notes: 'late' }];
+  assert.deepEqual(headersOfRows(rows), ['Season', 'Emoji', 'Notes']);
+  assert.deepEqual(headersOfRows(rows, ['2026', 'Emoji', 'Season']), ['2026', 'Emoji', 'Season', 'Notes']);
+  assert.deepEqual(headersOfRows([]), []);
+  assert.equal(cellOf(rows[0], 'constructor'), null);
+  assert.equal(cellOf(rows[0], 'Emoji'), '🌱');
+
+  const champions = await keepFor('Rowan Vale');
+  const knights = await keepFor('Juniper Vale');
+  assert.equal(Object.keys(headersOfKeep(champions)).length, 10);
+  // A knight's keep lists the headers of the tabs that travel, and no other tab's.
+  assert.deepEqual(Object.keys(headersOfKeep(knights)).sort(), Object.keys(tabsOfKeep(knights)).sort());
+  assert.deepEqual(headersOfKeep(readKeep(JSON.parse(JSON.stringify(knights))).keep), headersOfKeep(knights));
+
+  const [first, ...others] = knights.stones;
+  for (const unreadable of ['Recipient', { [Object.keys(first.tabs)[0]]: 'Recipient' }, { [Object.keys(first.tabs)[0]]: [7] }]) {
+    assert.equal(readKeep({ ...knights, stones: [{ ...first, headers: unreadable }, ...others] }).ok, false);
+  }
 });
 
 test('a stone or tab this site does not know is left out, so a page never draws it', async () => {
@@ -358,7 +382,7 @@ test('stored wreckage is forgotten, and a keep this page cannot draw is kept', a
   forgetKeep('stuck');
   delete localStorage.removeItem;
 
-  const newer = JSON.stringify({ ...(await keepFor('Rowan Vale')), meta: { format: 'fort-knight-keep', version: 5, type: 'Champion', person: null } });
+  const newer = JSON.stringify({ ...(await keepFor('Rowan Vale')), meta: { format: 'fort-knight-keep', version: 6, type: 'Champion', person: null } });
   localStorage.items.set(keepKey('ahead'), newer);
   const kept = readStoredKeep('ahead');
   assert.equal(kept.status, 'kept');

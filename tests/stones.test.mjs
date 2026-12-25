@@ -4,12 +4,12 @@ import { test } from 'node:test';
 import { chisel } from '../src/lib/slab/chisel.js';
 import { SLAB_TABS, STONES } from '../src/lib/slab/contract.js';
 import { readSlab } from '../src/lib/slab/read-slab.js';
-import { buildSlabFile, INVENTED_STARRED_CELL, INVENTED_STARRED_HEADERS, inventedTabs, inventedTabsWithStars, rowsOf } from './slab_fixture.mjs';
+import { buildSlabFile, INVENTED_HEADERS, INVENTED_STARRED_CELL, INVENTED_STARRED_HEADERS, inventedTabs, inventedTabsWithStars, rowsOf } from './slab_fixture.mjs';
 
 async function stonesOf(tabs) {
   const slab = await readSlab(buildSlabFile(tabs));
   assert.equal(slab.ok, true, slab.reason);
-  return { slab, stones: chisel(slab.tabs, slab.starred, slab.starredTabs) };
+  return { slab, stones: chisel(slab) };
 }
 
 test('every tab is cut into exactly one stone, and every row with it', async () => {
@@ -19,7 +19,7 @@ test('every tab is cut into exactly one stone, and every row with it', async () 
   assert.deepEqual([...cutTabs].sort(), SLAB_TABS.map((contract) => contract.tab).sort());
   for (const stone of stones) {
     for (const [tab, rows] of Object.entries(stone.tabs)) {
-      const headers = SLAB_TABS.find((contract) => contract.tab === tab).headers;
+      const headers = INVENTED_HEADERS[tab];
       assert.equal(rows.length, slab.tabs[tab].length, tab);
       rows.forEach((row, index) => {
         assert.deepEqual(Object.keys(row), headers, `${tab} row ${index + 1} is keyed by its headers alone`);
@@ -27,6 +27,18 @@ test('every tab is cut into exactly one stone, and every row with it', async () 
       });
     }
   }
+});
+
+test('a stone lists each of its tabs\' headers in the slab\'s order, an empty tab\'s too', async () => {
+  const tabs = inventedTabs();
+  for (const [index, row] of rowsOf(tabs, 'Shopping').entries()) row.push(index === 0 ? '2027' : 'a', index === 0 ? '2026' : 'b');
+  rowsOf(tabs, 'Health').length = 1;
+  rowsOf(tabs, 'Cleaning').length = 0;
+  const { stones } = await stonesOf(tabs);
+  const headersOf = (key) => stones.find((stone) => stone.meta.stone === key).headers;
+  assert.deepEqual(headersOf('fort-knight'), { Shopping: ['Points', 'Requirements', '2027', '2026'], Events: INVENTED_HEADERS.Events, Tasks: INVENTED_HEADERS.Tasks });
+  assert.deepEqual(headersOf('fun-knee'), { Health: INVENTED_HEADERS.Health });
+  assert.deepEqual(headersOf('fresh-keep'), { Cleaning: [] });
 });
 
 test('the Fort Knight stone takes Shopping, Events and Tasks, and a task stays a task', async () => {
@@ -57,6 +69,13 @@ test('an empty Operations tab becomes fourteen unmarked days from Sunday, and sa
   assert.deepEqual(fixKnit.fortnight, { startWeekday: 'Sunday', operationsAreDefault: true });
   assert.equal(fixKnit.tabs.Operations.length, 14);
   assert.deepEqual(fixKnit.tabs.Operations[8], { 'Day Key': 9, Weekday: 'Monday', 'MEAL/TASK': null, 'Day Type': null, '7:30 AM Inspection': null });
+  assert.deepEqual(fixKnit.headers.Operations, INVENTED_HEADERS.Operations);
+
+  // With no header row either, the default days carry the required columns.
+  rowsOf(tabs, 'Operations').length = 0;
+  const bare = (await stonesOf(tabs)).stones.find((stone) => stone.meta.stone === 'fix-knit');
+  assert.deepEqual(bare.headers.Operations, ['Day Key', 'Weekday', 'MEAL/TASK', 'Day Type', '7:30 AM Inspection']);
+  assert.deepEqual(Object.keys(bare.tabs.Operations[0]), bare.headers.Operations);
 });
 
 test('any other empty tab is cut as an empty tab', async () => {

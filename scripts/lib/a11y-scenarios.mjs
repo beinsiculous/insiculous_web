@@ -42,7 +42,7 @@ export const SEEDED_SITE_ACHIEVEMENTS = JSON.stringify({
 const inventedSlabBytes = buildSlabFile(inventedTabsWithStars());
 const inventedSlab = await readSlab(inventedSlabBytes);
 if (!inventedSlab.ok) throw new Error(`the invented slab was refused: ${inventedSlab.reason}`);
-const inventedStones = chisel(inventedSlab.tabs, inventedSlab.starred, inventedSlab.starredTabs);
+const inventedStones = chisel(inventedSlab);
 const [championHolder, knightHolder] = keepHolders(inventedStones);
 export const championKeepSeed = JSON.stringify(makeKeep(inventedStones, championHolder));
 export const knightKeepSeed = JSON.stringify(makeKeep(inventedStones, knightHolder));

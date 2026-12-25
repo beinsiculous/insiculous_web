@@ -36,7 +36,7 @@ focus, weights) is specific to this project.
    (+ `sourceRow`). The CLIs that also read it are gone; `validate.py` is the only one left that takes
    `--overlay`.
 3. `src/`: the site. `src/lib/slab/` reads a slab and chisels it into stones (`contract.js` holds
-   the ten tabs and their exact headers, `zip.js`, `xml.js` and `xlsx.js` read the spreadsheet
+   the ten tabs and the headers each must have, `zip.js`, `xml.js` and `xlsx.js` read the spreadsheet
    file, `read-slab.js` checks it against the contract and refuses in one sentence, `chisel.js`
    cuts the stones). `src/lib/keeps/` makes, reads, stores and draws keeps (`make-keep.js`,
    `read-keep.js`, `keep-store.js`, `profile-keeps.js`, `keep-view.js`, and the fortnight's
@@ -186,14 +186,18 @@ fourteen day pages (`/fortknight/days/1/` to `/fortknight/days/14/`), the seven 
 `/fortknight/achievements/`; beside them `/profile/` and the studio pages. Fork Knife's
 `/forkknife/*` routes are removed.
 
-**The slab** is the fort's one spreadsheet: ten tabs, one per category, with exact header text
-(`src/lib/slab/contract.js`). `read-slab.js` reads the `.xlsx` bytes in the browser with no
+**The slab** is the fort's one spreadsheet: ten tabs, one per category. Only the columns the site
+reads are fixed (`required` in `src/lib/slab/contract.js`): each must be on its tab under its exact
+header, in any column. Every other column is the fort's own, to add, rename, move or remove, and
+is displayed under whatever header it has, so no page may read a column that is not required. `read-slab.js` reads the `.xlsx` bytes in the browser with no
 dependency and either returns the ten tabs as plain rows or refuses with one plain sentence naming
 the tab and the cell. It refuses and never repairs, so a keep cannot disagree with the spreadsheet
 the fort is looking at. `*.xlsx` is gitignored here, and the tests build theirs in memory.
 
 **The stones** are what `chisel.js` cuts from those tabs: eight JSON documents
-(`meta.format: "stone"`), each holding the rows of its tabs keyed by header, uninterpreted. The Fix
+(`meta.format: "stone"`), each holding the rows of its tabs keyed by header, uninterpreted, and
+`headers`, each tab's headers in the slab's order, which is what a page draws a table's columns from
+(a row's own keys lose that order when a header is a whole number). The Fix
 Knit stone also carries `fortnight.startWeekday`, the weekday of day 1, and
 `fortnight.operationsAreDefault`, true when the `Operations` tab was empty and the fourteen days are
 the default ones starting on a Sunday.

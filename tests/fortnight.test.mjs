@@ -149,7 +149,7 @@ test("the block of the day holds the clock, across midnight too", () => {
 async function keepsOf(tabs) {
   const slab = await readSlab(buildSlabFile(tabs));
   assert.equal(slab.ok, true, slab.reason);
-  const stones = chisel(slab.tabs, slab.starred, slab.starredTabs);
+  const stones = chisel(slab);
   const holders = keepHolders(stones);
   return { champion: makeKeep(stones, holders[0]), knight: makeKeep(stones, holders[1]) };
 }

@@ -11,6 +11,7 @@
 // order a keyboard walks is the order the eye reads at every width.
 import { facePath, stonePath } from "../faces.js";
 import { element, renderTabTable } from "./keep-view.js";
+import { headersOfRows } from "./read-keep.js";
 import { drawWheelPicture } from "./season-wheel.js";
 
 const DAYS_IN_A_WEEK = 7;
@@ -190,13 +191,22 @@ export function drawYearWheel(plan) {
   return drawWheelPicture(seasons.map((season) => ({ name: season.name, size: season.endDate - season.startDate, span: spanInWords(season) })), { whole: "year", part: "season" });
 }
 
-/** A day's tasks, gathered under their subjects side by side, the way a wall board lists them. */
+/** The columns of `Tasks` a task's line is made of, and the one the page already says another way. */
+const TASK_COLUMNS_SAID = ["Day Key", "Subject", "Task", "Category"];
+
+/** A day's tasks, gathered under their subjects side by side, the way a wall board lists them. A
+ *  column of the fort's own follows its task under its header. */
 export function drawTaskGroups(plan, rows, level) {
+  const ownHeaders = headersOfRows(rows, plan.headers.Tasks).filter((header) => !TASK_COLUMNS_SAID.includes(header));
   const groups = new Map();
   for (const row of rows) {
     const subject = plan.shown("Tasks", row, "Subject");
     const said = [plan.shown("Tasks", row, "Task"), plan.shown("Tasks", row, "Category")].filter((part) => part !== null);
     if (said.length === 0) continue;
+    for (const header of ownHeaders) {
+      const value = plan.shown("Tasks", row, header);
+      if (value !== null) said.push(`${header}: ${value}`);
+    }
     const key = subject === null ? "" : String(subject);
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(said);
@@ -229,7 +239,7 @@ function listSection(plan, list, dayKey, level) {
   const everyColumnStarred = `Every column of the ${list.tab} tab is marked with ! in the slab, so none of it is shown here.`;
   if (list.rows.length === 0) section.appendChild(element("p", "stone-note muted", `No ${list.tab.toLowerCase()} on day ${dayKey}.`));
   else if (list.tab === "Tasks") section.appendChild(drawTaskGroups(plan, list.rows, level + 1) ?? element("p", "stone-note muted", everyColumnStarred));
-  else section.appendChild(renderTabTable(list.tab, list.rows, { labelledBy: title.id, omit: ["Day Key"], starred: plan.starred[list.tab] }) ?? element("p", "stone-note muted", everyColumnStarred));
+  else section.appendChild(renderTabTable(list.rows, { labelledBy: title.id, headers: plan.headers[list.tab], omit: ["Day Key"], starred: plan.starred[list.tab] }) ?? element("p", "stone-note muted", everyColumnStarred));
   return section;
 }
 

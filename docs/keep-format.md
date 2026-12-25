@@ -9,7 +9,7 @@ browser and neither is ever uploaded.
 | stone | `stone` | `src/lib/slab/chisel.js` | `data/schema/stone.schema.json` |
 | keep | `fort-knight-keep` | `src/lib/keeps/make-keep.js` | `data/schema/fort-knight-keep.schema.json` |
 
-Both are at version 4: version 1 could not say which columns a fort keeps off the screen, version 2 could not say which tabs, and versions 2 and 3 marked a cell with an asterisk where version 4 marks it with an exclamation point. The schemas certify what this site writes; `tests/test_stones.py` and
+Both are at version 5: version 1 could not say which columns a fort keeps off the screen, version 2 could not say which tabs, versions 2 and 3 marked a cell with an asterisk where version 4 marks it with an exclamation point, and up to version 4 every tab had one fixed list of headers where version 5 has the fort's own beside the required ones. The schemas certify what this site writes; `tests/test_stones.py` and
 `tests/test_fort_knight_keep.py` hold them to the code.
 
 **Neither is ever committed.** A stone or a keep is a household's plan, and this repository is
@@ -29,7 +29,7 @@ What a slab is, and the rulings behind these formats, are in the working set's
 {
   "meta": {
     "format": "stone",
-    "version": 4,
+    "version": 5,
     "stone": "fret-knot",
     "name": "Fret Knot",
     "categories": ["Work"]
@@ -40,7 +40,8 @@ What a slab is, and the rulings behind these formats, are in the working set's
       { "Block": "Midday", "Timeframe": "12:00 PM - 5:00 PM" },
       { "Block": "Late", "Timeframe": "5:00 PM - 10:00 PM" }
     ]
-  }
+  },
+  "headers": { "Work": ["Block", "Timeframe"] }
 }
 ```
 
@@ -48,9 +49,15 @@ What a slab is, and the rulings behind these formats, are in the working set's
   categories the stone is cut from, as a person writes them in a `Category` cell.
 - `tabs` holds one array of rows for each slab tab the stone is cut from, under the tab's name
   as the slab has it (`Friends&Family`, with no spaces).
-- A row is an object keyed by the tab's headers, exactly as the slab contract has them
-  (`src/lib/slab/contract.js`). Every header of the tab is present in every row, in the contract's
-  order, and nothing else is.
+- A row is an object keyed by the tab's headers as its fort's slab has them, without a mark. The
+  headers the slab contract requires of the tab are always among them (`required` in
+  `src/lib/slab/contract.js`); the rest are the fort's own, so no two forts' rows need have the
+  same keys. Every header of the tab is present in every row, and nothing else is.
+- `headers`, beside `meta` and `tabs`, lists each tab's headers in the slab's order, an empty
+  tab's too: `"headers": { "Work": ["Block", "Timeframe"] }`. That list is the order of a tab's
+  columns. The keys of a row are not: a JSON object written by a browser puts a header that is a
+  whole number, such as `2026`, before every other. In a Knight's keep the list covers only the
+  tabs that travel.
 - A cell is a string, a number, a boolean, or `null` for a blank. A time of day is `"HH:MM"` and a
   date is `"YYYY-MM-DD"`.
 - Nothing is interpreted. A stone carries the plan as the fort wrote it, and a row stays in the
@@ -72,7 +79,7 @@ The eight stones and their tabs:
 | `fret-knot` | Fret Knot | `Work` |
 
 **A stone whose fort starred any of its columns carries `starred`**, beside `meta` and `tabs`: the
-starred headers of each tab that has any, by their contract names.
+starred headers of each tab that has any, by name.
 
 ```json
 "starred": { "Friends&Family": ["Shirt", "Sun-sign"] }
@@ -112,13 +119,13 @@ rows numbered 1 to 14 from a Sunday, with every other cell `null`, and `operatio
 {
   "meta": {
     "format": "fort-knight-keep",
-    "version": 4,
+    "version": 5,
     "type": "Knight",
     "person": "Juniper Vale"
   },
   "stones": [
     {
-      "meta": { "format": "stone", "version": 4, "stone": "fort-knight", "name": "Fort Knight", "categories": ["Shopping", "Events", "Tasks"] },
+      "meta": { "format": "stone", "version": 5, "stone": "fort-knight", "name": "Fort Knight", "categories": ["Shopping", "Events", "Tasks"] },
       "tabs": {
         "Shopping": [
           { "Points": 3, "Requirements": "Replaces something worn out" }
@@ -182,6 +189,9 @@ still loads:
 
 - A field, a stone or a tab it does not know is ignored and never drawn.
 - A `meta.version` higher than the site's own is refused, with a sentence asking for a reload.
+- A version 4 keep is read as it is: its rows carry the fixed headers of its day, which are simply
+  that fort's columns. It has no `headers`, so a page takes a tab's columns from its rows.
+- A `headers` that is not lists of header names by tab refuses the whole keep.
 - A keep below version 4 is refused, with a sentence asking for the slab again: version 1 lists no
   starred columns, and versions 2 and 3 mark their cells with the asterisk, so drawing one would
   show what its fort hid.

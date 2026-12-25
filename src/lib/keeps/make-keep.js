@@ -13,10 +13,10 @@
 import { normalizeName } from "../slab/normalize.js";
 
 export const KEEP_FORMAT = "fort-knight-keep";
-/** 4 since the mark became an exclamation point, as 3 was for starred tabs and 2 for starred columns. An
- *  open page that knows only the version before refuses the keep and asks for a reload, where it would
- *  otherwise draw what the fort starred. */
-export const KEEP_VERSION = 4;
+/** 5 since a tab's columns became the fort's own, as 4 was for the mark becoming an exclamation point,
+ *  3 for starred tabs and 2 for starred columns. An open page that knows only the version before refuses
+ *  the keep and asks for a reload, where it would otherwise draw it wrongly. */
+export const KEEP_VERSION = 5;
 /** The oldest version still read. An older keep's cells carry the asterisk: read with today's mark, a
  *  cell the fort chose to show would vanish and a hidden one that happens to end in an exclamation
  *  point would appear. */
@@ -60,6 +60,8 @@ function knightsStones(stones, person) {
     // an empty Health tab in a knight's keep would read as "this fort has no health reminders".
     if (Object.keys(tabs).length === 0) continue;
     const cut = { ...stone, tabs };
+    // The headers of a tab travel only with the tab, like its stars.
+    if (stone.headers !== undefined) cut.headers = Object.fromEntries(Object.entries(stone.headers).filter(([tab]) => Object.hasOwn(tabs, tab)));
     // The stars of a tab travel only with the tab.
     const starred = Object.entries(stone.starred ?? {}).filter(([tab]) => Object.hasOwn(tabs, tab));
     if (stone.starred !== undefined) delete cut.starred;
