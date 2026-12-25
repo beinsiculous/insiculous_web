@@ -111,8 +111,9 @@ function defaultSeasons(startWeekday) {
 
 /** A keep's seasons, from the tabs it carries: `{ dated: true, seasons: [{ name, rule }] }`, or
  *  `{ dated: false, reason }` with a sentence for the page when the dates cannot be worked out.
- *  `starredHeaders` lists the headers of the seasons tab the fort starred. */
-export function seasonsOfTabs(tabs, startWeekday, starredHeaders = []) {
+ *  `starredHeaders` lists the headers of the seasons tab the fort starred, and `tabIsStarred` says the
+ *  fort starred the tab itself: the reason then quotes nothing of it. */
+export function seasonsOfTabs(tabs, startWeekday, starredHeaders = [], tabIsStarred = false) {
   const rows = tabs[SEASONS_TAB];
   const isStarred = (header) => starredHeaders.includes(header);
   if (rows === undefined) return { dated: false, reason: "This keep does not carry the fort’s seasons, so its days have no dates." };
@@ -126,8 +127,8 @@ export function seasonsOfTabs(tabs, startWeekday, starredHeaders = []) {
     }
     const rule = seasonStartRule(written, startWeekday);
     if (rule === null) {
-      const shownName = shownValue(row[SEASON_HEADER], isStarred(SEASON_HEADER)) ?? null;
-      const shownWords = shownValue(row[SEASON_START_HEADER], isStarred(SEASON_START_HEADER)) ?? null;
+      const shownName = tabIsStarred ? null : shownValue(row[SEASON_HEADER], isStarred(SEASON_HEADER)) ?? null;
+      const shownWords = tabIsStarred ? null : shownValue(row[SEASON_START_HEADER], isStarred(SEASON_START_HEADER)) ?? null;
       const season = shownName === null ? "a season" : `the season ${shownName}`;
       const words = shownWords === null ? "the words the slab gives for it" : `“${shownWords}”`;
       return { dated: false, reason: `The site cannot work out when ${season} starts from ${words}, so the days have no dates.` };
@@ -214,12 +215,22 @@ export function timeframeMinutes(timeframe) {
   return { startMinutes: timeStringToMinutes(start), endMinutes: timeStringToMinutes(end) };
 }
 
+/** How long a block runs, in minutes: a block may run past midnight, and one that ends where it starts
+ *  is the whole day. */
+export function blockLengthMinutes({ startMinutes, endMinutes }) {
+  return (endMinutes - startMinutes + MINUTES_PER_DAY) % MINUTES_PER_DAY || MINUTES_PER_DAY;
+}
+
+/** Whether blocks, in the order of their starts, make up one whole day: each ends where the next
+ *  starts, round to the first, with no part of the day left out or shared. */
+export function blocksMakeOneDay(blocks) {
+  const isUnbroken = blocks.every((block, index) => block.endMinutes === blocks[(index + 1) % blocks.length].startMinutes);
+  return isUnbroken && blocks.reduce((minutes, block) => minutes + blockLengthMinutes(block), 0) === MINUTES_PER_DAY;
+}
+
 /** The index of the block that holds a clock time, among blocks given as timeframeMinutes results. A
  *  block may run past midnight. -1 when no block holds it, or when any block is unread. */
 export function blockIndexAt(blocks, minutesAfterMidnight) {
   if (blocks.some((block) => block === null)) return -1;
-  return blocks.findIndex(({ startMinutes, endMinutes }) => {
-    const lengthMinutes = (endMinutes - startMinutes + MINUTES_PER_DAY) % MINUTES_PER_DAY || MINUTES_PER_DAY;
-    return (minutesAfterMidnight - startMinutes + MINUTES_PER_DAY) % MINUTES_PER_DAY < lengthMinutes;
-  });
+  return blocks.findIndex((block) => (minutesAfterMidnight - block.startMinutes + MINUTES_PER_DAY) % MINUTES_PER_DAY < blockLengthMinutes(block));
 }

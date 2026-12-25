@@ -9,7 +9,7 @@ browser and neither is ever uploaded.
 | stone | `stone` | `src/lib/slab/chisel.js` | `data/schema/stone.schema.json` |
 | keep | `fort-knight-keep` | `src/lib/keeps/make-keep.js` | `data/schema/fort-knight-keep.schema.json` |
 
-Both are at version 2: version 1 could not say which columns a fort keeps off the screen. The schemas certify what this site writes; `tests/test_stones.py` and
+Both are at version 3: version 1 could not say which columns a fort keeps off the screen, and version 2 could not say which tabs. The schemas certify what this site writes; `tests/test_stones.py` and
 `tests/test_fort_knight_keep.py` hold them to the code.
 
 **Neither is ever committed.** A stone or a keep is a household's plan, and this repository is
@@ -29,7 +29,7 @@ What a slab is, and the rulings behind these formats, are in the working set's
 {
   "meta": {
     "format": "stone",
-    "version": 2,
+    "version": 3,
     "stone": "fret-knot",
     "name": "Fret Knot",
     "categories": ["Work"]
@@ -85,6 +85,16 @@ starred column has no `starred`. In a Knight's keep the list covers only the tab
 because the site reads their columns (`HEADERS_THE_SITE_READS` in `src/lib/slab/contract.js`), and a
 slab that stars one is refused.
 
+**A stone whose fort starred any of its tabs carries `starredTabs`**, a list of those tabs' names:
+
+```json
+"starredTabs": ["Meals"]
+```
+
+A fort ends a tab's name with a star in its slab (`Meals*`) to keep the whole tab off the screen.
+The tab is read, cut and carried like any other, under its name without the star. Any of the ten
+tabs may be starred. In a Knight's keep the list covers only the tabs that travel.
+
 **The Fix Knit stone carries one more thing**, a `fortnight` object beside `meta` and `tabs`:
 
 ```json
@@ -102,13 +112,13 @@ rows numbered 1 to 14 from a Sunday, with every other cell `null`, and `operatio
 {
   "meta": {
     "format": "fort-knight-keep",
-    "version": 2,
+    "version": 3,
     "type": "Knight",
     "person": "Juniper Vale"
   },
   "stones": [
     {
-      "meta": { "format": "stone", "version": 2, "stone": "fort-knight", "name": "Fort Knight", "categories": ["Shopping", "Events", "Tasks"] },
+      "meta": { "format": "stone", "version": 3, "stone": "fort-knight", "name": "Fort Knight", "categories": ["Shopping", "Events", "Tasks"] },
       "tabs": {
         "Shopping": [
           { "Points": 3, "Requirements": "Replaces something worn out" }
@@ -173,7 +183,8 @@ still loads:
 - A field, a stone or a tab it does not know is ignored and never drawn.
 - A `meta.version` higher than the site's own is refused, with a sentence asking for a reload.
 - A version 1 keep is refused, with a sentence asking for the slab again: it lists no starred
-  columns, so drawing it would show all of them.
+  columns, so drawing it would show all of them. A version 2 keep is still read: it came from a
+  slab with no starred tab.
 - `meta.format` `keep` or `myfort`, the formats from before the rebuild, is refused with a sentence
   saying the site no longer reads them.
 - A `meta.type` the site does not make yet is refused.
@@ -182,8 +193,8 @@ still loads:
   least one `Operations` row, each with a whole-number `Day Key` from 1 to 14. Every page draws
   from it.
 - Every cell must be a string, a number, a boolean or `null`.
-- A `starred` list that is not lists of header names by tab is refused: drawing the keep anyway
-  would show what the fort starred.
+- A `starred` list that is not lists of header names by tab, or a `starredTabs` that is not a
+  list of names, is refused: drawing the keep anyway would show what the fort starred.
 
 A refusal is one plain sentence and changes nothing that was already saved.
 
@@ -198,5 +209,5 @@ A refusal is one plain sentence and changes nothing that was already saved.
   That file is what a Champion hands a knight, and what a person gives to an AI assistant. A knight
   loads it through the same file input the Champion uses for the slab.
 - **Shown.** The Overview, the day pages and the stone pages draw the keep saved on the active
-  profile. A column the fort starred is not drawn, except a cell that ends in a star; it still travels in the
+  profile. A tab the fort starred is not drawn, nor a column it starred, except a cell that ends in a star; each still travels in the
   keep for an assistant to read.

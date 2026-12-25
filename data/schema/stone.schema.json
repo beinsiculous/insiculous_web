@@ -10,7 +10,7 @@
       "additionalProperties": false,
       "properties": {
         "format": { "const": "stone" },
-        "version": { "type": "integer", "const": 2 },
+        "version": { "type": "integer", "const": 3 },
         "stone": { "enum": ["fort-knight", "fix-knit", "fork-knife", "fresh-keep", "folk-knowledge", "foe-kiss", "fun-knee", "fret-knot"] },
         "name": { "enum": ["Fort Knight", "Fix Knit", "Fork Knife", "Fresh Keep", "Folk Knowledge", "Foe Kiss", "Fun Knee", "Fret Knot"] },
         "categories": {
@@ -211,6 +211,13 @@
         "Shopping": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Points", "Requirements"] } },
         "Tasks": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Day Key", "Category", "Subject", "Task"] } }
       }
+    },
+    "starredTabs": {
+      "$comment": "The tabs whose names the fort starred in its slab: tabs a screen shows nothing of.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "enum": ["Cleaning", "Friends&Family", "Health", "Meals", "Operations", "Spirituality&Development", "Work", "Events", "Shopping", "Tasks"] }
     },
     "fortnight": {
       "type": "object",

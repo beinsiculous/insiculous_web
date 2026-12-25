@@ -10,15 +10,17 @@
 // A fort keeps a column off the screen by starring its header. The star is cut off the header, so a
 // row is keyed the same whether its column is starred or not, and the stone lists its starred columns
 // under `starred`. The cells keep whatever the fort wrote, a closing star included: a stone is the plan,
-// and what a screen shows of it is the reader's business.
+// and what a screen shows of it is the reader's business. A fort keeps a whole tab off the screen by
+// starring the tab's name, and the stone lists those tabs under `starredTabs` the same way.
 //
 // The Fix Knit stone carries one thing its tab only implies: the weekday the fortnight starts on, which
 // is the weekday of day 1. A fort chooses it by what it writes there.
 import { DAYS_IN_A_FORTNIGHT, DEFAULT_START_WEEKDAY, SLAB_TABS, STONES, WEEKDAYS } from "./contract.js";
 
 export const STONE_FORMAT = "stone";
-/** 2 since a stone can list starred columns: a reader that knows only version 1 would draw them. */
-export const STONE_VERSION = 2;
+/** 3 since a stone can list starred tabs, as 2 was for starred columns: a reader that knows only the
+ *  version before would draw them. */
+export const STONE_VERSION = 3;
 
 /** A tab's row as a stone holds it: the contract's headers, in order, and nothing else. */
 function stoneRow(contract, row) {
@@ -36,9 +38,9 @@ function defaultOperations(contract) {
   }));
 }
 
-/** Cut the tabs readSlab returned into the eight stones, in the order of STONES. `starred` is
- *  readSlab's too: the headers the fort starred, by tab. */
-export function chisel(tabs, starred = {}) {
+/** Cut the tabs readSlab returned into the eight stones, in the order of STONES. `starred` and
+ *  `starredTabs` are readSlab's too: the headers the fort starred, by tab, and the tabs it starred. */
+export function chisel(tabs, starred = {}, starredTabs = []) {
   const contracts = new Map(SLAB_TABS.map((contract) => [contract.tab, contract]));
   return STONES.map((stone) => {
     const cut = {
@@ -53,6 +55,8 @@ export function chisel(tabs, starred = {}) {
     };
     const starredHere = stone.tabs.filter((tab) => (starred[tab] ?? []).length > 0).map((tab) => [tab, [...starred[tab]]]);
     if (starredHere.length > 0) cut.starred = Object.fromEntries(starredHere);
+    const starredTabsHere = stone.tabs.filter((tab) => starredTabs.includes(tab));
+    if (starredTabsHere.length > 0) cut.starredTabs = starredTabsHere;
     if (stone.key === "fix-knit") {
       const operationsAreDefault = cut.tabs.Operations.length === 0;
       if (operationsAreDefault) cut.tabs.Operations = defaultOperations(contracts.get("Operations"));

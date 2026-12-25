@@ -8,7 +8,7 @@
 // It is looser than the schema on purpose. The schema certifies what this site WRITES; this accepts what
 // a later version might write too, by ignoring any field, stone or tab it does not know.
 import { DAYS_IN_A_FORTNIGHT, KEEP_TYPES, SLAB_TABS, STONES, WEEKDAYS } from "../slab/contract.js";
-import { KEEP_FORMAT, KEEP_TYPES_MADE, KEEP_VERSION } from "./make-keep.js";
+import { KEEP_FORMAT, KEEP_TYPES_MADE, KEEP_VERSION, OLDEST_KEEP_VERSION_READ } from "./make-keep.js";
 
 const NOT_A_KEEP = "That file is not a Fort Knight keep.";
 /** The formats the site read before it was rebuilt around slabs. */
@@ -37,6 +37,13 @@ function readStarred(starred, tabNames) {
   return known;
 }
 
+/** The starred tabs a stone lists, among the tabs given, or null when the list is not one. */
+function readStarredTabs(starredTabs, tabNames) {
+  if (starredTabs === undefined) return [];
+  if (!Array.isArray(starredTabs) || !starredTabs.every((tab) => typeof tab === "string")) return null;
+  return tabNames.filter((tab) => starredTabs.includes(tab));
+}
+
 /** The known stones of a keep, each with only its known tabs, or null when one is not the shape the pages
  *  draw. A stone given twice is refused: the check below would pass on the first and a page would draw the second. */
 function readStones(stones) {
@@ -56,8 +63,12 @@ function readStones(stones) {
       tabs[tab] = rows;
     }
     const starred = readStarred(stone.starred, Object.keys(tabs));
-    if (starred === null) return null;
-    known.push(stone.starred === undefined ? { ...stone, tabs } : { ...stone, tabs, starred });
+    const starredTabs = readStarredTabs(stone.starredTabs, Object.keys(tabs));
+    if (starred === null || starredTabs === null) return null;
+    const read = { ...stone, tabs };
+    if (stone.starred !== undefined) read.starred = starred;
+    if (stone.starredTabs !== undefined) read.starredTabs = starredTabs;
+    known.push(read);
   }
   return known;
 }
@@ -81,7 +92,7 @@ export function readKeep(parsed) {
   if (format !== KEEP_FORMAT || !Number.isInteger(version) || version < 1) return refuse(NOT_A_KEEP);
   // A keep from before a slab could star its columns says nothing about which to keep off the screen.
   // Drawing it would show every column, so it is refused and the slab asked for again.
-  if (version < KEEP_VERSION) return refuse("That keep was made before a slab could star the columns it keeps off the screen; upload your slab to make a new one.");
+  if (version < OLDEST_KEEP_VERSION_READ) return refuse("That keep was made before a slab could star the columns it keeps off the screen; upload your slab to make a new one.");
   if (version > KEEP_VERSION) return refuse("That keep was made by a newer version of this site than the one open here; reload the page and try again.");
   if (!KEEP_TYPES.includes(type) || !(person === null || typeof person === "string")) return refuse(NOT_A_KEEP);
   if (!KEEP_TYPES_MADE.includes(type)) return refuse(`That is a ${type}'s keep, which this site does not show yet.`);
@@ -107,6 +118,11 @@ export function starredOfKeep(keep) {
   const starred = {};
   for (const stone of keep.stones) Object.assign(starred, stone.starred ?? {});
   return starred;
+}
+
+/** The tabs a keep's fort starred, to keep the whole of each off the screen. */
+export function starredTabsOfKeep(keep) {
+  return keep.stones.flatMap((stone) => stone.starredTabs ?? []);
 }
 
 /** The tabs a keep carries, by tab name, whichever stone each is in. A tab the keep does not carry is absent. */

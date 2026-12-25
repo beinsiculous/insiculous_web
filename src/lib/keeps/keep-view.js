@@ -52,8 +52,9 @@ function cell(header, value) {
 /** A tab's rows as a table named by `labelledBy`, the id of its heading. `omit` lists headers a page
  *  has already said another way, such as the day on a day's own page. `starred` lists the headers the
  *  fort starred: such a column is drawn only when one of these rows has a cell that shownValue shows,
- *  and then with those cells alone. Returns null when that leaves no column to draw. */
-export function renderTabTable(tab, rows, { labelledBy, omit = [], starred = [] } = {}) {
+ *  and then with those cells alone. `stacked` draws each row as a list of header and value at every
+ *  width, which is how one row on its own reads best. Returns null when that leaves no column to draw. */
+export function renderTabTable(tab, rows, { labelledBy, omit = [], starred = [], stacked = false } = {}) {
   const isStarred = (header) => starred.includes(header);
   const headers = headersOfTab(tab)
     .filter((header) => !omit.includes(header))
@@ -62,7 +63,7 @@ export function renderTabTable(tab, rows, { labelledBy, omit = [], starred = [] 
   const table = element("table", "stone-table");
   table.setAttribute("role", "table");
   if (labelledBy) table.setAttribute("aria-labelledby", labelledBy);
-  if (headers.length > MOST_COLUMNS_DRAWN_SIDE_BY_SIDE) table.classList.add("stone-table-stacked");
+  if (stacked || headers.length > MOST_COLUMNS_DRAWN_SIDE_BY_SIDE) table.classList.add("stone-table-stacked");
 
   const head = element("thead");
   head.setAttribute("role", "rowgroup");

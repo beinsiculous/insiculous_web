@@ -8,7 +8,12 @@
 // The page says which of four things is true rather than drawing nothing: no keep is saved; the keep
 // saved here does not carry this stone (a Knight's keep carries four of the eight); a tab is empty;
 // or here are its rows. A column whose header the fort starred in its slab is not drawn, except for a
-// cell the fort ended with a star; the page says how many columns it is leaving out.
+// cell the fort ended with a star; the page says how many columns it is leaving out. A tab whose name
+// the fort starred is not drawn at all.
+//
+// A tab is drawn as it stands today (src/lib/keeps/stone-today.js): today's rows, the season's row,
+// the block of the day's row, each with a button for the rest. The Fort Knight stone, the agenda
+// itself, leads with the card of today.
 import FaceLayout from "../../layouts/FaceLayout.astro";
 import { facePath, stonePath } from "../../lib/faces.js";
 import { SLAB_TABS, STONES } from "../../lib/slab/contract.js";
@@ -21,6 +26,7 @@ const { stone } = Astro.props;
 const categories = stone.tabs.map((tab) => SLAB_TABS.find((contract) => contract.tab === tab).category);
 const categoryList = categories.length === 1 ? categories[0] : `${categories.slice(0, -1).join(", ")} and ${categories.at(-1)}`;
 const keepPage = facePath("fortknight", "keep/");
+const overview = facePath("fortknight");
 ---
 <FaceLayout title={stone.name} face="fortknight">
   <section class="panel" id="stonePanel" data-stone={stone.key}>
@@ -31,14 +37,19 @@ const keepPage = facePath("fortknight", "keep/");
       <a class="button" href={keepPage}>Upload a slab or load a keep</a>
     </div>
     <noscript><p class="muted">This page needs JavaScript to read your keep.</p></noscript>
+    <div class="button-row">
+      <a class="button" id="fortnightLink" href={overview}>14 day view</a>
+    </div>
   </section>
   <div id="stoneBody"></div>
 </FaceLayout>
 
 <script>
-  import { describeKeep, element, renderTabTable } from "../../lib/keeps/keep-view.js";
+  import { planFortnight } from "../../lib/keeps/fortnight-plan.js";
+  import { drawDayCard } from "../../lib/keeps/fortnight-view.js";
+  import { describeKeep, element } from "../../lib/keeps/keep-view.js";
   import { readActiveKeep } from "../../lib/keeps/profile-keeps.js";
-  import { starredOfKeep } from "../../lib/keeps/read-keep.js";
+  import { drawStoneTab } from "../../lib/keeps/stone-today.js";
   import { STONES } from "../../lib/slab/contract.js";
 
   const panel = document.getElementById("stonePanel");
@@ -46,6 +57,9 @@ const keepPage = facePath("fortknight", "keep/");
   const prompt = document.getElementById("stonePrompt");
   const body = document.getElementById("stoneBody");
   const stone = STONES.find((entry) => entry.key === panel.dataset.stone);
+  /** The stone that is the agenda: its page leads with the card of today, and lists a day's tabs first. */
+  const AGENDA_STONE = "fort-knight";
+  const TABS_A_DAY_LISTS = ["Tasks", "Events"];
 
   /** Why a tab has no rows, in the keep's own terms. */
   function emptyTabNote(keep, tab) {
@@ -62,23 +76,40 @@ const keepPage = facePath("fortknight", "keep/");
       return;
     }
     status.textContent = `From ${describeKeep(keep)}.`;
-    const starred = starredOfKeep(keep);
-    for (const tab of stone.tabs) {
+    const plan = planFortnight(keep);
+    const headingId = (tab) => `tab-${stone.tabs.indexOf(tab)}`;
+    const isAgenda = stone.key === AGENDA_STONE;
+    const tabs = isAgenda ? [...stone.tabs].sort((first, second) => TABS_A_DAY_LISTS.includes(second) - TABS_A_DAY_LISTS.includes(first) || TABS_A_DAY_LISTS.indexOf(first) - TABS_A_DAY_LISTS.indexOf(second)) : stone.tabs;
+    const today = plan.days.find((day) => day["Day Key"] === plan.todayKey);
+    if (isAgenda && today !== undefined) {
+      const lists = TABS_A_DAY_LISTS
+        .filter((tab) => cut.tabs[tab] !== undefined && !plan.isOffScreen(tab))
+        .map((tab) => ({ tab, id: headingId(tab), rows: plan.rowsOn(tab, plan.todayKey) }));
+      body.appendChild(drawDayCard(plan, today, 2, lists, { titleHref: document.getElementById("fortnightLink").href }));
+    }
+    for (const tab of tabs) {
       const rows = cut.tabs[tab];
       if (rows === undefined) continue;
       const section = element("section", "panel");
       const heading = element("h2", null, tab);
-      heading.id = `tab-${stone.tabs.indexOf(tab)}`;
+      heading.id = headingId(tab);
+      // The count in today's card links here, and a heading takes no focus of its own accord.
+      heading.tabIndex = -1;
       section.appendChild(heading);
+      if (plan.isOffScreen(tab)) {
+        section.appendChild(element("p", "stone-note muted", `The ${tab} tab is starred in the slab, so none of it is shown here.`));
+        body.appendChild(section);
+        continue;
+      }
       if (tab === "Operations" && cut.fortnight?.operationsAreDefault) {
         section.appendChild(element("p", "stone-note muted", "The slab’s Operations tab is empty, so these are the default fourteen days: they start on Sunday and carry no marks."));
       }
-      const starredCount = (starred[tab] ?? []).length;
+      const starredCount = (plan.starred[tab] ?? []).length;
       if (starredCount > 0) {
         section.appendChild(element("p", "stone-note muted", `${starredCount === 1 ? "One column of this tab is" : `${starredCount} columns of this tab are`} starred in the slab and not shown here, except a cell that ends in a star.`));
       }
       if (rows.length === 0) section.appendChild(element("p", "stone-note", emptyTabNote(keep, tab)));
-      else section.appendChild(renderTabTable(tab, rows, { labelledBy: heading.id, starred: starred[tab] }) ?? element("p", "stone-note", "Every column of this tab is starred, so none of it is shown here."));
+      else section.appendChild(drawStoneTab(plan, tab, { headingId: heading.id, level: 2 }));
       body.appendChild(section);
     }
   }

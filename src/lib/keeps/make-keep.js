@@ -13,9 +13,13 @@
 import { normalizeName } from "../slab/normalize.js";
 
 export const KEEP_FORMAT = "fort-knight-keep";
-/** 2 since a keep's stones can list starred columns. An open page that knows only version 1 refuses a
- *  version 2 keep and asks for a reload, where it would otherwise draw the starred columns in full. */
-export const KEEP_VERSION = 2;
+/** 3 since a keep's stones can list starred tabs, as 2 was for starred columns. An open page that knows
+ *  only the version before refuses the keep and asks for a reload, where it would otherwise draw what
+ *  the fort starred. */
+export const KEEP_VERSION = 3;
+/** The oldest version still read: a version 2 keep came from a slab with no starred tab, so it says
+ *  everything a page needs to know. */
+export const OLDEST_KEEP_VERSION_READ = 2;
 
 /** The keep types this site makes today. */
 export const KEEP_TYPES_MADE = Object.freeze(["Champion", "Knight"]);
@@ -59,6 +63,9 @@ function knightsStones(stones, person) {
     const starred = Object.entries(stone.starred ?? {}).filter(([tab]) => Object.hasOwn(tabs, tab));
     if (stone.starred !== undefined) delete cut.starred;
     if (starred.length > 0) cut.starred = Object.fromEntries(starred);
+    const starredTabs = (stone.starredTabs ?? []).filter((tab) => Object.hasOwn(tabs, tab));
+    if (stone.starredTabs !== undefined) delete cut.starredTabs;
+    if (starredTabs.length > 0) cut.starredTabs = starredTabs;
     kept.push(cut);
   }
   return kept;

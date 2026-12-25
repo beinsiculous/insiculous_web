@@ -66,9 +66,8 @@ const keepPage = facePath("fortknight", "keep/");
 <script>
   import { describeKeep, element } from "../../lib/keeps/keep-view.js";
   import { planFortnight } from "../../lib/keeps/fortnight-plan.js";
-  import { drawFortnight, shortDate } from "../../lib/keeps/fortnight-view.js";
+  import { drawFortnight, drawYearWheel } from "../../lib/keeps/fortnight-view.js";
   import { readActiveKeep } from "../../lib/keeps/profile-keeps.js";
-  import { drawSeasonList, drawSeasonWheel } from "../../lib/keeps/season-wheel.js";
 
   // "none" draws nothing extra: the prose is already the right thing to show. "cleared" and "kept"
   // only report. Only "keep" draws.
@@ -76,18 +75,13 @@ const keepPage = facePath("fortknight", "keep/");
   const about = document.getElementById("aboutFortKnight");
   const status = document.getElementById("keepOverviewStatus");
 
-  const MILLISECONDS_PER_DAY = 86400000;
-
   function drawYear(plan) {
-    const seasons = plan.seasonsOfTheYear();
-    if (seasons.length === 0) return;
+    const picture = drawYearWheel(plan);
+    if (picture === null) return;
     const section = element("section", "panel fortnight-year");
     const heading = element("h2", null, "The year in seasons");
     heading.id = "fortnightYear";
     section.setAttribute("aria-labelledby", heading.id);
-    const lastDay = (season) => new Date(season.endDate.getTime() - MILLISECONDS_PER_DAY);
-    const picture = element("div", "fortnight-year-picture");
-    picture.append(drawSeasonWheel(seasons), drawSeasonList(seasons, (season) => `${shortDate(season.startDate)} to ${shortDate(lastDay(season))}`));
     section.append(heading, picture);
     container.appendChild(section);
   }

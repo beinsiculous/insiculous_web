@@ -9,7 +9,7 @@ import { buildSlabFile, INVENTED_STARRED_CELL, INVENTED_STARRED_HEADERS, invente
 async function stonesOf(tabs) {
   const slab = await readSlab(buildSlabFile(tabs));
   assert.equal(slab.ok, true, slab.reason);
-  return { slab, stones: chisel(slab.tabs, slab.starred) };
+  return { slab, stones: chisel(slab.tabs, slab.starred, slab.starredTabs) };
 }
 
 test('every tab is cut into exactly one stone, and every row with it', async () => {

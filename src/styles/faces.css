@@ -341,17 +341,33 @@ main a.fortnight-cell.fortnight-cell-today[aria-current="page"] { border-color: 
 .fortnight-day-parts { display: grid; gap: 0.75rem; }
 .fortnight-card { display: grid; gap: 0.4rem; }
 .fortnight-card-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; margin: 0; font-size: clamp(1.6rem, 6vw, 2.4rem); line-height: 1.15; overflow-wrap: anywhere; }
-.fortnight-card-marks { margin: 0; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
-.fortnight-card-inspection { margin: 0; }
+.fortnight-card-marks { margin: 0; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; overflow-wrap: anywhere; }
+.fortnight-card-inspection { margin: 0; overflow-wrap: anywhere; }
 .fortnight-counts { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 0.4rem 0 0; }
 .fortnight-count { display: inline-flex; flex-direction: column; align-items: center; gap: 0.25rem; color: inherit; text-decoration: none; }
 .fortnight-count:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .fortnight-count-number { display: grid; place-items: center; min-width: 3.5rem; min-height: 3.5rem; padding: 0.25rem; border: 3px solid var(--accent); border-radius: 50%; font-size: 1.6rem; font-weight: 700; line-height: 1; }
 .fortnight-count-label { font-size: 0.9rem; letter-spacing: 0.06em; text-decoration: underline; text-transform: uppercase; }
-.fortnight-periods { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.75rem; }
-.fortnight-period p { margin: 0 0 0.5rem; overflow-wrap: anywhere; }
-.fortnight-period .fortnight-period-category { font-size: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase; }
-.fortnight-period .fortnight-period-actions { margin-bottom: 0; }
+.fortnight-card-title a { color: inherit; }
+.fortnight-card-body { display: grid; gap: 0.6rem 1.5rem; }
+.fortnight-card-body > * { min-width: 0; }
+.fortnight-card-facts { display: grid; gap: 0.4rem; align-content: start; }
+.fortnight-card-periods { display: grid; gap: 0.3rem; align-content: start; }
+.fortnight-card-period { margin: 0; font-size: 0.9rem; overflow-wrap: anywhere; }
+@media (min-width: 40em) {
+  .fortnight-card-body { grid-template-columns: minmax(0, 1fr) minmax(0, auto); }
+  .fortnight-card-periods { max-width: 24rem; text-align: right; }
+}
+/* A stone's tab as it stands today (src/lib/keeps/stone-today.js, period-view.js). */
+.stone-today { display: grid; gap: 0.75rem; }
+.stone-today > *, .period-tab > * { min-width: 0; }
+.period-tab { display: grid; gap: 0.6rem; }
+.period-tab p, .period-rows > :last-child { margin: 0; }
+.period-shown { overflow-wrap: anywhere; }
+.period-actions button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.period-wheel { padding-top: 0.75rem; border-top: 1px solid var(--line); }
+.period-wheel :is(h3, h4) { margin: 0 0 0.6rem; }
+.period-shared { align-items: center; margin: 0; }
 .fortnight-task-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.75rem 1.25rem; }
 .fortnight-task-group { padding-top: 0.5rem; border-top: 3px solid var(--accent); }
 .fortnight-task-group :is(h3, h4) { margin: 0 0 0.4rem; font-size: 0.95rem; letter-spacing: 0.06em; text-transform: uppercase; overflow-wrap: anywhere; }

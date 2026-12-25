@@ -248,9 +248,15 @@ function checkRooms(tabs) {
   }
 }
 
+/** A sheet's name as the contract has its tab: a fort stars a tab's name to keep the whole tab off the
+ *  screen, and the star is a mark on the tab, never part of its name. */
+function tabOfSheet(sheet) {
+  return sheet.name.endsWith("*") ? sheet.name.slice(0, -1).trimEnd() : sheet.name;
+}
+
 function checkTabNames(workbook) {
   const expected = SLAB_TABS.map((contract) => contract.tab);
-  const found = workbook.sheets.map((sheet) => sheet.name);
+  const found = workbook.sheets.map(tabOfSheet);
   const missing = expected.filter((tab) => !found.includes(tab));
   const extra = found.filter((tab) => !expected.includes(tab));
   if (missing.length > 0) {
@@ -263,10 +269,11 @@ function checkTabNames(workbook) {
   if (twice) throw new SlabRefusal(`The slab has two tabs named \`${twice}\`.`);
 }
 
-/** Read a Fort Knight slab from the bytes of an .xlsx file. Resolves `{ ok: true, tabs, starred }`, where
+/** Read a Fort Knight slab from the bytes of an .xlsx file. Resolves `{ ok: true, tabs, starred, starredTabs }`, where
  *  `tabs` has one array of rows for each of the ten tabs, in the contract's order, each row keyed by the
  *  contract's headers plus the `rowNumber` it came from, and `starred` lists, for each tab that has any,
- *  the headers the fort starred; or `{ ok: false, reason }`, one sentence. */
+ *  the headers the fort starred, and `starredTabs` the tabs whose own names it starred; or
+ *  `{ ok: false, reason }`, one sentence. */
 export async function readSlab(bytes) {
   try {
     const workbook = await readWorkbook(bytes);
@@ -275,10 +282,13 @@ export async function readSlab(bytes) {
     const tabs = {};
     const contracts = {};
     const starred = {};
+    const starredTabs = [];
     for (const contract of SLAB_TABS) {
       contracts[contract.tab] = contract;
       const starredHeaders = [];
-      tabs[contract.tab] = readTab(contract, workbook.sheets.find((sheet) => sheet.name === contract.tab), starredHeaders);
+      const sheet = workbook.sheets.find((candidate) => tabOfSheet(candidate) === contract.tab);
+      if (sheet.name !== contract.tab) starredTabs.push(contract.tab);
+      tabs[contract.tab] = readTab(contract, sheet, starredHeaders);
       if (starredHeaders.length > 0) starred[contract.tab] = starredHeaders;
     }
 
@@ -290,7 +300,7 @@ export async function readSlab(bytes) {
     if (tabs.Work.length > MOST_BLOCKS_IN_A_DAY) {
       throw new SlabRefusal(`The \`Work\` tab has ${tabs.Work.length} blocks; a day has from 1 to ${MOST_BLOCKS_IN_A_DAY}.`);
     }
-    return { ok: true, tabs, starred };
+    return { ok: true, tabs, starred, starredTabs };
   } catch (error) {
     if (error instanceof SlabRefusal) return { ok: false, reason: error.message };
     throw error;

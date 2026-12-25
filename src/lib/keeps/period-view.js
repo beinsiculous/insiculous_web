@@ -1,45 +1,61 @@
-// A period card: the stretch of time a category is in, with a button to step to the one after it and a
-// link to all of them. A `Work` tab's periods are the blocks of a day; a tab kept by season has seasons.
+// A tab kept by period, drawn for the period it is now: today for a tab kept by day, the season for one
+// kept by season, the block of the day for `Work`. A button steps to the period after it and comes
+// round to the first again, and another shows every row of the tab.
 //
-// The button steps round the periods in place and comes back to the first. What it changes is a status
-// region, so a screen reader says the new period without the page moving.
+// What the buttons change is named in a status region, so a screen reader says the new period without
+// the page moving.
 import { element } from "./keep-view.js";
 
 /** `periods` is `[{ name, span, when }]`, the current one first: `span` is its stretch of time in
- *  words or null, and `when` says where it stands ("Now", "Next", "Later"). */
-export function drawPeriod({ category, periods, nextLabel, allLabel, allHref }) {
-  const card = element("div", "panel fortnight-period");
-  card.setAttribute("role", "group");
-  card.setAttribute("aria-label", category);
-  card.appendChild(element("p", "fortnight-period-category muted", category));
-
-  const shown = element("p", "fortnight-period-shown");
+ *  words or null, and `when` says where it stands ("Now", "Next", "Later"). `drawPeriodRows(period)`
+ *  and `drawAllRows()` each return the node to show. `subject` is the tab's name, which rides unseen in
+ *  each button's name: a page may hold two tabs with the same buttons. */
+export function drawPeriodTab({ subject, periods, nextLabel, allLabel, drawPeriodRows, drawAllRows }) {
+  const wrapper = element("div", "period-tab");
+  const shown = element("p", "period-shown");
   shown.setAttribute("role", "status");
+  const rows = element("div", "period-rows");
   let position = 0;
-  const show = () => {
-    const period = periods[position];
-    shown.replaceChildren(element("span", "fortnight-period-when muted", `${period.when}: `), element("strong", null, period.name));
-    if (period.span !== null) shown.append(" ", element("span", "fortnight-period-span", period.span));
-  };
-  show();
-  card.appendChild(shown);
+  let showingAll = false;
 
-  const actions = element("p", "button-row fortnight-period-actions");
+  const button = (label) => {
+    const node = element("button", null, label);
+    node.type = "button";
+    node.appendChild(element("span", "visually-hidden", ` of ${subject}`));
+    return node;
+  };
+  const all = button(allLabel);
+
+  const show = () => {
+    all.setAttribute("aria-pressed", String(showingAll));
+    if (showingAll) {
+      shown.replaceChildren(element("strong", null, allLabel));
+      rows.replaceChildren(drawAllRows());
+      return;
+    }
+    const period = periods[position];
+    shown.replaceChildren(element("span", "muted", `${period.when}: `), element("strong", null, period.name));
+    if (period.span !== null) shown.append(" ", element("span", "period-span", period.span));
+    rows.replaceChildren(drawPeriodRows(period));
+  };
+
+  const actions = element("p", "button-row period-actions");
   if (periods.length > 1) {
-    const next = element("button", null, nextLabel);
-    next.type = "button";
-    // The category rides in the name, unseen: three cards on one page each have a "Next season".
-    next.appendChild(element("span", "visually-hidden", ` for ${category}`));
+    const next = button(nextLabel);
     next.addEventListener("click", () => {
+      showingAll = false;
       position = (position + 1) % periods.length;
       show();
     });
     actions.appendChild(next);
   }
-  const all = element("a", "button", allLabel);
-  all.href = allHref;
-  all.appendChild(element("span", "visually-hidden", ` for ${category}`));
+  all.addEventListener("click", () => {
+    showingAll = !showingAll;
+    show();
+  });
   actions.appendChild(all);
-  card.appendChild(actions);
-  return card;
+
+  show();
+  wrapper.append(shown, actions, rows);
+  return wrapper;
 }
