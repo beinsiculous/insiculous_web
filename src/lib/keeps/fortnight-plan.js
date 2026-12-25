@@ -107,6 +107,8 @@ export function planFortnight(keep, now = new Date()) {
     seasonTabs: SLAB_TABS.filter((contract) => contract.headers.includes(SEASON_HEADER) && tabs[contract.tab] !== undefined && !isOffScreen(contract.tab)),
     blockTab: SLAB_TABS.find((contract) => contract.tab === BLOCK_TAB),
     stoneOfTab: (tab) => STONES.find((stone) => stone.tabs.includes(tab)),
+    /** Who the keep is for, as their `Friends&Family` row names them, or null. */
+    person: typeof keep.meta.person === "string" && keep.meta.person.trim() !== "" ? keep.meta.person : null,
     /** The date of one of the fourteen days, or null when the days have no dates. */
     dateOf: (dayKey) => (fortnight === null ? null : fortnight.dates[dayKey - 1]),
     /** Today's day key, or null: the days have no dates, or this is a transition week. */

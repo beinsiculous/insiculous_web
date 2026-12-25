@@ -3,11 +3,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { blockIndexAt, blocksMakeOneDay, dayKeyOn, fortnightAround, seasonSpans, seasonStartRule, seasonsOfTabs, spanOn, timeframeMinutes, yearOfSpans } from "../src/lib/keeps/fortnight-calendar.js";
+import { FORT_KNIGHT_GROUP_TYPES, fortKnightGroups, ownFortKnightRow } from "../src/lib/keeps/fort-knights.js";
 import { planFortnight } from "../src/lib/keeps/fortnight-plan.js";
 import { keepHolders, makeKeep } from "../src/lib/keeps/make-keep.js";
 import { startDateForRule } from "../src/lib/shared/fortknight-rules.js";
 import { readKeep } from "../src/lib/keeps/read-keep.js";
 import { chisel } from "../src/lib/slab/chisel.js";
+import { KEEP_TYPES } from "../src/lib/slab/contract.js";
 import { readSlab } from "../src/lib/slab/read-slab.js";
 import { buildSlabFile, inventedTabs, rowsOf } from "./slab_fixture.mjs";
 
@@ -324,4 +326,36 @@ test("a starred seasons tab whose words are not understood is quoted nowhere", a
   const { champion } = await keepsOf(tabs);
   const plan = planFortnight(champion, new Date(2026, 11, 24, 18, 30));
   assert.equal(plan.undatedReason, "The site cannot work out when a season starts from the words the slab gives for it, so the days have no dates.");
+});
+
+test("the people's tab shows the keep's own person, and every fort knight by the keep they receive", async () => {
+  const { champion, knight } = await keepsOf(inventedTabs());
+  const plan = planFortnight(champion, utc("2027-01-05"));
+  const people = plan.tabs["Friends&Family"];
+  assert.equal(plan.person, "Rowan Vale");
+  assert.equal(ownFortKnightRow(people, plan.person).Recipient, "Rowan Vale");
+  assert.equal(ownFortKnightRow(people, "Nobody Here"), null);
+  assert.equal(ownFortKnightRow(people, null), null);
+  assert.equal(ownFortKnightRow(people, " "), null);
+  assert.equal(ownFortKnightRow(people, "rowan  vale").Recipient, "Rowan Vale");
+  assert.equal(ownFortKnightRow([{ Recipient: 101, Keep: "Champion" }], "101").Recipient, 101);
+  assert.deepEqual([...FORT_KNIGHT_GROUP_TYPES].sort(), [...KEEP_TYPES].sort());
+  assert.deepEqual(fortKnightGroups([{ Recipient: "A", Keep: "champion" }, { Recipient: "B", Keep: "Squire" }]).map((group) => group.title), ["Champion fort knights", "No keep"]);
+  champion.meta.person = "";
+  assert.equal(planFortnight(champion, utc("2027-01-05")).person, null);
+
+  const groups = fortKnightGroups(people);
+  assert.deepEqual(groups.map((group) => [group.title, group.rows.map((row) => row.Recipient)]), [
+    ["Champion fort knights", ["Rowan Vale"]],
+    ["Guest fort knights", ["Cousin Reed"]],
+    ["Royal fort knights", ["Grandma Fern"]],
+    ["Fort knights", ["Juniper Vale", "Ash Vale"]],
+    ["No keep", ["Biscuit"]],
+  ]);
+  assert.equal(groups.reduce((count, group) => count + group.rows.length, 0), people.length);
+
+  const knightsPlan = planFortnight(knight, utc("2027-01-05"));
+  const knightsPeople = knightsPlan.tabs["Friends&Family"];
+  assert.deepEqual(knightsPeople, [ownFortKnightRow(knightsPeople, knightsPlan.person)]);
+  assert.deepEqual(fortKnightGroups(knightsPeople).map((group) => group.title), ["Fort knights"]);
 });

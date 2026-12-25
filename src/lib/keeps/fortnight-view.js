@@ -123,7 +123,7 @@ export function drawDayCard(plan, day, level, lists, { titleHref = null } = {}) 
   } else {
     const link = element("a", "fortnight-card-weekday", weekdayText);
     link.href = titleHref;
-    link.appendChild(element("span", "visually-hidden", ", in the 14 day view"));
+    link.appendChild(element("span", "visually-hidden", ", with all fourteen days"));
     title.appendChild(link);
   }
   if (date !== null) title.append(" ", element("span", "fortnight-card-date", SHORT_DATE.format(date)));

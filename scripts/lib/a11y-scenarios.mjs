@@ -308,6 +308,20 @@ export const OPENED_ELEMENT_ROUTES = [
     },
   },
   {
+    // The page opens on the keep's own person; everyone else is drawn only once this is pressed.
+    route: "/fortknight/folkknowledge/",
+    seed: PROFILE_WITH_KEEP_SEED,
+    label: "all fort knights",
+    shots: true,
+    waitFor: ".fort-knight-groups",
+    open: () => {
+      const button = [...document.querySelectorAll(".period-actions button")].find((entry) => entry.textContent.startsWith("All fort knights"));
+      if (!button) return "the All fort knights button was not found";
+      button.click();
+      return true;
+    },
+  },
+  {
     route: "/fortknight/fixknit/",
     seed: PROFILE_WITH_KEEP_SEED,
     label: "stones dropdown at the wide fold",

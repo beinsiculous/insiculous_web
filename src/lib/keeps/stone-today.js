@@ -1,10 +1,11 @@
 // A stone's tab as it stands today: the rows for today on a tab kept by day, the row of the season it is
-// on a tab kept by season, the row of the block the clock is in on `Work`. A tab with no time in it is
-// drawn whole. What "today" is comes worked out from fortnight-plan.js.
+// on a tab kept by season, the row of the block the clock is in on `Work`. `Friends&Family` shows the
+// row of the person whose keep it is. Any other tab with no time in it is drawn whole. What "today" is comes worked out from fortnight-plan.js.
 //
 // A tab kept by a stretch of time gets a wheel of those stretches, and names the other tabs kept by the
 // same ones.
 import { facePath, stonePath } from "../faces.js";
+import { fortKnightGroups, ownFortKnightRow } from "./fort-knights.js";
 import { SEASON_HEADER } from "./fortnight-calendar.js";
 import { dateInWords, drawTaskGroups, drawYearWheel, spanInWords } from "./fortnight-view.js";
 import { element, renderTabTable } from "./keep-view.js";
@@ -17,6 +18,19 @@ import { drawWheelPicture } from "./season-wheel.js";
 function standing(index, firstIsNow) {
   const afterNow = firstIsNow ? index : index + 1;
   return afterNow === 0 ? "Now" : afterNow === 1 ? "Next" : "Later";
+}
+
+const PEOPLE_TAB = "Friends&Family";
+
+/** Every row of the people's tab, under a heading for each type of keep. */
+function drawFortKnightGroups(plan, level, table) {
+  const wrapper = element("div", "fort-knight-groups");
+  fortKnightGroups(plan.tabs[PEOPLE_TAB]).forEach((group, index) => {
+    const heading = element(`h${level}`, null, group.title);
+    heading.id = `fortKnights-${index}`;
+    wrapper.append(heading, table(group.rows, { labelledBy: heading.id }));
+  });
+  return wrapper;
 }
 
 /** A wheel under its own heading. */
@@ -114,6 +128,25 @@ export function drawStoneTab(plan, tab, { headingId, level }) {
       const slices = blocks.map((block) => ({ name: block.name, size: block.lengthMinutes, span: block.timeframe === null ? null : String(block.timeframe) }));
       wrapper.appendChild(wheelSection("The day in blocks", level + 1, drawWheelPicture(slices, { whole: "day", part: "block" })));
     }
+    return wrapper;
+  }
+
+  if (tab === PEOPLE_TAB) {
+    const own = ownFortKnightRow(rows, plan.person);
+    // A Knight's keep holds no row but their own, so there is nobody else to offer.
+    if (own !== null && rows.length === 1) {
+      wrapper.appendChild(table([own], { stacked: true }));
+      return wrapper;
+    }
+    wrapper.appendChild(drawPeriodTab({
+      subject: tab,
+      periods: [{ when: "You", name: plan.person ?? "nobody this keep names", span: own?.Keep ? String(own.Keep) : null }],
+      allLabel: "All fort knights",
+      drawAllRows: () => drawFortKnightGroups(plan, level + 1, table),
+      drawPeriodRows: () => (own === null
+        ? element("p", "stone-note muted", "No row of this tab is for the person this keep is for.")
+        : table([own], { stacked: true })),
+    }));
     return wrapper;
   }
 

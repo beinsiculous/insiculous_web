@@ -29,7 +29,7 @@ const dayPath = (number) => facePath("fortknight", `days/${number}/`);
   <div id="fortnight"></div>
   <nav class="panel fortnight-day-nav" aria-label="Days of the fortnight">
     {day > 1 ? <a href={dayPath(day - 1)}>← Day {day - 1}</a> : <span></span>}
-    <a href={facePath("fortknight")}>14 day view</a>
+    <a href={facePath("fortknight")}>All fourteen days</a>
     {day < DAYS_IN_A_FORTNIGHT ? <a href={dayPath(day + 1)}>Day {day + 1} →</a> : <span></span>}
   </nav>
 </FaceLayout>

@@ -26,7 +26,6 @@ const { stone } = Astro.props;
 const categories = stone.tabs.map((tab) => SLAB_TABS.find((contract) => contract.tab === tab).category);
 const categoryList = categories.length === 1 ? categories[0] : `${categories.slice(0, -1).join(", ")} and ${categories.at(-1)}`;
 const keepPage = facePath("fortknight", "keep/");
-const overview = facePath("fortknight");
 ---
 <FaceLayout title={stone.name} face="fortknight">
   <section class="panel" id="stonePanel" data-stone={stone.key}>
@@ -37,9 +36,6 @@ const overview = facePath("fortknight");
       <a class="button" href={keepPage}>Upload a slab or load a keep</a>
     </div>
     <noscript><p class="muted">This page needs JavaScript to read your keep.</p></noscript>
-    <div class="button-row">
-      <a class="button" id="fortnightLink" href={overview}>14 day view</a>
-    </div>
   </section>
   <div id="stoneBody"></div>
 </FaceLayout>
@@ -47,6 +43,7 @@ const overview = facePath("fortknight");
 <script>
   import { planFortnight } from "../../lib/keeps/fortnight-plan.js";
   import { drawDayCard } from "../../lib/keeps/fortnight-view.js";
+  import { facePath } from "../../lib/faces.js";
   import { describeKeep, element } from "../../lib/keeps/keep-view.js";
   import { readActiveKeep } from "../../lib/keeps/profile-keeps.js";
   import { drawStoneTab } from "../../lib/keeps/stone-today.js";
@@ -85,7 +82,7 @@ const overview = facePath("fortknight");
       const lists = TABS_A_DAY_LISTS
         .filter((tab) => cut.tabs[tab] !== undefined && !plan.isOffScreen(tab))
         .map((tab) => ({ tab, id: headingId(tab), rows: plan.rowsOn(tab, plan.todayKey) }));
-      body.appendChild(drawDayCard(plan, today, 2, lists, { titleHref: document.getElementById("fortnightLink").href }));
+      body.appendChild(drawDayCard(plan, today, 2, lists, { titleHref: facePath("fortknight") }));
     }
     for (const tab of tabs) {
       const rows = cut.tabs[tab];

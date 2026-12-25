@@ -9,7 +9,6 @@ import { facePath } from "../../lib/faces.js";
 import { withBase } from "../../lib/paths.js";
 
 const keep = facePath("fortknight", "keep/");
-const overview = facePath("fortknight");
 const profileAchievements = `${withBase("profile/")}#achievements`;
 ---
 <FaceLayout title="Achievements" face="fortknight">
@@ -24,9 +23,6 @@ const profileAchievements = `${withBase("profile/")}#achievements`;
     <p class="muted" id="achievementsStatus" role="status">
       Nothing yet — saving a keep on <a href={keep}>Slabs to keep</a> earns Moved In.
     </p>
-    <div class="button-row">
-      <a class="button" href={overview}>14 day view</a>
-    </div>
   </section>
 </FaceLayout>
 
