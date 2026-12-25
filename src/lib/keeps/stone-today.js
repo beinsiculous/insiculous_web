@@ -10,7 +10,7 @@ import { SEASON_HEADER } from "./fortnight-calendar.js";
 import { dateInWords, drawTaskGroups, drawYearWheel, spanInWords } from "./fortnight-view.js";
 import { element, renderTabTable } from "./keep-view.js";
 import { drawPeriodTab } from "./period-view.js";
-import { requiredHeadersOfTab } from "./read-keep.js";
+import { headersTheSiteReadsOfTab } from "./read-keep.js";
 import { drawWheelPicture } from "./season-wheel.js";
 
 /** Where a period stands among periods listed from now on. `firstIsNow` is false when the first of
@@ -45,7 +45,7 @@ function wheelSection(title, level, picture) {
  *  has already said why the days have no dates. */
 export function drawStoneTab(plan, tab, { headingId, level, undatedIsSaid = false }) {
   const rows = plan.tabs[tab];
-  const headers = requiredHeadersOfTab(tab);
+  const headers = headersTheSiteReadsOfTab(tab);
   const table = (shownRows, options = {}) =>
     renderTabTable(shownRows, { labelledBy: headingId, headers: plan.headers[tab], starred: plan.starred[tab], ...options })
     ?? element("p", "stone-note", "Every column of this tab is marked with ! in the slab, so none of it is shown here.");

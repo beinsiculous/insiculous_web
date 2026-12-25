@@ -51,7 +51,8 @@ What a slab is, and the rulings behind these formats, are in the working set's
   as the slab has it (`Friends&Family`, with no spaces).
 - A row is an object keyed by the tab's headers as its fort's slab has them, without a mark. The
   headers the slab contract requires of the tab are always among them (`required` in
-  `src/lib/slab/contract.js`); the rest are the fort's own, so no two forts' rows need have the
+  `src/lib/slab/contract.js`, which for `Operations` is `Day Key` and `Weekday` and for
+  `Spirituality&Development` is nothing); the rest are the fort's own, so no two forts' rows need have the
   same keys. Every header of the tab is present in every row, and nothing else is.
 - `headers`, beside `meta` and `tabs`, lists each tab's headers in the slab's order, an empty
   tab's too: `"headers": { "Work": ["Block", "Timeframe"] }`. That list is the order of a tab's

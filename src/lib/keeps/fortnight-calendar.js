@@ -112,11 +112,19 @@ function defaultSeasons(startWeekday) {
 /** A keep's seasons, from the tabs it carries: `{ dated: true, seasons: [{ name, rule }] }`, or
  *  `{ dated: false, reason }` with a sentence for the page when the dates cannot be worked out.
  *  `starredHeaders` lists the headers of the seasons tab the fort starred, and `tabIsStarred` says the
- *  fort starred the tab itself: the reason then quotes nothing of it. */
-export function seasonsOfTabs(tabs, startWeekday, starredHeaders = [], tabIsStarred = false) {
+ *  fort starred the tab itself: the reason then quotes nothing of it. `listedHeaders` is the tab's
+ *  headers as the keep lists them, which is how an empty tab says what its columns are. */
+export function seasonsOfTabs(tabs, startWeekday, starredHeaders = [], tabIsStarred = false, listedHeaders = []) {
   const rows = tabs[SEASONS_TAB];
   const isStarred = (header) => starredHeaders.includes(header);
   if (rows === undefined) return { dated: false, reason: "This keep does not carry the fort’s seasons, so its days have no dates." };
+  // Neither column is required of a slab. A fort that keeps its seasons without them has no dates,
+  // whether or not it has filled a row in yet: only a tab with no columns at all gets the months.
+  const hasColumns = rows.length > 0 || listedHeaders.length > 0;
+  const missing = [SEASON_HEADER, SEASON_START_HEADER].filter((header) => !listedHeaders.includes(header) && rows.every((row) => !Object.hasOwn(row, header)));
+  if (hasColumns && missing.length > 0) {
+    return { dated: false, reason: `The slab’s ${SEASONS_TAB} tab has no ${missing.map((header) => `“${header}”`).join(" or ")} column, so the days have no dates.` };
+  }
   if (rows.length === 0) return { dated: true, seasons: defaultSeasons(startWeekday) };
   const seasons = [];
   for (const row of rows) {

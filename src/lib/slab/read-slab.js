@@ -105,9 +105,12 @@ function readHeaders(contract, headerRow, starredHeaders) {
     }
     columnOf.set(name, column);
   }
-  for (const header of contract.required) {
+  for (const header of [...contract.required, ...contract.readWhenPresent]) {
     if (columnOf.has(header)) continue;
+    // A header that is the site's but for its letter case or spacing would be read as a column of the
+    // fort's own, and the page would quietly do without what it says.
     const almost = cellOfName.get(normalizeName(header));
+    if (almost === undefined && !contract.required.includes(header)) continue;
     throw new SlabRefusal(
       almost !== undefined
         ? `Cell ${almost} of the \`${tab}\` tab must say \`${header}\` exactly: the site reads that column by its header.`
@@ -285,8 +288,10 @@ function checkRooms(tabs) {
     cleaningRooms.add(normalizeName(row.Room));
   }
   for (const row of tabs.Operations) {
-    if (row[INSPECTION] === null) continue;
-    const room = String(row[INSPECTION]);
+    // A fort whose days have no inspection column inspects nothing.
+    const inspected = row[INSPECTION] ?? null;
+    if (inspected === null) continue;
+    const room = String(inspected);
     noteRoom("Operations", row, room);
     if (tabs.Cleaning.length > 0 && !cleaningRooms.has(normalizeName(room))) {
       throw new SlabRefusal(

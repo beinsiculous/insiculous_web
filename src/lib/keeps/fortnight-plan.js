@@ -7,7 +7,7 @@ import { DEFAULT_START_WEEKDAY, EMOJI_HEADER, SLAB_TABS, STONES } from "../slab/
 import { emojiOfCell } from "./emoji.js";
 import { SEASONS_TAB, SEASON_HEADER, blockIndexAt, blockLengthMinutes, blocksMakeOneDay, fortnightAround, seasonSpans, seasonsOfTabs, timeframeMinutes, yearOfSpans } from "./fortnight-calendar.js";
 import { shownValue, writtenValue } from "./shown-value.js";
-import { cellOf, headersOfKeep, starredOfKeep, starredTabsOfKeep, tabsOfKeep } from "./read-keep.js";
+import { cellOf, headersOfKeep, headersOfRows, starredOfKeep, starredTabsOfKeep, tabsOfKeep } from "./read-keep.js";
 
 /** The tabs whose rows are periods of time, and what each calls one: a `Work` row is a block of the
  *  day, and a row of a tab with a `Season` column belongs to that season. */
@@ -21,6 +21,7 @@ function sameName(first, second) {
 export function planFortnight(keep, now = new Date()) {
   const tabs = tabsOfKeep(keep);
   const starred = starredOfKeep(keep);
+  const headers = headersOfKeep(keep);
   const starredTabs = starredTabsOfKeep(keep);
   /** Whether the fort keeps the whole of a tab off the screen. The site still reads it. */
   const isOffScreen = (tab) => starredTabs.includes(tab);
@@ -34,7 +35,7 @@ export function planFortnight(keep, now = new Date()) {
   // handed, and that cell may hold anything.
   const startWeekday = keep.stones.find((stone) => stone.meta.stone === "fix-knit")?.fortnight?.startWeekday ?? DEFAULT_START_WEEKDAY;
   const today = parseIsoDate(localTodayIsoDate(now));
-  const seasons = seasonsOfTabs(tabs, startWeekday, starred[SEASONS_TAB] ?? [], isOffScreen(SEASONS_TAB));
+  const seasons = seasonsOfTabs(tabs, startWeekday, starred[SEASONS_TAB] ?? [], isOffScreen(SEASONS_TAB), headers[SEASONS_TAB] ?? []);
   const spans = seasons.dated ? seasonSpans(seasons.seasons, today) : [];
   const fortnight = seasons.dated ? fortnightAround(spans, today) : null;
   const undatedReason = seasons.dated ? (fortnight === null ? "No season of the slab covers today, so the days have no dates." : null) : seasons.reason;
@@ -104,10 +105,11 @@ export function planFortnight(keep, now = new Date()) {
   }
 
   return {
-    tabs, starred, headers: headersOfKeep(keep), isOffScreen, shown, days, today, spans, fortnight, undatedReason, rowsOn, seasonPeriods, seasonsOfTheYear, seasonNameForThePage, blocksFromNow,
+    tabs, starred, headers, isOffScreen, shown, days, today, spans, fortnight, undatedReason, rowsOn, seasonPeriods, seasonsOfTheYear, seasonNameForThePage, blocksFromNow,
     /** The emoji a row's fort gave it, as a screen may show it, or null. */
     emojiOf: (tab, row) => (row === undefined ? null : emojiOfCell(shown(tab, row, EMOJI_HEADER))),
-    seasonTabs: SLAB_TABS.filter((contract) => contract.required.includes(SEASON_HEADER) && tabs[contract.tab] !== undefined && !isOffScreen(contract.tab)),
+    /** The tabs this keep carries that are kept by season: the ones with a `Season` column of their own. */
+    seasonTabs: SLAB_TABS.filter((contract) => tabs[contract.tab] !== undefined && !isOffScreen(contract.tab) && headersOfRows(tabs[contract.tab], headers[contract.tab]).includes(SEASON_HEADER)),
     blockTab: SLAB_TABS.find((contract) => contract.tab === BLOCK_TAB),
     stoneOfTab: (tab) => STONES.find((stone) => stone.tabs.includes(tab)),
     /** Who the keep is for, as their `Friends&Family` row names them, or null. */

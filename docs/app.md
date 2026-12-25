@@ -81,7 +81,7 @@ it on 2026-12-25), and `fixknitt` → `fixknit/` (Fix Knitt was respelled Fix Kn
 
 | step | module | what it does |
 |---|---|---|
-| the contract | `src/lib/slab/contract.js` | the ten tabs and the headers each must have (the columns the site reads; every other column is the fort's own), the eight stones and the tabs each is cut from. Its twin is the `slab-contract` block of the working set's `docs/fort-knight.md`, held by the working set's `scripts/check-slab-contract.sh` |
+| the contract | `src/lib/slab/contract.js` | the ten tabs, the headers each must have and the ones the site reads when a tab has them (every other column is the fort's own), the eight stones and the tabs each is cut from. Its twin is the `slab-contract` block of the working set's `docs/fort-knight.md`, held by the working set's `scripts/check-slab-contract.sh` |
 | the file | `src/lib/slab/zip.js`, `xml.js`, `xlsx.js` | read an `.xlsx` in the browser with no dependency; a time arrives as `"HH:MM"` and a date as `"YYYY-MM-DD"` |
 | the reader | `src/lib/slab/read-slab.js` | checks the workbook against the contract and returns the ten tabs as plain rows, or one plain sentence naming the tab and the cell. It refuses and never repairs |
 | the chisel | `src/lib/slab/chisel.js` | cuts the tabs into the eight stones |

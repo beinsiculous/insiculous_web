@@ -273,6 +273,19 @@ test('a tab\'s headers are listed in the slab\'s order, which a row\'s keys cann
   assert.deepEqual(Object.keys(result.headers), SLAB_TABS.map((contract) => contract.tab));
 });
 
+test('a column the site reads only when it is there may be left out, but not misspelled', async () => {
+  const tabs = inventedTabs();
+  for (const row of rowsOf(tabs, 'Operations')) row.length = 2;
+  for (const row of rowsOf(tabs, 'Spirituality&Development')) row.splice(0, 2);
+  const result = await read(tabs);
+  assert.equal(result.ok, true, result.reason);
+  assert.deepEqual(result.headers.Operations, ['Day Key', 'Weekday']);
+  assert.deepEqual(result.headers['Spirituality&Development'], INVENTED_HEADERS['Spirituality&Development'].slice(2));
+
+  assert.equal(await refusalAfter((changed) => { rowsOf(changed, 'Operations')[0][3] = 'day type'; }), 'Cell D1 of the `Operations` tab must say `Day Type` exactly: the site reads that column by its header.');
+  assert.equal(await refusalAfter((changed) => { rowsOf(changed, 'Work')[0].push('emoji'); }), 'Cell C1 of the `Work` tab must say `Emoji` exactly: the site reads that column by its header.');
+});
+
 test('a refusal names the cell where a moved column now is', async () => {
   const reason = await refusalAfter((tabs) => {
     for (const row of rowsOf(tabs, 'Tasks')) row.reverse();

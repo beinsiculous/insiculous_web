@@ -74,7 +74,7 @@ test('an empty Operations tab becomes fourteen unmarked days from Sunday, and sa
   // With no header row either, the default days carry the required columns.
   rowsOf(tabs, 'Operations').length = 0;
   const bare = (await stonesOf(tabs)).stones.find((stone) => stone.meta.stone === 'fix-knit');
-  assert.deepEqual(bare.headers.Operations, ['Day Key', 'Weekday', 'MEAL/TASK', 'Day Type', '7:30 AM Inspection']);
+  assert.deepEqual(bare.headers.Operations, ['Day Key', 'Weekday']);
   assert.deepEqual(Object.keys(bare.tabs.Operations[0]), bare.headers.Operations);
 });
 

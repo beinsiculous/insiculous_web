@@ -207,6 +207,35 @@ test("a wheel takes its emojis from the Emoji column, when every slice has one o
   assert.deepEqual(plain.seasonsOfTheYear().map((season) => plain.emojiOf(SEASONS_TAB, season.rows[0])), [null, null]);
 });
 
+test("a slab with no season columns and no day marks still makes a keep, with days that have no dates", async () => {
+  const tabs = inventedTabs();
+  for (const row of rowsOf(tabs, "Operations")) row.length = 2;
+  for (const row of rowsOf(tabs, SEASONS_TAB)) row.splice(1, 1);
+  const { champion } = await keepsOf(tabs);
+  assert.equal(readKeep(JSON.parse(JSON.stringify(champion))).ok, true);
+  const plan = planFortnight(champion, new Date(2026, 11, 24, 18, 30));
+  assert.equal(plan.undatedReason, "The slab’s Spirituality&Development tab has no “Season Start On The Sunday...” column, so the days have no dates.");
+  assert.equal(plan.todayKey, null);
+  assert.equal(plan.days.length, 14);
+  assert.equal(plan.shown("Operations", plan.days[0], "7:30 AM Inspection"), null);
+  assert.equal(plan.shown("Operations", plan.days[0], "Day Type"), null);
+  assert.deepEqual(plan.seasonsOfTheYear(), []);
+  assert.deepEqual(plan.seasonTabs.map((contract) => contract.tab), ["Meals", SEASONS_TAB]);
+
+  // The same holds before the fort has filled a row in: the months stand in only for a tab with no
+  // columns at all.
+  const headersOnly = inventedTabs();
+  rowsOf(headersOnly, SEASONS_TAB).splice(0, Infinity, ["Topic", "Notes"]);
+  const waiting = planFortnight((await keepsOf(headersOnly)).champion, new Date(2026, 11, 24, 18, 30));
+  assert.match(waiting.undatedReason, /has no “Season” or “Season Start On The Sunday...” column/);
+  assert.deepEqual(waiting.seasonTabs.map((contract) => contract.tab), ["Meals"]);
+  const blank = inventedTabs();
+  rowsOf(blank, SEASONS_TAB).length = 0;
+  const months = planFortnight((await keepsOf(blank)).champion, new Date(2026, 11, 24, 18, 30));
+  assert.equal(months.undatedReason, null);
+  assert.equal(months.seasonsOfTheYear().length, 12);
+});
+
 test("a Knight's keep carries no seasons, so its days have no dates and the page is told why", async () => {
   const { knight } = await keepsOf(inventedTabs());
   const plan = planFortnight(knight, new Date(2026, 11, 24, 18, 30));

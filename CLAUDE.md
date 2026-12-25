@@ -187,10 +187,13 @@ fourteen day pages (`/fortknight/days/1/` to `/fortknight/days/14/`), the seven 
 `/forkknife/*` routes are removed.
 
 **The slab** is the fort's one spreadsheet: ten tabs, one per category. Only the columns the site
-reads are fixed (`required` in `src/lib/slab/contract.js`): each must be on its tab under its exact
-header, in any column. Every other column is the fort's own, to add, rename, move or remove, and
-is displayed under whatever header it has, so no page may read a column that is not required. The
-one exception is `Emoji` (`EMOJI_HEADER`), read when a tab has it: on `Spirituality&Development`
+cannot work without are fixed (`required` in `src/lib/slab/contract.js`): each must be on its tab
+under its exact header, in any column. `readWhenPresent` lists the columns the site also reads when
+a tab has them and does without when it has not: the day marks and the inspection on `Operations`,
+and the two season columns of `Spirituality&Development`, without which the days have no dates. Every other column is the fort's own, to add, rename, move or remove, and
+is displayed under whatever header it has, so no page may read a column that is in neither list, and a page
+that reads one from `readWhenPresent` must draw sensibly without it. `Emoji` (`EMOJI_HEADER`) is
+one of those: on `Spirituality&Development`
 and `Work` it gives the wheel's slices their emojis in place of numbers, when every slice has one
 of its own (`src/lib/keeps/emoji.js`). `read-slab.js` reads the `.xlsx` bytes in the browser with no
 dependency and either returns the ten tabs as plain rows or refuses with one plain sentence naming

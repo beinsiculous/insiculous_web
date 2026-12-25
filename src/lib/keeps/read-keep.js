@@ -169,7 +169,8 @@ export function cellOf(row, header) {
   return Object.hasOwn(row, header) ? row[header] : null;
 }
 
-/** The headers of a tab the site reads, which every fort's tab has. */
-export function requiredHeadersOfTab(tab) {
-  return SLAB_TABS.find((contract) => contract.tab === tab).required;
+/** The headers of a tab the site reads: the ones every fort's tab has, and the ones it may have. */
+export function headersTheSiteReadsOfTab(tab) {
+  const contract = SLAB_TABS.find((candidate) => candidate.tab === tab);
+  return [...contract.required, ...contract.readWhenPresent];
 }

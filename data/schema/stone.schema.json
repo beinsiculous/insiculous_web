@@ -84,14 +84,11 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["Day Key", "Weekday", "MEAL/TASK", "Day Type", "7:30 AM Inspection"],
+            "required": ["Day Key", "Weekday"],
             "additionalProperties": { "type": ["string", "number", "boolean", "null"] },
             "properties": {
               "Day Key": { "type": ["string", "number", "boolean", "null"] },
-              "Weekday": { "type": ["string", "number", "boolean", "null"] },
-              "MEAL/TASK": { "type": ["string", "number", "boolean", "null"] },
-              "Day Type": { "type": ["string", "number", "boolean", "null"] },
-              "7:30 AM Inspection": { "type": ["string", "number", "boolean", "null"] }
+              "Weekday": { "type": ["string", "number", "boolean", "null"] }
             }
           }
         },
@@ -99,12 +96,9 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["Season", "Season Start On The Sunday..."],
+            "required": [],
             "additionalProperties": { "type": ["string", "number", "boolean", "null"] },
-            "properties": {
-              "Season": { "type": ["string", "number", "boolean", "null"] },
-              "Season Start On The Sunday...": { "type": ["string", "number", "boolean", "null"] }
-            }
+            "properties": {}
           }
         },
         "Work": {
