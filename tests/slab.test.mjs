@@ -228,8 +228,8 @@ test('a starred header is the same header, and the slab says which columns are s
 
 test('a star may sit anywhere in a header, and any tab may have one', async () => {
   const tabs = inventedTabs();
-  rowsOf(tabs, 'Events')[0][9] = '* Link';
-  rowsOf(tabs, 'Health')[0][0] = `${rowsOf(tabs, 'Health')[0][0]} *`;
+  rowsOf(tabs, 'Events')[0][9] = '! Link';
+  rowsOf(tabs, 'Health')[0][0] = `${rowsOf(tabs, 'Health')[0][0]} !`;
   const result = await read(tabs);
   assert.equal(result.ok, true, result.reason);
   assert.deepEqual(Object.keys(result.starred).sort(), ['Events', 'Health']);
@@ -238,19 +238,19 @@ test('a star may sit anywhere in a header, and any tab may have one', async () =
 
 test('a star does not excuse a header that is otherwise wrong', async () => {
   const tabs = inventedTabs();
-  rowsOf(tabs, 'Friends&Family')[0][4] = 'Shirts*';
+  rowsOf(tabs, 'Friends&Family')[0][4] = 'Shirts!';
   const result = await read(tabs);
   assert.equal(result.ok, false);
-  assert.match(result.reason, /must be the header `Shirt`, and it says `Shirts\*`/);
+  assert.match(result.reason, /must be the header `Shirt`, and it says `Shirts!`/);
 });
 
 test('a column the site reads cannot be starred', async () => {
   for (const [tab, column, header] of [['Operations', 1, 'Weekday'], ['Friends&Family', 0, 'Recipient'], ['Tasks', 1, 'Category'], ['Cleaning', 2, 'Room']]) {
     const tabs = inventedTabs();
-    rowsOf(tabs, tab)[0][column] = `${header}*`;
+    rowsOf(tabs, tab)[0][column] = `${header}!`;
     const result = await read(tabs);
     assert.equal(result.ok, false, header);
-    assert.match(result.reason, new RegExp(`of the \`${tab}\` tab stars the \`${header}\` column, which cannot be starred`));
+    assert.match(result.reason, new RegExp(`of the \`${tab}\` tab marks the \`${header}\` column with \`!\`, which cannot be kept off the screen`));
   }
 });
 
@@ -258,8 +258,30 @@ test('a starred first header alone on a tab is a damaged header row, not a categ
   const tabs = inventedTabs();
   const health = rowsOf(tabs, 'Health');
   health.length = 1;
-  health[0] = [`${health[0][0]}*`];
+  health[0] = [`${health[0][0]}!`];
   const result = await read(tabs);
   assert.equal(result.ok, false);
   assert.match(result.reason, /Cell B1 of the `Health` tab must be the header/);
+});
+
+test('a header or a tab marked with the asterisk the site read before is refused, and told the mark', async () => {
+  const tabs = inventedTabs();
+  rowsOf(tabs, 'Friends&Family')[0][4] = 'Shirt*';
+  const result = await read(tabs);
+  assert.equal(result.ok, false);
+  assert.match(result.reason, /it says `Shirt\*`\. The mark that keeps a column off the screen is now `!`: write `Shirt!`\./);
+
+  const protectedHeader = inventedTabs();
+  rowsOf(protectedHeader, 'Operations')[0][1] = 'Weekday*';
+  assert.match((await read(protectedHeader)).reason, /Remove the `\*`: the site reads that column/);
+
+  const formerTab = inventedTabs();
+  formerTab.find((entry) => entry.tab === 'Shopping').tab = 'Shopping*';
+  assert.match((await read(formerTab)).reason, /a tab named `Shopping\*`\. The mark that keeps a tab off the screen is now `!`: name it `Shopping!`\./);
+
+  const marked = inventedTabs();
+  marked.find((entry) => entry.tab === 'Shopping').tab = 'Shopping!';
+  const read2 = await read(marked);
+  assert.equal(read2.ok, true, read2.reason);
+  assert.deepEqual(read2.starredTabs, ['Shopping']);
 });

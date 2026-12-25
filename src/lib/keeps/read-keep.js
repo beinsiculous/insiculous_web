@@ -90,9 +90,9 @@ export function readKeep(parsed) {
     return refuse("That is a keep from before Fort Knight was rebuilt, which this site no longer reads; upload your slab to make a new one.");
   }
   if (format !== KEEP_FORMAT || !Number.isInteger(version) || version < 1) return refuse(NOT_A_KEEP);
-  // A keep from before a slab could star its columns says nothing about which to keep off the screen.
-  // Drawing it would show every column, so it is refused and the slab asked for again.
-  if (version < OLDEST_KEEP_VERSION_READ) return refuse("That keep was made before a slab could star the columns it keeps off the screen; upload your slab to make a new one.");
+  // An older keep either lists nothing to keep off the screen or marks its cells with the asterisk, so
+  // drawing it would show what its fort hid. It is refused and the slab asked for again.
+  if (version < OLDEST_KEEP_VERSION_READ) return refuse("That keep was made before the mark that keeps a tab or a column off the screen became an exclamation point; upload your slab to make a new one.");
   if (version > KEEP_VERSION) return refuse("That keep was made by a newer version of this site than the one open here; reload the page and try again.");
   if (!KEEP_TYPES.includes(type) || !(person === null || typeof person === "string")) return refuse(NOT_A_KEEP);
   if (!KEEP_TYPES_MADE.includes(type)) return refuse(`That is a ${type}'s keep, which this site does not show yet.`);

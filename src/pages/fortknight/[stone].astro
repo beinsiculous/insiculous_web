@@ -7,9 +7,9 @@
 //
 // The page says which of four things is true rather than drawing nothing: no keep is saved; the keep
 // saved here does not carry this stone (a Knight's keep carries four of the eight); a tab is empty;
-// or here are its rows. A column whose header the fort starred in its slab is not drawn, except for a
-// cell the fort ended with a star; the page says how many columns it is leaving out. A tab whose name
-// the fort starred is not drawn at all.
+// or here are its rows. A column whose header the fort marked in its slab is not drawn, except for a
+// cell the fort ended with the mark; the page says how many columns it is leaving out. A tab whose name
+// the fort marked is not drawn at all.
 //
 // A tab is drawn as it stands today (src/lib/keeps/stone-today.js): today's rows, the season's row,
 // the block of the day's row, each with a button for the rest. The Fort Knight stone, the agenda
@@ -94,7 +94,7 @@ const keepPage = facePath("fortknight", "keep/");
       heading.tabIndex = -1;
       section.appendChild(heading);
       if (plan.isOffScreen(tab)) {
-        section.appendChild(element("p", "stone-note muted", `The ${tab} tab is starred in the slab, so none of it is shown here.`));
+        section.appendChild(element("p", "stone-note muted", `The ${tab} tab is marked with ! in the slab, so none of it is shown here.`));
         body.appendChild(section);
         continue;
       }
@@ -103,7 +103,7 @@ const keepPage = facePath("fortknight", "keep/");
       }
       const starredCount = (plan.starred[tab] ?? []).length;
       if (starredCount > 0) {
-        section.appendChild(element("p", "stone-note muted", `${starredCount === 1 ? "One column of this tab is" : `${starredCount} columns of this tab are`} starred in the slab and not shown here, except a cell that ends in a star.`));
+        section.appendChild(element("p", "stone-note muted", `${starredCount === 1 ? "One column of this tab is" : `${starredCount} columns of this tab are`} marked with ! in the slab and not shown here, except a cell that ends in one.`));
       }
       if (rows.length === 0) section.appendChild(element("p", "stone-note", emptyTabNote(keep, tab)));
       else section.appendChild(drawStoneTab(plan, tab, { headingId: heading.id, level: 2 }));

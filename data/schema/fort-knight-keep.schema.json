@@ -10,7 +10,7 @@
       "additionalProperties": false,
       "properties": {
         "format": { "const": "fort-knight-keep" },
-        "version": { "type": "integer", "const": 3 },
+        "version": { "type": "integer", "const": 4 },
         "type": { "enum": ["Champion", "Knight"] },
         "person": { "type": ["string", "null"] }
       }

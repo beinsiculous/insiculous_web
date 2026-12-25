@@ -62,6 +62,15 @@ export const STONES = Object.freeze([
   { key: "fret-knot", name: "Fret Knot", tabs: ["Work"] },
 ]);
 
+/** The mark a fort ends a tab's name, a header or a cell with to say what a screen shows: a marked tab
+ *  or column stays off the screen, and a marked cell of a marked column is shown after all. The code and
+ *  the stone format call a marked thing starred, because the mark was an asterisk first. It could not
+ *  stay one: a spreadsheet file allows no asterisk in a tab's name, so Google Sheets drops it on export
+ *  and the tab arrives unmarked. */
+export const OFF_SCREEN_MARK = "!";
+/** The mark before this one, named only to tell a fort that still writes it what to write instead. */
+export const FORMER_OFF_SCREEN_MARK = "*";
+
 /** Headers a fort cannot star. The site reads these columns to lay out the fortnight, to match a room to
  *  its inspection, to know who a row is for and to make each person's keep, so a cell of one is never
  *  only for display, and a star at its end would change what it says. */

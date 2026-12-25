@@ -47,7 +47,7 @@ export function drawStoneTab(plan, tab, { headingId, level }) {
   const headers = headersOfTab(tab);
   const table = (shownRows, options = {}) =>
     renderTabTable(tab, shownRows, { labelledBy: headingId, starred: plan.starred[tab], ...options })
-    ?? element("p", "stone-note", "Every column of this tab is starred, so none of it is shown here.");
+    ?? element("p", "stone-note", "Every column of this tab is marked with ! in the slab, so none of it is shown here.");
   const whole = () => table(rows);
   const wrapper = element("div", "stone-today");
 
@@ -80,7 +80,7 @@ export function drawStoneTab(plan, tab, { headingId, level }) {
     if (seasons.length === 0) {
       const seasonIsStarred = (plan.starred[tab] ?? []).includes(SEASON_HEADER);
       const reason = plan.undatedReason
-        ?? (seasonIsStarred ? "This tab’s Season column is starred, so its rows are not shown by season." : "No row of this tab is for a season of the slab, so every row is shown.");
+        ?? (seasonIsStarred ? "This tab’s Season column is marked with ! in the slab, so its rows are not shown by season." : "No row of this tab is for a season of the slab, so every row is shown.");
       wrapper.append(element("p", "stone-note muted", reason), whole());
       return wrapper;
     }

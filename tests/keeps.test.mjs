@@ -80,7 +80,7 @@ test('a fort that names nobody is given a Champion\'s keep with no name on it', 
   for (const tab of ['Friends&Family', 'Events', 'Tasks']) rowsOf(tabs, tab).length = 1;
   const stones = await stonesOf(tabs);
   assert.deepEqual(keepHolders(stones), [{ person: null, type: 'Champion', made: true }]);
-  assert.deepEqual(makeKeep(stones, keepHolders(stones)[0]).meta, { format: 'fort-knight-keep', version: 3, type: 'Champion', person: null });
+  assert.deepEqual(makeKeep(stones, keepHolders(stones)[0]).meta, { format: 'fort-knight-keep', version: 4, type: 'Champion', person: null });
 });
 
 test('a keep of a type not made yet is refused, not guessed at', async () => {
@@ -93,7 +93,7 @@ test('a keep of a type not made yet is refused, not guessed at', async () => {
 test('the Champion\'s keep is every stone whole', async () => {
   const stones = await stonesOf();
   const keep = makeKeep(stones, keepHolders(stones)[0]);
-  assert.deepEqual(keep.meta, { format: 'fort-knight-keep', version: 3, type: 'Champion', person: 'Rowan Vale' });
+  assert.deepEqual(keep.meta, { format: 'fort-knight-keep', version: 4, type: 'Champion', person: 'Rowan Vale' });
   assert.deepEqual(keep.stones, stones);
 });
 
@@ -178,8 +178,9 @@ test('a file that is not a keep is refused in one sentence, and nothing throws',
     [withFixKnit({ tabs: { Operations: [{ 'Day Key': 1, Weekday: { nested: true } }] } }), notAKeep],
     [withMeta({ format: 'keep' }), /before Fort Knight was rebuilt/],
     [withMeta({ format: 'myfort' }), /before Fort Knight was rebuilt/],
-    [withMeta({ version: 4 }), /newer version of this site/],
-    [withMeta({ version: 1 }), /made before a slab could star the columns/],
+    [withMeta({ version: 5 }), /newer version of this site/],
+    [withMeta({ version: 1 }), /became an exclamation point/],
+    [withMeta({ version: 3 }), /became an exclamation point/],
     [withMeta({ type: 'Royal' }), /Royal's keep, which this site does not show yet/],
   ]) {
     const result = readKeep(refused);
@@ -357,7 +358,7 @@ test('stored wreckage is forgotten, and a keep this page cannot draw is kept', a
   forgetKeep('stuck');
   delete localStorage.removeItem;
 
-  const newer = JSON.stringify({ ...(await keepFor('Rowan Vale')), meta: { format: 'fort-knight-keep', version: 4, type: 'Champion', person: null } });
+  const newer = JSON.stringify({ ...(await keepFor('Rowan Vale')), meta: { format: 'fort-knight-keep', version: 5, type: 'Champion', person: null } });
   localStorage.items.set(keepKey('ahead'), newer);
   const kept = readStoredKeep('ahead');
   assert.equal(kept.status, 'kept');
@@ -374,7 +375,7 @@ test('the keep the site read before the rebuild is never read as one of these', 
 
 test('the stars travel in a keep with the tab they mark, and are read back', async () => {
   const tabs = inventedTabsWithStars();
-  rowsOf(tabs, 'Meals')[0][0] = `${rowsOf(tabs, 'Meals')[0][0]}*`;
+  rowsOf(tabs, 'Meals')[0][0] = `${rowsOf(tabs, 'Meals')[0][0]}!`;
   const champions = await keepFor('Rowan Vale', tabs);
   const knights = await keepFor('Juniper Vale', tabs);
   assert.deepEqual(Object.keys(starredOfKeep(champions)).sort(), ['Friends&Family', 'Meals']);
@@ -397,15 +398,17 @@ test('a keep whose list of starred columns cannot be read is refused, not drawn 
 
 test('a starred column shows only a cell that ends in a star, without the star', () => {
   assert.equal(shownValue('Leo', true), null);
-  assert.equal(shownValue('Leo*', true), 'Leo');
-  assert.equal(shownValue('Leo * ', true), 'Leo');
-  assert.equal(shownValue('*Leo', true), null);
+  assert.equal(shownValue('Leo!', true), 'Leo');
+  assert.equal(shownValue('Leo ! ', true), 'Leo');
+  assert.equal(shownValue('!Leo', true), null);
   // A star alone shows nothing: there is no value beside it to show.
-  assert.equal(shownValue('*', true), null);
-  assert.equal(shownValue(' * ', true), null);
+  assert.equal(shownValue('!', true), null);
+  assert.equal(shownValue(' ! ', true), null);
   assert.equal(shownValue(32, true), null);
   assert.equal(shownValue(null, true), null);
   // A column that is not starred shows every cell as written, a star included.
-  assert.equal(shownValue('Leo*', false), 'Leo*');
+  assert.equal(shownValue('Leo!', false), 'Leo!');
   assert.equal(shownValue(32, false), 32);
+  // The asterisk the site read before is no mark now.
+  assert.equal(shownValue('Leo*', true), null);
 });

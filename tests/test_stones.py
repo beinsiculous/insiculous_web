@@ -101,7 +101,7 @@ class StoneSchemaTest(unittest.TestCase):
         self.assertTrue(self.problems({**stone, "meta": {**stone["meta"], "version": True}}))
         self.assertTrue(self.problems({**stone, "days": []}))
         self.assertEqual(self.problems({**stone, "starred": {"Tasks": ["Subject"]}}), [])
-        self.assertTrue(self.problems({**stone, "starred": {"Tasks": ["Subject*"]}}), "a starred header is named without its star")
+        self.assertTrue(self.problems({**stone, "starred": {"Tasks": ["Subject!"]}}), "a starred header is named without its star")
         self.assertTrue(self.problems({**stone, "starred": {"Tasks": ["Not A Header"]}}))
         self.assertTrue(self.problems({**stone, "starred": {"Tasks": []}}), "a tab with no starred column is left out")
         self.assertTrue(self.problems({**stone, "starred": {"Chores": ["Task"]}}))
