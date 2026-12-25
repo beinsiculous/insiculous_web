@@ -11,7 +11,7 @@ and the letter alternates *every day*, so the second week is the mirror of the f
 
 Labels: `sun-a` = "Sunday A" = `Sun_A` (the short form the workbook uses inside meal keys).
 
-Each day has a **main focus** (week 1: A-days CLEANING, B-days WORKING; week 2: A-days
+Each day has a **main focus** (week 1: A-days CLEANING, B-days WORK; week 2: A-days
 FLEXIBLE, B-days MEALS) and a focus per block (below).
 
 ## Blocks
@@ -37,15 +37,15 @@ that profile's answered waking window, plus 1–4 focus blocks — one per categ
 answers, cut around fixed activities (`docs/questionnaire.md`). Flexible blocks are open scope.
 
 ## Categories and subjects
-Seven categories are the units everything is weighted in: `meals`, `cleaning`, `working`,
-`spirituality-development`, `friends-family`, `health`, `operations`. **The set is closed** — a
-category is a stone, and a fort chooses which stones it has, never what one is (the working set's
-`docs/megaseed/categories.md`, 2026-09-02). Each has subjects (e.g. `laundry` → cleaning,
+Ten categories are the units everything is weighted in: `meals`, `cleaning`, `work`,
+`spirituality-development`, `friends-family`, `health`, `operations`, `events`, `shopping`, `tasks`. **The set is closed**: a slab has
+one tab for each, all ten, and the ten are cut into eight stones, Fort Knight taking `shopping`,
+`events` and `tasks` (the working set's `docs/fort-knight.md`; `src/lib/slab/contract.js`). Each has subjects (e.g. `laundry` → cleaning,
 `pet-care` → friends-family); **subjects are open** — a fort's slabs list its own — and the 41 in
 `data/categories.json` are the shipped default that the questionnaire and the baseline weights are
 keyed on.
 `flexible` is a pseudo-focus meaning "deliberately unassigned"; it is not a category. It is not a leftover
-either: `flexibleShare` is the part of the waking window the seven categories did not claim (`docs/weights.md`
+either: `flexibleShare` is the part of the waking window the ten categories did not claim (`docs/weights.md`
 rule 3) — the fortnight's open time, where rest days, seasonal and occasional work, and anything not yet
 scheduled live. A subject on the `section` cadence, and one marked "not often", declare nothing precisely so
 that this time stays free for them.

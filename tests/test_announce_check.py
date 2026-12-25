@@ -7,7 +7,7 @@ from helpers import REPOSITORY_ROOT, STDIN_PRELUDE, run_node
 
 ANNOUNCE_TREE_MODULE = (REPOSITORY_ROOT / "scripts" / "lib" / "announce-tree.mjs").as_uri()
 ACHIEVEMENTS_FIXTURE = (REPOSITORY_ROOT / "tests" / "fixtures" / "aria" / "achievements.snapshot.yaml").read_text(encoding="utf-8")
-FIXKNITT_FIXTURE = (REPOSITORY_ROOT / "tests" / "fixtures" / "aria" / "fixknitt-peripheral-open.snapshot.yaml").read_text(encoding="utf-8")
+FIX_KNIT_FIXTURE = (REPOSITORY_ROOT / "tests" / "fixtures" / "aria" / "fixknit-stones-open.snapshot.yaml").read_text(encoding="utf-8")
 
 
 def announce_script(body):
@@ -55,12 +55,12 @@ class ParseAriaSnapshotTests(unittest.TestCase):
         # /url and text lines are ignored
         self.assertFalse(any(node["role"] == "/url" or node["role"] == "text" for node in nodes))
 
-    def test_parses_fixknitt_fixture_cleanly(self):
-        nodes = self.parse(FIXKNITT_FIXTURE)
+    def test_parses_fix_knit_fixture_cleanly(self):
+        nodes = self.parse(FIX_KNIT_FIXTURE)
         headings = [node for node in nodes if node["role"] == "heading"]
         self.assertEqual(len(headings), 1)
         self.assertEqual(headings[0]["attributes"]["level"], 1)
-        self.assertEqual(headings[0]["name"], "Fix Knitt")
+        self.assertEqual(headings[0]["name"], "Fix Knit")
 
     def test_parses_various_node_shapes(self):
         sample = "\n".join([
@@ -69,7 +69,7 @@ class ParseAriaSnapshotTests(unittest.TestCase):
             '  - link "x" [expanded]:',
             '  - \'link "Achievements" [expanded]\':',
             '  - heading "A \\"quoted\\" title and \\\\" [level=2]',
-            "- group: Peripheral",
+            "- group: Stones",
         ])
         nodes = self.parse(sample)
         self.assertEqual(len(nodes), 6)
@@ -98,7 +98,7 @@ class ParseAriaSnapshotTests(unittest.TestCase):
         self.assertEqual(nodes[4]["name"], 'A "quoted" title and \\')
         self.assertEqual(nodes[4]["attributes"]["level"], 2)
 
-        # group: Peripheral form
+        # group: Stones form
         self.assertEqual(nodes[5]["role"], "group")
         self.assertEqual(nodes[5]["name"], "")
 
@@ -149,7 +149,7 @@ class AnnounceFindingsTests(unittest.TestCase):
 
     def test_clean_captures_report_no_findings(self):
         self.assertEqual(self.findings(ACHIEVEMENTS_FIXTURE), [])
-        self.assertEqual(self.findings(FIXKNITT_FIXTURE), [])
+        self.assertEqual(self.findings(FIX_KNIT_FIXTURE), [])
 
     def test_reports_second_main_landmark(self):
         sample = ACHIEVEMENTS_FIXTURE + "\n- main:\n  - paragraph: extra main"

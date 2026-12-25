@@ -24,13 +24,10 @@ class CategorySchemaPinTests(unittest.TestCase):
         order_schema = schema_at("categories.schema.json", "properties", "order")
         self.assertEqual((order_schema["minItems"], order_schema["maxItems"]), (len(order), len(order)))
         self.assertEqual(order_schema["items"]["enum"], order)
-        self.assertEqual(list(schema_at("keep.schema.json", "properties", "meta", "properties", "carriers", "properties").keys()), order)
 
         exact_paths = [
             ("categories.schema.json", ("properties", "subjects", "additionalProperties", "properties", "category", "enum")),
             ("activities.schema.json", ("properties", "activities", "items", "properties", "categories", "items", "enum")),
-            ("keep.schema.json", ("properties", "days", "items", "properties", "appointments", "items", "properties", "category", "enum")),
-            ("keep.schema.json", ("properties", "season", "properties", "focus", "items", "properties", "key", "enum")),
             ("seasons.schema.json", ("properties", "seasons", "items", "properties", "focus", "items", "enum")),
             ("user-settings.schema.json", ("properties", "added", "items", "properties", "categories", "items", "enum")),
             ("weights.schema.json", ("properties", "proposal", "properties", "activities", "items", "properties", "categories", "items", "enum")),
@@ -45,7 +42,6 @@ class CategorySchemaPinTests(unittest.TestCase):
             ("days.schema.json", ("properties", "days", "additionalProperties", "properties", "blockFocus", "properties", "late", "enum"), order_with_flexible),
             ("days.schema.json", ("properties", "days", "additionalProperties", "properties", "mainFocus", "enum"), [*order_with_flexible, None]),
             ("import.schema.json", ("properties", "blockFocusGrid", "additionalProperties", "additionalProperties", "enum"), order_with_flexible),
-            ("keep.schema.json", ("properties", "days", "items", "properties", "mainFocus", "enum"), order_with_flexible),
             ("weights.schema.json", ("properties", "blockFocusGrid", "additionalProperties", "additionalProperties", "enum"), order_with_flexible),
             ("weights.schema.json", ("properties", "proposal", "properties", "blockFocusGrid", "additionalProperties", "additionalProperties", "enum"), order_with_flexible),
         ]

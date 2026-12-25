@@ -1,9 +1,7 @@
 // Accessibility gate: serve dist/ locally, run axe-core (WCAG 2.0/2.2 A+AA) on every page, and
 // fail the build on any violation. Runs as part of `npm run verify`, so a regression blocks a
-// deploy exactly like a type error does. The keep-fed pages are audited twice, once per invented
-// Keep fixture: tests/fixtures/keep.sample.json, and tests/fixtures/keep.other-household.json (via ./lib/a11y-scenarios.mjs).
-// The second household's pass is what certifies the positional season palette's
-// contrast on a keep that is not the original household's.
+// deploy exactly like a type error does. The keep-fed pages are audited twice: with the
+// invented household's Champion's keep saved, and again with a Knight's (./lib/a11y-scenarios.mjs).
 //
 // axe finds roughly half of real-world issues — the rest is the manual checklist in README
 // (keyboard pass, screen-reader pass, zoom/reflow). Zero violations here is necessary, not
@@ -18,8 +16,8 @@ import { AxeBuilder } from "@axe-core/playwright";
 import { distRoutes, serveDist } from "./lib/serve-dist.mjs";
 import {
   addPopulatedStateInitScript,
-  otherHouseholdSeed,
-  SEED_FED_ROUTES,
+  knightKeepSeed, SEEDED_KEEP_KEY, SEEDED_PROFILE,
+  KNIGHT_KEEP_ROUTES,
   OPENED_ELEMENT_ROUTES,
 } from "./lib/a11y-scenarios.mjs";
 const DIST = resolve(import.meta.dirname, "..", "dist");
@@ -56,36 +54,27 @@ try {
     }
   }
 
-  // The pages that render from the stored keep are the only output that changes with the keep, so only
-  // they get a second pass, seeded with the other invented household. Its season ids and names are not
-  // the ones the original palette was keyed to, which is exactly what certifies the positional palette's
-  // contrast on a keep that is not the original household's; re-auditing the rest of the site would
-  // audit identical output.
-  //
-  // ADD A STONE PAGE HERE WHEN IT RENDERS KEEP CONTENT. The list is explicit rather than a prefix match
-  // on /fortknight/ because most stone pages draw honest empty states, whose output does not vary with
-  // the keep — auditing those twice would cost a browser context to prove nothing. A page that draws
-  // season colours belongs here; /fortknight/folkknowledge/ draws the year wheel, which is the single
-  const keepFed = chosen.filter((route) =>
-    SEED_FED_ROUTES.has(route) || route.startsWith("/fortknight/days/"));
-  const otherHouseholdContext = await browser.newContext();
-  await otherHouseholdContext.addInitScript(([settings, seed]) => {
+  // The pages that draw the saved keep are the only output that changes with it, so only they get a
+  // second pass, with a Knight's keep saved: a stone the keep does not carry, and tabs of one row.
+  const keepFed = chosen.filter((route) => KNIGHT_KEEP_ROUTES.has(route) || route.startsWith("/fortknight/days/"));
+  const knightContext = await browser.newContext();
+  await knightContext.addInitScript(([settings, keepStorageKey, seed]) => {
     localStorage.setItem("fortknight.user-settings", settings);
-    localStorage.setItem("beinsiculous.keep", seed);
-  }, [JSON.stringify({ schemaVersion: 2 }), otherHouseholdSeed]);
-  const otherHouseholdPage = await otherHouseholdContext.newPage();
+    localStorage.setItem(keepStorageKey, seed);
+  }, [JSON.stringify(SEEDED_PROFILE), SEEDED_KEEP_KEY, knightKeepSeed]);
+  const knightPage = await knightContext.newPage();
   for (const route of keepFed) {
-    await otherHouseholdPage.goto(`http://localhost:${port}${route}`, { waitUntil: "networkidle" });
-    const results = await new AxeBuilder({ page: otherHouseholdPage })
+    await knightPage.goto(`http://localhost:${port}${route}`, { waitUntil: "networkidle" });
+    const results = await new AxeBuilder({ page: knightPage })
       .withTags(["wcag2a", "wcag2aa", "wcag22aa"])
       .analyze();
     analyzed++;
     for (const violation of results.violations) {
       const targets = violation.nodes.map((node) => node.target.join(" ")).join("; ");
-      failures.push(`${route} (keep: other-household)  [${violation.id}] ${violation.help}\n    ${targets}`);
+      failures.push(`${route} (keep: a Knight's)  [${violation.id}] ${violation.help}\n    ${targets}`);
     }
   }
-  await otherHouseholdContext.close();
+  await knightContext.close();
 
   // What the page sweep cannot see, opened first (OPENED_ELEMENT_ROUTES says what and why). Each entry
   // gets its own context, because the entries want different storage and, for the phone, a viewport.

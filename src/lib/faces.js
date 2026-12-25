@@ -1,38 +1,28 @@
-// The site's planner face (docs/app.md): FortKnight (the fortnight schedule and its menu), a display-only
-// face that renders the keep a visitor loads under /fortknight/; it shares the profile (/profile/) and the
-// on-device settings with the studio site. The face carries its own `theme` (the skin in
+// The site's planner face (docs/app.md): FortKnight, under /fortknight/. A Champion uploads the fort's slab
+// there, the browser chisels it into stones and makes keeps from them, and a keep saved to a profile is
+// displayed as a fortnight. It shares the profile (/profile/) and the on-device settings with the studio site. The face carries its own `theme` (the skin in
 // public/app/shared/themes.css). The studio pages of beinsiculous.com — including /profile/ — use their own
 // layout entirely (src/layouts/BaseLayout.astro).
-//
-// The creation chain (Build / Questionnaire / Assistant) was removed from main on 2026-08-30 by the
-// display-only ruling and is preserved at the tag `creation-chain-parked`. Nothing here builds a keep.
 import { withBase } from "./paths.js";
+import { STONES } from "./slab/contract.js";
 
 export const FACES = {
-  fortknight: { id: "fortknight", label: "FortKnight", logo: "🏰🛡️", favicon: "🗡️", theme: "fort-knight", home: "fortknight/", blurb: "the repeating 14-day schedule: your fortnight grid, day pages, and time by category" },
+  fortknight: { id: "fortknight", label: "FortKnight", logo: "🏰🛡️", favicon: "🗡️", theme: "fort-knight", home: "fortknight/", blurb: "a fort’s fortnight: upload a slab, make keeps, and see the fourteen days" },
 };
 export const FACE_IDS = Object.keys(FACES);
-/** The face’s menu: Keep, the seven stones each carrying its category, Achievements. The bar shows the
- *  stored keep’s focus stones by category and the rest sit behind Peripheral, all seven with no keep.
- *  The Overview has no entry: the brand at the left of the bar is its link, as the studio’s brand is
- *  the studio’s, and a second control to the same page was one too many (M, 2026-09-05).
+/** A stone's page inside the face: its key without the hyphen, so `fix-knit` is `fixknit/`. */
+export function stonePath(stoneKey) {
+  return `${stoneKey.replace("-", "")}/`;
+}
+/** The face’s menu: the slabs-to-keep page, the eight stones, Achievements. The bar shows the stones
+ *  behind one Stones dropdown. The Overview has no entry: the brand at the left of the bar is its link,
+ *  as the studio’s brand is the studio’s.
  *
- *  Every entry has a page — postbuild check 7 gates it, added after three entries 404ed when the nav
- *  ran ahead of its routes. If you add an entry here before its route exists, check 7 will fail the
- *  build.
- *
- *  Fort Knight itself has no entry. It is the agenda stone, and the agenda is what the Overview, Keep
- *  and the day pages already are — an entry for it would point at the page you are on. */
+ *  Every entry has a page, and postbuild check 7 fails the build if one does not. */
 export function faceNav() {
   return [
-    { path: "keep/", label: "Keep" },
-    { path: "forkknife/", label: "Fork Knife", category: { key: "meals", label: "Meals" } },
-    { path: "freshkeep/", label: "Fresh Keep", category: { key: "cleaning", label: "Cleaning" } },
-    { path: "folkknowledge/", label: "Folk Knowledge", category: { key: "friends-family", label: "Friends & Family" } },
-    { path: "fixknitt/", label: "Fix Knitt", category: { key: "operations", label: "Operations" } },
-    { path: "foekiss/", label: "Foe Kiss", category: { key: "spirituality-development", label: "Spirituality & Development" } },
-    { path: "funknee/", label: "Fun Knee", category: { key: "health", label: "Health" } },
-    { path: "fretknot/", label: "Fret Knot", category: { key: "working", label: "Working" } },
+    { path: "keep/", label: "Slabs to keep" },
+    ...STONES.map((stone) => ({ path: stonePath(stone.key), label: stone.name, stone: stone.key })),
     { path: "achievements/", label: "Achievements" },
   ];
 }

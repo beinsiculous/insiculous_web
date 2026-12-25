@@ -1,0 +1,138 @@
+// Reading a keep someone was handed, or one this browser stored earlier: is it a keep this site can draw?
+//
+// A knight loads the file their Champion gave them without ever seeing the slab, so this is the only
+// check that file gets. It is a picked file, hand-editable JSON, and is trusted for nothing: the pages
+// that draw a keep index straight into its stones and tabs, so every shape they rely on is checked here
+// and a file that fails gets one plain sentence, never a page that throws.
+//
+// It is looser than the schema on purpose. The schema certifies what this site WRITES; this accepts what
+// a later version might write too, by ignoring any field, stone or tab it does not know.
+import { DAYS_IN_A_FORTNIGHT, KEEP_TYPES, SLAB_TABS, STONES, WEEKDAYS } from "../slab/contract.js";
+import { KEEP_FORMAT, KEEP_TYPES_MADE, KEEP_VERSION, OLDEST_KEEP_VERSION_READ } from "./make-keep.js";
+
+const NOT_A_KEEP = "That file is not a Fort Knight keep.";
+/** The formats the site read before it was rebuilt around slabs. */
+const FORMATS_BEFORE_THE_REBUILD = ["keep", "myfort"];
+
+function isPlainObject(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function isCell(value) {
+  return value === null || ["string", "number", "boolean"].includes(typeof value);
+}
+
+/** The starred headers a stone lists, for the tabs given, or null when the list is not one. A list that
+ *  cannot be read refuses the whole keep: guessing would put on a screen what a fort starred to keep off it. */
+function readStarred(starred, tabNames) {
+  if (starred === undefined) return {};
+  if (!isPlainObject(starred)) return null;
+  const known = {};
+  for (const tab of tabNames) {
+    const headers = starred[tab];
+    if (headers === undefined) continue;
+    if (!Array.isArray(headers) || !headers.every((header) => typeof header === "string")) return null;
+    known[tab] = headers;
+  }
+  return known;
+}
+
+/** The starred tabs a stone lists, among the tabs given, or null when the list is not one. */
+function readStarredTabs(starredTabs, tabNames) {
+  if (starredTabs === undefined) return [];
+  if (!Array.isArray(starredTabs) || !starredTabs.every((tab) => typeof tab === "string")) return null;
+  return tabNames.filter((tab) => starredTabs.includes(tab));
+}
+
+/** The known stones of a keep, each with only its known tabs, or null when one is not the shape the pages
+ *  draw. A stone given twice is refused: the check below would pass on the first and a page would draw the second. */
+function readStones(stones) {
+  if (!Array.isArray(stones)) return null;
+  const tabsOfStone = new Map(STONES.map((stone) => [stone.key, stone.tabs]));
+  const known = [];
+  for (const stone of stones) {
+    if (!isPlainObject(stone) || !isPlainObject(stone.meta) || !isPlainObject(stone.tabs)) return null;
+    const tabNames = tabsOfStone.get(stone.meta.stone);
+    if (!tabNames) continue;
+    if (known.some((earlier) => earlier.meta.stone === stone.meta.stone)) return null;
+    const tabs = {};
+    for (const tab of tabNames) {
+      const rows = stone.tabs[tab];
+      if (rows === undefined) continue;
+      if (!Array.isArray(rows) || !rows.every((row) => isPlainObject(row) && Object.values(row).every(isCell))) return null;
+      tabs[tab] = rows;
+    }
+    const starred = readStarred(stone.starred, Object.keys(tabs));
+    const starredTabs = readStarredTabs(stone.starredTabs, Object.keys(tabs));
+    if (starred === null || starredTabs === null) return null;
+    const read = { ...stone, tabs };
+    if (stone.starred !== undefined) read.starred = starred;
+    if (stone.starredTabs !== undefined) read.starredTabs = starredTabs;
+    known.push(read);
+  }
+  return known;
+}
+
+/** Whether the Fix Knit stone lays out the fortnight every page draws from. */
+function laysOutTheFortnight(fixKnit) {
+  if (!fixKnit || !isPlainObject(fixKnit.fortnight) || !WEEKDAYS.includes(fixKnit.fortnight.startWeekday)) return false;
+  const operations = fixKnit.tabs.Operations;
+  return Array.isArray(operations) && operations.length > 0 && operations.every((row) => Number.isInteger(row["Day Key"]) && row["Day Key"] >= 1 && row["Day Key"] <= DAYS_IN_A_FORTNIGHT);
+}
+
+/** Decide whether parsed JSON is a keep this site can draw. Returns `{ ok: true, keep }`, the keep with
+ *  only the stones and tabs this site knows, or `{ ok: false, reason }`, one sentence. */
+export function readKeep(parsed) {
+  const refuse = (reason) => ({ ok: false, reason });
+  if (!isPlainObject(parsed) || !isPlainObject(parsed.meta)) return refuse(NOT_A_KEEP);
+  const { format, version, type, person } = parsed.meta;
+  if (FORMATS_BEFORE_THE_REBUILD.includes(format)) {
+    return refuse("That is a keep from before Fort Knight was rebuilt, which this site no longer reads; upload your slab to make a new one.");
+  }
+  if (format !== KEEP_FORMAT || !Number.isInteger(version) || version < 1) return refuse(NOT_A_KEEP);
+  // A keep from before a slab could star its columns says nothing about which to keep off the screen.
+  // Drawing it would show every column, so it is refused and the slab asked for again.
+  if (version < OLDEST_KEEP_VERSION_READ) return refuse("That keep was made before a slab could star the columns it keeps off the screen; upload your slab to make a new one.");
+  if (version > KEEP_VERSION) return refuse("That keep was made by a newer version of this site than the one open here; reload the page and try again.");
+  if (!KEEP_TYPES.includes(type) || !(person === null || typeof person === "string")) return refuse(NOT_A_KEEP);
+  if (!KEEP_TYPES_MADE.includes(type)) return refuse(`That is a ${type}'s keep, which this site does not show yet.`);
+
+  const stones = readStones(parsed.stones);
+  if (stones === null || !laysOutTheFortnight(stones.find((stone) => stone.meta.stone === "fix-knit"))) return refuse(NOT_A_KEEP);
+  return { ok: true, keep: { ...parsed, stones } };
+}
+
+/** readKeep for the text of a file. */
+export function readKeepText(text) {
+  let parsed;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    return { ok: false, reason: "That file is not readable JSON." };
+  }
+  return readKeep(parsed);
+}
+
+/** The headers a keep's fort starred, by tab name, whichever stone each tab is in. A tab with none is absent. */
+export function starredOfKeep(keep) {
+  const starred = {};
+  for (const stone of keep.stones) Object.assign(starred, stone.starred ?? {});
+  return starred;
+}
+
+/** The tabs a keep's fort starred, to keep the whole of each off the screen. */
+export function starredTabsOfKeep(keep) {
+  return keep.stones.flatMap((stone) => stone.starredTabs ?? []);
+}
+
+/** The tabs a keep carries, by tab name, whichever stone each is in. A tab the keep does not carry is absent. */
+export function tabsOfKeep(keep) {
+  const tabs = {};
+  for (const stone of keep.stones) Object.assign(tabs, stone.tabs);
+  return tabs;
+}
+
+/** The headers of a tab, for a page drawing one as a table. */
+export function headersOfTab(tab) {
+  return SLAB_TABS.find((contract) => contract.tab === tab).headers;
+}

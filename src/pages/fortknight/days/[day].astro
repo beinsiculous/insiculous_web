@@ -1,0 +1,62 @@
+---
+// A day of the fortnight, drawn from the keep saved on the active profile.
+//
+// Fourteen static shells, Day 1 to Day 14, each drawn like the Overview with this day in the card
+// (src/lib/keeps/fortnight-view.js). The day's date is its date in the fortnight that holds today,
+// worked out from the fort's seasons; the shell knows only the number, so the previous and next links
+// only count.
+import FaceLayout from "../../../layouts/FaceLayout.astro";
+import { facePath } from "../../../lib/faces.js";
+import { DAYS_IN_A_FORTNIGHT } from "../../../lib/slab/contract.js";
+
+export function getStaticPaths() {
+  return Array.from({ length: DAYS_IN_A_FORTNIGHT }, (unused, index) => ({ params: { day: String(index + 1) } }));
+}
+
+const day = Number(Astro.params.day);
+const keepPage = facePath("fortknight", "keep/");
+const dayPath = (number) => facePath("fortknight", `days/${number}/`);
+---
+<FaceLayout title={`Day ${day}`} face="fortknight">
+  <section class="panel" id="dayPanel" data-day={day}>
+    <h1>Day {day}</h1>
+    <p id="dayStatus" role="status" aria-live="polite">No keep is saved on this profile yet.</p>
+    <div class="button-row" id="dayPrompt">
+      <a class="button" href={keepPage}>Upload a slab or load a keep</a>
+    </div>
+    <noscript><p class="muted">This page needs JavaScript to read your keep.</p></noscript>
+  </section>
+  <div id="fortnight"></div>
+  <nav class="panel fortnight-day-nav" aria-label="Days of the fortnight">
+    {day > 1 ? <a href={dayPath(day - 1)}>← Day {day - 1}</a> : <span></span>}
+    <a href={facePath("fortknight")}>All fourteen days</a>
+    {day < DAYS_IN_A_FORTNIGHT ? <a href={dayPath(day + 1)}>Day {day + 1} →</a> : <span></span>}
+  </nav>
+</FaceLayout>
+
+<script>
+  import { describeKeep } from "../../../lib/keeps/keep-view.js";
+  import { planFortnight } from "../../../lib/keeps/fortnight-plan.js";
+  import { drawFortnight } from "../../../lib/keeps/fortnight-view.js";
+  import { readActiveKeep } from "../../../lib/keeps/profile-keeps.js";
+
+  const panel = document.getElementById("dayPanel");
+  const status = document.getElementById("dayStatus");
+  const prompt = document.getElementById("dayPrompt");
+  const day = Number(panel.dataset.day);
+
+  function draw(keep) {
+    prompt.hidden = true;
+    const plan = planFortnight(keep);
+    if (!plan.days.some((row) => row["Day Key"] === day)) {
+      status.textContent = `${describeKeep(keep)} has no day ${day}.`;
+      return;
+    }
+    status.textContent = `From ${describeKeep(keep)}.`;
+    drawFortnight(document.getElementById("fortnight"), plan, { shownKey: day, level: 2 });
+  }
+
+  const stored = readActiveKeep();
+  if (stored.status === "cleared" || stored.status === "kept") status.textContent = stored.reason;
+  else if (stored.status === "keep") draw(stored.keep);
+</script>

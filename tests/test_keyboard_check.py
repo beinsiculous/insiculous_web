@@ -134,13 +134,13 @@ class EscapeFindingsTests(unittest.TestCase):
 
     def test_disclosure_closed_and_focused_on_summary_returns_no_findings(self):
         self.assertEqual(
-            self.check_disclosure("details.nav-peripheral", False, True),
+            self.check_disclosure("details.nav-stones", False, True),
             [],
         )
 
     def test_disclosure_still_open_reports_failure(self):
-        findings = self.check_disclosure("details.nav-peripheral", True, True)
-        self.assertEqual(findings, ["Escape on details.nav-peripheral: disclosure remained open"])
+        findings = self.check_disclosure("details.nav-stones", True, True)
+        self.assertEqual(findings, ["Escape on details.nav-stones: disclosure remained open"])
 
     def test_disclosure_focus_lost_reports_landing_element(self):
         findings = self.check_disclosure(

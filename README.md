@@ -12,20 +12,23 @@ deliberately read as two different websites:
   the unlocked game achievements by name (`/achievements/`, the board’s old page, is a stub pointing at `/profile/#achievements`). The games listed on this site are free and may use AI art; the
   games we sell carry none, live in their own repositories, and ship on Steam and/or Android and
   iOS rather than here (`insiculous/docs/thesis.md` is the source of that policy’s wording).
-- **FortKnight** (`/fortknight/`) — an LLM-assisted planner for a repeating 14-day schedule,
-  organised by Norse-wheel seasons, five daily blocks and seven life categories. Its keep-fed pages
-  are live: the Overview (`/fortknight/`), **Keep** (`/fortknight/keep/`) and the fourteen day
-  pages (`/fortknight/days/<dayKey>/`) all read a **keep** the visitor loads from their own
-  device, and **Achievements** (`/fortknight/achievements/`) shows the active profile's unlocked
-  fortnight achievements (`/profile/` holds the every-achievement board). Build,
-  Questionnaire and Assistant still answer with a "still being built" page (see Deploying below).
+- **FortKnight** (`/fortknight/`): the household planner's web face. A fort plans its fortnight,
+  fourteen days, in one spreadsheet with ten tabs, the **slab**. Its Champion chooses that file on
+  **Slabs to keep** (`/fortknight/keep/`); the browser reads it, chisels it into eight **stones**
+  and makes a **keep**, a JSON file, for each person the slab names one for. A keep is saved onto
+  the profile in that browser or downloaded and handed to someone. With a keep saved, the Overview
+  (`/fortknight/`) shows the fortnight on real dates with today in the middle, each day has a page
+  (`/fortknight/days/1/` to `/fortknight/days/14/`), and each stone has a page
+  (`/fortknight/fixknit/` and seven more). **Achievements** (`/fortknight/achievements/`) shows the
+  active profile's unlocked fortnight achievements (`/profile/` holds the every-achievement board).
 
-The planner is data-first — JSON files are the source of truth, Markdown docs are the assistant's
-context, and light Python scripts stand in for a backend. The on-device profile at `/profile/` is
-live. Users bring their own AI provider; nothing is stored server-side. **Fork Knife**, the second
-face (the fortnight menu), was removed from the live site on 2026-08-28; its chain stays as design
-documents under `docs/`, and its menu views will land under `/fortknight/` when the keep carries
-menu rows. See `CLAUDE.md` for the map and `docs/` for the contracts.
+Nothing a household plans is uploaded or stored server-side: the slab, the stones and the keeps
+stay in the visitor's browser, and `npm run offline` fails the deploy if a page holding one makes
+any request. The on-device profile at `/profile/` is live. The planner's `data/` directory is a
+validated, person-neutral vocabulary with light Python tooling beside it. **Fork Knife**, once a
+second face (the fortnight menu), was removed from the live site on 2026-08-28; its chain stays as
+design documents under `docs/`, and Fork Knife is now one of the eight stones, with its page at
+`/fortknight/forkknife/`. See `CLAUDE.md` for the map and `docs/` for the contracts.
 
 ## Setup
 
@@ -43,15 +46,17 @@ npm run dev   # dev server at http://localhost:4321
 | `npm run dev`       | Dev server with hot reload                                    |
 | `npm run validate`  | `validate.py` — run after any change under `data/`             |
 | `npm run test:data` | The Python suite, including the JavaScript parity tests       |
+| `npm run test:scripts` | The JavaScript unit tests (`tests/*.test.mjs`): the slab reader, the stones, the keeps |
 | `npm run build`     | Build to `dist/` + postbuild checks (see below)               |
 | `npm run preview`   | Serve the production build locally                            |
 | `npm run check`     | Type-check `.astro` files and content schemas                 |
 | `npm run a11y`      | Accessibility audit of every built page (axe-core; see below) |
 | `npm run announce`  | Screen-reader structure gate across every page (landmarks, heading levels, named controls/regions) |
 | `npm run keyboard`  | Keyboard walkthrough gate across every page (DOM Tab order, `:focus-visible`, Escape handling) |
+| `npm run offline`   | Offline gate: an invented slab becomes keeps with the network cut, and any request fails it |
 | `npm run boot`      | Boot the built games, their editors, and the standalone playground in Chromium. |
 | `npm run test:windows` | Exercise editor window moves, refusals, and recovery over the built site. |
-| `npm run verify`    | Run validation, tests, type checking, build, accessibility, layout, boot, and editor window checks before pushing. |
+| `npm run verify`    | Everything before pushing: `validate`, `test:data`, `test:scripts`, `check`, `build`, `a11y`, `announce`, `keyboard`, `offline`, `LARGE_TEXT=1 shots`, `boot`, `touch`, `party-room`, `test:migrations`, `test:windows`. |
 | `npm run deploy`    | Verify, reserve bundle versions, and deploy with Wrangler. |
 
 The boot check runs the game and editor canvases with software Vulkan on Linux CI. On Ubuntu,
@@ -63,11 +68,12 @@ manifest is installed outside the default Vulkan driver directory.
 ```
 data/       canonical, person-neutral JSON (+ schema/) — the vocabulary and nobody's schedule
 examples/workbook/   the original workbook as a sample data set (an overlay)
-build/      the generated bundle, committed — the site imports it directly
 scripts/    *.py tooling (fk_core/ is the shared library) beside the site's own .mjs gates
-tests/      the Python suite; several tests drive src/lib/shared/*.js through node
+tests/      the Python suite (several tests drive src/lib/shared/*.js through node) and the JavaScript unit tests, *.test.mjs
 docs/       domain, data model, weights, generator, questionnaire, importers, app, roadmap
 src/lib/shared/   the surviving browser modules (three have a Python twin in scripts/fk_core/)
+src/lib/slab/     reads a slab (.xlsx) in the browser and chisels it into stones
+src/lib/keeps/    makes, reads, stores and draws keeps
 ```
 
 The edit loop is: change `data/` → `npm run validate` → `npm run test:data`. Nothing to regenerate
@@ -77,8 +83,7 @@ nothing under `src/` reads `data/` now, so a data edit changes what `validate.py
 a visitor sees.
 
 **Three twin pairs survive:** `clock.js`/`timeconv.py`, `astronomy.js`/`astronomy.py` and
-`fortknight-rules.js`/`dates.py`. The file headers name each pair; change one, change the other. The
-clock pair is no longer exercised by any test — its test went with the chain (issue #10). The other
+`fortknight-rules.js`/`dates.py`. The file headers name each pair; change one, change the other. The other
 twins named in older docs (weights, the generator, the meal plan, import documents, allocations) are
 gone, preserved at `creation-chain-parked`.
 
@@ -359,36 +364,38 @@ size on a phone. The PR template lists this.
 `public/_headers` rules apply to the served assets.
 
 **Deploys happen in GitHub Actions, on every push to `main` (production) or `dev` (staging)**
-(`.github/workflows/deploy.yml`): install → `python3 scripts/validate.py` → the Python suite →
-`npm run check` → `npm run build` → `npm run a11y` → `npm run announce` → `npm run keyboard` → `LARGE_TEXT=1 npm run shots` →
-`npx wrangler deploy` → a request to the live
+(`.github/workflows/deploy.yml`): install → `python3 scripts/validate.py` → the Python suite → `npm run test:scripts` →
+`npm run check` → `npm run build` → `npm run a11y` → `npm run announce` → `npm run keyboard` → `npm run offline` → `LARGE_TEXT=1 npm run shots` →
+the boot, Party Room, migration and editor-window gates → `npx wrangler deploy` → a request to the live
 domain to confirm it serves. The deploy step only runs if every gate passes, so a broken build, a
-broken data rule, an accessibility regression, or a page that scrolls sideways cannot reach the
-site. The workflow can also be run by hand from the Actions
+broken data rule, an accessibility regression, a page that scrolls sideways, or a Fort Knight page
+that makes a request while it holds a household's file cannot reach the site. The workflow can also be run by hand from the Actions
 tab (`workflow_dispatch`) to deploy the current branch.
 
 The branch model behind that: `main` is production and only ever receives merges — `dev` is the
 integration branch, and a `dev → main` pull request **is** the production deploy. The creation chain
 the face apps were built around (questionnaire → weights → generator → import) was re-ruled on
 2026-08-28: its branches, `fortknightdev` and `forknifedev`, are playgrounds that never merge, and
-keep-fed pages are built fresh in the `main` lineage (the ruling is in `docs/roadmap.md`). Both
+its replacement was built fresh in the `main` lineage. Both
 branches are local-only as of 2026-08-29: deleted from origin and kept off it by tracked `hooks/pre-push`
 (installed by working-set setup),
 they exist on the maintainer's machine alone. The annotated tag `creation-chain-parked` names the
 same commit on origin, so the parked work survives a fresh clone even though the branches do not.
 Ten files were deleted from `main` with the chain — `ApplyFromAssistant.astro`,
 `MealPlanEditor.astro`, `meal-plan-editor.js`, `forkknife.js` and the `/forkknife/` pages — and each
-is recoverable with `git show creation-chain-parked:PATH`. On `main`, FortKnight's keep-fed pages
-are live — the Overview, Keep and the fourteen day pages — alongside the achievements boards (the
-one on `/profile/` and the face's `/fortknight/achievements/`), while
+is recoverable with `git show creation-chain-parked:PATH`.
 `/fortknight/{build,questionnaire,assistant,ask}/` were deleted outright on 2026-08-30 and hard-404
 by ruling — a redirect stub records a move, and these were removals. Fork Knife's routes
-(`/forkknife/*`) were removed from the live site on 2026-08-28; its menu rendering lands at
-`/fortknight/forkknife/` when that page is built (issue #18).
+(`/forkknife/*`) were removed from the live site on 2026-08-28.
 
-The face's nav shows the stored keep’s focus stones, labelled by category, and the rest sit behind
-Peripheral (with no keep loaded, every stone is peripheral); the mapping is `faceNav()`’s `category`.
-Every entry still has a page, and `scripts/postbuild-check.mjs` fails the build if that stops being true.
+FortKnight's face was rebuilt on 2026-12-24 around slabs (`docs/app.md` has it page by page). The
+keep the site read before that, its day pages keyed `sun-a` to `sat-b`, its writer and its schema
+are gone from the code and preserved at the git tag `web-keep-parked`; a keep in that format still
+stored in a browser is never read, and `/profile/` offers to delete it.
+
+The face's menu is Slabs to keep, a Stones dropdown of the eight stones, and Achievements
+(`faceNav()` in `src/lib/faces.js`). Every entry has a page, and `scripts/postbuild-check.mjs`
+fails the build if that stops being true.
 
 It needs two repository secrets (Settings → Secrets and variables → Actions):
 

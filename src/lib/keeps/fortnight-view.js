@@ -1,0 +1,280 @@
+// The fortnight, drawn: two weeks of day tiles, the card of the day shown, which names the periods that
+// day falls in, and its tasks and events. The Overview draws today with it and a day's page draws that day, so
+// the two pages cannot drift apart.
+//
+// Everything is built with createElement and textContent, like the rest of a keep's drawing
+// (keep-view.js). What to draw comes worked out from fortnight-plan.js.
+//
+// The second week sits under the day's card on a narrow screen, above the day's lists, and
+// beside the first week on a wide one. It is moved in the document, not only on the screen, so the
+// order a keyboard walks is the order the eye reads at every width.
+import { facePath, stonePath } from "../faces.js";
+import { element, renderTabTable } from "./keep-view.js";
+import { drawWheelPicture } from "./season-wheel.js";
+
+const DAYS_IN_A_WEEK = 7;
+const MILLISECONDS_PER_DAY = 86400000;
+/** The tabs whose rows a day lists, in the order a day's page lists them. */
+const TABS_LISTED_BY_DAY = ["Tasks", "Events"];
+/** Wide enough for fourteen tiles in one row. In em, so a browser set to larger text keeps two rows. */
+const FOURTEEN_ACROSS = "(min-width: 62em)";
+
+const formatter = (options) => new Intl.DateTimeFormat("en-US", { timeZone: "UTC", ...options });
+const WEEKDAY_NAME = formatter({ weekday: "long" });
+const SHORT_DATE = formatter({ month: "short", day: "numeric" });
+const LONG_DATE = formatter({ month: "long", day: "numeric" });
+const DAY_OF_MONTH = formatter({ day: "numeric" });
+
+/** A date as "Thursday, December 24". */
+export function dateInWords(date) {
+  return `${WEEKDAY_NAME.format(date)}, ${LONG_DATE.format(date)}`;
+}
+
+/** A season's stretch as "Nov 1 to Dec 26": its first day to its last. */
+export function spanInWords(season) {
+  return `${SHORT_DATE.format(season.startDate)} to ${SHORT_DATE.format(new Date(season.endDate.getTime() - MILLISECONDS_PER_DAY))}`;
+}
+
+/** The tabs a day lists that this keep carries and its fort shows. */
+function listedTabs(plan) {
+  return TABS_LISTED_BY_DAY.filter((tab) => plan.tabs[tab] !== undefined && !plan.isOffScreen(tab));
+}
+
+function stoneHref(plan, tab) {
+  return facePath("fortknight", stonePath(plan.stoneOfTab(tab).key));
+}
+
+function counted(count, singular) {
+  return `${count} ${singular}${count === 1 ? "" : "s"}`;
+}
+
+function heading(level, text, className) {
+  return element(`h${level}`, className, text);
+}
+
+/** A day's weekday in full: from its date, or from the slab when the days have no dates. */
+function weekdayOf(plan, day) {
+  const date = plan.dateOf(day["Day Key"]);
+  if (date !== null) return WEEKDAY_NAME.format(date);
+  const written = plan.shown("Operations", day, "Weekday");
+  return written === null ? null : String(written);
+}
+
+function dayTile(plan, day, shownKey) {
+  const dayKey = day["Day Key"];
+  const date = plan.dateOf(dayKey);
+  const weekday = weekdayOf(plan, day);
+  const isToday = plan.todayKey === dayKey;
+
+  const tile = element("a", "panel fortnight-cell");
+  tile.href = facePath("fortknight", `days/${dayKey}/`);
+  if (dayKey === shownKey) tile.setAttribute("aria-current", "page");
+  else if (isToday) tile.setAttribute("aria-current", "date");
+  if (isToday) tile.classList.add("fortnight-cell-today");
+
+  // The letter and the number are for the eye. The sentence beside them is the tile's name: it holds the
+  // letter's whole word and says what the number counts.
+  const letter = element("span", "fortnight-letter", weekday === null ? "" : weekday[0]);
+  letter.setAttribute("aria-hidden", "true");
+  const number = element("span", "fortnight-number", date === null ? String(dayKey) : DAY_OF_MONTH.format(date));
+  number.setAttribute("aria-hidden", "true");
+  const said = [weekday, date === null ? null : LONG_DATE.format(date), `Day ${dayKey}`, isToday ? "today" : null].filter((part) => part !== null);
+  tile.append(letter, number, element("span", "visually-hidden", `${said.join(", ")}: `));
+  const tally = [...listedTabs(plan)].reverse().map((tab) => counted(plan.rowsOn(tab, dayKey).length, tab.toLowerCase().slice(0, -1)));
+  if (tally.length > 0) tile.appendChild(element("span", "fortnight-tally", tally.join(", ")));
+  return tile;
+}
+
+function weekStrip(plan, days, label, shownKey) {
+  const strip = element("nav", "fortnight-week");
+  strip.setAttribute("aria-label", label);
+  const list = element("ol");
+  for (const day of days) {
+    const item = element("li");
+    item.appendChild(dayTile(plan, day, shownKey));
+    list.appendChild(item);
+  }
+  strip.appendChild(list);
+  return strip;
+}
+
+/** A count in a circle, linking down to the list it counts. */
+function countLink(count, label, targetId) {
+  const link = element("a", "fortnight-count");
+  link.href = `#${targetId}`;
+  link.append(element("span", "fortnight-count-number", String(count)), element("span", "fortnight-count-label", label));
+  return link;
+}
+
+/** The card of one day: its weekday and date, its marks, a count of each list in `lists` that links
+ *  down to it, and the periods the day falls in. `titleHref`, when given, makes the weekday a link:
+ *  a page that shows only today links its card to the fourteen days. */
+export function drawDayCard(plan, day, level, lists, { titleHref = null } = {}) {
+  const dayKey = day["Day Key"];
+  const date = plan.dateOf(dayKey);
+  const weekday = weekdayOf(plan, day);
+  const card = element("section", "panel fortnight-card");
+
+  const title = heading(level, null, "fortnight-card-title");
+  title.id = "fortnightDay";
+  const weekdayText = weekday ?? `Day ${dayKey}`;
+  if (titleHref === null) {
+    title.appendChild(element("span", "fortnight-card-weekday", weekdayText));
+  } else {
+    const link = element("a", "fortnight-card-weekday", weekdayText);
+    link.href = titleHref;
+    link.appendChild(element("span", "visually-hidden", ", with all fourteen days"));
+    title.appendChild(link);
+  }
+  if (date !== null) title.append(" ", element("span", "fortnight-card-date", SHORT_DATE.format(date)));
+  card.setAttribute("aria-labelledby", title.id);
+  card.appendChild(title);
+
+  const marks = [weekday === null ? null : `Day ${dayKey}`, plan.todayKey === dayKey ? "Today" : null];
+  const dayType = [plan.shown("Operations", day, "MEAL/TASK"), plan.shown("Operations", day, "Day Type")].filter((part) => part !== null);
+  if (dayType.length > 0) marks.push(dayType.join(" "));
+  const facts = element("div", "fortnight-card-facts");
+  facts.appendChild(element("p", "fortnight-card-marks", marks.filter((mark) => mark !== null).join(" · ")));
+
+  const inspection = plan.shown("Operations", day, "7:30 AM Inspection");
+  if (inspection !== null) facts.appendChild(element("p", "fortnight-card-inspection", `7:30 AM inspection: ${inspection}`));
+
+  const counts = element("p", "fortnight-counts");
+  for (const list of lists) counts.appendChild(countLink(list.rows.length, list.tab, list.id));
+  if (lists.length > 0) facts.appendChild(counts);
+
+  const body = element("div", "fortnight-card-body");
+  body.appendChild(facts);
+  const periods = periodLines(plan, day);
+  if (periods !== null) body.appendChild(periods);
+  card.appendChild(body);
+  return card;
+}
+
+/** One period a day falls in, as a line: where it stands, its name, its stretch of time, and a link to
+ *  the page of each tab kept by it, where the next period and all of them are. */
+function periodLine(plan, when, name, span, tabs) {
+  const line = element("p", "fortnight-card-period");
+  line.append(element("span", "muted", `${when}: `), element("strong", null, name));
+  if (span !== null) line.append(" ", span);
+  for (const contract of tabs) {
+    const link = element("a", null, contract.category);
+    link.href = stoneHref(plan, contract.tab);
+    line.append(" · ", link);
+  }
+  return line;
+}
+
+/** The periods the shown day falls in: its season, said once with every tab kept by season, and the
+ *  block of the day the clock is in, on today's card only. Null when there is none to name. */
+function periodLines(plan, day) {
+  const lines = element("div", "fortnight-card-periods");
+  const dayKey = day["Day Key"];
+  const isToday = plan.todayKey === dayKey;
+  const date = plan.dateOf(dayKey);
+  if (date !== null) {
+    const seasons = new Map();
+    for (const contract of plan.seasonTabs) {
+      const [season] = plan.seasonPeriods(contract.tab, date);
+      // A tab with no row for this day's own season has nothing to say about the day.
+      if (season === undefined || !(season.startDate <= date && date < season.endDate)) continue;
+      const key = season.name.trim().toLowerCase();
+      if (!seasons.has(key)) seasons.set(key, { season, tabs: [] });
+      seasons.get(key).tabs.push(contract);
+    }
+    for (const { season, tabs } of seasons.values()) lines.appendChild(periodLine(plan, isToday ? "Now" : "On this day", season.name, spanInWords(season), tabs));
+  }
+  if (isToday) {
+    const [block] = plan.blocksFromNow().blocks;
+    if (block !== undefined) lines.appendChild(periodLine(plan, "Now", block.name, block.timeframe === null ? null : String(block.timeframe), [plan.blockTab]));
+  }
+  return lines.children.length > 0 ? lines : null;
+}
+
+/** The wheel of the year in seasons, the season it is now first, or null when the year cannot be drawn. */
+export function drawYearWheel(plan) {
+  const seasons = plan.seasonsOfTheYear();
+  if (seasons.length === 0) return null;
+  return drawWheelPicture(seasons.map((season) => ({ name: season.name, size: season.endDate - season.startDate, span: spanInWords(season) })), { whole: "year", part: "season" });
+}
+
+/** A day's tasks, gathered under their subjects side by side, the way a wall board lists them. */
+export function drawTaskGroups(plan, rows, level) {
+  const groups = new Map();
+  for (const row of rows) {
+    const subject = plan.shown("Tasks", row, "Subject");
+    const said = [plan.shown("Tasks", row, "Task"), plan.shown("Tasks", row, "Category")].filter((part) => part !== null);
+    if (said.length === 0) continue;
+    const key = subject === null ? "" : String(subject);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(said);
+  }
+  if (groups.size === 0) return null;
+  const wrapper = element("div", "fortnight-task-groups");
+  for (const [subject, tasks] of groups) {
+    const group = element("section", "fortnight-task-group");
+    // One group with no subject is simply the list; a heading is only needed to tell groups apart.
+    if (subject !== "" || groups.size > 1) group.appendChild(heading(level, subject === "" ? "No subject" : subject));
+    const list = element("ul");
+    for (const [first, ...rest] of tasks) {
+      const item = element("li", null, String(first));
+      for (const more of rest) item.append(" ", element("span", "muted", `(${more})`));
+      list.appendChild(item);
+    }
+    group.appendChild(list);
+    wrapper.appendChild(group);
+  }
+  return wrapper;
+}
+
+function listSection(plan, list, dayKey, level) {
+  const section = element("section", "panel");
+  const title = heading(level, list.tab);
+  title.id = list.id;
+  // The count in the day's card links here, and a heading takes no focus of its own accord.
+  title.tabIndex = -1;
+  section.appendChild(title);
+  const everyColumnStarred = `Every column of the ${list.tab} tab is starred in the slab, so none of it is shown here.`;
+  if (list.rows.length === 0) section.appendChild(element("p", "stone-note muted", `No ${list.tab.toLowerCase()} on day ${dayKey}.`));
+  else if (list.tab === "Tasks") section.appendChild(drawTaskGroups(plan, list.rows, level + 1) ?? element("p", "stone-note muted", everyColumnStarred));
+  else section.appendChild(renderTabTable(list.tab, list.rows, { labelledBy: title.id, omit: ["Day Key"], starred: plan.starred[list.tab] }) ?? element("p", "stone-note muted", everyColumnStarred));
+  return section;
+}
+
+/** Draw the fortnight into `container` with day `shownKey` in the card. `level` is the heading level of
+ *  the card's title; the lists under it take the same level and a task's subject the one below. */
+export function drawFortnight(container, plan, { shownKey: askedKey, level }) {
+  // A keep someone edited by hand may lack the day asked for. The first day it has is shown instead:
+  // a page that draws a keep never throws over one.
+  const day = plan.days.find((row) => row["Day Key"] === askedKey) ?? plan.days[0];
+  const shownKey = day["Day Key"];
+  const lists = listedTabs(plan).map((tab) => ({ tab, id: `day-${tab.toLowerCase()}`, rows: plan.rowsOn(tab, shownKey) }));
+
+  const board = element("div", "fortnight-board");
+  container.appendChild(board);
+  if (plan.undatedReason !== null) board.appendChild(element("p", "stone-note muted", plan.undatedReason));
+  if (plan.fortnight?.transitionFrom) {
+    const ended = plan.seasonNameForThePage(plan.fortnight.transitionFrom) ?? "one season";
+    const starting = plan.seasonNameForThePage(plan.fortnight.season) ?? "the next";
+    board.appendChild(element("p", "stone-note", `This is a transition week: ${ended} has ended and ${starting} starts on ${LONG_DATE.format(plan.fortnight.season.startDate)}. These are the first fourteen days after it.`));
+  }
+
+  const weekOne = weekStrip(plan, plan.days.slice(0, DAYS_IN_A_WEEK), "Week one", shownKey);
+  const weekTwo = weekStrip(plan, plan.days.slice(DAYS_IN_A_WEEK), "Week two", shownKey);
+  const dayParts = element("div", "fortnight-day-parts");
+  dayParts.appendChild(drawDayCard(plan, day, level, lists));
+  const listParts = element("div", "fortnight-day-parts");
+  for (const list of lists) listParts.appendChild(listSection(plan, list, shownKey, level));
+
+  const weeks = element("div", "fortnight-weeks");
+  weeks.appendChild(weekOne);
+  board.append(weeks, dayParts, listParts);
+
+  const fourteenAcross = window.matchMedia(FOURTEEN_ACROSS);
+  const placeWeekTwo = () => {
+    if (fourteenAcross.matches) weeks.appendChild(weekTwo);
+    else board.insertBefore(weekTwo, listParts);
+  };
+  placeWeekTwo();
+  fourteenAcross.addEventListener("change", placeWeekTwo);
+}

@@ -1,0 +1,312 @@
+// Builds an .xlsx file in memory for the slab reader's tests, and an invented household's slab to put in it.
+//
+// Nothing spreadsheet-shaped is committed: `*.xlsx` is gitignored in this repository, because a slab is a
+// real household's schedule and the surest way never to commit one is to have no place for one. So the
+// tests build theirs. The household here is invented, and stays invented.
+//
+// The writer can produce each thing a real export does that a naive reader gets wrong, one option at a
+// time, so every one of them has a test that fails without it: entries written as a stream (sizes after
+// the data, as Google Sheets does), stored and deflated data, a local header whose extra field differs
+// from the central directory's, shared and inline strings, strings split into runs, sheet paths that do
+// not follow tab order or that step through "./", parts named in another letter case, prefixed tags, the
+// 1904 date system, number formats of any shape, blank cells written as empty elements, rows that carry
+// formatting but no value, and an archive comment.
+import { crc32, deflateRawSync } from "node:zlib";
+import { SLAB_TABS } from "../src/lib/slab/contract.js";
+
+const MAIN_NAMESPACE = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
+const RELATIONSHIPS_NAMESPACE = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+const PACKAGE_RELATIONSHIPS = "http://schemas.openxmlformats.org/package/2006/relationships";
+const MILLISECONDS_IN_A_DAY = 24 * 60 * 60 * 1000;
+
+const DATE_FORMAT = "mmm d";
+const DEFAULT_TIME_FORMAT = "h:mm\\ AM/PM";
+
+// A bare ">" is legal in XML text and attribute values, and real writers leave it bare, so this does too:
+// a reader that stops a tag at the first ">" it sees must be caught by these files.
+function escapeXml(text) {
+  return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+}
+
+function columnLetters(column) {
+  let letters = "";
+  for (let remaining = column; remaining > 0; remaining = Math.floor((remaining - 1) / 26)) {
+    letters = String.fromCharCode(65 + ((remaining - 1) % 26)) + letters;
+  }
+  return letters;
+}
+
+function dateSerial(isoDate, date1904) {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  const epoch = date1904 ? Date.UTC(1904, 0, 1) : Date.UTC(1899, 11, 30);
+  return (Date.UTC(year, month - 1, day) - epoch) / MILLISECONDS_IN_A_DAY;
+}
+
+function timeSerial(time) {
+  const [hours, minutes] = time.split(":").map(Number);
+  return (hours * 60 + minutes) / (24 * 60);
+}
+
+/** A zip archive from `[name, text]` pairs. `streamed` writes each entry the way a streaming writer
+ *  does: zeros in the local header and the real sizes in a data descriptor after the data. */
+function zipArchive(files, { compression, streamed, localExtraBytes, archiveComment }) {
+  const encoder = new TextEncoder();
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+  for (const [name, text] of files) {
+    const nameBytes = encoder.encode(name);
+    const content = encoder.encode(text);
+    const data = compression === "stored" ? content : deflateRawSync(content);
+    const checksum = crc32(content);
+    const flags = streamed ? 0x0008 : 0;
+    const method = compression === "stored" ? 0 : 8;
+
+    const local = Buffer.alloc(30);
+    local.writeUInt32LE(0x04034b50, 0);
+    local.writeUInt16LE(20, 4);
+    local.writeUInt16LE(flags, 6);
+    local.writeUInt16LE(method, 8);
+    local.writeUInt32LE(streamed ? 0 : checksum, 14);
+    local.writeUInt32LE(streamed ? 0 : data.length, 18);
+    local.writeUInt32LE(streamed ? 0 : content.length, 22);
+    local.writeUInt16LE(nameBytes.length, 26);
+    local.writeUInt16LE(localExtraBytes, 28);
+    const descriptor = Buffer.alloc(streamed ? 16 : 0);
+    if (streamed) {
+      descriptor.writeUInt32LE(0x08074b50, 0);
+      descriptor.writeUInt32LE(checksum, 4);
+      descriptor.writeUInt32LE(data.length, 8);
+      descriptor.writeUInt32LE(content.length, 12);
+    }
+    const entry = Buffer.concat([local, nameBytes, Buffer.alloc(localExtraBytes), data, descriptor]);
+
+    const central = Buffer.alloc(46);
+    central.writeUInt32LE(0x02014b50, 0);
+    central.writeUInt16LE(20, 4);
+    central.writeUInt16LE(20, 6);
+    central.writeUInt16LE(flags, 8);
+    central.writeUInt16LE(method, 10);
+    central.writeUInt32LE(checksum, 16);
+    central.writeUInt32LE(data.length, 20);
+    central.writeUInt32LE(content.length, 24);
+    central.writeUInt16LE(nameBytes.length, 28);
+    central.writeUInt32LE(offset, 42);
+    centralParts.push(central, nameBytes);
+
+    localParts.push(entry);
+    offset += entry.length;
+  }
+  const centralDirectory = Buffer.concat(centralParts);
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0);
+  end.writeUInt16LE(files.length, 8);
+  end.writeUInt16LE(files.length, 10);
+  end.writeUInt32LE(centralDirectory.length, 12);
+  end.writeUInt32LE(offset, 16);
+  end.writeUInt16LE(archiveComment.length, 20);
+  return new Uint8Array(Buffer.concat([...localParts, centralDirectory, end, archiveComment]));
+}
+
+/** Build an .xlsx file from `[{ tab, rows }]`, each row an array of cells. A cell is a string, a number,
+ *  a boolean, null for blank, or one of: `{ time: "HH:MM" }`, `{ date: "YYYY-MM-DD" }`,
+ *  `{ number, formatCode }` (a number shown through a number format of the test's choosing),
+ *  `{ formula, text }` (a formula with its cached text), `{ error: "#REF!" }`,
+ *  `{ runs: [text, ...], phonetic }` (a string split into runs, with an optional phonetic guide).
+ *
+ *  Options, each off unless given: `compression` ("deflate" or "stored"), `streamed`, `localExtraBytes`,
+ *  `strings` ("shared" or "inline"), `absoluteTargets`, `dotTargets`, `reversedSheetFiles`, `tagPrefix`,
+ *  `date1904`, `timeFormatCode`, `emptyElementBlanks` (write a blank cell as an element with no value
+ *  instead of leaving it out), `formattedBlankRows` (how many value-less rows to append to every
+ *  sheet), `sharedStringsFile` and `stylesFile` (those parts' names), `archiveComment` (a Buffer). */
+export function buildSlabFile(tabs, options = {}) {
+  const {
+    compression = "deflate", streamed = false, localExtraBytes = 0, strings = "shared",
+    absoluteTargets = false, dotTargets = false, reversedSheetFiles = false, tagPrefix = "", date1904 = false,
+    timeFormatCode = DEFAULT_TIME_FORMAT, emptyElementBlanks = false, formattedBlankRows = 0,
+    sharedStringsFile = "sharedStrings.xml", stylesFile = "styles.xml", archiveComment = Buffer.alloc(0),
+  } = options;
+  // Style 0 is General; every other style is a number format, added the first time a cell asks for it.
+  const formatCodes = [];
+  const styleFor = (formatCode) => {
+    if (!formatCodes.includes(formatCode)) formatCodes.push(formatCode);
+    return formatCodes.indexOf(formatCode) + 1;
+  };
+  const prefix = tagPrefix ? `${tagPrefix}:` : "";
+  const sharedStrings = [];
+  const sharedIndex = (itemXml) => sharedStrings.push(itemXml) - 1;
+  const textItem = (text) => `<t xml:space="preserve">${escapeXml(text)}</t>`;
+
+  function cellXml(cell, reference) {
+    const open = (attributes) => `<${prefix}c r="${reference}"${attributes}>`;
+    const close = `</${prefix}c>`;
+    const value = (text) => `<${prefix}v>${escapeXml(text)}</${prefix}v>`;
+    if (cell === null || cell === undefined) {
+      if (!emptyElementBlanks) return "";
+      // The three shapes a serializer gives a cell that holds nothing.
+      return [open(' t="s"') + close, open(' t="s"') + `<${prefix}v/>` + close, open(' t="b"') + close][reference.length % 3];
+    }
+    if (typeof cell === "number") return open("") + value(cell) + close;
+    if (typeof cell === "boolean") return open(' t="b"') + value(cell ? 1 : 0) + close;
+    if (typeof cell === "string") {
+      if (strings === "inline") return open(' t="inlineStr"') + `<${prefix}is>${textItem(cell).replace(/<(\/?)t/g, `<$1${prefix}t`)}</${prefix}is>` + close;
+      return open(' t="s"') + value(sharedIndex(textItem(cell))) + close;
+    }
+    if (cell.time) return open(` s="${styleFor(timeFormatCode)}"`) + value(timeSerial(cell.time)) + close;
+    if (cell.date) return open(` s="${styleFor(DATE_FORMAT)}"`) + value(dateSerial(cell.date, date1904)) + close;
+    if (cell.formatCode) return open(` s="${styleFor(cell.formatCode)}"`) + value(cell.number) + close;
+    if (cell.error) return open(' t="e"') + `<${prefix}f>A1/0</${prefix}f>` + value(cell.error) + close;
+    if (cell.formula) return open(' t="str"') + `<${prefix}f>${escapeXml(cell.formula)}</${prefix}f>` + value(cell.text) + close;
+    if (cell.runs) {
+      const runs = cell.runs.map((run) => `<r><rPr><b/></rPr>${textItem(run)}</r>`).join("");
+      const phonetic = cell.phonetic ? `<rPh sb="0" eb="1">${textItem(cell.phonetic)}</rPh>` : "";
+      return open(' t="s"') + value(sharedIndex(runs + phonetic)) + close;
+    }
+    throw new Error(`slab_fixture: unknown cell ${JSON.stringify(cell)}`);
+  }
+
+  const sheetXmls = tabs.map(({ rows }) => {
+    const rowXmls = rows.map((row, rowIndex) => {
+      const cells = row.map((cell, columnIndex) => cellXml(cell, `${columnLetters(columnIndex + 1)}${rowIndex + 1}`)).join("");
+      return cells ? `<${prefix}row r="${rowIndex + 1}">${cells}</${prefix}row>` : "";
+    });
+    for (let extra = 0; extra < formattedBlankRows; extra += 1) {
+      const rowNumber = rows.length + extra + 1;
+      rowXmls.push(`<${prefix}row r="${rowNumber}"><${prefix}c r="A${rowNumber}" s="${styleFor(DATE_FORMAT)}"/><${prefix}c r="B${rowNumber}" s="0"/></${prefix}row>`);
+    }
+    const namespace = tagPrefix ? `xmlns:${tagPrefix}="${MAIN_NAMESPACE}"` : `xmlns="${MAIN_NAMESPACE}"`;
+    return `<?xml version="1.0" encoding="UTF-8"?><${prefix}worksheet ${namespace}><${prefix}sheetData>${rowXmls.join("")}</${prefix}sheetData></${prefix}worksheet>`;
+  });
+
+  // The file a sheet lives in is whatever the relationships part says. Reversing the numbering makes
+  // "sheet1.xml" the LAST tab, which a reader that guesses paths from tab order gets wrong.
+  const fileNumber = (index) => (reversedSheetFiles ? tabs.length - index : index + 1);
+  const targetPrefix = absoluteTargets ? "/xl/" : dotTargets ? "./" : "";
+  const target = (index) => `${targetPrefix}worksheets/sheet${fileNumber(index)}.xml`;
+
+  const workbookXml = `<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="${MAIN_NAMESPACE}" xmlns:r="${RELATIONSHIPS_NAMESPACE}">`
+    + `<workbookPr${date1904 ? ' date1904="1"' : ""}/><sheets>`
+    + tabs.map(({ tab }, index) => `<sheet name="${escapeXml(tab)}" sheetId="${index + 1}" r:id="rId${index + 1}"/>`).join("")
+    + "</sheets></workbook>";
+  const workbookRelationships = `<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="${PACKAGE_RELATIONSHIPS}">`
+    + tabs.map((unused, index) => `<Relationship Id="rId${index + 1}" Type="${RELATIONSHIPS_NAMESPACE}/worksheet" Target="${target(index)}"/>`).join("")
+    + `<Relationship Id="rIdStrings" Type="${RELATIONSHIPS_NAMESPACE}/sharedStrings" Target="${targetPrefix}${sharedStringsFile}"/>`
+    + `<Relationship Id="rIdStyles" Type="${RELATIONSHIPS_NAMESPACE}/styles" Target="${targetPrefix}${stylesFile}"/>`
+    + "</Relationships>";
+  const stylesXml = `<?xml version="1.0" encoding="UTF-8"?><styleSheet xmlns="${MAIN_NAMESPACE}"><numFmts count="${formatCodes.length}">`
+    + formatCodes.map((formatCode, index) => `<numFmt numFmtId="${164 + index}" formatCode="${escapeXml(formatCode)}"/>`).join("")
+    + `</numFmts><cellXfs count="${formatCodes.length + 1}"><xf numFmtId="0"/>`
+    + formatCodes.map((formatCode, index) => `<xf numFmtId="${164 + index}" applyNumberFormat="1"/>`).join("")
+    + "</cellXfs></styleSheet>";
+  const sharedStringsXml = `<?xml version="1.0" encoding="UTF-8"?><sst xmlns="${MAIN_NAMESPACE}">`
+    + sharedStrings.map((item) => `<si>${item}</si>`).join("") + "</sst>";
+
+  const files = [
+    ["[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"/>'],
+    ["xl/workbook.xml", workbookXml],
+    ["xl/_rels/workbook.xml.rels", workbookRelationships],
+    [`xl/${stylesFile}`, stylesXml],
+    [`xl/${sharedStringsFile}`, sharedStringsXml],
+    ...sheetXmls.map((xml, index) => [`xl/worksheets/sheet${fileNumber(index)}.xml`, xml]),
+  ];
+  return zipArchive(files, { compression, streamed, localExtraBytes, archiveComment });
+}
+
+const INVENTED_ROWS = {
+  Cleaning: [
+    ["Entry", "Career", "Hall"],
+    ["Stove and counters", "Health", "Kitchen"],
+    ["Bookshelves", "Knowledge", "Study"],
+    ["Bath and basin", "Family", "Bathroom"],
+  ],
+  "Friends&Family": [
+    ["Rowan Vale", { date: "2026-11-02" }, "RV", "Champion", "M", "32", 9, "5 ft 6", "Leo", "Libra", "Warm autumn", 32, 30, null, "Classic", "Rectangle", "Prefers wool"],
+    ["Juniper Vale", { date: "2026-11-02" }, "JV", "Knight", "S", null, 7, null, "Aries", null, "Cool summer", null, null, null, null, null, null],
+    ["Ash Vale", { date: "2026-10-12" }, "AV", "Knight", "L", "34", null, null, null, null, "Deep winter", 34, 32, null, "Sporty", null, null],
+    ["Grandma Fern", { date: "2026-09-01" }, "GF", "Royal", null, null, null, null, "Pisces", null, "Soft summer", null, null, null, null, null, "Reads large print"],
+    ["Cousin Reed", { date: "2026-08-20" }, "CR", "Guest", null, null, null, null, null, null, "Light spring", null, null, null, null, null, null],
+    ["Biscuit", { date: "2026-07-04" }, "BI", null, null, null, null, null, null, null, "Golden", null, null, null, null, null, "The dog"],
+  ],
+  Health: [
+    ["Heat above 30 degrees", "Water bottles before leaving"],
+    ["Pollen count high", "Windows closed until evening"],
+  ],
+  Meals: [
+    ["Winter", "Cabbage", "Carrot", "Leek", "Parsnip", "Apple", "Pear", "Orange", "Potato", "Lentils", "Thyme", "Roast with trimmings", "Mustard vinaigrette", "Leek and potato soup with cheese toasties", "Baked apples", "Trifle"],
+    ["Summer", "Tomato", "Courgette", "Cucumber", "Sweetcorn", "Strawberry", "Peach", "Melon", "Rice", "Chickpeas", "Basil", "Garden barbecue", "Lemon and herb", "Gazpacho with a tomato sandwich and green salad", "Fruit salad", "Pavlova"],
+  ],
+  Operations: [
+    [1, "Sunday", "TASK", "Prep", "Hall"],
+    [2, "Monday", "MEAL", "Focus", "Kitchen"],
+    [3, "Tuesday", "TASK", "Prep", "Study"],
+    [4, "Wednesday", "MEAL", "Focus", "Bathroom"],
+    [5, "Thursday", "TASK", "Prep", "Hall"],
+    [6, "Friday", "MEAL", "Focus", "Kitchen"],
+    [7, "Saturday", "TASK", "Prep", null],
+    [8, "Sunday", "MEAL", "Prep", "Study"],
+    [9, "Monday", "TASK", "Focus", "Bathroom"],
+    [10, "Tuesday", "MEAL", "Prep", "Hall"],
+    [11, "Wednesday", "TASK", "Focus", "Kitchen"],
+    [12, "Thursday", "MEAL", "Prep", "Study"],
+    [13, "Friday", "TASK", "Focus", "Bathroom"],
+    [14, "Saturday", "MEAL", "Prep", null],
+  ],
+  "Spirituality&Development": [
+    ["Winter", "On or after December 1", "December to February", "Midwinter", "Rest", "Letters to friends"],
+    ["Summer", "On or after June 1", "June to August", "Midsummer", "Generosity", "Garden journal"],
+  ],
+  Work: [
+    ["Early", "6:00 AM - 12:00 PM"],
+    ["Midday", "12:00 PM - 5:00 PM"],
+    ["Late", "5:00 PM - 10:00 PM"],
+  ],
+  Events: [
+    [3, "Library story hour", { time: "10:00" }, { time: "11:00" }, "Fixed", { time: "09:30" }, null, null, "Juniper Vale", "https://example.org/story-hour"],
+    [9, "Boiler service", { time: "14:00" }, { time: "15:30" }, "Flexible", null, null, null, "Operations", null],
+    [12, "Choir practice", { time: "19:00" }, { time: "20:30" }, "Fixed", { time: "18:40" }, null, null, "Rowan Vale", null],
+  ],
+  Shopping: [
+    [3, "Replaces something worn out"],
+    [2, "Needed within the fortnight"],
+    [1, "On sale this week"],
+  ],
+  Tasks: [
+    [1, "Cleaning", "Hall", "Shake out the mats"],
+    [2, "Meals", "Batch cooking", "Cook the lentil base"],
+    [2, "Juniper Vale", "School", "Pack the library bag"],
+    [5, "Ash Vale", "Garden", "Water the tomatoes"],
+    [8, "Operations", "Bins", "Recycling to the kerb"],
+    [9, "Juniper Vale", "Pets", "Brush Biscuit"],
+    [13, "Rowan Vale", "Letters", "Write to Grandma Fern"],
+  ],
+};
+
+/** An invented household's slab as `[{ tab, rows }]`, header rows included, in the contract's tab order.
+ *  A fresh copy every call, so a test may change any cell of it. */
+export function inventedTabs() {
+  return SLAB_TABS.map((contract) => ({
+    tab: contract.tab,
+    rows: [[...contract.headers], ...INVENTED_ROWS[contract.tab].map((row) => [...row])],
+  }));
+}
+
+/** The headers of `Friends&Family` the invented household stars, and the one cell of them it shows anyway. */
+export const INVENTED_STARRED_HEADERS = Object.freeze(["Shirt", "Pants", "Shoe", "Height", "Sun-sign", "Venus-rising", "Physical Coloring", "Waist", "Inseam", "Bust", "Style", "Body Type"]);
+export const INVENTED_STARRED_CELL = Object.freeze({ person: "Rowan Vale", header: "Sun-sign", written: "Leo*", shown: "Leo" });
+
+/** inventedTabs with stars: the personal columns of `Friends&Family` are starred, to keep them off the
+ *  screen, and one cell in them ends with a star, to show it anyway. */
+export function inventedTabsWithStars() {
+  const tabs = inventedTabs();
+  const rows = rowsOf(tabs, "Friends&Family");
+  const [headers] = rows;
+  for (const header of INVENTED_STARRED_HEADERS) headers[headers.indexOf(header)] = `${header}*`;
+  const shownRow = rows.find((row) => row[0] === INVENTED_STARRED_CELL.person);
+  shownRow[headers.indexOf(`${INVENTED_STARRED_CELL.header}*`)] = INVENTED_STARRED_CELL.written;
+  return tabs;
+}
+
+/** The rows of one tab of a slab built by inventedTabs, header row first. */
+export function rowsOf(tabs, tabName) {
+  return tabs.find((entry) => entry.tab === tabName).rows;
+}

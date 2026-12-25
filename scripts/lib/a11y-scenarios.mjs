@@ -5,7 +5,11 @@
 // Centralising these definitions ensures that all accessibility and layout gates audit the
 // identical populated states and opened disclosure scenarios.
 
-import { readFileSync } from "node:fs";
+import { keepKey } from "../../src/lib/keeps/keep-store.js";
+import { keepHolders, makeKeep } from "../../src/lib/keeps/make-keep.js";
+import { chisel } from "../../src/lib/slab/chisel.js";
+import { readSlab } from "../../src/lib/slab/read-slab.js";
+import { buildSlabFile, inventedTabsWithStars } from "../../tests/slab_fixture.mjs";
 
 export const WIDE_FACE_VIEWPORT = { width: 1920, height: 900 };
 
@@ -31,31 +35,28 @@ export const SEEDED_SITE_ACHIEVEMENTS = JSON.stringify({
   unlocks: { player: { unlocked_at: 1756425600 } },
 });
 
-export const sampleKeepSeed = readFileSync(
-  new URL("../../tests/fixtures/keep.sample.json", import.meta.url),
-  "utf8"
-);
-
-export const otherHouseholdSeed = readFileSync(
-  new URL("../../tests/fixtures/keep.other-household.json", import.meta.url),
-  "utf8"
-);
-
-// A keep whose season focuses on every category, built from the sample so nothing else about it changes.
-// The seven come from data/categories.json — the shipped default and the list's one authored home — so
-// this module does not carry a separate copy of the closed set.
-const categories = JSON.parse(
-  readFileSync(new URL("../../data/categories.json", import.meta.url), "utf8")
-);
-const everyStoneFocus = categories.order.map((key) => ({
-  key,
-  label: categories.categories[key].label,
-}));
-export const sampleKeep = JSON.parse(sampleKeepSeed);
-export const everyStoneKeepSeed = JSON.stringify({
-  ...sampleKeep,
-  season: { ...sampleKeep.season, focus: everyStoneFocus },
-});
+// The keeps the gates audit are made here, from the invented household's slab, by the site's own
+// reader, chisel and keep maker. Nothing keep-shaped is committed, and a gate can never drift from
+// what the site really writes. The slab's bytes are kept too, for the scenario that uploads it.
+// The household stars some of its columns, so the gates audit a page that leaves columns out.
+const inventedSlabBytes = buildSlabFile(inventedTabsWithStars());
+const inventedSlab = await readSlab(inventedSlabBytes);
+if (!inventedSlab.ok) throw new Error(`the invented slab was refused: ${inventedSlab.reason}`);
+const inventedStones = chisel(inventedSlab.tabs, inventedSlab.starred, inventedSlab.starredTabs);
+const [championHolder, knightHolder] = keepHolders(inventedStones);
+export const championKeepSeed = JSON.stringify(makeKeep(inventedStones, championHolder));
+export const knightKeepSeed = JSON.stringify(makeKeep(inventedStones, knightHolder));
+/** Where the seeded profile's keep is stored. */
+export const SEEDED_KEEP_KEY = keepKey(SEEDED_PROFILE.activeWeightsId);
+/** A saved profile holding the Champion's keep: the state every keep-fed page is audited in. */
+export const PROFILE_WITH_KEEP_SEED = {
+  "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE),
+  [SEEDED_KEEP_KEY]: championKeepSeed,
+};
+// The scenario that uploads a slab runs inside the page, which cannot be handed bytes. They ride in on
+// a storage record the scenario reads and removes before it builds the file.
+const SLAB_HANDOVER_KEY = "gate.invented-slab";
+const inventedSlabBase64 = Buffer.from(inventedSlabBytes).toString("base64");
 
 // The /profile/ achievements board renders its unlocked rows and delete button, and /games/ its
 // board and a tile's progress line, only when a game has recorded unlocks — seed invented saves so
@@ -119,28 +120,34 @@ export const siteAchievements = JSON.stringify({
   },
 });
 
-// Plant the five standard localStorage stores before navigation so pages see returning user state.
+// Plant the standard localStorage stores before navigation so pages see returning user state: a saved
+// profile holding the Champion's keep, and the games' saves.
 export async function addPopulatedStateInitScript(target) {
   await target.addInitScript(
-    ([settings, seed, gameUnlocks, formerKeyUnlocks, siteUnlocks, gameScores, formerGameScores]) => {
+    ([settings, keepStorageKey, seed, gameUnlocks, formerKeyUnlocks, siteUnlocks, gameScores, formerGameScores]) => {
       localStorage.setItem("fortknight.user-settings", settings);
-      localStorage.setItem("beinsiculous.keep", seed);
+      localStorage.setItem(keepStorageKey, seed);
       localStorage.setItem("beinsiculous.games.tong.achievements", gameUnlocks);
       localStorage.setItem("beinsiculous.games.pong.achievements", formerKeyUnlocks);
       localStorage.setItem("beinsiculous.games.food-pyramid.scores", gameScores);
       localStorage.setItem("beinsiculous.games.breakout.scores", formerGameScores);
       localStorage.setItem("beinsiculous.achievements", siteUnlocks);
     },
-    [JSON.stringify({ schemaVersion: 2 }), sampleKeepSeed, tongAchievements, formerKeyAchievements, siteAchievements, foodPyramidScores, formerKeyScores]
+    [JSON.stringify(SEEDED_PROFILE), SEEDED_KEEP_KEY, championKeepSeed, tongAchievements, formerKeyAchievements, siteAchievements, foodPyramidScores, formerKeyScores]
   );
 }
 
-// Keep-fed routes re-audited under the second household's keep fixture.
-export const SEED_FED_ROUTES = new Set([
+// Keep-fed routes audited a second time with a Knight's keep saved. A Knight's keep carries four of
+// the eight stones, and of Events, Tasks and Friends&Family only the knight's own rows, so these pages
+// take their other states: a stone the
+// keep does not carry, and tabs with a single row.
+export const KNIGHT_KEEP_ROUTES = new Set([
   "/fortknight/",
   "/fortknight/keep/",
+  "/fortknight/fortknight/",
+  "/fortknight/fixknit/",
+  "/fortknight/funknee/",
   "/fortknight/folkknowledge/",
-  "/fortknight/forkknife/",
 ]);
 
 /** What the page sweep cannot see, opened and then audited: one entry per element and state.
@@ -155,13 +162,11 @@ export const SEED_FED_ROUTES = new Set([
  *  Duplicate control is hidden until a profile is saved, while /fortknight/achievements/ opens the
  *  first-achievement prompt at boot only when achievements exist and no profile is saved.
  *
- *  The face nav's Peripheral strip (src/components/FaceNav.astro) is a closed <details>, and axe prunes
- *  a closed details' contents, so its links are audited only here, open — in every state the bar can
- *  take: the sample keep's four focus pills with three stones behind Peripheral, no keep with all
- *  seven behind it, the same four-and-three inside the ☰ on a phone (the nested column has its own
- *  rules in faces.css), and a keep focusing on every stone, where the pill is hidden and seven are
- *  promoted. Each entry first asserts the partition it expects, so promotion — which the script does
- *  at boot and no other gate can observe — fails the build with the counts it saw. */
+ *  The face nav's Stones dropdown (src/components/FaceNav.astro) is a closed <details>, and axe prunes
+ *  a closed details' contents, so its eight links are audited only here, open: across the bar at the
+ *  wide fold, and inside the ☰ on a phone, where the nested column has rules of its own in faces.css.
+ *
+ *  The slabs-to-keep page lists keeps only after a file is chosen, so a slab is chosen here. */
 /** Opens the editor pages' Help: static markup, but display: none until showModal(), so the page
  *  sweep sees none of its prose. Both editor surfaces render one, and their contents differ. */
 const openHelpDialog = () => {
@@ -303,73 +308,79 @@ export const OPENED_ELEMENT_ROUTES = [
     },
   },
   {
-    route: "/fortknight/fixknitt/",
-    seed: {
-      "beinsiculous.keep": sampleKeepSeed,
-      "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE),
+    // The page opens on the keep's own person; everyone else is drawn only once this is pressed.
+    route: "/fortknight/folkknowledge/",
+    seed: PROFILE_WITH_KEEP_SEED,
+    label: "all fort knights",
+    shots: true,
+    waitFor: ".fort-knight-groups",
+    open: () => {
+      const button = [...document.querySelectorAll(".period-actions button")].find((entry) => entry.textContent.startsWith("All fort knights"));
+      if (!button) return "the All fort knights button was not found";
+      button.click();
+      return true;
     },
-    label: "peripheral with a saved profile at the wide fold",
+  },
+  {
+    route: "/fortknight/fixknit/",
+    seed: PROFILE_WITH_KEEP_SEED,
+    label: "stones dropdown at the wide fold",
     viewport: WIDE_FACE_VIEWPORT,
     shots: true,
-    waitFor: "details.nav-peripheral[open]",
+    waitFor: "details.nav-stones[open]",
     open: () => {
-      const promoted = Array.from(document.querySelectorAll(".nav-links > a[data-category]"));
-      const inside = Array.from(document.querySelectorAll(".nav-peripheral-panel a[data-category]"));
-      const promotedKeys = promoted.map((link) => link.dataset.category);
-      const expectedKeys = ["meals", "cleaning", "working", "health"];
-      const orderMatches =
-        promotedKeys.length === 4 &&
-        promotedKeys.every((key, index) => key === expectedKeys[index]);
-      if (!orderMatches || inside.length !== 3) {
-        return `unexpected counts: promoted ${promoted.length} [${promotedKeys.join(", ")}], inside ${inside.length}`;
-      }
-      const details = document.querySelector("details.nav-peripheral");
-      if (!details) return "details.nav-peripheral not found";
+      const inside = document.querySelectorAll(".nav-stones-panel a");
+      if (inside.length !== 8) return `expected eight stones in the dropdown, found ${inside.length}`;
+      const details = document.querySelector("details.nav-stones");
+      if (!details) return "details.nav-stones not found";
       details.open = true;
       return true;
     },
   },
   {
-    route: "/fortknight/fixknitt/",
-    seed: {},
-    label: "peripheral",
-    viewport: WIDE_FACE_VIEWPORT,
-    waitFor: "details.nav-peripheral[open]",
-    open: () => {
-      const promoted = Array.from(document.querySelectorAll(".nav-links > a[data-category]"));
-      const inside = Array.from(document.querySelectorAll(".nav-peripheral-panel a[data-category]"));
-      if (promoted.length !== 0 || inside.length !== 7) {
-        return `unexpected counts: promoted ${promoted.length}, inside ${inside.length}`;
-      }
-      const details = document.querySelector("details.nav-peripheral");
-      if (!details) return "details.nav-peripheral not found";
-      details.open = true;
-      return true;
-    },
-  },
-  {
-    // Inside the ☰ on a phone: the strip is a nested, indented column with rules of its own
-    // (faces.css, `.menu-panel .nav-peripheral-panel`), and both disclosures must be open to see it.
-    route: "/fortknight/fixknitt/",
-    seed: { "beinsiculous.keep": sampleKeepSeed },
-    label: "peripheral, phone",
+    // Inside the ☰ on a phone: the dropdown is a nested, indented column with rules of its own
+    // (faces.css, `.menu-panel .nav-stones-panel`), and both disclosures must be open to see it.
+    route: "/fortknight/fixknit/",
+    seed: PROFILE_WITH_KEEP_SEED,
+    label: "stones dropdown, phone",
     shots: true,
     viewport: { width: 390, height: 844 },
-    waitFor: "details.nav-peripheral[open]",
+    waitFor: "details.nav-stones[open]",
     open: () => {
-      const promoted = Array.from(document.querySelectorAll(".nav-links > a[data-category]"));
-      const inside = Array.from(document.querySelectorAll(".nav-peripheral-panel a[data-category]"));
-      if (promoted.length !== 4 || inside.length !== 3) {
-        return `unexpected counts: promoted ${promoted.length}, inside ${inside.length}`;
-      }
+      const inside = document.querySelectorAll(".nav-stones-panel a");
+      if (inside.length !== 8) return `expected eight stones in the dropdown, found ${inside.length}`;
       const menu = document.querySelector("details.menu");
-      const details = document.querySelector("details.nav-peripheral");
-      if (!menu || !details) return "details.menu or details.nav-peripheral not found";
+      const details = document.querySelector("details.nav-stones");
+      if (!menu || !details) return "details.menu or details.nav-stones not found";
       menu.open = true;
       details.open = true;
       return true;
     },
   },
+  // On a phone the ☰ is opened as well: the announce gate wants the navigation landmark in the tree, and
+  // a folded menu takes it out. The sideways-scroll reading still covers the list underneath.
+  ...[["slab chosen", undefined], ["slab chosen, phone", { width: 390, height: 844 }]].map(([label, viewport]) => ({
+    route: "/fortknight/keep/",
+    seed: { ...PROFILE_WITH_KEEP_SEED, [SLAB_HANDOVER_KEY]: inventedSlabBase64 },
+    label,
+    shots: true,
+    viewport,
+    waitFor: "#keepsList li button",
+    open: () => {
+      const input = document.getElementById("fileInput");
+      const encoded = localStorage.getItem("gate.invented-slab");
+      if (!(input instanceof HTMLInputElement) || !encoded) return "the file input or the invented slab is missing";
+      localStorage.removeItem("gate.invented-slab");
+      const menu = document.querySelector("details.menu");
+      if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+      const bytes = Uint8Array.from(atob(encoded), (character) => character.charCodeAt(0));
+      const transfer = new DataTransfer();
+      transfer.items.add(new File([bytes], "FortKnight.xlsx"));
+      input.files = transfer.files;
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+      return true;
+    },
+  })),
   {
     route: "/playground/",
     seed: {},
@@ -450,25 +461,6 @@ export const OPENED_ELEMENT_ROUTES = [
     },
   },
   {
-    // Every stone a focus: seven promoted pills and the Peripheral pill hidden — the one branch no
-    // fixture reaches. There is nothing to open; the bar itself is what axe audits.
-    route: "/fortknight/fixknitt/",
-    seed: { "beinsiculous.keep": everyStoneKeepSeed },
-    label: "peripheral, every stone a focus",
-    viewport: WIDE_FACE_VIEWPORT,
-    waitFor: ".nav-links > a[data-category]",
-    open: () => {
-      const promoted = Array.from(document.querySelectorAll(".nav-links > a[data-category]"));
-      const inside = Array.from(document.querySelectorAll(".nav-peripheral-panel a[data-category]"));
-      const details = document.querySelector("details.nav-peripheral");
-      if (!(details instanceof HTMLDetailsElement)) return "details.nav-peripheral not found";
-      if (promoted.length !== 7 || inside.length !== 0 || !details.hidden) {
-        return `unexpected state: promoted ${promoted.length}, inside ${inside.length}, peripheral hidden ${details.hidden}`;
-      }
-      return true;
-    },
-  },
-  {
     route: "/",
     seed: {},
     label: "a11y panel",
@@ -478,7 +470,7 @@ export const OPENED_ELEMENT_ROUTES = [
   },
   {
     route: "/fortknight/",
-    seed: { "beinsiculous.keep": sampleKeepSeed },
+    seed: PROFILE_WITH_KEEP_SEED,
     label: "a11y panel",
     shots: true,
     waitFor: ".a11y-controls[open] .a11y-panel",

@@ -87,18 +87,3 @@ export function localTodayIsoDate(now = new Date()) {
   const day = String(now.getDate()).padStart(2, "0");
   return `${now.getFullYear()}-${month}-${day}`;
 }
-
-/** Which of `blocks` ({key, start, end}) contains the wall time `time` (HH:MM); wraps past midnight. Null when none.
- *  Twin of tests/champion_reference.py's block_key_for_time, which the resolver's parity suite
- *  compares it against over every minute of the day (tests/test_clock.py). */
-export function blockKeyForTime(blocks, time) {
-  const minutes = timeStringToMinutes(time);
-  for (const block of blocks) {
-    const start = timeStringToMinutes(block.start);
-    let end = timeStringToMinutes(block.end);
-    if (end <= start) end += MINUTES_PER_DAY; // a block that runs past midnight
-    if (minutes >= start && minutes < end) return block.key;
-    if (minutes + MINUTES_PER_DAY >= start && minutes + MINUTES_PER_DAY < end) return block.key;
-  }
-  return null;
-}

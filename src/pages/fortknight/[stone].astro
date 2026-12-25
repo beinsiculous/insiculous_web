@@ -1,0 +1,117 @@
+---
+// A stone's page: the tabs of one stone, drawn from the keep saved on the active profile.
+//
+// Eight static shells are prerendered, one per stone, and every one says the same thing until the
+// script runs: the plan lives only in the visitor's own browser, so a crawler, a build artefact and a
+// stranger all see a page that names the stone and asks for a keep.
+//
+// The page says which of four things is true rather than drawing nothing: no keep is saved; the keep
+// saved here does not carry this stone (a Knight's keep carries four of the eight); a tab is empty;
+// or here are its rows. A column whose header the fort starred in its slab is not drawn, except for a
+// cell the fort ended with a star; the page says how many columns it is leaving out. A tab whose name
+// the fort starred is not drawn at all.
+//
+// A tab is drawn as it stands today (src/lib/keeps/stone-today.js): today's rows, the season's row,
+// the block of the day's row, each with a button for the rest. The Fort Knight stone, the agenda
+// itself, leads with the card of today.
+import FaceLayout from "../../layouts/FaceLayout.astro";
+import { facePath, stonePath } from "../../lib/faces.js";
+import { SLAB_TABS, STONES } from "../../lib/slab/contract.js";
+
+export function getStaticPaths() {
+  return STONES.map((stone) => ({ params: { stone: stonePath(stone.key).slice(0, -1) }, props: { stone } }));
+}
+
+const { stone } = Astro.props;
+const categories = stone.tabs.map((tab) => SLAB_TABS.find((contract) => contract.tab === tab).category);
+const categoryList = categories.length === 1 ? categories[0] : `${categories.slice(0, -1).join(", ")} and ${categories.at(-1)}`;
+const keepPage = facePath("fortknight", "keep/");
+---
+<FaceLayout title={stone.name} face="fortknight">
+  <section class="panel" id="stonePanel" data-stone={stone.key}>
+    <h1>{stone.name}</h1>
+    <p class="muted">The {stone.name} stone is cut from the slab’s {categoryList} {categories.length === 1 ? "tab" : "tabs"}.</p>
+    <p id="stoneStatus" role="status" aria-live="polite">No keep is saved on this profile yet.</p>
+    <div class="button-row" id="stonePrompt">
+      <a class="button" href={keepPage}>Upload a slab or load a keep</a>
+    </div>
+    <noscript><p class="muted">This page needs JavaScript to read your keep.</p></noscript>
+  </section>
+  <div id="stoneBody"></div>
+</FaceLayout>
+
+<script>
+  import { planFortnight } from "../../lib/keeps/fortnight-plan.js";
+  import { drawDayCard } from "../../lib/keeps/fortnight-view.js";
+  import { facePath } from "../../lib/faces.js";
+  import { describeKeep, element } from "../../lib/keeps/keep-view.js";
+  import { readActiveKeep } from "../../lib/keeps/profile-keeps.js";
+  import { drawStoneTab } from "../../lib/keeps/stone-today.js";
+  import { STONES } from "../../lib/slab/contract.js";
+
+  const panel = document.getElementById("stonePanel");
+  const status = document.getElementById("stoneStatus");
+  const prompt = document.getElementById("stonePrompt");
+  const body = document.getElementById("stoneBody");
+  const stone = STONES.find((entry) => entry.key === panel.dataset.stone);
+  /** The stone that is the agenda: its page leads with the card of today, and lists a day's tabs first. */
+  const AGENDA_STONE = "fort-knight";
+  const TABS_A_DAY_LISTS = ["Tasks", "Events"];
+
+  /** Why a tab has no rows, in the keep's own terms. */
+  function emptyTabNote(keep, tab) {
+    const isAKnightsOwnTab = keep.meta.type === "Knight" && (tab === "Events" || tab === "Tasks");
+    if (isAKnightsOwnTab) return `Nothing on the ${tab} tab names ${keep.meta.person}.`;
+    return `The ${tab} tab is empty. What an empty tab should default to is not decided yet.`;
+  }
+
+  function draw(keep) {
+    prompt.hidden = true;
+    const cut = keep.stones.find((entry) => entry.meta.stone === stone.key);
+    if (!cut) {
+      status.textContent = `This is ${describeKeep(keep)}, which does not carry the ${stone.name} stone.`;
+      return;
+    }
+    status.textContent = `From ${describeKeep(keep)}.`;
+    const plan = planFortnight(keep);
+    const headingId = (tab) => `tab-${stone.tabs.indexOf(tab)}`;
+    const isAgenda = stone.key === AGENDA_STONE;
+    const tabs = isAgenda ? [...stone.tabs].sort((first, second) => TABS_A_DAY_LISTS.includes(second) - TABS_A_DAY_LISTS.includes(first) || TABS_A_DAY_LISTS.indexOf(first) - TABS_A_DAY_LISTS.indexOf(second)) : stone.tabs;
+    const today = plan.days.find((day) => day["Day Key"] === plan.todayKey);
+    if (isAgenda && today !== undefined) {
+      const lists = TABS_A_DAY_LISTS
+        .filter((tab) => cut.tabs[tab] !== undefined && !plan.isOffScreen(tab))
+        .map((tab) => ({ tab, id: headingId(tab), rows: plan.rowsOn(tab, plan.todayKey) }));
+      body.appendChild(drawDayCard(plan, today, 2, lists, { titleHref: facePath("fortknight") }));
+    }
+    for (const tab of tabs) {
+      const rows = cut.tabs[tab];
+      if (rows === undefined) continue;
+      const section = element("section", "panel");
+      const heading = element("h2", null, tab);
+      heading.id = headingId(tab);
+      // The count in today's card links here, and a heading takes no focus of its own accord.
+      heading.tabIndex = -1;
+      section.appendChild(heading);
+      if (plan.isOffScreen(tab)) {
+        section.appendChild(element("p", "stone-note muted", `The ${tab} tab is starred in the slab, so none of it is shown here.`));
+        body.appendChild(section);
+        continue;
+      }
+      if (tab === "Operations" && cut.fortnight?.operationsAreDefault) {
+        section.appendChild(element("p", "stone-note muted", "The slab’s Operations tab is empty, so these are the default fourteen days: they start on Sunday and carry no marks."));
+      }
+      const starredCount = (plan.starred[tab] ?? []).length;
+      if (starredCount > 0) {
+        section.appendChild(element("p", "stone-note muted", `${starredCount === 1 ? "One column of this tab is" : `${starredCount} columns of this tab are`} starred in the slab and not shown here, except a cell that ends in a star.`));
+      }
+      if (rows.length === 0) section.appendChild(element("p", "stone-note", emptyTabNote(keep, tab)));
+      else section.appendChild(drawStoneTab(plan, tab, { headingId: heading.id, level: 2 }));
+      body.appendChild(section);
+    }
+  }
+
+  const stored = readActiveKeep();
+  if (stored.status === "cleared" || stored.status === "kept") status.textContent = stored.reason;
+  else if (stored.status === "keep") draw(stored.keep);
+</script>

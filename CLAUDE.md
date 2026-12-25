@@ -1,24 +1,23 @@
 # beinsiculous.com — agent guide
 
-> **Fort Knight restarted from scratch on 2026-12-21** (M's ruling). What the product is now
-> lives in the working set's `docs/fort-knight.md`: one slab, cut in the browser into JSON
-> stones. The rulings this file cites moved to the working set's `docs/archive/`, superseded.
-> **This file still describes the code as it stands**, which implements those rulings until
-> the rebuild. Do not plan new work from it.
-
 One repository, two surfaces of one site (`docs/app.md`): the **Be Insiculous** studio (`/`,
 `/games/`, `/devlog/`, `/engine/`, `/midi-evil/`) and the planner face **FortKnight** (`/fortknight/`), with the
 shared profile at `/profile/`. The second face, **Fork Knife** (`/forkknife/`), was removed from the
 live site on 2026-08-28; its chain stays as design documents (`docs/meal-plan.md`,
-`docs/fork-knife-chain.md`), and its menu views land under `/fortknight/forkknife/` when that page
-is built (`beinsiculous/insiculous_web#18`).
+`docs/fork-knife-chain.md`). `/fortknight/forkknife/` is now the Fork Knife stone's page, which
+draws the slab's `Meals` tab.
 
-**The face is display-only** (ruled 2026-08-30, `docs/megaseed/display-only-face.md` in the working
-set). It reads a keep the visitor loads and renders it; nothing on this site builds one. The
-creation chain that did — the Build, Questionnaire and Assistant pages, the builder JavaScript, the
-Python builder CLIs and the committed bundle — left `main` on 2026-08-30 and is preserved at the
-annotated tag `creation-chain-parked`. Read that ruling and `docs/megaseed/name-drop.md` (the
-current vocabulary) before trusting any older description of how a schedule gets made.
+**The face reads slabs, makes keeps and shows a fortnight** (the transition stage, 2026-12-24).
+A Champion chooses the fort's slab, a ten-tab `.xlsx`, on `/fortknight/keep/`. The browser reads
+it with no dependency, chisels it into eight stones, and makes a keep for each person the slab
+names one for. A keep is JSON: it is saved onto the active in-browser profile or downloaded as a
+file, and a knight loads the file they were given through the same input. Nothing is uploaded.
+What the product is, its words and its rulings live in the working set's `docs/fort-knight.md`;
+read it before changing the face. Two earlier designs are gone from the code and preserved at
+annotated tags: the creation chain (the Build, Questionnaire and Assistant pages, the builder
+JavaScript, the Python builder CLIs and the committed bundle, removed 2026-08-30) at
+`creation-chain-parked`, and the web keep the site read until 2026-12-24 (`meta.format: "keep"`,
+the `sun-a` to `sat-b` day pages, its writer and its schema) at `web-keep-parked`.
 
 The planner is *data first*: a set of JSON files plus companion Markdown docs. An Astro build
 renders the site with no backend. No server ever holds user data or AI credentials.
@@ -31,19 +30,22 @@ focus, weights) is specific to this project.
    day, day keys, seasons, questionnaire, schemas) and *nobody's* schedule — `activities` is empty,
    `menus/` is empty, `days.json` carries no focus. A fresh device starts blank. **Edit these** for
    vocabulary/rules; never put a person's schedule here.
-2. `examples/workbook/` — *the workbook* — a proper noun here, meaning the archived single `FortKnight.xlsx` of August 2026 and never a slab (the working set's `docs/megaseed/name-drop.md`, *The word "workbook"*) — as a **sample data set** (64 activities, the block focus
+2. `examples/workbook/` — *the workbook* — a proper noun here, meaning the archived single `FortKnight.xlsx` of August 2026 and never a slab (the working set's `docs/archive/megaseed/name-drop.md`, *The word "workbook"*) — as a **sample data set** (64 activities, the block focus
    grid, the Spooky Season menu, the baseline weights), laid over `data/` with `--overlay examples/workbook`
    and used by `validate.py` and the tests. Every record keeps its spreadsheet text under `raw`
    (+ `sourceRow`). The CLIs that also read it are gone; `validate.py` is the only one left that takes
    `--overlay`.
-3. `src/` — the site. `src/lib/keep*.js` read and draw a loaded keep; `src/lib/shared/*.js` is what
-   survived the creation chain's removal — `clock.js`, `astronomy.js` and `fortknight-rules.js`
-   (each with a Python twin in `scripts/fk_core/`), plus `user-settings.js` and `profile-names.js`,
-   which have none. **`src/lib/champion/`** is the resolver and the web-keep **writer**
-   (`resolve.js`, `keep-writer.js` — moved here from the Fort Knight phone app on 2026-09-02,
-   Operation MVP): their input is a **Champion's keep**, the fort's complete private file, which this
-   repository never holds — the tests feed them an invented one built by `tests/champion_fixture.py`,
-   and `scripts/export_keep.py` drives the writer over a real one kept outside the checkout.
+3. `src/`: the site. `src/lib/slab/` reads a slab and chisels it into stones (`contract.js` holds
+   the ten tabs and their exact headers, `zip.js`, `xml.js` and `xlsx.js` read the spreadsheet
+   file, `read-slab.js` checks it against the contract and refuses in one sentence, `chisel.js`
+   cuts the stones). `src/lib/keeps/` makes, reads, stores and draws keeps (`make-keep.js`,
+   `read-keep.js`, `keep-store.js`, `profile-keeps.js`, `keep-view.js`, and the fortnight's
+   `fortnight-calendar.js`, `fortnight-plan.js`, `fortnight-view.js`, `period-view.js` and
+   `season-wheel.js`). None of it makes a
+   request. `src/lib/shared/*.js` is what survived the creation chain's removal: `clock.js`,
+   `astronomy.js` and `fortknight-rules.js` (each with a Python twin in `scripts/fk_core/`), plus
+   `user-settings.js` and `profile-names.js`, which have none. The tests build an invented
+   household's slab in memory (`tests/slab_fixture.mjs`); no slab, stone or keep is committed.
 
 **There is no `build/` step and no bundle.** `scripts/build.py` and `build/fortknight.bundle.json`
 were deleted on 2026-08-30, and with them the only path from `data/` to a rendered page — verified:
@@ -53,8 +55,9 @@ visitor sees.
 
 This repository is **public** and holds nobody's schedule. The archived `FortKnight.xlsx` and the
 owner's own import document live outside it, in `source/` (gitignored). A person's schedule reaches
-this site one way only: as a keep the visitor loads into their own browser, kept in `localStorage`
-and never uploaded. Never through `data/`.
+this site one way only: as a slab or a keep file the visitor chooses in their own browser. It is
+read there, a keep made from it is kept in `localStorage`, and nothing is uploaded. Never through
+`data/`.
 
 ## Commands (stdlib Python 3 and Node 24 — `npm ci` is the only install)
 ```
@@ -64,7 +67,9 @@ python3 -m unittest discover tests                # test suite (also `npm run te
 npm run test:scripts                             # browser-script unit tests (also in verify)
 npm run dev                                       # the site: / (studio) + /fortknight/ + /profile/
 npm run validate                                  # validate.py alone
-npm run verify                                    # what CI gates the deploy on: validate + tests + check + build + a11y + the layout gate
+npm run offline                                   # the offline gate: a slab becomes keeps with the network cut (needs a build)
+npm run verify                                    # validate, test:data, test:scripts, check, build, a11y, announce, keyboard, offline,
+                                                  # the layout gate, boot, touch, party-room, test:migrations, test:windows
 ```
 **Six CLIs and `npm run data` are gone** (2026-08-30): `build.py`, `questionnaire_to_weights.py`,
 `generate_grid.py`, `analyze_allocations.py`, `xlsx_to_json.py` and `resolve_date.py`, along with the
@@ -76,22 +81,26 @@ The edit loop is now just: change `data/` → `npm run validate` → tests. Noth
 nothing to commit alongside.
 Every push to `main` (production) or `dev` (staging) deploys (`.github/workflows/deploy.yml`):
 validate → tests → `astro check` → build → axe-core over every page → the announce gate
-(`npm run announce`) → the keyboard gate (`npm run keyboard`) → the layout gate (`LARGE_TEXT=1 npm run shots`) → `wrangler deploy` → a request to the live domain.
+(`npm run announce`) → the keyboard gate (`npm run keyboard`) → the offline gate
+(`npm run offline`) → the layout gate (`LARGE_TEXT=1 npm run shots`) → the boot, Party Room,
+migration and editor-window gates → `wrangler deploy` → a request to the live domain.
 
 ## Coding conventions (apply to Python, JavaScript, and JSON field names)
 - **Human-readable names, no abbreviations.** `estimatedStartTime`, not `estStart`; `dayKey`, not `dk`; `durationMinutes`, not `dur`. Loop variables included (`activity`, not `a`).
-- **DRY** — shared logic lives in `scripts/fk_core/` (Python) or `src/lib/shared/*.js` (plain ES modules with no build step, driven by the tests through node); never copy a rule (day-key order, season rules, time parsing) into a second place. **Three twin pairs survive** the creation chain's removal: `clock.js`/`timeconv.py`, `astronomy.js`/`astronomy.py`, `fortknight-rules.js`/`dates.py`. The file headers name each pair. Change one, change the other. A fourth pair arrived with the writer: `src/lib/champion/resolve.js` and `tests/champion_reference.py`, held by `tests/test_champion_resolve.py` over every date of the fixture's calendar; `tests/test_clock.py` holds `clock.js`'s block rule against that same twin (`beinsiculous/insiculous_web#10` was the gap). Every other "mirrored by" claim you meet in `docs/` refers to a JavaScript file that no longer exists.
+- **DRY** — shared logic lives in `scripts/fk_core/` (Python) or `src/lib/shared/*.js` (plain ES modules with no build step, driven by the tests through node); never copy a rule (day-key order, season rules, time parsing) into a second place. **Three twin pairs survive** the creation chain's removal: `clock.js`/`timeconv.py`, `astronomy.js`/`astronomy.py`, `fortknight-rules.js`/`dates.py`. The file headers name each pair. Change one, change the other. The slab contract has a twin of another kind: `src/lib/slab/contract.js` and the `slab-contract` block of the working set's `docs/fort-knight.md`, held together by the working set's `scripts/check-slab-contract.sh`; `data/schema/stone.schema.json` is held to the same contract by `tests/test_stones.py`. Every other "mirrored by" claim you meet in `docs/` refers to a JavaScript file that no longer exists.
 - **KISS** — the simplest thing that works; stdlib only in Python; `src/lib/shared/` stays framework-free with no build step, the site is plain Astro with no UI framework.
 - **SRP** — one responsibility per module and per script; a script orchestrates, a module implements.
 - Times are `"HH:MM"` 24h strings; dates ISO `YYYY-MM-DD`; durations integer minutes; ids lowercase kebab-case and **immutable** once published.
 
 ## Invariants (validate.py enforces most of these)
-- Exactly 14 day keys in canonical order: `sun-a, mon-b, tue-a, wed-b, thu-a, fri-b, sat-a, sun-b, mon-a, tue-b, wed-a, thu-b, fri-a, sat-b`.
+- Exactly 14 day keys in canonical order in `data/`: `sun-a, mon-b, tue-a, wed-b, thu-a, fri-b, sat-a, sun-b, mon-a, tue-b, wed-a, thu-b, fri-a, sat-b`. This is the `data/` vocabulary only. The face does not use these keys: a slab numbers its days 1 to 14 in a `Day Key` column, and the face shows Day 1 to Day 14.
 - The neutral five-block day: `too-early, early, midday, late, too-late`; only early/midday/late carry a focus and activities. Questionnaire profiles carry their own 2–5 blocks (`weights.*.json` → `blocks`; rule in `docs/questionnaire.md`; a one-focus-block day's block is keyed `flexible` and shown without a header).
-- The site has one face (`docs/app.md`): FortKnight (`/fortknight/`), plus the shared `/profile/` (the studio's skin and chrome, not a face's) and a landing at `/`. The bar shows the stored keep’s focus stones, labelled by category; the rest sit behind **Peripheral** (with no keep loaded, every stone is peripheral); the mapping is `faceNav()`’s `category`. Fort Knight itself has no entry: it is the agenda stone, and the agenda is what the Overview, Keep and the day pages already are. Every entry still has a page, and `scripts/postbuild-check.mjs` check 7 fails the build if one does not — added after three pills spent a day 404ing behind nothing but a written deploy hold.
-- Everything the face does is **read**: the Overview keeps its thesis front-door content while no keep is loaded, with **Open your keep** (to `/fortknight/keep/`) as its primary action, and renders a compact fortnight grid linking to the day pages once a keep is stored; `/fortknight/keep/` and the fourteen `/fortknight/days/<dayKey>/` pages render the loaded keep's blocks, meals and appointments by day key — lookup only, no date resolution — falling back to a load-your-keep message. A profile is created from the buttons on `/` and `/fortknight/`, which is now its permanent home rather than a stopgap. **Every page that wrote anything is gone**, and `/fortknight/{build,questionnaire,assistant,ask}/` hard-404 by ruling — removals get no redirect stub, which is scoped to moves (`myfort`, `settings`, `allocations`, `fortnight` keep theirs, because their targets are alive).
-- `/fortknight/keep/` **will regain building** — slab uploads producing a downloadable keep, per Operation Name Drop (`docs/megaseed/name-drop.md`, `beinsiculous/insiculous_web#24`). That is a new writer, not the parked chain returning.
-- Seven categories: `meals, cleaning, working, spirituality-development, friends-family, health, operations` (+ `flexible` pseudo-focus). The set is closed — a category is a stone — and the web keep's schema enumerates it; subjects are a fort's own, and `data/categories.json` is the shipped default (working set `docs/megaseed/categories.md`, 2026-09-02).
+- The site has one face (`docs/app.md`): FortKnight (`/fortknight/`), plus the shared `/profile/` (the studio's skin and chrome, not a face's) and a landing at `/`. The face's menu is `faceNav()` in `src/lib/faces.js`: **Slabs to keep** (`/fortknight/keep/`), a **Stones** dropdown of the eight stones, and **Achievements**. The Overview has no entry: the brand at the left of the bar is its link. Every entry has a page, and `scripts/postbuild-check.mjs` check 7 fails the build if one does not.
+- Eight stones, one page each through `src/pages/fortknight/[stone].astro`: `fortknight`, `fixknit`, `forkknife`, `freshkeep`, `folkknowledge`, `foekiss`, `funknee`, `fretknot` (a stone's key without its hyphen, `stonePath()`). A stone's page draws each tab as it stands today (`src/lib/keeps/stone-today.js`): today's rows of a tab kept by day, the season's row of a tab kept by season, the row of the `Work` block the clock is in, each with a button for the rest, a wheel where the tab is kept by a stretch of time, and links between tabs kept by the same seasons. `Friends&Family` shows the row of the person the keep is for, with a button for all the fort's knights by the keep each receives. Any other tab with no time in it is a table of all its rows, and a tab whose name the fort starred (`Meals*`) shows nothing but a sentence saying so. Fix Knitt was respelled Fix Knit on 2026-12-24, and `/fortknight/fixknitt/` is a redirect stub.
+- The face writes only into the visitor's own browser. `/fortknight/keep/` (titled Slabs to keep) takes a slab or a keep file through one input, lists the keeps a slab names, and saves one onto the active profile or downloads it. The Overview keeps its prose while no keep is saved and draws the fortnight in its place once one is: two weeks of day tiles round the card of today, which names the season and the `Work` block the clock is in with links to their stone pages, today's tasks under their subjects and its events, and the wheel of the year's seasons. `/fortknight/days/1/` to `/fortknight/days/14/` draw the same with that day in the card; `src/lib/keeps/fortnight-view.js` draws both, from what `fortnight-plan.js` works out. A day's date comes from the fort's seasons (`src/lib/keeps/fortnight-calendar.js`): a season starts where its `Season Start On The Sunday...` cell says in words and restarts the fortnight on day 1. Words the reader does not know are never guessed at, and a keep with no seasons tab (a Knight's) has none, so in both cases the days are Day 1 to Day 14 with no dates and the page says why. A page with nothing to show says which of the cases it is: no keep saved, a keep that does not carry this stone, or an empty tab. A profile is created from the buttons on `/` and `/fortknight/`.
+- `/fortknight/{build,questionnaire,assistant,ask}/` hard-404 by ruling. Removals get no redirect stub, which is scoped to moves: `myfort`, `settings`, `allocations`, `fortnight` and `fixknitt` keep theirs, because their targets are alive.
+- Ten categories: `meals, cleaning, work, spirituality-development, friends-family, health, operations, events, shopping, tasks` (+ `flexible` pseudo-focus). The set is closed. On a slab each category is one tab, and the ten tabs are cut into eight stones because the Fort Knight stone takes `Shopping`, `Events` and `Tasks` (`STONES` in `src/lib/slab/contract.js`; `data/schema/stone.schema.json` enumerates both). Subjects are a fort's own, and `data/categories.json` is the shipped default. The category is `work`, not `working`.
+- **Not built yet:** category slabs (a tab that points at one is refused), Royal's, Guest's and Public keeps (a Royal's or a Guest's is listed as not made yet), dates on a Knight's keep (it carries no seasons), a ruled season rule for a fort that does not start on a Sunday, and defaults for an empty tab other than `Operations` and the seasons.
 - In every menu file present, every day has exactly one brunch, snack, and dinner; every meal-prep `mealRef` resolves to a menu meal (the neutral `data/` has no menu files).
 - Season starts are computed by rule (`fk_core/dates.py` `start_date_for_rule`, one structured rule shape for the workbook seasons and a person's year-split sections), never typed in — the only typed dates are `manual` sections' `knownStarts`; each season restarts the fortnight on its `startDayKey`.
 - Appointment block: week 1 (`sun-a`…`sat-a`) = `midday`, week 2 = `early`.
@@ -104,8 +113,8 @@ more.** The generator, the analyser and the questionnaire→weights CLI were del
 are preserved at `creation-chain-parked`; `fk_core/weights.py` survives only because `validate.py`
 needs one function from it, and it no longer emits a `proposal`. Keep the contract in mind when
 reading `data/schema/weights.schema.json`, which is still validated — but do not design new features
-against a pipeline that is not here. What replaces it is the slab → stone → keep chain in
-`docs/megaseed/name-drop.md`.
+against a pipeline that is not here. What replaces it is the slab → stone → keep chain in the
+working set's `docs/fort-knight.md`.
 
 ## Assistant workspace (no AI in the app) — *the parked chain's design*
 The app never calls an LLM and holds no credentials, and Python scripts never call one either. That
@@ -155,7 +164,7 @@ The local `npm run verify` also includes the touch check. Before publishing a ch
 pages or bundles, verify touch locally in portrait and landscape. The deployment workflow
 does not run that step. See the README for the native GPU option when software capture fails.
 
-**The keep-fed pages are live; the creation chain is gone from `main`.** `main` is production and
+**Branches.** `main` is production and
 only receives merges — `dev` integrates, and a `dev → main` pull request is the deploy. Commit on
 **`m`**, push it, merge `m` into `dev`; never commit straight to `dev`.
 
@@ -169,41 +178,61 @@ alone would reintroduce naming drift. The face branches `fortknightdev` and `for
 chain's playgrounds, never merge, and are local-only as of 2026-08-29 — deleted from origin and kept
 off it by tracked `hooks/pre-push`, installed by the working set's `scripts/setup.sh`.
 
-Live on `main`'s lineage: FortKnight's Overview, `/fortknight/keep/`, the fourteen
-`/fortknight/days/<dayKey>/` pages, `/fortknight/achievements/`, `/profile/`, and the studio pages.
-Fork Knife's `/forkknife/*` routes are removed; its menu rendering lands
-under `/fortknight/forkknife/` (`#18`).
+The face's routes: the Overview (`/fortknight/`), Slabs to keep (`/fortknight/keep/`), the
+fourteen day pages (`/fortknight/days/1/` to `/fortknight/days/14/`), the eight stone pages and
+`/fortknight/achievements/`; beside them `/profile/` and the studio pages. Fork Knife's
+`/forkknife/*` routes are removed.
 
-**The keep** is a small file written by `src/lib/champion/keep-writer.js` from a Champion's keep — by `scripts/export_keep.py` today (the private keep stays outside this checkout), by the slab-upload builder (`#24`) later, and by the phone when it returns: the fourteen
-day keys with their meals, appointments and block shapes, plus a season card and the year wheel. The day keys are the
-format's skeleton: this is a fourteen-day system, so a conforming keep uses exactly the canonical fourteen
-(`sun-a, mon-b, tue-a, wed-b, thu-a, fri-b, sat-a, sun-b, mon-a, tue-b, wed-a, thu-b, fri-a, sat-b`, the order the
-Invariants above pin). The
-visitor loads their own file; it is kept in `localStorage` under `beinsiculous.keep`
-(`src/lib/keep-store.js`), deletable from `/profile/`, and never uploaded. The rendering is
-shared across the three keep-fed pages: `src/lib/keep-view.js` draws the panels, with season
-colours from a **positional palette** — position pinned to first appearance in `year.slices`, never
-keyed to a household's season ids — and one stored-keep boot path serves the Overview, Keep and
-the day pages.
+**The slab** is the fort's one spreadsheet: ten tabs, one per category, with exact header text
+(`src/lib/slab/contract.js`). `read-slab.js` reads the `.xlsx` bytes in the browser with no
+dependency and either returns the ten tabs as plain rows or refuses with one plain sentence naming
+the tab and the cell. It refuses and never repairs, so a keep cannot disagree with the spreadsheet
+the fort is looking at. `*.xlsx` is gitignored here, and the tests build theirs in memory.
 
-The keep-fed pages **resolve nothing** — the keep arrives pre-joined by day key. That is not a shortcut: Fort Knight
-anchors every season on `sun-a` and has transition weeks, while `fk_core/dates.py` and
-`src/lib/shared/fortknight-rules.js` still evaluate the archived `sun-b` starts for Ostara and
-Fimbulsumar, so **running this repository's date evaluator over a keep would be wrong for half the
-year.** Nothing here has to: `src/lib/keep.js` validates and the pages draw.
+**The stones** are what `chisel.js` cuts from those tabs: eight JSON documents
+(`meta.format: "stone"`), each holding the rows of its tabs keyed by header, uninterpreted. The Fix
+Knit stone also carries `fortnight.startWeekday`, the weekday of day 1, and
+`fortnight.operationsAreDefault`, true when the `Operations` tab was empty and the fourteen days are
+the default ones starting on a Sunday.
 
-**A keep is somebody's real schedule, so it must never be committed here.**
-`scripts/fk_core/no_schedules.py` enforces that — it refuses any JSON whose `meta.format` is `"keep"`,
-or which carries `meta`, `calendar`, `days` and `tasks` together, and it reports files it cannot read
-rather than skipping them. `validate.py` runs it, and `npm run verify` runs `validate.py`. Two fixtures are
-exempt by exact path: `tests/fixtures/keep.sample.json`, which `a11y-check.mjs` loads so axe audits
-a page with fourteen real panels instead of an empty file picker, and `tests/fixtures/keep.other-household.json`,
-a second invented household the rendering tests and the a11y gate's second seeded pass use to prove the year wheel's
-colours are positional rather than keyed to one household's season ids — that pass is what certifies the palette's
-contrast on a keep that is not the original household's. Both are invented, and tests assert all of that.
-The resolver and writer suites need a **Champion's** keep too, and get one from a **builder**
-(`tests/champion_fixture.py`) rather than a file: nothing champion-shaped is committed and no
-exemption was added — an exemption of that shape is exactly what the guard's second rule exists to catch.
+**The keep** is made from the stones for one person by `src/lib/keeps/make-keep.js`:
+`{ meta: { format: "fort-knight-keep", version, type, person }, stones }`. Who receives which type
+is the `Keep` column of the slab's `Friends&Family` tab. Two types are made today. A **Champion's**
+keep is every stone whole. A **Knight's** keep holds their own `Friends&Family` row, the `Events`
+and `Tasks` rows whose `Category` cell names them, and `Operations`, `Work` and `Shopping` whole;
+a stone none of whose tabs a knight receives does not travel at all. `read-keep.js` is the one
+check a loaded or stored keep gets before a page draws it, and it is looser than the schema on
+purpose: it ignores a field, stone or tab it does not know, and it refuses a `meta.version`
+higher than its own. A keep is saved under the `localStorage` key
+`beinsiculous.fort-knight-keep.<profileId>` (`keep-store.js`), one per profile, deletable from
+`/profile/`, and never uploaded. `profile-keeps.js` keeps a profile and its keep together: a keep
+moves with its profile on rename and is deleted with it, and no new profile can take a name a keep
+is stored under. Every page that draws a keep boots from `readActiveKeep()` and draws with
+`keep-view.js`, which builds with `createElement` and `textContent` only, because a keep is a file
+someone was handed. `docs/keep-format.md` is the spec of both formats.
+
+**The old web keep is not read.** The key `beinsiculous.keep` is only ever removed: `/profile/`
+says when one is still stored and offers to delete it, and a file with `meta.format` `"keep"` or
+`"myfort"` chosen on `/fortknight/keep/` is refused with a sentence saying so.
+
+**The face resolves no dates.** `fk_core/dates.py` and `src/lib/shared/fortknight-rules.js` still
+evaluate the archived season rules, and no face page imports them. Do not run this repository's
+date evaluator over a keep.
+
+**A slab, a stone or a keep is somebody's real schedule, so none is ever committed here.**
+`scripts/fk_core/no_schedules.py` enforces that: it refuses any JSON whose `meta.format` is
+`"keep"`, `"myfort"`, `"stone"` or `"fort-knight-keep"`, or which carries `meta`, `calendar`,
+`days` and `tasks` together, and it reports files it cannot read instead of skipping them.
+`validate.py` runs it, and `npm run verify` runs `validate.py`. **It exempts no file.** The gates
+that need a keep (`scripts/lib/a11y-scenarios.mjs`) make one at run time from the invented slab,
+with the site's own reader, chisel and keep maker: a Champion's for all four, and a Knight's for a
+second pass of the accessibility gate only.
+
+**The offline gate** (`scripts/offline-check.mjs`, `npm run offline`, in `npm run verify` and the
+deploy workflow) is "never an Insiculous database" as a check. With the network cut it uploads the
+invented slab, saves the Champion's keep, downloads a Knight's keep, loads that file back and opens
+the pages that draw the saved keep, and it fails on any request made while a page holds a
+household's file.
 
 ## Achievements
 
@@ -222,8 +251,8 @@ backup restore writes only the native shapes under the Web Lock contract in the 
 shape; the registry of ids, titles, descriptions and types lives in `src/lib/achievements.js`. Two stores because
 the writers are different programs: a wasm build persists exactly what its engine writes on desktop,
 and sharing a key with the site's own unlocks would let one migrate into the other (the
-`keep-store.js` argument). Initial achievements: `player` (insiculous — opened `/games/`) and
-`moved-in` (fortknight — loaded a keep).
+same reason a keep has a key of its own, `src/lib/keeps/keep-store.js`). Initial achievements: `player` (insiculous — opened `/games/`) and
+`moved-in` (fortknight: saved a keep).
 
 The every-achievement board is the Achievements panel of `/profile/` (`#achievements`). It was
 its own studio page with a nav entry, `/achievements/`, until 2026-11-13; that route is now a
@@ -326,9 +355,13 @@ Hook behavior is covered by `tests/test_hooks.py`.
 | questionnaire questions, answers → weights mapping — *parked design; nothing renders it* | `docs/questionnaire.md`, `data/questionnaire.json` |
 | import document contract — *parked design; the schema is still validated* | `docs/importers.md`, `data/schema/import.schema.json` |
 | the meal plan / Fork Knife (menu, prep + cooking tasks) | `docs/meal-plan.md`, `data/schema/meal-plan.schema.json`, `scripts/fk_core/meal_plan.py` |
-| the keep format — the spec a person hand-makes a keep from, and its machine schema | `docs/keep-format.md`, `data/schema/keep.schema.json` |
+| what Fort Knight is: the words, the slab's ten tabs, the rulings, the open questions | `insiculous/docs/fort-knight.md` in the working set |
+| the slab reader: the contract, the spreadsheet reading, the refusals | `src/lib/slab/contract.js`, `src/lib/slab/read-slab.js`, `src/lib/slab/xlsx.js`, `tests/slab.test.mjs`, `tests/slab_fixture.mjs` |
+| the stones: the chisel and the stone schema | `src/lib/slab/chisel.js`, `data/schema/stone.schema.json`, `tests/stones.test.mjs`, `tests/test_stones.py` |
+| the keeps: making, reading, storing, drawing, and the two formats' spec | `src/lib/keeps/`, `data/schema/fort-knight-keep.schema.json`, `docs/keep-format.md`, `tests/keeps.test.mjs`, `tests/test_fort_knight_keep.py` |
+| the offline gate: no request while a page holds a household's file | `scripts/offline-check.mjs` |
 | how an assistant reads a spreadsheet into an import document — *parked design* | `docs/import-from-spreadsheet.md` |
-| what the site actually is now — the display-only face, page by page | `docs/app.md` |
+| what the site actually is now: the face, page by page | `docs/app.md` |
 | the studio site, games/devlog content, WASM drop-in convention, deploy | `README.md` |
 | devlog posts — Jesse’s and M’s only; an agent never drafts, edits or comments on one | `README.md` § "Content" |
 | accessibility target, the four gates, the manual pass | `README.md`, `scripts/a11y-check.mjs`, `scripts/announce-check.mjs`, `scripts/postbuild-check.mjs` |

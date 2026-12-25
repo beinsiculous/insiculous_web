@@ -436,9 +436,9 @@ try {
       const visited = await walkPageByTab(scenarioPage, expected.length, isModal);
       const findings = keyboardWalkFindings({ expected, visited, isModal });
 
-      if (waitFor.includes("nav-peripheral") || waitFor.includes("a11y-controls")) {
-        const disclosureSelector = waitFor.includes("nav-peripheral")
-          ? "details.nav-peripheral"
+      if (waitFor.includes("nav-stones") || waitFor.includes("a11y-controls")) {
+        const disclosureSelector = waitFor.includes("nav-stones")
+          ? "details.nav-stones"
           : "details.a11y-controls";
         const focusedInside = await scenarioPage.evaluate(
           ({ selector, narrowViewport }) => {
