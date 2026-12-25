@@ -1,0 +1,20 @@
+{
+  "version": "v8",
+  "buildIdentity": "midi-evil-build-48944b3a5213263f373f6d605967ad0e",
+  "heading": {
+    "id": "midi-evil-heading",
+    "tabindex": "-1",
+    "text": "MIDI Evil"
+  },
+  "canvas": "midi-evil-canvas",
+  "current": "midi-evil-current",
+  "live": "midi-evil-live",
+  "notesToggle": "midi-evil-notes-toggle",
+  "leave": "midi-evil-leave",
+  "sentinels": [
+    "midi-evil-enter-first",
+    "midi-evil-enter-last"
+  ],
+  "startAttribute": "data-start",
+  "loading": "Loading the editor"
+}
