@@ -16,6 +16,7 @@
     "shots": "node scripts/screenshot-pages.mjs",
     "boot": "node scripts/boot-check.mjs",
     "touch": "node scripts/touch-check.mjs",
+    "touch:layout": "node scripts/touch-check.mjs --layout-only",
     "party-room": "node scripts/party-room-check.mjs",
     "party-room:turn": "node scripts/party-room-turn-check.mjs",
     "test:migrations": "node scripts/playground-migration-check.mjs && node scripts/playground-transition-check.mjs",

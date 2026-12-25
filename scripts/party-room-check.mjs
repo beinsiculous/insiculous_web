@@ -464,8 +464,7 @@ async function checkPad(browser, origin, { layout, actions }) {
   const { context, page } = await joinRoom(browser, origin, roomCode, { direct: false }, errors);
   try {
     assert.equal(await page.locator("#controller-pad").getAttribute("data-layout"), layout, "the pad is this layout's");
-    // The older layouts split a word at twice the text, which is known and not yet mended.
-    for (const [width, textPixels] of [...PAD_WIDTHS.map((each) => [each, 16]), ...(layout === "move-aim-action" ? [[320, 32]] : [])]) {
+    for (const [width, textPixels] of [...PAD_WIDTHS.map((each) => [each, 16]), [320, 32]]) {
       await page.setViewportSize({ width, height: 844 });
       await page.evaluate((pixels) => { document.documentElement.style.fontSize = `${pixels}px`; }, textPixels);
       const faults = await page.evaluate(layoutFaults);

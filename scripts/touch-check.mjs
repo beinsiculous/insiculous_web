@@ -302,7 +302,14 @@ async function menuOpensUnderTheBar(browser, origin, route) {
 async function fitsATablet(browser, origin, route) {
   for (const fontScale of [0.875, 1, 1.25]) {
     const context = await browser.newContext({ viewport: { width: 1100, height: 800 }, hasTouch: true, isMobile: true });
-    await context.addInitScript((scale) => localStorage.setItem('beinsiculous.a11y', JSON.stringify({ fontScale: scale })), fontScale);
+    await context.addInitScript((scale) => {
+      localStorage.setItem('beinsiculous.a11y', JSON.stringify({ fontScale: scale }));
+      // Hold WebGPU probing pending so software drivers cannot hide the canvas mid-check.
+      Object.defineProperty(navigator, 'gpu', {
+        configurable: true,
+        value: { requestAdapter: () => new Promise(() => {}) },
+      });
+    }, fontScale);
     const page = await context.newPage();
     // Only the layout is asked about, and a game that starts replaces the canvas meanwhile.
     await page.route('**/*.wasm', () => {});
@@ -317,7 +324,9 @@ async function fitsATablet(browser, origin, route) {
 }
 
 if (SCREENSHOTS) mkdirSync(SCREENSHOTS, { recursive: true });
-const only = process.argv.slice(2);
+const rawArgs = process.argv.slice(2);
+const layoutOnly = rawArgs.includes('--layout-only') || process.env.TOUCH_LAYOUT_ONLY === '1';
+const only = rawArgs.filter((arg) => arg !== '--layout-only');
 const routes = gameBundleRoutes().map(({ route }) => route)
   .filter((route) => route.startsWith('/games/') && (only.length === 0 || only.includes(route.split('/')[2])));
 const { server, port } = await serveDist(DIST);
@@ -347,9 +356,11 @@ try {
   for (const route of routes) {
     await attempt(`${route} fits a tablet at every text size`, () => fitsATablet(browser, origin, route));
     await attempt(`${route} site menu on a phone`, () => menuOpensUnderTheBar(browser, origin, route));
-    await attempt(`${route} keeps Gear in view after rotation`, () => turnWithGear(browser, origin + route));
-    for (const phone of PHONES) {
-      await attempt(`${route} ${phone.orientation}`, () => playByTouch(browser, origin, route, phone));
+    if (!layoutOnly) {
+      await attempt(`${route} keeps Gear in view after rotation`, () => turnWithGear(browser, origin + route));
+      for (const phone of PHONES) {
+        await attempt(`${route} ${phone.orientation}`, () => playByTouch(browser, origin, route, phone));
+      }
     }
   }
 } finally {
@@ -357,5 +368,8 @@ try {
   server.close();
 }
 assert.ok(routes.length > 0, 'the site declares at least one game');
-console.log(failures === 0 ? `Touch check passed: ${routes.length} games, on a tablet and on a phone held each way.` : `Touch check failed: ${failures}.`);
+const scope = layoutOnly
+  ? `${routes.length} games (layout and phone menu)`
+  : `${routes.length} games, on a tablet and on a phone held each way`;
+console.log(failures === 0 ? `Touch check passed: ${scope}.` : `Touch check failed: ${failures}.`);
 process.exitCode = failures === 0 ? 0 : 1;

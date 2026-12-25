@@ -372,7 +372,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   }
 
   .controller-pad :global(.pad-directions-horizontal) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Stack one button per row once two no longer fit, on a narrow screen or at twice the text size. */
+    grid-template-columns: repeat(auto-fit, minmax(min(5.5rem, 100%), 1fr));
   }
 
   .controller-pad :global(.pad-directions-dpad) {
@@ -471,6 +472,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     }
 
+    .controller-panel[data-picture='on'] .controller-pad :global(.pad-directions-horizontal) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .controller-panel[data-picture='on'] .controller-pad :global(.pad-directions-dpad) {
       gap: 0.4rem;
     }
@@ -541,13 +546,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     .join-card,
     .controller-pad {
       padding: 0.7rem;
-    }
-  }
-
-  /* A small phone at twice the zoom: one button to a row, since two leave no room for a word. */
-  @media (max-width: 12rem) {
-    .controller-pad :global(.pad-directions-horizontal) {
-      grid-template-columns: minmax(0, 1fr);
     }
   }
 
