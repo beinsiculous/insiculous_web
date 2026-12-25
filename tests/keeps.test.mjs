@@ -100,7 +100,12 @@ test('the Champion\'s keep is every stone whole', async () => {
 test('a Knight\'s keep holds their own row, the rows that name them, and what every knight shares', async () => {
   const stones = await stonesOf();
   const tabs = tabsOfKeep(await keepFor('Juniper Vale'));
-  assert.deepEqual(Object.keys(tabs).sort(), ['Events', 'Friends&Family', 'Operations', 'Shopping', 'Tasks', 'Work']);
+  assert.deepEqual(Object.keys(tabs).sort(), ['Events', 'Friends&Family', 'Operations', 'Shopping', 'Spirituality&Development', 'Tasks', 'Work']);
+  // Of the seasons, only what dates the days: each one's name and the words for its start.
+  assert.deepEqual(tabs['Spirituality&Development'], [
+    { Season: 'Winter', 'Season Start On The Sunday...': 'On or after December 1' },
+    { Season: 'Summer', 'Season Start On The Sunday...': 'On or after June 1' },
+  ]);
   assert.deepEqual(tabs['Friends&Family'].map((row) => row.Recipient), ['Juniper Vale']);
   assert.deepEqual(tabs.Tasks.map((row) => row.Task), ['Pack the library bag', 'Brush Biscuit']);
   assert.deepEqual(tabs.Events.map((row) => row["Description"]), ['Library story hour']);
@@ -114,8 +119,8 @@ test('nothing that is not a knight\'s own travels in their keep', async () => {
   for (const notTheirs of [
     'Rowan Vale', 'Ash Vale', 'Grandma Fern', 'Cousin Reed', 'The dog', 'Prefers wool', 'Deep winter',
     'Water the tomatoes', 'Write to Grandma Fern', 'Choir practice', 'Boiler service', 'Recycling to the kerb', 'Shake out the mats',
-    'Pollen count high', 'Leek and potato soup', 'Midwinter', 'Bookshelves',
-    'fun-knee', 'fork-knife', 'foe-kiss', 'fresh-keep',
+    'Pollen count high', 'Leek and potato soup', 'Midwinter', 'Midsummer', 'Generosity', 'Garden journal', 'December to February', 'Celebrated Heritage', 'Bookshelves',
+    'fun-knee', 'fork-knife', 'fresh-keep',
   ]) assert.equal(text.includes(notTheirs), false, notTheirs);
 });
 

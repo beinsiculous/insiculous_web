@@ -173,11 +173,12 @@ Every stone, whole: all eight, in the order of the table above.
 | Fix Knit | `Operations` | every row, with the stone's `fortnight` object |
 | Folk Knowledge | `Friends&Family` | the knight's own row |
 | Fret Knot | `Work` | every row |
+| Foe Kiss | `Spirituality&Development` | every row, but only the columns the site reads: `Season`, `Season Start On The Sunday...` and `Emoji`. They are what date a knight's days. A tab that has columns but not both of the first two does not travel |
 
 - A knight is matched by name whatever the letter case and spacing of the cell that names them.
 - A row whose `Category` cell names a category, not a person, belongs to the fort and stays in the
   Champion's keep.
-- The Fork Knife, Fresh Keep, Foe Kiss and Fun Knee stones do not travel at all, not even as empty
+- The Fork Knife, Fresh Keep and Fun Knee stones do not travel at all, not even as empty
   shells: an empty `Health` tab in a knight's keep would read as "this fort has no health
   reminders".
 - A knight no event or task names still gets a keep, with empty `Events` and `Tasks` arrays.

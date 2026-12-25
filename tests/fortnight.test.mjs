@@ -11,7 +11,7 @@ import { readKeep } from "../src/lib/keeps/read-keep.js";
 import { chisel } from "../src/lib/slab/chisel.js";
 import { KEEP_TYPES } from "../src/lib/slab/contract.js";
 import { readSlab } from "../src/lib/slab/read-slab.js";
-import { buildSlabFile, inventedTabs, rowsOf } from "./slab_fixture.mjs";
+import { inventedTabsWithEmojis, buildSlabFile, inventedTabs, rowsOf } from "./slab_fixture.mjs";
 
 const SEASONS_TAB = "Spirituality&Development";
 const utc = (isoDate) => new Date(`${isoDate}T00:00:00Z`);
@@ -236,9 +236,42 @@ test("a slab with no season columns and no day marks still makes a keep, with da
   assert.equal(months.seasonsOfTheYear().length, 12);
 });
 
-test("a Knight's keep carries no seasons, so its days have no dates and the page is told why", async () => {
+test("a Knight's keep has the Champion's dates, today and seasons", async () => {
+  const { champion, knight } = await keepsOf(inventedTabsWithEmojis());
+  const now = new Date(2026, 11, 24, 18, 30);
+  const [champions, knights] = [planFortnight(champion, now), planFortnight(knight, now)];
+  assert.equal(knights.undatedReason, null);
+  assert.notEqual(knights.todayKey, null);
+  assert.equal(knights.todayKey, champions.todayKey);
+  const dayKeys = Array.from({ length: 14 }, (unused, index) => index + 1);
+  assert.equal(knights.dateOf(1) instanceof Date || typeof knights.dateOf(1) === "string", true);
+  assert.deepEqual(dayKeys.map(knights.dateOf), dayKeys.map(champions.dateOf));
+  assert.deepEqual(knights.seasonsOfTheYear().map((season) => season.name), champions.seasonsOfTheYear().map((season) => season.name));
+  assert.deepEqual(knights.headers[SEASONS_TAB], ["Season", "Season Start On The Sunday...", "Emoji"]);
+});
+
+test("a Knight's keep has no dates where the Champion's has none", async () => {
+  const now = new Date(2026, 11, 24, 18, 30);
+  for (const seasonRows of [[["Topic", "Notes"]], [["Topic", "Notes"], ["Rest", "Letters"]], [["Topic", "Emoji"], ["Rest", "❄️"]]]) {
+    const tabs = inventedTabs();
+    rowsOf(tabs, SEASONS_TAB).splice(0, Infinity, ...seasonRows);
+    const { champion, knight } = await keepsOf(tabs);
+    assert.notEqual(planFortnight(champion, now).undatedReason, null);
+    assert.equal(knight.stones.some((stone) => stone.meta.stone === "foe-kiss"), false, "a seasons tab that dates nothing does not travel");
+    assert.match(planFortnight(knight, now).undatedReason, /does not carry the fort’s seasons/);
+  }
+  // A fort that names no seasons at all is given the twelve months, and so are its knights.
+  const blank = inventedTabs();
+  rowsOf(blank, SEASONS_TAB).length = 0;
+  const { champion, knight } = await keepsOf(blank);
+  assert.equal(planFortnight(knight, now).todayKey, planFortnight(champion, now).todayKey);
+  assert.equal(planFortnight(knight, now).seasonsOfTheYear().length, 12);
+});
+
+test("a keep made before a Knight's keep carried the seasons has no dates and the page is told why", async () => {
   const { knight } = await keepsOf(inventedTabs());
-  const plan = planFortnight(knight, new Date(2026, 11, 24, 18, 30));
+  const older = { ...knight, stones: knight.stones.filter((stone) => stone.meta.stone !== "foe-kiss") };
+  const plan = planFortnight(older, new Date(2026, 11, 24, 18, 30));
   assert.match(plan.undatedReason, /does not carry the fort’s seasons/);
   assert.equal(plan.todayKey, null);
   assert.equal(plan.dateOf(5), null);

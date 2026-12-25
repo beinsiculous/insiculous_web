@@ -143,8 +143,9 @@ export async function addPopulatedStateInitScript(target) {
   );
 }
 
-// Keep-fed routes audited a second time with a Knight's keep saved. A Knight's keep carries four of
-// the eight stones, and of Events, Tasks and Friends&Family only the knight's own rows, so these pages
+// Keep-fed routes audited a second time with a Knight's keep saved. A Knight's keep carries five of
+// the eight stones, of Events, Tasks and Friends&Family only the knight's own rows, and of the seasons
+// only the columns that date the days, so these pages
 // take their other states: a stone the
 // keep does not carry, and tabs with a single row. The Overview draws the Fort Knight stone's tabs.
 export const KNIGHT_KEEP_ROUTES = new Set([
@@ -153,6 +154,7 @@ export const KNIGHT_KEEP_ROUTES = new Set([
   "/fortknight/fixknit/",
   "/fortknight/funknee/",
   "/fortknight/folkknowledge/",
+  "/fortknight/foekiss/",
 ]);
 
 /** What the page sweep cannot see, opened and then audited: one entry per element and state.

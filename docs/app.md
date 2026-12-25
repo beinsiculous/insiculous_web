@@ -35,8 +35,9 @@ their own device. **Nothing is uploaded, and there is no backend to upload to.**
   a day of a month, each alone or with *before*, *after*, *on or after* or *on or before*) and
   hands a rule to `src/lib/shared/fortknight-rules.js`. An empty tab gets the twelve months. Words
   that are not on the list are not guessed at: the days are then Day 1 to Day 14 with no dates
-  and no today, and the page says which words it could not read. **A Knight's keep carries no
-  seasons tab, so a knight's days have no dates.** A fort whose fortnight starts on a weekday
+  and no today, and the page says which words it could not read. **A Knight's keep carries each season's name and
+  the words for its start, so a knight's days have the Champion's dates;** one made before
+  2026-12-25 carries neither, and says so. A fort whose fortnight starts on a weekday
   other than Sunday has its seasons start on that weekday, which is a recommendation and not yet
   a ruling. "Today" and the block of the day follow the device's own clock.
 - **A page with nothing to show says which case it is.** No keep is saved; the saved keep does not
@@ -95,8 +96,8 @@ None of these makes a request. The two formats are specified in `docs/keep-forma
 ### Keeps and storage
 
 - **Two types are made.** A Champion's keep is every stone whole. A Knight's keep holds their own
-  `Friends&Family` row, the `Events` and `Tasks` rows that name them, and `Operations`, `Work` and
-  `Shopping` whole. Royal's, Guest's and Public keeps are not made yet.
+  `Friends&Family` row, the `Events` and `Tasks` rows that name them, `Operations`, `Work` and
+  `Shopping` whole, and of `Spirituality&Development` only `Season`, `Season Start On The Sunday...` and `Emoji`. Royal's, Guest's and Public keeps are not made yet.
 - **One keep per profile.** A keep is stored in `localStorage` under
   `beinsiculous.fort-knight-keep.<profileId>`, apart from the settings record that holds the
   profiles. Saving onto a profile that already holds a keep asks first. A profile that is active
