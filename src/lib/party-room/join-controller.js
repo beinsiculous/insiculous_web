@@ -537,6 +537,34 @@ export function mountJoinController(root, options = {}) {
     session.releaseAllInputs();
   };
 
+  /** Finger presses not known to have ended, oldest first. A mouse or a pen is never among them. */
+  const fingers = new Set();
+  const noteFinger = ({ pointerId, pointerType }) => {
+    if (pointerType !== 'touch') return;
+    fingers.delete(pointerId);
+    fingers.add(pointerId);
+  };
+
+  /** A phone that takes a touch for a gesture of its own may never say the finger lifted. Its list
+      of fingers still on the screen is right all the same, so a control nobody holds is let go. */
+  const dropLostTouches = (event) => {
+    const starting = event.type === 'touchstart';
+    if (event.touches.length > (starting ? 1 : 0)) return;
+    const keptId = starting ? [...fingers].at(-1) : null;
+    const before = combiner.currentMask();
+    for (const finger of fingers) {
+      if (finger === keptId) continue;
+      fingers.delete(finger);
+      thumbs.delete(finger);
+      combiner.releasePointer(finger);
+    }
+    if (combiner.currentMask() !== before) pushInputMask(combiner.currentMask());
+  };
+  const touchListeners = [['pointerdown', noteFinger], ['touchstart', dropLostTouches],
+    ['touchend', dropLostTouches], ['touchcancel', dropLostTouches]];
+  // On the way down, so the newest finger is known whatever a control does with the event.
+  const touchListening = { capture: true, passive: true };
+
   const handleVisibilityChange = () => {
     if (documentTarget?.hidden) releaseAll();
   };
@@ -549,6 +577,7 @@ export function mountJoinController(root, options = {}) {
   windowTarget?.addEventListener?.('keyup', handleKeyUp);
   windowTarget?.addEventListener?.('blur', releaseAll);
   windowTarget?.addEventListener?.('pagehide', handlePageHide);
+  for (const [type, listener] of touchListeners) windowTarget?.addEventListener?.(type, listener, touchListening);
   documentTarget?.addEventListener?.('visibilitychange', handleVisibilityChange);
 
   const initialParams = new URLSearchParams(search);
@@ -569,6 +598,7 @@ export function mountJoinController(root, options = {}) {
       windowTarget?.removeEventListener?.('keyup', handleKeyUp);
       windowTarget?.removeEventListener?.('blur', releaseAll);
       windowTarget?.removeEventListener?.('pagehide', handlePageHide);
+      for (const [type, listener] of touchListeners) windowTarget?.removeEventListener?.(type, listener, touchListening);
       documentTarget?.removeEventListener?.('visibilitychange', handleVisibilityChange);
       session?.disconnect();
     },

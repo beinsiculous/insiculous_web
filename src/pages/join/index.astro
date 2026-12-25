@@ -273,6 +273,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   }
 
   .controller-toolbar {
+    /* Menu / Pause is held like a pad button, and a held word must not be selected. */
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
