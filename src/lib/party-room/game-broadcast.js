@@ -61,11 +61,11 @@ export function copyPicture(findCanvas, onCanvas, {
 } = {}) {
   let copy = null;
   let surface = null;
+  let handedOver = false;
   const draw = ({ detail: [x, y, width, height] }) => {
     const canvas = findCanvas();
     if (!canvas || !(width > 0 && height > 0)) return;
-    const first = copy === null;
-    if (first) {
+    if (copy === null) {
       copy = createCanvas();
       surface = copy.getContext('2d', { alpha: false });
     }
@@ -75,7 +75,10 @@ export function copyPicture(findCanvas, onCanvas, {
     if (copy.width !== copyWidth || copy.height !== copyHeight) Object.assign(copy, { width: copyWidth, height: copyHeight });
     // Within the event: a WebGPU canvas is blank to a copy made any later.
     surface.drawImage(canvas, x, y, width, height, 0, 0, copyWidth, copyHeight);
-    if (first) onCanvas(copy);
+    // Only after a copy has worked: a phone can refuse the first ones, and the next may do.
+    if (handedOver) return;
+    onCanvas(copy);
+    handedOver = true;
   };
   eventTarget.addEventListener(PICTURE_EVENT, draw);
   return () => eventTarget.removeEventListener(PICTURE_EVENT, draw);

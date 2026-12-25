@@ -133,7 +133,8 @@ tests are what keep them honest. **Accessibility is a top priority at Be Insicul
 gates hold it in every `npm run verify` and in CI, so a regression blocks the deploy:
 `scripts/postbuild-check.mjs` (every build — structure + static a11y + prose: `scripts/lib/prose-check.mjs`
 gates a word glued to an inline tag and a straight apostrophe — Astro drops the newline between a
-word and an inline tag on the next source line, so keep the tag on the word’s line),
+word and an inline tag on the next source line, so keep the tag on the word’s line — and any
+`user-select: none` that lost its `-webkit-` twin, the only spelling an iPhone's browsers read),
 `scripts/a11y-check.mjs` (axe-core over
 **every** built page, WCAG 2.2 AA), `scripts/announce-check.mjs` (the browser’s accessibility tree
 over every route and scenario: landmarks, heading levels, named controls and regions),
