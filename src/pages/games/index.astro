@@ -22,6 +22,11 @@ const achievementCountBySlug = new Map(catalogs.map((catalog) => [catalog.slug, 
     alpha — full gameplay loops, polish ongoing. Every one is playable in the browser on
     WebGPU, and the desktop builds run the same code natively.
   </p>
+  <p class="intro">
+    Play as a guest or choose <strong>Players</strong> at the title to save a name and outfit
+    for that game in this browser. Two local players can each pick a character.
+    Pause to change gear.
+  </p>
   <p class="intro art-policy">
     The games listed here are free and may use AI art. The games we sell carry
     none — those are made by our own artists, and they ship on Steam and the
@@ -37,8 +42,7 @@ const achievementCountBySlug = new Map(catalogs.map((catalog) => [catalog.slug, 
   <section class="achievements">
     <h2 id="gameAchievementsHeading">Game achievements</h2>
     <p class="muted">
-      What this device has unlocked. Each game’s page lists everything there is to find in it, and
-      your <a href="/profile/#achievements">profile</a> holds the whole board.
+      Everyone on this device shares these achievements. <a href="/profile/#achievements">View the full board</a>.
     </p>
     <div id="gameAchievementsBoard" data-catalogs={JSON.stringify(catalogs)}></div>
     <p class="muted" id="gameAchievementsStatus" role="status"></p>
@@ -47,21 +51,12 @@ const achievementCountBySlug = new Map(catalogs.map((catalog) => [catalog.slug, 
 
 <script>
   import { gameAchievementProgress, maybePromptForProfile, renderAchievementsBoard, unlockAchievement } from "../../lib/achievements.js";
-  import { loadSettings, profileIds } from "../../lib/shared/user-settings.js";
   import { readEmbeddedCatalogs } from "../../lib/games-catalog.js";
 
   const board = document.getElementById("gameAchievementsBoard");
-  const heading = document.getElementById("gameAchievementsHeading");
   const status = document.getElementById("gameAchievementsStatus");
 
-  // Opening this page is the "Player" achievement; idempotent, so only the first visit counts.
-  // The board belongs to the person, so the heading names the active profile once one is saved —
-  // the prerendered heading stays generic because a no-JS browser has no profile to name.
   unlockAchievement("player");
-  const settings = loadSettings();
-  // The null guards are the checker's idiom (GameEmbed.astro): all three elements are prerendered
-  // above, so a null would mean this script drifted from its own markup.
-  if (heading && profileIds(settings).length) heading.textContent = `${settings.activeWeightsId}’s game achievements`;
   const catalogs = readEmbeddedCatalogs(board);
   const progressLines = catalogs.flatMap((catalog) => {
     const line = document.querySelector<HTMLElement>(`[data-achievement-progress="${catalog.slug}"]`);

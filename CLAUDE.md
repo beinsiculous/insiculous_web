@@ -137,11 +137,13 @@ each stop's name, role and state in sight, also at 320 CSS px),
 `scripts/screenshot-pages.mjs` (every page answers 200 and none scrolls sideways — desktop, phone,
 641px, and the two extra passes under `LARGE_TEXT=1`: 125% text on a phone, and 320 CSS px reflow),
 `scripts/party-room-check.mjs` (`npm run party-room`: the built site behind the real Worker in `wrangler dev` —
-the room API, a WebRTC guest and a relay guest each moving player 2's tong in Tong and receiving a cue, the
-WebRTC guest also getting the host's live picture and sound, a phone host whose guest gets the picture without the host's own
-on-screen controls and slides a thumb round the cross, and the connected `/join/` controller in all five
-layouts at 390, 320 and 160px, and sharing one screen with the picture on phones, a tablet and a laptop, for axe,
-sideways scroll and overlap; the picture's content is not checked, since the software driver draws it blank;
+the room API and a Tong match where a WebRTC guest and a relay guest each move and aim P2 and receive a cue.
+The host's WebGPU frames must show the local P2's ice checks before and after each guest's candy stripes.
+The direct guest also receives the live picture and sound. On a phone, the guest sees the game without
+the host's touch controls and steers by sliding a thumb around the cross. The software driver leaves
+the video blank, so the gate checks delivery and layout only on the receiving side. Check axe, sideways
+scroll and overlap on the connected `/join/` controller in all six layouts at 390, 320 and 160px and
+with the picture on phones, a tablet and a laptop.
 `PARTY_ROOM_SHOTS=<dir>` keeps the pictures; `npm run party-room:turn` is separate and runs against a deployed
 site, checking that the picture still arrives over Cloudflare TURN when no direct connection is allowed),
 `scripts/party-modes-check.mjs` (`npm run party-modes [-- tong bratdog chicken-coop]`: each game's party mode with a
@@ -151,6 +153,10 @@ full room, every seat's badge moving as it is steered and the match reaching a r
 The target they hold is WCAG 2.2 AA with no separate "blind mode" — one properly semantic
 codebase. After changing a layout or an interactive component, also do the manual pass the PR template
 lists (focus-ring contrast look, one screen-reader run on new interactions, 200% text size look on a phone).
+
+The local `npm run verify` also includes the touch check. Before publishing a change to game
+pages or bundles, verify touch locally in portrait and landscape. The deployment workflow
+does not run that step. See the README for the native GPU option when software capture fails.
 
 **The keep-fed pages are live; the creation chain is gone from `main`.** `main` is production and
 only receives merges — `dev` integrates, and a `dev → main` pull request is the deploy. Commit on
@@ -250,6 +256,20 @@ achievements happen: `/` and `/fortknight/` carry Create-a-profile buttons, and 
 achievement exists with no profile saved, the naming dialog (`askProfileName` in
 `src/lib/profile-name-dialog.js`) opens — once ever, the settled flag riding beside the store under
 `beinsiculous.achievements.profile-prompt`.
+
+## Local arcade players
+
+The engine owns `beinsiculous.games.<slug>.players`. Keep that slot out of
+the site's profile, progress backups, reset controls and Party Room messages.
+The achievement prompt asks for a site name. Wait until focus has left the
+game and the Players dialog is closed before offering it. Game achievements
+and high scores belong to everyone using this browser.
+
+The game page imports `src/styles/game-players.css` for the engine's DOM
+controls and preview. `scripts/lib/players-boot.mjs` exercises focus and the
+site name prompt in the actual bundles. Keep current game screenshots and
+the earlier editor still separate when the two builds show different casts.
+See README for the controls, screenshot fields and versioning checks.
 
 ## Work tracking
 

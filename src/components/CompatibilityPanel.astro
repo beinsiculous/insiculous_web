@@ -1,11 +1,10 @@
 ---
 /**
- * What a browser without WebGPU gets instead of the editor.
+ * What a browser without WebGPU gets instead of the game or editor.
  *
  * Static markup, hidden until the gate in src/scripts/webgpu-gate.ts fails —
- * the embed's script fills #compatibility-reason and unhides it. Nothing in
- * the browser can demo the engine without WebGPU, so the honest alternative
- * is a real screenshot of the thing and the native way to run it.
+ * the embed's script fills #compatibility-reason and unhides it. Each embed
+ * uses a screenshot from its own bundle so its cast matches the build.
  */
 interface Props {
   screenshot: string;
@@ -19,8 +18,8 @@ const { screenshot, screenshotAlt } = Astro.props;
   <h2 id="compatibility-title">This browser can’t run it yet</h2>
   <p id="compatibility-reason" class="compatibility-reason"></p>
   <p>
-    This page renders with WebGPU, which Chrome and Edge ship on. In Firefox, enable <code
-    >dom.webgpu.enabled</code> in <code>about:config</code> and fully restart the browser.
+    Try a browser or device with WebGPU support.
+    Names, outfits and progress saved in this browser stay here.
   </p>
   <p>
     <button type="button" id="compatibility-retry" class="btn-retry">Try again</button>
@@ -77,12 +76,13 @@ const { screenshot, screenshotAlt } = Astro.props;
     cursor: pointer;
   }
 
-  .btn-retry:hover:not(:disabled) {
+  .btn-retry:hover:not(:disabled, [aria-disabled="true"]) {
     background: var(--accent);
     color: var(--bg);
   }
 
-  .btn-retry:disabled {
+  .btn-retry:disabled,
+  .btn-retry[aria-disabled="true"] {
     opacity: 0.5;
     cursor: not-allowed;
   }

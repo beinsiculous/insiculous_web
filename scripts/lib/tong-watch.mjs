@@ -3,7 +3,8 @@
 
 /** Installed before the page loads, beside `watchFrames`. */
 export function watchTong() {
-  // Each tong's grips are the only strong red (left) or cyan (right) in its part of the table.
+  // A fresh match has candy stripes on P1 and ice checks on the local P2.
+  // A remote P2 uses the base candy stripes instead of inheriting the local outfit.
   const isRed = (red, green, blue) => red > 150 && green < 90 && blue < 110;
   const isCyan = (red, green, blue) => red < 90 && green > 140 && blue > 170;
   function meanRow({ data, height, bytesPerRow, blueFirst }, fromX, toX, matches) {
@@ -19,9 +20,13 @@ export function watchTong() {
   }
 
   /** The mean row, from the top of the 800 by 600 frame, of each tong's grips. */
-  window.tongRows = async () => {
+  window.tongRows = async (playerTwo) => {
     const frame = await window.nextGameFrame();
-    // Round where each tong starts. The coals to its left are red too, and so is a flame, drawn from x = 193 on.
-    return { left: meanRow(frame, 150, 192, isRed), right: meanRow(frame, 500, 700, isCyan) };
+    // Stay inside the grills but outside the flame pickup. It shares the grip red and
+    // can reach x = 193 through 608 while the patty stays at center in this test.
+    return {
+      left: meanRow(frame, 150, 192, isRed),
+      right: meanRow(frame, 609, 650, playerTwo === "remote" ? isRed : isCyan),
+    };
   };
 }

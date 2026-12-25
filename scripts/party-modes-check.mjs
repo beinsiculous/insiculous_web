@@ -8,7 +8,7 @@
 // browser page. A badge is found in the frame by its seat's color.
 //
 // Usage: npm run build, then `npm run party-modes [-- tong bratdog chicken-coop]`.
-// PARTY_MODES_SHOTS=<dir> keeps pictures of the lobby, the match and the result.
+// PARTY_MODES_SHOTS=<dir> keeps pictures of the lobby, the match, its pause menu and the result.
 import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -17,6 +17,7 @@ import { DEFAULT_SEAT_PALETTE } from "../src/lib/party-room/controller-layouts.j
 import { createGuestRoomSession } from "../src/lib/party-room/guest-session.js";
 import { REMOTE_ACTION } from "../src/lib/party-room/protocol.js";
 import { watchFrames } from "./lib/frame-watch.mjs";
+import { within } from "./lib/within.mjs";
 import { launchWebGpuChromium, observeWebGpuSubmissions, waitForWebGpuFrames } from "./lib/webgpu-browser.mjs";
 import { startWranglerDev } from "./lib/wrangler-dev.mjs";
 
@@ -52,11 +53,11 @@ const MODES = {
     players: 8,
     titleRow: 2,
     court: { left: 16, right: 784, top: 44, bottom: 556 },
-    // The even seats start on the left and the odd on the right, one above another: each side
-    // turns the same way, so nobody meets anybody.
+    // The even seats start on the left and the odd on the right, one above another.
     steers: [UP, DOWN, UP, DOWN, UP, DOWN, UP, DOWN],
-    /** Dogs never stand still, so everyone is steered at once and each goes its own way. */
-    alwaysMoving: true,
+    /** Dogs never stand still, so they turn one from each side at a time, the outermost first:
+     *  whoever turns later crosses rows the others have already run out of. */
+    turnOrder: [[6, 7], [2, 3], [0, 1], [4, 5]],
     /** Run in circles, each seat giving up later than the one before, so one is left. */
     play: async ({ guests, shots }) => {
       for (const [index, guest] of guests.entries()) {
@@ -113,6 +114,12 @@ async function openHost(browser, origin, slug, errors) {
   await context.addInitScript(countBadges);
   await context.addInitScript(() => localStorage.setItem("beinsiculous.games.settings",
     JSON.stringify({ version: 1, bloom_enabled: false, screen_shake: "off" })));
+  // The host has named both local players. No picture may show a name or offer the Players menu:
+  // nothing here reads text, so look at the pictures PARTY_MODES_SHOTS keeps.
+  await context.addInitScript(([key, players]) => localStorage.setItem(key, players), [`beinsiculous.games.${slug}.players`, JSON.stringify({
+    version: 1, next_id: 3, seats: [1, 2],
+    profiles: ["Bramble", "Clover"].map((name, index) => ({ id: index + 1, name, outfit: { base: "plain", accessory: null } })),
+  })]);
   const page = await context.newPage();
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
@@ -141,7 +148,7 @@ async function joinGuest(origin, roomCode) {
     PeerConnectionCtor: null,
     onCue: (cue) => (cue.cue === "identity" ? guest.labels.push(cue.label) : guest.haptics.push(cue.pattern)),
   });
-  await session.connect(roomCode);
+  await within(WAIT_MILLISECONDS, "joining the room", session.connect(roomCode));
   guest.steer = (direction, actionMask = 0) => session.setInputState({
     actionMask: actionMask | (direction ? DIRECTION_BITS.get(direction) : 0), moveX: 0, moveY: 0,
   });
@@ -158,11 +165,11 @@ async function checkMode(browser, origin, slug) {
   const guests = [];
   const shoot = async (name) => {
     if (!process.env.PARTY_MODES_SHOTS) return;
-    const picture = await host.page.evaluate(() => window.nextGameFramePicture());
+    const picture = await within(WAIT_MILLISECONDS, `${slug}'s next picture`, host.page.evaluate(() => window.nextGameFramePicture()));
     writeFileSync(join(process.env.PARTY_MODES_SHOTS, `${slug}-${name}.png`), Buffer.from(picture.split(",")[1], "base64"));
   };
-  const badges = (court) => host.page.evaluate(
-    ([colors, area]) => window.seatBadges(colors, area), [paletteColors.slice(0, mode.players), court]);
+  const badges = (court) => within(WAIT_MILLISECONDS, `${slug}'s next frame`, host.page.evaluate(
+    ([colors, area]) => window.seatBadges(colors, area), [paletteColors.slice(0, mode.players), court]));
   const steer = (seat, direction) => {
     if (seat > 0) return guests[seat - 1].steer(direction);
     return direction ? host.page.keyboard.down(HOST_KEYS.get(direction)) : Promise.all([...HOST_KEYS.values()].map((key) => host.page.keyboard.up(key)));
@@ -182,8 +189,11 @@ async function checkMode(browser, origin, slug) {
     await host.tap("Enter");
     await delay(300);
     await shoot("opening");
-    await (mode.alwaysMoving ? checkSteeringTogether : checkSteering)(mode, slug, badges, steer);
+    await (mode.turnOrder ? checkTurning : checkSteering)(mode, slug, badges, steer);
     await shoot("match");
+    await host.tap("Escape");
+    await shoot("pause");
+    await host.tap("Escape");
     console.log(`party-modes-check: OK ${slug}: ${mode.players} seats each move their own player`);
 
     const started = Date.now();
@@ -241,27 +251,35 @@ async function checkSteering(mode, slug, badges, steer) {
   }
 }
 
-/** Steer every seat before the players are off, and watch each badge go the way it was told. */
-async function checkSteeringTogether(mode, slug, badges, steer) {
-  const before = await badges(mode.court);
-  for (let seat = 0; seat < mode.players; seat += 1) await steer(seat, mode.steers[seat]);
-  const farthest = before.map(() => 0);
-  const sideways = before.map(() => 0);
-  const settled = before.map(() => false);
-  for (const deadline = Date.now() + WAIT_MILLISECONDS; Date.now() < deadline && !settled.every(Boolean);) {
-    const now = await badges(mode.court);
-    for (let seat = 0; seat < mode.players; seat += 1) {
-      if (settled[seat] || now[seat].pixels < BADGE_PIXELS) continue;
-      const [x, y] = mode.steers[seat];
-      const moved = [now[seat].x - before[seat].x, now[seat].y - before[seat].y];
-      farthest[seat] = moved[0] * x + moved[1] * y;
-      sideways[seat] = Math.abs(moved[0] * y) + Math.abs(moved[1] * x);
-      settled[seat] = Math.abs(farthest[seat]) >= MOVED_PIXELS;
+/** Turn players who all run sideways, a few at a time: they turn as told, and nobody else does yet. */
+async function checkTurning(mode, slug, badges, steer) {
+  const start = await badges(mode.court);
+  // A badge that is not there has no place, and arithmetic would read that as the frame's edge.
+  const isSeen = ({ pixels }) => pixels >= BADGE_PIXELS;
+  start.forEach((badge, seat) => assert.ok(isSeen(badge), `${slug}: player ${seat + 1} is on the board (${badge.pixels} px)`));
+  const until = async (what, isDone) => {
+    for (const deadline = Date.now() + WAIT_MILLISECONDS; ;) {
+      const now = await badges(mode.court);
+      if (isDone(now)) return now;
+      assert.ok(Date.now() < deadline, `${slug}: ${what} (${JSON.stringify(now)}, from ${JSON.stringify(start)})`);
     }
+  };
+  await until("everyone is off", (now) => now.every((badge, seat) => isSeen(badge) && Math.abs(badge.x - start[seat].x) >= MOVED_PIXELS));
+  const waiting = new Set(start.keys());
+  for (const seats of mode.turnOrder) {
+    for (const seat of seats) { waiting.delete(seat); await steer(seat, mode.steers[seat]); }
+    // Kept once seen: a dog that reaches the counter goes out and takes its badge along.
+    const turned = new Set();
+    await until(`players ${seats.map((seat) => seat + 1).join(" and ")} turn as told`, (now) => {
+      for (const seat of waiting) {
+        assert.ok(isSeen(now[seat]) && Math.abs(now[seat].y - start[seat].y) < MOVED_PIXELS / 2,
+          `${slug}: player ${seat + 1} runs straight on until steered (${JSON.stringify([start[seat], now[seat]])})`);
+      }
+      for (const seat of seats) if (isSeen(now[seat]) && (now[seat].y - start[seat].y) * mode.steers[seat][1] >= MOVED_PIXELS) turned.add(seat);
+      return turned.size === seats.length;
+    });
   }
   for (let seat = 0; seat < mode.players; seat += 1) await steer(seat, null);
-  farthest.forEach((distance, seat) => assert.ok(distance >= MOVED_PIXELS && distance > sideways[seat],
-    `${slug}: player ${seat + 1} goes the way it is steered (${distance} px along, ${sideways[seat]} px aside)`));
 }
 
 if (process.env.PARTY_MODES_SHOTS) mkdirSync(process.env.PARTY_MODES_SHOTS, { recursive: true });
@@ -269,6 +287,13 @@ const chosen = process.argv.length > 2 ? process.argv.slice(2) : Object.keys(MOD
 const unknown = chosen.filter((slug) => !(slug in MODES));
 assert.deepEqual(unknown, [], `no party mode for ${unknown.join(", ")}; there are ${Object.keys(MODES).join(", ")}`);
 const server = await startWranglerDev();
+// Wrangler runs in its own process group, so an interrupted gate has to take it down itself.
+for (const signal of ["SIGINT", "SIGTERM"]) {
+  process.once(signal, async () => {
+    await server.stop();
+    process.exit(1);
+  });
+}
 let browser = null;
 try {
   browser = await launchWebGpuChromium();

@@ -3,6 +3,7 @@ import { globSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseFrontmatter } from 'astro/markdown';
 import { parseBundlePath } from './bundle-versions.mjs';
+import { verifyPlayers } from './players-boot.mjs';
 import { launchWebGpuChromium, observeWebGpuSubmissions, waitForWebGpuFrames } from './webgpu-browser.mjs';
 
 const CONTENT_GAMES = resolve(import.meta.dirname, '../../src/content/games');
@@ -72,6 +73,7 @@ async function verifyGameBundle(browser, origin, { route, entrypoint, directory 
     assert.equal(await canvas.evaluate((element) => document.activeElement === element), true, 'the canvas must accept focus');
     await canvas.press('ArrowRight');
     await waitForWebGpuFrames(page, submissionCount + 1, BOOT_TIMEOUT_MILLISECONDS);
+    if (route.startsWith('/games/')) await verifyPlayers(page, route.split('/')[2]);
     assert.deepEqual(errors, [], 'no page, console or request errors');
     console.log(`boot-check: OK ${route} ${entrypoint} (${assets.length} manifest assets)`);
   } catch (error) {
@@ -84,11 +86,45 @@ async function verifyGameBundle(browser, origin, { route, entrypoint, directory 
   }
 }
 
+// An immediate failure never gives the browser time to drop focus on a hidden button.
+async function verifyRetryFocus(browser, url) {
+  const page = await browser.newPage();
+  try {
+    await page.addInitScript(() => {
+      let first = true;
+      Object.defineProperty(navigator, 'gpu', {
+        value: {
+          requestAdapter: async () => {
+            await new Promise(requestAnimationFrame);
+            if (!first) return { requestDevice: async () => null };
+            first = false;
+            return null;
+          },
+        },
+      });
+    });
+    await page.goto(url);
+    const retry = page.locator('#compatibility-retry');
+    const status = page.locator('#game-loading');
+    await retry.waitFor();
+    assert.match(await status.textContent(), /no graphics adapter/);
+    assert.equal(await status.getAttribute('aria-live'), 'polite');
+    await retry.press('Enter');
+    await page.waitForFunction(() => document.getElementById('game-loading')?.textContent.includes('graphics device'));
+    assert.equal((await page.locator('body').ariaSnapshot()).split('graphics device').length, 2,
+      'announce the new failure once');
+    assert.equal(await retry.evaluate(button => button === document.activeElement), true, 'a failed retry keeps focus');
+  } finally {
+    await page.close();
+  }
+}
+
 export async function verifyGameBundles(origin) {
   const bundles = gameBundleRoutes();
   assert.ok(bundles.length > 0, 'the games collection must declare at least one bundle');
   const browser = await launchWebGpuChromium();
   try {
+    await verifyRetryFocus(browser, origin + bundles[0].route);
     for (const bundle of bundles) await verifyGameBundle(browser, origin, bundle);
   } finally {
     await browser.close();

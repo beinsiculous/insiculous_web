@@ -4,6 +4,11 @@ import { glob } from 'astro/loaders';
 // Slugs come from the entry `id`, which the glob loader derives from the
 // filename (base + extension stripped): src/content/games/my-game.md -> "my-game".
 
+const gameScreenshot = z.object({
+  src: z.string().startsWith('/'),
+  alt: z.string().trim().min(1),
+});
+
 const games = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/games' }),
   schema: z
@@ -21,8 +26,8 @@ const games = defineCollection({
       wasm: z.string().startsWith('/').optional(),
       // Canvas pixel size for the playable embed — must match the game's
       // native window size. Omit for the 800x600 default.
-      width: z.number().int().positive().optional(),
-      height: z.number().int().positive().optional(),
+      width: z.number().int().positive().default(800),
+      height: z.number().int().positive().default(600),
       // Path to the EDITOR bundle's JS glue under public/, e.g.
       // "/playground/my-game/v1/game.js" — the same game compiled with the
       // engine's editor feature. Its version is independent of `wasm`'s, and
@@ -38,7 +43,9 @@ const games = defineCollection({
       // src/lib/games-achievements.js reads its old save key beside the new one. A slug is
       // retired to formerSlug, never dropped.
       formerSlug: z.string().regex(/^[a-z0-9-]+$/).optional(),
-      screenshots: z.array(z.string().startsWith('/')).default([]),
+      screenshots: z.array(gameScreenshot).default([]),
+      // An editor build may still have an earlier cast than the play page.
+      editorScreenshot: gameScreenshot.optional(),
       // The square tile art the /games/ shelf shows for this game, under public/images/capsules/,
       // synced from deion_assets by that folder's sync.list. Required so a game without one fails
       // the build here at the schema; postbuild-check.mjs check 3 resolves the path in dist/, so a

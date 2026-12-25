@@ -19,6 +19,7 @@ import { AxeBuilder } from "@axe-core/playwright";
 import { createHostRoomSession } from "../src/lib/party-room/host-session.js";
 import { ROOM_CUE_EVENT } from "../src/lib/party-room/protocol.js";
 import { watchFrames } from "./lib/frame-watch.mjs";
+import { within } from "./lib/within.mjs";
 import { watchTong } from "./lib/tong-watch.mjs";
 import { launchWebGpuChromium, observeWebGpuSubmissions, waitForWebGpuFrames } from "./lib/webgpu-browser.mjs";
 import { startWranglerDev } from "./lib/wrangler-dev.mjs";
@@ -48,18 +49,6 @@ const CONTROLLERS = [
   { layout: "rotate-thrust-fire", actions: [["move-up", "Thrust"], ["action-1", "Fire"]] },
   { layout: "buttons-4", actions: [] },
 ];
-
-/** `work`, or a failure naming `what` once `milliseconds` have passed. */
-async function within(milliseconds, what, work) {
-  const timer = new AbortController();
-  const expiry = delay(milliseconds, null, { signal: timer.signal }).then(() => { throw new Error(`${what} took over ${milliseconds / 1000} s`); });
-  try {
-    return await Promise.race([work, expiry]);
-  } finally {
-    timer.abort();
-    expiry.catch(() => {});
-  }
-}
 
 /**
  * Installed before a page loads: counts the play messages it sends over each transport. The badge
@@ -144,14 +133,14 @@ async function hostTong(browser, origin, errors) {
   await tap("ArrowDown"); // Two Player
   await tap("Enter");
   await tap("Enter"); // chaos mode: Normal
-  await readTongs(page);
-  return { page, roomCode };
+  await readTongs(page, "local");
+  return { page, roomCode, tap };
 }
 
 /** Where both tongs stand. A tong that cannot be seen fails here, never passes as one that moved. */
-async function readTongs(page) {
-  const rows = await within(FRAME_MILLISECONDS, "Tong's next frame", page.evaluate(() => window.tongRows()));
-  assert.ok(rows.left !== null && rows.right !== null, `both tongs stand in view (rows ${rows.left} and ${rows.right})`);
+async function readTongs(page, playerTwo) {
+  const rows = await within(FRAME_MILLISECONDS, "Tong's next frame", page.evaluate((seat) => window.tongRows(seat), playerTwo));
+  assert.ok(rows.left !== null && rows.right !== null, `both tongs stand in view with ${playerTwo} P2 (rows ${rows.left} and ${rows.right})`);
   return rows;
 }
 
@@ -229,6 +218,30 @@ async function checkLiveView(page) {
   await page.locator("#game-view").waitFor({ timeout: WAIT_MILLISECONDS });
 }
 
+/** Hold a real direct guest's picture across a visit to the wardrobe during a match. */
+async function checkPrivateEdit(host, guest) {
+  await host.page.locator("#game-canvas").focus();
+  for (const key of ["Escape", "ArrowDown", "Enter"]) await host.tap(key);
+  const dialog = host.page.getByRole("dialog");
+  await dialog.waitFor({ timeout: WAIT_MILLISECONDS });
+  await guest.locator("#game-view-note", { hasText: "Players" }).waitFor({ timeout: WAIT_MILLISECONDS });
+  const before = await guest.locator("#game-view-video").evaluate((video) => ({
+    opacity: getComputedStyle(video).opacity,
+    frames: video.getVideoPlaybackQuality().totalVideoFrames,
+  }));
+  assert.equal(before.opacity, "0", "the guest cannot see private controls");
+  await host.tap("Escape");
+  await dialog.waitFor({ state: "detached", timeout: WAIT_MILLISECONDS });
+  await host.tap("Escape");
+  await guest.waitForFunction((previous) => {
+    const video = document.getElementById("game-view-video");
+    return document.getElementById("game-view-note").hidden && getComputedStyle(video).opacity === "1"
+      && video.getVideoPlaybackQuality().totalVideoFrames > previous;
+  }, before.frames, { timeout: WAIT_MILLISECONDS });
+  await readTongs(host.page, "remote");
+  console.log("party-room-check: OK a direct guest gets a fresh picture after Players");
+}
+
 async function checkGuestPlays(browser, origin, host, { direct, action }, errors) {
   const transport = direct ? "Connected" : "Relay";
   const { context, page } = await joinRoom(browser, origin, host.roomCode, { direct }, errors);
@@ -246,7 +259,7 @@ async function checkGuestPlays(browser, origin, host, { direct, action }, errors
 
     const sent = () => Promise.all([page, host.page].map((peer) => peer.evaluate(() => ({ ...window.playMessages }))));
     const sentBefore = await sent();
-    const before = await readTongs(host.page);
+    const before = await readTongs(host.page, "remote");
     const button = page.locator(`#controller-pad [data-action="${action}"]`);
     await button.hover();
     await page.mouse.down();
@@ -255,7 +268,7 @@ async function checkGuestPlays(browser, origin, host, { direct, action }, errors
     let after = before;
     for (const deadline = Date.now() + WAIT_MILLISECONDS; Date.now() < deadline && !moved(after);) {
       await delay(20);
-      after = await readTongs(host.page);
+      after = await readTongs(host.page, "remote");
     }
     await page.mouse.up();
     assert.ok(moved(after),
@@ -270,7 +283,7 @@ async function checkGuestPlays(browser, origin, host, { direct, action }, errors
       await delay(AIM_TURN_MILLISECONDS);
       await page.mouse.up();
       await delay(AIM_TURN_MILLISECONDS);
-      return (await readTongs(host.page)).right;
+      return (await readTongs(host.page, "remote")).right;
     };
     const [up, down] = [await aimed("aim-up"), await aimed("aim-down")];
     assert.ok(up - down >= AIMED_ROWS, `${transport}: aim turns player 2's tong (grips at row ${up} aiming up, ${down} aiming down)`);
@@ -287,8 +300,10 @@ async function checkGuestPlays(browser, origin, host, { direct, action }, errors
       assert.equal(counts[idle], sentBefore[peer][idle], `${transport}: none of the ${name}'s went by ${idle}`);
     });
 
+    if (direct) await checkPrivateEdit(host, page);
     await page.click("#controller-leave");
     await host.page.locator("#party-room-seats", { hasText: "Waiting for friends" }).waitFor({ timeout: WAIT_MILLISECONDS });
+    await readTongs(host.page, "local");
     console.log(`party-room-check: OK ${transport} guest moved player 2 (${action}, row ${Math.round(before.right)} to ${Math.round(after.right)}) and felt a cue`);
   } finally {
     // Closing the page also lets go of a button a failed check left held.
@@ -440,8 +455,7 @@ async function checkPad(browser, origin, { layout, actions }) {
   const { context, page } = await joinRoom(browser, origin, roomCode, { direct: false }, errors);
   try {
     assert.equal(await page.locator("#controller-pad").getAttribute("data-layout"), layout, "the pad is this layout's");
-    // The older layouts split a word at twice the text, which is known and not yet mended.
-    for (const [width, textPixels] of [...PAD_WIDTHS.map((each) => [each, 16]), ...(layout === "move-aim-action" ? [[320, 32]] : [])]) {
+    for (const [width, textPixels] of [...PAD_WIDTHS.map((each) => [each, 16]), [320, 32]]) {
       await page.setViewportSize({ width, height: 844 });
       await page.evaluate((pixels) => { document.documentElement.style.fontSize = `${pixels}px`; }, textPixels);
       const faults = await page.evaluate(layoutFaults);

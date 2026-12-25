@@ -1,5 +1,5 @@
 // Play every game on the built site with fingers alone, on a phone held each way: start a match,
-// pause, resume, open Settings and leave it, restart, and hold two controls at once. Each step is
+// pause, resume, try and cancel gear, visit Settings, restart, and hold two controls at once. Each step is
 // judged by the canvas's own pixels, because the page has no other view of a game; that a direction
 // moves the player and a restart resets the match is each game's own src/touch_tests.rs.
 // SCREENSHOTS=<dir> keeps a picture of each step for a person to look at.
@@ -9,8 +9,9 @@ import { join, resolve } from 'node:path';
 import { chromium } from 'playwright';
 import { serveDist } from './lib/serve-dist.mjs';
 import { gameBundleRoutes } from './lib/game-bundle-boot.mjs';
+import { verifyPlayerRotation } from './lib/players-boot.mjs';
 import { observeWebGpuSubmissions, waitForWebGpuFrames } from './lib/webgpu-browser.mjs';
-import { controlsOn, pauseRow, PHONES } from './lib/touch-layout.mjs';
+import { controlsOn, gearOnPause, pauseRow, PHONES } from './lib/touch-layout.mjs';
 
 const DIST = resolve(import.meta.dirname, '..', 'dist');
 const BOOT_TIMEOUT_MILLISECONDS = 60_000;
@@ -53,6 +54,20 @@ async function brightness(page, point, beside) {
     const { data } = surface.getImageData(0, 0, bitmap.width, bitmap.height);
     return data.reduce((total, value, index) => (index % 4 === 3 ? total : total + value), 0) / (data.length * 0.75);
   }, picture.toString('base64'));
+}
+
+async function turnWithGear(browser, url) {
+  const { viewport } = PHONES.find(phone => phone.orientation === 'landscape');
+  const page = await browser.newPage({ viewport, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+  try {
+    await page.addInitScript(observeWebGpuSubmissions);
+    await page.addInitScript(() => localStorage.setItem('beinsiculous.a11y', JSON.stringify({ fontScale: 1.25 })));
+    await page.goto(url);
+    await waitForWebGpuFrames(page, 2, BOOT_TIMEOUT_MILLISECONDS);
+    await verifyPlayerRotation(page, viewport);
+  } finally {
+    await page.close();
+  }
 }
 
 async function playByTouch(browser, origin, route, { orientation, viewport }) {
@@ -98,7 +113,7 @@ async function playByTouch(browser, origin, route, { orientation, viewport }) {
     // The engine lights the selected row: which row is where is seen, not assumed.
     const expectSelected = async (expected, step) => {
       const plates = {};
-      for (const row of ['resume', 'settings', 'restart']) {
+      for (const row of ['resume', 'players', 'settings', 'restart']) {
         plates[row] = await brightness(page, pauseRow(box, design, slug, row), 60);
       }
       const lit = Object.keys(plates).reduce((first, second) => (plates[first] >= plates[second] ? first : second));
@@ -141,6 +156,13 @@ async function playByTouch(browser, origin, route, { orientation, viewport }) {
     assert.deepEqual(onTheGame.pinched, onTheGame.before, 'a pinch on the canvas does not zoom the page');
 
     await page.waitForTimeout(STARTUP_CARDS_MILLISECONDS);
+    // The drag above crossed the title and highlighted a row under it. Which one differs by game.
+    if (controls.down) {
+      const choice = page.locator('#arcade-menu-choice');
+      const isFirstRow = async () => /^(single|one|1)\b/i.test((await choice.textContent()).trim());
+      for (let press = 0; press < 10 && !await isFirstRow(); press += 1) await tap(controls.down);
+      assert.ok(await isFirstRow(), `Down reaches the title's first row (stopped on "${await choice.textContent()}")`);
+    }
     // The menus, by the action button: the first row of each leads to a match.
     const title = await look('title');
     let screen = title;
@@ -164,6 +186,51 @@ async function playByTouch(browser, origin, route, { orientation, viewport }) {
       'Menu pauses again: this is the title, so the match was lost meanwhile',
     );
     await expectSelected('resume', 'the pause menu opens on Resume');
+    // A canvas tap focuses the corresponding page control without scrolling it
+    // over the player's fingers. Menu cancels this edit and stays paused.
+    const beforePlayers = await place();
+    await tap(pauseRow(box, design, slug, 'players'));
+    const dialog = page.getByRole('dialog');
+    const gear = dialog.getByRole('button', { name: /^Gear / });
+    await gear.waitFor({ state: 'attached', timeout: 5_000 });
+    const originalGear = await gear.textContent();
+    await expectAnotherScreen(pausedAgain, 'players', 'a tap opens Players');
+    const row = await gear.evaluate(button =>
+      Array.from(button.closest('[role="dialog"]').querySelectorAll('button')).indexOf(button)
+    );
+    await tap(gearOnPause(controls.picture, row));
+    assert.notEqual(await gear.textContent(), originalGear, 'a tap changes Gear');
+    await look('equipped');
+    assert.deepEqual(await place(), beforePlayers, 'the canvas stays in place while choosing gear');
+    await tap(controls.menu);
+    await dialog.waitFor({ state: 'detached', timeout: 5_000 });
+    await expectSelected('players', 'Menu returns to Players on the pause menu');
+    await tap(pauseRow(box, design, slug, 'players'));
+    assert.equal(await gear.textContent(), originalGear, 'Menu discarded the previous Gear change');
+    await look('discarded');
+    if (orientation === 'landscape') {
+      // A collapsing address bar changes the height as the player reads below Gear.
+      await gear.tap();
+      await settle();
+      await gear.evaluate(button => window.scrollBy({
+        top: button.getBoundingClientRect().bottom + 120, behavior: 'instant',
+      }));
+      await settle();
+      const reading = await gear.boundingBox();
+      assert.ok(reading.y + reading.height < 0);
+      await page.setViewportSize({ ...viewport, height: viewport.height + 50 });
+      await settle();
+      const after = await gear.boundingBox();
+      assert.ok(await gear.evaluate(button => button === document.activeElement));
+      assert.ok(after.y + after.height < 0, 'changing only height keeps the reading position');
+      await page.setViewportSize(viewport);
+      await settle();
+      await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), beforePlayers.scroll);
+      await settle();
+    }
+    await tap(controls.menu);
+    await dialog.waitFor({ state: 'detached', timeout: 5_000 });
+    await expectSelected('players', 'Menu still leaves the match paused after reopening');
     await tap(pauseRow(box, design, slug, 'settings'));
     const settings = await expectAnotherScreen(pausedAgain, 'settings', 'a tap opens Settings');
     await tap(controls.menu);
@@ -242,7 +309,14 @@ async function menuOpensUnderTheBar(browser, origin, route) {
 async function fitsATablet(browser, origin, route) {
   for (const fontScale of [0.875, 1, 1.25]) {
     const context = await browser.newContext({ viewport: { width: 1100, height: 800 }, hasTouch: true, isMobile: true });
-    await context.addInitScript((scale) => localStorage.setItem('beinsiculous.a11y', JSON.stringify({ fontScale: scale })), fontScale);
+    await context.addInitScript((scale) => {
+      localStorage.setItem('beinsiculous.a11y', JSON.stringify({ fontScale: scale }));
+      // Hold WebGPU probing pending so software drivers cannot hide the canvas mid-check.
+      Object.defineProperty(navigator, 'gpu', {
+        configurable: true,
+        value: { requestAdapter: () => new Promise(() => {}) },
+      });
+    }, fontScale);
     const page = await context.newPage();
     // Only the layout is asked about, and a game that starts replaces the canvas meanwhile.
     await page.route('**/*.wasm', () => {});
@@ -257,15 +331,22 @@ async function fitsATablet(browser, origin, route) {
 }
 
 if (SCREENSHOTS) mkdirSync(SCREENSHOTS, { recursive: true });
-const only = process.argv.slice(2);
+const rawArgs = process.argv.slice(2);
+const layoutOnly = rawArgs.includes('--layout-only') || process.env.TOUCH_LAYOUT_ONLY === '1';
+const only = rawArgs.filter((arg) => arg !== '--layout-only');
 const routes = gameBundleRoutes().map(({ route }) => route)
   .filter((route) => route.startsWith('/games/') && (only.length === 0 || only.includes(route.split('/')[2])));
 const { server, port } = await serveDist(DIST);
 // A picture of a WebGPU canvas comes back blank from the software driver the bundle check uses.
+// Some Linux drivers also return a black frame with SwiftShader. Let those
+// machines select the hardware adapter for the very same pixel checks.
 const browser = await chromium.launch({
   channel: 'chromium',
   headless: true,
-  args: ['--enable-unsafe-webgpu', '--enable-features=Vulkan', '--use-angle=swiftshader', '--ignore-gpu-blocklist'],
+  args: [
+    '--enable-unsafe-webgpu', '--ignore-gpu-blocklist',
+    ...(process.env.TOUCH_NATIVE_GPU === '1' ? ['--enable-gpu'] : ['--enable-features=Vulkan', '--use-angle=swiftshader']),
+  ],
 });
 const origin = `http://localhost:${port}`;
 let failures = 0;
@@ -282,8 +363,11 @@ try {
   for (const route of routes) {
     await attempt(`${route} fits a tablet at every text size`, () => fitsATablet(browser, origin, route));
     await attempt(`${route} site menu on a phone`, () => menuOpensUnderTheBar(browser, origin, route));
-    for (const phone of PHONES) {
-      await attempt(`${route} ${phone.orientation}`, () => playByTouch(browser, origin, route, phone));
+    if (!layoutOnly) {
+      await attempt(`${route} keeps Gear in view after rotation`, () => turnWithGear(browser, origin + route));
+      for (const phone of PHONES) {
+        await attempt(`${route} ${phone.orientation}`, () => playByTouch(browser, origin, route, phone));
+      }
     }
   }
 } finally {
@@ -291,5 +375,8 @@ try {
   server.close();
 }
 assert.ok(routes.length > 0, 'the site declares at least one game');
-console.log(failures === 0 ? `Touch check passed: ${routes.length} games, on a tablet and on a phone held each way.` : `Touch check failed: ${failures}.`);
+const scope = layoutOnly
+  ? `${routes.length} games (layout and phone menu)`
+  : `${routes.length} games, on a tablet and on a phone held each way`;
+console.log(failures === 0 ? `Touch check passed: ${scope}.` : `Touch check failed: ${failures}.`);
 process.exitCode = failures === 0 ? 0 : 1;

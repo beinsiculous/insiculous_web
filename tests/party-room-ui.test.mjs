@@ -407,6 +407,7 @@ test('mountHostPartyRoom handles long preview origins, cleans up on post-open er
 
 test('mountHostPartyRoom tells the game who holds each seat, whatever they press', async () => {
   const { root } = createFakeHostRoot({ game: 'tong', title: 'Tong', maxPlayers: 4, hostPlaysLocally: true, layout: 'move-aim-action', actions: [] });
+  let current;
   let session = null;
   const hostUi = mountHostPartyRoom(root, {
     origin: 'https://beinsiculous.com',
@@ -414,7 +415,11 @@ test('mountHostPartyRoom tells the game who holds each seat, whatever they press
     documentTarget: { createElement: (tag) => new FakeElement(tag) },
     createHostRoomSession(options) {
       session = options;
-      return { open: async () => ({ roomCode: 'K9M4P', locked: false, maxSeats: 4, hostPlaysLocally: true, seats: [] }), endRoom() {} };
+      return {
+        open: async () => ({ roomCode: 'K9M4P', locked: false, maxSeats: 4, hostPlaysLocally: true, seats: [] }),
+        getState: () => current,
+        endRoom() {},
+      };
     },
   });
   await hostUi.startRoom();
@@ -422,7 +427,8 @@ test('mountHostPartyRoom tells the game who holds each seat, whatever they press
     locked: false, maxSeats: 4, hostPlaysLocally: true, seats: seats.map(([seat, peerId]) => ({ seat, peerId, transport: 'relay' })),
   });
   const reported = [];
-  session.onRoomState(state([1, 'a']));
+  current = state([1, 'a']);
+  session.onRoomState(current);
   hostUi.notifyGameBooted({ set_remote_player_input() {}, set_remote_seats: (seatMask) => reported.push(seatMask) });
   assert.deepEqual(reported, [0b10], 'a guest who joined before the game loaded is told of when it has');
 
@@ -626,6 +632,254 @@ test('mountJoinController clears Space held across focus shift, pulses synthesiz
   assert.equal(joinError.textContent, '');
 });
 
+function roomHarness({ pending, brokenRelease = false } = {}) {
+  const { root, elements } = createFakeHostRoot({
+    game: 'toast-busters', title: 'Toast Busters', maxPlayers: 2, hostPlaysLocally: true,
+  });
+  const sessions = [];
+  const occupied = [];
+  const input = [];
+  const messages = [];
+  let picture;
+  const boot = {
+    set_remote_player_input(...values) { input.push(values); },
+    set_room_guests(...seats) { occupied.push(seats); },
+  };
+  const host = mountHostPartyRoom(root, {
+    createGameBroadcast(options) {
+      picture = options;
+      return {
+        start() {},
+        stop() {
+          if (brokenRelease) options.onPictureError('Reload the game if player names stay hidden.');
+        },
+      };
+    },
+    eventTarget: new FakeElement('window'),
+    documentTarget: { createElement: (tag) => new FakeElement(tag) },
+    createHostRoomSession(events) {
+      const room = {
+        roomCode: 'K9M4P', locked: false, maxSeats: 2, hostPlaysLocally: true,
+        seats: [{ seat: 1, peerId: 'peer_1', transport: 'relay' }],
+      };
+      const session = {
+        events,
+        async open() { return sessions.length === 1 && pending ? pending : room; },
+        getState() { return room; },
+        sendToSeat(...args) { messages.push(args); },
+        endRoom() {
+          for (const { seat } of room.seats) events.onSeatCleared(seat);
+          events.onClosed('host-ended');
+        },
+        seat(...numbers) {
+          room.seats = numbers.map((seat) => ({ seat, peerId: String(seat), transport: 'webrtc' }));
+          events.onRoomState(room);
+        },
+      };
+      sessions.push(session);
+      return session;
+    },
+  });
+  return { host, elements, sessions, boot, occupied, input, messages, get picture() { return picture; } };
+}
+
+test('an idle guest keeps their assigned seat through boot, transport changes and input silence', async () => {
+  const { host, elements, sessions, boot, occupied, input } = roomHarness();
+  await host.startRoom();
+  assert.deepEqual(occupied, []);
+  host.notifyGameBooted(boot);
+  assert.deepEqual(occupied.at(-1), [false, true]);
+  const [first] = sessions;
+  first.seat(1);
+  first.events.onRemoteInput(1, 0, 0, 0);
+  assert.deepEqual(input, [[1, 0, 0, 0]]);
+  assert.deepEqual(occupied.at(-1), [false, true]);
+  first.seat();
+  assert.deepEqual(occupied.at(-1), [false, false]);
+  first.seat(0, 1);
+  assert.deepEqual(occupied.at(-1), [true, true]);
+  elements.endButton.dispatch('click');
+  assert.deepEqual(occupied.at(-1), [false, false]);
+  await host.startRoom();
+  first.seat(0);
+  assert.deepEqual(occupied.at(-1), [false, true]);
+  first.events.onRemoteInput(0, 1, 0, 0);
+  assert.deepEqual(input, [[1, 0, 0, 0]]);
+  host.destroy();
+  assert.deepEqual(occupied.at(-1), [false, false]);
+  assert.equal(elements.panel.hidden, true);
+});
+
+test('a failed game boot clears membership and late room messages cannot reclaim a seat', async () => {
+  const { host, elements, sessions, boot, occupied } = roomHarness();
+  host.notifyGameBooted(boot);
+  await host.startRoom();
+  assert.deepEqual(occupied.at(-1), [false, true]);
+  host.notifyGameBootFailed();
+  sessions[0].seat(1);
+  assert.deepEqual(occupied.at(-1), [false, false]);
+  assert.equal(elements.panel.hidden, true);
+});
+
+for (const result of ['reject', 'resolve']) {
+  test(`a cancelled room cannot change the next room when its open promise settles by ${result}`, async () => {
+    const deferred = Promise.withResolvers();
+    const { host, elements, sessions, boot, occupied } = roomHarness({ pending: deferred.promise });
+    host.notifyGameBooted(boot);
+    const first = host.startRoom();
+    sessions[0].endRoom();
+    await host.startRoom();
+    sessions[1].seat(0);
+    if (result === 'resolve') deferred.resolve(sessions[0].getState());
+    else deferred.reject(new Error('cancelled'));
+    await first;
+    assert.deepEqual(occupied.at(-1), [true, false]);
+    assert.equal(elements.panel.hidden, false);
+    assert.equal(elements.errorLine.hidden, true);
+    host.destroy();
+  });
+}
+
+test('a failed optional seat export cannot break room cleanup', async () => {
+  const { host, elements, boot } = roomHarness();
+  host.notifyGameBooted(boot);
+  await host.startRoom();
+  boot.set_room_guests = () => { throw new Error('terminated instance'); };
+  host.destroy();
+  assert.equal(elements.panel.hidden, true);
+  assert.equal(elements.openButton.disabled, false);
+});
+
+test('a room refuses an occupied seat if a supported game cannot reserve it', async () => {
+  const { host, elements, boot } = roomHarness();
+  boot.set_room_guests = () => { throw new Error('unavailable'); };
+  host.notifyGameBooted(boot);
+  await host.startRoom();
+  assert.equal(elements.panel.hidden, true);
+  assert.equal(elements.openButton.disabled, false);
+  assert.equal(elements.errorLine.hidden, false);
+  assert.match(elements.errorLine.textContent, /guest seat/);
+});
+
+test('older bundles without the optional seat export still receive direct controller input', async () => {
+  const { host, elements, boot, sessions, input } = roomHarness();
+  delete boot.set_room_guests;
+  host.notifyGameBooted(boot);
+  await host.startRoom();
+  sessions[0].seat(1);
+  sessions[0].events.onRemoteInput(1, 1, 0, 0);
+  assert.deepEqual(input, [[1, 1, 0, 0]]);
+  assert.equal(elements.panel.hidden, false);
+  host.destroy();
+  assert.equal(elements.panel.hidden, true);
+});
+
+test('late direct guests get the current picture state and a former room cannot send an update', async () => {
+  const context = roomHarness();
+  const { host, sessions, boot, messages } = context;
+  host.notifyGameBooted(boot);
+  await host.startRoom();
+  const first = context.picture;
+  first.onPictureHeld(true);
+  assert.deepEqual(messages, []);
+  sessions[0].seat(1);
+  sessions[0].events.onTransportChange(1, 'webrtc');
+  first.onPictureHeld(false);
+  for (const [index, held] of [true, false].entries()) {
+    assert.deepEqual(messages[index], [
+      1, { v: 1, t: 'private', seat: 1, data: { pictureHeld: held, pictureRevision: index + 1 } }, { reliable: true },
+    ]);
+  }
+  sessions[0].endRoom();
+  await host.startRoom();
+  sessions[1].seat(0);
+  first.onPictureHeld(true);
+  assert.equal(messages.length, 2);
+  sessions[1].events.onTransportChange(0, 'webrtc');
+  assert.deepEqual(messages[2][1].data, { pictureHeld: false, pictureRevision: 1 });
+  assert.throws(() => context.picture.getPictureListener(), /Missing picture permissions/);
+  host.destroy();
+});
+
+test('a game with party seats is not filmed until it can hold its picture', async () => {
+  const context = roomHarness();
+  const listener = () => {};
+  context.host.notifyGameBooted({ set_remote_player_input() {}, set_remote_seats() {} });
+  await context.host.startRoom();
+  assert.throws(() => context.picture.getPictureListener(), /Missing picture permissions/);
+  context.host.notifyGameBooted({ set_remote_player_input() {}, set_remote_seats() {}, set_room_picture_listener: listener });
+  assert.equal(context.picture.getPictureListener(), listener);
+  context.host.destroy();
+});
+
+test('recovering and leaving clear picture errors without clearing separate room errors', async () => {
+  const context = roomHarness();
+  const { host, sessions, boot, elements } = context;
+  host.notifyGameBooted(boot);
+  await host.startRoom();
+  const first = context.picture;
+  first.onPictureError('No picture');
+  assert.equal(elements.errorLine.textContent, 'No picture');
+  first.onPictureHeld(true);
+  assert.equal(elements.errorLine.hidden, true);
+  first.onPictureError('Lost track');
+  sessions[0].events.onError(new Error('Connection failed'));
+  first.onPictureHeld(false);
+  assert.equal(elements.errorLine.textContent, 'Connection failed');
+  first.onPictureError('No picture');
+  sessions[0].endRoom();
+  first.onPictureError('Late failure');
+  assert.equal(elements.errorLine.hidden, true);
+});
+
+test('a delayed picture message cannot cover a newer frame or reveal a held one', async () => {
+  const root = new FakeElement('div', 'join-root');
+  for (const id of [
+    'join-panel', 'join-form', 'room-code-input', 'join-submit', 'join-status', 'join-error',
+    'controller-panel', 'seat-banner', 'seat-label', 'controller-game-title', 'controller-transport',
+    'controller-menu', 'controller-haptics', 'controller-leave', 'controller-pad', 'controller-keyboard-hint',
+    'game-view', 'game-view-video', 'game-view-note', 'controller-sound', 'controller-picture',
+  ]) root.append(new FakeElement('div', id));
+  const video = root.querySelector('#game-view-video');
+  const sessions = [];
+  const guest = mountJoinController(root, {
+    origin: 'https://beinsiculous.com',
+    windowTarget: new FakeElement('window'),
+    documentTarget: Object.assign(new FakeElement('document'), { createElement: tag => new FakeElement(tag) }),
+    search: '',
+    createGuestRoomSession(events) {
+      sessions.push(events);
+      return {
+        async connect() {
+          return { roomCode: 'K9M4P', seat: 1, game: 'tong', transport: 'webrtc', controller: { title: 'Tong' } };
+        },
+        setInputState() {},
+        releaseAllInputs() {},
+        disconnect() {},
+      };
+    },
+  });
+  await guest.joinRoom('K9M4P');
+  const picture = (session, revision, held) => session.onPrivate({
+    data: { pictureHeld: held, pictureRevision: revision },
+  });
+  picture(sessions[0], 2, false);
+  picture(sessions[0], 1, true);
+  assert.equal(video.style.opacity, '');
+  picture(sessions[0], 4, true);
+  picture(sessions[0], 3, false);
+  picture(sessions[0], 4, false);
+  picture(sessions[0], Infinity, false);
+  assert.equal(video.style.opacity, '0');
+  sessions[0].onClosed('host-ended');
+  await guest.joinRoom('K9M4P');
+  picture(sessions[1], 1, true);
+  picture(sessions[0], 5, false);
+  assert.equal(video.style.opacity, '0');
+  sessions[1].onClosed('host-ended');
+  guest.destroy();
+});
+
 test('a thumb on a cross holds the direction it is over, and two of them only where the game reads diagonals', () => {
   const { directions } = resolveControllerLayout({ layout: 'dpad-action' });
   const size = { width: 150, height: 150 };
@@ -637,4 +891,24 @@ test('a thumb on a cross holds the direction it is over, and two of them only wh
   assert.equal(held(-40, -50, { mode: 'dpad', diagonals: true }), MOVE_UP | MOVE_LEFT);
   assert.equal(held(-20, 70, { mode: 'horizontal' }), MOVE_LEFT);
   assert.equal(held(70, -20, { mode: 'vertical' }), MOVE_UP);
+});
+
+test('dual export failure during teardown closes the room', async () => {
+  const { host, sessions, boot, elements } = roomHarness();
+  host.notifyGameBooted(boot);
+  await host.startRoom();
+  boot.clear_remote_player = boot.set_room_guests = () => { throw new Error('Terminated game'); };
+  sessions[0].seat(1);
+  assert.equal(elements.panel.hidden, true);
+  assert.equal(elements.openButton.disabled, false);
+  assert.match(elements.errorLine.textContent, /guest seat/);
+});
+
+test('room teardown reports an unsuccessful listener release', async () => {
+  const { host, boot, elements } = roomHarness({ brokenRelease: true });
+  host.notifyGameBooted(boot);
+  await host.startRoom();
+  elements.endButton.dispatch('click');
+  assert.equal(elements.errorLine.hidden, false);
+  assert.match(elements.errorLine.textContent, /Reload the game/);
 });

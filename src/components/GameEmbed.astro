@@ -45,8 +45,8 @@ interface Props {
   title: string;
   gameSlug?: string;
   /** Canvas pixel size — must match the game's native window size. */
-  width?: number;
-  height?: number;
+  width: number;
+  height: number;
   /** What the canvas is, after the title, in its accessible name. */
   canvasLabel?: string;
   /** Hold the origin progress lock while a playable game runs. */
@@ -66,8 +66,8 @@ const {
   src,
   title,
   gameSlug = '',
-  width = 800,
-  height = 600,
+  width,
+  height,
   canvasLabel = 'game canvas; focus it to play',
   coordinateProgress = false,
   fill = false,
@@ -101,9 +101,15 @@ const {
           </p>
         </div>
       )}
-      <p id="game-loading" class="status" role="status">Checking WebGPU…</p>
+      {/* Orca treats a status bar as static UI even with explicit aria-live. */}
+      <p id="game-loading" class="status" aria-live="polite" aria-atomic="true">Checking WebGPU…</p>
       <CompatibilityPanel screenshot={screenshot} screenshotAlt={screenshotAlt} />
-      <div class="stage">
+      <div
+        class="stage"
+        role={gameSlug ? 'application' : undefined}
+        aria-label={gameSlug ? title : undefined}
+        style={gameSlug ? { '--game-preview-height': `${100 * height / width}cqi` } : undefined}
+      >
         <canvas
           id="game-canvas"
           width={width}
@@ -119,11 +125,11 @@ const {
       {!fill && (
         <p class="controls-note">
           <slot name="controls">
-            Click the game to give it keyboard focus. Menus: W/S or arrows to
-            navigate, Space/Enter to confirm, Esc to go back — a gamepad works
-            too. All keys are remappable in the game. On a touch screen the
-            controls are on the screen: tap a menu row to choose it, and tap
-            Menu to pause or go back.
+            Click the game or press Tab to focus it. Use the arrows and Enter
+            or the D-pad and A to choose. Press Esc or Start to pause.
+            Close Players before using Tab to leave the game.
+            On a touch screen, tap a row to choose it and Menu to pause or go back.
+            You can remap the keys in Settings.
           </slot>
         </p>
       )}
@@ -183,7 +189,9 @@ const {
   // page holding one cannot boot a second; a boot that never reached it can retry.
   type RemoteInputBridge = {
     set_remote_player_input?: (seat: number, actionMask: number, moveX: number, moveY: number) => void;
+    set_room_guests?: (first: boolean, second: boolean) => void;
     clear_remote_player?: (seat: number) => void;
+    set_room_picture_listener?: (listener?: (enabled: boolean) => void) => void;
   };
   let booting = false;
   let initResolved = false;
@@ -220,16 +228,26 @@ const {
     if (booting || initResolved) return;
     booting = true;
     let progressLock: { release: () => void } | null = null;
-    if (panel) panel.hidden = true;
-    if (stage) stage.hidden = false;
+    let retryHadFocus = false;
+    if (panel && !panel.hidden) {
+      // Keep the focused control mounted during an asynchronous probe.
+      retry?.setAttribute('aria-disabled', 'true');
+      if (status) status.textContent = 'Checking WebGPU…';
+      if (reason) reason.textContent = 'Checking WebGPU…';
+    }
     try {
       const probe = await probeWebGpu();
       if (!probe.ok) {
-        // The status is the live region, so the reason is announced there; the panel
-        // repeats it beside what to do about it, in the canvas's place.
+        // Keep the live region mounted. The visible reason belongs beside the retry button.
         const why = describeWebGpuFailure(probe.reason);
         if (status) status.textContent = `This game needs WebGPU. ${why}`;
-        if (reason) reason.textContent = why;
+        if (reason) {
+          reason.textContent = why;
+          if (status) {
+            status.classList.add('visually-hidden');
+            reason.setAttribute('aria-hidden', 'true');
+          }
+        }
         if (panel) panel.hidden = false;
         if (stage) stage.hidden = true;
         partyRoomHost?.notifyGameBootFailed();
@@ -246,6 +264,7 @@ const {
       }
 
       if (status) status.textContent = 'Loading game…';
+      if (reason && panel && !panel.hidden) reason.textContent = 'Loading game…';
       // The Function indirection keeps this import NATIVE in every mode.
       // A bare import() breaks under `astro dev`: esbuild strips the
       // @vite-ignore pragma, Vite's analyzer then rewrites the request
@@ -257,6 +276,11 @@ const {
       const wasmModule = await dynamicImport(source);
       const init = wasmModule.default;
       if (pageExited) throw new Error('The page was closed before the game started.');
+      // Startup measures the canvas. Reveal it only once the bundle is ready.
+      retryHadFocus = document.activeElement === retry;
+      if (panel) panel.hidden = true;
+      status?.classList.remove('visually-hidden');
+      if (stage) stage.hidden = false;
       await init();
       if (pageExited) throw new Error('The page was closed before the game started.');
       wasmBridge = wasmModule;
@@ -267,6 +291,8 @@ const {
       // the status line, and focuses the game.
     } catch (error) {
       progressLock?.release();
+      status?.classList.remove('visually-hidden');
+      reason?.removeAttribute('aria-hidden');
       if (status) status.textContent = 'Failed to start: ' + error;
       if (reason) {
         reason.textContent = initResolved
@@ -278,6 +304,10 @@ const {
       partyRoomHost?.notifyGameBootFailed();
     } finally {
       booting = false;
+      retry?.removeAttribute('aria-disabled');
+      if (retryHadFocus && !initResolved && !pageExited && document.activeElement === document.body) {
+        retry?.focus();
+      }
     }
   }
 
@@ -425,7 +455,6 @@ const {
 
   .status {
     font-family: var(--font-mono);
-    text-transform: uppercase;
     letter-spacing: 0.1em;
     font-size: 0.85rem;
     color: var(--text-bright);
