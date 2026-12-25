@@ -41,6 +41,8 @@
 //     MIDI Evil's bundle in its `midi-evil-bundle` meta names a recorded version, as
 //     `/midi-evil/vN/`, whose shell.json says it is that version: the page's markup and the bundle
 //     it loads are of one release.
+// 13. Every built rule that stops text being selected says so for an iPhone as well: its browsers read
+//     only -webkit-user-select, and a build aimed at newer browsers strips it from correct source.
 
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
@@ -358,6 +360,18 @@ if (existsSync(DIST)) {
     if (faceSheets.length > 0 && !pattern.test(faceCss)) errors.push(`FaceLayout CSS: missing category custom property ${property}.`);
     if (themesCss !== null && !pattern.test(themesCss)) errors.push(`${themesCssPath}: missing category custom property ${property}.`);
   }
+}
+
+// 13. A rule with user-select: none carries its -webkit- twin.
+if (existsSync(DIST)) {
+  walk(DIST, (path) => {
+    if (!/\.(css|html)$/.test(path) || isBundleFile(path.slice(DIST.length))) return;
+    for (const [rule] of readFileSync(path, 'utf8').matchAll(/\{[^{}]*\}/g)) {
+      if (/[{;\s]user-select:\s*none/.test(rule) && !/-webkit-user-select:\s*none/.test(rule)) {
+        errors.push(`${path}: user-select: none without -webkit-user-select: none, which is all an iPhone reads: ${rule.slice(0, 120)}`);
+      }
+    }
+  });
 }
 
 if (errors.length > 0) {

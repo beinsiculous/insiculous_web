@@ -350,6 +350,33 @@ test("a phone host's guests get the picture alone, small, and still get it once 
   assert.equal(drawn.length, before, 'an ended room copies nothing');
 });
 
+test('a first copy the phone refuses does not leave its guests with the whole canvas', () => {
+  const whole = fakeCanvas(780, 970);
+  let refuse = true;
+  const copy = Object.assign(fakeCanvas(0, 0), {
+    getContext: () => ({ drawImage() { if (refuse) throw new Error('refused'); } }),
+  });
+  const handedOver = [];
+  // Called directly: an EventTarget would report the refusal as uncaught and fail the run.
+  let draw = null;
+  const eventTarget = { addEventListener: (name, listener) => { draw = listener; }, removeEventListener() {} };
+  let refuseHandover = true;
+  const onCanvas = (canvas) => {
+    if (refuseHandover) throw new Error('nothing to film yet');
+    handedOver.push(canvas);
+  };
+  copyPicture(() => whole, onCanvas, { eventTarget, createCanvas: () => copy });
+  const frame = { detail: [0, 40, 780, 585] };
+  assert.throws(() => draw(frame));
+  assert.deepEqual(handedOver, []);
+  refuse = false;
+  assert.throws(() => draw(frame));
+  refuseHandover = false;
+  draw(frame);
+  draw(frame);
+  assert.deepEqual(handedOver, [copy], 'handed over once, by the first copy that was taken');
+});
+
 test('a picture that changes while a guest is still being set up ends on the newer one, at its own size', async () => {
   const [whole, copy] = [fakeCanvas(1600, 1200), fakeCanvas(800, 600)];
   let onPicture = null;
