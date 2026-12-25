@@ -1,18 +1,20 @@
 ---
 title: 'Bratdog'
 formerSlug: 'snake'
-blurb: 'Frank the bratwurst dachshund loose in the kitchen, growing longer with every snack — and a versus mode where two dogs share the floor.'
+blurb: 'Frank the bratwurst dachshund loose in the kitchen, growing longer with every snack — and a versus mode where two dogs share the floor. Or fill a party room with up to eight.'
 controls:
   - 'P1 steers with WASD and P2 with the arrow keys; single player accepts both sets.'
   - 'Space/Enter confirms or restarts. Gamepads use stick/D-pad and A.'
+  - 'Party: each phone in the party room steers its own dog with the D-pad.'
 winConditions:
   - 'Solo: eat, grow and score without hitting the counter or yourself.'
   - 'Versus: the lone survivor wins; simultaneous deaths draw.'
+  - 'Party, two to eight dogs: the last dog running wins. If the last ones fall together, it is a draw.'
 status: 'playable'
-wasm: '/games/bratdog/v15/game.js'
+wasm: '/games/bratdog/v16/game.js'
 editor: '/playground/snake/v9/game.js'
 controller:
-  maxPlayers: 2
+  maxPlayers: 8
   hostPlaysLocally: true
   layout: 'dpad-action'
   actions:
@@ -39,6 +41,11 @@ share one kitchen, and every death has a cause — the counter, a self-bite,
 the other dog, or a head-on crash — so the game resolves a winner or a draw
 accordingly. In **Ridiculous**, and its faster sibling **Insiculous**, the
 counter's edge opens up and wraps around, with two snacks on the floor. Nine achievements, chaos modes included.
+
+The **party mode** takes two to eight dogs on a finer 32×20 grid. Every player has
+a color and a number, on the ground under their dog and on a badge over its head. A dog
+that goes down leaves the floor to the rest, and after a minute everyone starts to grow,
+so nobody can circle forever. Friends join from their phones through a party room.
 
 Frank romps to *Snack Attack*, an original chip-funk score made in MIDI Evil.
 Each dog's snacks have their own musical accent, turns make quiet ticks, and

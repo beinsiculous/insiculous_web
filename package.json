@@ -17,6 +17,7 @@
     "boot": "node scripts/boot-check.mjs",
     "touch": "node scripts/touch-check.mjs",
     "party-room": "node scripts/party-room-check.mjs",
+    "party-modes": "node scripts/party-modes-check.mjs",
     "party-room:turn": "node scripts/party-room-turn-check.mjs",
     "test:migrations": "node scripts/playground-migration-check.mjs && node scripts/playground-transition-check.mjs",
     "test:windows": "node scripts/playground-window-check.mjs --all",

@@ -18,6 +18,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import { AxeBuilder } from "@axe-core/playwright";
 import { createHostRoomSession } from "../src/lib/party-room/host-session.js";
 import { ROOM_CUE_EVENT } from "../src/lib/party-room/protocol.js";
+import { watchFrames } from "./lib/frame-watch.mjs";
 import { watchTong } from "./lib/tong-watch.mjs";
 import { launchWebGpuChromium, observeWebGpuSubmissions, waitForWebGpuFrames } from "./lib/webgpu-browser.mjs";
 import { startWranglerDev } from "./lib/wrangler-dev.mjs";
@@ -116,6 +117,7 @@ async function checkApi(origin) {
 async function hostTong(browser, origin, errors) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
   await context.addInitScript(observeWebGpuSubmissions);
+  await context.addInitScript(watchFrames);
   await context.addInitScript(watchTong);
   await context.addInitScript(countPlayMessages);
   // Beats ripple the table and glow; a still table leaves the tongs as the only thing that moves.

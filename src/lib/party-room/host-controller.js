@@ -54,6 +54,7 @@ export function mountHostPartyRoom(root, options = {}) {
   let broadcast = null;
   let currentInviteUrl = '';
   let previousSeatIds = new Set();
+  let connectedSeats = new Set();
   let openAnnouncementSent = false;
   let gameBootState = options.initialBootState ?? 'booting';
   let bootedBridge = null;
@@ -64,6 +65,18 @@ export function mountHostPartyRoom(root, options = {}) {
 
   function bridgeSupportsRemoteInput(bridge) {
     return typeof bridge?.set_remote_player_input === 'function';
+  }
+
+  /**
+   * Tell the game which seats guests hold, one bit each. Input cannot say it: a guest who presses
+   * nothing sends nothing. Bundles built before the party modes have no such function.
+   */
+  function reportSeats() {
+    const bridge = resolveBridge();
+    if (typeof bridge?.set_remote_seats !== 'function') return;
+    let seatMask = 0;
+    for (const seat of connectedSeats) seatMask |= 1 << seat;
+    bridge.set_remote_seats(seatMask);
   }
 
   function announceStatus(text) {
@@ -172,6 +185,8 @@ export function mountHostPartyRoom(root, options = {}) {
     session = null;
     currentInviteUrl = '';
     previousSeatIds = new Set();
+    connectedSeats = new Set();
+    reportSeats();
     openAnnouncementSent = false;
     panel.hidden = true;
     openButton.disabled = false;
@@ -189,6 +204,7 @@ export function mountHostPartyRoom(root, options = {}) {
     bootedBridge = bridge ?? null;
     if (bridgeSupportsRemoteInput(bootedBridge)) {
       gameBootState = 'ready';
+      reportSeats();
       broadcast?.start();
       if (session && openAnnouncementSent) {
         announceStatus('Game ready — controller input connected.');
@@ -266,6 +282,8 @@ export function mountHostPartyRoom(root, options = {}) {
           }
         }
         previousSeatIds = nextSeatIds;
+        connectedSeats = new Set(state.seats.map((entry) => entry.seat));
+        reportSeats();
         syncLockButton(state.locked);
         renderSeats(state);
       },
@@ -280,6 +298,9 @@ export function mountHostPartyRoom(root, options = {}) {
         if (typeof bridge?.clear_remote_player === 'function') {
           bridge.clear_remote_player(seat);
         }
+        // Reported at once, so a guest who takes over this seat is seen to be someone new.
+        connectedSeats.delete(seat);
+        reportSeats();
       },
       onPeerConnection(peerConnection) {
         activeBroadcast.addGuest(peerConnection);
