@@ -17,7 +17,7 @@ deliberately read as two different websites:
   **Slabs to keep** (`/fortknight/keep/`); the browser reads it, chisels it into eight **stones**
   and makes a **keep**, a JSON file, for each person the slab names one for. A keep is saved onto
   the profile in that browser or downloaded and handed to someone. With a keep saved, the Overview
-  (`/fortknight/`) shows Day 1 to Day 14 with their weekdays, each day has a page
+  (`/fortknight/`) shows the fortnight on real dates with today in the middle, each day has a page
   (`/fortknight/days/1/` to `/fortknight/days/14/`), and each stone has a page
   (`/fortknight/fixknit/` and seven more). **Achievements** (`/fortknight/achievements/`) shows the
   active profile's unlocked fortnight achievements (`/profile/` holds the every-achievement board).

@@ -252,8 +252,8 @@ const INVENTED_ROWS = {
     [14, "Saturday", "MEAL", "Prep", null],
   ],
   "Spirituality&Development": [
-    ["Winter", "nearest the first of December", "December to February", "Midwinter", "Rest", "Letters to friends"],
-    ["Summer", "nearest the first of June", "June to August", "Midsummer", "Generosity", "Garden journal"],
+    ["Winter", "On or after December 1", "December to February", "Midwinter", "Rest", "Letters to friends"],
+    ["Summer", "On or after June 1", "June to August", "Midsummer", "Generosity", "Garden journal"],
   ],
   Work: [
     ["Early", "6:00 AM - 12:00 PM"],

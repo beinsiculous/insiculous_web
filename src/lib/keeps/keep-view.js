@@ -9,6 +9,9 @@
 // elements' display, and a browser drops the table semantics of an element whose display is no longer a
 // table's unless its role says so.
 import { headersOfTab } from "./read-keep.js";
+import { shownValue } from "./shown-value.js";
+
+export { shownValue };
 
 export function element(tag, className, text) {
   const node = document.createElement(tag);
@@ -28,18 +31,6 @@ function cellText(value) {
   if (value === null || value === undefined) return "";
   if (typeof value === "boolean") return value ? "Yes" : "No";
   return String(value);
-}
-
-/** What a screen shows of a cell. A fort stars a header to keep that column off the screen, and ends a
- *  cell of it with a star to show that one cell after all; the cell's own star is a mark and is not
- *  shown. Returns null for a cell that is not shown. */
-export function shownValue(value, columnIsStarred) {
-  if (!columnIsStarred) return value;
-  if (typeof value !== "string") return null;
-  const written = value.trimEnd();
-  if (!written.endsWith("*")) return null;
-  const shown = written.slice(0, -1).trimEnd();
-  return shown === "" ? null : shown;
 }
 
 function cell(header, value) {

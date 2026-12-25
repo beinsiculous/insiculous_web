@@ -21,24 +21,31 @@ their own device. **Nothing is uploaded, and there is no backend to upload to.**
 
 | route | what it does |
 |---|---|
-| `/fortknight/` | **Overview.** Prose saying what the product is, which is also the no-keep state and the no-JavaScript fallback. With a keep saved on the active profile, the fourteen days are drawn above the prose as a grid, Day 1 to Day 14, each with its weekday and its `Day Type` and `MEAL/TASK` marks, each linking to its day page. Carries the Create-a-profile button. |
+| `/fortknight/` | **Overview.** Prose saying what the product is, which is also the no-keep state and the no-JavaScript fallback. With a keep saved on the active profile, the fortnight takes the prose's place: a strip of seven day tiles, the card of today (weekday and date, day number, `MEAL/TASK` and `Day Type`, the 7:30 AM inspection, and its tasks and events counted in two circles that link down to the lists), a period card for each category that is in a stretch of time (the `Work` block the clock is in, and the season for `Meals` and for `Spirituality&Development`, each with a button to step to the next and a link to all of them), the second week's strip, today's tasks under their subjects and today's events, and the wheel of the year's seasons with its list. Where fourteen tiles fit in a row the two weeks sit side by side at the top. Each tile links to its day page. Carries the Create-a-profile button. |
 | `/fortknight/keep/` | **Slabs to keep.** One file input takes a slab (`.xlsx`) or a keep (`.json`), told apart by content. A slab is read and chiselled, and the page lists the keeps it names: each can be saved to the active profile or downloaded. A keep file is checked and offered for saving. A type not made yet is listed as not made yet. A refused file changes nothing; the status line says why. |
-| `/fortknight/days/1/` to `/fortknight/days/14/` | **A day.** That day's `Operations` row as a list of facts (weekday, day type, meal or task, the 7:30 AM inspection), then its `Events` and its `Tasks` as tables. Previous and next links count from 1 to 14. |
+| `/fortknight/days/1/` to `/fortknight/days/14/` | **A day.** The Overview's fortnight with this day in the card instead of today, drawn by the same code (`src/lib/keeps/fortnight-view.js`), without the wheel. The block of the day is shown on today's card only. Previous and next links count from 1 to 14. |
 | `/fortknight/<stone>/` | **A stone.** One page per stone through `src/pages/fortknight/[stone].astro`: `fortknight`, `fixknit`, `forkknife`, `freshkeep`, `folkknowledge`, `foekiss`, `funknee`, `fretknot`. Each tab of the stone is a table with the slab's own headers. |
 | `/fortknight/achievements/` | **Achievements.** The active profile's unlocked fortnight achievements, read from the site's achievement store. |
 
-- **No dates.** A day is a number and a weekday. The fortnight starts on the weekday the fort
-  wrote for day 1 on its `Operations` tab. There are no real dates, no "today" and no seasons on
-  the face yet, and no page resolves one. `fk_core/dates.py` and
-  `src/lib/shared/fortknight-rules.js` still evaluate the archived season rules, and no face page
-  imports them.
+- **Dates come from the seasons.** A season starts on the day its row of
+  `Spirituality&Development` says, in words, under `Season Start On The Sunday...`, and restarts
+  the fortnight on day 1; a season with an odd number of weeks ends in a transition week that
+  belongs to no fortnight. `src/lib/keeps/fortnight-calendar.js` reads the words against a short
+  list (daylight saving starting and ending by the United States' rule, Easter, eight named days,
+  a day of a month, each alone or with *before*, *after*, *on or after* or *on or before*) and
+  hands a rule to `src/lib/shared/fortknight-rules.js`. An empty tab gets the twelve months. Words
+  that are not on the list are not guessed at: the days are then Day 1 to Day 14 with no dates
+  and no today, and the page says which words it could not read. **A Knight's keep carries no
+  seasons tab, so a knight's days have no dates.** A fort whose fortnight starts on a weekday
+  other than Sunday has its seasons start on that weekday, which is a recommendation and not yet
+  a ruling. "Today" and the block of the day follow the device's own clock.
 - **A page with nothing to show says which case it is.** No keep is saved; the saved keep does not
   carry this stone (a Knight's keep carries only some of them); a tab is empty; or here are the
   rows. When the slab's `Operations` tab was empty, the Fix Knit page says the fourteen days are
   the default ones.
 - **A starred column is not drawn.** A fort puts a star in a column's header in its slab to keep
   that column off the screen, and ends a cell of it with a star to show that one cell anyway
-  (`shownValue` in `src/lib/keeps/keep-view.js`). The stone lists its starred columns under
+  (`shownValue` in `src/lib/keeps/shown-value.js`). The stone lists its starred columns under
   `starred`, the Overview, the day pages and the stone pages all honour it, and a stone page
   says how many columns it leaves out. The column still travels whole in the keep for an
   assistant to read. Folk Knowledge is where a fort is expected to use it: a Knight's keep

@@ -99,7 +99,7 @@ await offline(async () => {
 // stands drawn: a page that fetched anything after reading the keep would be caught here.
 for (const [route, expectation] of [
   ["/fortknight/", async () => (await page.locator(".fortnight-cell").count()) === 14],
-  ["/fortknight/days/3/", async () => (await page.locator("#dayBody table").count()) === 1],
+  ["/fortknight/days/3/", async () => (await page.locator("#fortnight table").count()) === 1 && (await page.locator(".fortnight-cell").count()) === 14],
   ["/fortknight/fortknight/", async () => (await page.locator("#stoneBody section").count()) === 3],
   ["/fortknight/funknee/", async () => /does not carry the Fun Knee stone/.test(await page.locator("#stoneStatus").textContent())],
 ]) {
