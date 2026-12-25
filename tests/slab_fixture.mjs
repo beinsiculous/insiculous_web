@@ -331,6 +331,17 @@ export function inventedTabsWithStars() {
   return tabs;
 }
 
+/** The emojis the invented household gives its seasons, in the slab's order. */
+export const INVENTED_SEASON_EMOJIS = Object.freeze(["❄️", "☀️"]);
+
+/** inventedTabsWithStars with a column of the household's own on the seasons tab: an emoji for each
+ *  season, which a wheel shows in place of its numbers. */
+export function inventedTabsWithEmojis() {
+  const tabs = inventedTabsWithStars();
+  for (const [index, row] of rowsOf(tabs, "Spirituality&Development").entries()) row.push(index === 0 ? "Emoji" : INVENTED_SEASON_EMOJIS[index - 1]);
+  return tabs;
+}
+
 /** The rows of one tab of a slab built by inventedTabs, header row first. */
 export function rowsOf(tabs, tabName) {
   return tabs.find((entry) => entry.tab === tabName).rows;

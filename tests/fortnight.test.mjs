@@ -169,6 +169,44 @@ test("a Champion's keep is planned with dates, today, its seasons and the block 
   assert.deepEqual(plan.seasonsOfTheYear().map((span) => span.name), ["Winter", "Summer"]);
 });
 
+test("a wheel takes its emojis from the Emoji column, when every slice has one of its own", async () => {
+  const { emojiOfCell, emojisForSlices } = await import("../src/lib/keeps/emoji.js");
+  assert.equal(emojiOfCell(" 🌱 "), "🌱");
+  assert.equal(emojiOfCell("👩‍👩‍👧"), "👩‍👩‍👧", "a family is one emoji, however many parts it is joined from");
+  assert.equal(emojiOfCell("🇨🇦"), "🇨🇦");
+  assert.equal(emojiOfCell("4️⃣"), "4️⃣");
+  assert.equal(emojiOfCell("☀"), "☀");
+  const halfAFlag = [..."🇨🇦"][0];
+  const loneKeycap = [..."4️⃣"].at(-1);
+  const chain = Array.from({ length: 12 }, () => "❄️").join([..."👩‍👧"][1]);
+  for (const notOne of ["Winter", "🌱🌱", "🌱 spring", "4", "", halfAFlag, loneKeycap, `A${loneKeycap}`, chain, null, 7, undefined]) assert.equal(emojiOfCell(notOne), null, String(notOne));
+  assert.deepEqual(emojisForSlices(["❄️", "☀️"]), ["❄️", "☀️"]);
+  assert.equal(emojisForSlices(["❄️", null]), null, "a slice with no emoji leaves the wheel its numbers");
+  assert.equal(emojisForSlices(["❄️", "❄️"]), null, "two slices cannot be told apart by one emoji");
+  assert.equal(emojisForSlices(["☀️", [..."☀️"][0]]), null, "the same emoji in colour and in outline is one emoji");
+  assert.equal(emojisForSlices([]), null);
+
+  const withEmojis = (emojiHeader, emojis) => {
+    const tabs = inventedTabs();
+    for (const tab of [SEASONS_TAB, "Work"]) {
+      for (const [index, row] of rowsOf(tabs, tab).entries()) row.push(index === 0 ? emojiHeader : emojis[tab][index - 1]);
+    }
+    return tabs;
+  };
+  const emojis = { [SEASONS_TAB]: ["❄️", "☀️"], Work: ["🌅", "🍽️", "🌙"] };
+  const now = new Date(2026, 11, 24, 18, 30);
+  const plan = planFortnight((await keepsOf(withEmojis("Emoji", emojis))).champion, now);
+  assert.deepEqual(plan.seasonsOfTheYear().map((season) => plan.emojiOf(SEASONS_TAB, season.rows[0])), ["❄️", "☀️"]);
+  assert.deepEqual(plan.blocksFromNow().blocks.map((block) => plan.emojiOf("Work", block.row)), ["🌙", "🌅", "🍽️"]);
+  assert.equal(plan.emojiOf(SEASONS_TAB, undefined), null);
+
+  // A column the fort keeps off the screen gives a wheel nothing, and a tab with no such column has none.
+  const hidden = planFortnight((await keepsOf(withEmojis("Emoji!", emojis))).champion, now);
+  assert.deepEqual(hidden.blocksFromNow().blocks.map((block) => hidden.emojiOf("Work", block.row)), [null, null, null]);
+  const plain = planFortnight((await keepsOf(inventedTabs())).champion, now);
+  assert.deepEqual(plain.seasonsOfTheYear().map((season) => plain.emojiOf(SEASONS_TAB, season.rows[0])), [null, null]);
+});
+
 test("a Knight's keep carries no seasons, so its days have no dates and the page is told why", async () => {
   const { knight } = await keepsOf(inventedTabs());
   const plan = planFortnight(knight, new Date(2026, 11, 24, 18, 30));

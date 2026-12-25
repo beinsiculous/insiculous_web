@@ -126,7 +126,7 @@ export function drawStoneTab(plan, tab, { headingId, level, undatedIsSaid = fals
     }));
     // A wheel is a whole day. Blocks that leave part of the day out, or share part of it, are not one.
     if (makeOneDay) {
-      const slices = blocks.map((block) => ({ name: block.name, size: block.lengthMinutes, span: block.timeframe === null ? null : String(block.timeframe) }));
+      const slices = blocks.map((block) => ({ name: block.name, size: block.lengthMinutes, span: block.timeframe === null ? null : String(block.timeframe), emoji: plan.emojiOf(tab, block.row) }));
       wrapper.appendChild(wheelSection("The day in blocks", level + 1, drawWheelPicture(slices, { whole: "day", part: "block" })));
     }
     return wrapper;

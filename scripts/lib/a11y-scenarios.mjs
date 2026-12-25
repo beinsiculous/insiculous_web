@@ -9,7 +9,7 @@ import { keepKey } from "../../src/lib/keeps/keep-store.js";
 import { keepHolders, makeKeep } from "../../src/lib/keeps/make-keep.js";
 import { chisel } from "../../src/lib/slab/chisel.js";
 import { readSlab } from "../../src/lib/slab/read-slab.js";
-import { buildSlabFile, inventedTabsWithStars } from "../../tests/slab_fixture.mjs";
+import { inventedTabsWithEmojis, buildSlabFile, inventedTabsWithStars } from "../../tests/slab_fixture.mjs";
 
 export const WIDE_FACE_VIEWPORT = { width: 1920, height: 900 };
 
@@ -46,6 +46,11 @@ const inventedStones = chisel(inventedSlab);
 const [championHolder, knightHolder] = keepHolders(inventedStones);
 export const championKeepSeed = JSON.stringify(makeKeep(inventedStones, championHolder));
 export const knightKeepSeed = JSON.stringify(makeKeep(inventedStones, knightHolder));
+// The same household with an emoji for each of its seasons, for the wheel that shows them.
+const slabWithEmojis = await readSlab(buildSlabFile(inventedTabsWithEmojis()));
+if (!slabWithEmojis.ok) throw new Error(`the invented slab with emojis was refused: ${slabWithEmojis.reason}`);
+const stonesWithEmojis = chisel(slabWithEmojis);
+const championKeepWithEmojisSeed = JSON.stringify(makeKeep(stonesWithEmojis, keepHolders(stonesWithEmojis)[0]));
 /** Where the seeded profile's keep is stored. */
 export const SEEDED_KEEP_KEY = keepKey(SEEDED_PROFILE.activeWeightsId);
 /** A saved profile holding the Champion's keep: the state every keep-fed page is audited in. */
@@ -53,6 +58,7 @@ export const PROFILE_WITH_KEEP_SEED = {
   "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE),
   [SEEDED_KEEP_KEY]: championKeepSeed,
 };
+const PROFILE_WITH_EMOJI_KEEP_SEED = { ...PROFILE_WITH_KEEP_SEED, [SEEDED_KEEP_KEY]: championKeepWithEmojisSeed };
 // The scenario that uploads a slab runs inside the page, which cannot be handed bytes. They ride in on
 // a storage record the scenario reads and removes before it builds the file.
 const SLAB_HANDOVER_KEY = "gate.invented-slab";
@@ -320,6 +326,22 @@ export const OPENED_ELEMENT_ROUTES = [
       return true;
     },
   },
+  ...[["wheel with the slab's emojis", undefined], ["wheel with the slab's emojis, phone", { width: 320, height: 844 }]].map(([label, viewport]) => ({
+    // Every other keep the gates save has no Emoji column, so its wheels carry numbers.
+    route: "/fortknight/foekiss/",
+    seed: PROFILE_WITH_EMOJI_KEEP_SEED,
+    label,
+    viewport,
+    shots: true,
+    waitFor: ".fortnight-season-list-emoji",
+    open: () => {
+      if (document.querySelectorAll(".fortnight-wheel-emoji").length !== 2) return "the wheel did not take the two seasons' emojis";
+      // On a phone the ☰ is opened as well: the announce gate wants the navigation landmark in the tree.
+      const menu = document.querySelector("details.menu");
+      if (menu && window.innerWidth < 600) menu.open = true;
+      return true;
+    },
+  })),
   {
     route: "/fortknight/fixknit/",
     seed: PROFILE_WITH_KEEP_SEED,

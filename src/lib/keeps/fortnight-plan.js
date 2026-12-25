@@ -3,7 +3,8 @@
 // returns.
 import { localTodayIsoDate } from "../shared/clock.js";
 import { parseIsoDate } from "../shared/fortknight-rules.js";
-import { DEFAULT_START_WEEKDAY, SLAB_TABS, STONES } from "../slab/contract.js";
+import { DEFAULT_START_WEEKDAY, EMOJI_HEADER, SLAB_TABS, STONES } from "../slab/contract.js";
+import { emojiOfCell } from "./emoji.js";
 import { SEASONS_TAB, SEASON_HEADER, blockIndexAt, blockLengthMinutes, blocksMakeOneDay, fortnightAround, seasonSpans, seasonsOfTabs, timeframeMinutes, yearOfSpans } from "./fortnight-calendar.js";
 import { shownValue, writtenValue } from "./shown-value.js";
 import { cellOf, headersOfKeep, starredOfKeep, starredTabsOfKeep, tabsOfKeep } from "./read-keep.js";
@@ -104,6 +105,8 @@ export function planFortnight(keep, now = new Date()) {
 
   return {
     tabs, starred, headers: headersOfKeep(keep), isOffScreen, shown, days, today, spans, fortnight, undatedReason, rowsOn, seasonPeriods, seasonsOfTheYear, seasonNameForThePage, blocksFromNow,
+    /** The emoji a row's fort gave it, as a screen may show it, or null. */
+    emojiOf: (tab, row) => (row === undefined ? null : emojiOfCell(shown(tab, row, EMOJI_HEADER))),
     seasonTabs: SLAB_TABS.filter((contract) => contract.required.includes(SEASON_HEADER) && tabs[contract.tab] !== undefined && !isOffScreen(contract.tab)),
     blockTab: SLAB_TABS.find((contract) => contract.tab === BLOCK_TAB),
     stoneOfTab: (tab) => STONES.find((stone) => stone.tabs.includes(tab)),

@@ -60,6 +60,11 @@ export const HEADERS_THE_SITE_READS = Object.freeze({
   Tasks: ["Day Key", "Category"],
 });
 
+/** The one column of a fort's own the site reads when a tab has it: an emoji for each row. On a tab
+ *  whose rows are the slices of a wheel, the seasons and the blocks of the day, the emojis stand in the
+ *  slices where numbers otherwise do. It is never required. */
+export const EMOJI_HEADER = "Emoji";
+
 /** The weekday a fortnight starts on when the slab's `Operations` tab is empty. */
 export const DEFAULT_START_WEEKDAY = "Sunday";
 

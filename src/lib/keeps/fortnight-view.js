@@ -12,6 +12,7 @@
 import { facePath, stonePath } from "../faces.js";
 import { element, renderTabTable } from "./keep-view.js";
 import { headersOfRows } from "./read-keep.js";
+import { SEASONS_TAB } from "./fortnight-calendar.js";
 import { drawWheelPicture } from "./season-wheel.js";
 
 const DAYS_IN_A_WEEK = 7;
@@ -188,7 +189,8 @@ function periodLines(plan, day) {
 export function drawYearWheel(plan) {
   const seasons = plan.seasonsOfTheYear();
   if (seasons.length === 0) return null;
-  return drawWheelPicture(seasons.map((season) => ({ name: season.name, size: season.endDate - season.startDate, span: spanInWords(season) })), { whole: "year", part: "season" });
+  // A season has a row only when the fort names its seasons; the months that stand in for one have none.
+  return drawWheelPicture(seasons.map((season) => ({ name: season.name, size: season.endDate - season.startDate, span: spanInWords(season), emoji: plan.emojiOf(SEASONS_TAB, season.rows?.[0]) })), { whole: "year", part: "season" });
 }
 
 /** The columns of `Tasks` a task's line is made of, and the one the page already says another way. */
