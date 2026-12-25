@@ -542,6 +542,32 @@ test('mountJoinController clears Space held across focus shift, pulses synthesiz
   directions.dispatch('pointermove', { pointerId: 1, clientX: 100, clientY: 180 });
   assert.deepEqual(sentMasks, []);
 
+  // A phone that takes a touch for itself reports no lift. The next finger holds only its own
+  // control, and once no finger is left nothing is held.
+  const finger = (pointerId, clientY) => {
+    windowTarget.dispatch('pointerdown', { pointerId, pointerType: 'touch' });
+    directions.dispatch('pointerdown', { pointerId, clientX: 100, clientY });
+  };
+  finger(21, 20);
+  windowTarget.dispatch('touchstart', { type: 'touchstart', touches: [{}] });
+  assert.equal(sentMasks.at(-1), REMOTE_ACTION.MOVE_UP);
+  finger(22, 180);
+  windowTarget.dispatch('touchstart', { type: 'touchstart', touches: [{}, {}] });
+  assert.equal(sentMasks.at(-1), REMOTE_ACTION.MOVE_UP | REMOTE_ACTION.MOVE_DOWN, 'two fingers hold two controls');
+  windowTarget.dispatch('touchend', { type: 'touchend', touches: [{}] });
+  assert.equal(sentMasks.at(-1), REMOTE_ACTION.MOVE_UP | REMOTE_ACTION.MOVE_DOWN, 'one finger is still down');
+  finger(23, 180);
+  windowTarget.dispatch('touchstart', { type: 'touchstart', touches: [{}] });
+  assert.equal(sentMasks.at(-1), REMOTE_ACTION.MOVE_DOWN, 'the lost Up is let go');
+  windowTarget.dispatch('touchcancel', { type: 'touchcancel', touches: [] });
+  assert.equal(sentMasks.at(-1), 0, 'no finger, nothing held');
+  directions.dispatch('pointerdown', { pointerId: 1, clientX: 100, clientY: 20 });
+  finger(24, 180);
+  windowTarget.dispatch('touchstart', { type: 'touchstart', touches: [{}] });
+  windowTarget.dispatch('touchend', { type: 'touchend', touches: [] });
+  assert.equal(sentMasks.at(-1), REMOTE_ACTION.MOVE_UP, 'a mouse still holds what it pressed');
+  directions.dispatch('pointerup', { pointerId: 1 });
+
   joinUi.destroy();
 
   // Mid-join disconnect ('session-closed') must not surface an alert in #join-error.
