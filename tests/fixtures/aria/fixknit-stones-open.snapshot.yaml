@@ -10,8 +10,6 @@
         - /url: /fortknight/keep/
       - group:
         - text: Stones , current section
-        - link "Fort Knight":
-          - /url: /fortknight/fortknight/
         - link "Fix Knit":
           - /url: /fortknight/fixknit/
         - link "Fork Knife":

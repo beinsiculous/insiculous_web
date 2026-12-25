@@ -140,11 +140,10 @@ export async function addPopulatedStateInitScript(target) {
 // Keep-fed routes audited a second time with a Knight's keep saved. A Knight's keep carries four of
 // the eight stones, and of Events, Tasks and Friends&Family only the knight's own rows, so these pages
 // take their other states: a stone the
-// keep does not carry, and tabs with a single row.
+// keep does not carry, and tabs with a single row. The Overview draws the Fort Knight stone's tabs.
 export const KNIGHT_KEEP_ROUTES = new Set([
   "/fortknight/",
   "/fortknight/keep/",
-  "/fortknight/fortknight/",
   "/fortknight/fixknit/",
   "/fortknight/funknee/",
   "/fortknight/folkknowledge/",
@@ -330,7 +329,7 @@ export const OPENED_ELEMENT_ROUTES = [
     waitFor: "details.nav-stones[open]",
     open: () => {
       const inside = document.querySelectorAll(".nav-stones-panel a");
-      if (inside.length !== 8) return `expected eight stones in the dropdown, found ${inside.length}`;
+      if (inside.length !== 7) return `expected seven stones in the dropdown, found ${inside.length}`;
       const details = document.querySelector("details.nav-stones");
       if (!details) return "details.nav-stones not found";
       details.open = true;
@@ -348,7 +347,7 @@ export const OPENED_ELEMENT_ROUTES = [
     waitFor: "details.nav-stones[open]",
     open: () => {
       const inside = document.querySelectorAll(".nav-stones-panel a");
-      if (inside.length !== 8) return `expected eight stones in the dropdown, found ${inside.length}`;
+      if (inside.length !== 7) return `expected seven stones in the dropdown, found ${inside.length}`;
       const menu = document.querySelector("details.menu");
       const details = document.querySelector("details.nav-stones");
       if (!menu || !details) return "details.menu or details.nav-stones not found";

@@ -41,8 +41,9 @@ function wheelSection(title, level, picture) {
 }
 
 /** Draw one tab of a stone for today. `headingId` is the id of the tab's heading, `level` that
- *  heading's level. The tab has rows, and its fort shows it. */
-export function drawStoneTab(plan, tab, { headingId, level }) {
+ *  heading's level. The tab has rows, and its fort shows it. `undatedIsSaid` is true on a page that
+ *  has already said why the days have no dates. */
+export function drawStoneTab(plan, tab, { headingId, level, undatedIsSaid = false }) {
   const rows = plan.tabs[tab];
   const headers = headersOfTab(tab);
   const table = (shownRows, options = {}) =>
@@ -53,7 +54,7 @@ export function drawStoneTab(plan, tab, { headingId, level }) {
 
   if (headers.includes("Day Key")) {
     if (plan.fortnight === null) {
-      wrapper.append(element("p", "stone-note muted", `${plan.undatedReason} All fourteen days are shown.`), whole());
+      wrapper.append(element("p", "stone-note muted", undatedIsSaid ? "The days have no dates, so all fourteen are shown." : `${plan.undatedReason} All fourteen days are shown.`), whole());
       return wrapper;
     }
     const todayKey = plan.todayKey;

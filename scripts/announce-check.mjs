@@ -66,13 +66,11 @@ const SENTINELS = {
     "Day 3",
     "Events",
   ],
-  "/fortknight/fortknight/": [
-    "Shopping",
-    "Events",
-    "Tasks",
-  ],
   "/fortknight/": [
     "Your fortnight",
+    "Tasks",
+    "Events",
+    "Shopping",
   ],
 };
 

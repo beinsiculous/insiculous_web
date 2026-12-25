@@ -21,10 +21,10 @@ their own device. **Nothing is uploaded, and there is no backend to upload to.**
 
 | route | what it does |
 |---|---|
-| `/fortknight/` | **Overview.** Prose saying what the product is, which is also the no-keep state and the no-JavaScript fallback. With a keep saved on the active profile, the fortnight takes the prose's place: a strip of seven day tiles, the card of today (weekday and date, day number, `MEAL/TASK` and `Day Type`, the 7:30 AM inspection, its tasks and events counted in two circles that link down to the lists, and a line for each stretch of time the day is in: its season, with a link to the page of each tab kept by season, and the `Work` block the clock is in), the second week's strip, today's tasks under their subjects and today's events, and the wheel of the year's seasons with its list. Where fourteen tiles fit in a row the two weeks sit side by side at the top. Each tile links to its day page. Carries the Create-a-profile button. |
+| `/fortknight/` | **Overview.** Prose saying what the product is, which is also the no-keep state and the no-JavaScript fallback. With a keep saved on the active profile, the fortnight takes the prose's place: a strip of seven day tiles, the card of today (weekday and date, day number, `MEAL/TASK` and `Day Type`, the 7:30 AM inspection, its tasks and events counted in two circles that link down to the lists, and a line for each stretch of time the day is in: its season, with a link to the page of each tab kept by season, and the `Work` block the clock is in), the second week's strip, the Fort Knight stone's three tabs as they stand today (today's tasks under their subjects and today's events, each with an **All 14 days** button, and the `Shopping` tab whole; `src/lib/keeps/stone-sections.js`), and the wheel of the year's seasons with its list. The Fort Knight stone is the agenda itself, so the Overview is where it is drawn and it has no page of its own. Where fourteen tiles fit in a row the two weeks sit side by side at the top. Each tile links to its day page. Carries the Create-a-profile button. |
 | `/fortknight/keep/` | **Slabs to keep.** One file input takes a slab (`.xlsx`) or a keep (`.json`), told apart by content. A slab is read and chiselled, and the page lists the keeps it names: each can be saved to the active profile or downloaded. A keep file is checked and offered for saving. A type not made yet is listed as not made yet. A refused file changes nothing; the status line says why. |
 | `/fortknight/days/1/` to `/fortknight/days/14/` | **A day.** The Overview's fortnight with this day in the card instead of today, drawn by the same code (`src/lib/keeps/fortnight-view.js`), without the wheel. The block of the day is shown on today's card only. Previous and next links count from 1 to 14. |
-| `/fortknight/<stone>/` | **A stone.** One page per stone through `src/pages/fortknight/[stone].astro`: `fortknight`, `fixknit`, `forkknife`, `freshkeep`, `folkknowledge`, `foekiss`, `funknee`, `fretknot`. Each tab is drawn as it stands today (`src/lib/keeps/stone-today.js`): a tab kept by day (`Operations`, `Events`, `Tasks`) shows today's rows, and says so when there are none, with an **All 14 days** button; a tab kept by season (`Meals`, `Spirituality&Development`) shows the row of the season it is, with **Next season** and **All seasons** buttons, the wheel of the year and a link to each other tab kept by the same seasons; `Work` shows the row of the block the clock is in, with **Next block** and **All blocks** and, when the blocks make up one whole day, a wheel of the day. `Friends&Family` shows the row of the person the keep is for, with an **All fort knights** button that lists every row under Champion fort knights, Guest fort knights, Royal fort knights and Fort knights, then the rows that receive no keep (`src/lib/keeps/fort-knights.js`). Any other tab with no time in it is a table of all its rows. The Fort Knight page leads with the card of today, whose weekday links to the Overview. A tab whose name the fort marked with `!` shows one sentence saying so. When the days have no dates a tab kept by day or by season is drawn whole. |
+| `/fortknight/<stone>/` | **A stone.** One page for each of seven stones through `src/pages/fortknight/[stone].astro`: `fixknit`, `forkknife`, `freshkeep`, `folkknowledge`, `foekiss`, `funknee`, `fretknot`. Each tab is drawn as it stands today (`src/lib/keeps/stone-today.js`): a tab kept by day (`Operations`, `Events`, `Tasks`) shows today's rows, and says so when there are none, with an **All 14 days** button; a tab kept by season (`Meals`, `Spirituality&Development`) shows the row of the season it is, with **Next season** and **All seasons** buttons, the wheel of the year and a link to each other tab kept by the same seasons; `Work` shows the row of the block the clock is in, with **Next block** and **All blocks** and, when the blocks make up one whole day, a wheel of the day. `Friends&Family` shows the row of the person the keep is for, with an **All fort knights** button that lists every row under Champion fort knights, Guest fort knights, Royal fort knights and Fort knights, then the rows that receive no keep (`src/lib/keeps/fort-knights.js`). Any other tab with no time in it is a table of all its rows. The eighth stone, Fort Knight, is drawn on the Overview, and `stonePath()` in `src/lib/faces.js` sends every link to it there. A tab whose name the fort marked with `!` shows one sentence saying so. When the days have no dates a tab kept by day or by season is drawn whole. |
 | `/fortknight/achievements/` | **Achievements.** The active profile's unlocked fortnight achievements, read from the site's achievement store. |
 
 - **Dates come from the seasons.** A season starts on the day its row of
@@ -47,8 +47,8 @@ their own device. **Nothing is uploaded, and there is no backend to upload to.**
 - **A starred tab is not drawn.** A fort ends a tab's name with the mark in its slab (`Meals!`) to
   keep the whole tab off the screen. The site still reads the tab, so a starred
   `Spirituality&Development` still dates the days, and the keep still carries it for an assistant.
-  Its stone page says the tab is starred and shows none of it; the Overview and the day pages leave
-  out its lists, its counts and its names. The stone lists such tabs under `starredTabs`.
+  Its stone page, or the Overview for a tab of the Fort Knight stone, says the tab is starred and
+  shows none of it; the day's card and the day pages leave out its lists, its counts and its names. The stone lists such tabs under `starredTabs`.
 - **A starred column is not drawn.** A fort puts the mark in a column's header in its slab to keep
   that column off the screen, and ends a cell of it with the mark to show that one cell anyway
   (`shownValue` in `src/lib/keeps/shown-value.js`). The stone lists its starred columns under
@@ -65,8 +65,8 @@ their own device. **Nothing is uploaded, and there is no backend to upload to.**
 ### The menu
 
 `faceNav()` in `src/lib/faces.js` is the menu, and `src/components/FaceNav.astro` draws it:
-**Slabs to keep**, a **Stones** dropdown holding the eight stones, and **Achievements**. The
-Overview has no entry: the brand at the left of the bar is its link. The dropdown is a `<details>`
+**Slabs to keep**, a **Stones** dropdown holding the seven stones that have a page, and **Achievements**. The
+Overview has no entry, and neither has the Fort Knight stone it draws: the brand at the left of the bar is its link. The dropdown is a `<details>`
 that closes on Escape, on a click outside it and when focus leaves it.
 
 **Every entry has a page, and that is checked.** `scripts/postbuild-check.mjs` fails the build
@@ -74,8 +74,8 @@ when a `faceNav()` entry has no route in `dist/`.
 
 **Removed URLs hard-404.** `/fortknight/{build,questionnaire,assistant,ask}/` and every
 `/forkknife/*` URL return 404. Redirect stubs are scoped to moves, not removals: `myfort` →
-`keep/`, `settings` → `/profile/`, `allocations` and `fortnight` → the Overview, and `fixknitt` →
-`fixknit/` (Fix Knitt was respelled Fix Knit on 2026-12-24).
+`keep/`, `settings` → `/profile/`, `allocations`, `fortnight` and `fortknight` → the Overview (the Fort Knight stone's page moved onto
+it on 2026-12-25), and `fixknitt` → `fixknit/` (Fix Knitt was respelled Fix Knit on 2026-12-24).
 
 ### The code
 
