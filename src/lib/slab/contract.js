@@ -16,7 +16,7 @@
 
 export const SLAB_TABS = Object.freeze([
   { tab: "Cleaning", category: "Cleaning", required: ["Room"], readWhenPresent: [] },
-  { tab: "Friends&Family", category: "Friends & Family", required: ["Name", "Keep"], readWhenPresent: [] },
+  { tab: "Friends&Family", category: "Friends & Family", required: ["Code", "Keep"], readWhenPresent: [] },
   { tab: "Health", category: "Health", required: [], readWhenPresent: [] },
   { tab: "Meals", category: "Meals", required: ["Season"], readWhenPresent: [] },
   { tab: "Operations", category: "Operations", required: ["Day Key", "Weekday"], readWhenPresent: ["MEAL/TASK", "Day Type", "7:30 AM Inspection"] },
@@ -47,9 +47,6 @@ export const STONES = Object.freeze([
  *  stay one: a spreadsheet file allows no asterisk in a tab's name, so Google Sheets drops it on export
  *  and the tab arrives unmarked. */
 export const OFF_SCREEN_MARK = "!";
-/** What a required header was called before, by tab, named only to tell a fort that still writes it
- *  what to write instead. */
-export const FORMER_HEADERS = Object.freeze({ "Friends&Family": Object.freeze({ Name: "Recipient" }) });
 /** The mark a fort ends a tab's name or a header with to say that every keep carries it: a marked
  *  column travels with every row of its tab, and a marked tab travels whole, whoever the keep is for.
  *  The mark is on the tab or the column, never part of its name. */
@@ -63,7 +60,7 @@ export const FORMER_OFF_SCREEN_MARK = "*";
  *  The other columns the site reads are read and shown both, so a fort may still keep one off the screen. */
 export const HEADERS_THE_SITE_READS = Object.freeze({
   Cleaning: ["Room"],
-  "Friends&Family": ["Name", "Keep"],
+  "Friends&Family": ["Code", "Keep"],
   Operations: ["Day Key", "Weekday", "7:30 AM Inspection"],
   Events: ["Day Key", "Category"],
   Tasks: ["Day Key", "Category"],

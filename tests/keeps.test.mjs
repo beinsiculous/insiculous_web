@@ -80,7 +80,7 @@ test('a fort that names nobody is given a Champion\'s keep with no name on it', 
   for (const tab of ['Friends&Family', 'Events', 'Tasks']) rowsOf(tabs, tab).length = 1;
   const stones = await stonesOf(tabs);
   assert.deepEqual(keepHolders(stones), [{ person: null, type: 'Champion', made: true }]);
-  assert.deepEqual(makeKeep(stones, keepHolders(stones)[0]).meta, { format: 'fort-knight-keep', version: 6, type: 'Champion', person: null });
+  assert.deepEqual(makeKeep(stones, keepHolders(stones)[0]).meta, { format: 'fort-knight-keep', version: 7, type: 'Champion', person: null });
 });
 
 test('a keep of a type not made yet is refused, not guessed at', async () => {
@@ -93,7 +93,7 @@ test('a keep of a type not made yet is refused, not guessed at', async () => {
 test('the Champion\'s keep is every stone whole', async () => {
   const stones = await stonesOf();
   const keep = makeKeep(stones, keepHolders(stones)[0]);
-  assert.deepEqual(keep.meta, { format: 'fort-knight-keep', version: 6, type: 'Champion', person: 'Rowan Vale' });
+  assert.deepEqual(keep.meta, { format: 'fort-knight-keep', version: 7, type: 'Champion', person: 'Rowan Vale' });
   assert.deepEqual(keep.stones, stones);
 });
 
@@ -110,7 +110,7 @@ test('a Knight\'s keep holds their own row, the rows that name them, and what ev
     { Season: 'Winter', 'Season Start On The Sunday...': 'On or after December 1' },
     { Season: 'Summer', 'Season Start On The Sunday...': 'On or after June 1' },
   ]);
-  assert.deepEqual(tabs['Friends&Family'].map((row) => row.Name), ['Juniper Vale']);
+  assert.deepEqual(tabs['Friends&Family'].map((row) => row.Code), ['Juniper Vale']);
   assert.deepEqual(tabs.Tasks.map((row) => row.Task), ['Pack the library bag', 'Brush Biscuit']);
   assert.deepEqual(tabs.Events.map((row) => row["Description"]), ['Library story hour']);
   const whole = tabsOfKeep({ stones });
@@ -155,9 +155,9 @@ test('a column or a tab the fort marks with @ travels in every keep, with every 
   // row only where the row is the knight's own.
   assert.deepEqual(kept.Tasks.map((row) => row.Task), whole.Tasks.map((row) => row.Task));
   assert.deepEqual(kept.Tasks.filter((row) => Object.hasOwn(row, 'Category')).map((row) => row.Task), ['Pack the library bag', 'Brush Biscuit']);
-  assert.deepEqual(kept['Friends&Family'].filter((row) => Object.hasOwn(row, 'Name')).map((row) => row.Name), ['Juniper Vale']);
+  assert.deepEqual(kept['Friends&Family'].filter((row) => Object.hasOwn(row, 'Code')).map((row) => row.Code), ['Juniper Vale']);
   // Another person's row with nothing in its marked column does not travel as an empty row.
-  const notesWritten = whole['Friends&Family'].filter((row) => row.Notes !== null || row.Name === 'Juniper Vale').length;
+  const notesWritten = whole['Friends&Family'].filter((row) => row.Notes !== null || row.Code === 'Juniper Vale').length;
   assert.equal(kept['Friends&Family'].length, notesWritten);
   assert.equal(notesWritten < whole['Friends&Family'].length, true);
   assert.equal(JSON.stringify(knights).includes('Rowan Vale'), false);
@@ -169,7 +169,7 @@ test('a column or a tab the fort marks with @ travels in every keep, with every 
   const refusal = async (change) => (await readSlab(buildSlabFile((() => { const changed = inventedTabs(); change(changed); return changed; })()))).reason;
   for (const markOnly of ['@', '@@']) assert.equal(await refusal((changed) => { rowsOf(changed, 'Meals')[0][1] = markOnly; }), 'Cell B1 of the `Meals` tab is a mark with no header; write the column\'s name before the `@`.');
   // The mark before the exclamation point is still refused when the new mark follows it.
-  assert.match(await refusal((changed) => { rowsOf(changed, 'Friends&Family')[0][4] = 'Shirt*@'; }), /^Cell E1 of the `Friends&Family` tab says `Shirt\*@`\. The mark that keeps a column off the screen is now `!`/);
+  assert.match(await refusal((changed) => { rowsOf(changed, 'Friends&Family')[0][4] = 'Shirt*@'; }), /^Cell E1 of the `Friends&Family` tab says `Shirt\*@`\. The mark that keeps a column off the screen is now `!`: write `Shirt!@`\.$/);
   assert.match(await refusal((changed) => { changed.find((entry) => entry.tab === 'Meals').tab = 'Meals*@'; }), /^The slab has a tab named `Meals\*`\. The mark that keeps a tab off the screen is now `!`/);
   const doubled = inventedTabs();
   rowsOf(doubled, 'Meals')[0][1] = 'Veg - Hero@@';
@@ -235,12 +235,12 @@ test('a file that is not a keep is refused in one sentence, and nothing throws',
     [withFixKnit({ tabs: { Operations: [{ 'Day Key': 1, Weekday: { nested: true } }] } }), notAKeep],
     [withMeta({ format: 'keep' }), /before Fort Knight was rebuilt/],
     [withMeta({ format: 'myfort' }), /before Fort Knight was rebuilt/],
-    [withMeta({ version: 7 }), /newer version of this site/],
+    [withMeta({ version: 8 }), /newer version of this site/],
     [withMeta({ version: 1, type: 'Champion', person: null }), /made before this site was last updated; upload your slab/],
-    [withMeta({ version: 5, type: 'Champion', person: null }), /made before this site was last updated; upload your slab/],
-    [withMeta({ version: 5, type: 'Knight', person: 'Juniper Vale' }), /ask your fort’s Champion for a new one/],
-    [withMeta({ version: 5, type: 'Commander' }), notAKeep],
-    [withMeta({ version: 5, person: 7 }), notAKeep],
+    [withMeta({ version: 6, type: 'Champion', person: null }), /made before this site was last updated; upload your slab/],
+    [withMeta({ version: 6, type: 'Knight', person: 'Juniper Vale' }), /ask your fort’s Champion for a new one/],
+    [withMeta({ version: 6, type: 'Commander' }), notAKeep],
+    [withMeta({ version: 6, person: 7 }), notAKeep],
     [withMeta({ type: 'Royal' }), /Royal's keep, which this site does not show yet/],
   ]) {
     const result = readKeep(refused);
@@ -267,7 +267,7 @@ test('a table takes its columns from the keep\'s list, then from the rows it is 
   assert.deepEqual(headersOfKeep(readKeep(JSON.parse(JSON.stringify(knights))).keep), headersOfKeep(knights));
 
   const [first, ...others] = knights.stones;
-  for (const unreadable of ['Name', { [Object.keys(first.tabs)[0]]: 'Name' }, { [Object.keys(first.tabs)[0]]: [7] }]) {
+  for (const unreadable of ['Code', { [Object.keys(first.tabs)[0]]: 'Code' }, { [Object.keys(first.tabs)[0]]: [7] }]) {
     assert.equal(readKeep({ ...knights, stones: [{ ...first, headers: unreadable }, ...others] }).ok, false);
   }
 });
@@ -440,7 +440,7 @@ test('stored wreckage is forgotten, and a keep this page cannot draw is kept', a
   forgetKeep('stuck');
   delete localStorage.removeItem;
 
-  const newer = JSON.stringify({ ...(await keepFor('Rowan Vale')), meta: { format: 'fort-knight-keep', version: 7, type: 'Champion', person: null } });
+  const newer = JSON.stringify({ ...(await keepFor('Rowan Vale')), meta: { format: 'fort-knight-keep', version: 8, type: 'Champion', person: null } });
   localStorage.items.set(keepKey('ahead'), newer);
   const kept = readStoredKeep('ahead');
   assert.equal(kept.status, 'kept');

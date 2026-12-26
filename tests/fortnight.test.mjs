@@ -433,19 +433,21 @@ test("the people's tab shows the keep's own person, and every fort knight by the
   const plan = planFortnight(champion, utc("2027-01-05"));
   const people = plan.tabs["Friends&Family"];
   assert.equal(plan.person, "Rowan Vale");
-  assert.equal(ownFortKnightRow(people, plan.person).Name, "Rowan Vale");
+  assert.equal(ownFortKnightRow(people, plan.person).Code, "Rowan Vale");
   assert.equal(ownFortKnightRow(people, "Nobody Here"), null);
   assert.equal(ownFortKnightRow(people, null), null);
   assert.equal(ownFortKnightRow(people, " "), null);
-  assert.equal(ownFortKnightRow(people, "rowan  vale").Name, "Rowan Vale");
-  assert.equal(ownFortKnightRow([{ Name: 101, Keep: "Champion" }], "101").Name, 101);
+  assert.equal(ownFortKnightRow(people, "rowan  vale").Code, "Rowan Vale");
+  assert.equal(ownFortKnightRow([{ Code: 101, Keep: "Champion" }], "101").Code, 101);
   assert.deepEqual([...FORT_KNIGHT_GROUP_TYPES].sort(), [...KEEP_TYPES].sort());
-  assert.deepEqual(fortKnightGroups([{ Name: "A", Keep: "champion" }, { Name: "B", Keep: "Squire" }]).map((group) => group.title), ["Champion fort knights", "No keep"]);
+  assert.deepEqual(fortKnightGroups([{ Code: "A", Keep: "champion" }, { Code: "B", Keep: "Squire" }]).map((group) => group.title), ["Champion fort knights", "No keep"]);
+  // Another person's row that carries only shared columns, the code among them, is not a row with no keep.
+  assert.deepEqual(fortKnightGroups([{ Code: "A", Keep: "Knight" }, { Code: "B", Notes: "Prefers wool" }]).map((group) => group.title), ["Fort knights", "Shared with every keep"]);
   champion.meta.person = "";
   assert.equal(planFortnight(champion, utc("2027-01-05")).person, null);
 
   const groups = fortKnightGroups(people);
-  assert.deepEqual(groups.map((group) => [group.title, group.rows.map((row) => row.Name)]), [
+  assert.deepEqual(groups.map((group) => [group.title, group.rows.map((row) => row.Code)]), [
     ["Champion fort knights", ["Rowan Vale"]],
     ["Guest fort knights", ["Cousin Reed"]],
     ["Royal fort knights", ["Grandma Fern"]],
