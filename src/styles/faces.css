@@ -279,6 +279,10 @@ main > * { min-width: 0; }
 .stone-table th, .stone-table td { padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .stone-table th { font-size: 0.9rem; letter-spacing: 0.03em; }
 .stone-note { margin: 0 0 1.25rem; }
+/* One column on its own: its header once, then its values as a list. */
+.stone-column-header { margin: 0 0 0.35rem; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.03em; }
+.stone-column-list { margin: 0 0 1.25rem; padding-left: 1.25rem; }
+.stone-column-list li { padding: 0.2rem 0; overflow-wrap: anywhere; }
 /* Stacked: each row is a block of header and value pairs. The header row stays in the accessibility
    tree, clipped like .visually-hidden, so a screen reader still announces columns. The printed label is
    given empty alternative text where the browser supports it, so it is not read a second time.
