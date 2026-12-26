@@ -12,7 +12,7 @@
 // their exact headers, in any column. What comes out is keyed by each header's name, trimmed and without
 // its mark, so a stray space after a header in the spreadsheet does not reach a stone.
 import { DAYS_IN_A_FORTNIGHT, FORMER_OFF_SCREEN_MARK, KEEP_TYPES, MOST_BLOCKS_IN_A_DAY, OFF_SCREEN_MARK, SHARED_MARK, SLAB_TABS, WEEKDAYS, HEADERS_THE_SITE_READS } from "./contract.js";
-import { normalizeName } from "./normalize.js";
+import { normalizeName, peopleNamed } from "./normalize.js";
 import { SlabRefusal } from "./refusal.js";
 import { readWorkbook } from "./xlsx.js";
 
@@ -266,15 +266,17 @@ function checkPeople({ rows, columnOf }) {
   return people;
 }
 
-/** A `Category` cell names one of the ten categories or one of the fort's people, and nothing else. */
+/** A `Category` cell names one of the ten categories, or one or more of the fort's people joined by
+ *  `&`, and nothing else. */
 function checkCategoryCells(contract, { rows, columnOf }, people) {
   const column = columnOf.get("Category");
   const categories = new Set(SLAB_TABS.map((tab) => normalizeName(tab.category)));
+  const codes = new Set(people.keys());
   for (const row of rows) {
     const written = row.Category;
-    if (written === null || !(categories.has(normalizeName(written)) || people.has(normalizeName(written)))) {
+    if (written === null || !(categories.has(normalizeName(written)) || peopleNamed(written, codes) !== null)) {
       throw new SlabRefusal(
-        `Cell ${cellName(column, row[ROW_NUMBER])} of the \`${contract.tab}\` tab must name one of the ten categories or a \`Code\` from the \`Friends&Family\` tab${written === null ? ", and it is blank" : `, and it says \`${written}\``}.`,
+        `Cell ${cellName(column, row[ROW_NUMBER])} of the \`${contract.tab}\` tab must name one of the ten categories, or a \`Code\` from the \`Friends&Family\` tab, or several codes joined by \`&\`${written === null ? ", and it is blank" : `, and it says \`${written}\``}.`,
       );
     }
   }

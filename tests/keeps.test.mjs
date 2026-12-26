@@ -176,6 +176,26 @@ test('a column or a tab the fort marks with @ travels in every keep, with every 
   assert.deepEqual((await readSlab(buildSlabFile(doubled))).shared, { Meals: ['Veg - Hero'] });
 });
 
+test('a Category cell that joins several codes with & puts the row in each named person\'s keep', async () => {
+  const tabs = inventedTabs();
+  rowsOf(tabs, 'Tasks')[3][1] = 'Juniper Vale & ash vale';
+  rowsOf(tabs, 'Events')[1][8] = 'Ash Vale&Juniper Vale';
+  const slab = await readSlab(buildSlabFile(tabs));
+  assert.equal(slab.ok, true, slab.reason);
+  const junipers = tabsOfKeep(await keepFor('Juniper Vale', tabs));
+  const ashes = tabsOfKeep(await keepFor('Ash Vale', tabs));
+  assert.equal(junipers.Tasks.some((row) => row.Category === 'Juniper Vale & ash vale'), true);
+  assert.equal(ashes.Tasks.some((row) => row.Category === 'Juniper Vale & ash vale'), true);
+  assert.equal(junipers.Events.some((row) => row.Category === 'Ash Vale&Juniper Vale'), true);
+  assert.equal(ashes.Events.some((row) => row.Category === 'Ash Vale&Juniper Vale'), true);
+  // A category whose own name has an & is still a category, and every joined part must be someone.
+  const refusal = async (cell) => { const changed = inventedTabs(); rowsOf(changed, 'Tasks')[3][1] = cell; return (await readSlab(buildSlabFile(changed))).reason; };
+  assert.equal(await refusal('Friends & Family'), undefined);
+  for (const notPeople of ['Juniper Vale & Nobody', 'Juniper Vale &', 'Juniper Vale & Meals']) {
+    assert.match(await refusal(notPeople), /^Cell B4 of the `Tasks` tab must name one of the ten categories, or a `Code` from the `Friends&Family` tab, or several codes joined by `&`, and it says/, notPeople);
+  }
+});
+
 test('a knight is matched by name whatever the letter case and spacing of the cell that names them', async () => {
   const tabs = inventedTabs();
   rowsOf(tabs, 'Tasks')[3][1] = 'juniper  VALE';

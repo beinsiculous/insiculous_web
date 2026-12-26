@@ -12,7 +12,7 @@
 //
 // What a Royal's and a Guest's keep hold is not ruled yet, so they are listed and not made.
 import { SLAB_TABS } from "../slab/contract.js";
-import { normalizeName } from "../slab/normalize.js";
+import { BETWEEN_PEOPLE, normalizeName } from "../slab/normalize.js";
 import { SEASONS_TAB, SEASON_HEADER, SEASON_START_HEADER } from "./fortnight-calendar.js";
 
 export const KEEP_FORMAT = "fort-knight-keep";
@@ -84,7 +84,12 @@ function knightsTab(stone, tab, isTheirs) {
 }
 
 function knightsStones(stones, person) {
-  const isTheirs = (row, header) => normalizeName(row[header]) === normalizeName(person);
+  // A `Category` cell may name several people, and the row is then each one's own.
+  const theirCode = normalizeName(person);
+  const isTheirs = (row, header) => {
+    const named = normalizeName(row[header]);
+    return named === theirCode || (header === "Category" && named.split(BETWEEN_PEOPLE).includes(theirCode));
+  };
   const kept = [];
   for (const stone of stones) {
     const tabs = {};

@@ -168,8 +168,8 @@ Every stone, whole: all eight, in the order of the table above.
 | stone | tab | what travels |
 |---|---|---|
 | Fort Knight | `Shopping` | every row |
-| Fort Knight | `Events` | the rows whose `Category` cell names the knight |
-| Fort Knight | `Tasks` | the rows whose `Category` cell names the knight |
+| Fort Knight | `Events` | the rows whose `Category` cell names the knight, alone or among several codes joined by `&` |
+| Fort Knight | `Tasks` | the rows whose `Category` cell names the knight, alone or among several codes joined by `&` |
 | Fix Knit | `Operations` | every row, with the stone's `fortnight` object |
 | Folk Knowledge | `Friends&Family` | the knight's own row |
 | Fret Knot | `Work` | every row |

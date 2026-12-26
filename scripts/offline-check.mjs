@@ -73,13 +73,13 @@ await offline(async () => {
   check((await status.textContent()) === "Read the slab. 3 keeps can be made from it.", `unexpected status after the slab: ${await status.textContent()}`);
   check((await page.locator("#keepsList li").count()) === 5, "the list should name five people: three keeps made and two not made yet");
 
-  await page.getByRole("button", { name: "Save Rowan Vale’s Champion’s keep to this profile" }).click();
+  await page.getByRole("button", { name: "Save Rowan Vale’s keep to this profile" }).click();
   await page.waitForFunction(() => document.getElementById("fileStatus").textContent.startsWith("Saved "), null, { timeout: 5000 });
-  check(/holds Rowan Vale’s Champion’s keep/.test(await page.locator("#savedStatus").textContent()), "the saved line should name the Champion's keep");
+  check(/holds Rowan Vale’s keep/.test(await page.locator("#savedStatus").textContent()), "the saved line should name the Champion's keep");
 
   const [download] = await Promise.all([
     page.waitForEvent("download"),
-    page.getByRole("button", { name: "Download Juniper Vale’s Knight’s keep" }).click(),
+    page.getByRole("button", { name: "Download Juniper Vale’s keep" }).click(),
   ]);
   check(download.suggestedFilename() === "fort-knight-keep-knight-juniper-vale.json", `unexpected download name: ${download.suggestedFilename()}`);
   downloadedKeepText = readFileSync(await download.path(), "utf8");
@@ -87,12 +87,12 @@ await offline(async () => {
 
   await page.setInputFiles("#fileInput", { name: "keep.json", mimeType: "application/json", buffer: Buffer.from(downloadedKeepText) });
   await page.waitForFunction(() => document.getElementById("fileStatus").textContent.startsWith("Read Juniper"), null, { timeout: 5000 });
-  await page.getByRole("button", { name: "Save Juniper Vale’s Knight’s keep to this profile" }).click();
+  await page.getByRole("button", { name: "Save Juniper Vale’s keep to this profile" }).click();
   await page.waitForFunction(() => document.getElementById("fileStatus").textContent.startsWith("Saved Juniper"), null, { timeout: 5000 });
 
   await page.setInputFiles("#fileInput", { name: "notes.json", mimeType: "application/json", buffer: Buffer.from('{"meta": {"format": "keep"}}') });
   await page.waitForFunction(() => document.getElementById("fileStatus").textContent.includes("before Fort Knight was rebuilt"), null, { timeout: 5000 });
-  check(/holds Juniper Vale’s Knight’s keep/.test(await page.locator("#savedStatus").textContent()), "a refused file must leave the saved keep alone");
+  check(/holds Juniper Vale’s keep/.test(await page.locator("#savedStatus").textContent()), "a refused file must leave the saved keep alone");
 });
 
 // The pages that draw the saved keep. Each is loaded, and then watched with the network cut while it
