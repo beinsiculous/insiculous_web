@@ -182,6 +182,8 @@ Every stone, whole: all eight, in the order of the table above.
 - A knight is matched by name whatever the letter case and spacing of the cell that names them.
 - A row whose `Category` cell names a category, not a person, belongs to the fort and stays in the
   Champion's keep.
+- A tab or a column whose name starts with `000` in the slab is not read: it is in no stone and no
+  keep, the Champion's included.
 - A stone lists what its fort marked with `@` under `shared` (headers, by tab) and `sharedTabs`, as
   it lists stars. The mark is not part of a header or a tab's name. A Knight's keep carries neither
   list: what it holds was settled when it was made.

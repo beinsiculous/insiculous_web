@@ -133,6 +133,20 @@ function numberValue(text, kind, epoch) {
   return kind === "date" ? date : `${date}T${timeText(minutesIntoDay)}`;
 }
 
+/** A cell that holds a formula error. It is handed on as the cell's value and not refused here,
+ *  because only the slab's reader knows whether the cell is in a column its fort keeps to the slab. */
+export class FormulaError {
+  constructor(reference, sheetName, shown) {
+    this.reference = reference;
+    this.sheetName = sheetName;
+    this.shown = shown;
+  }
+
+  refusal() {
+    return new SlabRefusal(`Cell ${this.reference} of the \`${this.sheetName}\` tab holds a formula error (${this.shown}); correct the cell and upload again.`);
+  }
+}
+
 /** One sheet's rows that hold anything: `{ number, cells }`, `cells` a Map from 1-based column to value. */
 function readSheetRows(sheetXml, sheetName, sharedStrings, styleKinds, epoch) {
   const rows = [];
@@ -151,9 +165,8 @@ function readSheetRows(sheetXml, sheetName, sharedStrings, styleKinds, epoch) {
     else if (type === "inlineStr") value = inlineText;
     else if (type === "str" || type === "d") value = valueText;
     else if (type === "b") value = valueText === "" ? null : valueText === "1";
-    else if (type === "e") {
-      throw new SlabRefusal(`Cell ${reference} of the \`${sheetName}\` tab holds a formula error (${valueText}); correct the cell and upload again.`);
-    } else if (valueText !== "") value = numberValue(valueText, styleKinds[style] ?? "number", epoch);
+    else if (type === "e") value = new FormulaError(reference, sheetName, valueText);
+    else if (valueText !== "") value = numberValue(valueText, styleKinds[style] ?? "number", epoch);
     if (value !== null && value !== "") row.cells.set(cell.column, value);
   }
 
@@ -208,9 +221,10 @@ function partPath(target) {
 }
 
 /** Read a workbook from the bytes of an .xlsx file. Resolves `{ sheets: [{ name, rows }] }` in the
- *  workbook's tab order; throws a SlabRefusal when the file is not a readable workbook or a cell holds
- *  a formula error. */
-export async function readWorkbook(bytes) {
+ *  workbook's tab order; throws a SlabRefusal when the file is not a readable workbook. A cell that
+ *  holds a formula error has a FormulaError for its value. A sheet whose name `isLeftUnread` accepts is
+ *  listed with no rows, and its part of the file is never opened. */
+export async function readWorkbook(bytes, { isLeftUnread = () => false } = {}) {
   const archive = openZip(bytes);
   const decoder = new TextDecoder();
   const readText = async (name) => decoder.decode(await archive.read(name));
@@ -245,6 +259,10 @@ export async function readWorkbook(bytes) {
 
   const sheets = [];
   for (const entry of sheetEntries) {
+    if (isLeftUnread(entry.name)) {
+      sheets.push({ name: entry.name, rows: [] });
+      continue;
+    }
     if (!entry.target || !archive.has(partPath(entry.target))) throw new SlabRefusal(NOT_A_SPREADSHEET);
     const sheetXml = await readText(partPath(entry.target));
     sheets.push({ name: entry.name, rows: readSheetRows(sheetXml, entry.name, sharedStrings, styleKinds, epoch) });

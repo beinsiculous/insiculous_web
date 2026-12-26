@@ -11,10 +11,10 @@
 // A tab's columns are the fort's own, but for the ones the contract requires: those must be there under
 // their exact headers, in any column. What comes out is keyed by each header's name, trimmed and without
 // its mark, so a stray space after a header in the spreadsheet does not reach a stone.
-import { DAYS_IN_A_FORTNIGHT, FORMER_OFF_SCREEN_MARK, KEEP_TYPES, MOST_BLOCKS_IN_A_DAY, OFF_SCREEN_MARK, SHARED_MARK, SLAB_TABS, WEEKDAYS, HEADERS_THE_SITE_READS } from "./contract.js";
+import { DAYS_IN_A_FORTNIGHT, FORMER_OFF_SCREEN_MARK, KEEP_TYPES, MOST_BLOCKS_IN_A_DAY, OFF_SCREEN_MARK, SHARED_MARK, SLAB_ONLY_PREFIX, SLAB_TABS, WEEKDAYS, HEADERS_THE_SITE_READS } from "./contract.js";
 import { normalizeName, peopleNamed } from "./normalize.js";
 import { SlabRefusal } from "./refusal.js";
-import { readWorkbook } from "./xlsx.js";
+import { FormulaError, readWorkbook } from "./xlsx.js";
 
 const INSPECTION = "7:30 AM Inspection";
 /** Where a row read from a slab carries its spreadsheet row number. A symbol, because every other key
@@ -49,6 +49,11 @@ function trimmedRows(sheet) {
     if (cells.size > 0) rows.push({ number: row.number, cells });
   }
   return rows;
+}
+
+/** Whether a tab's name or a header says the fort keeps it to the slab. */
+function isSlabOnly(written) {
+  return String(written).trimStart().startsWith(SLAB_ONLY_PREFIX);
 }
 
 /** `text` without the marks for every keep that end it, and whether it had any. */
@@ -89,13 +94,19 @@ function refuseTheFormerMark(tab, cellAt, written) {
 /** The columns of a tab from its header row, as a map from each header's name to its column, in the
  *  slab's order. A header is whatever the fort wrote, but for the required ones, which must be there
  *  exactly. Every header the fort starred is added to `starredHeaders`, by its name, and every header
- *  it marked for every keep to `sharedHeaders`. */
-function readHeaders(contract, headerRow, starredHeaders, sharedHeaders) {
+ *  it marked for every keep to `sharedHeaders`. A column the fort keeps to the slab is left out, and added to `slabOnlyColumns`. */
+function readHeaders(contract, headerRow, starredHeaders, sharedHeaders, slabOnlyColumns) {
   const { tab } = contract;
   const columnOf = new Map();
   const cellOfName = new Map();
   for (const [column, value] of [...headerRow.cells].sort(([first], [second]) => first - second)) {
+    if (value instanceof FormulaError) throw value.refusal();
     const written = String(value);
+    // The mark that keeps a column off the screen may stand before the name, as it may after it.
+    if (isSlabOnly(written) || isSlabOnly(withoutStars(written))) {
+      slabOnlyColumns.add(column);
+      continue;
+    }
     const cellAt = cellName(column, headerRow.number);
     refuseTheFormerMark(tab, cellAt, written);
     const unstarred = withoutStars(written);
@@ -152,10 +163,15 @@ function readTab(contract, sheet, starredHeaders, sharedHeaders) {
     );
   }
 
-  const columnOf = readHeaders(contract, headerRow, starredHeaders, sharedHeaders);
+  const slabOnlyColumns = new Set();
+  const columnOf = readHeaders(contract, headerRow, starredHeaders, sharedHeaders, slabOnlyColumns);
   const headedColumns = new Set(columnOf.values());
-  for (const row of dataRows) {
-    for (const column of row.cells.keys()) {
+  // A row written only in the columns kept to the slab is no row of the tab.
+  const readRows = dataRows.filter((row) => [...row.cells.keys()].some((column) => !slabOnlyColumns.has(column)));
+  for (const row of readRows) {
+    for (const [column, value] of row.cells) {
+      if (slabOnlyColumns.has(column)) continue;
+      if (value instanceof FormulaError) throw value.refusal();
       if (!headedColumns.has(column)) {
         throw new SlabRefusal(
           `Cell ${cellName(column, row.number)} of the \`${contract.tab}\` tab is in a column with no header; write a header in cell ${cellName(column, headerRow.number)} or clear the cell.`,
@@ -166,7 +182,7 @@ function readTab(contract, sheet, starredHeaders, sharedHeaders) {
 
   return {
     columnOf,
-    rows: dataRows.map((row) => {
+    rows: readRows.map((row) => {
       // fromEntries and not assignment: a header is the fort's own text, and `__proto__` is text too.
       const record = Object.fromEntries([...columnOf].map(([header, column]) => [header, row.cells.get(column) ?? null]));
       record[ROW_NUMBER] = row.number;
@@ -334,17 +350,30 @@ function tabOfSheet(sheet) {
   return marksOfSheet(sheet).name;
 }
 
+/** The sheets the site reads: every one but those the fort keeps to the slab. */
+function sheetsRead(workbook) {
+  return workbook.sheets.filter((sheet) => !isSlabOnly(sheet.name));
+}
+
 function checkTabNames(workbook) {
   const expected = SLAB_TABS.map((contract) => contract.tab);
-  const found = workbook.sheets.map(tabOfSheet);
+  const sheets = sheetsRead(workbook);
+  const found = sheets.map(tabOfSheet);
   const missing = expected.filter((tab) => !found.includes(tab));
   const extra = found.filter((tab) => !expected.includes(tab));
-  const formerlyMarked = missing.find((tab) => workbook.sheets.some((sheet) => {
+  const formerlyMarked = missing.find((tab) => sheets.some((sheet) => {
     const { name } = marksOfSheet(sheet);
     return name.endsWith(FORMER_OFF_SCREEN_MARK) && marksOfSheet({ name: name.slice(0, -1).trimEnd() }).name === tab;
   }));
   if (formerlyMarked !== undefined) {
     throw new SlabRefusal(`The slab has a tab named \`${formerlyMarked}${FORMER_OFF_SCREEN_MARK}\`. The mark that keeps a tab off the screen is now \`${OFF_SCREEN_MARK}\`: name it \`${formerlyMarked}${OFF_SCREEN_MARK}\`.`);
+  }
+  // Without this the fort is told a tab is missing while looking straight at it.
+  for (const sheet of workbook.sheets.filter((candidate) => isSlabOnly(candidate.name))) {
+    const tab = tabOfSheet({ name: sheet.name.trim().slice(SLAB_ONLY_PREFIX.length).trim() });
+    if (missing.includes(tab)) {
+      throw new SlabRefusal(`The slab has a tab named \`${sheet.name}\`. A tab whose name starts with \`${SLAB_ONLY_PREFIX}\` is not read, and a slab needs its \`${tab}\` tab: remove the \`${SLAB_ONLY_PREFIX}\`.`);
+    }
   }
   if (missing.length > 0) {
     throw new SlabRefusal(`The slab has no ${quoted(missing)} tab${missing.length === 1 ? "" : "s"}; a Fort Knight slab has ten tabs, one for each category.`);
@@ -366,7 +395,7 @@ function checkTabNames(workbook) {
  *  `{ ok: false, reason }`, one sentence. */
 export async function readSlab(bytes) {
   try {
-    const workbook = await readWorkbook(bytes);
+    const workbook = await readWorkbook(bytes, { isLeftUnread: isSlabOnly });
     checkTabNames(workbook);
 
     const tabs = {};
@@ -380,7 +409,7 @@ export async function readSlab(bytes) {
     for (const contract of SLAB_TABS) {
       contracts[contract.tab] = contract;
       const starredHeaders = [];
-      const sheet = workbook.sheets.find((candidate) => tabOfSheet(candidate) === contract.tab);
+      const sheet = sheetsRead(workbook).find((candidate) => tabOfSheet(candidate) === contract.tab);
       const { marks } = marksOfSheet(sheet);
       if (marks.includes(OFF_SCREEN_MARK)) starredTabs.push(contract.tab);
       if (marks.includes(SHARED_MARK)) sharedTabs.push(contract.tab);

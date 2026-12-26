@@ -51,6 +51,9 @@ export const OFF_SCREEN_MARK = "!";
  *  column travels with every row of its tab, and a marked tab travels whole, whoever the keep is for.
  *  The mark is on the tab or the column, never part of its name. */
 export const SHARED_MARK = "@";
+/** What a fort starts a tab's name or a header with to keep it to the slab: such a tab or column is
+ *  not read, so it is in no stone and no keep, the Champion's included, and on no page. */
+export const SLAB_ONLY_PREFIX = "000";
 /** The mark before this one, named only to tell a fort that still writes it what to write instead. */
 export const FORMER_OFF_SCREEN_MARK = "*";
 

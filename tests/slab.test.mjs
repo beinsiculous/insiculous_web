@@ -120,6 +120,37 @@ test('a tab with a bare > in its name is named in the refusal', async () => {
   assert.equal(result.reason, 'The slab has a tab named `Notes -> Later`; a Fort Knight slab has its ten category tabs and no other.');
 });
 
+test('a tab or a column whose name starts with 000 is not read, so it reaches no stone and no keep', async () => {
+  const { chisel } = await import('../src/lib/slab/chisel.js');
+  const { keepHolders, makeKeep } = await import('../src/lib/keeps/make-keep.js');
+  const tabs = inventedTabs();
+  // A formula error where nothing is read refuses nothing.
+  tabs.push({ tab: '000 Scratch', rows: [['anything'], ['kept to the slab'], [{ error: '#N/A' }]] });
+  const cleaning = rowsOf(tabs, 'Cleaning');
+  cleaning[0].push('000 Private note@', '!000 Marked off the screen too');
+  for (const row of cleaning.slice(1)) {
+    row[cleaning[0].length - 2] = 'kept to the slab';
+    row[cleaning[0].length - 1] = 'kept to the slab!';
+  }
+  cleaning[1][cleaning[0].length - 2] = { error: '#DIV/0!' };
+  const slab = await read(tabs);
+  assert.equal(slab.ok, true);
+  assert.equal(slab.headers.Cleaning.some((header) => header.startsWith('000')), false);
+  assert.equal('shared' in slab && 'Cleaning' in slab.shared, false, 'the mark for every keep does not bring it back');
+  const stones = chisel(slab);
+  assert.equal(JSON.stringify(stones).includes('kept to the slab'), false);
+  const made = keepHolders(stones).filter((holder) => ['Champion', 'Knight'].includes(holder.type));
+  assert.deepEqual([...new Set(made.map((holder) => holder.type))].sort(), ['Champion', 'Knight']);
+  for (const holder of made) assert.equal(JSON.stringify(makeKeep(stones, holder)).includes('kept to the slab'), false, holder.type);
+
+  const hidden = inventedTabs();
+  hidden.find((entry) => entry.tab === 'Health').tab = '000Health';
+  assert.equal((await read(hidden)).reason, 'The slab has a tab named `000Health`. A tab whose name starts with `000` is not read, and a slab needs its `Health` tab: remove the `000`.');
+  const required = inventedTabs();
+  rowsOf(required, 'Cleaning')[0][rowsOf(required, 'Cleaning')[0].indexOf('Room')] = '000Room';
+  assert.match((await read(required)).reason, /^The `Cleaning` tab has no `Room` column\./);
+});
+
 test('a header with spaces at either end is the header, and text cells are trimmed', async () => {
   const tabs = inventedTabs();
   rowsOf(tabs, 'Work')[0][1] = 'Timeframe ';
