@@ -10,6 +10,7 @@
 // elements' display, and a browser drops the table semantics of an element whose display is no longer a
 // table's unless its role says so.
 import { cellOf, headersOfRows } from "./read-keep.js";
+import { wordForKeep } from "./keep-words.js";
 import { shownValue } from "./shown-value.js";
 
 export { shownValue };
@@ -115,9 +116,9 @@ export function renderTabTable(rows, { labelledBy, headers: listed = [], omit = 
   return table;
 }
 
-/** Whose keep this is, in words: "RV’s keep", or "the Champion’s keep" with no name. The type of a named
- *  person's keep is not said: the fort's slab has it, beside their code. */
+/** Whose keep this is, in words: "RV’s keep", "RV’s fort" when it is a Champion's, or "the Champion’s
+ *  fort" with no name. The type of a named person's is said only by that word. */
 export function describeKeep(keep) {
   const { type, person } = keep.meta;
-  return person ? `${person}’s keep` : `the ${type}’s keep`;
+  return person ? `${person}’s ${wordForKeep(type)}` : `the ${type}’s ${wordForKeep(type)}`;
 }

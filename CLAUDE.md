@@ -140,7 +140,7 @@ as the file it was under `beinsiculous.fort-knight-slab.<profileId>` (`src/lib/k
 replacing the one before it; `profile-keeps.js` moves it on rename and deletes it with the profile. With
 no profile saved, choosing a slab or a keep first opens the profile namer. The Keep panel of `/profile/`
 lists the slab (Delete, Download), the profile's keep (Remove from profile, Download) and each other
-keep the slab makes (Set as profile’s keep, Download), made again from the stored bytes by
+keep the slab makes (Set as profile’s keep, or fort for a Champion's, Download), made again from the stored bytes by
 `src/lib/keeps/keeps-of-slab.js`, which the Slabs to keep page uses too. The Achievements panel holds
 the board and each game's progress and high scores together.
 
@@ -225,6 +225,11 @@ Knit stone also carries `fortnight.startWeekday`, the weekday of day 1, and
 `fortnight.operationsAreDefault`, true when the `Operations` tab was empty and the fourteen days are
 the default ones starting on a Sunday.
 
+**A Champion has a fort and a knight has a keep** (M, 2026-12-26). A fort is what a slab builds: the
+keep files and the Champion's own fort file. The Champion's file is still a keep in the code and the
+format (`meta.format: "fort-knight-keep"`, `type: "Champion"`); only its name in words is a fort, and
+`wordForKeep()` in `src/lib/keeps/keep-words.js` is where a page gets the word.
+
 **The keep** is made from the stones for one person by `src/lib/keeps/make-keep.js`:
 `{ meta: { format: "fort-knight-keep", version, type, person }, stones }`. Who receives which type
 is the `Keep` column of the slab's `Friends&Family` tab. Two types are made today. A **Champion's**
@@ -270,7 +275,7 @@ second pass of the accessibility gate only.
 
 **The offline gate** (`scripts/offline-check.mjs`, `npm run offline`, in `npm run verify` and the
 deploy workflow) is "never an Insiculous database" as a check. With the network cut it uploads the
-invented slab, saves the Champion's keep, downloads a Knight's keep, loads that file back and opens
+invented slab, saves the Champion's fort, downloads a Knight's keep, loads that file back and opens
 the pages that draw the saved keep, and it fails on any request made while a page holds a
 household's file.
 

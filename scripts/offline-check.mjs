@@ -3,7 +3,7 @@
 // network cut, and the page makes no request of any kind while it does.
 //
 // The built site is loaded once, then the browser context goes offline and every request it attempts
-// is recorded. The whole loop runs inside that: upload an invented slab, save the Champion's keep,
+// is recorded. The whole loop runs inside that: upload an invented slab, save the Champion's fort,
 // download a Knight's keep, load that downloaded file back, and open the pages that draw the saved
 // keep. A page is fetched online, as any page is, and may fetch nothing but its own files; once it
 // holds the household's file, it may request nothing at all.
@@ -76,9 +76,9 @@ await offline(async () => {
   check((await status.textContent()) === "Read the slab. 3 keeps can be made from it. It is saved on profile vale-fort.", `unexpected status after the slab: ${await status.textContent()}`);
   check((await page.locator("#keepsList li").count()) === 5, "the list should name five people: three keeps made and two not made yet");
 
-  await page.getByRole("button", { name: "Save Rowan Vale’s keep to this profile" }).click();
+  await page.getByRole("button", { name: "Save Rowan Vale’s fort to this profile" }).click();
   await page.waitForFunction(() => document.getElementById("fileStatus").textContent.startsWith("Saved "), null, { timeout: 5000 });
-  check(/holds Rowan Vale’s keep/.test(await page.locator("#savedStatus").textContent()), "the saved line should name the Champion's keep");
+  check(/holds Rowan Vale’s fort/.test(await page.locator("#savedStatus").textContent()), "the saved line should name the Champion's fort");
 
   const [download] = await Promise.all([
     page.waitForEvent("download"),

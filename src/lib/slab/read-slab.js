@@ -314,7 +314,7 @@ function checkPeople({ rows, columnOf }) {
     }
   }
   // An empty tab names nobody, and a fort with nobody named still has a slab worth reading: the
-  // Champion's keep is then simply nobody's by name. The rule is about a tab that does name people.
+  // Champion's fort is then simply nobody's by name. The rule is about a tab that does name people.
   if (rows.length > 0 && champions.length !== 1) {
     throw new SlabRefusal(
       champions.length === 0
