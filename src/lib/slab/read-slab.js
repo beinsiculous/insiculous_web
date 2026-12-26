@@ -11,7 +11,7 @@
 // A tab's columns are the fort's own, but for the ones the contract requires: those must be there under
 // their exact headers, in any column. What comes out is keyed by each header's name, trimmed and without
 // its mark, so a stray space after a header in the spreadsheet does not reach a stone.
-import { DAYS_IN_A_FORTNIGHT, FORMER_OFF_SCREEN_MARK, KEEP_TYPES, MOST_BLOCKS_IN_A_DAY, OFF_SCREEN_MARK, SHARED_MARK, SLAB_ONLY_PREFIX, SLAB_TABS, WEEKDAYS, HEADERS_THE_SITE_READS } from "./contract.js";
+import { DAYS_IN_A_FORTNIGHT, FORMER_OFF_SCREEN_MARK, KEEP_TYPES, MOST_BLOCKS_IN_A_DAY, OFF_SCREEN_MARK, RULES_ROW_WORDS, SHARED_MARK, SLAB_ONLY_PREFIX, SLAB_TABS, WEEKDAYS, HEADERS_THE_SITE_READS } from "./contract.js";
 import { normalizeName, peopleNamed } from "./normalize.js";
 import { SlabRefusal } from "./refusal.js";
 import { FormulaError, readWorkbook } from "./xlsx.js";
@@ -91,28 +91,68 @@ function refuseTheFormerMark(tab, cellAt, written) {
   );
 }
 
+/** Whether a header keeps its column to the slab. The mark that keeps a column off the screen may stand
+ *  before the name, as it may after it. */
+function isSlabOnlyHeader(value) {
+  return !(value instanceof FormulaError) && (isSlabOnly(value) || isSlabOnly(withoutStars(String(value))));
+}
+
+function ruleOfCell(value) {
+  if (typeof value !== "string") return undefined;
+  const words = value.trim().replace(/\s+/g, " ").toLowerCase();
+  // hasOwn: a cell is the fort's own text, and `constructor` is text too.
+  return Object.hasOwn(RULES_ROW_WORDS, words) ? RULES_ROW_WORDS[words] : undefined;
+}
+
+/** What a tab's rules row says, as a map from column to rule, or an empty map when the row under the
+ *  headers is not one. The very next row is a rules row when any cell of it is one of the rules' words.
+ *  Then every cell of it must be, and stand under a header, or the slab is refused: a rules row with a
+ *  slip in it, read as a row of the fort's own, would drop every rule the tab has without a word. A
+ *  cell in a column the header keeps to the slab is not looked at. */
+function rulesOfRow(tab, headerRow, row) {
+  const ruleOf = new Map();
+  if (row === undefined || row.number !== headerRow.number + 1) return ruleOf;
+  const read = [...row.cells].filter(([column]) => !isSlabOnlyHeader(headerRow.cells.get(column) ?? ""));
+  if (!read.some(([, value]) => ruleOfCell(value) !== undefined)) return ruleOf;
+  for (const [column, value] of read) {
+    const rule = ruleOfCell(value);
+    const cellAt = cellName(column, row.number);
+    if (rule === undefined) {
+      throw new SlabRefusal(`Row ${row.number} of the \`${tab}\` tab is a rules row, and cell ${cellAt} is not one of its rules. A rules row says \`Slab only\`, \`Off screen\`, \`Every keep\` or \`Off screen and every keep\` under a column and nothing else.`);
+    }
+    if (!headerRow.cells.has(column)) {
+      throw new SlabRefusal(`Cell ${cellAt} of the \`${tab}\` tab is a rule for a column with no header; write a header in cell ${cellName(column, headerRow.number)} or clear the cell.`);
+    }
+    ruleOf.set(column, rule);
+  }
+  return ruleOf;
+}
+
 /** The columns of a tab from its header row, as a map from each header's name to its column, in the
  *  slab's order. A header is whatever the fort wrote, but for the required ones, which must be there
  *  exactly. Every header the fort starred is added to `starredHeaders`, by its name, and every header
- *  it marked for every keep to `sharedHeaders`. A column the fort keeps to the slab is left out, and added to `slabOnlyColumns`. */
-function readHeaders(contract, headerRow, starredHeaders, sharedHeaders, slabOnlyColumns) {
+ *  it marked for every keep to `sharedHeaders`. A column the fort keeps to the slab is left out, and added to `slabOnlyColumns`.
+ *  `ruleOf` maps a column to what the tab's rules row says of it, which counts as a mark on its header does. */
+function readHeaders(contract, headerRow, starredHeaders, sharedHeaders, slabOnlyColumns, ruleOf) {
   const { tab } = contract;
   const columnOf = new Map();
   const cellOfName = new Map();
   for (const [column, value] of [...headerRow.cells].sort(([first], [second]) => first - second)) {
-    if (value instanceof FormulaError) throw value.refusal();
-    const written = String(value);
-    // The mark that keeps a column off the screen may stand before the name, as it may after it.
-    if (isSlabOnly(written) || isSlabOnly(withoutStars(written))) {
+    const rule = ruleOf.get(column) ?? {};
+    if (rule.slabOnly || isSlabOnlyHeader(value)) {
       slabOnlyColumns.add(column);
       continue;
     }
+    if (value instanceof FormulaError) throw value.refusal();
+    const written = String(value);
     const cellAt = cellName(column, headerRow.number);
     refuseTheFormerMark(tab, cellAt, written);
     const unstarred = withoutStars(written);
-    const { name, isShared } = withoutSharedMarks(unstarred);
+    const marked = withoutSharedMarks(unstarred);
+    const { name } = marked;
+    const isShared = marked.isShared || rule.everyKeep === true;
     if (name === "") {
-      throw new SlabRefusal(`Cell ${cellAt} of the \`${tab}\` tab is a mark with no header; write the column's name before the \`${isShared ? SHARED_MARK : OFF_SCREEN_MARK}\`.`);
+      throw new SlabRefusal(`Cell ${cellAt} of the \`${tab}\` tab is a mark with no header; write the column's name before the \`${marked.isShared ? SHARED_MARK : OFF_SCREEN_MARK}\`.`);
     }
     if (isShared) sharedHeaders.push(name);
     const earlier = cellOfName.get(normalizeName(name));
@@ -120,10 +160,11 @@ function readHeaders(contract, headerRow, starredHeaders, sharedHeaders, slabOnl
       throw new SlabRefusal(`The \`${tab}\` tab has two columns headed \`${name}\`, in cells ${earlier} and ${cellAt}; give each column its own header.`);
     }
     cellOfName.set(normalizeName(name), cellAt);
-    if (unstarred !== written) {
+    if (unstarred !== written || rule.offScreen) {
       if ((HEADERS_THE_SITE_READS[tab] ?? []).includes(name)) {
-        throw new SlabRefusal(
-          `Cell ${cellAt} of the \`${tab}\` tab marks the \`${name}\` column with \`${OFF_SCREEN_MARK}\`, which cannot be kept off the screen: the site reads that column to build the fortnight and the keeps. Remove the mark.`,
+        throw new SlabRefusal(unstarred === written
+          ? `The rules row of the \`${tab}\` tab keeps the \`${name}\` column off the screen, which it cannot be: the site reads that column to build the fortnight and the keeps. Clear the cell under ${cellAt}.`
+          : `Cell ${cellAt} of the \`${tab}\` tab marks the \`${name}\` column with \`${OFF_SCREEN_MARK}\`, which cannot be kept off the screen: the site reads that column to build the fortnight and the keeps. Remove the mark.`,
         );
       }
       starredHeaders.push(name);
@@ -163,8 +204,10 @@ function readTab(contract, sheet, starredHeaders, sharedHeaders) {
     );
   }
 
+  const ruleOf = rulesOfRow(contract.tab, headerRow, dataRows[0]);
+  if (ruleOf.size > 0) dataRows.shift();
   const slabOnlyColumns = new Set();
-  const columnOf = readHeaders(contract, headerRow, starredHeaders, sharedHeaders, slabOnlyColumns);
+  const columnOf = readHeaders(contract, headerRow, starredHeaders, sharedHeaders, slabOnlyColumns, ruleOf);
   const headedColumns = new Set(columnOf.values());
   // A row written only in the columns kept to the slab is no row of the tab.
   const readRows = dataRows.filter((row) => [...row.cells.keys()].some((column) => !slabOnlyColumns.has(column)));

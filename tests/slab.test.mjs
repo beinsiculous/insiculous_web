@@ -151,6 +151,55 @@ test('a tab or a column whose name starts with 000 is not read, so it reaches no
   assert.match((await read(required)).reason, /^The `Cleaning` tab has no `Room` column\./);
 });
 
+test('a rules row under the headers says in words what the marks say', async () => {
+  const { chisel } = await import('../src/lib/slab/chisel.js');
+  const marked = inventedTabs();
+  const worded = inventedTabs();
+  for (const [tabs, asMarks] of [[marked, true], [worded, false]]) {
+    const cleaning = rowsOf(tabs, 'Cleaning');
+    const first = cleaning[0].length;
+    // The 000 column is the fort's own in both, and what it holds beside the rules is not looked at.
+    cleaning[0].push(...(asMarks ? ['000 Private', 'Supplies!', 'Notes@', 'Both!@'] : ['Private', 'Supplies', 'Notes', 'Both']), '000 Scratch');
+    for (const row of cleaning.slice(1)) row.splice(first, 0, 'kept to the slab', 'bleach', 'weekly', 'both', 'kept to the slab');
+    if (!asMarks) {
+      const rules = cleaning[0].map(() => null);
+      rules.splice(first, 5, 'Slab only', ' off  SCREEN ', 'Every keep', 'Every keep and off screen', { error: '#DIV/0!' });
+      cleaning.splice(1, 0, rules);
+    }
+  }
+  const [fromMarks, fromWords] = [await read(marked), await read(worded)];
+  assert.equal(fromWords.ok, true, fromWords.reason);
+  assert.deepEqual(fromWords.headers.Cleaning, fromMarks.headers.Cleaning);
+  assert.deepEqual(fromWords.starred.Cleaning, fromMarks.starred.Cleaning);
+  assert.deepEqual(fromWords.shared.Cleaning, fromMarks.shared.Cleaning);
+  // Through JSON, which drops the row numbers: the rules row moves every row down one.
+  assert.deepEqual(JSON.parse(JSON.stringify(fromWords.tabs.Cleaning)), JSON.parse(JSON.stringify(fromMarks.tabs.Cleaning)));
+  assert.equal(JSON.stringify(chisel(fromWords)).includes('kept to the slab'), false);
+
+  const withARulesRow = async (change) => {
+    const tabs = inventedTabs();
+    const rooms = rowsOf(tabs, 'Cleaning');
+    rooms[0].push('Notes');
+    const rules = rooms[0].map(() => null);
+    change(rules, rooms);
+    rooms.splice(1, 0, rules);
+    return read(tabs);
+  };
+  // A slip in a rules row refuses the slab: read as a row, it would drop every rule of the tab.
+  assert.equal(
+    (await withARulesRow((rules) => { rules[3] = 'Slab only'; rules[0] = 'Off-screen'; })).reason,
+    'Row 2 of the `Cleaning` tab is a rules row, and cell A2 is not one of its rules. A rules row says `Slab only`, `Off screen`, `Every keep` or `Off screen and every keep` under a column and nothing else.',
+  );
+  assert.equal((await withARulesRow((rules) => { rules[5] = 'Every keep'; })).reason, 'Cell F2 of the `Cleaning` tab is a rule for a column with no header; write a header in cell F1 or clear the cell.');
+  assert.match((await withARulesRow((rules, rooms) => { rules[rooms[0].indexOf('Room')] = 'Off screen'; })).reason, /^The rules row of the `Cleaning` tab keeps the `Room` column off the screen, which it cannot be/);
+  // A header that is a formula error refuses nothing in a column the rules row keeps to the slab.
+  assert.equal((await withARulesRow((rules, rooms) => { rules[3] = 'Slab only'; rooms[0][3] = { error: '#REF!' }; })).ok, true);
+  // No rule's word in the row: it is a row of the fort's own, whatever it says.
+  const ordinary = await withARulesRow((rules, rooms) => { rules[rooms[0].indexOf('Room')] = 'Constructor'; });
+  assert.equal(ordinary.ok, true, ordinary.reason);
+  assert.equal(ordinary.tabs.Cleaning[0].Room, 'Constructor');
+});
+
 test('a header with spaces at either end is the header, and text cells are trimmed', async () => {
   const tabs = inventedTabs();
   rowsOf(tabs, 'Work')[0][1] = 'Timeframe ';

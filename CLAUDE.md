@@ -235,7 +235,11 @@ adds to that with `@` (`SHARED_MARK`): a column whose header ends in it travels 
 every row of its tab, and a tab whose name ends in it travels whole. The mark is never part of the
 name, and a stone lists what was marked under `shared` and `sharedTabs`. A tab or a column whose
 name starts with `000` (`SLAB_ONLY_PREFIX`) is the fort's own: `read-slab.js` does not read it, so it
-is in no stone, no keep and on no page, and a slab may carry any number of such tabs beside its ten;
+is in no stone, no keep and on no page, and a slab may carry any number of such tabs beside its ten.
+A fort may say the same three rules in words: a rules row, the row directly under a tab's headers,
+holds `Slab only`, `Off screen`, `Every keep` or `Off screen and every keep` under a column
+(`RULES_ROW_WORDS`), and counts as the marks do. A row with one of those in it and anything else
+beside it is refused;
 a stone none of whose tabs a knight receives does not travel at all. `read-keep.js` is the one
 check a loaded or stored keep gets before a page draws it, and it is looser than the schema on
 purpose: it ignores a field, stone or tab it does not know, and it refuses a `meta.version`

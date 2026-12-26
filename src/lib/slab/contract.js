@@ -54,6 +54,16 @@ export const SHARED_MARK = "@";
 /** What a fort starts a tab's name or a header with to keep it to the slab: such a tab or column is
  *  not read, so it is in no stone and no keep, the Champion's included, and on no page. */
 export const SLAB_ONLY_PREFIX = "000";
+/** The same three rules in words, for a fort that would sooner choose from a dropdown than type a mark:
+ *  a rules row, the row directly under a tab's headers, says one of these under a column, in any letter
+ *  case. What a rules row says is added to what the header's own marks say. */
+export const RULES_ROW_WORDS = Object.freeze({
+  "slab only": Object.freeze({ slabOnly: true }),
+  "off screen": Object.freeze({ offScreen: true }),
+  "every keep": Object.freeze({ everyKeep: true }),
+  "off screen and every keep": Object.freeze({ offScreen: true, everyKeep: true }),
+  "every keep and off screen": Object.freeze({ offScreen: true, everyKeep: true }),
+});
 /** The mark before this one, named only to tell a fort that still writes it what to write instead. */
 export const FORMER_OFF_SCREEN_MARK = "*";
 
