@@ -64,6 +64,7 @@ class FaceNavMenuTests(unittest.TestCase):
     def test_the_paths_in_order(self):
         self.assertEqual([item["path"] for item in self.nav], [
             "keep/",
+            "",
             "fixknit/", "forkknife/", "freshkeep/", "folkknowledge/", "foekiss/", "funknee/", "fretknot/",
             "achievements/",
         ])
@@ -74,11 +75,12 @@ class FaceNavMenuTests(unittest.TestCase):
         self.assertIn("Fix Knit", [item["label"] for item in self.nav])
         self.assertNotIn("Fix Knitt", [item["label"] for item in self.nav])
 
-    def test_the_stone_entries_are_the_contract_s_under_their_own_names_less_the_overview_s(self):
+    def test_the_stone_entries_are_the_contract_s_under_their_own_names_with_fort_knight_first(self):
         stone_entries = [item for item in self.nav if "stone" in item]
         self.assertEqual([(item["stone"], item["label"]) for item in stone_entries],
-                         [(stone["key"], stone["name"]) for stone in self.stones if stone["key"] != "fort-knight"])
-        self.assertEqual(len(stone_entries), 7)
+                         [(stone["key"], stone["name"]) for stone in self.stones])
+        self.assertEqual(len(stone_entries), 8)
+        self.assertEqual((stone_entries[0]["label"], stone_entries[0]["path"]), ("Fort Knight", ""))
 
     def test_the_fort_knight_stone_is_drawn_on_the_overview(self):
         """Every link to a stone goes through stonePath, so this is what reroutes them."""
@@ -86,21 +88,23 @@ class FaceNavMenuTests(unittest.TestCase):
         self.assertEqual(self.stones[0]["key"], "fort-knight")
         self.assertNotIn("", self.stone_paths[1:])
 
-    def test_the_overview_has_no_entry_and_no_entry_s_path_begins_another_s(self):
-        """The brand is the Overview's link. The active entry is found by prefix, which is only sound
-        while no entry's path is the beginning of another's."""
+    def test_only_the_overview_s_entry_has_a_path_that_begins_another_s(self):
+        """The active entry is found by prefix, which is only sound while no entry's path is the
+        beginning of another's. The Overview's begins them all, so the nav matches it exactly."""
         paths = [item["path"] for item in self.nav]
-        self.assertNotIn("", paths)
-        for path in paths:
+        self.assertEqual(paths.count(""), 1)
+        self.assertIn('if (item.path === "") return pathname === item.href', (REPOSITORY_ROOT / "src" / "components" / "FaceNav.astro").read_text(encoding="utf-8"))
+        for path in [path for path in paths if path != ""]:
             self.assertEqual([other for other in paths if other != path and other.startswith(path)], [], path)
 
     def test_every_entry_has_a_page(self):
-        """Postbuild check 7 holds this on the built site; this holds it before a build. The seven stones
-        share one route file."""
+        """Postbuild check 7 holds this on the built site; this holds it before a build. Seven stones
+        share one route file, and Fort Knight's entry is the Overview."""
         self.assertTrue((PAGES / "[stone].astro").is_file())
         for item in self.nav:
             if "stone" not in item:
                 self.assertTrue((PAGES / f"{item['path'].rstrip('/')}.astro").is_file(), item["path"])
+        self.assertTrue((PAGES / "index.astro").is_file())
 
     def test_a_moved_stone_page_s_old_address_still_answers(self):
         for moved in ("fixknitt", "fortknight"):

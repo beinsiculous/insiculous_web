@@ -355,7 +355,7 @@ export const OPENED_ELEMENT_ROUTES = [
     waitFor: "details.nav-stones[open]",
     open: () => {
       const inside = document.querySelectorAll(".nav-stones-panel a");
-      if (inside.length !== 7) return `expected seven stones in the dropdown, found ${inside.length}`;
+      if (inside.length !== 8) return `expected eight stones in the dropdown, found ${inside.length}`;
       const details = document.querySelector("details.nav-stones");
       if (!details) return "details.nav-stones not found";
       details.open = true;
@@ -373,7 +373,7 @@ export const OPENED_ELEMENT_ROUTES = [
     waitFor: "details.nav-stones[open]",
     open: () => {
       const inside = document.querySelectorAll(".nav-stones-panel a");
-      if (inside.length !== 7) return `expected seven stones in the dropdown, found ${inside.length}`;
+      if (inside.length !== 8) return `expected eight stones in the dropdown, found ${inside.length}`;
       const menu = document.querySelector("details.menu");
       const details = document.querySelector("details.nav-stones");
       if (!menu || !details) return "details.menu or details.nav-stones not found";
