@@ -37,6 +37,21 @@ function readStarred(starred, tabNames) {
   return known;
 }
 
+/** The headers a stone lists for the tabs given, in each tab's own order, or null when the list is not
+ *  one. A stone from before tabs had columns of their fort's own lists none. */
+function readHeaders(headers, tabNames) {
+  if (headers === undefined) return {};
+  if (!isPlainObject(headers)) return null;
+  const known = {};
+  for (const tab of tabNames) {
+    const listed = headers[tab];
+    if (listed === undefined) continue;
+    if (!Array.isArray(listed) || !listed.every((header) => typeof header === "string")) return null;
+    known[tab] = listed;
+  }
+  return known;
+}
+
 /** The starred tabs a stone lists, among the tabs given, or null when the list is not one. */
 function readStarredTabs(starredTabs, tabNames) {
   if (starredTabs === undefined) return [];
@@ -64,8 +79,10 @@ function readStones(stones) {
     }
     const starred = readStarred(stone.starred, Object.keys(tabs));
     const starredTabs = readStarredTabs(stone.starredTabs, Object.keys(tabs));
-    if (starred === null || starredTabs === null) return null;
+    const headers = readHeaders(stone.headers, Object.keys(tabs));
+    if (starred === null || starredTabs === null || headers === null) return null;
     const read = { ...stone, tabs };
+    if (stone.headers !== undefined) read.headers = headers;
     if (stone.starred !== undefined) read.starred = starred;
     if (stone.starredTabs !== undefined) read.starredTabs = starredTabs;
     known.push(read);
@@ -81,7 +98,8 @@ function laysOutTheFortnight(fixKnit) {
 }
 
 /** Decide whether parsed JSON is a keep this site can draw. Returns `{ ok: true, keep }`, the keep with
- *  only the stones and tabs this site knows, or `{ ok: false, reason }`, one sentence. */
+ *  only the stones and tabs this site knows, or `{ ok: false, reason }`, one sentence, with
+ *  `bumped: true` when the keep is one an update to the site left behind. */
 export function readKeep(parsed) {
   const refuse = (reason) => ({ ok: false, reason });
   if (!isPlainObject(parsed) || !isPlainObject(parsed.meta)) return refuse(NOT_A_KEEP);
@@ -90,11 +108,19 @@ export function readKeep(parsed) {
     return refuse("That is a keep from before Fort Knight was rebuilt, which this site no longer reads; upload your slab to make a new one.");
   }
   if (format !== KEEP_FORMAT || !Number.isInteger(version) || version < 1) return refuse(NOT_A_KEEP);
-  // An older keep either lists nothing to keep off the screen or marks its cells with the asterisk, so
-  // drawing it would show what its fort hid. It is refused and the slab asked for again.
-  if (version < OLDEST_KEEP_VERSION_READ) return refuse("That keep was made before the mark that keeps a tab or a column off the screen became an exclamation point; upload your slab to make a new one.");
+  // A keep from before the site's last change to the format is not read in the old way or repaired: it
+  // is refused, and made again from the slab.
   if (version > KEEP_VERSION) return refuse("That keep was made by a newer version of this site than the one open here; reload the page and try again.");
   if (!KEEP_TYPES.includes(type) || !(person === null || typeof person === "string")) return refuse(NOT_A_KEEP);
+  // Only the Champion holds the slab; everyone else is told who does.
+  if (version < OLDEST_KEEP_VERSION_READ) {
+    return {
+      ...refuse(type === "Champion"
+        ? "That keep was made before this site was last updated; upload your slab to make a new one."
+        : "That keep was made before this site was last updated; ask your fort’s Champion for a new one."),
+      bumped: true,
+    };
+  }
   if (!KEEP_TYPES_MADE.includes(type)) return refuse(`That is a ${type}'s keep, which this site does not show yet.`);
 
   const stones = readStones(parsed.stones);
@@ -132,7 +158,28 @@ export function tabsOfKeep(keep) {
   return tabs;
 }
 
-/** The headers of a tab, for a page drawing one as a table. */
-export function headersOfTab(tab) {
-  return SLAB_TABS.find((contract) => contract.tab === tab).headers;
+/** The headers a keep lists, by tab name, whichever stone each tab is in. */
+export function headersOfKeep(keep) {
+  const headers = {};
+  for (const stone of keep.stones) Object.assign(headers, stone.headers ?? {});
+  return headers;
+}
+
+/** The headers of some rows of a tab, for a page drawing them as a table: the ones the keep `listed`
+ *  for the tab, in its order, then any other a row has, in the order first met. An older keep lists
+ *  none, and a keep is a file someone may have edited, so the rows are always asked too. */
+export function headersOfRows(rows, listed = []) {
+  return [...new Set([...listed, ...rows.flatMap((row) => Object.keys(row))])];
+}
+
+/** A row's cell under a header, or null when the row has no such cell. A header is the fort's own
+ *  text, and `constructor` is text too. */
+export function cellOf(row, header) {
+  return Object.hasOwn(row, header) ? row[header] : null;
+}
+
+/** The headers of a tab the site reads: the ones every fort's tab has, and the ones it may have. */
+export function headersTheSiteReadsOfTab(tab) {
+  const contract = SLAB_TABS.find((candidate) => candidate.tab === tab);
+  return [...contract.required, ...contract.readWhenPresent];
 }

@@ -44,7 +44,7 @@ seasons, and defaults for an empty tab other than `Operations`.
 
 ## What is web-specific, and stays here
 
-- **The keep-fed pages.** The Overview, the fourteen day pages and the eight stone pages draw the
+- **The keep-fed pages.** The Overview, the fourteen day pages and the seven stone pages draw the
   keep saved on the active profile, and say plainly when there is none. They resolve no dates and
   upload nothing. The reader, the chisel and the keeps are `src/lib/slab/` and `src/lib/keeps/`,
   the two JSON formats are specified in `docs/keep-format.md`, and `npm run offline` gates the

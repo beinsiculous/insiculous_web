@@ -93,7 +93,7 @@ export function readStoredKeep(profileId) {
     return { status: "cleared", reason: "The keep saved here could not be read, so it has been forgotten. Upload your slab or load your keep again." };
   }
   const result = readKeepText(text);
-  if (!result.ok) return { status: "kept", reason: `${result.reason} It is still saved here; nothing was deleted.` };
+  if (!result.ok) return { status: "kept", reason: `${result.reason} It is still saved here; nothing was deleted.`, bumped: result.bumped === true };
   return { status: "keep", keep: result.keep };
 }
 

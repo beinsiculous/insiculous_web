@@ -31,7 +31,7 @@ import {
 } from "./lib/playground-scenarios.mjs";
 
 const DIST = resolve(import.meta.dirname, "..", "dist");
-const BUNDLED_PROJECTS = join(DIST, "playground", "v10", "assets", "projects");
+const BUNDLED_PROJECTS = join(DIST, "playground", "v11", "assets", "projects");
 const { server, port } = await serveDist(DIST);
 const origin = `http://localhost:${port}`;
 const browser = await launchWebGpuChromium();

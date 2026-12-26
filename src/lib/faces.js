@@ -10,19 +10,27 @@ export const FACES = {
   fortknight: { id: "fortknight", label: "FortKnight", logo: "🏰🛡️", favicon: "🗡️", theme: "fort-knight", home: "fortknight/", blurb: "a fort’s fortnight: upload a slab, make keeps, and see the fourteen days" },
 };
 export const FACE_IDS = Object.keys(FACES);
-/** A stone's page inside the face: its key without the hyphen, so `fix-knit` is `fixknit/`. */
-export function stonePath(stoneKey) {
-  return `${stoneKey.replace("-", "")}/`;
+/** The stone the Overview draws: Fort Knight, the agenda itself. Its tabs sit under the fortnight
+ *  there, so it has no page of its own. */
+export const OVERVIEW_STONE = "fort-knight";
+/** The stones that have a page of their own: every one but the Overview's. */
+export function stonesWithAPage() {
+  return STONES.filter((stone) => stone.key !== OVERVIEW_STONE);
 }
-/** The face’s menu: the slabs-to-keep page, the eight stones, Achievements. The bar shows the stones
- *  behind one Stones dropdown. The Overview has no entry: the brand at the left of the bar is its link,
- *  as the studio’s brand is the studio’s.
+/** Where a stone is drawn inside the face: its key without the hyphen, so `fix-knit` is `fixknit/`.
+ *  The Overview's stone is drawn on the Overview, the face's own address. */
+export function stonePath(stoneKey) {
+  return stoneKey === OVERVIEW_STONE ? "" : `${stoneKey.replace("-", "")}/`;
+}
+/** The face’s menu: the slabs-to-keep page, the seven stones with a page, Achievements. The bar shows
+ *  the stones behind one Stones dropdown. The Overview has no entry, and neither has the stone it
+ *  draws: the brand at the left of the bar is its link, as the studio’s brand is the studio’s.
  *
  *  Every entry has a page, and postbuild check 7 fails the build if one does not. */
 export function faceNav() {
   return [
     { path: "keep/", label: "Slabs to keep" },
-    ...STONES.map((stone) => ({ path: stonePath(stone.key), label: stone.name, stone: stone.key })),
+    ...stonesWithAPage().map((stone) => ({ path: stonePath(stone.key), label: stone.name, stone: stone.key })),
     { path: "achievements/", label: "Achievements" },
   ];
 }

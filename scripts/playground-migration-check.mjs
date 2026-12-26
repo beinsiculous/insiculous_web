@@ -44,7 +44,7 @@ import {
 } from "./lib/playground-scenarios.mjs";
 
 const DIST = resolve(import.meta.dirname, "..", "dist");
-const BUNDLED_PROJECTS = join(DIST, "playground", "v10", "assets", "projects");
+const BUNDLED_PROJECTS = join(DIST, "playground", "v11", "assets", "projects");
 const LARGE_SOURCE_BYTES = 40 * 1024 * 1024;
 
 const { server, port } = await serveDist(DIST);
@@ -164,7 +164,7 @@ try {
     const owner = await context.newPage();
     const gate = Promise.withResolvers();
     const requested = Promise.withResolvers();
-    await owner.route("**/playground/v10/game.js*", async (route) => {
+    await owner.route("**/playground/v11/game.js*", async (route) => {
       requested.resolve();
       await gate.promise;
       await route.continue();

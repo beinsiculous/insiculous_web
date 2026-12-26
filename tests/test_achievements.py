@@ -55,7 +55,7 @@ class RegistryTests(unittest.TestCase):
 
     def test_ids_are_unique_and_types_are_valid(self):
         registry = self.registry()
-        self.assertEqual([entry["id"] for entry in registry], ["player", "moved-in"])
+        self.assertEqual([entry["id"] for entry in registry], ["player", "moved-in", "bump-in-the-road"])
         for entry in registry:
             self.assertIn(entry["type"], ("insiculous", "fortknight"))
             self.assertTrue(entry["title"])
@@ -298,10 +298,9 @@ class RenderAchievementsBoardTests(unittest.TestCase):
         result = self.render({"types": ["fortknight"], "includeLocked": True})
         self.assertTrue(result["rendered"])  # the spine always renders, fully locked included
         self.assertEqual(result["unlockedCount"], 0)
-        self.assertEqual(result["totalCount"], 1)
-        self.assertEqual(result["children"][0]["text"], "FortKnight — 0 of 1 unlocked")
-        [(_, locked_class)] = self.items(result["children"])
-        self.assertEqual(locked_class, "achievement-locked")
+        self.assertEqual(result["totalCount"], 2)
+        self.assertEqual(result["children"][0]["text"], "FortKnight — 0 of 2 unlocked")
+        self.assertEqual([locked_class for _, locked_class in self.items(result["children"])], ["achievement-locked", "achievement-locked"])
 
     def test_game_groups_gain_a_note_only_in_spine_mode(self):
         """The engine owns the locked list, so the board says where it lives instead of faking it."""

@@ -1,0 +1,44 @@
+// The tabs of a stone, each a panel under its own heading: the tab as it stands today
+// (stone-today.js), or the sentence saying why there is nothing to show. A stone's page draws its
+// tabs with this, and the Overview draws the Fort Knight stone's with it.
+import { element } from "./keep-view.js";
+import { drawStoneTab } from "./stone-today.js";
+
+/** Why a tab has no rows, in the keep's own terms. */
+function emptyTabNote(keep, tab) {
+  const isAKnightsOwnTab = keep.meta.type === "Knight" && (tab === "Events" || tab === "Tasks");
+  if (isAKnightsOwnTab) return `Nothing on the ${tab} tab names ${keep.meta.person}.`;
+  return `The ${tab} tab is empty. What an empty tab should default to is not decided yet.`;
+}
+
+/** One panel for each of `tabs` that `cut`, a stone of `keep`, carries, in that order. `level` is
+ *  the heading level of a tab's name and `idOfTab(tab)` the id its heading takes. `undatedIsSaid` is
+ *  true on a page that has already said why the days have no dates. */
+export function drawStoneSections(keep, plan, cut, tabs, { level, idOfTab, undatedIsSaid = false }) {
+  const sections = [];
+  for (const tab of tabs) {
+    const rows = cut.tabs[tab];
+    if (rows === undefined) continue;
+    const section = element("section", "panel");
+    const heading = element(`h${level}`, null, tab);
+    heading.id = idOfTab(tab);
+    // A count in the day's card links here, and a heading takes no focus of its own accord.
+    heading.tabIndex = -1;
+    section.appendChild(heading);
+    sections.push(section);
+    if (plan.isOffScreen(tab)) {
+      section.appendChild(element("p", "stone-note muted", `The ${tab} tab is marked with ! in the slab, so none of it is shown here.`));
+      continue;
+    }
+    if (tab === "Operations" && cut.fortnight?.operationsAreDefault) {
+      section.appendChild(element("p", "stone-note muted", "The slab’s Operations tab is empty, so these are the default fourteen days: they start on Sunday and carry no marks."));
+    }
+    const starredCount = (plan.starred[tab] ?? []).length;
+    if (starredCount > 0) {
+      section.appendChild(element("p", "stone-note muted", `${starredCount === 1 ? "One column of this tab is" : `${starredCount} columns of this tab are`} marked with ! in the slab and not shown here, except a cell that ends in one.`));
+    }
+    if (rows.length === 0) section.appendChild(element("p", "stone-note", emptyTabNote(keep, tab)));
+    else section.appendChild(drawStoneTab(plan, tab, { headingId: heading.id, level, undatedIsSaid }));
+  }
+  return sections;
+}

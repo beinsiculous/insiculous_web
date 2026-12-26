@@ -112,10 +112,11 @@
     - listitem: High Hopper — Score 5,000 points. — Locked
     - listitem: Insiculous Crossing — Clear a round in Insiculous mode. — Locked
     - listitem: Tag Team — In co-op, both players fill a home in the same round. — Locked
-  - heading "FortKnight — 0 of 1 unlocked" [level=2]
+  - heading "FortKnight — 0 of 2 unlocked" [level=2]
   - list:
     - listitem: Moved In — Saved a keep. — Locked
-  - status: Nothing unlocked on this device yet — 63 to find.
+    - listitem: Bump in the Road — Had your keep bumped by an updated chisel. — Locked
+  - status: Nothing unlocked on this device yet — 64 to find.
 - contentinfo:
   - paragraph:
     - text: © 2026 Be Insiculous — built with AI, for AI, and the humans in the loop. ·

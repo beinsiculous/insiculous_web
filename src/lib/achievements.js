@@ -37,6 +37,7 @@ export const ACHIEVEMENT_TYPES = Object.freeze(["insiculous", "game", "fortknigh
 export const ACHIEVEMENTS = Object.freeze([
   { id: "player", type: "insiculous", title: "Player", description: "Opened the games page." },
   { id: "moved-in", type: "fortknight", title: "Moved In", description: "Saved a keep." },
+  { id: "bump-in-the-road", type: "fortknight", title: "Bump in the Road", description: "Had your keep bumped by an updated chisel." },
 ]);
 
 /** This browser's site unlock records, [{id, unlockedAt: Date|null}] — malformed storage reads as

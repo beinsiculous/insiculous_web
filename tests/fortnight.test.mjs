@@ -11,7 +11,7 @@ import { readKeep } from "../src/lib/keeps/read-keep.js";
 import { chisel } from "../src/lib/slab/chisel.js";
 import { KEEP_TYPES } from "../src/lib/slab/contract.js";
 import { readSlab } from "../src/lib/slab/read-slab.js";
-import { buildSlabFile, inventedTabs, rowsOf } from "./slab_fixture.mjs";
+import { inventedTabsWithEmojis, buildSlabFile, inventedTabs, rowsOf } from "./slab_fixture.mjs";
 
 const SEASONS_TAB = "Spirituality&Development";
 const utc = (isoDate) => new Date(`${isoDate}T00:00:00Z`);
@@ -149,7 +149,7 @@ test("the block of the day holds the clock, across midnight too", () => {
 async function keepsOf(tabs) {
   const slab = await readSlab(buildSlabFile(tabs));
   assert.equal(slab.ok, true, slab.reason);
-  const stones = chisel(slab.tabs, slab.starred, slab.starredTabs);
+  const stones = chisel(slab);
   const holders = keepHolders(stones);
   return { champion: makeKeep(stones, holders[0]), knight: makeKeep(stones, holders[1]) };
 }
@@ -169,9 +169,109 @@ test("a Champion's keep is planned with dates, today, its seasons and the block 
   assert.deepEqual(plan.seasonsOfTheYear().map((span) => span.name), ["Winter", "Summer"]);
 });
 
-test("a Knight's keep carries no seasons, so its days have no dates and the page is told why", async () => {
+test("a wheel takes its emojis from the Emoji column, when every slice has one of its own", async () => {
+  const { emojiOfCell, emojisForSlices } = await import("../src/lib/keeps/emoji.js");
+  assert.equal(emojiOfCell(" 🌱 "), "🌱");
+  assert.equal(emojiOfCell("👩‍👩‍👧"), "👩‍👩‍👧", "a family is one emoji, however many parts it is joined from");
+  assert.equal(emojiOfCell("🇨🇦"), "🇨🇦");
+  assert.equal(emojiOfCell("4️⃣"), "4️⃣");
+  assert.equal(emojiOfCell("☀"), "☀");
+  const halfAFlag = [..."🇨🇦"][0];
+  const loneKeycap = [..."4️⃣"].at(-1);
+  const chain = Array.from({ length: 12 }, () => "❄️").join([..."👩‍👧"][1]);
+  for (const notOne of ["Winter", "🌱🌱", "🌱 spring", "4", "", halfAFlag, loneKeycap, `A${loneKeycap}`, chain, null, 7, undefined]) assert.equal(emojiOfCell(notOne), null, String(notOne));
+  assert.deepEqual(emojisForSlices(["❄️", "☀️"]), ["❄️", "☀️"]);
+  assert.equal(emojisForSlices(["❄️", null]), null, "a slice with no emoji leaves the wheel its numbers");
+  assert.equal(emojisForSlices(["❄️", "❄️"]), null, "two slices cannot be told apart by one emoji");
+  assert.equal(emojisForSlices(["☀️", [..."☀️"][0]]), null, "the same emoji in colour and in outline is one emoji");
+  assert.equal(emojisForSlices([]), null);
+
+  const withEmojis = (emojiHeader, emojis) => {
+    const tabs = inventedTabs();
+    for (const tab of [SEASONS_TAB, "Work"]) {
+      for (const [index, row] of rowsOf(tabs, tab).entries()) row.push(index === 0 ? emojiHeader : emojis[tab][index - 1]);
+    }
+    return tabs;
+  };
+  const emojis = { [SEASONS_TAB]: ["❄️", "☀️"], Work: ["🌅", "🍽️", "🌙"] };
+  const now = new Date(2026, 11, 24, 18, 30);
+  const plan = planFortnight((await keepsOf(withEmojis("Emoji", emojis))).champion, now);
+  assert.deepEqual(plan.seasonsOfTheYear().map((season) => plan.emojiOf(SEASONS_TAB, season.rows[0])), ["❄️", "☀️"]);
+  assert.deepEqual(plan.blocksFromNow().blocks.map((block) => plan.emojiOf("Work", block.row)), ["🌙", "🌅", "🍽️"]);
+  assert.equal(plan.emojiOf(SEASONS_TAB, undefined), null);
+
+  // A column the fort keeps off the screen gives a wheel nothing, and a tab with no such column has none.
+  const hidden = planFortnight((await keepsOf(withEmojis("Emoji!", emojis))).champion, now);
+  assert.deepEqual(hidden.blocksFromNow().blocks.map((block) => hidden.emojiOf("Work", block.row)), [null, null, null]);
+  const plain = planFortnight((await keepsOf(inventedTabs())).champion, now);
+  assert.deepEqual(plain.seasonsOfTheYear().map((season) => plain.emojiOf(SEASONS_TAB, season.rows[0])), [null, null]);
+});
+
+test("a slab with no season columns and no day marks still makes a keep, with days that have no dates", async () => {
+  const tabs = inventedTabs();
+  for (const row of rowsOf(tabs, "Operations")) row.length = 2;
+  for (const row of rowsOf(tabs, SEASONS_TAB)) row.splice(1, 1);
+  const { champion } = await keepsOf(tabs);
+  assert.equal(readKeep(JSON.parse(JSON.stringify(champion))).ok, true);
+  const plan = planFortnight(champion, new Date(2026, 11, 24, 18, 30));
+  assert.equal(plan.undatedReason, "The slab’s Spirituality&Development tab has no “Season Start On The Sunday...” column, so the days have no dates.");
+  assert.equal(plan.todayKey, null);
+  assert.equal(plan.days.length, 14);
+  assert.equal(plan.shown("Operations", plan.days[0], "7:30 AM Inspection"), null);
+  assert.equal(plan.shown("Operations", plan.days[0], "Day Type"), null);
+  assert.deepEqual(plan.seasonsOfTheYear(), []);
+  assert.deepEqual(plan.seasonTabs.map((contract) => contract.tab), ["Meals", SEASONS_TAB]);
+
+  // The same holds before the fort has filled a row in: the months stand in only for a tab with no
+  // columns at all.
+  const headersOnly = inventedTabs();
+  rowsOf(headersOnly, SEASONS_TAB).splice(0, Infinity, ["Topic", "Notes"]);
+  const waiting = planFortnight((await keepsOf(headersOnly)).champion, new Date(2026, 11, 24, 18, 30));
+  assert.match(waiting.undatedReason, /has no “Season” or “Season Start On The Sunday...” column/);
+  assert.deepEqual(waiting.seasonTabs.map((contract) => contract.tab), ["Meals"]);
+  const blank = inventedTabs();
+  rowsOf(blank, SEASONS_TAB).length = 0;
+  const months = planFortnight((await keepsOf(blank)).champion, new Date(2026, 11, 24, 18, 30));
+  assert.equal(months.undatedReason, null);
+  assert.equal(months.seasonsOfTheYear().length, 12);
+});
+
+test("a Knight's keep has the Champion's dates, today and seasons", async () => {
+  const { champion, knight } = await keepsOf(inventedTabsWithEmojis());
+  const now = new Date(2026, 11, 24, 18, 30);
+  const [champions, knights] = [planFortnight(champion, now), planFortnight(knight, now)];
+  assert.equal(knights.undatedReason, null);
+  assert.notEqual(knights.todayKey, null);
+  assert.equal(knights.todayKey, champions.todayKey);
+  const dayKeys = Array.from({ length: 14 }, (unused, index) => index + 1);
+  assert.equal(knights.dateOf(1) instanceof Date || typeof knights.dateOf(1) === "string", true);
+  assert.deepEqual(dayKeys.map(knights.dateOf), dayKeys.map(champions.dateOf));
+  assert.deepEqual(knights.seasonsOfTheYear().map((season) => season.name), champions.seasonsOfTheYear().map((season) => season.name));
+  assert.deepEqual(knights.headers[SEASONS_TAB], ["Season", "Season Start On The Sunday...", "Emoji"]);
+});
+
+test("a Knight's keep has no dates where the Champion's has none", async () => {
+  const now = new Date(2026, 11, 24, 18, 30);
+  for (const seasonRows of [[["Topic", "Notes"]], [["Topic", "Notes"], ["Rest", "Letters"]], [["Topic", "Emoji"], ["Rest", "❄️"]]]) {
+    const tabs = inventedTabs();
+    rowsOf(tabs, SEASONS_TAB).splice(0, Infinity, ...seasonRows);
+    const { champion, knight } = await keepsOf(tabs);
+    assert.notEqual(planFortnight(champion, now).undatedReason, null);
+    assert.equal(knight.stones.some((stone) => stone.meta.stone === "foe-kiss"), false, "a seasons tab that dates nothing does not travel");
+    assert.match(planFortnight(knight, now).undatedReason, /does not carry the fort’s seasons/);
+  }
+  // A fort that names no seasons at all is given the twelve months, and so are its knights.
+  const blank = inventedTabs();
+  rowsOf(blank, SEASONS_TAB).length = 0;
+  const { champion, knight } = await keepsOf(blank);
+  assert.equal(planFortnight(knight, now).todayKey, planFortnight(champion, now).todayKey);
+  assert.equal(planFortnight(knight, now).seasonsOfTheYear().length, 12);
+});
+
+test("a keep made before a Knight's keep carried the seasons has no dates and the page is told why", async () => {
   const { knight } = await keepsOf(inventedTabs());
-  const plan = planFortnight(knight, new Date(2026, 11, 24, 18, 30));
+  const older = { ...knight, stones: knight.stones.filter((stone) => stone.meta.stone !== "foe-kiss") };
+  const plan = planFortnight(older, new Date(2026, 11, 24, 18, 30));
   assert.match(plan.undatedReason, /does not carry the fort’s seasons/);
   assert.equal(plan.todayKey, null);
   assert.equal(plan.dateOf(5), null);
@@ -253,8 +353,8 @@ test("a tab whose name is starred is read like any other, and nothing of it reac
   assert.deepEqual(slab.starredTabs, ["Meals", "Work", "Tasks"]);
   const { champion, knight } = await keepsOf(tabs);
   assert.deepEqual(champion.stones.find((stone) => stone.meta.stone === "fort-knight").starredTabs, ["Tasks"]);
-  // A Knight's keep carries Work and Tasks, not Meals, and a tab's star travels only with the tab.
-  assert.deepEqual(knight.stones.flatMap((stone) => stone.starredTabs ?? []).sort(), ["Tasks", "Work"]);
+  // A tab's star travels with the tab, and a Knight's keep carries some of all three.
+  assert.deepEqual(knight.stones.flatMap((stone) => stone.starredTabs ?? []).sort(), ["Meals", "Tasks", "Work"]);
 
   const read = readKeep(JSON.parse(JSON.stringify(champion)));
   assert.equal(read.ok, true, read.reason);
@@ -285,7 +385,7 @@ test("a list of starred tabs that cannot be read refuses the keep, and a keep fr
   assert.equal(readKeep(damaged).ok, false);
   const older = JSON.parse(JSON.stringify(champion));
   older.meta.version = 3;
-  assert.match(readKeep(older).reason, /became an exclamation point/);
+  assert.match(readKeep(older).reason, /made before this site was last updated/);
 });
 
 test("blocks make one day only when each ends where the next starts, all the way round", () => {
@@ -333,19 +433,21 @@ test("the people's tab shows the keep's own person, and every fort knight by the
   const plan = planFortnight(champion, utc("2027-01-05"));
   const people = plan.tabs["Friends&Family"];
   assert.equal(plan.person, "Rowan Vale");
-  assert.equal(ownFortKnightRow(people, plan.person).Recipient, "Rowan Vale");
+  assert.equal(ownFortKnightRow(people, plan.person).Code, "Rowan Vale");
   assert.equal(ownFortKnightRow(people, "Nobody Here"), null);
   assert.equal(ownFortKnightRow(people, null), null);
   assert.equal(ownFortKnightRow(people, " "), null);
-  assert.equal(ownFortKnightRow(people, "rowan  vale").Recipient, "Rowan Vale");
-  assert.equal(ownFortKnightRow([{ Recipient: 101, Keep: "Champion" }], "101").Recipient, 101);
+  assert.equal(ownFortKnightRow(people, "rowan  vale").Code, "Rowan Vale");
+  assert.equal(ownFortKnightRow([{ Code: 101, Keep: "Champion" }], "101").Code, 101);
   assert.deepEqual([...FORT_KNIGHT_GROUP_TYPES].sort(), [...KEEP_TYPES].sort());
-  assert.deepEqual(fortKnightGroups([{ Recipient: "A", Keep: "champion" }, { Recipient: "B", Keep: "Squire" }]).map((group) => group.title), ["Champion fort knights", "No keep"]);
+  assert.deepEqual(fortKnightGroups([{ Code: "A", Keep: "champion" }, { Code: "B", Keep: "Squire" }]).map((group) => group.title), ["Champion fort knights", "No keep"]);
+  // Another person's row that carries only shared columns, the code among them, is not a row with no keep.
+  assert.deepEqual(fortKnightGroups([{ Code: "A", Keep: "Knight" }, { Code: "B", Notes: "Prefers wool" }]).map((group) => group.title), ["Fort knights", "Shared with every keep"]);
   champion.meta.person = "";
   assert.equal(planFortnight(champion, utc("2027-01-05")).person, null);
 
   const groups = fortKnightGroups(people);
-  assert.deepEqual(groups.map((group) => [group.title, group.rows.map((row) => row.Recipient)]), [
+  assert.deepEqual(groups.map((group) => [group.title, group.rows.map((row) => row.Code)]), [
     ["Champion fort knights", ["Rowan Vale"]],
     ["Guest fort knights", ["Cousin Reed"]],
     ["Royal fort knights", ["Grandma Fern"]],

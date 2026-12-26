@@ -384,6 +384,10 @@ main a.fortnight-cell.fortnight-cell-today[aria-current="page"] { border-color: 
 .fortnight-wheel-number { fill: var(--ink); font-size: 15px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
 .fortnight-season-list { flex: 1 1 14rem; margin: 0; padding-left: 1.6rem; }
 .fortnight-season-list li { padding: 0.2rem 0; overflow-wrap: anywhere; }
+/* With an emoji for every slice the emojis are the list's markers, as they are the wheel's. */
+.fortnight-wheel-emoji, .fortnight-season-emoji { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-weight: 400; }
+.fortnight-season-list-emoji { padding-left: 0; list-style: none; }
+.fortnight-season-emoji { display: inline-block; min-width: 1.5rem; margin-right: 0.15rem; text-align: center; }
 .fortnight-season-swatch { display: inline-block; width: 0.9rem; height: 0.9rem; margin-right: 0.4rem; border: 1px solid var(--ink); vertical-align: -0.1rem; }
 .fortnight-season-now { padding: 0 0.35rem; border: 1px solid var(--accent); border-radius: 4px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 .keeps-list { margin: 0 0 1rem; padding: 0; list-style: none; }

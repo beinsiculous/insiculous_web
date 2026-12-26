@@ -393,7 +393,7 @@ keep the site read before that, its day pages keyed `sun-a` to `sat-b`, its writ
 are gone from the code and preserved at the git tag `web-keep-parked`; a keep in that format still
 stored in a browser is never read, and `/profile/` offers to delete it.
 
-The face's menu is Slabs to keep, a Stones dropdown of the eight stones, and Achievements
+The face's menu is Slabs to keep, a Stones dropdown of the seven stones that have a page, and Achievements
 (`faceNav()` in `src/lib/faces.js`). Every entry has a page, and `scripts/postbuild-check.mjs`
 fails the build if that stops being true.
 

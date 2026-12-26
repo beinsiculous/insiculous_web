@@ -3,10 +3,11 @@
 // returns.
 import { localTodayIsoDate } from "../shared/clock.js";
 import { parseIsoDate } from "../shared/fortknight-rules.js";
-import { DEFAULT_START_WEEKDAY, SLAB_TABS, STONES } from "../slab/contract.js";
+import { DEFAULT_START_WEEKDAY, EMOJI_HEADER, SLAB_TABS, STONES } from "../slab/contract.js";
+import { emojiOfCell } from "./emoji.js";
 import { SEASONS_TAB, SEASON_HEADER, blockIndexAt, blockLengthMinutes, blocksMakeOneDay, fortnightAround, seasonSpans, seasonsOfTabs, timeframeMinutes, yearOfSpans } from "./fortnight-calendar.js";
 import { shownValue, writtenValue } from "./shown-value.js";
-import { starredOfKeep, starredTabsOfKeep, tabsOfKeep } from "./read-keep.js";
+import { cellOf, headersOfKeep, headersOfRows, starredOfKeep, starredTabsOfKeep, tabsOfKeep } from "./read-keep.js";
 
 /** The tabs whose rows are periods of time, and what each calls one: a `Work` row is a block of the
  *  day, and a row of a tab with a `Season` column belongs to that season. */
@@ -20,20 +21,21 @@ function sameName(first, second) {
 export function planFortnight(keep, now = new Date()) {
   const tabs = tabsOfKeep(keep);
   const starred = starredOfKeep(keep);
+  const headers = headersOfKeep(keep);
   const starredTabs = starredTabsOfKeep(keep);
   /** Whether the fort keeps the whole of a tab off the screen. The site still reads it. */
   const isOffScreen = (tab) => starredTabs.includes(tab);
   /** A cell as a screen may show it: null when its tab is starred, or its column is and the cell is not. */
-  const shown = (tab, row, header) => (isOffScreen(tab) ? null : shownValue(row[header], (starred[tab] ?? []).includes(header)) ?? null);
+  const shown = (tab, row, header) => (isOffScreen(tab) ? null : shownValue(cellOf(row, header), (starred[tab] ?? []).includes(header)) ?? null);
   /** A cell as the site reads it: what the fort wrote, without a starred column's closing star. */
-  const written = (tab, row, header) => writtenValue(row[header], (starred[tab] ?? []).includes(header)) ?? null;
+  const written = (tab, row, header) => writtenValue(cellOf(row, header), (starred[tab] ?? []).includes(header)) ?? null;
 
   const days = [...tabs.Operations].sort((first, second) => first["Day Key"] - second["Day Key"]);
   // The weekday the keep reader has already checked, not the cell of day 1: a keep is a file someone was
   // handed, and that cell may hold anything.
   const startWeekday = keep.stones.find((stone) => stone.meta.stone === "fix-knit")?.fortnight?.startWeekday ?? DEFAULT_START_WEEKDAY;
   const today = parseIsoDate(localTodayIsoDate(now));
-  const seasons = seasonsOfTabs(tabs, startWeekday, starred[SEASONS_TAB] ?? [], isOffScreen(SEASONS_TAB));
+  const seasons = seasonsOfTabs(tabs, startWeekday, starred[SEASONS_TAB] ?? [], isOffScreen(SEASONS_TAB), headers[SEASONS_TAB] ?? []);
   const spans = seasons.dated ? seasonSpans(seasons.seasons, today) : [];
   const fortnight = seasons.dated ? fortnightAround(spans, today) : null;
   const undatedReason = seasons.dated ? (fortnight === null ? "No season of the slab covers today, so the days have no dates." : null) : seasons.reason;
@@ -103,8 +105,11 @@ export function planFortnight(keep, now = new Date()) {
   }
 
   return {
-    tabs, starred, isOffScreen, shown, days, today, spans, fortnight, undatedReason, rowsOn, seasonPeriods, seasonsOfTheYear, seasonNameForThePage, blocksFromNow,
-    seasonTabs: SLAB_TABS.filter((contract) => contract.headers.includes(SEASON_HEADER) && tabs[contract.tab] !== undefined && !isOffScreen(contract.tab)),
+    tabs, starred, headers, isOffScreen, shown, days, today, spans, fortnight, undatedReason, rowsOn, seasonPeriods, seasonsOfTheYear, seasonNameForThePage, blocksFromNow,
+    /** The emoji a row's fort gave it, as a screen may show it, or null. */
+    emojiOf: (tab, row) => (row === undefined ? null : emojiOfCell(shown(tab, row, EMOJI_HEADER))),
+    /** The tabs this keep carries that are kept by season: the ones with a `Season` column of their own. */
+    seasonTabs: SLAB_TABS.filter((contract) => tabs[contract.tab] !== undefined && !isOffScreen(contract.tab) && headersOfRows(tabs[contract.tab], headers[contract.tab]).includes(SEASON_HEADER)),
     blockTab: SLAB_TABS.find((contract) => contract.tab === BLOCK_TAB),
     stoneOfTab: (tab) => STONES.find((stone) => stone.tabs.includes(tab)),
     /** Who the keep is for, as their `Friends&Family` row names them, or null. */
