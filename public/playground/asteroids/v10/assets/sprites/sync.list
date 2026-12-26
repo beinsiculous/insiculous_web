@@ -1,0 +1,32 @@
+# Meatieroids's art, copied from deion_assets by scripts/sync_sprites.py — the only way
+# art enters this game. Run it from this repo's root:
+#
+#     python3 deion_assets/scripts/sync_sprites.py .
+#
+# and `--check` to prove the copies still match the pinned commit below (the
+# working set's scripts/check-sprite-sync.sh runs that over every game).
+#
+# The startup cards and the engine's window icon, then the game's own: the three
+# meatieroids, six Frying Saucer outfits, two peppercorns, the star tile, and the title art.
+# The quarantined `ai_` prefix stays on the copies: a paid build's
+# check_no_ai_assets.sh gate must still find them until Jesse's cleanup pass.
+#
+# deion_assets 64ea781a60b037328b97adca8c463d8802ea2530
+ai/branding/be_insiculous/ai_be_insiculous_320x192.png
+ai/branding/insiculous_2d_cubert/ai_insiculous_2d_cubert_splash_320x192.png
+ai/branding/insiculous_2d_cubert/ai_insiculous_2d_cubert_icon_64x64.png
+ai/sidescroller/meatieroid_large/ai_meatieroid_large.png
+ai/sidescroller/meatieroid_medium/ai_meatieroid_medium.png
+ai/sidescroller/meatieroid_small/ai_meatieroid_small.png
+ai/topdown/ships/skillet/ai_skillet_64x64.png
+ai/topdown/ships/skillet_spot/ai_skillet_spot_64x64.png
+ai/topdown/ships/skillet_stripe/ai_skillet_stripe_64x64.png
+ai/topdown/ships/wok/ai_wok_64x64.png
+ai/topdown/ships/wok_spot/ai_wok_spot_64x64.png
+ai/topdown/ships/wok_stripe/ai_wok_stripe_64x64.png
+ai/topdown/props/black_pepper/ai_black_pepper_16x16.png
+ai/topdown/props/white_pepper/ai_white_pepper_16x16.png
+ai/topdown/tiles/meatieroids_space/ai_meatieroids_space_64x64.png
+ai/title_screens/meatieroids/ai_meatieroids_title_480x288.png
+ai/sidescroller/ships/maxwell_cake_saucer/ai_maxwell_cake_saucer_96x80.png
+ai/sidescroller/props/burnt_crumb/ai_burnt_crumb_16x16.png
