@@ -23,7 +23,7 @@ import {
 } from "./games-achievements.js";
 import { askProfileName } from "./profile-name-dialog.js";
 import { unusedProfileName } from "./shared/profile-names.js";
-import { createProfile, loadSettings, profileIds, saveSettings, takenProfileIds } from "./shared/user-settings.js";
+import { announceProfiles, createProfile, loadSettings, profileIds, saveSettings, takenProfileIds } from "./shared/user-settings.js";
 
 const SITE_ACHIEVEMENTS_KEY = "beinsiculous.achievements";
 const PROFILE_PROMPT_KEY = "beinsiculous.achievements.profile-prompt";
@@ -88,6 +88,36 @@ export function unlockAchievement(achievementId) {
     return true;
   } catch {
     return false; // storage refused
+  }
+}
+
+/**
+ * Add the unlocks of another site-achievement record to this browser's, as a profile file carries
+ * them. Nothing here is removed: an id in both keeps its earlier date. Returns how many were new.
+ * Never throws; a record that is not one, or storage the browser refuses, adds nothing.
+ */
+export function mergeSiteAchievements(record) {
+  try {
+    const incoming = unlocksFromSaveFile(record);
+    if (!incoming.length) return 0;
+    // A Map, so an id such as __proto__ is an entry like any other. A store that cannot be read is
+    // read as empty, as readSiteUnlocks reads it.
+    const dates = new Map(readSiteUnlocks().map(({ id, unlockedAt }) => [id, unlockedAt]));
+    let added = 0;
+    for (const { id, unlockedAt } of incoming) {
+      if (!dates.has(id)) {
+        dates.set(id, unlockedAt);
+        added += 1;
+      } else if (unlockedAt && (!dates.get(id) || unlockedAt < dates.get(id))) {
+        // A date supersedes no date, and of two dates the earlier wins.
+        dates.set(id, unlockedAt);
+      }
+    }
+    const unlocks = Object.fromEntries([...dates].map(([id, unlockedAt]) => [id, { unlocked_at: unlockedAt ? Math.floor(unlockedAt.getTime() / 1000) : null }]));
+    localStorage.setItem(SITE_ACHIEVEMENTS_KEY, JSON.stringify({ unlocks }));
+    return added;
+  } catch {
+    return 0;
   }
 }
 
@@ -160,6 +190,7 @@ export async function maybePromptForProfile(options = {}) {
         const settings = loadSettings(); // re-read here: the dialog may have been open a while
         createProfile(settings, typedName);
         saveSettings(settings);
+        announceProfiles(); // no reload follows, and the header's dropdown must list the new profile
         setPromptFlag("created");
         return settings.activeWeightsId;
       },
@@ -194,6 +225,10 @@ export function gameAchievementProgress(catalog) {
  * `{ rendered, unlockedCount, totalCount }` so the caller can show its own empty-state copy or
  * status line.
  *
+ * `includeDescriptions` (default false) has an unlocked row say what it was earned for wherever
+ * that is known: a site achievement's description from the registry, a game's from its catalog.
+ * The profile's board asks for it, being the one place a site achievement is explained.
+ *
  * `includeLocked` (default false — a board of what was earned) turns on the spine:
  * - For site types, every ACHIEVEMENTS entry renders, unlocked or not, with its description —
  *   unlocked first (dated oldest first, undated last, the store's order), then the locked entries,
@@ -215,13 +250,14 @@ export function gameAchievementProgress(catalog) {
  * for `h2` to avoid skipping a level; under an `h2` section header — `/profile/`, `/games/` and a
  * game's play page — the default `h3` is right.
  *
- * @param {{ types?: string[], includeLocked?: boolean, gameCatalogs?: import("./games-catalog.js").GameCatalog[], gameSlugs?: string[], headingLevel?: number }} [options]
+ * @param {{ types?: string[], includeLocked?: boolean, includeDescriptions?: boolean, gameCatalogs?: import("./games-catalog.js").GameCatalog[], gameSlugs?: string[], headingLevel?: number }} [options]
  */
 export function renderAchievementsBoard(
   container,
   {
     types = [...ACHIEVEMENT_TYPES],
     includeLocked = false,
+    includeDescriptions = false,
     // The cast is for the type checker reading this untyped module from a page: a bare `[]`
     // default is inferred as never[], and every page would then be refused its catalogs.
     gameCatalogs = /** @type {import("./games-catalog.js").GameCatalog[]} */ ([]),
@@ -304,6 +340,7 @@ export function renderAchievementsBoard(
               const catalogEntry = catalogEntriesById.get(unlock.id);
               return {
                 title: catalogEntry ? catalogEntry.name : achievementTitleFromId(unlock.id),
+                description: includeDescriptions && catalogEntry ? catalogEntry.description : "",
                 unlockedAt: unlock.unlockedAt,
               };
             }),
@@ -360,7 +397,7 @@ export function renderAchievementsBoard(
       } else {
         renderGroup(
           heading,
-          unlocked.map((unlock) => ({ title: unlock.title, unlockedAt: unlock.unlockedAt })),
+          unlocked.map((unlock) => ({ title: unlock.title, description: includeDescriptions ? unlock.description : "", unlockedAt: unlock.unlockedAt })),
           null,
           false
         );

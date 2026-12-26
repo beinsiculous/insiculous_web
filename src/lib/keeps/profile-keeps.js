@@ -11,13 +11,10 @@
 import { unlockAchievement } from "../achievements.js";
 import { KEEP_VERSION } from "./make-keep.js";
 import {
-  PROFILES_CHANGED_EVENT, activeWeights, deleteProfile, loadSettings, newProfileId, profileIds, renameProfile, saveSettings, setActiveWeights,
+  announceProfiles, activeWeights, deleteProfile, loadSettings, newProfileId, profileIds, renameProfile, saveSettings, setActiveWeights,
 } from "../shared/user-settings.js";
 import { announceKeepChange, keepKey, keepProfileIds, readStoredKeep, storedKeepText } from "./keep-store.js";
-
-function announceProfiles() {
-  if (typeof document !== "undefined") document.dispatchEvent(new Event(PROFILES_CHANGED_EVENT));
-}
+import { forgetSlab, setSlabText, slabProfileIds, slabText, storedSlabText } from "./slab-store.js";
 
 /** Thrown when the active profile is no longer the one the person was shown and agreed to. */
 export class ProfileChanged extends Error {}
@@ -36,6 +33,7 @@ function restoreKeepText(profileId, earlierText) {
 /** The active profile's keep, as readStoredKeep reports it, with the profile's id. What every page that
  *  draws a keep boots from. */
 export function readActiveKeep() {
+  moveTheFormerBumpNote();
   const profileId = loadSettings().activeWeightsId;
   const stored = readStoredKeep(profileId);
   if (stored.bumped) awardTheBumpOnce();
@@ -44,11 +42,25 @@ export function readActiveKeep() {
 
 /** Where this browser notes the version of the site whose bump it has already been given the
  *  achievement for. */
-const BUMP_AWARDED_KEY = "beinsiculous.fort-knight-keep.bump-awarded";
+const BUMP_AWARDED_KEY = "beinsiculous.fort-knight-bump-awarded";
+/** Where the note was first kept. It began like a keep's key, so the profile page listed it as a keep
+ *  saved under the name bump-awarded; it is read once more here and removed. */
+const FORMER_BUMP_AWARDED_KEY = "beinsiculous.fort-knight-keep.bump-awarded";
 
 /** An update to the site left a keep behind: give the achievement, once for each update. A bumped keep
  *  stays saved and every page reads it, so without the note a visitor who deleted their achievements
  *  would be handed this one back on the next page. */
+function moveTheFormerBumpNote() {
+  try {
+    const formerNote = localStorage.getItem(FORMER_BUMP_AWARDED_KEY);
+    if (formerNote === null) return;
+    localStorage.setItem(BUMP_AWARDED_KEY, formerNote);
+    localStorage.removeItem(FORMER_BUMP_AWARDED_KEY);
+  } catch {
+    // Storage the browser refuses holds no note to move.
+  }
+}
+
 function awardTheBumpOnce() {
   try {
     if (localStorage.getItem(BUMP_AWARDED_KEY) === String(KEEP_VERSION)) return;
@@ -95,7 +107,32 @@ export function saveKeepToActiveProfile(keep, expectedProfileId) {
   return profileId;
 }
 
-/** Rename a profile and move its keep with it. Returns the new id. The keep is written under the new
+/** Save a slab onto the active profile, replacing the one it held, and return that profile's id. A
+ *  profile that is active but not saved yet is saved first, as for a keep. Throws when the browser
+ *  refuses storage, having changed nothing. */
+export function saveSlabToActiveProfile(name, bytes) {
+  const settings = loadSettings();
+  const profileId = settings.activeWeightsId;
+  const earlierText = storedSlabText(profileId);
+  setSlabText(profileId, slabText(name, bytes));
+  if (!activeWeights(settings)) {
+    try {
+      setActiveWeights(settings, { id: profileId, questionnaire: { answers: {} } });
+      saveSettings(settings);
+    } catch (error) {
+      try {
+        setSlabText(profileId, earlierText);
+      } catch {
+        // The browser refused the write that would have restored it.
+      }
+      throw error;
+    }
+    announceProfiles();
+  }
+  return profileId;
+}
+
+/** Rename a profile and move its keep and its slab with it. Returns the new id. The keep is written under the new
  *  name before the settings are saved and removed from the old name only after, so a refusal part-way
  *  leaves the profile and its keep where they were.
  *
@@ -111,13 +148,18 @@ export function renameProfileWithKeep(fromId, typedName) {
   const newId = newProfileId(settings, typedName);
   renameProfile(settings, fromId, typedName);
   const keepText = storedKeepText(fromId);
+  const itsSlabText = storedSlabText(fromId);
   if (keepText !== null) localStorage.setItem(keepKey(newId), keepText);
   try {
+    // The slab moves as the keep does: written under the new name first, removed from the old last.
+    if (itsSlabText !== null) setSlabText(newId, itsSlabText);
     saveSettings(settings);
   } catch (error) {
     if (keepText !== null) restoreKeepText(newId, null);
+    if (itsSlabText !== null) forgetSlab(newId);
     throw error;
   }
+  if (itsSlabText !== null) forgetSlab(fromId);
   if (keepText !== null) {
     restoreKeepText(fromId, null);
     announceKeepChange();
@@ -125,7 +167,7 @@ export function renameProfileWithKeep(fromId, typedName) {
   return newId;
 }
 
-/** Delete a profile and its keep. The settings are saved first: if that is refused the keep is untouched,
+/** Delete a profile, its keep and its slab. The settings are saved first: if that is refused the keep is untouched,
  *  and once it succeeds the keep is removed, so deleting a profile never leaves its keep behind. */
 export function deleteProfileWithKeep(profileId) {
   const settings = loadSettings();
@@ -133,6 +175,7 @@ export function deleteProfileWithKeep(profileId) {
   saveSettings(settings);
   const hadKeep = storedKeepText(profileId) !== null;
   restoreKeepText(profileId, null);
+  forgetSlab(profileId);
   if (hadKeep) announceKeepChange();
 }
 
@@ -141,4 +184,10 @@ export function deleteProfileWithKeep(profileId) {
 export function keepsWithoutAProfile() {
   const saved = new Set(profileIds(loadSettings()));
   return keepProfileIds().filter((profileId) => !saved.has(profileId));
+}
+
+/** The same for slabs: profile ids that have a slab stored and no saved profile. */
+export function slabsWithoutAProfile() {
+  const saved = new Set(profileIds(loadSettings()));
+  return slabProfileIds().filter((profileId) => !saved.has(profileId));
 }

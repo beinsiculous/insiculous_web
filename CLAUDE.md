@@ -56,7 +56,7 @@ visitor sees.
 This repository is **public** and holds nobody's schedule. The archived `FortKnight.xlsx` and the
 owner's own import document live outside it, in `source/` (gitignored). A person's schedule reaches
 this site one way only: as a slab or a keep file the visitor chooses in their own browser. It is
-read there, a keep made from it is kept in `localStorage`, and nothing is uploaded. Never through
+read there, the slab and a keep made from it are kept in `localStorage`, and nothing is uploaded. Never through
 `data/`.
 
 ## Commands (stdlib Python 3 and Node 24 — `npm ci` is the only install)
@@ -95,7 +95,7 @@ migration and editor-window gates → `wrangler deploy` → a request to the liv
 ## Invariants (validate.py enforces most of these)
 - Exactly 14 day keys in canonical order in `data/`: `sun-a, mon-b, tue-a, wed-b, thu-a, fri-b, sat-a, sun-b, mon-a, tue-b, wed-a, thu-b, fri-a, sat-b`. This is the `data/` vocabulary only. The face does not use these keys: a slab numbers its days 1 to 14 in a `Day Key` column, and the face shows Day 1 to Day 14.
 - The neutral five-block day: `too-early, early, midday, late, too-late`; only early/midday/late carry a focus and activities. Questionnaire profiles carry their own 2–5 blocks (`weights.*.json` → `blocks`; rule in `docs/questionnaire.md`; a one-focus-block day's block is keyed `flexible` and shown without a header).
-- The site has one face (`docs/app.md`): FortKnight (`/fortknight/`), plus the shared `/profile/` (the studio's skin and chrome, not a face's) and a landing at `/`. The face's menu is `faceNav()` in `src/lib/faces.js`: **Slabs to keep** (`/fortknight/keep/`), a **Stones** dropdown of the seven stones that have a page, and **Achievements**. The Overview has no entry, and neither has the Fort Knight stone it draws: the brand at the left of the bar is its link. Every entry has a page, and `scripts/postbuild-check.mjs` check 7 fails the build if one does not.
+- The site has one face (`docs/app.md`): FortKnight (`/fortknight/`), plus the shared `/profile/` (the studio's skin and chrome, not a face's) and a landing at `/`. The face's menu is `faceNav()` in `src/lib/faces.js`: **Slabs to keep** (`/fortknight/keep/`), a **Stones** dropdown of the eight stones, and **Achievements**. **Fort Knight** leads the dropdown and opens the Overview, which draws that stone; the brand at the left of the bar is the Overview's other link. Every entry has a page, and `scripts/postbuild-check.mjs` check 7 fails the build if one does not.
 - Eight stones. Seven have a page each through `src/pages/fortknight/[stone].astro`: `fixknit`, `forkknife`, `freshkeep`, `folkknowledge`, `foekiss`, `funknee`, `fretknot` (a stone's key without its hyphen, `stonePath()`). The eighth, Fort Knight, is the agenda itself and is drawn on the Overview (`OVERVIEW_STONE` in `src/lib/faces.js`): its page moved there on 2026-12-25, `stonePath()` sends every link to it to the Overview, and `/fortknight/fortknight/` is a redirect stub. `src/lib/keeps/stone-sections.js` draws a stone's tabs for both. A stone's page draws each tab as it stands today (`src/lib/keeps/stone-today.js`): today's rows of a tab kept by day, the season's row of a tab kept by season, the row of the `Work` block the clock is in, each with a button for the rest, a wheel where the tab is kept by a stretch of time, and links between tabs kept by the same seasons. `Friends&Family` shows the row of the person the keep is for, with a button for all the fort's knights by the keep each receives. Any other tab with no time in it is a table of all its rows, and a tab whose name the fort marked with an exclamation point (`Meals!`, `OFF_SCREEN_MARK`; the code says *starred*, from when the mark was an asterisk) shows nothing but a sentence saying so. Fix Knitt was respelled Fix Knit on 2026-12-24, and `/fortknight/fixknitt/` is a redirect stub.
 - The face writes only into the visitor's own browser. `/fortknight/keep/` (titled Slabs to keep) takes a slab or a keep file through one input, lists the keeps a slab names, and saves one onto the active profile or downloads it. The Overview keeps its prose while no keep is saved and draws the fortnight in its place once one is: two weeks of day tiles round the card of today, which names the season and the `Work` block the clock is in with links to their stone pages, the Fort Knight stone's tabs as they stand today (today's tasks under their subjects and its events, each with a button for all fourteen days, and `Shopping` whole), and the wheel of the year's seasons. `/fortknight/days/1/` to `/fortknight/days/14/` draw the same with that day in the card; `src/lib/keeps/fortnight-view.js` draws both, from what `fortnight-plan.js` works out. A day's date comes from the fort's seasons (`src/lib/keeps/fortnight-calendar.js`): a season starts where its `Season Start On The Sunday...` cell says in words and restarts the fortnight on day 1. Words the reader does not know are never guessed at, and a keep with no seasons tab (a Knight's made before 2026-12-25) has none, so in both cases the days are Day 1 to Day 14 with no dates and the page says why. A page with nothing to show says which of the cases it is: no keep saved, a keep that does not carry this stone, or an empty tab. A profile is created from the buttons on `/` and `/fortknight/`.
 - `/fortknight/{build,questionnaire,assistant,ask}/` hard-404 by ruling. Removals get no redirect stub, which is scoped to moves: `myfort`, `settings`, `allocations`, `fortnight`, `fortknight` and `fixknitt` keep theirs, because their targets are alive.
@@ -126,7 +126,23 @@ file list, the classifier and the two prompts lived in `src/lib/shared/workspace
 which carries a status banner saying the same thing. **`/profile/` has no workspace downloads and no
 page promises any** — it holds the profile actions, the stored keep and the achievements board.
 Named profiles per device still live at `settings.weightsProfiles` with one `activeWeightsId`,
-switched from the nav dropdown; that part is live and is `src/lib/shared/user-settings.js`.
+switched from the nav dropdown, whose last option, **New profile…**, asks for a name and creates one
+(`createProfile` saves it, so the dropdown lists it); that part is live and is
+`src/lib/shared/user-settings.js`. **Download profile** on `/profile/` saves one file with the
+profile, its keep and the achievements and high scores this browser recorded
+(`src/lib/profile-download.js`, `meta.format: "beinsiculous-profile"`), with its slab, and **Import
+profile** reads that file back (`src/lib/profile-import.js`): the profile becomes what the file says and
+is made active, the site's achievements are added to, and the games' saves go through
+`restoreGameProgress`.
+
+**A slab is saved on the profile** (M, 2026-12-26). A slab that reads on `/fortknight/keep/` is stored
+as the file it was under `beinsiculous.fort-knight-slab.<profileId>` (`src/lib/keeps/slab-store.js`),
+replacing the one before it; `profile-keeps.js` moves it on rename and deletes it with the profile. With
+no profile saved, choosing a slab or a keep first opens the profile namer. The Keep panel of `/profile/`
+lists the slab (Delete, Download), the profile's keep (Remove from profile, Download) and each other
+keep the slab makes (Set as profile’s keep, Download), made again from the stored bytes by
+`src/lib/keeps/keeps-of-slab.js`, which the Slabs to keep page uses too. The Achievements panel holds
+the board and each game's progress and high scores together.
 
 ## The site (Astro 7, Node 24)
 Static build, deployed to Cloudflare as a static-assets Worker. No UI framework; the face pages are
@@ -183,7 +199,8 @@ off it by tracked `hooks/pre-push`, installed by the working set's `scripts/setu
 
 The face's routes: the Overview (`/fortknight/`), Slabs to keep (`/fortknight/keep/`), the
 fourteen day pages (`/fortknight/days/1/` to `/fortknight/days/14/`), the seven stone pages and
-`/fortknight/achievements/`; beside them `/profile/` and the studio pages. Fork Knife's
+`/fortknight/achievements/`; beside them `/profile/` and the studio pages. The landing page shows the
+six games under its “The games” heading as a row of capsule-art tiles, each a link to its play page. Fork Knife's
 `/forkknife/*` routes are removed.
 
 **The slab** is the fort's one spreadsheet: ten tabs, one per category. Only the columns the site
@@ -238,7 +255,7 @@ date evaluator over a keep.
 
 **A slab, a stone or a keep is somebody's real schedule, so none is ever committed here.**
 `scripts/fk_core/no_schedules.py` enforces that: it refuses any JSON whose `meta.format` is
-`"keep"`, `"myfort"`, `"stone"` or `"fort-knight-keep"`, or which carries `meta`, `calendar`,
+`"keep"`, `"myfort"`, `"stone"`, `"fort-knight-keep"` or `"beinsiculous-profile"`, or which carries `meta`, `calendar`,
 `days` and `tasks` together, and it reports files it cannot read instead of skipping them.
 `validate.py` runs it, and `npm run verify` runs `validate.py`. **It exempts no file.** The gates
 that need a keep (`scripts/lib/a11y-scenarios.mjs`) make one at run time from the invented slab,
@@ -273,16 +290,15 @@ same reason a keep has a key of its own, `src/lib/keeps/keep-store.js`). Initial
 saved keep was made before the site's last change to the format: `read-keep.js` reads only today's
 version, by M's ruling that an update bumps old keeps out, and `readActiveKeep()` unlocks it.
 
-The every-achievement board is the Achievements panel of `/profile/` (`#achievements`). It was
+The board of all three types is the Achievements panel of `/profile/` (`#achievements`). It was
 its own studio page with a nav entry, `/achievements/`, until 2026-11-13; that route is now a
 redirect stub, because the board moved rather than went. Every game’s full list comes from its
 bundle’s `achievements.json`, the engine’s own registry
 exported by the game’s native binary (`--achievements-manifest`, written by the engine repo’s
 `scripts/build_wasm.sh`) and read
-at build time; a playable game without a manifest fails the build. The profile board lists all three
-types locked **and** unlocked with descriptions, unlocked sorting above locked within each group and
-each game group displaying its full manifest (hidden entries masked until unlocked); it runs the
-page’s length, with no scroll box. A game’s play page (`/games/<slug>/`) carries that one game’s
+at build time; a playable game without a manifest fails the build. The profile board lists only what
+was unlocked, of all three types (M, 2026-12-25): each row carries its description (`includeDescriptions`), a group with nothing unlocked is not drawn, and a
+locked achievement is seen only on its game’s play page. It runs the page’s length, with no scroll box, and one button under it deletes every achievement, the games’ and the site’s. A game’s play page (`/games/<slug>/`) carries that one game’s
 full list beside the embed, together with default controls, win conditions and best-per-mode scores;
 it redraws achievements and scores immediately from the engine’s `insiculous-save` event (polling is
 only the fallback for older bundles). `/profile/` also has a compact per-game progress rollup and a

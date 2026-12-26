@@ -91,8 +91,9 @@ export function renderTabTable(rows, { labelledBy, headers: listed = [], omit = 
   return table;
 }
 
-/** Whose keep this is, in words: "Rowan Vale’s Champion’s keep", or "the Champion’s keep" with no name. */
+/** Whose keep this is, in words: "RV’s keep", or "the Champion’s keep" with no name. The type of a named
+ *  person's keep is not said: the fort's slab has it, beside their code. */
 export function describeKeep(keep) {
   const { type, person } = keep.meta;
-  return person ? `${person}’s ${type}’s keep` : `the ${type}’s keep`;
+  return person ? `${person}’s keep` : `the ${type}’s keep`;
 }

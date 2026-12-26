@@ -45,9 +45,18 @@ const MODES = {
   tong: {
     players: 4,
     titleRow: 2,
+    /** The screen between the title and the lobby has a row for each: free-for-all, then teams. */
+    formats: ["free-for-all", "teams"],
     /** The part of the frame that holds the court and the badges behind its tongs. */
     court: { left: 92, right: 708, top: 0, bottom: 600 },
     steers: [UP, DOWN, RIGHT, LEFT],
+    /** Round the court, each a side behind the last, gripping and letting go. */
+    play: async ({ guests, shots }) => {
+      const circle = [LEFT, UP, RIGHT, DOWN];
+      for (const [index, guest] of guests.entries()) {
+        guest.steer(circle[(Math.floor(shots / 3) + index) % circle.length], shots % 3 === 0 ? 0 : REMOTE_ACTION.ACTION_1);
+      }
+    },
   },
   bratdog: {
     players: 8,
@@ -158,15 +167,16 @@ async function joinGuest(origin, roomCode) {
 
 const paletteColors = DEFAULT_SEAT_PALETTE.map(({ colorHex }) => [1, 3, 5].map((start) => parseInt(colorHex.slice(start, start + 2), 16)));
 
-async function checkMode(browser, origin, slug) {
+async function checkMode(browser, origin, slug, formatRow = null) {
   const mode = MODES[slug];
+  const shotName = formatRow === null ? slug : `${slug}-${mode.formats[formatRow]}`;
   const errors = [];
   const host = await openHost(browser, origin, slug, errors);
   const guests = [];
   const shoot = async (name) => {
     if (!process.env.PARTY_MODES_SHOTS) return;
     const picture = await within(WAIT_MILLISECONDS, `${slug}'s next picture`, host.page.evaluate(() => window.nextGameFramePicture()));
-    writeFileSync(join(process.env.PARTY_MODES_SHOTS, `${slug}-${name}.png`), Buffer.from(picture.split(",")[1], "base64"));
+    writeFileSync(join(process.env.PARTY_MODES_SHOTS, `${shotName}-${name}.png`), Buffer.from(picture.split(",")[1], "base64"));
   };
   const badges = (court) => within(WAIT_MILLISECONDS, `${slug}'s next frame`, host.page.evaluate(
     ([colors, area]) => window.seatBadges(colors, area), [paletteColors.slice(0, mode.players), court]));
@@ -178,6 +188,11 @@ async function checkMode(browser, origin, slug) {
     for (let card = 0; card < 4; card += 1) { await host.tap("Escape"); await delay(250); }
     for (let row = 0; row < mode.titleRow; row += 1) await host.tap("ArrowDown");
     await host.tap("Enter");
+    if (formatRow !== null) {
+      for (let row = 0; row < formatRow; row += 1) await host.tap("ArrowDown");
+      await shoot("format");
+      await host.tap("Enter");
+    }
     // One by one, so seat and guest go in step.
     for (let seat = 1; seat < mode.players; seat += 1) guests.push(await joinGuest(origin, host.roomCode));
     await host.page.locator("#party-room-seats-heading", { hasText: `(${mode.players} of ${mode.players})` }).waitFor({ timeout: WAIT_MILLISECONDS });
@@ -194,7 +209,7 @@ async function checkMode(browser, origin, slug) {
     await host.tap("Escape");
     await shoot("pause");
     await host.tap("Escape");
-    console.log(`party-modes-check: OK ${slug}: ${mode.players} seats each move their own player`);
+    console.log(`party-modes-check: OK ${shotName}: ${mode.players} seats each move their own player`);
 
     const started = Date.now();
     const told = () => guests.map((guest) => guest.labels.at(-1) ?? "");
@@ -207,7 +222,7 @@ async function checkMode(browser, origin, slug) {
     await delay(1500);
     await shoot("result");
     const haptics = guests.map((guest) => [...new Set(guest.haptics)].join("+") || "none");
-    console.log(`party-modes-check: OK ${slug}: ended after ${Math.round((Date.now() - started) / 1000)} s: ${told().join(" | ")} (buzzes: ${haptics.join(", ")})`);
+    console.log(`party-modes-check: OK ${shotName}: ended after ${Math.round((Date.now() - started) / 1000)} s: ${told().join(" | ")} (buzzes: ${haptics.join(", ")})`);
     assert.deepEqual(errors, [], `${slug}: no page or console errors`);
   } catch (error) {
     await shoot("failed").catch(() => {});
@@ -297,7 +312,10 @@ for (const signal of ["SIGINT", "SIGTERM"]) {
 let browser = null;
 try {
   browser = await launchWebGpuChromium();
-  for (const slug of chosen) await checkMode(browser, server.origin, slug);
+  for (const slug of chosen) {
+    const formats = MODES[slug].formats;
+    for (const row of formats ? formats.keys() : [null]) await checkMode(browser, server.origin, slug, row);
+  }
 } finally {
   await browser?.close();
   await server.stop();

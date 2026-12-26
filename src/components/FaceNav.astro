@@ -1,6 +1,6 @@
 ---
-// The face nav: the slabs-to-keep page, the seven stones with a page behind one Stones dropdown, and Achievements.
-// The Overview has no entry: the brand beside this nav is its link (faces.js says why).
+// The face nav: the slabs-to-keep page, the eight stones behind one Stones dropdown, and Achievements.
+// Fort Knight leads the stones and opens the Overview, which draws that stone (faces.js says why).
 import { faceNav, facePath } from "../lib/faces.js";
 
 interface Props {
@@ -17,10 +17,13 @@ interface NavItem {
 const { face } = Astro.props;
 const pathname = Astro.url.pathname;
 
-// A prefix match is enough: no entry’s path is a prefix of another's, and the Overview — the one page
-// whose path prefixes every other — has no entry.
+// A prefix match is enough for every entry but the Overview's: no other entry’s path is a prefix of
+// another's. The Overview's path prefixes every page of the face, so its entry is current only on the
+// Overview itself and on the day pages, which draw the same fortnight.
 function isActive(item: NavItem | undefined): boolean {
-  return item !== undefined && pathname.startsWith(item.href);
+  if (item === undefined) return false;
+  if (item.path === "") return pathname === item.href || pathname.startsWith(`${item.href}days/`);
+  return pathname.startsWith(item.href);
 }
 
 const navItems: NavItem[] = faceNav().map((item) => ({ ...item, href: facePath(face, item.path) }));

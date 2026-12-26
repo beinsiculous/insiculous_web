@@ -41,12 +41,11 @@ import {
 const DIST = resolve(import.meta.dirname, "..", "dist");
 
 const SENTINELS = {
-  // The profile board is the full one: the seed's nine Tong unlocks (six of them ids its manifest
-  // does not know) over the manifest's twelve make eighteen rows.
+  // The profile board lists what was unlocked and nothing else.
   "/profile/": [
-    "Tong — 9 of 18 unlocked",
-    "Be Insiculous — 11 of 11 unlocked",
-    "FortKnight — 1 of 2 unlocked",
+    "Tong — 9 unlocked",
+    "Be Insiculous — 11 unlocked",
+    "FortKnight — 1 unlocked",
     "text:Classic — 1,400",
   ],
   "/games/food-pyramid/": [

@@ -3,6 +3,7 @@
 // weights.questionnaire.answers), one of them active, plus device-only extras. Nothing secret lives here.
 import { DAY_KEY_ORDER } from "./fortknight-rules.js";
 import { keepProfileIds } from "../keeps/keep-store.js";
+import { slabProfileIds } from "../keeps/slab-store.js";
 import { randomProfileName } from "./profile-names.js";
 
 const STORAGE_KEY = "fortknight.user-settings";
@@ -198,6 +199,11 @@ export function saveSettings(settings) {
  *  profile switcher can redraw. Pages that reload after saving have no need of it. */
 export const PROFILES_CHANGED_EVENT = "beinsiculous:profiles-changed";
 
+/** Tell the page a profile was saved without a reload. */
+export function announceProfiles() {
+  if (typeof document !== "undefined") document.dispatchEvent(new Event(PROFILES_CHANGED_EVENT));
+}
+
 // ----- profiles (pure operations on a settings object; callers save) -----
 
 /** Saved profile ids in stored order; the active one is `settings.activeWeightsId` (which may not be saved yet). */
@@ -221,13 +227,14 @@ export function newProfileId(settings, typedName) {
   // A keep can be left stored under a name no profile has. A profile created, copied or renamed into
   // that name would show that keep as its own, so the name is not free until the keep is deleted.
   if (keepProfileIds().includes(id)) throw new Error(`A keep is already saved on this device under the name ${id}. Choose another name, or delete that keep on the Profile page.`);
+  if (slabProfileIds().includes(id)) throw new Error(`A slab is already saved on this device under the name ${id}. Choose another name, or delete that slab on the Profile page.`);
   return id;
 }
 
 /** Every id newProfileId would refuse: the saved profiles, the active one even when it is not saved
  *  yet, and any name a keep is stored under. What a generated name must avoid. */
 export function takenProfileIds(settings) {
-  return [...new Set([...profileIds(settings), settings.activeWeightsId, ...keepProfileIds()])];
+  return [...new Set([...profileIds(settings), settings.activeWeightsId, ...keepProfileIds(), ...slabProfileIds()])];
 }
 
 /** Make `id` the active profile (it need not be saved yet — an unsaved profile shows typical defaults). */
@@ -236,9 +243,10 @@ export function switchProfile(settings, id) {
   return settings;
 }
 
-/** A new, empty profile: active at once, saved once the person saves the questionnaire. */
+/** A new, empty profile, saved and active at once. Saved, because only a saved profile is listed in
+ *  the dropdown: one left unsaved would be lost the moment the person switched away from it. */
 export function createProfile(settings, typedName) {
-  return switchProfile(settings, newProfileId(settings, typedName));
+  return setActiveWeights(settings, { id: newProfileId(settings, typedName), questionnaire: { answers: {} } });
 }
 
 /** Copy the saved profile `fromId` under a new name and make the copy active. */

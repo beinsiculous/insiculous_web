@@ -50,11 +50,11 @@ try {
     }
   };
 
-  await page.route("**/playground/v10/game.js", (route) => route.abort());
+  await page.route("**/playground/v11/game.js", (route) => route.abort());
   await page.goto(`${origin}/playground/`);
   await page.waitForFunction(() => document.getElementById("compatibility-panel")?.hidden === false);
   assert.equal(await page.locator(".editor-status-controls").isHidden(), true, "compatibility failure hides the status controls");
-  await page.unroute("**/playground/v10/game.js");
+  await page.unroute("**/playground/v11/game.js");
   await page.locator("#compatibility-retry").click();
   await waitForCheck("Playground did not become ready after retry", () => window.__playgroundReady === true);
   assert.equal(await page.locator(".editor-status-controls").isVisible(), true, "a successful retry restores the status controls");

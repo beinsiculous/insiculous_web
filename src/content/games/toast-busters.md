@@ -10,7 +10,7 @@ winConditions:
   - 'Bust the last Toasted to win. You lose if they reach your head height or every jar runs out of lives.'
 status: 'playable'
 wasm: '/games/toast-busters/v17/game.js'
-editor: '/playground/invaders/v10/game.js'
+editor: '/playground/invaders/v11/game.js'
 controller:
   maxPlayers: 2
   hostPlaysLocally: true
@@ -18,9 +18,6 @@ controller:
   actions:
     - action: 'action-1'
       label: 'Fire'
-editorScreenshot:
-  src: '/images/toast-busters-2026-10.png'
-  alt: 'Deion and Cubert defend four butter bunkers against rows of haunted bread.'
 screenshots:
   - src: '/images/toast-busters-play.png'
     alt: 'Concord in a gingham lid and Berry in a gold lid cross paths as the haunted toast bursts into crumbs.'

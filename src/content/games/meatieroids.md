@@ -10,7 +10,7 @@ winConditions:
   - 'Survive as many waves as you can. The last pan lost ends the run.'
 status: 'playable'
 wasm: '/games/meatieroids/v16/game.js'
-editor: '/playground/asteroids/v9/game.js'
+editor: '/playground/asteroids/v10/game.js'
 controller:
   maxPlayers: 2
   hostPlaysLocally: true
@@ -20,9 +20,6 @@ controller:
       label: 'Thrust'
     - action: 'action-1'
       label: 'Fire'
-editorScreenshot:
-  src: '/images/meatieroids-2026-10.png'
-  alt: 'Two ships cross a belt of flexing meatballs while one meatball bursts into sparks.'
 screenshots:
   - src: '/images/meatieroids-play.png'
     alt: 'Two Frying Saucers fly between meatballs. A striped mitt trails the skillet and a spotted mitt trails the wok.'

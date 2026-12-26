@@ -13,9 +13,8 @@
 // A day's date comes from the fort's seasons (src/lib/keeps/fortnight-calendar.js). When they cannot be
 // dated the days are Day 1 to Day 14, the card shows day 1, and the page says why.
 //
-// Creating a profile lives here and on the studio home page. It writes a real, saved profile rather
-// than only making one active, which is why the nav offers no "New profile…"
-// (src/components/ProfileSwitcher.astro).
+// A profile is created here, on the studio home page and from "New profile…" in the nav's dropdown
+// (src/components/ProfileSwitcher.astro). Each writes a real, saved profile.
 import FaceLayout from "../../layouts/FaceLayout.astro";
 import { facePath } from "../../lib/faces.js";
 
@@ -135,11 +134,8 @@ const keepPage = facePath("fortknight", "keep/");
   import { PROFILE_PATH } from "../../lib/faces.js";
   import { withBase } from "../../lib/paths.js";
 
-  // Creating a profile lives here for good. It writes a real, saved profile rather than only making one
-  // active: `createProfile` sets the active id and leaves the saving to its caller, and the creation chain
-  // that used to do that is gone — which is the whole reason the nav's "New profile…" is not offered
-  // (src/components/ProfileSwitcher.astro). The name is rolled for you; you can change it on the Profile
-  // page, which is where this lands.
+  // This button writes a real, saved profile without asking for a name: the name is rolled for you,
+  // and you can change it on the Profile page, which is where this lands.
   //
   // The button starts hidden and is only revealed here: it is the one control on the page that does
   // nothing without JavaScript, and a dead button is worse than no button.
