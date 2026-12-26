@@ -198,6 +198,11 @@ export function saveSettings(settings) {
  *  profile switcher can redraw. Pages that reload after saving have no need of it. */
 export const PROFILES_CHANGED_EVENT = "beinsiculous:profiles-changed";
 
+/** Tell the page a profile was saved without a reload. */
+export function announceProfiles() {
+  if (typeof document !== "undefined") document.dispatchEvent(new Event(PROFILES_CHANGED_EVENT));
+}
+
 // ----- profiles (pure operations on a settings object; callers save) -----
 
 /** Saved profile ids in stored order; the active one is `settings.activeWeightsId` (which may not be saved yet). */
@@ -236,9 +241,10 @@ export function switchProfile(settings, id) {
   return settings;
 }
 
-/** A new, empty profile: active at once, saved once the person saves the questionnaire. */
+/** A new, empty profile, saved and active at once. Saved, because only a saved profile is listed in
+ *  the dropdown: one left unsaved would be lost the moment the person switched away from it. */
 export function createProfile(settings, typedName) {
-  return switchProfile(settings, newProfileId(settings, typedName));
+  return setActiveWeights(settings, { id: newProfileId(settings, typedName), questionnaire: { answers: {} } });
 }
 
 /** Copy the saved profile `fromId` under a new name and make the copy active. */

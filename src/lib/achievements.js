@@ -23,7 +23,7 @@ import {
 } from "./games-achievements.js";
 import { askProfileName } from "./profile-name-dialog.js";
 import { unusedProfileName } from "./shared/profile-names.js";
-import { createProfile, loadSettings, profileIds, saveSettings, takenProfileIds } from "./shared/user-settings.js";
+import { announceProfiles, createProfile, loadSettings, profileIds, saveSettings, takenProfileIds } from "./shared/user-settings.js";
 
 const SITE_ACHIEVEMENTS_KEY = "beinsiculous.achievements";
 const PROFILE_PROMPT_KEY = "beinsiculous.achievements.profile-prompt";
@@ -160,6 +160,7 @@ export async function maybePromptForProfile(options = {}) {
         const settings = loadSettings(); // re-read here: the dialog may have been open a while
         createProfile(settings, typedName);
         saveSettings(settings);
+        announceProfiles(); // no reload follows, and the header's dropdown must list the new profile
         setPromptFlag("created");
         return settings.activeWeightsId;
       },

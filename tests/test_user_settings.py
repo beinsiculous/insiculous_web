@@ -105,7 +105,7 @@ class SettingsMigrationTests(unittest.TestCase):
             const errors = {};
             try { createProfile(settings, "family time"); } catch (error) { errors.duplicateUnsaved = error.message; }
             try { createProfile(settings, "  "); } catch (error) { errors.blank = error.message; }
-            try { duplicateProfile(settings, "family-time", "x"); } catch (error) { errors.duplicateUnsavedSource = error.message; }
+            try { duplicateProfile(settings, "never-saved", "x"); } catch (error) { errors.duplicateUnsavedSource = error.message; }
             setActiveWeights(settings, { id: "family-time", questionnaire: { answers: { startup: { groupSize: 4 } } } });
             duplicateProfile(settings, "family-time", "Family B");
             out.afterDuplicate = [settings.activeWeightsId, profileIds(settings), activeWeights(settings).questionnaire.answers.startup.groupSize];
@@ -127,7 +127,8 @@ class SettingsMigrationTests(unittest.TestCase):
         """
         result = run_node(script, {})
         self.assertIsNone(result["unsavedActive"])
-        self.assertEqual(result["afterCreate"], ["family-time", ["my-weights"], None], "a new profile is active but unsaved")
+        self.assertEqual(result["afterCreate"], ["family-time", ["my-weights", "family-time"], {"id": "family-time", "questionnaire": {"answers": {}}}],
+                         "a new profile is saved and active at once, so the dropdown lists it")
         self.assertIn("already a profile", result["errors"]["duplicateUnsaved"])
         self.assertIn("needs a name", result["errors"]["blank"])
         self.assertIn("not been saved yet", result["errors"]["duplicateUnsavedSource"])

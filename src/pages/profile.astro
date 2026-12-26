@@ -36,9 +36,12 @@ const catalogs = readGameCatalogs(games);
     </form>
     <p class="muted" id="profileStatus"></p>
     <div class="button-row" id="profileActions">
+      <button type="button" id="downloadProfileButton">Download profile</button>
       <button type="button" id="duplicateProfileButton">Duplicate as…</button>
       <button type="button" id="deleteProfileButton">Delete</button>
     </div>
+    <p class="muted" id="downloadProfileStatus" role="status"></p>
+    <p class="muted">Download profile saves one file holding everything this device keeps for this profile: its name, its keep, and the achievements and high scores recorded in this browser. A slab is never stored, so the file carries the keep made from it. The file is made on this device and nothing is uploaded.</p>
     <p class="muted">The name becomes the profile’s id — <code>family</code> gives the weights file <code>weights.family.json</code>. Renaming moves the saved answers under the new id. Profiles are switched from the dropdown in the header menu. A keep saved on a profile moves with it when it is renamed and is deleted with it. Your fortnight is on FortKnight’s <a href={facePath("fortknight")}>Overview</a>, shown from the keep saved on the active profile.</p>
   </section>
 
@@ -96,9 +99,9 @@ const catalogs = readGameCatalogs(games);
     <div id="achievementsBoard" data-catalogs={JSON.stringify(catalogs)}></div>
     <p class="muted" id="achievementsStatus" role="status"></p>
     <div class="button-row" id="achievementsActions" hidden>
-      <button type="button" id="deleteSiteAchievementsButton">Delete site achievements</button>
-      <button type="button" id="deleteGameAchievementsButton">Delete game achievements</button>
+      <button type="button" id="deleteAchievementsButton">Delete all achievements</button>
     </div>
+    <p class="muted" id="deleteAchievementsStatus" role="status"></p>
   </section>
 
 </BaseLayout>
@@ -111,6 +114,8 @@ const catalogs = readGameCatalogs(games);
   import { describeKeep } from "../lib/keeps/keep-view.js";
   import { deleteProfileWithKeep, keepsWithoutAProfile, readActiveKeep, renameProfileWithKeep } from "../lib/keeps/profile-keeps.js";
   import { clearGameAchievements } from "../lib/games-achievements.js";
+  import { profileDownload } from "../lib/profile-download.js";
+  import { slugifyId } from "../lib/shared/user-settings.js";
   import { clearSiteAchievements, renderAchievementsBoard } from "../lib/achievements.js";
   import { readEmbeddedCatalogs } from "../lib/games-catalog.js";
   import { exportGameProgress, GAME_PROGRESS_V1_KEYS, jsonNumberSourceAccessAvailable, restoreGameProgress } from "../lib/games-backup.js";
@@ -139,8 +144,10 @@ const catalogs = readGameCatalogs(games);
     achievementsBoard: document.getElementById("achievementsBoard"),
     achievementsStatus: document.getElementById("achievementsStatus"),
     achievementsActions: document.getElementById("achievementsActions"),
-    deleteSiteAchievementsButton: document.getElementById("deleteSiteAchievementsButton"),
-    deleteGameAchievementsButton: document.getElementById("deleteGameAchievementsButton"),
+    deleteAchievementsButton: document.getElementById("deleteAchievementsButton"),
+    deleteAchievementsStatus: document.getElementById("deleteAchievementsStatus"),
+    downloadProfileButton: document.getElementById("downloadProfileButton"),
+    downloadProfileStatus: document.getElementById("downloadProfileStatus"),
     gameProgressRollup: document.getElementById("gameProgressRollup"),
     exportGameProgressButton: document.getElementById("exportGameProgressButton"),
     importGameProgressInput: document.getElementById("importGameProgressInput"),
@@ -191,6 +198,29 @@ const catalogs = readGameCatalogs(games);
     } catch (error) {
       elements.renameStatus.textContent = error.message;
     }
+  });
+  elements.downloadProfileButton.addEventListener("click", () => {
+    const settings = loadSettings();
+    // Another tab may have renamed or deleted the profile this page shows; its file would be empty.
+    if (settings.activeWeightsId !== shownProfileId && !profileIds(settings).includes(shownProfileId)) {
+      elements.downloadProfileStatus.textContent = `Profile ${shownProfileId} is no longer on this device. Reload the page and download again.`;
+      return;
+    }
+    let storage = null;
+    try {
+      storage = localStorage;
+    } catch {
+      // The browser refuses storage: the file then says what little the page still knows.
+    }
+    const text = JSON.stringify(profileDownload(settings, shownProfileId, storage), null, 2) + "\n";
+    const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `beinsiculous-profile-${slugifyId(shownProfileId) || "profile"}.json`;
+    link.click();
+    // Not at once: outside Chromium the download reads the address after the click returns.
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    elements.downloadProfileStatus.textContent = `Profile ${shownProfileId} downloaded.`;
   });
   elements.duplicateProfileButton.addEventListener("click", async () => {
     const current = loadSettings();
@@ -363,29 +393,37 @@ const catalogs = readGameCatalogs(games);
     }
   });
 
+  /** Delete every game's saves of one kind, with the site's own achievements when the kind is
+   *  achievements: one button deletes them all. The site's need no game page closed, so they go
+   *  first and whatever happens to the games', and the line under the button says what is left. */
   async function deleteGameDocuments(kind) {
     const closingInstruction = gameProgressLocksAvailable() ? "Close game pages before continuing." : "Close every game page first; this browser cannot detect them.";
-    if (!confirm(`Delete recorded ${kind === "scores" ? "high scores" : "game achievements"} from this device? ${closingInstruction}`)) return;
+    if (!confirm(`Delete ${kind === "scores" ? "recorded high scores" : "all achievements"} from this device? ${closingInstruction}`)) return;
     const keys = GAME_PROGRESS_V1_KEYS.filter((key) => key.endsWith(`.${kind}`));
-    const outcome = await withExclusiveGameProgressMutation(() => {
-      if (kind === "scores") clearGameScores(keys);
-      else clearGameAchievements(keys);
-      for (const key of keys) recentlyDeletedKeys.add(key);
-    }, { allowWithoutLock: true });
-    elements.gameProgressStatus.textContent = outcome.status === "busy"
-      ? "Close open game pages and retry deletion."
-      : `Recorded ${kind === "scores" ? "high scores" : "game achievements"} deleted.`;
-    refreshProgress();
+    if (kind === "achievements") clearSiteAchievements();
+    let gamesDeleted = false;
+    try {
+      const outcome = await withExclusiveGameProgressMutation(() => {
+        if (kind === "scores") clearGameScores(keys);
+        else clearGameAchievements(keys);
+        for (const key of keys) recentlyDeletedKeys.add(key);
+      }, { allowWithoutLock: true });
+      gamesDeleted = outcome.status !== "busy";
+    } catch {
+      // The browser refused the lock outright; the games' saves stand, and the line below says so.
+    }
+    if (kind === "scores") {
+      elements.gameProgressStatus.textContent = gamesDeleted ? "Recorded high scores deleted." : "Close open game pages and retry deletion.";
+    } else {
+      elements.deleteAchievementsStatus.textContent = gamesDeleted
+        ? "All achievements deleted."
+        : "Be Insiculous and FortKnight achievements deleted. The games’ are still here: close open game pages and delete again.";
+    }
+    refreshProgress(true);
   }
 
   elements.deleteScoresButton.addEventListener("click", () => { void deleteGameDocuments("scores"); });
-  elements.deleteGameAchievementsButton.addEventListener("click", () => { void deleteGameDocuments("achievements"); });
-  elements.deleteSiteAchievementsButton.addEventListener("click", () => {
-    if (!confirm("Delete Be Insiculous and FortKnight achievements from this device?")) return;
-    clearSiteAchievements();
-    elements.gameProgressStatus.textContent = "Site achievements deleted.";
-    refreshProgress(true);
-  });
+  elements.deleteAchievementsButton.addEventListener("click", () => { void deleteGameDocuments("achievements"); });
 
   window.addEventListener("storage", (event) => {
     if (!event.key || !progressKeys.includes(event.key)) return;

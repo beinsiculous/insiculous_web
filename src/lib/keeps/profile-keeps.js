@@ -11,13 +11,9 @@
 import { unlockAchievement } from "../achievements.js";
 import { KEEP_VERSION } from "./make-keep.js";
 import {
-  PROFILES_CHANGED_EVENT, activeWeights, deleteProfile, loadSettings, newProfileId, profileIds, renameProfile, saveSettings, setActiveWeights,
+  announceProfiles, activeWeights, deleteProfile, loadSettings, newProfileId, profileIds, renameProfile, saveSettings, setActiveWeights,
 } from "../shared/user-settings.js";
 import { announceKeepChange, keepKey, keepProfileIds, readStoredKeep, storedKeepText } from "./keep-store.js";
-
-function announceProfiles() {
-  if (typeof document !== "undefined") document.dispatchEvent(new Event(PROFILES_CHANGED_EVENT));
-}
 
 /** Thrown when the active profile is no longer the one the person was shown and agreed to. */
 export class ProfileChanged extends Error {}

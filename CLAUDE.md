@@ -126,7 +126,11 @@ file list, the classifier and the two prompts lived in `src/lib/shared/workspace
 which carries a status banner saying the same thing. **`/profile/` has no workspace downloads and no
 page promises any** — it holds the profile actions, the stored keep and the achievements board.
 Named profiles per device still live at `settings.weightsProfiles` with one `activeWeightsId`,
-switched from the nav dropdown; that part is live and is `src/lib/shared/user-settings.js`.
+switched from the nav dropdown, whose last option, **New profile…**, asks for a name and creates one
+(`createProfile` saves it, so the dropdown lists it); that part is live and is
+`src/lib/shared/user-settings.js`. **Download profile** on `/profile/` saves one file with the
+profile, its keep and the achievements and high scores this browser recorded
+(`src/lib/profile-download.js`, `meta.format: "beinsiculous-profile"`); nothing reads that file back yet.
 
 ## The site (Astro 7, Node 24)
 Static build, deployed to Cloudflare as a static-assets Worker. No UI framework; the face pages are
@@ -282,7 +286,7 @@ exported by the game’s native binary (`--achievements-manifest`, written by th
 `scripts/build_wasm.sh`) and read
 at build time; a playable game without a manifest fails the build. The profile board lists only what
 was unlocked, of all three types (M, 2026-12-25): each row carries its description (`includeDescriptions`), a group with nothing unlocked is not drawn, and a
-locked achievement is seen only on its game’s play page. It runs the page’s length, with no scroll box. A game’s play page (`/games/<slug>/`) carries that one game’s
+locked achievement is seen only on its game’s play page. It runs the page’s length, with no scroll box, and one button under it deletes every achievement, the games’ and the site’s. A game’s play page (`/games/<slug>/`) carries that one game’s
 full list beside the embed, together with default controls, win conditions and best-per-mode scores;
 it redraws achievements and scores immediately from the engine’s `insiculous-save` event (polling is
 only the fallback for older bundles). `/profile/` also has a compact per-game progress rollup and a

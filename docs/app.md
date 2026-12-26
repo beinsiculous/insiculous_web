@@ -204,8 +204,10 @@ Multi-page, no UI framework. `npm install` once, then:
   page, *New profile…* prompts for a name and opens the current face's Questionnaire — `data-questionnaire-href`;
   `FaceLayout.astro` re-renders it on the `fortknight:settings-saved` event that Save and Apply dispatch, and a page with
   unsaved edits can veto a switch by cancelling `fortknight:profile-switch`) and a **⚙ Profile** link.
-  *(Of that switcher, only the dropdown survives: "New profile…", the two custom events and the
-  `data-questionnaire-href` were removed on 2026-08-30 with the pages that fed them.)* Old URLs keep
+  *(Of that switcher, only the dropdown survives: the two custom events and the
+  `data-questionnaire-href` were removed on 2026-08-30 with the pages that fed them. "New profile…" went
+  with them and came back on 2026-12-26 as the dropdown's last option, which asks for a name and saves
+  an empty profile.)* Old URLs keep
   working through meta-refresh stubs: `/fortknight/settings/` → `/profile/`, and
   `/fortknight/allocations/` and `/fortknight/fortnight/` → `/fortknight/`. **`/fortknight/ask/` no
   longer redirects** — it pointed at the Assistant, which is removed, so it was deleted with it and
