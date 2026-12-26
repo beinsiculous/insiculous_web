@@ -1,7 +1,7 @@
 {
-  "$comment": "A stone: the rows of the slab tabs it is cut from, each row keyed by its header (src/lib/slab/chisel.js). The tabs and headers here are the slab contract's (src/lib/slab/contract.js), and tests/test_stones.py holds the two together. Uses only the keywords scripts/fk_core/validate.py's check_schema supports, which the same test checks. Never committed: a stone is a household's plan.",
+  "$comment": "A stone: the rows of the slab tabs it is cut from, each row keyed by its header (src/lib/slab/chisel.js). The tabs here, and the headers each tab's rows must have, are the slab contract's (src/lib/slab/contract.js), and tests/test_stones.py holds the two together; a row's other headers are its fort's own. Uses only the keywords scripts/fk_core/validate.py's check_schema supports, which the same test checks. Never committed: a stone is a household's plan.",
   "type": "object",
-  "required": ["meta", "tabs"],
+  "required": ["meta", "tabs", "headers"],
   "additionalProperties": false,
   "properties": {
     "meta": {
@@ -9,16 +9,27 @@
       "required": ["format", "version", "stone", "name", "categories"],
       "additionalProperties": false,
       "properties": {
-        "format": { "const": "stone" },
-        "version": { "type": "integer", "const": 2 },
-        "stone": { "enum": ["fort-knight", "fix-knit", "fork-knife", "fresh-keep", "folk-knowledge", "foe-kiss", "fun-knee", "fret-knot"] },
-        "name": { "enum": ["Fort Knight", "Fix Knit", "Fork Knife", "Fresh Keep", "Folk Knowledge", "Foe Kiss", "Fun Knee", "Fret Knot"] },
+        "format": {
+          "const": "stone"
+        },
+        "version": {
+          "type": "integer",
+          "const": 6
+        },
+        "stone": {
+          "enum": ["fort-knight", "fix-knit", "fork-knife", "fresh-keep", "folk-knowledge", "foe-kiss", "fun-knee", "fret-knot"]
+        },
+        "name": {
+          "enum": ["Fort Knight", "Fix Knit", "Fork Knife", "Fresh Keep", "Folk Knowledge", "Foe Kiss", "Fun Knee", "Fret Knot"]
+        },
         "categories": {
           "type": "array",
           "minItems": 1,
           "maxItems": 3,
           "uniqueItems": true,
-          "items": { "enum": ["Cleaning", "Friends & Family", "Health", "Meals", "Operations", "Spirituality & Development", "Work", "Events", "Shopping", "Tasks"] }
+          "items": {
+            "enum": ["Cleaning", "Friends & Family", "Health", "Meals", "Operations", "Spirituality & Development", "Work", "Events", "Shopping", "Tasks"]
+          }
         }
       }
     },
@@ -30,11 +41,9 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["Area", "Bagua", "Room"],
-            "additionalProperties": false,
+            "required": ["Room"],
+            "additionalProperties": { "type": ["string", "number", "boolean", "null"] },
             "properties": {
-              "Area": { "type": ["string", "number", "boolean", "null"] },
-              "Bagua": { "type": ["string", "number", "boolean", "null"] },
               "Room": { "type": ["string", "number", "boolean", "null"] }
             }
           }
@@ -43,26 +52,11 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["Recipient", "Date Verified", "Code", "Keep", "Shirt", "Pants", "Shoe", "Height", "Sun-sign", "Venus-rising", "Physical Coloring", "Waist", "Inseam", "Bust", "Style", "Body Type", "Notes"],
-            "additionalProperties": false,
+            "required": ["Name", "Keep"],
+            "additionalProperties": { "type": ["string", "number", "boolean", "null"] },
             "properties": {
-              "Recipient": { "type": ["string", "number", "boolean", "null"] },
-              "Date Verified": { "type": ["string", "number", "boolean", "null"] },
-              "Code": { "type": ["string", "number", "boolean", "null"] },
-              "Keep": { "type": ["string", "number", "boolean", "null"] },
-              "Shirt": { "type": ["string", "number", "boolean", "null"] },
-              "Pants": { "type": ["string", "number", "boolean", "null"] },
-              "Shoe": { "type": ["string", "number", "boolean", "null"] },
-              "Height": { "type": ["string", "number", "boolean", "null"] },
-              "Sun-sign": { "type": ["string", "number", "boolean", "null"] },
-              "Venus-rising": { "type": ["string", "number", "boolean", "null"] },
-              "Physical Coloring": { "type": ["string", "number", "boolean", "null"] },
-              "Waist": { "type": ["string", "number", "boolean", "null"] },
-              "Inseam": { "type": ["string", "number", "boolean", "null"] },
-              "Bust": { "type": ["string", "number", "boolean", "null"] },
-              "Style": { "type": ["string", "number", "boolean", "null"] },
-              "Body Type": { "type": ["string", "number", "boolean", "null"] },
-              "Notes": { "type": ["string", "number", "boolean", "null"] }
+              "Name": { "type": ["string", "number", "boolean", "null"] },
+              "Keep": { "type": ["string", "number", "boolean", "null"] }
             }
           }
         },
@@ -70,37 +64,19 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["Conditions", "Reminder"],
-            "additionalProperties": false,
-            "properties": {
-              "Conditions": { "type": ["string", "number", "boolean", "null"] },
-              "Reminder": { "type": ["string", "number", "boolean", "null"] }
-            }
+            "required": [],
+            "additionalProperties": { "type": ["string", "number", "boolean", "null"] },
+            "properties": {}
           }
         },
         "Meals": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["Season", "Veg - Hero", "Veg - Secondary", "Veg - Tertiary", "Veg - Quaternary", "Fruit - Hero", "Fruit - Secondary", "Fruit - Tertiary", "Starch Hero", "Protein Hero", "Flavor Hero", "Special Occasion Meals", "Salad Dressings", "Soup - Sandwich - Salad on Cooking Saturdays", "Desserts", "Special Occasion Desserts"],
-            "additionalProperties": false,
+            "required": ["Season"],
+            "additionalProperties": { "type": ["string", "number", "boolean", "null"] },
             "properties": {
-              "Season": { "type": ["string", "number", "boolean", "null"] },
-              "Veg - Hero": { "type": ["string", "number", "boolean", "null"] },
-              "Veg - Secondary": { "type": ["string", "number", "boolean", "null"] },
-              "Veg - Tertiary": { "type": ["string", "number", "boolean", "null"] },
-              "Veg - Quaternary": { "type": ["string", "number", "boolean", "null"] },
-              "Fruit - Hero": { "type": ["string", "number", "boolean", "null"] },
-              "Fruit - Secondary": { "type": ["string", "number", "boolean", "null"] },
-              "Fruit - Tertiary": { "type": ["string", "number", "boolean", "null"] },
-              "Starch Hero": { "type": ["string", "number", "boolean", "null"] },
-              "Protein Hero": { "type": ["string", "number", "boolean", "null"] },
-              "Flavor Hero": { "type": ["string", "number", "boolean", "null"] },
-              "Special Occasion Meals": { "type": ["string", "number", "boolean", "null"] },
-              "Salad Dressings": { "type": ["string", "number", "boolean", "null"] },
-              "Soup - Sandwich - Salad on Cooking Saturdays": { "type": ["string", "number", "boolean", "null"] },
-              "Desserts": { "type": ["string", "number", "boolean", "null"] },
-              "Special Occasion Desserts": { "type": ["string", "number", "boolean", "null"] }
+              "Season": { "type": ["string", "number", "boolean", "null"] }
             }
           }
         },
@@ -108,14 +84,11 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["Day Key", "Weekday", "MEAL/TASK", "Day Type", "7:30 AM Inspection"],
-            "additionalProperties": false,
+            "required": ["Day Key", "Weekday"],
+            "additionalProperties": { "type": ["string", "number", "boolean", "null"] },
             "properties": {
               "Day Key": { "type": ["string", "number", "boolean", "null"] },
-              "Weekday": { "type": ["string", "number", "boolean", "null"] },
-              "MEAL/TASK": { "type": ["string", "number", "boolean", "null"] },
-              "Day Type": { "type": ["string", "number", "boolean", "null"] },
-              "7:30 AM Inspection": { "type": ["string", "number", "boolean", "null"] }
+              "Weekday": { "type": ["string", "number", "boolean", "null"] }
             }
           }
         },
@@ -123,16 +96,9 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["Season", "Season Start On The Sunday...", "Gregorian Equivalent", "Celebrated Heritage", "Bible Concept Focus", "Other Themes"],
-            "additionalProperties": false,
-            "properties": {
-              "Season": { "type": ["string", "number", "boolean", "null"] },
-              "Season Start On The Sunday...": { "type": ["string", "number", "boolean", "null"] },
-              "Gregorian Equivalent": { "type": ["string", "number", "boolean", "null"] },
-              "Celebrated Heritage": { "type": ["string", "number", "boolean", "null"] },
-              "Bible Concept Focus": { "type": ["string", "number", "boolean", "null"] },
-              "Other Themes": { "type": ["string", "number", "boolean", "null"] }
-            }
+            "required": [],
+            "additionalProperties": { "type": ["string", "number", "boolean", "null"] },
+            "properties": {}
           }
         },
         "Work": {
@@ -140,7 +106,7 @@
           "items": {
             "type": "object",
             "required": ["Block", "Timeframe"],
-            "additionalProperties": false,
+            "additionalProperties": { "type": ["string", "number", "boolean", "null"] },
             "properties": {
               "Block": { "type": ["string", "number", "boolean", "null"] },
               "Timeframe": { "type": ["string", "number", "boolean", "null"] }
@@ -151,19 +117,11 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["Day Key", "Description", "Estimated Start", "Estimated End", "Flexibility", "Travel/Prep Complete", "Time Start", "Time Finished", "Category", "Link"],
-            "additionalProperties": false,
+            "required": ["Day Key", "Category"],
+            "additionalProperties": { "type": ["string", "number", "boolean", "null"] },
             "properties": {
               "Day Key": { "type": ["string", "number", "boolean", "null"] },
-              "Description": { "type": ["string", "number", "boolean", "null"] },
-              "Estimated Start": { "type": ["string", "number", "boolean", "null"] },
-              "Estimated End": { "type": ["string", "number", "boolean", "null"] },
-              "Flexibility": { "type": ["string", "number", "boolean", "null"] },
-              "Travel/Prep Complete": { "type": ["string", "number", "boolean", "null"] },
-              "Time Start": { "type": ["string", "number", "boolean", "null"] },
-              "Time Finished": { "type": ["string", "number", "boolean", "null"] },
-              "Category": { "type": ["string", "number", "boolean", "null"] },
-              "Link": { "type": ["string", "number", "boolean", "null"] }
+              "Category": { "type": ["string", "number", "boolean", "null"] }
             }
           }
         },
@@ -171,12 +129,9 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["Points", "Requirements"],
-            "additionalProperties": false,
-            "properties": {
-              "Points": { "type": ["string", "number", "boolean", "null"] },
-              "Requirements": { "type": ["string", "number", "boolean", "null"] }
-            }
+            "required": [],
+            "additionalProperties": { "type": ["string", "number", "boolean", "null"] },
+            "properties": {}
           }
         },
         "Tasks": {
@@ -184,7 +139,7 @@
           "items": {
             "type": "object",
             "required": ["Day Key", "Category", "Subject", "Task"],
-            "additionalProperties": false,
+            "additionalProperties": { "type": ["string", "number", "boolean", "null"] },
             "properties": {
               "Day Key": { "type": ["string", "number", "boolean", "null"] },
               "Category": { "type": ["string", "number", "boolean", "null"] },
@@ -195,21 +150,303 @@
         }
       }
     },
-    "starred": {
-      "$comment": "The headers the fort starred in its slab, by tab: columns a screen does not show.",
+    "headers": {
+      "$comment": "The headers of each tab the stone is cut from, in the slab's order and without a mark: the order of a tab's columns, which the keys of a row cannot be trusted to carry.",
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "Cleaning": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Area", "Bagua", "Room"] } },
-        "Friends&Family": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Recipient", "Date Verified", "Code", "Keep", "Shirt", "Pants", "Shoe", "Height", "Sun-sign", "Venus-rising", "Physical Coloring", "Waist", "Inseam", "Bust", "Style", "Body Type", "Notes"] } },
-        "Health": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Conditions", "Reminder"] } },
-        "Meals": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Season", "Veg - Hero", "Veg - Secondary", "Veg - Tertiary", "Veg - Quaternary", "Fruit - Hero", "Fruit - Secondary", "Fruit - Tertiary", "Starch Hero", "Protein Hero", "Flavor Hero", "Special Occasion Meals", "Salad Dressings", "Soup - Sandwich - Salad on Cooking Saturdays", "Desserts", "Special Occasion Desserts"] } },
-        "Operations": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Day Key", "Weekday", "MEAL/TASK", "Day Type", "7:30 AM Inspection"] } },
-        "Spirituality&Development": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Season", "Season Start On The Sunday...", "Gregorian Equivalent", "Celebrated Heritage", "Bible Concept Focus", "Other Themes"] } },
-        "Work": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Block", "Timeframe"] } },
-        "Events": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Day Key", "Description", "Estimated Start", "Estimated End", "Flexibility", "Travel/Prep Complete", "Time Start", "Time Finished", "Category", "Link"] } },
-        "Shopping": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Points", "Requirements"] } },
-        "Tasks": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["Day Key", "Category", "Subject", "Task"] } }
+        "Cleaning": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Friends&Family": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Health": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Meals": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Operations": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Spirituality&Development": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Work": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Events": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Shopping": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Tasks": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        }
+      }
+    },
+    "starred": {
+      "$comment": "The headers the fort starred in its slab, by tab: columns a screen does not show. Each is named without its mark.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Cleaning": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Friends&Family": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Health": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Meals": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Operations": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Spirituality&Development": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Work": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Events": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Shopping": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Tasks": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        }
+      }
+    },
+    "starredTabs": {
+      "$comment": "The tabs whose names the fort starred in its slab: tabs a screen shows nothing of.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": ["Cleaning", "Friends&Family", "Health", "Meals", "Operations", "Spirituality&Development", "Work", "Events", "Shopping", "Tasks"]
+      }
+    },
+    "shared": {
+      "$comment": "The headers the fort marked with @ in its slab, by tab: columns every keep carries, with every row of the tab.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Cleaning": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Friends&Family": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Health": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Meals": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Operations": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Spirituality&Development": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Work": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Events": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Shopping": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        },
+        "Tasks": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[^!]+$"
+          }
+        }
+      }
+    },
+    "sharedTabs": {
+      "$comment": "The tabs whose names the fort marked with @ in its slab: tabs every keep carries whole.",
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": ["Cleaning", "Friends&Family", "Health", "Meals", "Operations", "Spirituality&Development", "Work", "Events", "Shopping", "Tasks"]
       }
     },
     "fortnight": {
@@ -217,8 +454,12 @@
       "required": ["startWeekday", "operationsAreDefault"],
       "additionalProperties": false,
       "properties": {
-        "startWeekday": { "enum": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] },
-        "operationsAreDefault": { "type": "boolean" }
+        "startWeekday": {
+          "enum": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+        },
+        "operationsAreDefault": {
+          "type": "boolean"
+        }
       }
     }
   }

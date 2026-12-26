@@ -1,5 +1,5 @@
-// The Fort Knight slab's contract: its ten tabs and the exact header text of each. The one place it
-// lives in code.
+// The Fort Knight slab's contract: its ten tabs, and the headers each must have. The one place it lives
+// in code.
 //
 // Its twin is the `slab-contract` block of docs/fort-knight.md in the working set, which is what M rules
 // on; the working set's scripts/check-slab-contract.sh holds the two together. Change one, change the
@@ -7,45 +7,24 @@
 //
 // The ten categories are closed: a fort does not add, drop or rename one, and each has exactly one tab,
 // named without spaces. `category` is the name as a person writes it in a `Category` cell.
+//
+// A tab's columns are the fort's own, but for the ones the site cannot work without. `required` lists
+// those: each must be on the tab under exactly that header, in any column. `readWhenPresent` lists the
+// columns the site also reads when a tab has them, and does without when it has not: a fort with no
+// season starts has days with no dates. Every other column is only displayed, so a fort adds, renames,
+// moves and removes them as it likes.
 
 export const SLAB_TABS = Object.freeze([
-  { tab: "Cleaning", category: "Cleaning", headers: ["Area", "Bagua", "Room"] },
-  {
-    tab: "Friends&Family",
-    category: "Friends & Family",
-    headers: [
-      "Recipient", "Date Verified", "Code", "Keep", "Shirt", "Pants", "Shoe", "Height", "Sun-sign",
-      "Venus-rising", "Physical Coloring", "Waist", "Inseam", "Bust", "Style", "Body Type", "Notes",
-    ],
-  },
-  { tab: "Health", category: "Health", headers: ["Conditions", "Reminder"] },
-  {
-    tab: "Meals",
-    category: "Meals",
-    headers: [
-      "Season", "Veg - Hero", "Veg - Secondary", "Veg - Tertiary", "Veg - Quaternary", "Fruit - Hero",
-      "Fruit - Secondary", "Fruit - Tertiary", "Starch Hero", "Protein Hero", "Flavor Hero",
-      "Special Occasion Meals", "Salad Dressings", "Soup - Sandwich - Salad on Cooking Saturdays",
-      "Desserts", "Special Occasion Desserts",
-    ],
-  },
-  { tab: "Operations", category: "Operations", headers: ["Day Key", "Weekday", "MEAL/TASK", "Day Type", "7:30 AM Inspection"] },
-  {
-    tab: "Spirituality&Development",
-    category: "Spirituality & Development",
-    headers: ["Season", "Season Start On The Sunday...", "Gregorian Equivalent", "Celebrated Heritage", "Bible Concept Focus", "Other Themes"],
-  },
-  { tab: "Work", category: "Work", headers: ["Block", "Timeframe"] },
-  {
-    tab: "Events",
-    category: "Events",
-    headers: [
-      "Day Key", "Description", "Estimated Start", "Estimated End", "Flexibility", "Travel/Prep Complete",
-      "Time Start", "Time Finished", "Category", "Link",
-    ],
-  },
-  { tab: "Shopping", category: "Shopping", headers: ["Points", "Requirements"] },
-  { tab: "Tasks", category: "Tasks", headers: ["Day Key", "Category", "Subject", "Task"] },
+  { tab: "Cleaning", category: "Cleaning", required: ["Room"], readWhenPresent: [] },
+  { tab: "Friends&Family", category: "Friends & Family", required: ["Name", "Keep"], readWhenPresent: [] },
+  { tab: "Health", category: "Health", required: [], readWhenPresent: [] },
+  { tab: "Meals", category: "Meals", required: ["Season"], readWhenPresent: [] },
+  { tab: "Operations", category: "Operations", required: ["Day Key", "Weekday"], readWhenPresent: ["MEAL/TASK", "Day Type", "7:30 AM Inspection"] },
+  { tab: "Spirituality&Development", category: "Spirituality & Development", required: [], readWhenPresent: ["Season", "Season Start On The Sunday...", "Emoji"] },
+  { tab: "Work", category: "Work", required: ["Block", "Timeframe"], readWhenPresent: ["Emoji"] },
+  { tab: "Events", category: "Events", required: ["Day Key", "Category"], readWhenPresent: [] },
+  { tab: "Shopping", category: "Shopping", required: [], readWhenPresent: [] },
+  { tab: "Tasks", category: "Tasks", required: ["Day Key", "Category", "Subject", "Task"], readWhenPresent: [] },
 ]);
 
 /** The eight stones a slab is chiselled into, and the tabs each one is cut from. Ten categories make
@@ -62,16 +41,38 @@ export const STONES = Object.freeze([
   { key: "fret-knot", name: "Fret Knot", tabs: ["Work"] },
 ]);
 
-/** Headers a fort cannot star. The site reads these columns to lay out the fortnight, to match a room to
- *  its inspection, to know who a row is for and to make each person's keep, so a cell of one is never
- *  only for display, and a star at its end would change what it says. */
+/** The mark a fort ends a tab's name, a header or a cell with to say what a screen shows: a marked tab
+ *  or column stays off the screen, and a marked cell of a marked column is shown after all. The code and
+ *  the stone format call a marked thing starred, because the mark was an asterisk first. It could not
+ *  stay one: a spreadsheet file allows no asterisk in a tab's name, so Google Sheets drops it on export
+ *  and the tab arrives unmarked. */
+export const OFF_SCREEN_MARK = "!";
+/** What a required header was called before, by tab, named only to tell a fort that still writes it
+ *  what to write instead. */
+export const FORMER_HEADERS = Object.freeze({ "Friends&Family": Object.freeze({ Name: "Recipient" }) });
+/** The mark a fort ends a tab's name or a header with to say that every keep carries it: a marked
+ *  column travels with every row of its tab, and a marked tab travels whole, whoever the keep is for.
+ *  The mark is on the tab or the column, never part of its name. */
+export const SHARED_MARK = "@";
+/** The mark before this one, named only to tell a fort that still writes it what to write instead. */
+export const FORMER_OFF_SCREEN_MARK = "*";
+
+/** Headers a fort cannot star, on a tab that has them. The site reads these columns to lay out the
+ *  fortnight, to match a room to its inspection, to know who a row is for and to make each person's
+ *  keep, so a cell of one is never only for display, and a star at its end would change what it says.
+ *  The other columns the site reads are read and shown both, so a fort may still keep one off the screen. */
 export const HEADERS_THE_SITE_READS = Object.freeze({
   Cleaning: ["Room"],
-  "Friends&Family": ["Recipient", "Keep"],
+  "Friends&Family": ["Name", "Keep"],
   Operations: ["Day Key", "Weekday", "7:30 AM Inspection"],
   Events: ["Day Key", "Category"],
   Tasks: ["Day Key", "Category"],
 });
+
+/** A column the site reads when a tab has it: an emoji for each row. On a tab whose rows are the slices
+ *  of a wheel, the seasons and the blocks of the day, the emojis stand in the slices where numbers
+ *  otherwise do. It is never required. */
+export const EMOJI_HEADER = "Emoji";
 
 /** The weekday a fortnight starts on when the slab's `Operations` tab is empty. */
 export const DEFAULT_START_WEEKDAY = "Sunday";

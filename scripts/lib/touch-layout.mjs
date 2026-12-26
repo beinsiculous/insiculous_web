@@ -68,7 +68,17 @@ export function controlsOn(box, design, slug) {
 /** The middle of a pause row. */
 export function pauseRow(box, design, slug, row) {
   const { picture } = arrangement(box, design, slug);
-  return { x: picture.x + picture.width / 2, y: picture.y + picture.height / 2 + ROW_FROM_MIDDLE[row] };
+  // The six-row pause menu drops its 34-point hint when the full 298-point
+  // panel would not fit. Both phone pictures have room for the title.
+  const first = picture.height < 298 ? -49 : -66;
+  const index = ['resume', 'players', 'settings', 'restart'].indexOf(row);
+  if (index < 0) throw new Error(`Unknown pause row ${row}`);
+  return { x: picture.x + picture.width / 2, y: picture.y + picture.height / 2 + first + index * 30 };
 }
 
-const ROW_FROM_MIDDLE = { resume: -40, settings: -10, restart: 20 };
+/** A second human adds a Seat row above Look and Gear. Use the actual
+    button order and the same card inset, heading and row height as Players. */
+export function gearOnPause(picture, index) {
+  if (index !== 1 && index !== 2) throw new Error(`Unexpected Gear row ${index}`);
+  return { x: picture.x + picture.width * 0.65, y: picture.y + 6 + 52 + 34 * index + 16 };
+}

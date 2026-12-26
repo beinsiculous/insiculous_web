@@ -1,54 +1,56 @@
 ---
 title: 'Tong'
 formerSlug: 'pong'
-blurb: 'Two living tongs, one hot patty, and a grill behind each of them. Move, aim, grab the patty and carry or throw it onto your own.'
+blurb: 'Race to the patty. Steal it with a snap, then carry it or fling it onto your own grill. Or fill a Party Room for the 4-Player Arena.'
 controls:
-  - 'Player 1: W/A/S/D move, the arrow keys aim, Space or a mouse click works the jaws.'
-  - 'Player 2: I/J/K/L move, T/F/G/H aim, Enter works the jaws. In single player the CPU takes this tong.'
-  - 'Gamepad: the left stick or D-pad moves, the right stick aims, A works the jaws.'
-  - 'Hold to grip and release to throw, or choose Toggle in Settings. Every control can be changed there.'
+  - 'Move to start. P1 moves with WASD, aims with the arrow keys and grips with Space or a left click.'
+  - 'P2 moves with IJKL, aims with TFGH and grips with Enter.'
+  - 'On a gamepad, move with the left stick, aim with the right and grip with A. A Party Room phone has separate movement and aim buttons.'
+  - 'Hold to grab and release to throw. Choose Toggle in Settings to do both with separate presses. You can rebind movement, aim and grip.'
+  - 'In the 4-Player Arena you slide along your own counter. Press grip just before a patty lands to catch it, and let go to throw.'
 winConditions:
-  - 'A patty on your own grill is your point, whoever put it there. First to seven wins the match.'
+  - 'Put the patty on the left grill for P1 or the right grill for P2. A single point ahead wins once you reach seven. If both sides reach seven together, keep playing until someone leads.'
+  - 'In the 4-Player Arena each patty past your tong costs one of your five lives. The last tong standing wins.'
 status: 'playable'
-wasm: '/games/tong/v15/game.js'
+wasm: '/games/tong/v17/game.js'
 editor: '/playground/pong/v10/game.js'
 playgroundProject: 'tong'
 controller:
-  maxPlayers: 2
+  maxPlayers: 4
   hostPlaysLocally: true
   layout: 'move-aim-action'
   actions:
     - action: 'action-1'
       label: 'Grip'
-screenshots: ['/images/tong-scramble-2026-12.png']
+editorScreenshot:
+  src: '/images/tong-scramble-2026-12.png'
+  alt: 'Two tongs reach for the same patty between the grills. P1 leads by one goal.'
+screenshots:
+  - src: '/images/tong-play.png'
+    alt: 'Snip and Flip reach for the same patty. Their striped and checked grips have different bow ties.'
+  - src: '/images/tong-players.png'
+    alt: 'Snip previews the Snap pose with candy stripes and a mustard bow.'
 capsule: '/images/capsules/ai_tong_capsule_256x256.png'
 namePlate: '/images/capsules/ai_tong_name_256x64.png'
 order: 1
 ---
 
-Game 1 of the 20 Games Challenge run, and the first of the Deion re-skins:
-the paddles are **living tongs**, the ball is a **burger patty with eyes**, and
-the goals are **grills**, one behind each tong. The floor is countertop tile and
-the walls are rails.
+Pick candy stripes or ice checks for your handles. Clip a bow tie to the
+hinge and watch it turn with you. The same grips fit **The Food Pyramid**.
+You can wear a different pair in each game.
 
-Play against the CPU on three difficulties, grab a second player on the same
-machine, or open a party room and let a friend play from a phone. The patty
-starts at midfield and either tong can go anywhere. Close your jaws with the
-tips near the patty to grab it, or to steal it, and throw it where you aim.
-Swing with the jaws already shut to bat it. Every point sends a burger dancing
-along the winner's side of the floor. A flame toasts the patty, a knife splits
-it in two, and the whole match plays out over a spring-mass grid that deforms
-with the action.
+Close the tips around a patty and head home. You move more slowly with
+dinner in your jaws. If a rival gets there first, give chase and snatch it
+back. You can also close early and bat the patty across the counter.
+Every point adds a dancing burger to your side.
 
-Like every game in the series, it ships with the engine's signature **chaos
-modes**: Normal, Insane, Ridiculous, and *Insiculous* — all of it at once.
-Twelve achievements to chase, and the whole thing is localized in English and
-Pirate.
+Face the CPU on three difficulty settings or play against a friend locally or over a Party Room. **Insane** speeds up a batted patty.
+**Ridiculous** puts two patties in play. **Insiculous** does both.
+Play in English or Pirate.
+
+The **4-Player Arena** puts a tong on every side of a square. Up to three friends
+join from their phones through a Party Room, and the CPU plays any seat nobody takes.
 
 *Countertop Circuit*, an original electro-funk score made in MIDI Evil, drives
 the match. Metallic hits and punchy goals answer the tune, with quiet ticks when
 the tongs start moving or reverse direction.
-
-Built on Insiculous 2D. Playable right here in the browser (WebGPU —
-Chrome/Edge, or Firefox with `dom.webgpu.enabled`); desktop builds
-(Vulkan / Metal / DX12) run the same code natively.

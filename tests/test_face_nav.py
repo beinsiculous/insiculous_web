@@ -1,7 +1,7 @@
 """The face nav, pinned at the source for what no gate can see.
 
-The fold boundary, and the menu itself: the slabs-to-keep page, the eight stones behind one Stones
-dropdown, and Achievements.
+The fold boundary, and the menu itself: the slabs-to-keep page, the seven stones with a page behind one
+Stones dropdown, and Achievements.
 
 The face uses paired container ranges to follow the root font size set by Aa. The studio uses
 paired media ranges. Both pairs must match exactly once at every width, including fractional widths.
@@ -22,9 +22,9 @@ FACES_MODULE = (REPOSITORY_ROOT / "src" / "lib" / "faces.js").as_uri()
 CONTRACT_MODULE = (REPOSITORY_ROOT / "src" / "lib" / "slab" / "contract.js").as_uri()
 
 FACE_NAV_AND_STONES = (
-    f"import {{ faceNav }} from {json.dumps(FACES_MODULE)};"
+    f"import {{ faceNav, stonePath }} from {json.dumps(FACES_MODULE)};"
     f"import {{ STONES }} from {json.dumps(CONTRACT_MODULE)};"
-    "process.stdout.write(JSON.stringify({ nav: faceNav(), stones: STONES }));"
+    "process.stdout.write(JSON.stringify({ nav: faceNav(), stones: STONES, paths: STONES.map((stone) => stonePath(stone.key)) }));"
 )
 
 
@@ -54,17 +54,17 @@ class FoldBoundaryTests(unittest.TestCase):
 
 
 class FaceNavMenuTests(unittest.TestCase):
-    """The menu's entries: which pages, in which order, and that the stones are the contract's eight."""
+    """The menu's entries: which pages, in which order, and that the stones are the contract's, less the one the Overview draws."""
 
     @classmethod
     def setUpClass(cls):
         loaded = run_node(FACE_NAV_AND_STONES, None)
-        cls.nav, cls.stones = loaded["nav"], loaded["stones"]
+        cls.nav, cls.stones, cls.stone_paths = loaded["nav"], loaded["stones"], loaded["paths"]
 
     def test_the_paths_in_order(self):
         self.assertEqual([item["path"] for item in self.nav], [
             "keep/",
-            "fortknight/", "fixknit/", "forkknife/", "freshkeep/", "folkknowledge/", "foekiss/", "funknee/", "fretknot/",
+            "fixknit/", "forkknife/", "freshkeep/", "folkknowledge/", "foekiss/", "funknee/", "fretknot/",
             "achievements/",
         ])
 
@@ -74,11 +74,17 @@ class FaceNavMenuTests(unittest.TestCase):
         self.assertIn("Fix Knit", [item["label"] for item in self.nav])
         self.assertNotIn("Fix Knitt", [item["label"] for item in self.nav])
 
-    def test_the_stone_entries_are_the_contract_s_eight_under_their_own_names(self):
+    def test_the_stone_entries_are_the_contract_s_under_their_own_names_less_the_overview_s(self):
         stone_entries = [item for item in self.nav if "stone" in item]
         self.assertEqual([(item["stone"], item["label"]) for item in stone_entries],
-                         [(stone["key"], stone["name"]) for stone in self.stones])
-        self.assertEqual(len(stone_entries), 8)
+                         [(stone["key"], stone["name"]) for stone in self.stones if stone["key"] != "fort-knight"])
+        self.assertEqual(len(stone_entries), 7)
+
+    def test_the_fort_knight_stone_is_drawn_on_the_overview(self):
+        """Every link to a stone goes through stonePath, so this is what reroutes them."""
+        self.assertEqual(self.stone_paths[0], "")
+        self.assertEqual(self.stones[0]["key"], "fort-knight")
+        self.assertNotIn("", self.stone_paths[1:])
 
     def test_the_overview_has_no_entry_and_no_entry_s_path_begins_another_s(self):
         """The brand is the Overview's link. The active entry is found by prefix, which is only sound
@@ -89,15 +95,16 @@ class FaceNavMenuTests(unittest.TestCase):
             self.assertEqual([other for other in paths if other != path and other.startswith(path)], [], path)
 
     def test_every_entry_has_a_page(self):
-        """Postbuild check 7 holds this on the built site; this holds it before a build. The eight stones
+        """Postbuild check 7 holds this on the built site; this holds it before a build. The seven stones
         share one route file."""
         self.assertTrue((PAGES / "[stone].astro").is_file())
         for item in self.nav:
             if "stone" not in item:
                 self.assertTrue((PAGES / f"{item['path'].rstrip('/')}.astro").is_file(), item["path"])
 
-    def test_the_respelled_stone_s_old_address_still_answers(self):
-        self.assertIn('http-equiv="refresh"', (PAGES / "fixknitt.astro").read_text(encoding="utf-8"))
+    def test_a_moved_stone_page_s_old_address_still_answers(self):
+        for moved in ("fixknitt", "fortknight"):
+            self.assertIn('http-equiv="refresh"', (PAGES / f"{moved}.astro").read_text(encoding="utf-8"), moved)
 
 
 class FaceNavComponentTests(unittest.TestCase):

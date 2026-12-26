@@ -36,10 +36,12 @@ focus, weights) is specific to this project.
    (+ `sourceRow`). The CLIs that also read it are gone; `validate.py` is the only one left that takes
    `--overlay`.
 3. `src/`: the site. `src/lib/slab/` reads a slab and chisels it into stones (`contract.js` holds
-   the ten tabs and their exact headers, `zip.js`, `xml.js` and `xlsx.js` read the spreadsheet
+   the ten tabs and the headers each must have, `zip.js`, `xml.js` and `xlsx.js` read the spreadsheet
    file, `read-slab.js` checks it against the contract and refuses in one sentence, `chisel.js`
    cuts the stones). `src/lib/keeps/` makes, reads, stores and draws keeps (`make-keep.js`,
-   `read-keep.js`, `keep-store.js`, `profile-keeps.js`, `keep-view.js`). None of it makes a
+   `read-keep.js`, `keep-store.js`, `profile-keeps.js`, `keep-view.js`, and the fortnight's
+   `fortnight-calendar.js`, `fortnight-plan.js`, `fortnight-view.js`, `period-view.js` and
+   `season-wheel.js`). None of it makes a
    request. `src/lib/shared/*.js` is what survived the creation chain's removal: `clock.js`,
    `astronomy.js` and `fortknight-rules.js` (each with a Python twin in `scripts/fk_core/`), plus
    `user-settings.js` and `profile-names.js`, which have none. The tests build an invented
@@ -93,12 +95,12 @@ migration and editor-window gates → `wrangler deploy` → a request to the liv
 ## Invariants (validate.py enforces most of these)
 - Exactly 14 day keys in canonical order in `data/`: `sun-a, mon-b, tue-a, wed-b, thu-a, fri-b, sat-a, sun-b, mon-a, tue-b, wed-a, thu-b, fri-a, sat-b`. This is the `data/` vocabulary only. The face does not use these keys: a slab numbers its days 1 to 14 in a `Day Key` column, and the face shows Day 1 to Day 14.
 - The neutral five-block day: `too-early, early, midday, late, too-late`; only early/midday/late carry a focus and activities. Questionnaire profiles carry their own 2–5 blocks (`weights.*.json` → `blocks`; rule in `docs/questionnaire.md`; a one-focus-block day's block is keyed `flexible` and shown without a header).
-- The site has one face (`docs/app.md`): FortKnight (`/fortknight/`), plus the shared `/profile/` (the studio's skin and chrome, not a face's) and a landing at `/`. The face's menu is `faceNav()` in `src/lib/faces.js`: **Slabs to keep** (`/fortknight/keep/`), a **Stones** dropdown of the eight stones, and **Achievements**. The Overview has no entry: the brand at the left of the bar is its link. Every entry has a page, and `scripts/postbuild-check.mjs` check 7 fails the build if one does not.
-- Eight stones, one page each through `src/pages/fortknight/[stone].astro`: `fortknight`, `fixknit`, `forkknife`, `freshkeep`, `folkknowledge`, `foekiss`, `funknee`, `fretknot` (a stone's key without its hyphen, `stonePath()`). A stone's page draws its tabs as tables with the slab's own headers. **Folk Knowledge is never drawn on a screen**: it travels in a keep for an assistant to read, and its page says so. Fix Knitt was respelled Fix Knit on 2026-12-24, and `/fortknight/fixknitt/` is a redirect stub.
-- The face writes only into the visitor's own browser. `/fortknight/keep/` (titled Slabs to keep) takes a slab or a keep file through one input, lists the keeps a slab names, and saves one onto the active profile or downloads it. The Overview keeps its prose while no keep is saved and draws the fourteen days above it, Day 1 to Day 14 with their weekdays, once one is; `/fortknight/days/1/` to `/fortknight/days/14/` each draw that day's `Operations` row and its `Events` and `Tasks`. No page ties a day to a date: there are no real dates, no "today" and no seasons on the face yet. A page with nothing to show says which of the cases it is: no keep saved, a keep that does not carry this stone, or an empty tab. A profile is created from the buttons on `/` and `/fortknight/`.
-- `/fortknight/{build,questionnaire,assistant,ask}/` hard-404 by ruling. Removals get no redirect stub, which is scoped to moves: `myfort`, `settings`, `allocations`, `fortnight` and `fixknitt` keep theirs, because their targets are alive.
+- The site has one face (`docs/app.md`): FortKnight (`/fortknight/`), plus the shared `/profile/` (the studio's skin and chrome, not a face's) and a landing at `/`. The face's menu is `faceNav()` in `src/lib/faces.js`: **Slabs to keep** (`/fortknight/keep/`), a **Stones** dropdown of the seven stones that have a page, and **Achievements**. The Overview has no entry, and neither has the Fort Knight stone it draws: the brand at the left of the bar is its link. Every entry has a page, and `scripts/postbuild-check.mjs` check 7 fails the build if one does not.
+- Eight stones. Seven have a page each through `src/pages/fortknight/[stone].astro`: `fixknit`, `forkknife`, `freshkeep`, `folkknowledge`, `foekiss`, `funknee`, `fretknot` (a stone's key without its hyphen, `stonePath()`). The eighth, Fort Knight, is the agenda itself and is drawn on the Overview (`OVERVIEW_STONE` in `src/lib/faces.js`): its page moved there on 2026-12-25, `stonePath()` sends every link to it to the Overview, and `/fortknight/fortknight/` is a redirect stub. `src/lib/keeps/stone-sections.js` draws a stone's tabs for both. A stone's page draws each tab as it stands today (`src/lib/keeps/stone-today.js`): today's rows of a tab kept by day, the season's row of a tab kept by season, the row of the `Work` block the clock is in, each with a button for the rest, a wheel where the tab is kept by a stretch of time, and links between tabs kept by the same seasons. `Friends&Family` shows the row of the person the keep is for, with a button for all the fort's knights by the keep each receives. Any other tab with no time in it is a table of all its rows, and a tab whose name the fort marked with an exclamation point (`Meals!`, `OFF_SCREEN_MARK`; the code says *starred*, from when the mark was an asterisk) shows nothing but a sentence saying so. Fix Knitt was respelled Fix Knit on 2026-12-24, and `/fortknight/fixknitt/` is a redirect stub.
+- The face writes only into the visitor's own browser. `/fortknight/keep/` (titled Slabs to keep) takes a slab or a keep file through one input, lists the keeps a slab names, and saves one onto the active profile or downloads it. The Overview keeps its prose while no keep is saved and draws the fortnight in its place once one is: two weeks of day tiles round the card of today, which names the season and the `Work` block the clock is in with links to their stone pages, the Fort Knight stone's tabs as they stand today (today's tasks under their subjects and its events, each with a button for all fourteen days, and `Shopping` whole), and the wheel of the year's seasons. `/fortknight/days/1/` to `/fortknight/days/14/` draw the same with that day in the card; `src/lib/keeps/fortnight-view.js` draws both, from what `fortnight-plan.js` works out. A day's date comes from the fort's seasons (`src/lib/keeps/fortnight-calendar.js`): a season starts where its `Season Start On The Sunday...` cell says in words and restarts the fortnight on day 1. Words the reader does not know are never guessed at, and a keep with no seasons tab (a Knight's made before 2026-12-25) has none, so in both cases the days are Day 1 to Day 14 with no dates and the page says why. A page with nothing to show says which of the cases it is: no keep saved, a keep that does not carry this stone, or an empty tab. A profile is created from the buttons on `/` and `/fortknight/`.
+- `/fortknight/{build,questionnaire,assistant,ask}/` hard-404 by ruling. Removals get no redirect stub, which is scoped to moves: `myfort`, `settings`, `allocations`, `fortnight`, `fortknight` and `fixknitt` keep theirs, because their targets are alive.
 - Ten categories: `meals, cleaning, work, spirituality-development, friends-family, health, operations, events, shopping, tasks` (+ `flexible` pseudo-focus). The set is closed. On a slab each category is one tab, and the ten tabs are cut into eight stones because the Fort Knight stone takes `Shopping`, `Events` and `Tasks` (`STONES` in `src/lib/slab/contract.js`; `data/schema/stone.schema.json` enumerates both). Subjects are a fort's own, and `data/categories.json` is the shipped default. The category is `work`, not `working`.
-- **Not built yet:** category slabs (a tab that points at one is refused), Royal's, Guest's and Public keeps (a Royal's or a Guest's is listed as not made yet), real dates and seasons on the face, and defaults for an empty tab other than `Operations`.
+- **Not built yet:** category slabs (a tab that points at one is refused), Royal's, Guest's and Public keeps (a Royal's or a Guest's is listed as not made yet), a ruled season rule for a fort that does not start on a Sunday, and defaults for an empty tab other than `Operations` and the seasons.
 - In every menu file present, every day has exactly one brunch, snack, and dinner; every meal-prep `mealRef` resolves to a menu meal (the neutral `data/` has no menu files).
 - Season starts are computed by rule (`fk_core/dates.py` `start_date_for_rule`, one structured rule shape for the workbook seasons and a person's year-split sections), never typed in — the only typed dates are `manual` sections' `knownStarts`; each season restarts the fortnight on its `startDayKey`.
 - Appointment block: week 1 (`sun-a`…`sat-a`) = `midday`, week 2 = `early`.
@@ -144,17 +146,26 @@ each stop's name, role and state in sight, also at 320 CSS px),
 `scripts/screenshot-pages.mjs` (every page answers 200 and none scrolls sideways — desktop, phone,
 641px, and the two extra passes under `LARGE_TEXT=1`: 125% text on a phone, and 320 CSS px reflow),
 `scripts/party-room-check.mjs` (`npm run party-room`: the built site behind the real Worker in `wrangler dev` —
-the room API, a WebRTC guest and a relay guest each moving player 2's tong in Tong and receiving a cue, the
-WebRTC guest also getting the host's live picture and sound, a phone host whose guest gets the picture without the host's own
-on-screen controls and slides a thumb round the cross, and the connected `/join/` controller in all five
-layouts at 390, 320 and 160px, and sharing one screen with the picture on phones, a tablet and a laptop, for axe,
-sideways scroll and overlap; the picture's content is not checked, since the software driver draws it blank;
+the room API and a Tong match where a WebRTC guest and a relay guest each move and aim P2 and receive a cue.
+The host's WebGPU frames must show the local P2's ice checks before and after each guest's candy stripes.
+The direct guest also receives the live picture and sound. On a phone, the guest sees the game without
+the host's touch controls and steers by sliding a thumb around the cross. The software driver leaves
+the video blank, so the gate checks delivery and layout only on the receiving side. Check axe, sideways
+scroll and overlap on the connected `/join/` controller in all six layouts at 390, 320 and 160px and
+with the picture on phones, a tablet and a laptop.
 `PARTY_ROOM_SHOTS=<dir>` keeps the pictures; `npm run party-room:turn` is separate and runs against a deployed
-site, checking that the picture still arrives over Cloudflare TURN when no direct connection is allowed), and
+site, checking that the picture still arrives over Cloudflare TURN when no direct connection is allowed),
+`scripts/party-modes-check.mjs` (`npm run party-modes [-- tong bratdog chicken-coop]`: each game's party mode with a
+full room, every seat's badge moving as it is steered and the match reaching a result the phones are told;
+`PARTY_MODES_SHOTS=<dir>` keeps the pictures), and
 `scripts/boot-check.mjs` (headless Chromium with SwiftShader WebGPU verifies `/playground/` fires `playground-ready`, responds on the bridge, mirrors revisioned errors into their live region and copies the last nonempty status through the DOM button without losing focus).
 The target they hold is WCAG 2.2 AA with no separate "blind mode" — one properly semantic
 codebase. After changing a layout or an interactive component, also do the manual pass the PR template
 lists (focus-ring contrast look, one screen-reader run on new interactions, 200% text size look on a phone).
+
+The local `npm run verify` also includes the touch check. Before publishing a change to game
+pages or bundles, verify touch locally in portrait and landscape. The deployment workflow
+does not run that step. See the README for the native GPU option when software capture fails.
 
 **Branches.** `main` is production and
 only receives merges — `dev` integrates, and a `dev → main` pull request is the deploy. Commit on
@@ -171,18 +182,28 @@ chain's playgrounds, never merge, and are local-only as of 2026-08-29 — delete
 off it by tracked `hooks/pre-push`, installed by the working set's `scripts/setup.sh`.
 
 The face's routes: the Overview (`/fortknight/`), Slabs to keep (`/fortknight/keep/`), the
-fourteen day pages (`/fortknight/days/1/` to `/fortknight/days/14/`), the eight stone pages and
+fourteen day pages (`/fortknight/days/1/` to `/fortknight/days/14/`), the seven stone pages and
 `/fortknight/achievements/`; beside them `/profile/` and the studio pages. Fork Knife's
 `/forkknife/*` routes are removed.
 
-**The slab** is the fort's one spreadsheet: ten tabs, one per category, with exact header text
-(`src/lib/slab/contract.js`). `read-slab.js` reads the `.xlsx` bytes in the browser with no
+**The slab** is the fort's one spreadsheet: ten tabs, one per category. Only the columns the site
+cannot work without are fixed (`required` in `src/lib/slab/contract.js`): each must be on its tab
+under its exact header, in any column. `readWhenPresent` lists the columns the site also reads when
+a tab has them and does without when it has not: the day marks and the inspection on `Operations`,
+and the two season columns of `Spirituality&Development`, without which the days have no dates. Every other column is the fort's own, to add, rename, move or remove, and
+is displayed under whatever header it has, so no page may read a column that is in neither list, and a page
+that reads one from `readWhenPresent` must draw sensibly without it. `Emoji` (`EMOJI_HEADER`) is
+one of those: on `Spirituality&Development`
+and `Work` it gives the wheel's slices their emojis in place of numbers, when every slice has one
+of its own (`src/lib/keeps/emoji.js`). `read-slab.js` reads the `.xlsx` bytes in the browser with no
 dependency and either returns the ten tabs as plain rows or refuses with one plain sentence naming
 the tab and the cell. It refuses and never repairs, so a keep cannot disagree with the spreadsheet
 the fort is looking at. `*.xlsx` is gitignored here, and the tests build theirs in memory.
 
 **The stones** are what `chisel.js` cuts from those tabs: eight JSON documents
-(`meta.format: "stone"`), each holding the rows of its tabs keyed by header, uninterpreted. The Fix
+(`meta.format: "stone"`), each holding the rows of its tabs keyed by header, uninterpreted, and
+`headers`, each tab's headers in the slab's order, which is what a page draws a table's columns from
+(a row's own keys lose that order when a header is a whole number). The Fix
 Knit stone also carries `fortnight.startWeekday`, the weekday of day 1, and
 `fortnight.operationsAreDefault`, true when the `Operations` tab was empty and the fourteen days are
 the default ones starting on a Sunday.
@@ -191,7 +212,11 @@ the default ones starting on a Sunday.
 `{ meta: { format: "fort-knight-keep", version, type, person }, stones }`. Who receives which type
 is the `Keep` column of the slab's `Friends&Family` tab. Two types are made today. A **Champion's**
 keep is every stone whole. A **Knight's** keep holds their own `Friends&Family` row, the `Events`
-and `Tasks` rows whose `Category` cell names them, and `Operations`, `Work` and `Shopping` whole;
+and `Tasks` rows whose `Category` cell names them, `Operations`, `Work` and `Shopping` whole, and of every other tab the columns the site reads
+(`required` and `readWhenPresent`; the seasons' are what give a knight's days their dates). A fort
+adds to that with `@` (`SHARED_MARK`): a column whose header ends in it travels in every keep with
+every row of its tab, and a tab whose name ends in it travels whole. The mark is never part of the
+name, and a stone lists what was marked under `shared` and `sharedTabs`;
 a stone none of whose tabs a knight receives does not travel at all. `read-keep.js` is the one
 check a loaded or stored keep gets before a page draws it, and it is looser than the schema on
 purpose: it ignores a field, stone or tab it does not know, and it refuses a `meta.version`
@@ -244,7 +269,9 @@ shape; the registry of ids, titles, descriptions and types lives in `src/lib/ach
 the writers are different programs: a wasm build persists exactly what its engine writes on desktop,
 and sharing a key with the site's own unlocks would let one migrate into the other (the
 same reason a keep has a key of its own, `src/lib/keeps/keep-store.js`). Initial achievements: `player` (insiculous — opened `/games/`) and
-`moved-in` (fortknight: saved a keep).
+`moved-in` (fortknight: saved a keep). `bump-in-the-road` (fortknight) is earned when a page finds the
+saved keep was made before the site's last change to the format: `read-keep.js` reads only today's
+version, by M's ruling that an update bumps old keeps out, and `readActiveKeep()` unlocks it.
 
 The every-achievement board is the Achievements panel of `/profile/` (`#achievements`). It was
 its own studio page with a nav entry, `/achievements/`, until 2026-11-13; that route is now a
@@ -274,6 +301,20 @@ achievements happen: `/` and `/fortknight/` carry Create-a-profile buttons, and 
 achievement exists with no profile saved, the naming dialog (`askProfileName` in
 `src/lib/profile-name-dialog.js`) opens — once ever, the settled flag riding beside the store under
 `beinsiculous.achievements.profile-prompt`.
+
+## Local arcade players
+
+The engine owns `beinsiculous.games.<slug>.players`. Keep that slot out of
+the site's profile, progress backups, reset controls and Party Room messages.
+The achievement prompt asks for a site name. Wait until focus has left the
+game and the Players dialog is closed before offering it. Game achievements
+and high scores belong to everyone using this browser.
+
+The game page imports `src/styles/game-players.css` for the engine's DOM
+controls and preview. `scripts/lib/players-boot.mjs` exercises focus and the
+site name prompt in the actual bundles. Keep current game screenshots and
+the earlier editor still separate when the two builds show different casts.
+See README for the controls, screenshot fields and versioning checks.
 
 ## Work tracking
 

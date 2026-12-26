@@ -252,8 +252,8 @@ const INVENTED_ROWS = {
     [14, "Saturday", "MEAL", "Prep", null],
   ],
   "Spirituality&Development": [
-    ["Winter", "nearest the first of December", "December to February", "Midwinter", "Rest", "Letters to friends"],
-    ["Summer", "nearest the first of June", "June to August", "Midsummer", "Generosity", "Garden journal"],
+    ["Winter", "On or after December 1", "December to February", "Midwinter", "Rest", "Letters to friends"],
+    ["Summer", "On or after June 1", "June to August", "Midsummer", "Generosity", "Garden journal"],
   ],
   Work: [
     ["Early", "6:00 AM - 12:00 PM"],
@@ -281,18 +281,43 @@ const INVENTED_ROWS = {
   ],
 };
 
+/** The invented household's columns, tab by tab: the ones the contract requires and its own beside them. */
+export const INVENTED_HEADERS = Object.freeze({
+  Cleaning: ["Area", "Bagua", "Room"],
+  "Friends&Family": [
+    "Name", "Date Verified", "Code", "Keep", "Shirt", "Pants", "Shoe", "Height", "Sun-sign",
+    "Venus-rising", "Physical Coloring", "Waist", "Inseam", "Bust", "Style", "Body Type", "Notes",
+  ],
+  Health: ["Conditions", "Reminder"],
+  Meals: [
+    "Season", "Veg - Hero", "Veg - Secondary", "Veg - Tertiary", "Veg - Quaternary", "Fruit - Hero",
+    "Fruit - Secondary", "Fruit - Tertiary", "Starch Hero", "Protein Hero", "Flavor Hero",
+    "Special Occasion Meals", "Salad Dressings", "Soup - Sandwich - Salad on Cooking Saturdays",
+    "Desserts", "Special Occasion Desserts",
+  ],
+  Operations: ["Day Key", "Weekday", "MEAL/TASK", "Day Type", "7:30 AM Inspection"],
+  "Spirituality&Development": ["Season", "Season Start On The Sunday...", "Gregorian Equivalent", "Celebrated Heritage", "Bible Concept Focus", "Other Themes"],
+  Work: ["Block", "Timeframe"],
+  Events: [
+    "Day Key", "Description", "Estimated Start", "Estimated End", "Flexibility", "Travel/Prep Complete",
+    "Time Start", "Time Finished", "Category", "Link",
+  ],
+  Shopping: ["Points", "Requirements"],
+  Tasks: ["Day Key", "Category", "Subject", "Task"],
+});
+
 /** An invented household's slab as `[{ tab, rows }]`, header rows included, in the contract's tab order.
  *  A fresh copy every call, so a test may change any cell of it. */
 export function inventedTabs() {
   return SLAB_TABS.map((contract) => ({
     tab: contract.tab,
-    rows: [[...contract.headers], ...INVENTED_ROWS[contract.tab].map((row) => [...row])],
+    rows: [[...INVENTED_HEADERS[contract.tab]], ...INVENTED_ROWS[contract.tab].map((row) => [...row])],
   }));
 }
 
 /** The headers of `Friends&Family` the invented household stars, and the one cell of them it shows anyway. */
 export const INVENTED_STARRED_HEADERS = Object.freeze(["Shirt", "Pants", "Shoe", "Height", "Sun-sign", "Venus-rising", "Physical Coloring", "Waist", "Inseam", "Bust", "Style", "Body Type"]);
-export const INVENTED_STARRED_CELL = Object.freeze({ person: "Rowan Vale", header: "Sun-sign", written: "Leo*", shown: "Leo" });
+export const INVENTED_STARRED_CELL = Object.freeze({ person: "Rowan Vale", header: "Sun-sign", written: "Leo!", shown: "Leo" });
 
 /** inventedTabs with stars: the personal columns of `Friends&Family` are starred, to keep them off the
  *  screen, and one cell in them ends with a star, to show it anyway. */
@@ -300,9 +325,20 @@ export function inventedTabsWithStars() {
   const tabs = inventedTabs();
   const rows = rowsOf(tabs, "Friends&Family");
   const [headers] = rows;
-  for (const header of INVENTED_STARRED_HEADERS) headers[headers.indexOf(header)] = `${header}*`;
+  for (const header of INVENTED_STARRED_HEADERS) headers[headers.indexOf(header)] = `${header}!`;
   const shownRow = rows.find((row) => row[0] === INVENTED_STARRED_CELL.person);
-  shownRow[headers.indexOf(`${INVENTED_STARRED_CELL.header}*`)] = INVENTED_STARRED_CELL.written;
+  shownRow[headers.indexOf(`${INVENTED_STARRED_CELL.header}!`)] = INVENTED_STARRED_CELL.written;
+  return tabs;
+}
+
+/** The emojis the invented household gives its seasons, in the slab's order. */
+export const INVENTED_SEASON_EMOJIS = Object.freeze(["❄️", "☀️"]);
+
+/** inventedTabsWithStars with a column of the household's own on the seasons tab: an emoji for each
+ *  season, which a wheel shows in place of its numbers. */
+export function inventedTabsWithEmojis() {
+  const tabs = inventedTabsWithStars();
+  for (const [index, row] of rowsOf(tabs, "Spirituality&Development").entries()) row.push(index === 0 ? "Emoji" : INVENTED_SEASON_EMOJIS[index - 1]);
   return tabs;
 }
 

@@ -17,7 +17,7 @@ deliberately read as two different websites:
   **Slabs to keep** (`/fortknight/keep/`); the browser reads it, chisels it into eight **stones**
   and makes a **keep**, a JSON file, for each person the slab names one for. A keep is saved onto
   the profile in that browser or downloaded and handed to someone. With a keep saved, the Overview
-  (`/fortknight/`) shows Day 1 to Day 14 with their weekdays, each day has a page
+  (`/fortknight/`) shows the fortnight on real dates with today in the middle, each day has a page
   (`/fortknight/days/1/` to `/fortknight/days/14/`), and each stone has a page
   (`/fortknight/fixknit/` and seven more). **Achievements** (`/fortknight/achievements/`) shows the
   active profile's unlocked fortnight achievements (`/profile/` holds the every-achievement board).
@@ -93,8 +93,11 @@ import document live outside it, in a gitignored `source/`.
 ## Content
 
 - **Games** live in `src/content/games/*.md`. The filename (minus `.md`) is the
-  URL slug. Frontmatter: `title`, `blurb`, `status`, optional `wasm` path,
-  `screenshots` (paths under `public/`), `order`.
+  URL slug. Each entry gives a `title`, `blurb`, `status`, optional `wasm` path
+  and `order`. Give each item in `screenshots` a `src` path under `public/`
+  and an `alt` description of the actual game frame. The first shot doubles
+  as the WebGPU fallback. If the editor has an older cast, keep its own
+  `editorScreenshot` with the same fields until the editor bundle changes.
 - **Status values**:
   - `playable` — runs in the browser on this site. Requires a `wasm` path
     (enforced at build time).
@@ -119,6 +122,45 @@ import document live outside it, in a gitignored `source/`.
 
 The six game entries are real, and so is every devlog post — the scaffold's
 placeholder is gone.
+
+## Arcade players
+
+Choose **Players** on a game’s title screen to create a nickname, edit an
+outfit or swap seats. Each game saves its own roster in this browser. Start
+a match directly to play as a guest on a fresh device. On a device with
+saved players, choose **Guest** for a seat to play without changing a saved
+outfit. Pause and open **Players** to change gear during a match.
+
+Everyone who plays in this browser shares scores and achievements. The
+site profile is separate. A game progress backup includes high scores and
+achievements only. If storage is blocked, outfits work for the session.
+Clearing site data removes saved players along with other local data.
+
+On the play page, Tab reaches the game. When Players is open, Tab moves
+between its controls. Close it with Cancel or Escape to return to the game,
+then Tab out. Test keyboard focus in both directions and make sure the
+site name prompt waits while Players is in use.
+
+On a phone, tap the arrows above the preview to change pages or scroll
+below the game for the same controls. **Menu** pauses the match. In
+Players, **Menu** discards a draft. Choose **Apply** to keep it. The
+on-screen pad controls P1. P2 needs a keyboard, a controller or another
+device in a Party Room. To pair touch with a single controller, press a
+button so the browser can detect it. In **Settings → Controls**, choose **P2** on the
+**Player** row and cycle **Gamepad** to **Pad 1**. This assigns the
+controller to P2 while P1 keeps the touch controls. Swapping names in
+Players leaves these controls with their seats.
+
+Before publishing changed game pages or bundles, run the local touch
+check in both orientations. It runs in `npm run verify`. The deployment
+workflow does not yet run it. Use `npm run touch` after the site build
+to repeat it and `SCREENSHOTS=<directory>` to keep the frames.
+
+If Chromium’s software adapter produces black WebGPU frames, run
+`TOUCH_NATIVE_GPU=1 npm run verify` on a machine with a working GPU.
+This selects Chromium’s native adapter without forcing a Vulkan backend.
+Both paths check the same pixels. Verify that Menu discards a draft by
+reopening Players and checking Gear.
 
 ## WASM builds
 
@@ -351,7 +393,7 @@ keep the site read before that, its day pages keyed `sun-a` to `sat-b`, its writ
 are gone from the code and preserved at the git tag `web-keep-parked`; a keep in that format still
 stored in a browser is never read, and `/profile/` offers to delete it.
 
-The face's menu is Slabs to keep, a Stones dropdown of the eight stones, and Achievements
+The face's menu is Slabs to keep, a Stones dropdown of the seven stones that have a page, and Achievements
 (`faceNav()` in `src/lib/faces.js`). Every entry has a page, and `scripts/postbuild-check.mjs`
 fails the build if that stops being true.
 

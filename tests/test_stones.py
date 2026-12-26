@@ -26,7 +26,7 @@ const tabs = inventedTabsWithStars();
 for (const emptied of inputs.emptyTabs) rowsOf(tabs, emptied).length = 1;
 const slab = await readSlab(buildSlabFile(tabs));
 if (!slab.ok) throw new Error(slab.reason);
-process.stdout.write(JSON.stringify(chisel(slab.tabs, slab.starred)));
+process.stdout.write(JSON.stringify(chisel(slab)));
 """
 
 
@@ -73,20 +73,19 @@ class StoneSchemaTest(unittest.TestCase):
         for stone in run_node(CUT_THE_INVENTED_SLAB, {"emptyTabs": ["Operations", "Health", "Shopping"]}):
             self.assertEqual(self.problems(stone), [], stone["meta"]["stone"])
 
-    def test_the_schema_names_the_tabs_and_headers_the_slab_contract_does(self):
-        # The schema is a static file and the contract is a module, so the tabs and headers are written
-        # twice. This is what makes that safe: change one alone and this fails.
+    def test_the_schema_names_the_tabs_and_required_headers_the_slab_contract_does(self):
+        # The schema is a static file and the contract is a module, so the tabs and the headers each
+        # must have are written twice. This is what makes that safe: change one alone and this fails.
         contract = run_node(DUMP_THE_CONTRACT, {})
         tabs = self.schema["properties"]["tabs"]["properties"]
         self.assertEqual(list(tabs), [tab["tab"] for tab in contract["tabs"]])
         for tab in contract["tabs"]:
             rows = tabs[tab["tab"]]["items"]
-            self.assertEqual(rows["required"], tab["headers"], tab["tab"])
-            self.assertEqual(list(rows["properties"]), tab["headers"], tab["tab"])
+            self.assertEqual(rows["required"], tab["required"], tab["tab"])
+            self.assertEqual(list(rows["properties"]), tab["required"], tab["tab"])
         starred = self.schema["properties"]["starred"]["properties"]
         self.assertEqual(list(starred), [tab["tab"] for tab in contract["tabs"]])
-        for tab in contract["tabs"]:
-            self.assertEqual(starred[tab["tab"]]["items"]["enum"], tab["headers"], tab["tab"])
+        self.assertEqual(self.schema["properties"]["starredTabs"]["items"]["enum"], [tab["tab"] for tab in contract["tabs"]])
         meta = self.schema["properties"]["meta"]["properties"]
         self.assertEqual(meta["stone"]["enum"], [stone["key"] for stone in contract["stones"]])
         self.assertEqual(meta["name"]["enum"], [stone["name"] for stone in contract["stones"]])
@@ -100,14 +99,18 @@ class StoneSchemaTest(unittest.TestCase):
         self.assertTrue(self.problems({**stone, "meta": {**stone["meta"], "version": True}}))
         self.assertTrue(self.problems({**stone, "days": []}))
         self.assertEqual(self.problems({**stone, "starred": {"Tasks": ["Subject"]}}), [])
-        self.assertTrue(self.problems({**stone, "starred": {"Tasks": ["Subject*"]}}), "a starred header is named without its star")
-        self.assertTrue(self.problems({**stone, "starred": {"Tasks": ["Not A Header"]}}))
+        self.assertTrue(self.problems({**stone, "starred": {"Tasks": ["Subject!"]}}), "a starred header is named without its star")
+        self.assertEqual(self.problems({**stone, "starred": {"Tasks": ["A Column Of The Fort's Own"]}}), [])
         self.assertTrue(self.problems({**stone, "starred": {"Tasks": []}}), "a tab with no starred column is left out")
         self.assertTrue(self.problems({**stone, "starred": {"Chores": ["Task"]}}))
         self.assertTrue(self.problems({**stone, "starred": ["Task"]}))
+        self.assertEqual(self.problems({**stone, "starredTabs": ["Tasks"]}), [])
+        self.assertTrue(self.problems({**stone, "starredTabs": ["Tasks*"]}), "a starred tab is named without its star")
+        self.assertTrue(self.problems({**stone, "starredTabs": []}), "a stone with no starred tab has no list")
+        self.assertTrue(self.problems({**stone, "starredTabs": "Tasks"}))
         self.assertTrue(self.problems({**stone, "tabs": {"Tasks": [{**task, "Task": {"nested": True}}]}}))
-        self.assertTrue(self.problems({**stone, "tabs": {"Tasks": [{**task, "rowNumber": 2}]}}), "a reader's row number is not a stone's")
-        self.assertTrue(self.problems({**stone, "tabs": {"Tasks": [{"Task": "a row missing its other headers"}]}}))
+        self.assertEqual(self.problems({**stone, "tabs": {"Tasks": [{**task, "Emoji": "🌱"}]}}), [], "a column of the fort's own")
+        self.assertTrue(self.problems({**stone, "tabs": {"Tasks": [{"Task": "a row missing its other required headers"}]}}))
         self.assertTrue(self.problems({**stone, "tabs": {"Friends & Family": []}}), "a tab is named as the slab names it")
 
 

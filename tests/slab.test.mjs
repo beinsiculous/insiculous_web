@@ -3,10 +3,10 @@
 // (tests/slab_fixture.mjs says why none is committed).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readSlab } from '../src/lib/slab/read-slab.js';
+import { ROW_NUMBER, readSlab } from '../src/lib/slab/read-slab.js';
 import { decodeEntities } from '../src/lib/slab/xml.js';
 import { SLAB_TABS } from '../src/lib/slab/contract.js';
-import { buildSlabFile, inventedTabs, rowsOf, INVENTED_STARRED_HEADERS, inventedTabsWithStars } from './slab_fixture.mjs';
+import { INVENTED_HEADERS, buildSlabFile, inventedTabs, rowsOf, INVENTED_STARRED_HEADERS, inventedTabsWithStars } from './slab_fixture.mjs';
 
 async function read(tabs, options) {
   return readSlab(buildSlabFile(tabs, options));
@@ -21,13 +21,13 @@ async function refusalAfter(change, options) {
   return result.reason;
 }
 
-test('the invented slab is accepted, tab by tab and keyed by the contract headers', async () => {
+test('the invented slab is accepted, tab by tab and keyed by its own headers', async () => {
   const result = await read(inventedTabs());
   assert.equal(result.ok, true, result.reason);
   assert.deepEqual(Object.keys(result.tabs), SLAB_TABS.map((contract) => contract.tab));
   assert.equal(result.tabs.Tasks.length, 7);
-  assert.deepEqual(result.tabs.Work[0], { rowNumber: 2, Block: 'Early', Timeframe: '6:00 AM - 12:00 PM' });
-  assert.deepEqual(Object.keys(result.tabs.Meals[0]), ['rowNumber', ...SLAB_TABS.find((contract) => contract.tab === 'Meals').headers]);
+  assert.deepEqual(result.tabs.Work[0], { [ROW_NUMBER]: 2, Block: 'Early', Timeframe: '6:00 AM - 12:00 PM' });
+  assert.deepEqual(Object.keys(result.tabs.Meals[0]), INVENTED_HEADERS.Meals);
 });
 
 test('a blank cell does not slide the cells after it into the wrong column', async () => {
@@ -126,7 +126,7 @@ test('a header with spaces at either end is the header, and text cells are trimm
   rowsOf(tabs, 'Work')[1][0] = '  Early ';
   const result = await read(tabs);
   assert.equal(result.ok, true, result.reason);
-  assert.deepEqual(result.tabs.Work[0], { rowNumber: 2, Block: 'Early', Timeframe: '6:00 AM - 12:00 PM' });
+  assert.deepEqual(result.tabs.Work[0], { [ROW_NUMBER]: 2, Block: 'Early', Timeframe: '6:00 AM - 12:00 PM' });
 });
 
 test('names are matched whatever their letter case or spacing, and written back one way', async () => {
@@ -171,11 +171,16 @@ test('a file that is not a spreadsheet is refused in one sentence', async () => 
 const REFUSALS = [
   ['a missing tab', (tabs) => tabs.splice(2, 1), 'The slab has no `Health` tab; a Fort Knight slab has ten tabs, one for each category.'],
   ['an extra tab', (tabs) => tabs.push({ tab: 'FortKnight', rows: [['Category']] }), 'The slab has a tab named `FortKnight`; a Fort Knight slab has its ten category tabs and no other.'],
-  ['a header that differs', (tabs) => { rowsOf(tabs, 'Cleaning')[0][1] = 'Feng Shui'; }, 'Cell B1 of the `Cleaning` tab must be the header `Bagua`, and it says `Feng Shui`.'],
-  ['a missing header', (tabs) => { rowsOf(tabs, 'Tasks')[0][3] = null; }, 'Cell D1 of the `Tasks` tab must be the header `Task`, and it is blank.'],
-  ['a cell outside the columns', (tabs) => { rowsOf(tabs, 'Health')[2][2] = 'a stray note'; }, 'Cell C3 of the `Health` tab is outside its 2 columns; move or clear it.'],
-  ['a lone cell that is not in A1', (tabs) => { rowsOf(tabs, 'Work').splice(0, Infinity, [null, 'Timeframe']); }, 'Cell A1 of the `Work` tab must be the header `Block`, and it is blank.'],
-  ['a lone stray number', (tabs) => { rowsOf(tabs, 'Shopping').splice(0, Infinity, [42]); }, 'Cell A1 of the `Shopping` tab must be the header `Points`, and it says `42`.'],
+  ['a required header renamed', (tabs) => { rowsOf(tabs, 'Cleaning')[0][2] = 'Rooms'; }, 'The `Cleaning` tab has no `Room` column. It needs a column headed `Room`; every other column is yours.'],
+  ['a required header left blank', (tabs) => { rowsOf(tabs, 'Tasks')[0][3] = null; }, 'The `Tasks` tab has no `Task` column. It needs columns headed `Day Key`, `Category`, `Subject` and `Task`, in any order; every other column is yours.'],
+  ['a required header in another letter case', (tabs) => { rowsOf(tabs, 'Meals')[0][0] = 'season'; }, 'Cell A1 of the `Meals` tab must say `Season` exactly: the site reads that column by its header.'],
+  ['a required header misspelled under a mark', (tabs) => { rowsOf(tabs, 'Meals')[0][0] = 'Seasons!'; }, 'The `Meals` tab has no `Season` column. It needs a column headed `Season`; every other column is yours.'],
+  ['a cell in a column with no header', (tabs) => { rowsOf(tabs, 'Health')[2][2] = 'a stray note'; }, 'Cell C3 of the `Health` tab is in a column with no header; write a header in cell C1 or clear the cell.'],
+  ['two columns under one header', (tabs) => { rowsOf(tabs, 'Health')[0][1] = ' conditions'; }, 'The `Health` tab has two columns headed `conditions`, in cells A1 and B1; give each column its own header.'],
+  ['a mark with no header', (tabs) => { rowsOf(tabs, 'Health')[0][1] = '!'; }, 'Cell B1 of the `Health` tab is a mark with no header; write the column\'s name before the `!`.'],
+  ['a lone header of the fort\'s own on a tab that needs another', (tabs) => { rowsOf(tabs, 'Cleaning').splice(0, Infinity, ['Area']); }, 'The `Cleaning` tab has no `Room` column. It needs a column headed `Room`; every other column is yours.'],
+  ['a lone header carrying the old mark', (tabs) => { rowsOf(tabs, 'Meals').splice(0, Infinity, ['Season*']); }, 'Cell A1 of the `Meals` tab says `Season*`. The mark that keeps a column off the screen is now `!`: write `Season!`.'],
+  ['a lone cell that is not in A1', (tabs) => { rowsOf(tabs, 'Work').splice(0, Infinity, [null, 'Timeframe']); }, 'The `Work` tab has no `Block` column. It needs columns headed `Block` and `Timeframe`, in any order; every other column is yours.'],
   ['a tab that points at a category slab', (tabs) => { rowsOf(tabs, 'Meals').splice(0, Infinity, ['MealsSlab.xlsx']); }, 'The `Meals` tab points at a category slab (MealsSlab.xlsx), and category slabs are not accepted yet; put that category\'s rows on the tab itself.'],
   ['a formula error', (tabs) => { rowsOf(tabs, 'Shopping')[1][0] = { error: '#REF!' }; }, 'Cell A2 of the `Shopping` tab holds a formula error (#REF!); correct the cell and upload again.'],
   ['a day key out of range', (tabs) => { rowsOf(tabs, 'Tasks')[2][0] = 15; }, 'Cell A3 of the `Tasks` tab must be a day key, a whole number from 1 to 14, and it says `15`.'],
@@ -185,13 +190,13 @@ const REFUSALS = [
   ['a day twice in Operations', (tabs) => { rowsOf(tabs, 'Operations')[9][0] = 8; }, 'The `Operations` tab has day 8 twice, in rows 9 and 10.'],
   ['a weekday not written in full', (tabs) => { rowsOf(tabs, 'Operations')[3][1] = 'Tue'; }, 'Cell B4 of the `Operations` tab must be a weekday written in full, such as Sunday, and it says `Tue`.'],
   ['weekdays that do not run on', (tabs) => { rowsOf(tabs, 'Operations')[3][1] = 'Friday'; }, 'Cell B4 of the `Operations` tab says Friday for day 3; counting on from day 1, a Sunday, it must be Tuesday.'],
-  ['a blank Recipient', (tabs) => { rowsOf(tabs, 'Friends&Family')[6][0] = null; }, 'Cell A7 of the `Friends&Family` tab is blank; every row needs a `Recipient`.'],
-  ['a Recipient twice', (tabs) => { rowsOf(tabs, 'Friends&Family')[6][0] = 'ASH VALE'; }, 'The `Friends&Family` tab names `ASH VALE` twice, in rows 4 and 7; each `Recipient` must be different.'],
+  ['a blank Name', (tabs) => { rowsOf(tabs, 'Friends&Family')[6][0] = null; }, 'Cell A7 of the `Friends&Family` tab is blank; every row needs a `Name`.'],
+  ['a Name twice', (tabs) => { rowsOf(tabs, 'Friends&Family')[6][0] = 'ASH VALE'; }, 'The `Friends&Family` tab names `ASH VALE` twice, in rows 4 and 7; each `Name` must be different.'],
   ['a Keep cell that is not a keep type', (tabs) => { rowsOf(tabs, 'Friends&Family')[1][3] = 'Commander'; }, 'Cell D2 of the `Friends&Family` tab says `Commander`; a `Keep` cell must be Champion, Knight, Royal or Guest, or blank.'],
   ['no Champion', (tabs) => { rowsOf(tabs, 'Friends&Family')[1][3] = 'Knight'; }, 'The `Friends&Family` tab names no Champion; exactly one row\'s `Keep` cell must say Champion.'],
   ['two Champions', (tabs) => { rowsOf(tabs, 'Friends&Family')[2][3] = 'Champion'; }, 'The `Friends&Family` tab names 2 Champions, in rows 2 and 3; exactly one row\'s `Keep` cell must say Champion.'],
-  ['a Category that is neither a category nor a person', (tabs) => { rowsOf(tabs, 'Tasks')[1][1] = 'Gardening'; }, 'Cell B2 of the `Tasks` tab must name one of the ten categories or a `Recipient` from the `Friends&Family` tab, and it says `Gardening`.'],
-  ['a blank Category', (tabs) => { rowsOf(tabs, 'Events')[2][8] = null; }, 'Cell I3 of the `Events` tab must name one of the ten categories or a `Recipient` from the `Friends&Family` tab, and it is blank.'],
+  ['a Category that is neither a category nor a person', (tabs) => { rowsOf(tabs, 'Tasks')[1][1] = 'Gardening'; }, 'Cell B2 of the `Tasks` tab must name one of the ten categories or a `Name` from the `Friends&Family` tab, and it says `Gardening`.'],
+  ['a blank Category', (tabs) => { rowsOf(tabs, 'Events')[2][8] = null; }, 'Cell I3 of the `Events` tab must name one of the ten categories or a `Name` from the `Friends&Family` tab, and it is blank.'],
   ['a room spelled two ways', (tabs) => { rowsOf(tabs, 'Operations')[2][4] = 'kitchen'; }, 'The same room is written two ways: `Kitchen` in row 3 of the `Cleaning` tab and `kitchen` in row 3 of the `Operations` tab; use one spelling.'],
   ['an inspection of a room Cleaning does not list', (tabs) => { rowsOf(tabs, 'Operations')[2][4] = 'Scullery'; }, 'Row 3 of the `Operations` tab inspects `Scullery`, which is not a `Room` on the `Cleaning` tab; use the room\'s name from that tab.'],
   ['more blocks than a day has', (tabs) => { for (let block = 4; block <= 25; block += 1) rowsOf(tabs, 'Work').push([`Block ${block}`, 'later']); }, 'The `Work` tab has 25 blocks; a day has from 1 to 24.'],
@@ -228,38 +233,135 @@ test('a starred header is the same header, and the slab says which columns are s
 
 test('a star may sit anywhere in a header, and any tab may have one', async () => {
   const tabs = inventedTabs();
-  rowsOf(tabs, 'Events')[0][9] = '* Link';
-  rowsOf(tabs, 'Health')[0][0] = `${rowsOf(tabs, 'Health')[0][0]} *`;
+  rowsOf(tabs, 'Events')[0][9] = '! Link';
+  rowsOf(tabs, 'Health')[0][0] = `${rowsOf(tabs, 'Health')[0][0]} !`;
   const result = await read(tabs);
   assert.equal(result.ok, true, result.reason);
   assert.deepEqual(Object.keys(result.starred).sort(), ['Events', 'Health']);
   assert.deepEqual(result.starred.Events, ['Link']);
 });
 
-test('a star does not excuse a header that is otherwise wrong', async () => {
+test('a column that is not required is the fort\'s own: added, renamed, moved or removed', async () => {
   const tabs = inventedTabs();
-  rowsOf(tabs, 'Friends&Family')[0][4] = 'Shirts*';
+  // A new column in B, which moves a required one along.
+  for (const [index, row] of rowsOf(tabs, 'Spirituality&Development').entries()) row.splice(1, 0, index === 0 ? 'Emoji' : '🌱');
+  rowsOf(tabs, 'Cleaning')[0][1] = 'Feng Shui';
+  for (const row of rowsOf(tabs, 'Tasks')) row.reverse();
+  for (const row of rowsOf(tabs, 'Friends&Family')) row.splice(4, 13);
+  rowsOf(tabs, 'Shopping').splice(0, Infinity, [42]);
   const result = await read(tabs);
-  assert.equal(result.ok, false);
-  assert.match(result.reason, /must be the header `Shirt`, and it says `Shirts\*`/);
+  assert.equal(result.ok, true, result.reason);
+  const [season] = result.tabs['Spirituality&Development'];
+  assert.deepEqual(Object.keys(season), ['Season', 'Emoji', ...INVENTED_HEADERS['Spirituality&Development'].slice(1)]);
+  assert.equal(season.Emoji, '🌱');
+  assert.equal(season['Season Start On The Sunday...'], rowsOf(inventedTabs(), 'Spirituality&Development')[1][1]);
+  assert.deepEqual(Object.keys(result.tabs.Cleaning[0]), ['Area', 'Feng Shui', 'Room']);
+  assert.deepEqual(Object.keys(result.tabs.Tasks[0]), ['Task', 'Subject', 'Category', 'Day Key']);
+  assert.equal(result.tabs.Tasks[0]['Day Key'], 1);
+  assert.deepEqual(Object.keys(result.tabs['Friends&Family'][0]), ['Name', 'Date Verified', 'Code', 'Keep']);
+  assert.deepEqual(result.tabs.Shopping, []);
+});
+
+test('a tab\'s headers are listed in the slab\'s order, which a row\'s keys cannot carry', async () => {
+  const tabs = inventedTabs();
+  for (const [index, row] of rowsOf(tabs, 'Shopping').entries()) row.push(index === 0 ? 2027 : 'a', index === 0 ? '2026' : 'b');
+  const result = await read(tabs);
+  assert.equal(result.ok, true, result.reason);
+  assert.deepEqual(result.headers.Shopping, ['Points', 'Requirements', '2027', '2026']);
+  assert.equal(result.tabs.Shopping[0]['2027'], 'a');
+  assert.deepEqual(result.headers.Meals, INVENTED_HEADERS.Meals);
+  assert.deepEqual(Object.keys(result.headers), SLAB_TABS.map((contract) => contract.tab));
+});
+
+test('a column the site reads only when it is there may be left out, but not misspelled', async () => {
+  const tabs = inventedTabs();
+  for (const row of rowsOf(tabs, 'Operations')) row.length = 2;
+  for (const row of rowsOf(tabs, 'Spirituality&Development')) row.splice(0, 2);
+  const result = await read(tabs);
+  assert.equal(result.ok, true, result.reason);
+  assert.deepEqual(result.headers.Operations, ['Day Key', 'Weekday']);
+  assert.deepEqual(result.headers['Spirituality&Development'], INVENTED_HEADERS['Spirituality&Development'].slice(2));
+
+  assert.equal(await refusalAfter((changed) => { rowsOf(changed, 'Operations')[0][3] = 'day type'; }), 'Cell D1 of the `Operations` tab must say `Day Type` exactly: the site reads that column by its header.');
+  assert.equal(await refusalAfter((changed) => { rowsOf(changed, 'Work')[0].push('emoji'); }), 'Cell C1 of the `Work` tab must say `Emoji` exactly: the site reads that column by its header.');
+});
+
+test('a slab that still heads the people\'s column Recipient is told what to write', async () => {
+  assert.equal(await refusalAfter((changed) => { rowsOf(changed, 'Friends&Family')[0][0] = 'Recipient'; }), 'Cell A1 of the `Friends&Family` tab says `Recipient`. That column is now headed `Name`: write `Name`.');
+  assert.equal(await refusalAfter((changed) => { rowsOf(changed, 'Friends&Family')[0][0] = 'Recipient@'; }), 'Cell A1 of the `Friends&Family` tab says `Recipient@`. That column is now headed `Name`: write `Name@`.');
+  for (const marked of ['Recipient*', 'recipient*', 'Recipient*@']) assert.match(await refusalAfter((changed) => { rowsOf(changed, 'Friends&Family')[0][0] = marked; }), /Remove the `\*`: the site reads that column/, marked);
+  assert.match(await refusalAfter((changed) => { rowsOf(changed, 'Friends&Family')[0][4] = 'Shirt*@'; }), /write `Shirt!@`\.$/);
+  // A fort may keep a column of its own headed Recipient beside Name, and a miscased Name is what is named.
+  const both = inventedTabs();
+  for (const [index, row] of rowsOf(both, 'Friends&Family').entries()) row.push(index === 0 ? 'Recipient' : null);
+  assert.equal((await read(both)).ok, true);
+  assert.equal(await refusalAfter((changed) => { for (const [index, row] of rowsOf(changed, 'Friends&Family').entries()) row.push(index === 0 ? 'Recipient' : null); rowsOf(changed, 'Friends&Family')[0][0] = 'name'; }), 'Cell A1 of the `Friends&Family` tab must say `Name` exactly: the site reads that column by its header.');
+});
+
+test('a refusal names the cell where a moved column now is', async () => {
+  const reason = await refusalAfter((tabs) => {
+    for (const row of rowsOf(tabs, 'Tasks')) row.reverse();
+    rowsOf(tabs, 'Tasks')[2][3] = 15;
+  });
+  assert.equal(reason, 'Cell D3 of the `Tasks` tab must be a day key, a whole number from 1 to 14, and it says `15`.');
+});
+
+test('a header may be any text a cell holds, and never reaches a row\'s prototype', async () => {
+  const tabs = inventedTabs();
+  for (const [index, row] of rowsOf(tabs, 'Health').entries()) row.push(index === 0 ? '__proto__' : 'a note', index === 0 ? 'rowNumber' : 7);
+  const result = await read(tabs);
+  assert.equal(result.ok, true, result.reason);
+  const [row] = result.tabs.Health;
+  assert.deepEqual(Object.keys(row), ['Conditions', 'Reminder', '__proto__', 'rowNumber']);
+  assert.equal(Object.getOwnPropertyDescriptor(row, '__proto__').value, 'a note');
+  assert.equal(row.rowNumber, 7);
+  assert.equal(row[ROW_NUMBER], 2);
 });
 
 test('a column the site reads cannot be starred', async () => {
-  for (const [tab, column, header] of [['Operations', 1, 'Weekday'], ['Friends&Family', 0, 'Recipient'], ['Tasks', 1, 'Category'], ['Cleaning', 2, 'Room']]) {
+  for (const [tab, column, header] of [['Operations', 1, 'Weekday'], ['Friends&Family', 0, 'Name'], ['Tasks', 1, 'Category'], ['Cleaning', 2, 'Room']]) {
     const tabs = inventedTabs();
-    rowsOf(tabs, tab)[0][column] = `${header}*`;
+    rowsOf(tabs, tab)[0][column] = `${header}!`;
     const result = await read(tabs);
     assert.equal(result.ok, false, header);
-    assert.match(result.reason, new RegExp(`of the \`${tab}\` tab stars the \`${header}\` column, which cannot be starred`));
+    assert.match(result.reason, new RegExp(`of the \`${tab}\` tab marks the \`${header}\` column with \`!\`, which cannot be kept off the screen`));
   }
 });
 
-test('a starred first header alone on a tab is a damaged header row, not a category slab', async () => {
+test('a starred header alone on a tab is a one-column tab, not a category slab', async () => {
   const tabs = inventedTabs();
   const health = rowsOf(tabs, 'Health');
   health.length = 1;
-  health[0] = [`${health[0][0]}*`];
+  health[0] = [`${health[0][0]}!`];
+  rowsOf(tabs, 'Meals').splice(0, Infinity, ['Season!']);
+  const result = await read(tabs);
+  assert.equal(result.ok, true, result.reason);
+  assert.deepEqual(result.starred, { Health: ['Conditions'], Meals: ['Season'] });
+});
+
+test('a file name alone on a tab with no required column still points at a category slab', async () => {
+  const reason = await refusalAfter((tabs) => { rowsOf(tabs, 'Health').splice(0, Infinity, ['HealthSlab.xlsx']); });
+  assert.match(reason, /^The `Health` tab points at a category slab \(HealthSlab\.xlsx\)/);
+});
+
+test('a header or a tab marked with the asterisk the site read before is refused, and told the mark', async () => {
+  const tabs = inventedTabs();
+  rowsOf(tabs, 'Friends&Family')[0][4] = 'Shirt*';
   const result = await read(tabs);
   assert.equal(result.ok, false);
-  assert.match(result.reason, /Cell B1 of the `Health` tab must be the header/);
+  assert.match(result.reason, /^Cell E1 of the `Friends&Family` tab says `Shirt\*`\. The mark that keeps a column off the screen is now `!`: write `Shirt!`\.$/);
+
+  const protectedHeader = inventedTabs();
+  rowsOf(protectedHeader, 'Operations')[0][1] = 'Weekday*';
+  assert.match((await read(protectedHeader)).reason, /Remove the `\*`: the site reads that column/);
+
+  const formerTab = inventedTabs();
+  formerTab.find((entry) => entry.tab === 'Shopping').tab = 'Shopping*';
+  assert.match((await read(formerTab)).reason, /a tab named `Shopping\*`\. The mark that keeps a tab off the screen is now `!`: name it `Shopping!`\./);
+
+  const marked = inventedTabs();
+  marked.find((entry) => entry.tab === 'Shopping').tab = 'Shopping!';
+  const read2 = await read(marked);
+  assert.equal(read2.ok, true, read2.reason);
+  assert.deepEqual(read2.starredTabs, ['Shopping']);
 });

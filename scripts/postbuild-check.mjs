@@ -6,7 +6,7 @@
 //    generated /games/<slug>/ page in dist/.
 // 2. Cloudflare Pages rejects any single asset over 25 MiB. Catch oversized
 //    files (usually .wasm) locally instead of at deploy time.
-// 3. Every `wasm`/`editor`/`capsule`/`namePlate`/`screenshots` path in games frontmatter must
+// 3. Every `wasm`/`editor`/`capsule`/`namePlate`/`screenshots`/`editorScreenshot` path in games frontmatter must
 //    exist as a file in dist/ — a typo'd path should fail the build, not
 //    surface when a visitor hits Play.
 // 4. Static accessibility checks on every built page: <html lang>, exactly one <h1>, alt on
@@ -46,6 +46,7 @@
 
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
+import { gameAssets } from './lib/game-assets.mjs';
 import { findGluedBoundaries, findStraightApostrophes } from './lib/prose-check.mjs';
 import { findRedirectProblems } from './lib/redirects-check.mjs';
 import {
@@ -127,60 +128,39 @@ try {
   errors.push(error.message);
 }
 
-// Frontmatter asset references: naive-but-sufficient extraction for this
-// repo's own frontmatter style (quoted paths; screenshots as an inline
-// [...] array or "- item" lines).
+// Check every referenced asset in the built game pages.
 if (existsSync(DIST) && existsSync(CONTENT_GAMES)) {
   walk(CONTENT_GAMES, (path) => {
     if (!path.endsWith('.md')) return;
-    const source = readFileSync(path, 'utf8');
-    const frontmatter = source.split(/^---\s*$/m)[1] ?? '';
-    const refs = [];
-
+    const assets = gameAssets(readFileSync(path, 'utf8'));
     for (const field of ['wasm', 'editor']) {
-      const bundle = frontmatter.match(new RegExp(`^${field}:\\s*['"]([^'"]+)['"]`, 'm'));
-      if (bundle && !bundleEntrypoints.has(bundle[1])) {
-        errors.push(`${path}: ${field} '${bundle[1]}' must point to a recorded versioned bundle's game.js.`);
+      const bundle = assets[field];
+      if (bundle && !bundleEntrypoints.has(bundle)) {
+        errors.push(`${path}: ${field} '${bundle}' must point to a recorded versioned bundle's game.js.`);
       }
     }
 
-    for (const field of ['capsule', 'namePlate']) {
-      const image = frontmatter.match(new RegExp(`^${field}:\\s*['"]([^'"]+)['"]`, 'm'));
-      if (image) refs.push(image[1]);
+    if (assets.formerSlug) {
+      // Only games with an editor bundle have a per-game playground page.
+      const sections = assets.editor ? ['games', 'playground'] : ['games'];
+      renamedGames.push({ entry: path, slug: basename(path, '.md'), formerSlug: assets.formerSlug, sections });
     }
 
-    const formerSlug = frontmatter.match(/^formerSlug:\s*['"]?([a-z0-9-]+)['"]?/m);
-    if (formerSlug) {
-      // The playground page exists only for an entry whose `editor` is a path, so only that entry
-      // owes the playground redirect lines; a blank `editor:` builds no page and owes none.
-      const sections = /^editor:\s*['"]?\/[^\s'"]+/m.test(frontmatter) ? ['games', 'playground'] : ['games'];
-      renamedGames.push({ entry: path, slug: basename(path, '.md'), formerSlug: formerSlug[1], sections });
-    }
-
-    // An unknown slug is not an error on the playground — it opens the first project instead —
-    // so a typo here would ship a button that silently opens Examples. Quotes are optional:
-    // the collection schema already pins the slug's alphabet.
-    const project = frontmatter.match(/^playgroundProject:\s*['"]?([a-z0-9-]+)['"]?/m);
+    // An unknown project opens the first example instead of the intended game.
+    const project = assets.playgroundProject;
     if (project) {
       const slugs = existsSync(PLAYGROUND_PROJECTS)
         ? JSON.parse(readFileSync(PLAYGROUND_PROJECTS, 'utf8')).map((entry) => entry.slug)
         : [];
-      if (!slugs.includes(project[1])) {
+      if (!slugs.includes(project)) {
         errors.push(
-          `${path}: playgroundProject '${project[1]}' is not in ${PLAYGROUND_PROJECTS} ` +
+          `${path}: playgroundProject '${project}' is not in ${PLAYGROUND_PROJECTS} ` +
           `(${slugs.join(', ') || 'file missing'}).`
         );
       }
     }
 
-    const inline = frontmatter.match(/^screenshots:\s*\[([^\]]*)\]/m);
-    const block = frontmatter.match(/^screenshots:\s*\n((?:\s+-\s+.*\n?)+)/m);
-    for (const list of [inline?.[1], block?.[1]]) {
-      if (!list) continue;
-      for (const quoted of list.matchAll(/['"]([^'"]+)['"]/g)) refs.push(quoted[1]);
-    }
-
-    for (const ref of refs) {
+    for (const ref of assets.images) {
       const target = join(DIST, ref.replace(/^\//, ''));
       if (!existsSync(target) || !statSync(target).isFile()) {
         errors.push(

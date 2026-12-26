@@ -9,7 +9,7 @@ import { keepKey } from "../../src/lib/keeps/keep-store.js";
 import { keepHolders, makeKeep } from "../../src/lib/keeps/make-keep.js";
 import { chisel } from "../../src/lib/slab/chisel.js";
 import { readSlab } from "../../src/lib/slab/read-slab.js";
-import { buildSlabFile, inventedTabsWithStars } from "../../tests/slab_fixture.mjs";
+import { inventedTabsWithEmojis, buildSlabFile, inventedTabsWithStars } from "../../tests/slab_fixture.mjs";
 
 export const WIDE_FACE_VIEWPORT = { width: 1920, height: 900 };
 
@@ -42,10 +42,15 @@ export const SEEDED_SITE_ACHIEVEMENTS = JSON.stringify({
 const inventedSlabBytes = buildSlabFile(inventedTabsWithStars());
 const inventedSlab = await readSlab(inventedSlabBytes);
 if (!inventedSlab.ok) throw new Error(`the invented slab was refused: ${inventedSlab.reason}`);
-const inventedStones = chisel(inventedSlab.tabs, inventedSlab.starred);
+const inventedStones = chisel(inventedSlab);
 const [championHolder, knightHolder] = keepHolders(inventedStones);
 export const championKeepSeed = JSON.stringify(makeKeep(inventedStones, championHolder));
 export const knightKeepSeed = JSON.stringify(makeKeep(inventedStones, knightHolder));
+// The same household with an emoji for each of its seasons, for the wheel that shows them.
+const slabWithEmojis = await readSlab(buildSlabFile(inventedTabsWithEmojis()));
+if (!slabWithEmojis.ok) throw new Error(`the invented slab with emojis was refused: ${slabWithEmojis.reason}`);
+const stonesWithEmojis = chisel(slabWithEmojis);
+const championKeepWithEmojisSeed = JSON.stringify(makeKeep(stonesWithEmojis, keepHolders(stonesWithEmojis)[0]));
 /** Where the seeded profile's keep is stored. */
 export const SEEDED_KEEP_KEY = keepKey(SEEDED_PROFILE.activeWeightsId);
 /** A saved profile holding the Champion's keep: the state every keep-fed page is audited in. */
@@ -53,6 +58,7 @@ export const PROFILE_WITH_KEEP_SEED = {
   "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE),
   [SEEDED_KEEP_KEY]: championKeepSeed,
 };
+const PROFILE_WITH_EMOJI_KEEP_SEED = { ...PROFILE_WITH_KEEP_SEED, [SEEDED_KEEP_KEY]: championKeepWithEmojisSeed };
 // The scenario that uploads a slab runs inside the page, which cannot be handed bytes. They ride in on
 // a storage record the scenario reads and removes before it builds the file.
 const SLAB_HANDOVER_KEY = "gate.invented-slab";
@@ -137,17 +143,20 @@ export async function addPopulatedStateInitScript(target) {
   );
 }
 
-// Keep-fed routes audited a second time with a Knight's keep saved. A Knight's keep carries four of
-// the eight stones, and of Events, Tasks and Friends&Family only the knight's own rows, so these pages
+// Keep-fed routes audited a second time with a Knight's keep saved. A Knight's keep carries seven of
+// the eight stones, of Events, Tasks and Friends&Family only the knight's own rows, and of the fort's
+// own tabs only the columns the site reads, so these pages
 // take their other states: a stone the
-// keep does not carry, and tabs with a single row.
+// keep does not carry, and tabs with a single row. The Overview draws the Fort Knight stone's tabs.
 export const KNIGHT_KEEP_ROUTES = new Set([
   "/fortknight/",
   "/fortknight/keep/",
-  "/fortknight/fortknight/",
   "/fortknight/fixknit/",
   "/fortknight/funknee/",
   "/fortknight/folkknowledge/",
+  "/fortknight/foekiss/",
+  "/fortknight/forkknife/",
+  "/fortknight/freshkeep/",
 ]);
 
 /** What the page sweep cannot see, opened and then audited: one entry per element and state.
@@ -308,6 +317,36 @@ export const OPENED_ELEMENT_ROUTES = [
     },
   },
   {
+    // The page opens on the keep's own person; everyone else is drawn only once this is pressed.
+    route: "/fortknight/folkknowledge/",
+    seed: PROFILE_WITH_KEEP_SEED,
+    label: "all fort knights",
+    shots: true,
+    waitFor: ".fort-knight-groups",
+    open: () => {
+      const button = [...document.querySelectorAll(".period-actions button")].find((entry) => entry.textContent.startsWith("All fort knights"));
+      if (!button) return "the All fort knights button was not found";
+      button.click();
+      return true;
+    },
+  },
+  ...[["wheel with the slab's emojis", undefined], ["wheel with the slab's emojis, phone", { width: 320, height: 844 }]].map(([label, viewport]) => ({
+    // Every other keep the gates save has no Emoji column, so its wheels carry numbers.
+    route: "/fortknight/foekiss/",
+    seed: PROFILE_WITH_EMOJI_KEEP_SEED,
+    label,
+    viewport,
+    shots: true,
+    waitFor: ".fortnight-season-list-emoji",
+    open: () => {
+      if (document.querySelectorAll(".fortnight-wheel-emoji").length !== 2) return "the wheel did not take the two seasons' emojis";
+      // On a phone the ☰ is opened as well: the announce gate wants the navigation landmark in the tree.
+      const menu = document.querySelector("details.menu");
+      if (menu && window.innerWidth < 600) menu.open = true;
+      return true;
+    },
+  })),
+  {
     route: "/fortknight/fixknit/",
     seed: PROFILE_WITH_KEEP_SEED,
     label: "stones dropdown at the wide fold",
@@ -316,7 +355,7 @@ export const OPENED_ELEMENT_ROUTES = [
     waitFor: "details.nav-stones[open]",
     open: () => {
       const inside = document.querySelectorAll(".nav-stones-panel a");
-      if (inside.length !== 8) return `expected eight stones in the dropdown, found ${inside.length}`;
+      if (inside.length !== 7) return `expected seven stones in the dropdown, found ${inside.length}`;
       const details = document.querySelector("details.nav-stones");
       if (!details) return "details.nav-stones not found";
       details.open = true;
@@ -334,7 +373,7 @@ export const OPENED_ELEMENT_ROUTES = [
     waitFor: "details.nav-stones[open]",
     open: () => {
       const inside = document.querySelectorAll(".nav-stones-panel a");
-      if (inside.length !== 8) return `expected eight stones in the dropdown, found ${inside.length}`;
+      if (inside.length !== 7) return `expected seven stones in the dropdown, found ${inside.length}`;
       const menu = document.querySelector("details.menu");
       const details = document.querySelector("details.nav-stones");
       if (!menu || !details) return "details.menu or details.nav-stones not found";

@@ -37,6 +37,7 @@ export const ACHIEVEMENT_TYPES = Object.freeze(["insiculous", "game", "fortknigh
 export const ACHIEVEMENTS = Object.freeze([
   { id: "player", type: "insiculous", title: "Player", description: "Opened the games page." },
   { id: "moved-in", type: "fortknight", title: "Moved In", description: "Saved a keep." },
+  { id: "bump-in-the-road", type: "fortknight", title: "Bump in the Road", description: "Had your keep bumped by an updated chisel." },
 ]);
 
 /** This browser's site unlock records, [{id, unlockedAt: Date|null}] — malformed storage reads as
@@ -150,10 +151,10 @@ export async function maybePromptForProfile(options = {}) {
     const current = loadSettings();
     const takenIds = takenProfileIds(current);
     const chosen = await askProfileName({
-      title: "You earned your first achievement",
+      title: "You earned your first achievement. Choose a site name?",
       name: unusedProfileName(takenIds),
       takenIds,
-      confirmLabel: "Create profile",
+      confirmLabel: "Use site name",
       canCancel: true,
       commit(typedName) {
         const settings = loadSettings(); // re-read here: the dialog may have been open a while

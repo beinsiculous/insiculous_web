@@ -136,7 +136,7 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
       fileStatus.textContent = slab.reason;
       return;
     }
-    const stones = chisel(slab.tabs, slab.starred);
+    const stones = chisel(slab);
     const holders = keepHolders(stones);
     listKeeps(holders.map((holder) => {
       if (holder.made) return keepRow(makeKeep(stones, holder), { canDownload: true });

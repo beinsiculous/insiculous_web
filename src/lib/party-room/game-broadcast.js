@@ -1,10 +1,13 @@
 // The host's side of the live view: the game's canvas and sound as WebRTC media, sent to every
-// guest on the peer connection the room already opens. The game itself knows nothing about it.
+// guest on the peer connection the room already opens. A game with local profiles decides when its picture can be shared.
 //
 // Both tracks are promised before they exist. A room can open while its game is still loading, and
 // the sound only shows itself once the game plays some; a sender with no track negotiates all the
 // same, so neither has to renegotiate later.
 
+import { createPictureGuard } from './picture-guard.js';
+
+const PICTURE_ATTEMPTS = 3;
 const VIDEO_MAX_BITS_PER_SECOND = 2_500_000;
 const VIDEO_MAX_FRAMES_PER_SECOND = 60;
 /** Voice is tuned far lower than this by default, and the games play music. */
@@ -52,8 +55,8 @@ export function tapPageSound(onTrack, AudioNodeCtor = globalThis.AudioNode) {
 
 /**
  * Copies the game's picture, without the host's own on-screen controls, into a canvas of its own
- * each time the engine draws. `onCanvas` gets that canvas once it holds a first frame; a game
- * whose canvas is all picture never calls it. Returns the function that stops copying.
+ * each time the engine draws. Return false from `onCanvas` to retry on the next public frame.
+ * A game whose canvas is all picture never calls it. Returns the function that stops copying.
  */
 export function copyPicture(findCanvas, onCanvas, {
   eventTarget = globalThis,
@@ -75,10 +78,8 @@ export function copyPicture(findCanvas, onCanvas, {
     if (copy.width !== copyWidth || copy.height !== copyHeight) Object.assign(copy, { width: copyWidth, height: copyHeight });
     // Within the event: a WebGPU canvas is blank to a copy made any later.
     surface.drawImage(canvas, x, y, width, height, 0, 0, copyWidth, copyHeight);
-    // Only after a copy has worked: a phone can refuse the first ones, and the next may do.
-    if (handedOver) return;
-    onCanvas(copy);
-    handedOver = true;
+    // Drawing the crop can succeed before a phone is ready to capture it.
+    if (!handedOver) handedOver = onCanvas(copy) !== false;
   };
   eventTarget.addEventListener(PICTURE_EVENT, draw);
   return () => eventTarget.removeEventListener(PICTURE_EVENT, draw);
@@ -86,6 +87,9 @@ export function copyPicture(findCanvas, onCanvas, {
 
 export function createGameBroadcast({
   findCanvas = () => null,
+  getPictureListener = () => null,
+  onPictureHeld = () => {},
+  onPictureError = () => {},
   tapSound = tapPageSound,
   watchPicture = copyPicture,
   MediaStreamCtor = globalThis.MediaStream,
@@ -96,8 +100,8 @@ export function createGameBroadcast({
       game a late picture is worse than a sound a moment out of step. */
   const streams = MediaStreamCtor ? { video: new MediaStreamCtor(), audio: new MediaStreamCtor() } : null;
   const guests = new Set();
-  /** Tracks no longer sent to new guests that an older one may still be watching. */
-  const replacedTracks = new Set();
+  const picture = createPictureGuard({ getPictureListener, onPictureHeld, onPictureError });
+  let pictureAttempts = 0;
   let videoTrack = null;
   let audioTrack = null;
   let videoScale = 1;
@@ -164,10 +168,19 @@ export function createGameBroadcast({
     if (audioTrack) updateSender(guest.audio, 'audio');
   }
 
-  /** Sends what `canvas` shows from now on, in place of what was filmed before. */
+  /** Return true once a protected track is ready to replace the previous picture. */
   function film(canvas) {
     const [track] = canvas?.captureStream().getVideoTracks() ?? [];
     if (!track) throw new Error('nothing to film yet');
+    if (!picture.protect(track)) {
+      pictureAttempts += 1;
+      if (pictureAttempts < PICTURE_ATTEMPTS) {
+        canvasTimerId = setTimer(filmGameCanvas, CANVAS_RETRY_MILLISECONDS);
+      } else {
+        onPictureError('Guests can use their controllers, but the picture is off. End the room and try again.');
+      }
+      return false;
+    }
     // Under 'motion' the encoder shrank the picture to 300 pixels wide as the connection warmed
     // up and never grew it back. Pixel art and score text need every pixel.
     if ('contentHint' in track) track.contentHint = 'detail';
@@ -175,19 +188,19 @@ export function createGameBroadcast({
     const previous = videoTrack;
     setVideoTrack(track);
     if (previous) void stopOnceUnsent(previous);
+    return true;
   }
 
   /** A guest whose browser refused the new track keeps the old one, and still has a picture. */
   async function stopOnceUnsent(track) {
-    replacedTracks.add(track);
     await Promise.all([...guests].map((guest) => sending.get(guest.video)));
     if ([...guests].some((guest) => guest.video.track === track)) return;
-    track.stop();
-    replacedTracks.delete(track);
+    picture.retire(track);
   }
 
   function filmGameCanvas() {
     canvasTimerId = null;
+    if (!untapSound) return;
     const canvas = findCanvas();
     if (canvas && typeof canvas.captureStream !== 'function') return;
     try {
@@ -199,33 +212,40 @@ export function createGameBroadcast({
   }
 
   function filmPicture(copy) {
-    if (typeof copy.captureStream !== 'function') return;
+    if (!picture.allowed || typeof copy.captureStream !== 'function') return false;
     if (canvasTimerId !== null) clearTimer(canvasTimerId);
     canvasTimerId = null;
-    film(copy);
+    try {
+      return film(copy);
+    } catch {
+      // Keep protecting the previous track while waiting for another public frame.
+      return false;
+    }
   }
 
   /** Start sending, as soon as `findCanvas` has the canvas the game draws on. */
   function start() {
     if (!streams || untapSound) return;
+    pictureAttempts = 0;
     untapSound = tapSound(setAudioTrack);
-    unwatchPicture = watchPicture(findCanvas, filmPicture);
+    unwatchPicture = watchPicture(() => picture.allowed ? findCanvas() : null, filmPicture);
     filmGameCanvas();
   }
 
   function stop() {
     if (canvasTimerId !== null) clearTimer(canvasTimerId);
     canvasTimerId = null;
-    untapSound?.();
-    untapSound = null;
-    unwatchPicture?.();
-    unwatchPicture = null;
-    videoTrack?.stop();
-    for (const track of replacedTracks) track.stop();
-    replacedTracks.clear();
     videoTrack = null;
     audioTrack = null;
     guests.clear();
+    try {
+      picture.stop();
+    } finally {
+      unwatchPicture?.();
+      unwatchPicture = null;
+      untapSound?.();
+      untapSound = null;
+    }
   }
 
   return { addGuest, start, stop };

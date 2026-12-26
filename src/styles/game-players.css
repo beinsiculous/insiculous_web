@@ -1,0 +1,142 @@
+/* A sticky header can occupy several lines when enlarged. It scrolls away during play,
+   so the focused game and its controls stay clear of it even in a short window. */
+body:has(.stage[role="application"]:focus-within) > header {
+  position: relative;
+}
+
+.game-embed.playable .stage[role="application"] canvas {
+  scroll-margin-block: 10px;
+}
+
+/* A phone fits the picture inside the canvas with its controls. On desktop the
+   whole canvas is the game picture, so its width is limited by the height. */
+@media not (pointer: coarse) {
+  .game-embed.playable .stage[role="application"] canvas {
+    max-width: min(100%, calc((100dvh - 24px) * (var(--game-aspect))));
+  }
+}
+
+.game-embed.playable .stage[role="application"] canvas:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.stage[role="application"] {
+  container-type: inline-size;
+}
+
+@media (max-width: 40rem) and (not (pointer: coarse)) {
+  .game-embed.playable:has(.stage[role="application"]) {
+    padding-inline: min(1rem, 3vw);
+  }
+}
+
+/* Short displays scale down the picture even on a wide page. Keep the same
+   full-size controls available in the space to its right. */
+@media (max-height: 32rem) and (not (pointer: coarse)) {
+  .stage[role="application"] {
+    max-width: 38rem;
+    margin-inline: auto;
+  }
+}
+
+@media (orientation: landscape) and (not (pointer: coarse)) {
+  .stage[role="application"]:has([role="dialog"]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+}
+
+@media (pointer: coarse), (max-width: 44rem), (max-height: 32rem) {
+  /* At phone size the text in the game shrinks with the picture. Expose the very same
+     controls that assistive technology operates. The engine clips them inline by default. */
+  .stage [role="dialog"] {
+    position: static !important;
+    clip-path: none !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+    overflow-wrap: anywhere;
+    color: var(--text-bright);
+    font: 1rem/1.25 var(--font-body);
+    margin-top: 0.75rem;
+  }
+
+  .stage [role="dialog"] h2 {
+    font-size: 1.1rem;
+    margin: 0 0 0.6rem;
+  }
+
+  .stage [role="dialog"] h2::before {
+    content: none;
+  }
+
+  .stage [role="dialog"] > div:has(> button) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.55rem), 1fr));
+    gap: 0.45rem;
+  }
+
+  .stage [role="dialog"] :is(input, button) {
+    background: var(--surface-raised);
+    border: 1px solid var(--text-dim);
+    border-radius: 0.35rem;
+    color: inherit;
+    font: inherit;
+    padding: 0.35rem 0.25rem;
+    min-height: 44px;
+    width: 100%;
+    min-width: 0;
+    scroll-margin-block: 1rem;
+  }
+
+  .stage [role="dialog"] input {
+    margin-bottom: 0.6rem;
+  }
+
+  .stage [role="dialog"] button {
+    cursor: pointer;
+  }
+
+  .stage [role="dialog"] button:focus {
+    background: var(--accent);
+    color: var(--bg);
+    font-weight: 650;
+  }
+
+  .stage [role="dialog"] #player-menu-notice {
+    margin-block: 0.75rem;
+  }
+
+  /* Only pin the animated preview when there is room to reach the controls below it. */
+  @media (max-aspect-ratio: 3/5) and (not (pointer: coarse)) {
+    .stage:has([role="dialog"]) canvas {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    .stage [role="dialog"] :is(button, input) {
+      scroll-margin-block-start: calc(var(--game-preview-height) + 0.5rem);
+    }
+  }
+
+  @media (orientation: landscape) and (not (pointer: coarse)) {
+    .stage:has([role="dialog"]) canvas {
+      position: sticky;
+      top: 10px;
+    }
+
+    .stage [role="dialog"] {
+      width: 52cqi !important;
+      margin: 0 0 0 0.5rem;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .stage [role="dialog"] {
+      padding-inline: 0.75rem;
+    }
+  }
+}

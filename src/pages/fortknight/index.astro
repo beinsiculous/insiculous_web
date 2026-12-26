@@ -4,10 +4,14 @@
 //
 // The prose is the no-keep state and the no-JavaScript fallback at once: a crawler, a build artefact
 // and a stranger all see what Fort Knight does, because everything personal comes from the visitor's
-// own keep in their own browser. With a keep saved, the script draws the fourteen days above it.
+// own keep in their own browser. With a keep saved, the script draws the fortnight in its place: two
+// weeks of day tiles round the card of today, the Fort Knight stone's three tabs as they stand today
+// (today's tasks and events, each with a button for all fourteen days, and the shopping), and the
+// wheel of the year's seasons. That stone is the agenda itself, so this page is where it is drawn and
+// it has no page of its own. The buttons under the prose stay in both states.
 //
-// A day is a number and a weekday. The fortnight starts on the weekday the fort chose in its slab, and
-// nothing here ties a day to a date.
+// A day's date comes from the fort's seasons (src/lib/keeps/fortnight-calendar.js). When they cannot be
+// dated the days are Day 1 to Day 14, the card shows day 1, and the page says why.
 //
 // Creating a profile lives here and on the studio home page. It writes a real, saved profile rather
 // than only making one active, which is why the nav offers no "New profile…"
@@ -18,9 +22,9 @@ import { facePath } from "../../lib/faces.js";
 const keepPage = facePath("fortknight", "keep/");
 ---
 <FaceLayout title="FortKnight" face="fortknight">
-  <section class="panel">
-    <h1>FortKnight</h1>
-    <div id="fortnight" hidden></div>
+  <section class="panel" id="overviewPanel">
+    <h1 id="overviewTitle">FortKnight</h1>
+    <div id="aboutFortKnight">
     <p class="lede">
       A fort plans its fortnight in one spreadsheet. This site turns that spreadsheet into a plan each
       person can carry, without the spreadsheet ever leaving your device.
@@ -49,6 +53,7 @@ const keepPage = facePath("fortknight", "keep/");
         no Insiculous database.
       </li>
     </ol>
+    </div>
 
     <div class="button-row">
       <a class="button" href={keepPage}>Slabs to keep →</a>
@@ -57,47 +62,69 @@ const keepPage = facePath("fortknight", "keep/");
     <p class="muted" id="profileStatus"></p>
     <p class="muted" id="keepOverviewStatus" role="status" aria-live="polite"></p>
   </section>
+  <div id="fortnight" class="fortnight-overview" hidden></div>
 </FaceLayout>
 
 <script>
-  import { describeKeep, element, shownValue } from "../../lib/keeps/keep-view.js";
+  import { describeKeep, element } from "../../lib/keeps/keep-view.js";
+  import { planFortnight } from "../../lib/keeps/fortnight-plan.js";
+  import { drawFortnight, drawYearWheel, TABS_LISTED_BY_DAY } from "../../lib/keeps/fortnight-view.js";
   import { readActiveKeep } from "../../lib/keeps/profile-keeps.js";
-  import { starredOfKeep, tabsOfKeep } from "../../lib/keeps/read-keep.js";
-  import { facePath } from "../../lib/faces.js";
+  import { drawStoneSections } from "../../lib/keeps/stone-sections.js";
+  import { OVERVIEW_STONE } from "../../lib/faces.js";
+  import { STONES } from "../../lib/slab/contract.js";
 
-  // "none" draws nothing extra: the prose below is already the right thing to show. "cleared" and "kept"
+  // "none" draws nothing extra: the prose is already the right thing to show. "cleared" and "kept"
   // only report. Only "keep" draws.
   const container = document.getElementById("fortnight");
+  const about = document.getElementById("aboutFortKnight");
   const status = document.getElementById("keepOverviewStatus");
+
+  function drawYear(plan) {
+    const picture = drawYearWheel(plan);
+    if (picture === null) return;
+    const section = element("section", "panel fortnight-year");
+    const heading = element("h2", null, "The year in seasons");
+    heading.id = "fortnightYear";
+    section.setAttribute("aria-labelledby", heading.id);
+    section.append(heading, picture);
+    container.appendChild(section);
+  }
+
+  /** The Fort Knight stone's tabs for under the card, the tabs a day lists first. A keep that does
+   *  not carry the stone gets the sentence saying so. */
+  function agendaOf(keep, plan, level) {
+    const stone = STONES.find((entry) => entry.key === OVERVIEW_STONE);
+    const cut = keep.stones.find((entry) => entry.meta.stone === stone.key);
+    const idOfTab = (tab) => `tab-${stone.tabs.indexOf(tab)}`;
+    if (cut === undefined) {
+      const missing = element("section", "panel");
+      missing.appendChild(element("p", "stone-note", `This is ${describeKeep(keep)}, which does not carry the ${stone.name} stone.`));
+      return { idOfTab, sections: [missing] };
+    }
+    const tabs = [...TABS_LISTED_BY_DAY, ...stone.tabs.filter((tab) => !TABS_LISTED_BY_DAY.includes(tab))];
+    // The fortnight says why the days have no dates, above the tiles.
+    return { idOfTab, sections: drawStoneSections(keep, plan, cut, tabs, { level, idOfTab, undatedIsSaid: true }) };
+  }
 
   const stored = readActiveKeep();
   if (stored.status === "cleared" || stored.status === "kept") {
     status.textContent = stored.reason;
   } else if (stored.status === "keep") {
+    const plan = planFortnight(stored.keep);
     // An h2: the prerendered h1 above is the document's one h1 in every state.
-    const heading = element("h2", null, "Your fortnight");
+    const heading = element("h2", "fortnight-heading", "Your fortnight");
     heading.id = "fortnightHeading";
-    container.appendChild(heading);
-    container.appendChild(element("p", "muted", `From ${describeKeep(stored.keep)}.`));
-    const grid = element("ol", "fortnight-grid");
-    grid.setAttribute("aria-labelledby", heading.id);
-    const starredOperations = starredOfKeep(stored.keep).Operations ?? [];
-    const days = [...tabsOfKeep(stored.keep).Operations].sort((first, second) => first["Day Key"] - second["Day Key"]);
-    for (const day of days) {
-      // The whole cell is the link, and its text reads as one sentence of parts: day, weekday, marks.
-      const cell = element("a", "panel fortnight-cell");
-      cell.href = facePath("fortknight", `days/${day["Day Key"]}/`);
-      cell.appendChild(element("span", "fortnight-day", `Day ${day["Day Key"]}`));
-      const shown = (header) => shownValue(day[header], starredOperations.includes(header));
-      if (shown("Weekday")) cell.appendChild(element("span", "fortnight-weekday", String(shown("Weekday"))));
-      for (const header of ["Day Type", "MEAL/TASK"]) {
-        if (shown(header) !== null && shown(header) !== undefined) cell.appendChild(element("span", "fortnight-mark muted", String(shown(header))));
-      }
-      const item = element("li");
-      item.appendChild(cell);
-      grid.appendChild(item);
-    }
-    container.appendChild(grid);
+    container.append(heading, element("p", "muted", `From ${describeKeep(stored.keep)}.`));
+    drawFortnight(container, plan, { shownKey: plan.todayKey ?? 1, level: 3, agenda: agendaOf(stored.keep, plan, 3) });
+    drawYear(plan);
+    // With a fortnight to show, it leads the page: the title steps out of the panel and out of sight,
+    // still the document's first heading, and the panel is left holding the buttons under the fortnight.
+    const panel = document.getElementById("overviewPanel");
+    const title = document.getElementById("overviewTitle");
+    title.classList.add("visually-hidden");
+    panel.before(title, container);
+    about.hidden = true;
     container.hidden = false;
   }
 </script>

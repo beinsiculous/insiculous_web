@@ -113,6 +113,11 @@ jobs:
           sudo apt-get install -y --no-install-recommends mesa-vulkan-drivers
           npm run boot
 
+      # Touch layout and phone menu checks run without GPU canvas readback (software Vulkan
+      # produces blank WebGPU canvas screenshots on CI runners, so pixel touch runs locally).
+      - name: Touch layout gate
+        run: npm run touch:layout
+
       # Same gate as local `npm run verify`: the built site behind the real Worker, with a WebRTC
       # guest, a relay guest and every connected controller layout.
       - name: Party Room gate
