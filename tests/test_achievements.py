@@ -265,6 +265,15 @@ class RenderAchievementsBoardTests(unittest.TestCase):
         list_element = next(child for child in children if child["tag"] == "ul")
         return [(item["text"], item["className"]) for item in list_element["children"]]
 
+    def test_unlocked_rows_say_what_they_were_earned_for_when_asked(self):
+        """The profile's board: nothing locked, and each row explained."""
+        result = self.render({"types": ["insiculous", "fortknight"], "includeDescriptions": True},
+                             site=json.dumps({"unlocks": {"player": {"unlocked_at": 1_756_425_600}}}))
+        texts = [item["text"] for child in result["children"] if child["tag"] == "ul" for item in child["children"]]
+        self.assertEqual(len(texts), 1)
+        self.assertTrue(texts[0].startswith("Player — Opened the games page. — "), texts[0])
+        self.assertEqual(result["totalCount"], 1)
+
     def test_unlocked_only_is_the_default_and_carries_no_descriptions(self):
         """The other pages' boards must not change: no locked rows, no descriptions, no notes."""
         result = self.render({}, site=json.dumps({"unlocks": {"player": {"unlocked_at": 1_756_425_600}}}),

@@ -9,7 +9,7 @@ import { readGameCatalogs } from "../lib/games-catalog-files.js";
 import "../styles/app-widgets.css";
 
 // Profile (FortKnight's, held by the studio): the active profile (switch, name, Duplicate, Delete), the stored
-// keep and the achievements board — the every-achievement board, locked entries included, which was
+// keep and the achievements board — what was unlocked, of all three kinds — which was
 // its own page (/achievements/, now a stub pointing at this page's #achievements) until it moved here. The assistant-workspace downloads and the pages that edited a profile's
 // answers belong to the creation chain, removed from main on 2026-08-30 and preserved at the tag
 // `creation-chain-parked` — this page holds everything a profile still has.
@@ -86,10 +86,9 @@ const catalogs = readGameCatalogs(games);
   <section class="panel" id="achievements">
     <h2>Achievements</h2>
     <p class="muted">
-      Three kinds live here: the studio’s (Be Insiculous), the games’ and FortKnight’s. Every
-      achievement is listed — locked entries included, with each game’s full list taken from its
-      own manifest. Everything is recorded on this device only — nothing is uploaded, and no server
-      holds a copy.
+      Three kinds live here: the studio’s (Be Insiculous), the games’ and FortKnight’s. Only what
+      has been unlocked is listed; each game’s page lists its own in full. Everything is recorded
+      on this device only — nothing is uploaded, and no server holds a copy.
     </p>
     <!-- The board runs the page's full length rather than scrolling inside a box: it is the last
          panel, so nothing below it is pushed out of reach, and one scroll is simpler to read by
@@ -275,14 +274,12 @@ const catalogs = readGameCatalogs(games);
   let progressSignature = null;
 
   function renderAchievements() {
-    const { unlockedCount, totalCount } = renderAchievementsBoard(elements.achievementsBoard, {
-      includeLocked: true,
-      gameCatalogs: catalogs,
-    });
+    // The catalogs give an unlocked game achievement its name and description as the manifest spells them.
+    const { unlockedCount } = renderAchievementsBoard(elements.achievementsBoard, { includeDescriptions: true, gameCatalogs: catalogs });
     elements.achievementsActions.hidden = unlockedCount === 0;
     elements.achievementsStatus.textContent = unlockedCount === 0
-      ? `Nothing unlocked on this device yet — ${totalCount} to find.`
-      : `${unlockedCount} of ${totalCount} achievements unlocked on this device.`;
+      ? "Nothing unlocked on this device yet."
+      : `${unlockedCount} ${unlockedCount === 1 ? "achievement" : "achievements"} unlocked on this device.`;
   }
 
   function currentProgressSignature() {

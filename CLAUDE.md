@@ -183,7 +183,8 @@ off it by tracked `hooks/pre-push`, installed by the working set's `scripts/setu
 
 The face's routes: the Overview (`/fortknight/`), Slabs to keep (`/fortknight/keep/`), the
 fourteen day pages (`/fortknight/days/1/` to `/fortknight/days/14/`), the seven stone pages and
-`/fortknight/achievements/`; beside them `/profile/` and the studio pages. Fork Knife's
+`/fortknight/achievements/`; beside them `/profile/` and the studio pages. The landing page shows the
+six games under its “The games” heading as a row of capsule-art tiles, each a link to its play page. Fork Knife's
 `/forkknife/*` routes are removed.
 
 **The slab** is the fort's one spreadsheet: ten tabs, one per category. Only the columns the site
@@ -273,16 +274,15 @@ same reason a keep has a key of its own, `src/lib/keeps/keep-store.js`). Initial
 saved keep was made before the site's last change to the format: `read-keep.js` reads only today's
 version, by M's ruling that an update bumps old keeps out, and `readActiveKeep()` unlocks it.
 
-The every-achievement board is the Achievements panel of `/profile/` (`#achievements`). It was
+The board of all three types is the Achievements panel of `/profile/` (`#achievements`). It was
 its own studio page with a nav entry, `/achievements/`, until 2026-11-13; that route is now a
 redirect stub, because the board moved rather than went. Every game’s full list comes from its
 bundle’s `achievements.json`, the engine’s own registry
 exported by the game’s native binary (`--achievements-manifest`, written by the engine repo’s
 `scripts/build_wasm.sh`) and read
-at build time; a playable game without a manifest fails the build. The profile board lists all three
-types locked **and** unlocked with descriptions, unlocked sorting above locked within each group and
-each game group displaying its full manifest (hidden entries masked until unlocked); it runs the
-page’s length, with no scroll box. A game’s play page (`/games/<slug>/`) carries that one game’s
+at build time; a playable game without a manifest fails the build. The profile board lists only what
+was unlocked, of all three types (M, 2026-12-25): each row carries its description (`includeDescriptions`), a group with nothing unlocked is not drawn, and a
+locked achievement is seen only on its game’s play page. It runs the page’s length, with no scroll box. A game’s play page (`/games/<slug>/`) carries that one game’s
 full list beside the embed, together with default controls, win conditions and best-per-mode scores;
 it redraws achievements and scores immediately from the engine’s `insiculous-save` event (polling is
 only the fallback for older bundles). `/profile/` also has a compact per-game progress rollup and a

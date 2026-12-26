@@ -17,8 +17,7 @@ chooses the fort's slab on Slabs to keep (`/fortknight/keep/`), the browser chis
 stones and makes Champion's and Knight's keeps, and a keep saved on the active profile is shown as
 a fortnight on real dates, worked out from the fort's seasons, on the Overview (`/fortknight/`), on the fourteen day pages
 (`/fortknight/days/1/` to `/fortknight/days/14/`) and on a page for each stone. The achievements
-boards are live too: the Achievements panel of `/profile/`, listing every achievement the site
-knows, and the face's `/fortknight/achievements/`, the active profile's unlocked fortnight
+boards are live too: the Achievements panel of `/profile/`, listing what was unlocked of every kind, and the face's `/fortknight/achievements/`, the active profile's unlocked fortnight
 achievements. The menu is Slabs to keep, a Stones dropdown and Achievements, and every entry has a
 page. `docs/app.md` describes all of it.
 
@@ -55,11 +54,10 @@ seasons, and defaults for an empty tab other than `Operations`.
   registry in `src/lib/achievements.js` — initial achievements `player` (opened `/games/`) and
   `moved-in` (saved a keep). The Achievements panel of `/profile/` (the studio page `/achievements/` until 2026-11-13,
   when its nav entry went and the route became a stub pointing at `/profile/#achievements`) lists
-  every achievement the site knows: the registry entries render locked and unlocked with their
-  descriptions, unlocked above locked within each group, and each game group shows its full
-  manifest from `achievements.json` exported by the native game (hidden entries masked until
-  unlocked). A game’s play page boards that game’s full list the same way, redrawn as unlocks
-  arrive mid-play. `/games/` stays unlocked-only, displaying real names from the
+  what was unlocked, each with its description, and nothing locked (M, 2026-12-25). A game’s play
+  page boards that game’s full list, locked and unlocked, from the manifest in `achievements.json`
+  exported by the native game (hidden entries masked until unlocked), redrawn as unlocks arrive
+  mid-play. `/games/` stays unlocked-only, displaying real names from the
   manifests instead of prettified ids, and each tile carries the game’s achievement count, which
   becomes this device’s progress once it has an unlock there. `/fortknight/achievements/` narrows to the active
   profile’s unlocked fortnight achievements and sits in the face nav as its final entry; `/games/` shows

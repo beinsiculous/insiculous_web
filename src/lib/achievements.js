@@ -194,6 +194,10 @@ export function gameAchievementProgress(catalog) {
  * `{ rendered, unlockedCount, totalCount }` so the caller can show its own empty-state copy or
  * status line.
  *
+ * `includeDescriptions` (default false) has an unlocked row say what it was earned for wherever
+ * that is known: a site achievement's description from the registry, a game's from its catalog.
+ * The profile's board asks for it, being the one place a site achievement is explained.
+ *
  * `includeLocked` (default false — a board of what was earned) turns on the spine:
  * - For site types, every ACHIEVEMENTS entry renders, unlocked or not, with its description —
  *   unlocked first (dated oldest first, undated last, the store's order), then the locked entries,
@@ -215,13 +219,14 @@ export function gameAchievementProgress(catalog) {
  * for `h2` to avoid skipping a level; under an `h2` section header — `/profile/`, `/games/` and a
  * game's play page — the default `h3` is right.
  *
- * @param {{ types?: string[], includeLocked?: boolean, gameCatalogs?: import("./games-catalog.js").GameCatalog[], gameSlugs?: string[], headingLevel?: number }} [options]
+ * @param {{ types?: string[], includeLocked?: boolean, includeDescriptions?: boolean, gameCatalogs?: import("./games-catalog.js").GameCatalog[], gameSlugs?: string[], headingLevel?: number }} [options]
  */
 export function renderAchievementsBoard(
   container,
   {
     types = [...ACHIEVEMENT_TYPES],
     includeLocked = false,
+    includeDescriptions = false,
     // The cast is for the type checker reading this untyped module from a page: a bare `[]`
     // default is inferred as never[], and every page would then be refused its catalogs.
     gameCatalogs = /** @type {import("./games-catalog.js").GameCatalog[]} */ ([]),
@@ -304,6 +309,7 @@ export function renderAchievementsBoard(
               const catalogEntry = catalogEntriesById.get(unlock.id);
               return {
                 title: catalogEntry ? catalogEntry.name : achievementTitleFromId(unlock.id),
+                description: includeDescriptions && catalogEntry ? catalogEntry.description : "",
                 unlockedAt: unlock.unlockedAt,
               };
             }),
@@ -360,7 +366,7 @@ export function renderAchievementsBoard(
       } else {
         renderGroup(
           heading,
-          unlocked.map((unlock) => ({ title: unlock.title, unlockedAt: unlock.unlockedAt })),
+          unlocked.map((unlock) => ({ title: unlock.title, description: includeDescriptions ? unlock.description : "", unlockedAt: unlock.unlockedAt })),
           null,
           false
         );
