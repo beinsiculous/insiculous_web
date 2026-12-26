@@ -35,6 +35,9 @@ const games = (await getCollection('games')).sort((first, second) => first.data.
         </li>
       ))}
     </ul>
+    <div class="button-row games-link">
+      <a class="button" href="/games/">browse the games →</a>
+    </div>
     <p>
       All six are in alpha, and all of them run on <strong>Insiculous 2D</strong> — our own
       2D engine, written in Rust. Each one is two-player, and each has
@@ -81,7 +84,6 @@ const games = (await getCollection('games')).sort((first, second) => first.data.
 
   <section class="cta">
     <a class="button" href="/fortknight/keep/">make your keep →</a>
-    <a class="button" href="/games/">browse the games →</a>
     <a class="button secondary" href="/playground/">play on the playground →</a>
     <a class="button secondary" href="/midi-evil/">meet MIDI Evil →</a>
     <a class="button secondary" href="/devlog/">read the devlog →</a>
@@ -95,9 +97,13 @@ const games = (await getCollection('games')).sort((first, second) => first.data.
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 1rem;
-    margin: 0 0 1.5rem;
+    margin: 0 0 1rem;
     padding: 0;
     list-style: none;
+  }
+
+  .games-link {
+    margin: 0 0 1.5rem;
   }
 
   @media (width < 48rem) {
