@@ -11,7 +11,7 @@ winConditions:
   - 'Party takes two to eight dogs. The last one running wins, and if the last ones fall together it is a draw.'
 status: 'playable'
 wasm: '/games/bratdog/v17/game.js'
-editor: '/playground/snake/v9/game.js'
+editor: '/playground/snake/v10/game.js'
 controller:
   maxPlayers: 8
   hostPlaysLocally: true
@@ -19,9 +19,6 @@ controller:
   actions:
     - action: 'action-1'
       label: 'Start'
-editorScreenshot:
-  src: '/images/bratdog-2026-09.png'
-  alt: 'Frank turns the corner of the counter near a pretzel.'
 screenshots:
   - src: '/images/bratdog-play.png'
     alt: 'Frank rounds a corner in a spiked collar. Beans turns the other way in a picnic bow.'

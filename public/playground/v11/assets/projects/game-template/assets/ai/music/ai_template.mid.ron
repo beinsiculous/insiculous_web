@@ -1,0 +1,40 @@
+(
+    version: 1,
+    soundfont: "soundfonts/sine.sf2",
+    looping: true,
+    parts: [
+        (
+            name: "melody",
+            track: Name("melody"),
+            mode: Loop,
+            quantize: Off,
+        ),
+    ],
+    instruments: [
+        (
+            name: "chime",
+            source: SoundFont(
+                path: "soundfonts/sine.sf2",
+                bank: 0,
+                preset: 0,
+            ),
+        ),
+    ],
+    bindings: [
+        (
+            action: "coin",
+            part: "melody",
+            instrument: "chime",
+        ),
+        (
+            action: "menu",
+            part: "melody",
+            instrument: "chime",
+        ),
+    ],
+    provenance: Some((
+        author: "sequenced by the Opus executor for Be Insiculous, 2026",
+        license: "CC0-1.0",
+    )),
+    midi_fingerprint: Some(12782547304797465699),
+)

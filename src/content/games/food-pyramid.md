@@ -10,7 +10,7 @@ winConditions:
   - 'Clear every brick before your three shared lives run out.'
 status: 'playable'
 wasm: '/games/food-pyramid/v16/game.js'
-editor: '/playground/breakout/v9/game.js'
+editor: '/playground/breakout/v10/game.js'
 controller:
   maxPlayers: 2
   hostPlaysLocally: true
@@ -22,9 +22,6 @@ controller:
       label: 'Open'
     - action: 'action-1'
       label: 'Launch'
-editorScreenshot:
-  src: '/images/food-pyramid-2026-09.png'
-  alt: 'Deion bounces above a pair of tongs toward six rows of food bricks.'
 screenshots:
   - src: '/images/food-pyramid-play.png'
     alt: 'Deion breaks a watermelon slice between two pairs of tongs. Nori guards the bottom with a berry bow.'
