@@ -69,8 +69,11 @@ await page.goto(`${origin}/fortknight/keep/`, { waitUntil: "networkidle" });
 let downloadedKeepText = "";
 await offline(async () => {
   await page.setInputFiles("#fileInput", { name: "FortKnight.xlsx", mimeType: SPREADSHEET_TYPE, buffer: Buffer.from(buildSlabFile(inventedTabs())) });
+  // No profile is saved yet, so the page asks for the name of one before it reads the file.
+  await page.fill("#nameDialogInput", "Vale Fort");
+  await page.getByRole("button", { name: "Create profile" }).click();
   await page.waitForFunction(() => document.getElementById("fileStatus").textContent.startsWith("Read the slab."), null, { timeout: 15000 });
-  check((await status.textContent()) === "Read the slab. 3 keeps can be made from it.", `unexpected status after the slab: ${await status.textContent()}`);
+  check((await status.textContent()) === "Read the slab. 3 keeps can be made from it. It is saved on profile vale-fort.", `unexpected status after the slab: ${await status.textContent()}`);
   check((await page.locator("#keepsList li").count()) === 5, "the list should name five people: three keeps made and two not made yet");
 
   await page.getByRole("button", { name: "Save Rowan Vale’s keep to this profile" }).click();
@@ -102,6 +105,8 @@ for (const [route, expectation] of [
   ["/fortknight/days/3/", async () => (await page.locator("#fortnight table").count()) === 1 && (await page.locator(".fortnight-cell").count()) === 14],
   ["/fortknight/fixknit/", async () => (await page.locator('#stoneBody [id^="tab-"]').count()) === 1],
   ["/fortknight/funknee/", async () => /does not carry the Fun Knee stone/.test(await page.locator("#stoneStatus").textContent())],
+  // The profile page makes the saved slab's keeps again to list them: the slab, the profile's keep and the two others.
+  ["/profile/", async () => page.waitForFunction(() => document.querySelectorAll("#keepRows li").length === 4, null, { timeout: 5000 }).then(() => true, () => false)],
 ]) {
   await page.goto(`${origin}${route}`, { waitUntil: "networkidle" });
   await offline(async () => {

@@ -56,7 +56,7 @@ visitor sees.
 This repository is **public** and holds nobody's schedule. The archived `FortKnight.xlsx` and the
 owner's own import document live outside it, in `source/` (gitignored). A person's schedule reaches
 this site one way only: as a slab or a keep file the visitor chooses in their own browser. It is
-read there, a keep made from it is kept in `localStorage`, and nothing is uploaded. Never through
+read there, the slab and a keep made from it are kept in `localStorage`, and nothing is uploaded. Never through
 `data/`.
 
 ## Commands (stdlib Python 3 and Node 24 — `npm ci` is the only install)
@@ -130,7 +130,19 @@ switched from the nav dropdown, whose last option, **New profile…**, asks for 
 (`createProfile` saves it, so the dropdown lists it); that part is live and is
 `src/lib/shared/user-settings.js`. **Download profile** on `/profile/` saves one file with the
 profile, its keep and the achievements and high scores this browser recorded
-(`src/lib/profile-download.js`, `meta.format: "beinsiculous-profile"`); nothing reads that file back yet.
+(`src/lib/profile-download.js`, `meta.format: "beinsiculous-profile"`), with its slab, and **Import
+profile** reads that file back (`src/lib/profile-import.js`): the profile becomes what the file says and
+is made active, the site's achievements are added to, and the games' saves go through
+`restoreGameProgress`.
+
+**A slab is saved on the profile** (M, 2026-12-26). A slab that reads on `/fortknight/keep/` is stored
+as the file it was under `beinsiculous.fort-knight-slab.<profileId>` (`src/lib/keeps/slab-store.js`),
+replacing the one before it; `profile-keeps.js` moves it on rename and deletes it with the profile. With
+no profile saved, choosing a slab or a keep first opens the profile namer. The Keep panel of `/profile/`
+lists the slab (Delete, Download), the profile's keep (Remove from profile, Download) and each other
+keep the slab makes (Set as profile’s keep, Download), made again from the stored bytes by
+`src/lib/keeps/keeps-of-slab.js`, which the Slabs to keep page uses too. The Achievements panel holds
+the board and each game's progress and high scores together.
 
 ## The site (Astro 7, Node 24)
 Static build, deployed to Cloudflare as a static-assets Worker. No UI framework; the face pages are
@@ -243,7 +255,7 @@ date evaluator over a keep.
 
 **A slab, a stone or a keep is somebody's real schedule, so none is ever committed here.**
 `scripts/fk_core/no_schedules.py` enforces that: it refuses any JSON whose `meta.format` is
-`"keep"`, `"myfort"`, `"stone"` or `"fort-knight-keep"`, or which carries `meta`, `calendar`,
+`"keep"`, `"myfort"`, `"stone"`, `"fort-knight-keep"` or `"beinsiculous-profile"`, or which carries `meta`, `calendar`,
 `days` and `tasks` together, and it reports files it cannot read instead of skipping them.
 `validate.py` runs it, and `npm run verify` runs `validate.py`. **It exempts no file.** The gates
 that need a keep (`scripts/lib/a11y-scenarios.mjs`) make one at run time from the invented slab,

@@ -6,6 +6,7 @@
 // identical populated states and opened disclosure scenarios.
 
 import { keepKey } from "../../src/lib/keeps/keep-store.js";
+import { slabKey, slabText } from "../../src/lib/keeps/slab-store.js";
 import { keepHolders, makeKeep } from "../../src/lib/keeps/make-keep.js";
 import { chisel } from "../../src/lib/slab/chisel.js";
 import { readSlab } from "../../src/lib/slab/read-slab.js";
@@ -285,6 +286,20 @@ export const OPENED_ELEMENT_ROUTES = [
       return true;
     },
   },
+  // The Keep panel's list: the saved slab, the profile's keep, and each other keep the slab makes.
+  ...[["slab and keeps listed", undefined], ["slab and keeps listed, phone", { width: 390, height: 844 }]].map(([label, viewport]) => ({
+    route: "/profile/",
+    seed: { ...PROFILE_WITH_KEEP_SEED, [slabKey(SEEDED_PROFILE.activeWeightsId)]: slabText("FortKnight.xlsx", inventedSlabBytes) },
+    label,
+    shots: true,
+    viewport,
+    waitFor: "#keepRows li:nth-child(3) button",
+    open: () => {
+      const menu = document.querySelector("details.menu");
+      if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+      return true;
+    },
+  })),
   {
     route: "/profile/",
     seed: {},

@@ -91,6 +91,36 @@ export function unlockAchievement(achievementId) {
   }
 }
 
+/**
+ * Add the unlocks of another site-achievement record to this browser's, as a profile file carries
+ * them. Nothing here is removed: an id in both keeps its earlier date. Returns how many were new.
+ * Never throws; a record that is not one, or storage the browser refuses, adds nothing.
+ */
+export function mergeSiteAchievements(record) {
+  try {
+    const incoming = unlocksFromSaveFile(record);
+    if (!incoming.length) return 0;
+    // A Map, so an id such as __proto__ is an entry like any other. A store that cannot be read is
+    // read as empty, as readSiteUnlocks reads it.
+    const dates = new Map(readSiteUnlocks().map(({ id, unlockedAt }) => [id, unlockedAt]));
+    let added = 0;
+    for (const { id, unlockedAt } of incoming) {
+      if (!dates.has(id)) {
+        dates.set(id, unlockedAt);
+        added += 1;
+      } else if (unlockedAt && (!dates.get(id) || unlockedAt < dates.get(id))) {
+        // A date supersedes no date, and of two dates the earlier wins.
+        dates.set(id, unlockedAt);
+      }
+    }
+    const unlocks = Object.fromEntries([...dates].map(([id, unlockedAt]) => [id, { unlocked_at: unlockedAt ? Math.floor(unlockedAt.getTime() / 1000) : null }]));
+    localStorage.setItem(SITE_ACHIEVEMENTS_KEY, JSON.stringify({ unlocks }));
+    return added;
+  } catch {
+    return 0;
+  }
+}
+
 /** Remove this browser's recorded site achievements. The delete-all on /profile/ calls this beside
  *  clearGameAchievements(): the board shows both stores, so the button must clear both. */
 export function clearSiteAchievements() {

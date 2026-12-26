@@ -1,24 +1,26 @@
-// One file holding everything this device keeps for a profile, for the person to take away.
+// One file holding everything this device keeps for a profile, for the person to take away and
+// bring back (profile-import.js reads it).
 //
-// Nothing is uploaded: the text is built from localStorage and handed to the browser as a download.
-// The site keeps no slab, only the keep made from one, so the keep is what the file carries.
-// Achievements and high scores are shared by every profile in this browser, and travel in each
-// profile's file as they stand.
+// Nothing is uploaded: the document is built from localStorage and handed to the browser as a
+// download. Achievements and high scores are shared by every profile in this browser, and travel in
+// each profile's file as they stand.
 
-import { allGameStorageKeys } from "./games-saves.js";
 import { keepKey } from "./keeps/keep-store.js";
+import { slabKey } from "./keeps/slab-store.js";
 
 export const PROFILE_DOWNLOAD_FORMAT = "beinsiculous-profile";
-export const PROFILE_DOWNLOAD_VERSION = 1;
+// 2 since the games' saves travel as the backup text Export game progress writes; a version 1 file
+// carried them key by key under `games`, which nothing restores.
+export const PROFILE_DOWNLOAD_VERSION = 2;
 const SITE_ACHIEVEMENTS_KEY = "beinsiculous.achievements";
 
-/** Stored text as the JSON it holds, or as it stands when it is not JSON; null when nothing is stored. */
+/** Stored text as the JSON it holds, or null when nothing is stored or it is not JSON. */
 function documentOf(text) {
   if (text === null || text === undefined) return null;
   try {
     return JSON.parse(text);
   } catch {
-    return text;
+    return null;
   }
 }
 
@@ -31,18 +33,16 @@ function storedText(storage, key) {
 }
 
 /** The download for the profile `profileId` of `settings`, as an object ready for JSON.stringify.
- *  `storage` is localStorage, passed in so a test can hand over its own; null when the browser refuses it. */
-export function profileDownload(settings, profileId, storage, downloadedAt = new Date()) {
-  const games = {};
-  for (const key of allGameStorageKeys()) {
-    const stored = documentOf(storedText(storage, key));
-    if (stored !== null) games[key] = stored;
-  }
+ *  `storage` is localStorage, passed in so a test can hand over its own; null when the browser
+ *  refuses it. `gameProgressText` is the games' backup exactly as Export game progress writes it, or
+ *  null: it travels as text, because its numbers must come back digit for digit. */
+export function profileDownload(settings, profileId, storage, gameProgressText = null, downloadedAt = new Date()) {
   return {
     meta: { format: PROFILE_DOWNLOAD_FORMAT, version: PROFILE_DOWNLOAD_VERSION, downloadedAt: downloadedAt.toISOString() },
     profile: { name: profileId, saved: settings.weightsProfiles?.[profileId] ?? null },
+    slab: documentOf(storedText(storage, slabKey(profileId))),
     keep: documentOf(storedText(storage, keepKey(profileId))),
     achievements: documentOf(storedText(storage, SITE_ACHIEVEMENTS_KEY)),
-    games,
+    gameProgress: gameProgressText,
   };
 }
