@@ -269,7 +269,9 @@ shape; the registry of ids, titles, descriptions and types lives in `src/lib/ach
 the writers are different programs: a wasm build persists exactly what its engine writes on desktop,
 and sharing a key with the site's own unlocks would let one migrate into the other (the
 same reason a keep has a key of its own, `src/lib/keeps/keep-store.js`). Initial achievements: `player` (insiculous — opened `/games/`) and
-`moved-in` (fortknight: saved a keep).
+`moved-in` (fortknight: saved a keep). `bump-in-the-road` (fortknight) is earned when a page finds the
+saved keep was made before the site's last change to the format: `read-keep.js` reads only today's
+version, by M's ruling that an update bumps old keeps out, and `readActiveKeep()` unlocks it.
 
 The every-achievement board is the Achievements panel of `/profile/` (`#achievements`). It was
 its own studio page with a nav entry, `/achievements/`, until 2026-11-13; that route is now a

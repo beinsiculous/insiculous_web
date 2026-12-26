@@ -9,7 +9,7 @@ browser and neither is ever uploaded.
 | stone | `stone` | `src/lib/slab/chisel.js` | `data/schema/stone.schema.json` |
 | keep | `fort-knight-keep` | `src/lib/keeps/make-keep.js` | `data/schema/fort-knight-keep.schema.json` |
 
-Both are at version 5: version 1 could not say which columns a fort keeps off the screen, version 2 could not say which tabs, versions 2 and 3 marked a cell with an asterisk where version 4 marks it with an exclamation point, and up to version 4 every tab had one fixed list of headers where version 5 has the fort's own beside the required ones. The schemas certify what this site writes; `tests/test_stones.py` and
+Both are at version 6: version 1 could not say which columns a fort keeps off the screen, version 2 could not say which tabs, versions 2 and 3 marked a cell with an asterisk where version 4 marks it with an exclamation point, and up to version 4 every tab had one fixed list of headers where version 5 has the fort's own beside the required ones, and version 6 heads the people's column `Name` where it was `Recipient`. A keep older than version 6 is refused. The schemas certify what this site writes; `tests/test_stones.py` and
 `tests/test_fort_knight_keep.py` hold them to the code.
 
 **Neither is ever committed.** A stone or a keep is a household's plan, and this repository is
@@ -29,7 +29,7 @@ What a slab is, and the rulings behind these formats, are in the working set's
 {
   "meta": {
     "format": "stone",
-    "version": 5,
+    "version": 6,
     "stone": "fret-knot",
     "name": "Fret Knot",
     "categories": ["Work"]
@@ -120,13 +120,13 @@ rows numbered 1 to 14 from a Sunday, with every other cell `null`, and `operatio
 {
   "meta": {
     "format": "fort-knight-keep",
-    "version": 5,
+    "version": 6,
     "type": "Knight",
     "person": "Juniper Vale"
   },
   "stones": [
     {
-      "meta": { "format": "stone", "version": 5, "stone": "fort-knight", "name": "Fort Knight", "categories": ["Shopping", "Events", "Tasks"] },
+      "meta": { "format": "stone", "version": 6, "stone": "fort-knight", "name": "Fort Knight", "categories": ["Shopping", "Events", "Tasks"] },
       "tabs": {
         "Shopping": [
           { "Points": 3, "Requirements": "Replaces something worn out" }
@@ -152,7 +152,7 @@ The example shows one of the keep's stones, with one row of each tab.
 - `meta.type` is the type of keep. This site makes `Champion` and `Knight`. A Royal's and a
   Guest's keep are named by a slab and listed on the page, and are not made yet; a Public keep is
   not made either.
-- `meta.person` is who the keep is for: the `Recipient` cell of their `Friends&Family` row. It is
+- `meta.person` is who the keep is for: the `Name` cell of their `Friends&Family` row. It is
   `null` only for the Champion's keep of a fort whose `Friends&Family` tab is empty.
 - `stones` is an array of stones, each in the stone format above.
 
@@ -186,7 +186,7 @@ Every stone, whole: all eight, in the order of the table above.
   it lists stars. The mark is not part of a header or a tab's name. A Knight's keep carries neither
   list: what it holds was settled when it was made.
 - On `Events`, `Tasks` and `Friends&Family`, a row that is not the knight's own travels only as its
-  `@` columns, and not at all when they are blank. Such a row has no `Category` or `Recipient`, so
+  `@` columns, and not at all when they are blank. Such a row has no `Category` or `Name`, so
   in a Knight's keep the rows of these three tabs are the one place a row may lack a required header
   or any other header of its tab; `tests/test_fort_knight_keep.py` checks a Knight's keep against
   the stone schema with exactly that allowance.
@@ -203,12 +203,10 @@ still loads:
 
 - A field, a stone or a tab it does not know is ignored and never drawn.
 - A `meta.version` higher than the site's own is refused, with a sentence asking for a reload.
-- A version 4 keep is read as it is: its rows carry the fixed headers of its day, which are simply
-  that fort's columns. It has no `headers`, so a page takes a tab's columns from its rows.
+- A keep below the site's own version is refused, and made again from the slab: every change to the
+  format bumps old keeps out, by M's ruling of 2026-12-25, until she rules otherwise. A Champion's is
+  told to upload the slab, and a Knight's to ask their Champion for a new one.
 - A `headers` that is not lists of header names by tab refuses the whole keep.
-- A keep below version 4 is refused, with a sentence asking for the slab again: version 1 lists no
-  starred columns, and versions 2 and 3 mark their cells with the asterisk, so drawing one would
-  show what its fort hid.
 - `meta.format` `keep` or `myfort`, the formats from before the rebuild, is refused with a sentence
   saying the site no longer reads them.
 - A `meta.type` the site does not make yet is refused.

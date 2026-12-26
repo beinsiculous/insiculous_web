@@ -98,7 +98,8 @@ function laysOutTheFortnight(fixKnit) {
 }
 
 /** Decide whether parsed JSON is a keep this site can draw. Returns `{ ok: true, keep }`, the keep with
- *  only the stones and tabs this site knows, or `{ ok: false, reason }`, one sentence. */
+ *  only the stones and tabs this site knows, or `{ ok: false, reason }`, one sentence, with
+ *  `bumped: true` when the keep is one an update to the site left behind. */
 export function readKeep(parsed) {
   const refuse = (reason) => ({ ok: false, reason });
   if (!isPlainObject(parsed) || !isPlainObject(parsed.meta)) return refuse(NOT_A_KEEP);
@@ -107,11 +108,19 @@ export function readKeep(parsed) {
     return refuse("That is a keep from before Fort Knight was rebuilt, which this site no longer reads; upload your slab to make a new one.");
   }
   if (format !== KEEP_FORMAT || !Number.isInteger(version) || version < 1) return refuse(NOT_A_KEEP);
-  // An older keep either lists nothing to keep off the screen or marks its cells with the asterisk, so
-  // drawing it would show what its fort hid. It is refused and the slab asked for again.
-  if (version < OLDEST_KEEP_VERSION_READ) return refuse("That keep was made before the mark that keeps a tab or a column off the screen became an exclamation point; upload your slab to make a new one.");
+  // A keep from before the site's last change to the format is not read in the old way or repaired: it
+  // is refused, and made again from the slab.
   if (version > KEEP_VERSION) return refuse("That keep was made by a newer version of this site than the one open here; reload the page and try again.");
   if (!KEEP_TYPES.includes(type) || !(person === null || typeof person === "string")) return refuse(NOT_A_KEEP);
+  // Only the Champion holds the slab; everyone else is told who does.
+  if (version < OLDEST_KEEP_VERSION_READ) {
+    return {
+      ...refuse(type === "Champion"
+        ? "That keep was made before this site was last updated; upload your slab to make a new one."
+        : "That keep was made before this site was last updated; ask your fort’s Champion for a new one."),
+      bumped: true,
+    };
+  }
   if (!KEEP_TYPES_MADE.includes(type)) return refuse(`That is a ${type}'s keep, which this site does not show yet.`);
 
   const stones = readStones(parsed.stones);

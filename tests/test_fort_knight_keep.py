@@ -83,7 +83,7 @@ class FortKnightKeepSchemaTest(unittest.TestCase):
 
     def test_the_keep_of_a_fort_that_names_nobody_conforms(self):
         keeps = run_node(MAKE_EVERY_KEEP, {"emptyTabs": ["Friends&Family", "Events", "Tasks"]})
-        self.assertEqual([keep["meta"] for keep in keeps], [{"format": "fort-knight-keep", "version": 5, "type": "Champion", "person": None}])
+        self.assertEqual([keep["meta"] for keep in keeps], [{"format": "fort-knight-keep", "version": 6, "type": "Champion", "person": None}])
         self.assertEqual(self.problems(keeps[0]), [])
 
     def test_the_schema_refuses_what_is_not_a_keep(self):

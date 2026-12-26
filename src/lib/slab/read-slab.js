@@ -11,7 +11,7 @@
 // A tab's columns are the fort's own, but for the ones the contract requires: those must be there under
 // their exact headers, in any column. What comes out is keyed by each header's name, trimmed and without
 // its mark, so a stray space after a header in the spreadsheet does not reach a stone.
-import { DAYS_IN_A_FORTNIGHT, FORMER_OFF_SCREEN_MARK, KEEP_TYPES, MOST_BLOCKS_IN_A_DAY, OFF_SCREEN_MARK, SHARED_MARK, SLAB_TABS, WEEKDAYS, HEADERS_THE_SITE_READS } from "./contract.js";
+import { DAYS_IN_A_FORTNIGHT, FORMER_HEADERS, FORMER_OFF_SCREEN_MARK, KEEP_TYPES, MOST_BLOCKS_IN_A_DAY, OFF_SCREEN_MARK, SHARED_MARK, SLAB_TABS, WEEKDAYS, HEADERS_THE_SITE_READS } from "./contract.js";
 import { normalizeName } from "./normalize.js";
 import { SlabRefusal } from "./refusal.js";
 import { readWorkbook } from "./xlsx.js";
@@ -76,11 +76,14 @@ function refuseTheFormerMark(tab, cellAt, written) {
   const marked = withoutSharedMarks(written).name;
   const isMarked = marked.endsWith(FORMER_OFF_SCREEN_MARK) || marked.startsWith(FORMER_OFF_SCREEN_MARK);
   if (!isMarked) return;
-  const name = written.replaceAll(FORMER_OFF_SCREEN_MARK, "").trim();
+  const name = marked.replaceAll(FORMER_OFF_SCREEN_MARK, "").trim();
+  const sharedMark = marked === written.trimEnd() ? "" : SHARED_MARK;
+  // A column the site read under its former header is one it reads, whatever it is headed today.
+  const readByTheSite = [...(HEADERS_THE_SITE_READS[tab] ?? []), ...Object.values(FORMER_HEADERS[tab] ?? {})].map(normalizeName);
   throw new SlabRefusal(
-    (HEADERS_THE_SITE_READS[tab] ?? []).includes(name)
+    readByTheSite.includes(normalizeName(name))
       ? `Cell ${cellAt} of the \`${tab}\` tab says \`${written}\`. Remove the \`${FORMER_OFF_SCREEN_MARK}\`: the site reads that column, so it cannot be kept off the screen.`
-      : `Cell ${cellAt} of the \`${tab}\` tab says \`${written}\`. The mark that keeps a column off the screen is now \`${OFF_SCREEN_MARK}\`: write \`${name}${OFF_SCREEN_MARK}\`.`,
+      : `Cell ${cellAt} of the \`${tab}\` tab says \`${written}\`. The mark that keeps a column off the screen is now \`${OFF_SCREEN_MARK}\`: write \`${name}${OFF_SCREEN_MARK}${sharedMark}\`.`,
   );
 }
 
@@ -92,6 +95,7 @@ function readHeaders(contract, headerRow, starredHeaders, sharedHeaders) {
   const { tab } = contract;
   const columnOf = new Map();
   const cellOfName = new Map();
+  const writtenOfName = new Map();
   for (const [column, value] of [...headerRow.cells].sort(([first], [second]) => first - second)) {
     const written = String(value);
     const cellAt = cellName(column, headerRow.number);
@@ -107,6 +111,7 @@ function readHeaders(contract, headerRow, starredHeaders, sharedHeaders) {
       throw new SlabRefusal(`The \`${tab}\` tab has two columns headed \`${name}\`, in cells ${earlier} and ${cellAt}; give each column its own header.`);
     }
     cellOfName.set(normalizeName(name), cellAt);
+    writtenOfName.set(normalizeName(name), { cellAt, written, isShared });
     if (unstarred !== written) {
       if ((HEADERS_THE_SITE_READS[tab] ?? []).includes(name)) {
         throw new SlabRefusal(
@@ -122,6 +127,11 @@ function readHeaders(contract, headerRow, starredHeaders, sharedHeaders) {
     // A header that is the site's but for its letter case or spacing would be read as a column of the
     // fort's own, and the page would quietly do without what it says.
     const almost = cellOfName.get(normalizeName(header));
+    const former = almost === undefined ? writtenOfName.get(normalizeName(FORMER_HEADERS[tab]?.[header] ?? "")) : undefined;
+    if (former !== undefined) {
+      const toWrite = `${header}${former.isShared ? SHARED_MARK : ""}`;
+      throw new SlabRefusal(`Cell ${former.cellAt} of the \`${tab}\` tab says \`${former.written}\`. That column is now headed \`${header}\`: write \`${toWrite}\`.`);
+    }
     if (almost === undefined && !contract.required.includes(header)) continue;
     throw new SlabRefusal(
       almost !== undefined
@@ -224,22 +234,22 @@ function checkOperations({ rows, columnOf }) {
   }
 }
 
-/** The people of the fort by normalized `Recipient`, after checking the rows that name them. */
+/** The people of the fort by normalized `Name`, after checking the rows that name them. */
 function checkPeople({ rows, columnOf }) {
-  const recipientColumn = columnOf.get("Recipient");
+  const nameColumn = columnOf.get("Name");
   const keepColumn = columnOf.get("Keep");
   const people = new Map();
   const champions = [];
   for (const row of rows) {
-    if (row.Recipient === null) {
-      throw new SlabRefusal(`Cell ${cellName(recipientColumn, row[ROW_NUMBER])} of the \`Friends&Family\` tab is blank; every row needs a \`Recipient\`.`);
+    if (row.Name === null) {
+      throw new SlabRefusal(`Cell ${cellName(nameColumn, row[ROW_NUMBER])} of the \`Friends&Family\` tab is blank; every row needs a \`Name\`.`);
     }
-    const recipient = String(row.Recipient);
-    const earlier = people.get(normalizeName(recipient));
+    const personName = String(row.Name);
+    const earlier = people.get(normalizeName(personName));
     if (earlier) {
-      throw new SlabRefusal(`The \`Friends&Family\` tab names \`${recipient}\` twice, in rows ${earlier[ROW_NUMBER]} and ${row[ROW_NUMBER]}; each \`Recipient\` must be different.`);
+      throw new SlabRefusal(`The \`Friends&Family\` tab names \`${personName}\` twice, in rows ${earlier[ROW_NUMBER]} and ${row[ROW_NUMBER]}; each \`Name\` must be different.`);
     }
-    people.set(normalizeName(recipient), row);
+    people.set(normalizeName(personName), row);
 
     if (row.Keep !== null) {
       const keepType = KEEP_TYPES.find((type) => normalizeName(type) === normalizeName(row.Keep));
@@ -272,7 +282,7 @@ function checkCategoryCells(contract, { rows, columnOf }, people) {
     const written = row.Category;
     if (written === null || !(categories.has(normalizeName(written)) || people.has(normalizeName(written)))) {
       throw new SlabRefusal(
-        `Cell ${cellName(column, row[ROW_NUMBER])} of the \`${contract.tab}\` tab must name one of the ten categories or a \`Recipient\` from the \`Friends&Family\` tab${written === null ? ", and it is blank" : `, and it says \`${written}\``}.`,
+        `Cell ${cellName(column, row[ROW_NUMBER])} of the \`${contract.tab}\` tab must name one of the ten categories or a \`Name\` from the \`Friends&Family\` tab${written === null ? ", and it is blank" : `, and it says \`${written}\``}.`,
       );
     }
   }

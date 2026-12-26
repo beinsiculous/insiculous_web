@@ -16,14 +16,13 @@ import { normalizeName } from "../slab/normalize.js";
 import { SEASONS_TAB, SEASON_HEADER, SEASON_START_HEADER } from "./fortnight-calendar.js";
 
 export const KEEP_FORMAT = "fort-knight-keep";
-/** 5 since a tab's columns became the fort's own, as 4 was for the mark becoming an exclamation point,
- *  3 for starred tabs and 2 for starred columns. An open page that knows only the version before refuses
+/** 6 since the people's column became `Name`; 5 since a tab's columns became the fort's own, as 4 was for the mark becoming an exclamation
+ *  point, 3 for starred tabs and 2 for starred columns. An open page that knows only the version before refuses
  *  the keep and asks for a reload, where it would otherwise draw it wrongly. */
-export const KEEP_VERSION = 5;
-/** The oldest version still read. An older keep's cells carry the asterisk: read with today's mark, a
- *  cell the fort chose to show would vanish and a hidden one that happens to end in an exclamation
- *  point would appear. */
-export const OLDEST_KEEP_VERSION_READ = 4;
+export const KEEP_VERSION = 6;
+/** The oldest version still read: only today's. Every change to the format bumps old keeps out, and
+ *  they are made again from the slab, until M rules otherwise. */
+export const OLDEST_KEEP_VERSION_READ = KEEP_VERSION;
 
 /** The keep types this site makes today. */
 export const KEEP_TYPES_MADE = Object.freeze(["Champion", "Knight"]);
@@ -32,7 +31,7 @@ export const KEEP_TYPES_MADE = Object.freeze(["Champion", "Knight"]);
 const SHARED_WITH_EVERY_KNIGHT = ["Operations", "Work", "Shopping"];
 /** The tabs whose rows each belong to someone, and the header that says whose a row is. A Knight's
  *  keep carries their own rows of these. */
-const A_KNIGHTS_OWN_ROWS = { "Friends&Family": "Recipient", Events: "Category", Tasks: "Category" };
+const A_KNIGHTS_OWN_ROWS = { "Friends&Family": "Name", Events: "Category", Tasks: "Category" };
 
 function headersTheSiteReads(tab) {
   const contract = SLAB_TABS.find((candidate) => candidate.tab === tab);
@@ -51,7 +50,7 @@ export function keepHolders(stones) {
   if (people.length === 0) return [{ person: null, type: "Champion", made: true }];
   return people
     .filter((row) => row.Keep !== null)
-    .map((row) => ({ person: String(row.Recipient), type: row.Keep, made: KEEP_TYPES_MADE.includes(row.Keep) }));
+    .map((row) => ({ person: String(row.Name), type: row.Keep, made: KEEP_TYPES_MADE.includes(row.Keep) }));
 }
 
 function onlyColumns(row, headers) {

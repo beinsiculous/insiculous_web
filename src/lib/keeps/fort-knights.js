@@ -14,12 +14,12 @@ const TITLE_WITH_NO_KEEP = "No keep";
 /** Another person's row in a keep that is not theirs: only the columns the fort gave to every keep,
  *  so it says neither whose it is nor which keep they receive. */
 const TITLE_OF_SHARED_ROWS = "Shared with every keep";
-const isAPersonsRow = (row) => Object.hasOwn(row, "Recipient");
+const isAPersonsRow = (row) => Object.hasOwn(row, "Name");
 
 /** The row of `rows` that is `person`'s own, or null when none is or the keep names nobody. */
 export function ownFortKnightRow(rows, person) {
   if (person === null || person === undefined || normalizeName(person) === "") return null;
-  return rows.find((row) => normalizeName(row.Recipient) === normalizeName(person)) ?? null;
+  return rows.find((row) => normalizeName(row.Name) === normalizeName(person)) ?? null;
 }
 
 /** The types of keep that have a group of their own. */

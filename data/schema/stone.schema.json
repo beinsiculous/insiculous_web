@@ -14,7 +14,7 @@
         },
         "version": {
           "type": "integer",
-          "const": 5
+          "const": 6
         },
         "stone": {
           "enum": ["fort-knight", "fix-knit", "fork-knife", "fresh-keep", "folk-knowledge", "foe-kiss", "fun-knee", "fret-knot"]
@@ -52,10 +52,10 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["Recipient", "Keep"],
+            "required": ["Name", "Keep"],
             "additionalProperties": { "type": ["string", "number", "boolean", "null"] },
             "properties": {
-              "Recipient": { "type": ["string", "number", "boolean", "null"] },
+              "Name": { "type": ["string", "number", "boolean", "null"] },
               "Keep": { "type": ["string", "number", "boolean", "null"] }
             }
           }

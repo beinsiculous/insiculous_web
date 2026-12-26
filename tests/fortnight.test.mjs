@@ -385,7 +385,7 @@ test("a list of starred tabs that cannot be read refuses the keep, and a keep fr
   assert.equal(readKeep(damaged).ok, false);
   const older = JSON.parse(JSON.stringify(champion));
   older.meta.version = 3;
-  assert.match(readKeep(older).reason, /became an exclamation point/);
+  assert.match(readKeep(older).reason, /made before this site was last updated/);
 });
 
 test("blocks make one day only when each ends where the next starts, all the way round", () => {
@@ -433,19 +433,19 @@ test("the people's tab shows the keep's own person, and every fort knight by the
   const plan = planFortnight(champion, utc("2027-01-05"));
   const people = plan.tabs["Friends&Family"];
   assert.equal(plan.person, "Rowan Vale");
-  assert.equal(ownFortKnightRow(people, plan.person).Recipient, "Rowan Vale");
+  assert.equal(ownFortKnightRow(people, plan.person).Name, "Rowan Vale");
   assert.equal(ownFortKnightRow(people, "Nobody Here"), null);
   assert.equal(ownFortKnightRow(people, null), null);
   assert.equal(ownFortKnightRow(people, " "), null);
-  assert.equal(ownFortKnightRow(people, "rowan  vale").Recipient, "Rowan Vale");
-  assert.equal(ownFortKnightRow([{ Recipient: 101, Keep: "Champion" }], "101").Recipient, 101);
+  assert.equal(ownFortKnightRow(people, "rowan  vale").Name, "Rowan Vale");
+  assert.equal(ownFortKnightRow([{ Name: 101, Keep: "Champion" }], "101").Name, 101);
   assert.deepEqual([...FORT_KNIGHT_GROUP_TYPES].sort(), [...KEEP_TYPES].sort());
-  assert.deepEqual(fortKnightGroups([{ Recipient: "A", Keep: "champion" }, { Recipient: "B", Keep: "Squire" }]).map((group) => group.title), ["Champion fort knights", "No keep"]);
+  assert.deepEqual(fortKnightGroups([{ Name: "A", Keep: "champion" }, { Name: "B", Keep: "Squire" }]).map((group) => group.title), ["Champion fort knights", "No keep"]);
   champion.meta.person = "";
   assert.equal(planFortnight(champion, utc("2027-01-05")).person, null);
 
   const groups = fortKnightGroups(people);
-  assert.deepEqual(groups.map((group) => [group.title, group.rows.map((row) => row.Recipient)]), [
+  assert.deepEqual(groups.map((group) => [group.title, group.rows.map((row) => row.Name)]), [
     ["Champion fort knights", ["Rowan Vale"]],
     ["Guest fort knights", ["Cousin Reed"]],
     ["Royal fort knights", ["Grandma Fern"]],

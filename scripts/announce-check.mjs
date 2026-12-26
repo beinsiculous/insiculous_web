@@ -46,7 +46,7 @@ const SENTINELS = {
   "/profile/": [
     "Tong — 9 of 18 unlocked",
     "Be Insiculous — 11 of 11 unlocked",
-    "FortKnight — 1 of 1 unlocked",
+    "FortKnight — 1 of 2 unlocked",
     "text:Classic — 1,400",
   ],
   "/games/food-pyramid/": [

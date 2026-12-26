@@ -285,7 +285,7 @@ const INVENTED_ROWS = {
 export const INVENTED_HEADERS = Object.freeze({
   Cleaning: ["Area", "Bagua", "Room"],
   "Friends&Family": [
-    "Recipient", "Date Verified", "Code", "Keep", "Shirt", "Pants", "Shoe", "Height", "Sun-sign",
+    "Name", "Date Verified", "Code", "Keep", "Shirt", "Pants", "Shoe", "Height", "Sun-sign",
     "Venus-rising", "Physical Coloring", "Waist", "Inseam", "Bust", "Style", "Body Type", "Notes",
   ],
   Health: ["Conditions", "Reminder"],

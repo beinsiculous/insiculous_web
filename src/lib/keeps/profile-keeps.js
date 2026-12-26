@@ -8,6 +8,8 @@
 //
 // The profile operations in user-settings.js stay pure and know nothing of keeps. Pages that rename or
 // delete a profile call these instead.
+import { unlockAchievement } from "../achievements.js";
+import { KEEP_VERSION } from "./make-keep.js";
 import {
   PROFILES_CHANGED_EVENT, activeWeights, deleteProfile, loadSettings, newProfileId, profileIds, renameProfile, saveSettings, setActiveWeights,
 } from "../shared/user-settings.js";
@@ -35,7 +37,26 @@ function restoreKeepText(profileId, earlierText) {
  *  draws a keep boots from. */
 export function readActiveKeep() {
   const profileId = loadSettings().activeWeightsId;
-  return { profileId, ...readStoredKeep(profileId) };
+  const stored = readStoredKeep(profileId);
+  if (stored.bumped) awardTheBumpOnce();
+  return { profileId, ...stored };
+}
+
+/** Where this browser notes the version of the site whose bump it has already been given the
+ *  achievement for. */
+const BUMP_AWARDED_KEY = "beinsiculous.fort-knight-keep.bump-awarded";
+
+/** An update to the site left a keep behind: give the achievement, once for each update. A bumped keep
+ *  stays saved and every page reads it, so without the note a visitor who deleted their achievements
+ *  would be handed this one back on the next page. */
+function awardTheBumpOnce() {
+  try {
+    if (localStorage.getItem(BUMP_AWARDED_KEY) === String(KEEP_VERSION)) return;
+    unlockAchievement("bump-in-the-road");
+    localStorage.setItem(BUMP_AWARDED_KEY, String(KEEP_VERSION));
+  } catch {
+    // Storage the browser refuses holds no achievement either.
+  }
 }
 
 /** The profile a keep would be saved onto now, and whether a keep is already saved there. */

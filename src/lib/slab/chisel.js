@@ -21,10 +21,10 @@
 import { DAYS_IN_A_FORTNIGHT, DEFAULT_START_WEEKDAY, SLAB_TABS, STONES, WEEKDAYS } from "./contract.js";
 
 export const STONE_FORMAT = "stone";
-/** 5 since a tab's columns became the fort's own, but for the required ones: a reader that knows only
+/** 6 since the people's column became `Name`. 5 since a tab's columns became the fort's own, but for the required ones: a reader that knows only
  *  the version before draws the columns it expects and would leave a fort's own out. 4 was for the mark
  *  becoming an exclamation point, 3 for starred tabs and 2 for starred columns. */
-export const STONE_VERSION = 5;
+export const STONE_VERSION = 6;
 
 /** A tab's row as a stone holds it: its headers, in order, and nothing else. The reader's row number
  *  rides under a symbol, which this leaves behind. */
