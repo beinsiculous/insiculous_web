@@ -83,14 +83,24 @@ export async function saveEdits(texts, edits) {
   return { ok: true, name: slabs.name, texts: { ...texts, savedText }, working: { bytes: patched.bytes, slab }, changes };
 }
 
-/** Make the saved slab the profile's slab. The profile's stored file is made again from it when the
+const NOT_AS_SHOWN = "The saved changes are not as this page shows them any more, so nothing was done. Reload the page to see them as they are.";
+
+/** Whether the two slabs stored for a profile are still the ones a page drew. `shown` is the
+ *  texts the page read (slabTextsOf), or null for a page that shows no change of its own. */
+function isStillAsShown(texts, shown) {
+  return shown === null || (texts.slabText === shown.slabText && texts.savedText === shown.savedText);
+}
+
+/** Make the saved slab the profile's slab. A page that drew the changes passes `shown`, the texts
+ *  it read, and is refused when another tab has changed them since. The profile's stored file is made again from it when the
  *  slab still makes a file of the same type for the same person, and is otherwise left as it is: no
  *  file is ever replaced by one of another type, and a profile with no file stays without one.
  *
  *  Resolves `{ ok: false, reason }` with nothing changed, or `{ ok: true, stored }`, `stored` one
  *  of `"remade"`, `"left"` (the slab no longer makes that file) and `"none"`. */
-export async function makeSavedSlabTheProfiles(profileId) {
+export async function makeSavedSlabTheProfiles(profileId, shown = null) {
   const texts = slabTextsOf(profileId);
+  if (!isStillAsShown(texts, shown)) return { ok: false, reason: NOT_AS_SHOWN };
   if (texts.savedText === null) return { ok: false, reason: "No changes are saved, so the profile’s slab is as it was." };
   const saved = slabOfText(texts.savedText);
   if (saved === null) return { ok: false, reason: UNREADABLE_SAVED_CHANGES };
@@ -102,7 +112,7 @@ export async function makeSavedSlabTheProfiles(profileId) {
   if (keepText !== null) {
     const file = readKeepText(keepText);
     const holder = file.ok
-      ? made.holders.find((candidate) => candidate.made && candidate.type === file.keep.meta.type && normalizeName(candidate.person) === normalizeName(file.keep.meta.person))
+      ? made.holders.find((candidate) => candidate.made && candidate.type === file.keep.meta.type && (isTheFortsChampion(file.keep, candidate, saved.name) || normalizeName(candidate.person) === normalizeName(file.keep.meta.person)))
       : undefined;
     stored = holder === undefined ? "left" : "remade";
     if (holder !== undefined) write[keepKey(profileId)] = JSON.stringify(holder.keep);
@@ -119,10 +129,18 @@ export async function makeSavedSlabTheProfiles(profileId) {
   return { ok: true, stored };
 }
 
-/** Delete every change saved on the site, so the profile's slab is the only one again. Resolves
- *  `{ ok: true }` or `{ ok: false, reason }`. */
-export function deleteSavedChanges(profileId) {
+/** Whether `candidate` is the Champion's file of the fort `keep` is the Champion's file of. A slab
+ *  has one Champion, so a Champion who changed their own code still has their fort made again, as
+ *  the pages that show the saved changes draw it (saved-view.js). */
+function isTheFortsChampion(keep, candidate, slabName) {
+  return keep.meta.type === "Champion" && candidate.type === "Champion" && normalizeName(keep.meta.fort ?? "") === normalizeName(fortNameOfSlab(slabName));
+}
+
+/** Delete every change saved on the site, so the profile's slab is the only one again. `shown` is
+ *  as for makeSavedSlabTheProfiles. Resolves `{ ok: true }` or `{ ok: false, reason }`. */
+export function deleteSavedChanges(profileId, shown = null) {
   const texts = slabTextsOf(profileId);
+  if (!isStillAsShown(texts, shown)) return { ok: false, reason: NOT_AS_SHOWN };
   try {
     writeTogether(profileId, { [savedSlabKey(profileId)]: texts.savedText }, { [savedSlabKey(profileId)]: null });
   } catch (error) {

@@ -719,3 +719,32 @@ test('the keep a saved slab makes has its changed and added rows marked, and its
   // The marks are not part of the file: a keep written out carries none of them.
   assert.equal(JSON.stringify(keep).includes('Shake out the mats'), false);
 });
+
+test('a page that drew the saved changes is refused once another tab has changed them', async () => {
+  await profileWithSlab();
+  await saved([setTask(2, 'Beat the mats')]);
+  const shown = slabTextsOf(PROFILE);
+  await saved([setTask(3, 'Fold the towels')]);
+  const refusal = 'The saved changes are not as this page shows them any more, so nothing was done. Reload the page to see them as they are.';
+  assert.deepEqual(await makeSavedSlabTheProfiles(PROFILE, shown), { ok: false, reason: refusal });
+  assert.deepEqual(deleteSavedChanges(PROFILE, shown), { ok: false, reason: refusal });
+  assert.notEqual(storedSavedSlabText(PROFILE), null);
+  assert.equal(storedSlabText(PROFILE), shown.slabText);
+  assert.deepEqual(deleteSavedChanges(PROFILE, slabTextsOf(PROFILE)), { ok: true });
+  // Accepted or deleted elsewhere already: a page still showing them deletes nothing and says so.
+  assert.deepEqual(deleteSavedChanges(PROFILE, shown), { ok: false, reason: refusal });
+});
+
+test('a Champion who changed their own code has their fort made again when the saved slab is accepted', async () => {
+  await profileWithSlab();
+  const before = JSON.parse(localStorage.getItem(keepKey(PROFILE)));
+  const row = rowsOfSlab((await readSlabsOf(slabTextsOf(PROFILE))).working.slab)['Friends&Family'].find((entry) => entry.cells.Code === before.meta.person);
+  // The rows that name the Champion are renamed in the same save, as the reader requires.
+  const slabNow = (await readSlabsOf(slabTextsOf(PROFILE))).working.slab;
+  const naming = ['Events', 'Tasks'].flatMap((tab) => rowsOfSlab(slabNow)[tab]
+    .filter((entry) => entry.cells.Category === before.meta.person)
+    .map((entry) => ({ kind: 'set', tab, rowNumber: entry.rowNumber, header: 'Category', value: 'Rowan of the Vale' })));
+  await saved([{ kind: 'set', tab: 'Friends&Family', rowNumber: row.rowNumber, header: 'Code', value: 'Rowan of the Vale' }, ...naming]);
+  assert.deepEqual(await makeSavedSlabTheProfiles(PROFILE), { ok: true, stored: 'remade' });
+  assert.equal(JSON.parse(localStorage.getItem(keepKey(PROFILE))).meta.person, 'Rowan of the Vale');
+});

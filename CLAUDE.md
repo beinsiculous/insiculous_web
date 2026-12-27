@@ -269,7 +269,10 @@ slab's (`saved-slab.js`). **A Champion's pages draw the saved slab while there i
 2026-12-27): the Overview, the day pages and the stone pages make the keep again from it
 (`saved-view.js`) and mark each change (`saved-marks.js`, under symbols, never in a file): a changed
 or added row is tinted and tagged in words, what the profile's slab says goes under each changed
-cell, and a removed row is listed under its tab as the profile's slab still has it. The stored fort,
+cell, and a removed row is listed under its tab as the profile's slab still has it. Above them
+are **Accept changes**, which makes the saved slab the profile's, and **Delete all changes**
+(`saved-changes-bar.js`), the same two actions as the Keep panel's; each redraws the page in place
+and is refused when another tab has changed what the page shows. The stored fort,
 a downloaded profile and the keeps a slab makes are still the profile's slab's. A change is the
 difference between the two files' rows, paired by slab row number (`changes.js`); nothing keeps a
 list of edits. Leaving an options page with changes saved opens a pop-up (make the saved slab the

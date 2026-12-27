@@ -50,7 +50,8 @@ const optionsPage = facePath("fortknight", stoneOptionsPath(stone.key));
   import { describeKeep } from "../../lib/keeps/keep-view.js";
   import { element } from "../../lib/keeps/keep-view.js";
   import { readActiveKeep } from "../../lib/keeps/profile-keeps.js";
-  import { keepWithSavedChanges, savedChangesSentence } from "../../lib/keeps/saved-view.js";
+  import { keepWithSavedChanges } from "../../lib/keeps/saved-view.js";
+  import { reloadWhenRestored, savedChangesBar } from "../../lib/keeps/saved-changes-bar.js";
   import { drawStoneSections } from "../../lib/keeps/stone-sections.js";
   import { STONES } from "../../lib/slab/contract.js";
 
@@ -60,7 +61,7 @@ const optionsPage = facePath("fortknight", stoneOptionsPath(stone.key));
   const body = document.getElementById("stoneBody");
   const stone = STONES.find((entry) => entry.key === panel.dataset.stone);
 
-  function draw(keep, savedCount) {
+  function draw(keep, profileId, saved, settled) {
     prompt.hidden = true;
     document.getElementById("stoneOptions").hidden = keep.meta.type !== "Champion";
     const cut = keep.stones.find((entry) => entry.meta.stone === stone.key);
@@ -69,15 +70,30 @@ const optionsPage = facePath("fortknight", stoneOptionsPath(stone.key));
       return;
     }
     status.textContent = `From ${describeKeep(keep)}.`;
-    if (savedCount > 0) body.appendChild(element("p", "saved-change saved-change-note", savedChangesSentence(savedCount)));
+    body.replaceChildren();
+    const bar = savedChangesBar(profileId, saved, { settled, redraw: show });
+    if (bar.buttons) {
+      const top = element("div", "saved-changes-top");
+      top.appendChild(bar.buttons);
+      body.appendChild(top);
+    }
+    if (bar.note) body.appendChild(bar.note);
     body.append(...drawStoneSections(keep, planFortnight(keep), cut, stone.tabs, { level: 2, idOfTab: (tab) => `tab-${stone.tabs.indexOf(tab)}` }));
+    bar.focus();
   }
 
-  const stored = readActiveKeep();
-  if (stored.status === "cleared" || stored.status === "kept") status.textContent = stored.reason;
-  else if (stored.status === "keep") {
-    // While changes are saved on the site, the page draws the saved slab, with each change marked.
-    const saved = await keepWithSavedChanges(stored.profileId, stored.keep);
-    draw(saved?.keep ?? stored.keep, saved?.count ?? 0);
+  /** Draw what is stored. `settled` is what was just done with the saved changes, in a sentence,
+   *  when a button above the rows has the page drawn again. */
+  async function show(settled = null) {
+    const stored = readActiveKeep();
+    if (stored.status === "cleared" || stored.status === "kept") status.textContent = stored.reason;
+    else if (stored.status === "keep") {
+      // While changes are saved on the site, the page draws the saved slab, with each change marked.
+      const saved = await keepWithSavedChanges(stored.profileId, stored.keep);
+      draw(saved?.keep ?? stored.keep, stored.profileId, saved, settled);
+    }
   }
+
+  reloadWhenRestored();
+  await show();
 </script>
