@@ -406,9 +406,26 @@ achievement exists with no profile saved, the naming dialog (`askProfileName` in
 
 ## Local arcade players
 
-The engine owns `beinsiculous.games.<slug>.players`. Keep that slot out of
-the site's profile, progress backups, reset controls and Party Room messages.
-The achievement prompt asks for a site name. Wait until focus has left the
+A site profile holds its player: a code, a color and a look for each game,
+under `player`. Save one with `savePlayer` (`src/lib/save-player.js`), which
+changes only the fields it is given on the profile it is given, whichever is
+active. Anything that changes the profiles reads them with
+`loadSettingsToChange` and saves them inside `withProfilesLock`
+(`src/lib/shared/profiles-lock.js`). `saveSettings` then rebuilds `beinsiculous.player`, the copy a game
+reads as it starts: **the site writes it and the engine only reads it**. A
+running game saves through the function `GameEmbed` hands to the bundle's
+`set_profile_saver`. A bundle without that export ignores all of this.
+`/profile/player/` (`src/lib/player-page.js`) edits the active profile's player
+without loading a game. Every look on it is read at build time from the
+`wardrobe.json` in a game's bundle, never listed on the site.
+The code rule in `src/lib/shared/player-code.js` is a twin of the engine's.
+`scripts/check-game-progress-fixtures.sh` in the working set compares the
+fixtures both are tested on.
+
+The engine owns `beinsiculous.games.<slug>.players`, the players saved in one
+game before profiles held them. The site never writes it. Keep it out of
+progress backups, reset controls and Party Room messages.
+The achievement prompt asks for a site name and a code. Wait until focus has left the
 game and the Players dialog is closed before offering it. Game achievements
 and high scores belong to everyone using this browser.
 

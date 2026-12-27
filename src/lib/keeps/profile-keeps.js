@@ -7,11 +7,11 @@
 // at a keep that is gone, and a household's keep is never stranded under a name no profile has.
 //
 // The profile operations in user-settings.js stay pure and know nothing of keeps. Pages that rename or
-// delete a profile call these instead.
+// delete a profile call these instead. Call each one that saves inside withProfilesLock.
 import { unlockAchievement } from "../achievements.js";
 import { KEEP_VERSION } from "./make-keep.js";
 import {
-  announceProfiles, activeWeights, deleteProfile, loadSettings, newProfileId, profileIds, renameProfile, saveSettings, setActiveWeights,
+  announceProfiles, activeWeights, deleteProfile, emptyProfile, forgetDeviceDefaultProfileId, loadSettings, loadSettingsToChange, newProfileId, profileIds, renameProfile, saveSettings, setActiveWeights,
 } from "../shared/user-settings.js";
 import { announceKeepChange, keepKey, keepProfileIds, readStoredKeep, storedKeepText } from "./keep-store.js";
 import { forgetSavedSlab, forgetSlab, savedSlabKey, savedSlabProfileIds, setSlabText, slabProfileIds, slabText, storedSavedSlabText, storedSlabText } from "./slab-store.js";
@@ -130,6 +130,11 @@ export function activeProfileKeep() {
   return { profileId: settings.activeWeightsId, hasKeep: storedKeepText(settings.activeWeightsId) !== null };
 }
 
+function refuseAnotherProfile(profileId, expectedProfileId) {
+  if (expectedProfileId === undefined || profileId === expectedProfileId) return;
+  throw new ProfileChanged(`The active profile changed from ${expectedProfileId} to ${profileId} in another tab. Nothing was saved. Choose Save again to save to ${profileId}.`);
+}
+
 /** Save a keep onto the active profile and return that profile's id. A profile that is active but not
  *  saved yet is saved first, under the name it already has, so the keep is never stored under a name
  *  the profile list does not hold. Throws when the browser refuses storage, having changed nothing.
@@ -138,17 +143,15 @@ export function activeProfileKeep() {
  *  keep. Another tab can switch profiles while that question is open; the save is then refused with
  *  ProfileChanged, because the profile it would land on is not the one they agreed to replace. */
 export function saveKeepToActiveProfile(keep, expectedProfileId) {
-  const settings = loadSettings();
+  const settings = loadSettingsToChange();
   const profileId = settings.activeWeightsId;
-  if (expectedProfileId !== undefined && profileId !== expectedProfileId) {
-    throw new ProfileChanged(`The active profile changed from ${expectedProfileId} to ${profileId} in another tab. Nothing was saved. Choose Save again to save to ${profileId}.`);
-  }
+  refuseAnotherProfile(profileId, expectedProfileId);
   const earlierText = storedKeepText(profileId);
   const profileIsNew = !activeWeights(settings);
   localStorage.setItem(keepKey(profileId), JSON.stringify(keep));
   if (profileIsNew) {
     try {
-      setActiveWeights(settings, { id: profileId, questionnaire: { answers: {} } });
+      setActiveWeights(settings, emptyProfile(profileId));
       saveSettings(settings);
     } catch (error) {
       restoreKeepText(profileId, earlierText);
@@ -162,15 +165,17 @@ export function saveKeepToActiveProfile(keep, expectedProfileId) {
 
 /** Save a slab onto the active profile, replacing the one it held, and return that profile's id. A
  *  profile that is active but not saved yet is saved first, as for a keep. Throws when the browser
- *  refuses storage, having changed nothing. */
-export function saveSlabToActiveProfile(name, bytes) {
-  const settings = loadSettings();
+ *  refuses storage, having changed nothing, and with ProfileChanged when the slab goes with a keep
+ *  just saved on `expectedProfileId` and another tab has switched profiles since. */
+export function saveSlabToActiveProfile(name, bytes, expectedProfileId) {
+  const settings = loadSettingsToChange();
   const profileId = settings.activeWeightsId;
+  refuseAnotherProfile(profileId, expectedProfileId);
   const earlierText = storedSlabText(profileId);
   setSlabText(profileId, slabText(name, bytes));
   if (!activeWeights(settings)) {
     try {
-      setActiveWeights(settings, { id: profileId, questionnaire: { answers: {} } });
+      setActiveWeights(settings, emptyProfile(profileId));
       saveSettings(settings);
     } catch (error) {
       try {
@@ -192,14 +197,18 @@ export function saveSlabToActiveProfile(name, bytes) {
  *  Throws, having changed nothing, when the profile is no longer there (another tab renamed or deleted
  *  it), and, through newProfileId, when a keep is already stored under the new name: that keep is a
  *  household's, left by an interrupted operation, and a rename must neither overwrite it nor hand it
- *  to this profile. */
-export function renameProfileWithKeep(fromId, typedName) {
-  const settings = loadSettings();
+ *  to this profile.
+ *
+ *  `change(settings, newId)`, when given, changes the renamed profile in the same write, so the two are
+ *  saved together or not at all. */
+export function renameProfileWithKeep(fromId, typedName, change) {
+  const settings = loadSettingsToChange();
   if (!profileIds(settings).includes(fromId) && settings.activeWeightsId !== fromId) {
     throw new Error(`There is no profile called ${fromId} any more. Reload the page and try again.`);
   }
   const newId = newProfileId(settings, typedName);
   renameProfile(settings, fromId, typedName);
+  change?.(settings, newId);
   const keepText = storedKeepText(fromId);
   const itsSlabText = storedSlabText(fromId);
   const itsSavedSlabText = storedSavedSlabText(fromId);
@@ -227,8 +236,9 @@ export function renameProfileWithKeep(fromId, typedName) {
 /** Delete a profile, its keep, its slab and its saved slab. The settings are saved first: if that is refused the keep is untouched,
  *  and once it succeeds the keep is removed, so deleting a profile never leaves its keep behind. */
 export function deleteProfileWithKeep(profileId) {
-  const settings = loadSettings();
+  const settings = loadSettingsToChange();
   deleteProfile(settings, profileId);
+  if (profileIds(settings).length === 0) forgetDeviceDefaultProfileId();
   saveSettings(settings);
   const hadKeep = storedKeepText(profileId) !== null;
   restoreKeepText(profileId, null);

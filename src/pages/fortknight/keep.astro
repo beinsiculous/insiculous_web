@@ -62,7 +62,8 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
   import { downloadKeep } from "../../lib/download.js";
   import { askProfileName } from "../../lib/profile-name-dialog.js";
   import { unusedProfileName } from "../../lib/shared/profile-names.js";
-  import { announceProfiles, createProfile, loadSettings, profileIds, saveSettings, takenProfileIds } from "../../lib/shared/user-settings.js";
+  import { withProfilesLock } from "../../lib/shared/profiles-lock.js";
+  import { announceProfiles, createProfile, loadSettings, loadSettingsToChange, profileIds, saveSettings, takenPlayerCodes, takenProfileIds } from "../../lib/shared/user-settings.js";
   import { facePath } from "../../lib/faces.js";
 
   const fileInput = document.getElementById("fileInput");
@@ -101,7 +102,7 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
     try {
       // The profile named in the question above is passed along, so a profile switched in another tab
       // while the question was open is refused, not silently written to.
-      saveKeepToActiveProfile(keep, profileId);
+      await withProfilesLock(() => saveKeepToActiveProfile(keep, profileId));
     } catch (error) {
       fileStatus.textContent = error instanceof ProfileChanged
         ? error.message
@@ -110,7 +111,7 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
       return;
     }
     unlockAchievement("moved-in");
-    fileStatus.textContent = `Saved ${describeKeep(keep)} to profile ${profileId}.${slabNotYetSaved ? ` The slab: ${saveTheSlab().toLowerCase()}` : ""}`;
+    fileStatus.textContent = `Saved ${describeKeep(keep)} to profile ${profileId}.${slabNotYetSaved ? ` The slab: ${(await saveTheSlab(profileId)).toLowerCase()}` : ""}`;
   }
 
   function download(keep) {
@@ -147,17 +148,19 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
    *  has read, so a refused file changes nothing. Dismissing it saves nothing and loses nothing: the
    *  keeps are still listed, and saving one asks again. */
   async function nameAProfileWhenThereIsNone() {
-    const takenIds = takenProfileIds(loadSettings());
-    if (profileIds(loadSettings()).length) return;
+    const current = loadSettings();
+    if (profileIds(current).length) return;
+    const takenIds = takenProfileIds(current);
     await askProfileName({
       title: "Name the profile to save this to",
       name: unusedProfileName(takenIds),
       takenIds,
+      takenCodes: takenPlayerCodes(current),
       confirmLabel: "Create profile",
       canCancel: true,
-      commit(typedName) {
-        const settings = loadSettings(); // re-read here: the dialog may have been open a while
-        createProfile(settings, typedName);
+      commit(typedName, code) {
+        const settings = loadSettingsToChange(); // re-read here: the dialog may have been open a while
+        createProfile(settings, typedName, { code });
         saveSettings(settings);
         announceProfiles();
         return settings.activeWeightsId;
@@ -166,14 +169,17 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
     describeSaved();
   }
 
-  /** Save the slab that was read onto the active profile, and say in a few words what became of it. */
-  function saveTheSlab() {
+  /** Save the slab that was read onto the active profile, and say in a few words what became of it.
+   *  `expectedProfileId` is the profile its keep was just saved on, when there is one. */
+  async function saveTheSlab(expectedProfileId) {
     if (!profileIds(loadSettings()).length) return "It is not saved, because no profile was named.";
     try {
-      const profileId = saveSlabToActiveProfile(slabNotYetSaved.name, slabNotYetSaved.bytes);
+      const { name, bytes } = slabNotYetSaved;
+      const profileId = await withProfilesLock(() => saveSlabToActiveProfile(name, bytes, expectedProfileId));
       slabNotYetSaved = null;
       return `It is saved on profile ${profileId}.`;
-    } catch {
+    } catch (error) {
+      if (error instanceof ProfileChanged) return "It is not saved, because the profile was changed in another tab.";
       return "This browser would not store the slab, so it is not saved.";
     }
   }
@@ -228,7 +234,7 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
     }
     slabNotYetSaved = { name, bytes };
     await nameAProfileWhenThereIsNone();
-    fileStatus.textContent = `Read the slab. ${listHolders(slab.holders)} ${saveTheSlab()}`;
+    fileStatus.textContent = `Read the slab. ${listHolders(slab.holders)} ${await saveTheSlab()}`;
   }
 
   async function readChosenKeep(text) {

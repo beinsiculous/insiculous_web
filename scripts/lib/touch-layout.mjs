@@ -76,9 +76,9 @@ export function pauseRow(box, design, slug, row) {
   return { x: picture.x + picture.width / 2, y: picture.y + picture.height / 2 + first + index * 30 };
 }
 
-/** A second human adds a Seat row above Look and Gear. Use the actual
+/** A second human adds a Seat row above Look and Gear, and a site profile adds Code and Color. Use the actual
     button order and the same card inset, heading and row height as Players. */
 export function gearOnPause(picture, index) {
-  if (index !== 1 && index !== 2) throw new Error(`Unexpected Gear row ${index}`);
+  if (index < 1 || index > 4) throw new Error(`Unexpected Gear row ${index}`);
   return { x: picture.x + picture.width * 0.65, y: picture.y + 6 + 52 + 34 * index + 16 };
 }

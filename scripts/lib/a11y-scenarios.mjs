@@ -371,6 +371,21 @@ export const OPENED_ELEMENT_ROUTES = [
     waitFor: ".game-chrome",
     open: expectGridGameChrome,
   },
+  // A face folds its navigation away on a phone, so its pop-up is opened on the wide page.
+  ...[["/", { width: 390, height: 844 }], ["/fortknight/", WIDE_FACE_VIEWPORT]].map(([route, viewport]) => ({
+    route,
+    seed: {},
+    label: "create a profile",
+    shots: true,
+    viewport,
+    waitFor: "dialog.name-dialog[open] #nameDialogCode",
+    open: () => {
+      const button = document.getElementById("createProfileButton");
+      if (!button || button.hidden) return "the Create a profile button is not shown";
+      button.click();
+      return true;
+    },
+  })),
   {
     route: "/profile/",
     seed: { "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE) },

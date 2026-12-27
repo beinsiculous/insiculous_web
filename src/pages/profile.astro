@@ -42,6 +42,7 @@ const catalogs = readGameCatalogs(games);
       <button type="button" id="duplicateProfileButton">Duplicate as…</button>
       <button type="button" id="deleteProfileButton">Delete</button>
     </div>
+    <p><a href="/profile/player/">Edit your player</a>: your code, your color and what you wear in each game.</p>
     <fieldset class="profile-file-parts">
       <legend>A profile’s file, downloaded or imported</legend>
       <label><input type="checkbox" id="withSlabInput" checked /> With its slab</label>
@@ -102,16 +103,17 @@ const catalogs = readGameCatalogs(games);
     <p class="muted" id="deleteAchievementsStatus" role="status"></p>
     <p class="muted" id="gameProgressStatus" role="status"></p>
     <p class="muted">All players in this browser share scores and achievements, including guests.
-      To change a player’s name or outfit, open <strong>Players</strong> on that game’s title screen.
-      Each game keeps its own player list, separate from your site profile.
+      Games that wear your profile’s look are on <a href="/profile/player/">Your player</a>. Any other
+      game keeps its own list, under <strong>Players</strong> on its title screen.
       Game achievements and high scores travel in a profile’s file, with Download profile and Import profile above. Importing or deleting them leaves players and outfits in place. Close or reload old game tabs before importing or deleting.</p>
   </section>
 
 </BaseLayout>
 
 <script>
-  import { activeWeights, duplicateProfile, loadSettings, profileIds, saveSettings, takenProfileIds } from "../lib/shared/user-settings.js";
+  import { activeWeights, duplicateProfile, loadSettings, loadSettingsToChange, profileIds, saveSettings, takenPlayerCodes, takenProfileIds } from "../lib/shared/user-settings.js";
   import { unusedProfileName } from "../lib/shared/profile-names.js";
+  import { withProfilesLock } from "../lib/shared/profiles-lock.js";
   import { askProfileName } from "../lib/profile-name-dialog.js";
   import { forgetKeep, forgetOldKeep, hasOldKeep } from "../lib/keeps/keep-store.js";
   import { describeKeep } from "../lib/keeps/keep-view.js";
@@ -203,14 +205,14 @@ const catalogs = readGameCatalogs(games);
     elements.renameStatus.textContent = "";
   });
 
-  elements.profileNameForm.addEventListener("submit", (event) => {
+  elements.profileNameForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const name = elements.profileNameInput.value;
     elements.renameStatus.textContent = "";
     if (!name.trim() || name.trim() === shownProfileId) return;
     // The name is the id (weights.<id>.json): everything saved under the old id moves; the nav dropdown follows on reload.
     try {
-      renameProfileWithKeep(shownProfileId, name);
+      await withProfilesLock(() => renameProfileWithKeep(shownProfileId, name));
       location.reload();
     } catch (error) {
       elements.renameStatus.textContent = error.message;
@@ -289,9 +291,9 @@ const catalogs = readGameCatalogs(games);
         } else {
           try {
             // The saved changes go first, to make room, and come back if the import is refused.
-            const written = settled.removesSavedChanges
+            const written = await withProfilesLock(() => (settled.removesSavedChanges
               ? writeOverSavedChanges(settled.texts, () => importProfile(settled.file))
-              : (importProfile(settled.file), { ok: true });
+              : (importProfile(settled.file), { ok: true })));
             imported = written.ok;
             if (!written.ok) elements.downloadProfileStatus.textContent = `Nothing was imported. ${written.reason}`;
           } catch {
@@ -368,22 +370,23 @@ const catalogs = readGameCatalogs(games);
       title: `Name the copy of ${current.activeWeightsId}`,
       name: unusedProfileName(takenIds),
       takenIds,
+      takenCodes: takenPlayerCodes(current),
       confirmLabel: "Duplicate",
       canCancel: true,
-      commit(typed) {
-        const settings = loadSettings(); // re-read here: the dialog may have been open a while
-        duplicateProfile(settings, settings.activeWeightsId, typed);
+      commit(typed, code) {
+        const settings = loadSettingsToChange(); // re-read here: the dialog may have been open a while
+        duplicateProfile(settings, settings.activeWeightsId, typed, code);
         saveSettings(settings);
         return settings.activeWeightsId;
       },
     });
     if (copied) location.reload();
   });
-  elements.deleteProfileButton.addEventListener("click", () => {
-    if (!confirm(`Delete profile ${shownProfileId} from this device? Its saved answers, its slab, the changes saved to the slab on this site and its keep are removed.`)) return;
+  elements.deleteProfileButton.addEventListener("click", async () => {
+    if (!confirm(`Delete profile ${shownProfileId} from this device? Its player, its saved answers, its slab, the changes saved to the slab on this site and its keep are removed.`)) return;
     let deleted = false;
     try {
-      deleteProfileWithKeep(shownProfileId);
+      await withProfilesLock(() => deleteProfileWithKeep(shownProfileId));
       deleted = true;
     } catch (error) {
       elements.profileStatus.textContent = error.message;
@@ -446,10 +449,10 @@ const catalogs = readGameCatalogs(games);
     void renderKeep();
   }
 
-  function setAsTheKeep(profileId, keep, profileHoldsAKeep) {
+  async function setAsTheKeep(profileId, keep, profileHoldsAKeep) {
     if (profileHoldsAKeep && !confirm(`Profile ${profileId} already holds a keep. Replace it with ${describeKeep(keep)}?`)) return;
     try {
-      saveKeepToActiveProfile(keep, profileId);
+      await withProfilesLock(() => saveKeepToActiveProfile(keep, profileId));
     } catch (error) {
       elements.keepStatus.textContent = error instanceof ProfileChanged ? error.message : "This browser would not store the keep. Nothing was changed.";
       return;
