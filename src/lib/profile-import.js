@@ -8,7 +8,7 @@ import { mergeSiteAchievements } from "./achievements.js";
 import { announceKeepChange, keepKey, storedKeepText } from "./keeps/keep-store.js";
 import { setSlabText, slabOfText, storedSavedSlabText, storedSlabText } from "./keeps/slab-store.js";
 import { PROFILE_DOWNLOAD_FORMAT, PROFILE_DOWNLOAD_VERSION } from "./profile-download.js";
-import { announceProfiles, loadSettings, profileIds, saveSettings, setActiveWeights, slugifyId } from "./shared/user-settings.js";
+import { announceProfiles, emptyProfile, loadSettings, loadSettingsToChange, profileIds, saveSettings, setActiveWeights, slugifyId, withPlayerKept } from "./shared/user-settings.js";
 
 const isAPlainObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
 
@@ -71,7 +71,8 @@ export function profileIsOnThisDevice(profileId) {
 /** Put a read profile file onto this device and make it the active profile. The profile becomes what
  *  the file says: its keep and its slab replace the ones stored under that name, and are removed
  *  when the file says the profile has none. A part that is not being imported (undefined) is left
- *  as this device has it. The site's achievements are added to, never replaced. The games' saves
+ *  as this device has it, and so are a code, a color or a game's look that the file says nothing of.
+ *  Call it inside withProfilesLock. The site's achievements are added to, never replaced. The games' saves
  *  are the caller's to restore, since that waits on open game pages.
  *
  *  The keep and the slab are written before the settings and put back if a later write is refused,
@@ -86,8 +87,9 @@ export function importProfile(file) {
   try {
     if (takesKeep) setKeepText(file.keepText);
     if (takesSlab) setSlabText(profileId, file.slabText);
-    const settings = loadSettings();
-    setActiveWeights(settings, { questionnaire: { answers: {} }, ...file.saved, id: profileId });
+    const settings = loadSettingsToChange();
+    const imported = { ...emptyProfile(profileId), ...file.saved, id: profileId };
+    setActiveWeights(settings, withPlayerKept(imported, settings.weightsProfiles[profileId]));
     saveSettings(settings);
   } catch (error) {
     // Storage that is full is the likeliest refusal, so what the import wrote is removed first, to

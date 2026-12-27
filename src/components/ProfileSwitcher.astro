@@ -23,7 +23,8 @@
 <script>
   import { askProfileName } from "../lib/profile-name-dialog.js";
   import { unusedProfileName } from "../lib/shared/profile-names.js";
-  import { PROFILES_CHANGED_EVENT, PROFILE_LEAVING_EVENT, createProfile, loadSettings, profileIds, saveSettings, switchProfile, takenProfileIds } from "../lib/shared/user-settings.js";
+  import { withProfilesLock } from "../lib/shared/profiles-lock.js";
+  import { PROFILES_CHANGED_EVENT, PROFILE_LEAVING_EVENT, createProfile, loadSettings, loadSettingsToChange, profileIds, saveSettings, switchProfile, takenPlayerCodes, takenProfileIds } from "../lib/shared/user-settings.js";
 
   // No profile's id can be this: an id is never empty.
   const NEW_PROFILE_VALUE = "";
@@ -55,16 +56,18 @@
   }
 
   async function createAProfile() {
-    const takenIds = takenProfileIds(loadSettings());
+    const current = loadSettings();
+    const takenIds = takenProfileIds(current);
     const created = await askProfileName({
       title: "Create a profile",
       name: unusedProfileName(takenIds),
       takenIds,
+      takenCodes: takenPlayerCodes(current),
       confirmLabel: "Create profile",
       canCancel: true,
-      commit(typedName) {
-        const settings = loadSettings(); // re-read here: the dialog may have been open a while
-        createProfile(settings, typedName);
+      commit(typedName, code) {
+        const settings = loadSettingsToChange(); // re-read here: the dialog may have been open a while
+        createProfile(settings, typedName, { code });
         saveSettings(settings);
         return settings.activeWeightsId;
       },
@@ -103,11 +106,13 @@
     if (document.dispatchEvent(asked)) go();
   }
 
-  function switchTo(profileId) {
-    const current = loadSettings(); // another tab may have saved meanwhile
+  async function switchTo(profileId) {
     try {
-      switchProfile(current, profileId);
-      saveSettings(current);
+      await withProfilesLock(() => {
+        const current = loadSettingsToChange(); // another tab may have saved meanwhile
+        switchProfile(current, profileId);
+        saveSettings(current);
+      });
       location.reload();
       return true;
     } catch (error) {

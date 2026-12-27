@@ -3,9 +3,10 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 import { forgetKeep, keepKey, keepProfileIds, readStoredKeep, storedKeepText } from '../src/lib/keeps/keep-store.js';
+import { storedSlabText } from '../src/lib/keeps/slab-store.js';
 import { keepHolders, makeKeep } from '../src/lib/keeps/make-keep.js';
 import {
-  ProfileChanged, activeProfileKeep, deleteProfileWithKeep, keepsWithoutAProfile, readActiveKeep, renameProfileWithKeep, saveKeepToActiveProfile,
+  ProfileChanged, activeProfileKeep, deleteProfileWithKeep, keepsWithoutAProfile, readActiveKeep, renameProfileWithKeep, saveKeepToActiveProfile, saveSlabToActiveProfile,
 } from '../src/lib/keeps/profile-keeps.js';
 import { shownValue } from '../src/lib/keeps/keep-view.js';
 import { headersOfKeep, readKeep, readKeepText, starredOfKeep, tabsOfKeep } from '../src/lib/keeps/read-keep.js';
@@ -606,6 +607,16 @@ test('a save is refused when the active profile is not the one the person was sh
   assert.deepEqual(keepProfileIds(), [shownProfileId]);
   assert.deepEqual(readStoredKeep(shownProfileId), { status: 'keep', keep: first });
   assert.deepEqual(announced, []);
+});
+
+test('a slab saved with a keep is refused on a profile another tab switched to in between', async () => {
+  const keptOn = saveKeepToActiveProfile(await keepFor('Rowan Vale'));
+  const settings = loadSettings();
+  switchProfile(settings, 'another-profile');
+  saveSettings(settings);
+  assert.throws(() => saveSlabToActiveProfile('FortKnight.xlsx', new Uint8Array([1, 2, 3]), keptOn), ProfileChanged);
+  assert.equal(storedSlabText('another-profile'), null);
+  assert.equal(storedSlabText(keptOn), null);
 });
 
 test('a rename of a profile another tab has already removed is refused', async () => {

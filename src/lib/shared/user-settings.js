@@ -4,6 +4,8 @@
 import { DAY_KEY_ORDER } from "./fortknight-rules.js";
 import { keepProfileIds } from "../keeps/keep-store.js";
 import { savedSlabProfileIds, slabProfileIds } from "../keeps/slab-store.js";
+import { playerOf } from "./player-code.js";
+import { writePlayerMirror } from "./player-mirror.js";
 import { randomProfileName } from "./profile-names.js";
 
 const STORAGE_KEY = "fortknight.user-settings";
@@ -108,11 +110,25 @@ function freeProfileId(profiles, wanted) {
   return `${wanted}-${counter}`;
 }
 
+/** `incoming` with the player `current` has, wherever its own says nothing. A file from before players
+ *  had codes, or from a device where a game was never played, must not take one away. */
+export function withPlayerKept(incoming, current) {
+  const [here, there] = [playerOf(current), playerOf(incoming)];
+  const { player: replaced, ...profile } = incoming;
+  const looks = { ...here.looks, ...there.looks };
+  const player = { ...here, ...there, looks };
+  if (Object.keys(looks).length === 0) delete player.looks;
+  return Object.keys(player).length ? { ...profile, player } : profile;
+}
+
 /** Merge the profiles of an imported settings file into a device's: profiles in the file are added or updated,
  *  the device's others are kept, the file's device extras win; the active profile is the file's when it carries
  *  one, else the device's. Pure — returns a new settings object. */
 export function mergeImportedSettings(current, imported) {
-  const weightsProfiles = { ...(current.weightsProfiles || {}), ...(imported.weightsProfiles || {}) };
+  const weightsProfiles = { ...(current.weightsProfiles || {}) };
+  for (const [id, profile] of Object.entries(imported.weightsProfiles || {})) {
+    weightsProfiles[id] = withPlayerKept(profile, weightsProfiles[id]);
+  }
   const activeWeightsId = imported.weightsProfiles?.[imported.activeWeightsId] ? imported.activeWeightsId : current.activeWeightsId;
   return { ...imported, weightsProfiles, activeWeightsId };
 }
@@ -136,28 +152,36 @@ function parkedProfiles() {
   }
 }
 
-let deviceProfileId = null; // resolved once per JS context, then reused
+let deviceProfileId = null; // what this page view last used, for when storage cannot say
 
 /** This device's generated default profile name (adjective-noun-title) — made once, then remembered.
- *  Memoised because loadSettings() runs several times per page view (the Profile page alone reads it
- *  three times) and every one of them must show the same name. Each localStorage call is guarded on
+ *  Storage is asked first, since another tab can have deleted the profile of that name. The memo is for
+ *  a browser that stores nothing: loadSettings() runs several times per page view (the Profile page alone
+ *  reads it three times) and every one of them must show the same name. Each localStorage call is guarded on
  *  its own: with storage blocked the name is stable for the page view but cannot outlive it, which is
  *  the best available behaviour rather than a placeholder everybody shares. */
 export function deviceDefaultProfileId() {
-  if (deviceProfileId) return deviceProfileId;
   try {
     const stored = localStorage.getItem(DEVICE_NAME_KEY);
     if (stored) return (deviceProfileId = stored);
   } catch (error) {
     console.warn("device profile name unreadable, generating one", error);
   }
-  deviceProfileId = randomProfileName();
+  const generated = randomProfileName();
   try {
-    localStorage.setItem(DEVICE_NAME_KEY, deviceProfileId);
+    localStorage.setItem(DEVICE_NAME_KEY, generated);
+    deviceProfileId = generated;
   } catch (error) {
     console.warn("device profile name not stored, it lasts this page view only", error);
+    deviceProfileId = deviceProfileId ?? generated;
   }
   return deviceProfileId;
+}
+
+/** Have the next page view generate another name. A deleted profile's name must not come back as the
+ *  default one, or a game still open on it would save the profile back into being. */
+export function forgetDeviceDefaultProfileId() {
+  localStorage.removeItem(DEVICE_NAME_KEY);
 }
 
 /** A device with nothing saved shows its generated name rather than the bare fallback id. Applied on the
@@ -193,6 +217,23 @@ export function loadSettings() {
 
 export function saveSettings(settings) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+  writePlayerMirror(withDeviceDefaultName({ ...settings }));
+}
+
+/** loadSettings for a caller that writes back what it read. Throws where loadSettings would answer
+ *  with defaults or a cut-down copy, fit only to be shown: writing those would erase the record. */
+export function loadSettingsToChange() {
+  const settings = loadSettings(); // brings an older record up to date on disk, when there is room to
+  const stored = localStorage.getItem(STORAGE_KEY);
+  let schemaVersion = SETTINGS_SCHEMA_VERSION;
+  try {
+    if (stored !== null) schemaVersion = JSON.parse(stored).schemaVersion;
+  } catch {
+    throw new Error("The profiles saved in this browser are damaged, so nothing was changed. To start again, clear this site’s data in your browser’s settings.");
+  }
+  if (schemaVersion > SETTINGS_SCHEMA_VERSION) throw new Error("The profiles in this browser were saved by a newer version of this site, so nothing was changed. Reload the page.");
+  if (schemaVersion !== SETTINGS_SCHEMA_VERSION) throw new Error("This browser has no room to update its saved profiles, so nothing was changed. Free some space and try again.");
+  return settings;
 }
 
 /** Dispatched on document by code that saves a profile without reloading the page, so the header's
@@ -228,6 +269,8 @@ export function setActiveWeights(settings, weights) {
 export function newProfileId(settings, typedName) {
   const id = slugifyId(typedName || "");
   if (!id || !String(typedName || "").trim()) throw new Error("A profile needs a name.");
+  // Profiles are the keys of a plain object, where "constructor" always looks taken.
+  if (id in {}) throw new Error(`A profile cannot be called ${id}. Choose another name.`);
   if (profileIds(settings).includes(id) || id === settings.activeWeightsId) throw new Error(`There is already a profile called ${id}.`);
   // A keep can be left stored under a name no profile has. A profile created, copied or renamed into
   // that name would show that keep as its own, so the name is not free until the keep is deleted.
@@ -243,24 +286,39 @@ export function takenProfileIds(settings) {
   return [...new Set([...profileIds(settings), settings.activeWeightsId, ...keepProfileIds(), ...slabProfileIds(), ...savedSlabProfileIds()])];
 }
 
+/** The codes this device's profiles have, which a suggestion avoids. */
+export function takenPlayerCodes(settings) {
+  return Object.values(settings.weightsProfiles || {}).map((profile) => playerOf(profile).code).filter(Boolean);
+}
+
 /** Make `id` the active profile (it need not be saved yet — an unsaved profile shows typical defaults). */
 export function switchProfile(settings, id) {
   settings.activeWeightsId = id;
   return settings;
 }
 
-/** A new, empty profile, saved and active at once. Saved, because only a saved profile is listed in
- *  the dropdown: one left unsaved would be lost the moment the person switched away from it. */
-export function createProfile(settings, typedName) {
-  return setActiveWeights(settings, { id: newProfileId(settings, typedName), questionnaire: { answers: {} } });
+/** What a profile holds before anyone has answered anything. */
+export function emptyProfile(id) {
+  return { id, questionnaire: { answers: {} } };
+}
+
+/** A new profile with nothing in it but its player, saved and active at once. Saved, because only a
+ *  saved profile is listed in the dropdown: one left unsaved would be lost the moment the person
+ *  switched away from it. */
+export function createProfile(settings, typedName, player = {}) {
+  const profile = emptyProfile(newProfileId(settings, typedName));
+  return setActiveWeights(settings, Object.keys(player).length ? { ...profile, player } : profile);
 }
 
 /** Copy the saved profile `fromId` under a new name and make the copy active. */
-export function duplicateProfile(settings, fromId, typedName) {
+export function duplicateProfile(settings, fromId, typedName, code) {
   const source = settings.weightsProfiles?.[fromId];
   if (!source) throw new Error(`Profile ${fromId} has not been saved yet — save it before duplicating.`);
   const id = newProfileId(settings, typedName);
-  return setActiveWeights(settings, { ...JSON.parse(JSON.stringify(source)), id });
+  const copy = { ...JSON.parse(JSON.stringify(source)), id };
+  // Two players with one code cannot play together, so the copy never keeps the original's.
+  if (copy.player || code) copy.player = { ...copy.player, code };
+  return setActiveWeights(settings, copy);
 }
 
 /** Rename a profile: its id changes with the name (ids are the weights file names, weights.<id>.json), the
