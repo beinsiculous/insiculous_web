@@ -72,7 +72,8 @@ const optionsPage = facePath("fortknight", stoneOptionsPath(OVERVIEW_STONE));
   import { planFortnight } from "../../lib/keeps/fortnight-plan.js";
   import { drawFortnight, drawYearWheel, TABS_LISTED_BY_DAY } from "../../lib/keeps/fortnight-view.js";
   import { readActiveKeep } from "../../lib/keeps/profile-keeps.js";
-  import { keepWithSavedChanges, savedChangesSentence } from "../../lib/keeps/saved-view.js";
+  import { keepWithSavedChanges } from "../../lib/keeps/saved-view.js";
+  import { reloadWhenRestored, savedChangesBar } from "../../lib/keeps/saved-changes-bar.js";
   import { drawStoneSections } from "../../lib/keeps/stone-sections.js";
   import { OVERVIEW_STONE } from "../../lib/faces.js";
   import { STONES } from "../../lib/slab/contract.js";
@@ -110,7 +111,11 @@ const optionsPage = facePath("fortknight", stoneOptionsPath(OVERVIEW_STONE));
     return { idOfTab, sections: drawStoneSections(keep, plan, cut, tabs, { level, idOfTab, undatedIsSaid: true }) };
   }
 
+  /** Draw what is stored. `settled` is what was just done with the saved changes, in a sentence,
+   *  when a button above the fortnight has the page drawn again. */
+  async function show(settled = null) {
   const stored = readActiveKeep();
+  container.replaceChildren();
   if (stored.status === "cleared" || stored.status === "kept") {
     status.textContent = stored.reason;
   } else if (stored.status === "keep") {
@@ -122,8 +127,15 @@ const optionsPage = facePath("fortknight", stoneOptionsPath(OVERVIEW_STONE));
     // An h2: the prerendered h1 above is the document's one h1 in every state.
     const heading = element("h2", "fortnight-heading", "Your fortnight");
     heading.id = "fortnightHeading";
-    container.append(heading, element("p", "muted", `From ${describeKeep(keep)}.`));
-    if (saved) container.appendChild(element("p", "saved-change saved-change-note", savedChangesSentence(saved.count)));
+    // The buttons that accept and delete the saved changes sit at the heading's right, above what it accepts.
+    const bar = savedChangesBar(stored.profileId, saved, { settled, redraw: show });
+    const top = element("div", "saved-changes-top");
+    const titles = element("div");
+    titles.append(heading, element("p", "muted", `From ${describeKeep(keep)}.`));
+    top.appendChild(titles);
+    if (bar.buttons) top.appendChild(bar.buttons);
+    container.appendChild(top);
+    if (bar.note) container.appendChild(bar.note);
     drawFortnight(container, plan, { shownKey: plan.todayKey ?? 1, level: 3, agenda: agendaOf(keep, plan, 3) });
     drawYear(plan);
     // With a fortnight to show, it leads the page: the title steps out of the panel and out of sight,
@@ -134,7 +146,12 @@ const optionsPage = facePath("fortknight", stoneOptionsPath(OVERVIEW_STONE));
     panel.before(title, container);
     about.hidden = true;
     container.hidden = false;
+    bar.focus();
   }
+  }
+
+  reloadWhenRestored();
+  await show();
 </script>
 
 <script>

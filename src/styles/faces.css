@@ -286,6 +286,13 @@ tr.saved-change > td:first-child, .stone-table-stacked tr.saved-change > td { pa
 p.saved-change-tag { margin: 0 0 0.5rem; }
 .saved-change-was { display: block; font-size: 0.9rem; }
 .saved-change-note { margin: 0 0 1rem; }
+.saved-change-note > p { margin: 0; }
+.saved-change-note > p[role="status"]:not(:empty) { margin-top: 0.5rem; }
+/* The buttons that accept and delete the saved changes, at the right, level with the heading where there is one beside it. */
+.saved-changes-top { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: flex-start; gap: 0.5rem 1rem; margin: 0 0 0.75rem; }
+.saved-changes-top > div:not(.saved-changes-buttons) { flex: 1 1 12rem; min-width: 0; }
+.saved-changes-top > div > :last-child { margin-bottom: 0; }
+.saved-changes-buttons { justify-content: flex-end; }
 .saved-removals { margin-top: 1rem; }
 .options-needed { margin: 0 0 1rem; }
 .changes-dialog { width: min(40rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; }

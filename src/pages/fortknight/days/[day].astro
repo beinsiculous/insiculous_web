@@ -35,7 +35,8 @@ const dayPath = (number) => facePath("fortknight", `days/${number}/`);
 
 <script>
   import { describeKeep, element } from "../../../lib/keeps/keep-view.js";
-  import { keepWithSavedChanges, savedChangesSentence } from "../../../lib/keeps/saved-view.js";
+  import { keepWithSavedChanges } from "../../../lib/keeps/saved-view.js";
+  import { reloadWhenRestored, savedChangesBar } from "../../../lib/keeps/saved-changes-bar.js";
   import { planFortnight } from "../../../lib/keeps/fortnight-plan.js";
   import { drawFortnight } from "../../../lib/keeps/fortnight-view.js";
   import { readActiveKeep } from "../../../lib/keeps/profile-keeps.js";
@@ -45,7 +46,7 @@ const dayPath = (number) => facePath("fortknight", `days/${number}/`);
   const prompt = document.getElementById("dayPrompt");
   const day = Number(panel.dataset.day);
 
-  function draw(keep, savedCount) {
+  function draw(keep, profileId, saved, settled) {
     prompt.hidden = true;
     const plan = planFortnight(keep);
     if (!plan.days.some((row) => row["Day Key"] === day)) {
@@ -54,15 +55,30 @@ const dayPath = (number) => facePath("fortknight", `days/${number}/`);
     }
     status.textContent = `From ${describeKeep(keep)}.`;
     const fortnight = document.getElementById("fortnight");
-    if (savedCount > 0) fortnight.appendChild(element("p", "saved-change saved-change-note", savedChangesSentence(savedCount)));
+    fortnight.replaceChildren();
+    const bar = savedChangesBar(profileId, saved, { settled, redraw: show });
+    if (bar.buttons) {
+      const top = element("div", "saved-changes-top");
+      top.appendChild(bar.buttons);
+      fortnight.appendChild(top);
+    }
+    if (bar.note) fortnight.appendChild(bar.note);
     drawFortnight(fortnight, plan, { shownKey: day, level: 2 });
+    bar.focus();
   }
 
-  const stored = readActiveKeep();
-  if (stored.status === "cleared" || stored.status === "kept") status.textContent = stored.reason;
-  else if (stored.status === "keep") {
-    // While changes are saved on the site, the page draws the saved slab, with each change marked.
-    const saved = await keepWithSavedChanges(stored.profileId, stored.keep);
-    draw(saved?.keep ?? stored.keep, saved?.count ?? 0);
+  /** Draw what is stored. `settled` is what was just done with the saved changes, in a sentence,
+   *  when a button above the rows has the page drawn again. */
+  async function show(settled = null) {
+    const stored = readActiveKeep();
+    if (stored.status === "cleared" || stored.status === "kept") status.textContent = stored.reason;
+    else if (stored.status === "keep") {
+      // While changes are saved on the site, the page draws the saved slab, with each change marked.
+      const saved = await keepWithSavedChanges(stored.profileId, stored.keep);
+      draw(saved?.keep ?? stored.keep, stored.profileId, saved, settled);
+    }
   }
+
+  reloadWhenRestored();
+  await show();
 </script>
