@@ -18,7 +18,10 @@ const isAPlainObject = (value) => value !== null && typeof value === "object" &&
  *
  *  `keepText` and `slabText` are undefined, not null, for a part that is not being imported: one the
  *  file was downloaded without, or one the caller turns away with `withKeep` or `withSlab` false.
- *  importProfile leaves this device's alone for those. */
+ *  importProfile leaves this device's alone for those.
+ *
+ *  A game progress backup from before game progress moved into the profile's file resolves to
+ *  { ok: true, onlyGameProgress: true, gameProgressText }: there is no profile in it to import. */
 export function readProfileFile(text, { withSlab = true, withKeep = true } = {}) {
   let parsed;
   try {
@@ -26,9 +29,10 @@ export function readProfileFile(text, { withSlab = true, withKeep = true } = {})
   } catch {
     return { ok: false, reason: "That file is not a profile downloaded from this site." };
   }
-  // The games' backup this site once exported on its own. It comes back inside a profile's file now.
+  // The games' backup this site once exported on its own. No such file is made any more, and one
+  // someone still holds is restored: it names no profile, so it carries the games' saves and nothing else.
   if (isAPlainObject(parsed) && parsed.format === "beinsiculous.game-progress") {
-    return { ok: false, reason: "That file is a game progress backup from before game progress moved into the profile’s file. This site no longer imports it on its own." };
+    return { ok: true, onlyGameProgress: true, gameProgressText: text, hasUnreadGameSaves: false };
   }
   if (!isAPlainObject(parsed) || parsed.meta?.format !== PROFILE_DOWNLOAD_FORMAT) {
     return { ok: false, reason: "That file is not a profile downloaded from this site." };

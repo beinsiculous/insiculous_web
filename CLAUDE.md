@@ -136,7 +136,9 @@ is not the `null` of a profile that has none), and **Import profile** reads that
 (`src/lib/profile-import.js`): the profile becomes what the file says and is made active, a part
 the file lacks or the checkboxes turn away leaves this device's as it is, the site's achievements are
 added to, and the games' saves go through `restoreGameProgress`. Game progress is imported and
-exported no other way: the page has no button for it alone. The only files that come out of or go
+exported no other way: the page has no button for it alone. A game progress backup exported on its
+own before that (`format: "beinsiculous.game-progress"`) is still restored by **Import profile**,
+which changes no profile for it. The only files that come out of or go
 into a profile on their own are a slab (`.xlsx`) and a home file (a keep or a fort, `.json`).
 
 **A slab is saved on the profile** (M, 2026-12-26). A slab that reads on `/fortknight/keep/` is stored

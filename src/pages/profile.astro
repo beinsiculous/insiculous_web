@@ -48,7 +48,7 @@ const catalogs = readGameCatalogs(games);
       <label><input type="checkbox" id="withKeepInput" checked /> With its keep or fort</label>
     </fieldset>
     <p class="muted" id="downloadProfileStatus" role="status"></p>
-    <p class="muted">Download profile saves one file holding this profile whole: its name, and the achievements and high scores recorded in this browser, with its slab and its keep or fort unless you untick them. Import profile reads such a file back, on this device or another, and makes that profile the active one; a part that is unticked, or that the file was downloaded without, leaves this device’s as it is. The file is made and read on this device and nothing is uploaded.</p>
+    <p class="muted">Download profile saves one file holding this profile whole: its name, and the achievements and high scores recorded in this browser, with its slab and its keep or fort unless you untick them. Import profile reads such a file back, on this device or another, and makes that profile the active one; a part that is unticked, or that the file was downloaded without, leaves this device’s as it is. Import profile also restores a game progress backup this site exported on its own before. The file is made and read on this device and nothing is uploaded.</p>
     <p class="muted">The name becomes the profile’s id — <code>family</code> gives the weights file <code>weights.family.json</code>. Renaming moves the saved answers under the new id. Profiles are switched from the dropdown in the header menu. A keep saved on a profile moves with it when it is renamed and is deleted with it. Your fortnight is on FortKnight’s <a href={facePath("fortknight")}>Overview</a>, shown from the keep saved on the active profile.</p>
   </section>
 
@@ -266,6 +266,10 @@ const catalogs = readGameCatalogs(games);
       const file = readProfileFile(await chosen.text(), { withSlab: elements.withSlabInput.checked, withKeep: elements.withKeepInput.checked });
       if (!file.ok) {
         elements.downloadProfileStatus.textContent = file.reason;
+      } else if (file.onlyGameProgress) {
+        elements.downloadProfileStatus.textContent = "That file is a game progress backup from before game progress moved into the profile’s file. It holds no profile, so no profile was changed.";
+        elements.downloadProfileStatus.textContent += await restoreTheGamesOf(file);
+        refreshProgress(true);
       } else if (!profileIsOnThisDevice(file.profileId) || confirm(`Profile ${file.profileId} is already on this device. Replace it with the file’s? ${whatBecomesOf("slab", file.slabText)} ${whatBecomesOf("keep", file.keepText)}`)) {
         let imported = false;
         try {

@@ -167,7 +167,9 @@ test('a file that is not a profile is refused in one sentence', () => {
   assert.equal(refusal('not json'), 'That file is not a profile downloaded from this site.');
   assert.equal(refusal({ meta: { format: 'fort-knight-keep' } }), 'That file is not a profile downloaded from this site.');
   assert.equal(refusal(null), 'That file is not a profile downloaded from this site.');
-  assert.match(refusal({ format: 'beinsiculous.game-progress', version: 1, saves: {} }), /game progress backup from before/);
+  // A game progress backup from before is not a profile, and is handed back as the text it was.
+  const backupText = '{"format":"beinsiculous.game-progress","version":1,"saves":{"a":{"score":1.0}}}';
+  assert.deepEqual(readProfileFile(backupText), { ok: true, onlyGameProgress: true, gameProgressText: backupText, hasUnreadGameSaves: false });
   assert.match(refusal({ meta: { format: 'beinsiculous-profile', version: 3 }, profile: { name: 'a' } }), /newer version of this site/);
   for (const version of [null, undefined, 0, -1, 1.5, '1', false]) {
     assert.equal(refusal({ meta: { format: 'beinsiculous-profile', version }, profile: { name: 'a' } }), 'That file is not a profile downloaded from this site.', String(version));
