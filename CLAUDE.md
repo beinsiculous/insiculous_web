@@ -232,6 +232,21 @@ were when it was made: what differs from them is what the knight changed, on the
 throws. Nothing edits a slab or a keep yet; the plan is the working set's
 `coordination/slab-editing/plan.md`.
 
+**A slab can be changed, and no page does it yet** (2026-12-26). `src/lib/slab/patch-slab.js`
+(`patchSlab(bytes, edits)`) sets a cell, empties a row or adds one, on a tab named as the contract
+names it and under a header the site reads. The file stays the fort's own: `sheet-spans.js` finds
+the rows and cells of a sheet in its own text and only those are replaced, and `write-zip.js` puts
+every other entry of the archive back byte for byte, as `zip.js` lists them. Rows are never
+renumbered: a removed row is emptied under the headers the site reads and its line stays, and an
+added row goes under the last row that holds anything. A formula is never written over and a row
+that holds one is not removed, and a file with a formula anywhere is told to calculate again when it
+is next opened. A cell that is written loses the link it carried. A cell keeps its kind (`cell-kinds.js`): a number cell takes a number, a date, a
+time and a checkbox their own, text stays text, and a cell with no kind takes what its column
+usually holds. `patchSlab` refuses in one sentence and does not judge the result as a slab:
+`readSlab` still does. The site's reader forgives what a spreadsheet program does not, so
+`tests/test_patched_slab.py` opens a patched file the strict way; a change to the patcher is also
+tried by hand on a real slab, outside every repository, in Google Sheets and LibreOffice.
+
 **The stones** are what `chisel.js` cuts from those tabs: eight JSON documents
 (`meta.format: "stone"`), each holding the rows of its tabs keyed by header, uninterpreted, and
 `headers`, each tab's headers in the slab's order, which is what a page draws a table's columns from
@@ -422,6 +437,7 @@ Hook behavior is covered by `tests/test_hooks.py`.
 | the meal plan / Fork Knife (menu, prep + cooking tasks) | `docs/meal-plan.md`, `data/schema/meal-plan.schema.json`, `scripts/fk_core/meal_plan.py` |
 | what Fort Knight is: the words, the slab's ten tabs, the rulings, the open questions | `insiculous/docs/fort-knight.md` in the working set |
 | the slab reader: the contract, the spreadsheet reading, the refusals | `src/lib/slab/contract.js`, `src/lib/slab/read-slab.js`, `src/lib/slab/xlsx.js`, `tests/slab.test.mjs`, `tests/slab_fixture.mjs` |
+| changing a slab: the patcher, where a sheet's rows are, the kinds of cell, the archive writer | `src/lib/slab/patch-slab.js`, `src/lib/slab/sheet-spans.js`, `src/lib/slab/cell-kinds.js`, `src/lib/slab/write-zip.js`, `tests/patch-slab.test.mjs`, `tests/test_patched_slab.py` |
 | the stones: the chisel and the stone schema | `src/lib/slab/chisel.js`, `data/schema/stone.schema.json`, `tests/stones.test.mjs`, `tests/test_stones.py` |
 | the keeps: making, reading, storing, drawing, and the two formats' spec | `src/lib/keeps/`, `data/schema/fort-knight-keep.schema.json`, `docs/keep-format.md`, `tests/keeps.test.mjs`, `tests/test_fort_knight_keep.py` |
 | the offline gate: no request while a page holds a household's file | `scripts/offline-check.mjs` |

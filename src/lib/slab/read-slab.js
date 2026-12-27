@@ -12,6 +12,7 @@
 // their exact headers, in any column. What comes out is keyed by each header's name, trimmed and without
 // its mark, so a stray space after a header in the spreadsheet does not reach a stone.
 import { DAYS_IN_A_FORTNIGHT, FORMER_OFF_SCREEN_MARK, KEEP_TYPES, KEEP_TYPES_LOOKED_AFTER, MOST_BLOCKS_IN_A_DAY, OFF_SCREEN_MARK, RULES_ROW_WORDS, SHARED_MARK, SLAB_ONLY_PREFIX, SLAB_TABS, WEEKDAYS, HEADERS_THE_SITE_READS } from "./contract.js";
+import { cellName } from "./cell-names.js";
 import { DEFAULT_FORT_NAME } from "./fort-name.js";
 import { normalizeName, peopleNamed } from "./normalize.js";
 import { ROW_FORMULAS, ROW_IS_FIXED, ROW_NUMBER } from "./row-facts.js";
@@ -20,18 +21,6 @@ import { FormulaError, readWorkbook } from "./xlsx.js";
 
 const INSPECTION = "7:30 AM Inspection";
 export { ROW_NUMBER };
-
-function columnLetters(column) {
-  let letters = "";
-  for (let remaining = column; remaining > 0; remaining = Math.floor((remaining - 1) / 26)) {
-    letters = String.fromCharCode(65 + ((remaining - 1) % 26)) + letters;
-  }
-  return letters;
-}
-
-function cellName(column, rowNumber) {
-  return `${columnLetters(column)}${rowNumber}`;
-}
 
 function quoted(names) {
   return names.map((name) => `\`${name}\``).join(", ");
@@ -191,7 +180,7 @@ function readHeaders(contract, headerRow, starredHeaders, sharedHeaders, slabOnl
  *  ROW_NUMBER for the checks that follow. `columnOf` maps each header to its column. */
 function readTab(contract, sheet, starredHeaders, sharedHeaders) {
   const rows = trimmedRows(sheet);
-  if (rows.length === 0) return { rows: [], columnOf: new Map() };
+  if (rows.length === 0) return { rows: [], columnOf: new Map(), headerRowNumber: null, rulesRowNumber: null };
   const [headerRow, ...dataRows] = rows;
 
   // A category that outgrew its tab leaves one cell behind: the file name of its own slab, in A1. That
@@ -225,6 +214,8 @@ function readTab(contract, sheet, starredHeaders, sharedHeaders) {
 
   return {
     columnOf,
+    headerRowNumber: headerRow.number,
+    rulesRowNumber: ruleOf.size > 0 ? headerRow.number + 1 : null,
     rows: readRows.map((row) => {
       // fromEntries and not assignment: a header is the fort's own text, and `__proto__` is text too.
       const record = Object.fromEntries([...columnOf].map(([header, column]) => [header, row.cells.get(column) ?? null]));
@@ -442,6 +433,22 @@ function checkTabNames(workbook) {
   }
   const twice = found.find((tab, index) => found.indexOf(tab) !== index);
   if (twice) throw new SlabRefusal(`The slab has two tabs named \`${twice}\`.`);
+}
+
+/** The sheet that is the contract's `tab`, among `sheets`, each `{ name }`: its name may end in the
+ *  fort's marks, and a sheet the fort keeps to the slab is none of the ten. Undefined when none is. */
+export function sheetOfTab(sheets, tab) {
+  return sheets.filter((sheet) => !isSlabOnly(sheet.name)).find((candidate) => tabOfSheet(candidate) === tab);
+}
+
+/** How a tab is laid out, for the code that writes into it: `columnOf`, a map from each header the
+ *  site reads to its column, and the rows its headers and its rules row are in, each null when the
+ *  tab has none. `sheet` is `{ name, rows }` as xlsx.js reads one. Throws a SlabRefusal as readSlab
+ *  would refuse the tab. */
+export function layoutOfTab(tab, sheet) {
+  const contract = SLAB_TABS.find((candidate) => candidate.tab === tab);
+  const { columnOf, headerRowNumber, rulesRowNumber } = readTab(contract, sheet, [], []);
+  return { columnOf, headerRowNumber, rulesRowNumber };
 }
 
 /** Read a Fort Knight slab from the bytes of an .xlsx file. Resolves `{ ok: true, tabs, headers, starred, starredTabs }`, where

@@ -12,6 +12,9 @@
 // The file is whatever a visitor picked, so nothing in it is trusted. The inflated size is counted as
 // the bytes come out, because the declared size is the archive's own claim and a small file can inflate
 // without end.
+//
+// `entries()` lists what the archive holds as it holds it, for the writer (write-zip.js) that puts a
+// changed spreadsheet back together: every entry it does not change goes back byte for byte.
 import { SlabRefusal } from "./refusal.js";
 
 const END_OF_CENTRAL_DIRECTORY = 0x06054b50;
@@ -54,6 +57,7 @@ function readCentralDirectory(bytes, view) {
 
   const decoder = new TextDecoder();
   const entries = new Map();
+  const listed = [];
   for (let index = 0; index < entryCount; index += 1) {
     if (offset + 46 > view.byteLength || view.getUint32(offset, true) !== CENTRAL_DIRECTORY_ENTRY) {
       throw new SlabRefusal(NOT_A_SPREADSHEET);
@@ -64,15 +68,22 @@ function readCentralDirectory(bytes, view) {
     if (offset + 46 + nameLength + extraLength + commentLength > view.byteLength) throw new SlabRefusal(NOT_A_SPREADSHEET);
     const name = decoder.decode(bytes.subarray(offset + 46, offset + 46 + nameLength));
     // Part names are matched without regard to letter case, as the package format says they are.
-    entries.set(name.toLowerCase(), {
+    const entry = {
+      name,
       flags: view.getUint16(offset + 8, true),
       method: view.getUint16(offset + 10, true),
+      modifiedTime: view.getUint16(offset + 12, true),
+      modifiedDate: view.getUint16(offset + 14, true),
+      checksum: view.getUint32(offset + 16, true),
       compressedSize: view.getUint32(offset + 20, true),
+      uncompressedSize: view.getUint32(offset + 24, true),
       localHeaderOffset: view.getUint32(offset + 42, true),
-    });
+    };
+    entries.set(name.toLowerCase(), entry);
+    listed.push(entry);
     offset += 46 + nameLength + extraLength + commentLength;
   }
-  return entries;
+  return { entries, listed };
 }
 
 /** Inflate raw deflate data, giving up the moment more than `allowance` bytes have come out. */
@@ -105,18 +116,19 @@ async function inflate(compressed, allowance) {
   return inflated;
 }
 
-/** Open an archive held in a Uint8Array. Returns `{ has(name), read(name) }`, where `read` resolves the
- *  entry's bytes. Throws a SlabRefusal for anything that is not a readable zip. */
+/** Open an archive held in a Uint8Array. Returns `{ has(name), read(name), entries() }`, where `read`
+ *  resolves the entry's bytes and `entries` lists every entry in the directory's order, each
+ *  `{ name, flags, method, modifiedTime, modifiedDate, checksum, uncompressedSize, compressedBytes }`:
+ *  its name in the letter case it was written in, and its data exactly as stored. Throws a SlabRefusal
+ *  for anything that is not a readable zip. */
 export function openZip(bytes) {
   if (!(bytes instanceof Uint8Array) || bytes.byteLength < END_RECORD_BYTES) throw new SlabRefusal(NOT_A_SPREADSHEET);
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  const entries = readCentralDirectory(bytes, view);
+  const { entries, listed } = readCentralDirectory(bytes, view);
   let inflatedSoFar = 0;
 
-  async function read(name) {
-    const entry = entries.get(name.toLowerCase());
-    if (!entry) throw new SlabRefusal(NOT_A_SPREADSHEET);
-    if (entry.flags & ENCRYPTED_FLAG) throw new SlabRefusal(NOT_A_SPREADSHEET);
+  /** An entry's data as stored, found from its own local header. */
+  function storedBytes(entry) {
     const header = entry.localHeaderOffset;
     if (header + 30 > view.byteLength || view.getUint32(header, true) !== LOCAL_FILE_HEADER) {
       throw new SlabRefusal(NOT_A_SPREADSHEET);
@@ -124,7 +136,14 @@ export function openZip(bytes) {
     const dataStart = header + 30 + view.getUint16(header + 26, true) + view.getUint16(header + 28, true);
     const dataEnd = dataStart + entry.compressedSize;
     if (dataEnd > view.byteLength) throw new SlabRefusal(NOT_A_SPREADSHEET);
-    const data = bytes.subarray(dataStart, dataEnd);
+    return bytes.subarray(dataStart, dataEnd);
+  }
+
+  async function read(name) {
+    const entry = entries.get(name.toLowerCase());
+    if (!entry) throw new SlabRefusal(NOT_A_SPREADSHEET);
+    if (entry.flags & ENCRYPTED_FLAG) throw new SlabRefusal(NOT_A_SPREADSHEET);
+    const data = storedBytes(entry);
 
     const allowance = MOST_INFLATED_BYTES - inflatedSoFar;
     let content;
@@ -140,5 +159,9 @@ export function openZip(bytes) {
     return content;
   }
 
-  return { has: (name) => entries.has(name.toLowerCase()), read };
+  function listEntries() {
+    return listed.map(({ localHeaderOffset, compressedSize, ...entry }) => ({ ...entry, compressedBytes: storedBytes({ localHeaderOffset, compressedSize }) }));
+  }
+
+  return { has: (name) => entries.has(name.toLowerCase()), read, entries: listEntries };
 }
