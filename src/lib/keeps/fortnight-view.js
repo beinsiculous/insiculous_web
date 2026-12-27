@@ -10,6 +10,7 @@
 // beside the first week on a wide one. It is moved in the document, not only on the screen, so the
 // order a keyboard walks is the order the eye reads at every width.
 import { facePath, stonePath } from "../faces.js";
+import { INSPECTION_HEADER } from "../slab/contract.js";
 import { element, profilesLine, renderSavedRemovals, renderTabTable, savedTag } from "./keep-view.js";
 import { profilesCell } from "./saved-marks.js";
 import { headersOfRows } from "./read-keep.js";
@@ -131,7 +132,7 @@ function drawDayCard(plan, day, level, lists) {
   const facts = element("div", "fortnight-card-facts");
   facts.appendChild(element("p", "fortnight-card-marks", marks.filter((mark) => mark !== null).join(" · ")));
 
-  const inspection = plan.shown("Operations", day, "7:30 AM Inspection");
+  const inspection = plan.shown("Operations", day, INSPECTION_HEADER);
   if (inspection !== null) facts.appendChild(element("p", "fortnight-card-inspection", `7:30 AM inspection: ${inspection}`));
 
   const counts = element("p", "fortnight-counts");

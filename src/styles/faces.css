@@ -265,6 +265,7 @@ main > * { min-width: 0; }
 .row-editor-field input:not([type=checkbox]), .row-editor-field textarea, .row-editor-field select { width: 100%; min-width: 0; padding: 0.35rem 0.5rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: var(--panel-soft); color: var(--ink); }
 .row-editor-field input[type=checkbox] { justify-self: start; width: 1.25rem; height: 1.25rem; }
 .row-editor-formula { overflow-wrap: anywhere; }
+.row-editor-waiting { font-size: 0.9rem; overflow-wrap: anywhere; }
 .row-editor-remove, .row-editor-fixed { grid-column: 1 / -1; margin: 0; }
 .row-editor-fields > button { grid-column: 1 / -1; justify-self: start; }
 .row-editor-refusal { margin: 0 0 0.5rem; font-weight: 700; overflow-wrap: anywhere; }

@@ -11,7 +11,7 @@
 // A tab's columns are the fort's own, but for the ones the contract requires: those must be there under
 // their exact headers, in any column. What comes out is keyed by each header's name, trimmed and without
 // its mark, so a stray space after a header in the spreadsheet does not reach a stone.
-import { DAYS_IN_A_FORTNIGHT, FORMER_OFF_SCREEN_MARK, KEEP_TYPES, KEEP_TYPES_LOOKED_AFTER, MOST_BLOCKS_IN_A_DAY, OFF_SCREEN_MARK, RULES_ROW_WORDS, SHARED_MARK, SLAB_ONLY_PREFIX, SLAB_TABS, WEEKDAYS, HEADERS_THE_SITE_READS } from "./contract.js";
+import { DAYS_IN_A_FORTNIGHT, FORMER_OFF_SCREEN_MARK, INSPECTION_HEADER, KEEP_TYPES, KEEP_TYPES_LOOKED_AFTER, MOST_BLOCKS_IN_A_DAY, OFF_SCREEN_MARK, RULES_ROW_WORDS, SHARED_MARK, SLAB_ONLY_PREFIX, SLAB_TABS, WEEKDAYS, HEADERS_THE_SITE_READS } from "./contract.js";
 import { cellName } from "./cell-names.js";
 import { DEFAULT_FORT_NAME } from "./fort-name.js";
 import { normalizeName, peopleNamed } from "./normalize.js";
@@ -19,7 +19,6 @@ import { ROW_FORMULAS, ROW_IS_FIXED, ROW_NUMBER } from "./row-facts.js";
 import { SlabRefusal } from "./refusal.js";
 import { FormulaError, readWorkbook } from "./xlsx.js";
 
-const INSPECTION = "7:30 AM Inspection";
 export { ROW_NUMBER };
 
 function quoted(names) {
@@ -371,7 +370,7 @@ function checkRooms(tabs) {
   }
   for (const row of tabs.Operations) {
     // A fort whose days have no inspection column inspects nothing.
-    const inspected = row[INSPECTION] ?? null;
+    const inspected = row[INSPECTION_HEADER] ?? null;
     if (inspected === null) continue;
     const room = String(inspected);
     noteRoom("Operations", row, room);

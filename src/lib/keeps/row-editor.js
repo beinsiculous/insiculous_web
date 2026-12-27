@@ -2,7 +2,8 @@
 //
 // Each row is a disclosure that opens onto one input for each of the tab's headers, the ones the
 // fort keeps off the screen included. A row is one stop for the Tab key until it is opened, so a
-// tab of sixty rows is not five hundred stops. A formula's cell is shown and is not an input.
+// tab of sixty rows is not five hundred stops. A formula's cell is shown and is not an input, and
+// neither is a dropdown whose choices wait on saved changes.
 //
 // Nothing is changed here. The editor says what was typed as the patcher's edits (patch-slab.js),
 // and the page saves them or does not. A refusal is shown beside the cell it is about.
@@ -70,23 +71,6 @@ export function drawTabEditor(model, idPrefix) {
     return select;
   }
 
-  /** The id of the list of suggestions for a header, made once for the whole tab. */
-  const suggestionLists = new Map();
-  function suggestionListId(header, suggestions) {
-    if (!suggestionLists.has(header)) {
-      const list = element("datalist");
-      list.id = `${idPrefix}-suggestions-${suggestionLists.size + 1}`;
-      for (const suggestion of suggestions) {
-        const option = element("option");
-        option.value = suggestion;
-        list.appendChild(option);
-      }
-      node.appendChild(list);
-      suggestionLists.set(header, list.id);
-    }
-    return suggestionLists.get(header);
-  }
-
   /** One cell: its label and its input, or its value alone when it holds a formula. `value` is what
    *  the cell holds now and `kind` what a blank one takes. */
   function field(header, value, kind, isAFormula) {
@@ -100,6 +84,15 @@ export function drawTabEditor(model, idPrefix) {
       );
       return { wrapper, typed: () => undefined, isMissing: () => false };
     }
+    if (Object.hasOwn(model.waiting, header)) {
+      // Shown and not offered, as a formula is: what it may say is not settled yet.
+      wrapper.append(
+        element("span", "row-editor-label", header),
+        element("span", "row-editor-formula", shown(value) === "" ? "Nothing" : shown(value)),
+        element("span", "row-editor-waiting muted", model.waiting[header]),
+      );
+      return { wrapper, typed: () => undefined, isMissing: () => false };
+    }
     const isNeeded = model.needed.includes(header);
     const label = element("label", "row-editor-label", header);
     label.htmlFor = id;
@@ -110,8 +103,7 @@ export function drawTabEditor(model, idPrefix) {
       label.appendChild(mark);
     }
     const choices = Object.hasOwn(model.choices, header) ? model.choices[header] : null;
-    const suggestions = Object.hasOwn(model.suggestions, header) ? model.suggestions[header] : null;
-    const ownKind = choices !== null ? "choice" : suggestions !== null ? "text" : kindOfValue(value) ?? kind;
+    const ownKind = choices !== null ? "choice" : kindOfValue(value) ?? kind;
     // A one-line input drops a cell's line breaks, so a cell with several lines gets a text area.
     const input = choices !== null ? dropdown(choices, value, isNeeded) : element(hasSeveralLines(value) ? "textarea" : "input");
     input.id = id;
@@ -123,8 +115,6 @@ export function drawTabEditor(model, idPrefix) {
       input.type = "checkbox";
       input.checked = value === true;
     } else if (ownKind !== "choice") {
-      // A list to pick from that still takes anything typed: several people joined by &, say.
-      if (suggestions !== null && input instanceof HTMLInputElement) input.setAttribute("list", suggestionListId(header, suggestions));
       if (input instanceof HTMLTextAreaElement) input.rows = shown(value).split(/\r\n|\r|\n/).length;
       else input.type = INPUT_TYPE_OF_KIND[ownKind] ?? "text";
       if (ownKind === "number") input.inputMode = "decimal";
@@ -241,6 +231,8 @@ export function drawTabEditor(model, idPrefix) {
       const { item, details, fields, rowRefusal } = rowShell(`${name}, added when saving`, `${name} of ${model.tab}`);
       const cells = model.headers.map((header) => ({ header, ...field(header, null, model.kinds[header], false) }));
       fields.append(...cells.map((cell) => cell.wrapper));
+      // The first cell may be a dropdown that waits, which has no control to send the focus to.
+      const firstControl = () => cells.find((cell) => cell.input !== undefined)?.input ?? discard;
       const discard = element("button", null, `Discard ${name.toLowerCase()}`);
       discard.type = "button";
       fields.appendChild(discard);
@@ -253,7 +245,7 @@ export function drawTabEditor(model, idPrefix) {
         if (typed.length === 0) return [];
         return [{
           edit: { kind: "append", tab: model.tab, cells: Object.fromEntries(typed.map((cell) => [cell.header, cell.typed()])) },
-          refuse: (reason) => refuseAt(details, cells[0].input, rowRefusal, reason),
+          refuse: (reason) => refuseAt(details, firstControl(), rowRefusal, reason),
         }];
       };
       readers.push(reader);
@@ -267,7 +259,7 @@ export function drawTabEditor(model, idPrefix) {
         item.remove();
         addButton.focus();
       });
-      cells[0].input.focus();
+      firstControl().focus();
     });
     const actions = element("div", "button-row");
     actions.appendChild(addButton);
