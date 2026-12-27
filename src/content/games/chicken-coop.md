@@ -10,7 +10,7 @@ winConditions:
   - 'Fill all five nests to start a faster round. Play until the last chicken runs out of lives.'
   - 'Rotten Egg takes three to eight players. Reach a basket before they run out. The last chicken left wins.'
 status: 'playable'
-wasm: '/games/chicken-coop/v17/game.js'
+wasm: '/games/chicken-coop/v18/game.js'
 editor: '/playground/frogger/v10/game.js'
 controller:
   maxPlayers: 8
@@ -22,10 +22,13 @@ controller:
 width: 720
 height: 768
 screenshots:
-  - src: '/images/chicken-coop-play.png'
-    alt: 'All five nests are full. One chick still wears its chef hat while both players now wear eggshells.'
-  - src: '/images/chicken-coop-players.png'
-    alt: 'Shelly tries a cracked eggshell on the tall barred chicken and previews a hop to the right.'
+  - src: '/images/chicken-coop-play-2026-12.png'
+    alt: 'A speckled chicken in a chef hat and a golden one in an eggshell hop between the sushi carts.'
+  - src: '/images/chicken-coop-players-2026-12.png'
+    alt: 'The guest in seat P2 is a golden barred chicken in an eggshell that spreads its wings in the Hop up pose.'
+editorScreenshot:
+  src: '/images/chicken-coop-play.png'
+  alt: 'All five nests are full. One chick still wears its chef hat while both players now wear eggshells.'
 capsule: '/images/capsules/ai_chicken_coop_capsule_256x256.png'
 namePlate: '/images/capsules/ai_chicken_coop_name_256x64.png'
 order: 6

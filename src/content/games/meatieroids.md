@@ -9,7 +9,7 @@ controls:
 winConditions:
   - 'Survive as many waves as you can. The last pan lost ends the run.'
 status: 'playable'
-wasm: '/games/meatieroids/v16/game.js'
+wasm: '/games/meatieroids/v17/game.js'
 editor: '/playground/asteroids/v10/game.js'
 controller:
   maxPlayers: 2
@@ -21,10 +21,13 @@ controller:
     - action: 'action-1'
       label: 'Fire'
 screenshots:
-  - src: '/images/meatieroids-play.png'
-    alt: 'Two Frying Saucers fly between meatballs. A striped mitt trails the skillet and a spotted mitt trails the wok.'
-  - src: '/images/meatieroids-players.png'
-    alt: 'Wokstar tries a polka-dot oven mitt on the handle of the dumpling wok.'
+  - src: '/images/meatieroids-play-2026-12.png'
+    alt: 'Two Frying Saucers fly between scowling meatballs with their fists up. One trails a striped mitt and the other a blue polka-dot mitt.'
+  - src: '/images/meatieroids-players-2026-12.png'
+    alt: 'The guest in seat P2 flies a sunny-side-up skillet in the Thrust pose, with a blue polka-dot mitt.'
+editorScreenshot:
+  src: '/images/meatieroids-play.png'
+  alt: 'Two Frying Saucers fly between meatballs. A striped mitt trails the skillet and a spotted mitt trails the wok.'
 capsule: '/images/capsules/ai_meatieroids_capsule_256x256.png'
 namePlate: '/images/capsules/ai_meatieroids_name_256x64.png'
 order: 5
@@ -35,7 +38,7 @@ striped or polka-dot mitt for the handle. The pouring lip points the way
 your next shot will fly. In co-op, P1 fires black peppercorns and P2 fires
 white. Each pilot has a separate score and set of lives.
 
-A large meatieroid splits into two medium ones, and each of those splits
+The meatballs roll as they drift and come up flexing. A large meatieroid splits into two medium ones, and each of those splits
 into two small ones. The smallest targets pay the most. In **Ridiculous**
 and **Insiculous**, the large ones split three ways. You earn another ship
 every 10,000 points.
