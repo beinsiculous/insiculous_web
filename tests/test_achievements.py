@@ -239,6 +239,7 @@ globalThis.document = {
 };
 const serialize = (node) => ({
   tag: node.tag,
+  href: node.href,
   className: node.className,
   text: node.children.length ? "" : node.textContent,
   children: node.children.map(serialize),
@@ -465,6 +466,38 @@ class RenderAchievementsBoardTests(unittest.TestCase):
             "process.stdout.write(JSON.stringify(gameAchievementProgress(inputs.catalog)));",
             "gameAchievementProgress"), {"catalog": catalog, "game": None})
         self.assertEqual(untouched, {"unlockedCount": 0, "totalCount": 2})
+
+    def test_linked_headings_send_a_game_to_its_play_page_and_fortknight_to_the_overview(self):
+        """The profile's board: the title is the link, the count stays plain text beside it."""
+        result = self.render({"linkHeadings": True},
+                             site=json.dumps({"unlocks": {"player": {"unlocked_at": 1_756_425_600},
+                                                          "moved-in": {"unlocked_at": 1_756_425_600}}}),
+                             game=json.dumps({"unlocks": {"beat_cpu_easy": {"unlocked_at": 1_756_252_800}}}))
+        headings = [child for child in result["children"] if child["tag"] == "h3"]
+        links = [(heading["children"][0]["text"], heading["children"][0]["href"], heading["children"][1]["text"])
+                 for heading in headings if heading["children"]]
+        self.assertEqual(links, [("Tong", "/games/tong/", " — 1 unlocked"),
+                                 ("FortKnight", "/fortknight/", " — 1 unlocked")])
+        # The underline class is what tells the link from the count beside it without colour.
+        self.assertEqual({(heading["children"][0]["tag"], heading["children"][0]["className"])
+                          for heading in headings if heading["children"]}, {("a", "heading-link")})
+        self.assertEqual([heading["text"] for heading in headings if not heading["children"]],
+                         ["Be Insiculous — 1 unlocked"])
+
+    def test_a_game_with_a_catalog_links_its_heading_too(self):
+        """The call the profile makes: a catalog, descriptions, nothing locked."""
+        catalog = {"slug": "tong", "title": "Tong",
+                   "achievements": [{"id": "beat_cpu_easy", "name": "Easy Win", "description": "Beat the easy CPU."}]}
+        for options in ({"includeDescriptions": True}, {"includeLocked": True}):
+            result = self.render({"types": ["game"], "linkHeadings": True, "gameCatalogs": [catalog], **options},
+                                 game=json.dumps({"unlocks": {"beat_cpu_easy": {"unlocked_at": 1_756_252_800}}}))
+            [link, _] = result["children"][0]["children"]
+            self.assertEqual((link["tag"], link["text"], link["href"]), ("a", "Tong", "/games/tong/"))
+
+    def test_headings_are_plain_text_unless_links_are_asked_for(self):
+        result = self.render({}, site=json.dumps({"unlocks": {"moved-in": {"unlocked_at": 1_756_425_600}}}))
+        [heading, _] = result["children"]
+        self.assertEqual((heading["text"], heading["children"]), ("FortKnight — 1 unlocked", []))
 
     def test_heading_level_is_h2_when_asked_and_h3_by_default(self):
         default_result = self.render({"types": ["insiculous"]}, site=json.dumps({"unlocks": {"player": {"unlocked_at": 1_756_425_600}}}))

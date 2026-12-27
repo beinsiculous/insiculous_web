@@ -309,7 +309,7 @@ exported by the game’s native binary (`--achievements-manifest`, written by th
 `scripts/build_wasm.sh`) and read
 at build time; a playable game without a manifest fails the build. The profile board lists only what
 was unlocked, of all three types (M, 2026-12-25): each row carries its description (`includeDescriptions`), a group with nothing unlocked is not drawn, and a
-locked achievement is seen only on its game’s play page. It runs the page’s length, with no scroll box, and one button under it deletes every achievement, the games’ and the site’s. A game’s play page (`/games/<slug>/`) carries that one game’s
+locked achievement is seen only on its game’s play page. A game’s title in a heading there is a link to its play page, in the board and in the per-game progress under it, and the word FortKnight a link to the Overview (`linkHeadings`). It runs the page’s length, with no scroll box, and one button under it deletes every achievement, the games’ and the site’s. A game’s play page (`/games/<slug>/`) carries that one game’s
 full list beside the embed, together with default controls, win conditions and best-per-mode scores;
 it redraws achievements and scores immediately from the engine’s `insiculous-save` event (polling is
 only the fallback for older bundles). `/profile/` also has a compact per-game progress rollup and a

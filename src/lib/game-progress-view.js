@@ -38,7 +38,11 @@ export function renderGameProgress(container, catalogs) {
     const section = document.createElement("section");
     section.className = "game-progress-row";
     const heading = document.createElement("h3");
-    heading.textContent = title;
+    const playLink = document.createElement("a");
+    playLink.className = "heading-link";
+    playLink.href = `/games/${slug}/`;
+    playLink.textContent = title;
+    heading.append(playLink);
     const achievementLine = document.createElement("p");
     const catalog = catalogsBySlug.get(slug);
     if (catalog) {

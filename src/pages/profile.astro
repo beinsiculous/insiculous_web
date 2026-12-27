@@ -474,7 +474,7 @@ const catalogs = readGameCatalogs(games);
 
   function renderAchievements() {
     // The catalogs give an unlocked game achievement its name and description as the manifest spells them.
-    const { unlockedCount } = renderAchievementsBoard(elements.achievementsBoard, { includeDescriptions: true, gameCatalogs: catalogs });
+    const { unlockedCount } = renderAchievementsBoard(elements.achievementsBoard, { includeDescriptions: true, linkHeadings: true, gameCatalogs: catalogs });
     elements.deleteAchievementsButton.hidden = unlockedCount === 0;
     elements.achievementsStatus.textContent = unlockedCount === 0
       ? "Nothing unlocked on this device yet."
