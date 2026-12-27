@@ -14,10 +14,63 @@ import {
   announceProfiles, activeWeights, deleteProfile, loadSettings, newProfileId, profileIds, renameProfile, saveSettings, setActiveWeights,
 } from "../shared/user-settings.js";
 import { announceKeepChange, keepKey, keepProfileIds, readStoredKeep, storedKeepText } from "./keep-store.js";
-import { forgetSlab, setSlabText, slabProfileIds, slabText, storedSlabText } from "./slab-store.js";
+import { forgetSavedSlab, forgetSlab, savedSlabKey, savedSlabProfileIds, setSlabText, slabProfileIds, slabText, storedSavedSlabText, storedSlabText } from "./slab-store.js";
 
 /** Thrown when the active profile is no longer the one the person was shown and agreed to. */
 export class ProfileChanged extends Error {}
+/** Thrown when what an operation read from storage is no longer what storage holds: another tab
+ *  wrote meanwhile. */
+export class StoreChanged extends Error {}
+/** Thrown when the browser would not store what an operation wrote, having put back what was there. */
+export class StoreRefused extends Error {}
+
+function textAt(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+/** Write several keys of the profile `profileId` together, all or nothing. `read` maps each key the
+ *  operation read to the text it read there, null for none, and `write` each key it writes to its
+ *  new text, null to remove it.
+ *
+ *  Nothing is written when the active profile is no longer `profileId` (ProfileChanged) or when a
+ *  key of `read` holds something else now (StoreChanged): the result would be made from what another
+ *  tab has since replaced. What the result no longer has is removed before what it adds is written,
+ *  so a write never fails for want of the room it is about to free. When the browser refuses a write,
+ *  every key is put back as it was and StoreRefused is thrown.
+ *
+ *  A keep among the keys is announced once storage holds its final state. */
+export function writeTogether(profileId, read, write) {
+  const activeId = loadSettings().activeWeightsId;
+  if (activeId !== profileId) {
+    throw new ProfileChanged(`The active profile changed from ${profileId} to ${activeId} in another tab. Nothing was changed. Reload the page.`);
+  }
+  for (const [key, text] of Object.entries(read)) {
+    if (textAt(key) !== text) throw new StoreChanged(`Another tab changed what is saved on profile ${profileId}. Nothing was changed here. Reload the page to see it.`);
+  }
+  const earlier = Object.keys(write).map((key) => [key, textAt(key)]);
+  const removed = Object.keys(write).filter((key) => write[key] === null);
+  const added = Object.keys(write).filter((key) => write[key] !== null);
+  try {
+    for (const key of removed) localStorage.removeItem(key);
+    for (const key of added) localStorage.setItem(key, write[key]);
+  } catch {
+    // What was written goes first, to make room, and each earlier text is put back on its own: one
+    // refusal must not stop the others.
+    for (const undo of [...added.map((key) => () => localStorage.removeItem(key)), ...earlier.filter(([, text]) => text !== null).map(([key, text]) => () => localStorage.setItem(key, text))]) {
+      try {
+        undo();
+      } catch {
+        // The browser refused a write that would have restored what was there.
+      }
+    }
+    throw new StoreRefused("This browser would not store that: its storage for this site is full or blocked. Nothing was changed.");
+  }
+  if (Object.hasOwn(write, keepKey(profileId))) announceKeepChange();
+}
 
 /** Put back what a key held before an operation that did not finish. Nothing is announced by this
  *  module until an operation has finished, so an undone write is one no listener ever saw. */
@@ -132,7 +185,7 @@ export function saveSlabToActiveProfile(name, bytes) {
   return profileId;
 }
 
-/** Rename a profile and move its keep and its slab with it. Returns the new id. The keep is written under the new
+/** Rename a profile and move its keep, its slab and its saved slab with it. Returns the new id. The keep is written under the new
  *  name before the settings are saved and removed from the old name only after, so a refusal part-way
  *  leaves the profile and its keep where they were.
  *
@@ -149,17 +202,21 @@ export function renameProfileWithKeep(fromId, typedName) {
   renameProfile(settings, fromId, typedName);
   const keepText = storedKeepText(fromId);
   const itsSlabText = storedSlabText(fromId);
+  const itsSavedSlabText = storedSavedSlabText(fromId);
   if (keepText !== null) localStorage.setItem(keepKey(newId), keepText);
   try {
-    // The slab moves as the keep does: written under the new name first, removed from the old last.
+    // The slabs move as the keep does: written under the new name first, removed from the old last.
     if (itsSlabText !== null) setSlabText(newId, itsSlabText);
+    if (itsSavedSlabText !== null) localStorage.setItem(savedSlabKey(newId), itsSavedSlabText);
     saveSettings(settings);
   } catch (error) {
     if (keepText !== null) restoreKeepText(newId, null);
     if (itsSlabText !== null) forgetSlab(newId);
+    if (itsSavedSlabText !== null) forgetSavedSlab(newId);
     throw error;
   }
   if (itsSlabText !== null) forgetSlab(fromId);
+  if (itsSavedSlabText !== null) forgetSavedSlab(fromId);
   if (keepText !== null) {
     restoreKeepText(fromId, null);
     announceKeepChange();
@@ -167,7 +224,7 @@ export function renameProfileWithKeep(fromId, typedName) {
   return newId;
 }
 
-/** Delete a profile, its keep and its slab. The settings are saved first: if that is refused the keep is untouched,
+/** Delete a profile, its keep, its slab and its saved slab. The settings are saved first: if that is refused the keep is untouched,
  *  and once it succeeds the keep is removed, so deleting a profile never leaves its keep behind. */
 export function deleteProfileWithKeep(profileId) {
   const settings = loadSettings();
@@ -176,6 +233,7 @@ export function deleteProfileWithKeep(profileId) {
   const hadKeep = storedKeepText(profileId) !== null;
   restoreKeepText(profileId, null);
   forgetSlab(profileId);
+  forgetSavedSlab(profileId);
   if (hadKeep) announceKeepChange();
 }
 
@@ -190,4 +248,11 @@ export function keepsWithoutAProfile() {
 export function slabsWithoutAProfile() {
   const saved = new Set(profileIds(loadSettings()));
   return slabProfileIds().filter((profileId) => !saved.has(profileId));
+}
+
+/** And for saved slabs, the changes made on the site: profile ids that have one stored and no
+ *  saved profile. */
+export function savedSlabsWithoutAProfile() {
+  const saved = new Set(profileIds(loadSettings()));
+  return savedSlabProfileIds().filter((profileId) => !saved.has(profileId));
 }

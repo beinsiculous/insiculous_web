@@ -59,6 +59,9 @@ const catalogs = readGameCatalogs(games);
       and saved onto a profile, and the slab is saved beside it. Both stay on this device only: neither was ever uploaded and this site holds no copy of them.
     </p>
     <p class="muted" id="keepStatus" role="status">Checking…</p>
+    {/* What became of the saved slab when one of its two buttons was pressed. It takes the focus
+        then, since the list under it is drawn again and the button pressed is gone. */}
+    <p class="muted" id="savedSlabStatus" role="status" tabindex="-1"></p>
     {/* The profile's slab, then the keeps: the profile's own first, then each other keep its slab makes. */}
     <ul class="keep-rows" id="keepRows" role="list"></ul>
     <div id="strandedKeeps" hidden>
@@ -115,8 +118,15 @@ const catalogs = readGameCatalogs(games);
   import { wordForKeep } from "../lib/keeps/keep-words.js";
   import { keepsOfSlab } from "../lib/keeps/keeps-of-slab.js";
   import { fortNameOfSlab } from "../lib/slab/fort-name.js";
-  import { ProfileChanged, deleteProfileWithKeep, keepsWithoutAProfile, readActiveKeep, renameProfileWithKeep, saveKeepToActiveProfile, slabsWithoutAProfile } from "../lib/keeps/profile-keeps.js";
-  import { forgetSlab, storedSlab } from "../lib/keeps/slab-store.js";
+  import { ProfileChanged, deleteProfileWithKeep, keepsWithoutAProfile, readActiveKeep, renameProfileWithKeep, saveKeepToActiveProfile, savedSlabsWithoutAProfile, slabsWithoutAProfile } from "../lib/keeps/profile-keeps.js";
+  import { forgetSavedSlab, forgetSlab, slabOfText, slabText, storedSlab } from "../lib/keeps/slab-store.js";
+  import { showNotTaken } from "../lib/keeps/changes-dialog.js";
+  import { readKeepText } from "../lib/keeps/read-keep.js";
+  import { QUESTIONS_ABOUT_SAVED_CHANGES, showChangesNotTaken } from "../lib/keeps/saved-changes-questions.js";
+  import {
+    deleteSavedChanges, lineOfRejected, makeSavedSlabTheProfiles, offerSavedChangesTo, readSlabsOf, slabTextsOf, writeOverSavedChanges,
+  } from "../lib/keeps/saved-slab.js";
+  import { readSlab } from "../lib/slab/read-slab.js";
   import { normalizeName } from "../lib/slab/normalize.js";
   import { downloadFile, downloadKeep, slabFileName } from "../lib/download.js";
   import { importProfile, profileIsOnThisDevice, readProfileFile } from "../lib/profile-import.js";
@@ -133,6 +143,7 @@ const catalogs = readGameCatalogs(games);
 
   const elements = {
     keepStatus: document.getElementById("keepStatus"),
+    savedSlabStatus: document.getElementById("savedSlabStatus"),
     keepRows: document.getElementById("keepRows"),
     importProfileInput: document.getElementById("importProfileInput"),
     strandedKeeps: document.getElementById("strandedKeeps"),
@@ -271,13 +282,22 @@ const catalogs = readGameCatalogs(games);
         elements.downloadProfileStatus.textContent += await restoreTheGamesOf(file);
         refreshProgress(true);
       } else if (!profileIsOnThisDevice(file.profileId) || confirm(`Profile ${file.profileId} is already on this device. Replace it with the file’s? ${whatBecomesOf("slab", file.slabText)} ${whatBecomesOf("keep", file.keepText)}`)) {
+        const settled = await settleSavedChangesBeforeImport(file);
         let imported = false;
-        try {
-          importProfile(file);
-          imported = true;
-        } catch {
-          elements.downloadProfileStatus.textContent = "This browser would not store the profile, so it was not imported.";
-          void renderKeep();
+        if (settled === null) {
+          elements.downloadProfileStatus.textContent = "Nothing was imported, and the changes saved on this site are as they were.";
+        } else {
+          try {
+            // The saved changes go first, to make room, and come back if the import is refused.
+            const written = settled.removesSavedChanges
+              ? writeOverSavedChanges(settled.texts, () => importProfile(settled.file))
+              : (importProfile(settled.file), { ok: true });
+            imported = written.ok;
+            if (!written.ok) elements.downloadProfileStatus.textContent = `Nothing was imported. ${written.reason}`;
+          } catch {
+            elements.downloadProfileStatus.textContent = "This browser would not store the profile, so it was not imported.";
+            void renderKeep();
+          }
         }
         if (imported) {
           // The page is redrawn before the games' saves are tried, so it shows the new profile
@@ -288,6 +308,7 @@ const catalogs = readGameCatalogs(games);
           refreshProgress(true);
           elements.downloadProfileStatus.textContent += await restoreTheGamesOf(file);
           refreshProgress(true);
+          if (settled.notTaken.length > 0) await showChangesNotTaken(settled.notTaken);
         }
       }
     } catch {
@@ -298,6 +319,48 @@ const catalogs = readGameCatalogs(games);
       elements.importProfileInput.disabled = false;
     }
   });
+  /** A profile's file imported over changes saved on the site. The changes are offered to the slab
+   *  in the file, and with one taken the file's keep is made again from that slab. A file with no
+   *  slab that reads has nowhere to put them: they are listed to copy, and removed only when the
+   *  person says so. Resolves `{ file, removesSavedChanges, texts, notTaken }`, the file to import
+   *  and the two slabs as they were stored when the person was asked, or null when the person
+   *  cancelled and nothing is to be imported. */
+  async function settleSavedChangesBeforeImport(file) {
+    const texts = slabTextsOf(file.profileId);
+    const untouched = { file, removesSavedChanges: false, texts, notTaken: [] };
+    // A slab that is not being imported leaves the profile's as it is, and its saved changes with it.
+    if (texts.savedText === null || file.slabText === undefined) return untouched;
+    const slab = file.slabText === null ? null : slabOfText(file.slabText);
+    const fortName = slab === null ? null : fortNameOfSlab(slab.name);
+    const reads = slab !== null && (await readSlab(slab.bytes, fortName)).ok;
+    const offer = reads ? await offerSavedChangesTo({ profileId: file.profileId, name: slab.name, bytes: slab.bytes }, QUESTIONS_ABOUT_SAVED_CHANGES) : null;
+    if (offer?.status === "cancelled") return null;
+    if (offer?.status === "taken") {
+      let { keepText } = file;
+      const stored = offer.taken.length > 0 && typeof keepText === "string" ? readKeepText(keepText) : null;
+      if (stored?.ok) {
+        const made = await keepsOfSlab(offer.bytes, fortName);
+        const holder = made.ok
+          ? made.holders.find((candidate) => candidate.made && candidate.type === stored.keep.meta.type && normalizeName(candidate.person) === normalizeName(stored.keep.meta.person))
+          : undefined;
+        if (holder !== undefined) keepText = JSON.stringify(holder.keep);
+      }
+      return { file: { ...file, keepText, slabText: slabText(slab.name, offer.bytes) }, removesSavedChanges: true, texts: offer.texts, notTaken: offer.notTaken };
+    }
+    // No slab in the file that reads, or saved changes that can no longer be worked out.
+    const slabs = await readSlabsOf(texts);
+    const lines = slabs.ok ? slabs.changes.map((change) => lineOfRejected(change, "The imported profile has no slab to take it.")) : [];
+    const agreed = lines.length > 0
+      ? await showNotTaken({
+          title: "Importing removes the saved changes",
+          lead: `The file has no slab that reads, so the changes saved on this site for profile ${file.profileId} have nowhere to go. Copy them if you want to make them again.`,
+          lines,
+          confirmLabel: "Remove the saved changes and import",
+        })
+      : confirm(`The changes saved on this site for profile ${file.profileId} can no longer be read, and importing removes them. Import the profile?`);
+    return agreed ? { file, removesSavedChanges: true, texts, notTaken: [] } : null;
+  }
+
   elements.duplicateProfileButton.addEventListener("click", async () => {
     const current = loadSettings();
     const takenIds = takenProfileIds(current);
@@ -317,7 +380,7 @@ const catalogs = readGameCatalogs(games);
     if (copied) location.reload();
   });
   elements.deleteProfileButton.addEventListener("click", () => {
-    if (!confirm(`Delete profile ${shownProfileId} from this device? Its saved answers, its slab and its keep are removed.`)) return;
+    if (!confirm(`Delete profile ${shownProfileId} from this device? Its saved answers, its slab, the changes saved to the slab on this site and its keep are removed.`)) return;
     let deleted = false;
     try {
       deleteProfileWithKeep(shownProfileId);
@@ -343,6 +406,27 @@ const catalogs = readGameCatalogs(games);
     button.setAttribute("aria-label", `${text}: ${target}`);
     button.addEventListener("click", onClick);
     return button;
+  }
+
+  /** A button whose words say all it does. `isDisabled` darkens it; the row it is on says why. */
+  function plainButton(text, isDisabled, onClick) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = text;
+    button.disabled = isDisabled;
+    button.addEventListener("click", onClick);
+    return button;
+  }
+
+  let savedSlabIsBeingMade = false;
+
+  /** Say what became of the saved slab, draw the panel again, and put the focus on the sentence:
+   *  the button that was pressed is gone with the list it was in. */
+  async function sayOfTheSavedSlab(sentence) {
+    elements.savedSlabStatus.textContent = sentence;
+    await renderKeep();
+    refreshProgress(true);
+    elements.savedSlabStatus.focus();
   }
 
   function row(label, buttons) {
@@ -390,12 +474,19 @@ const catalogs = readGameCatalogs(games);
     const stored = readActiveKeep();
     const profileId = stored.profileId;
     const slab = storedSlab(profileId);
+    const slabTexts = slabTextsOf(profileId);
     let made = null;
+    let slabs = null;
     if (slab) {
       try {
         made = await keepsOfSlab(slab.bytes, fortNameOfSlab(slab.name));
       } catch {
         made = { ok: false, reason: "The saved slab could not be read." };
+      }
+      try {
+        slabs = await readSlabsOf(slabTexts);
+      } catch {
+        slabs = { ok: false, reason: "The slab could not be read." };
       }
       if (thisDrawing !== keepDrawings) return;
     }
@@ -405,7 +496,6 @@ const catalogs = readGameCatalogs(games);
     else if (stored.status === "none") sentences.push(`No keep is saved on profile ${profileId} yet.`);
     else sentences.push(stored.reason);
     if (made && !made.ok) sentences.push(`The saved slab no longer makes keeps: ${made.reason}`);
-    elements.keepStatus.textContent = sentences.join(" ");
 
     const holdsAKeep = stored.status === "keep" || stored.status === "kept";
     const isForTheSamePerson = (keep) => stored.status === "keep" && keep.meta.type === stored.keep.meta.type
@@ -413,15 +503,53 @@ const catalogs = readGameCatalogs(games);
     // The slab may have been uploaded again since the profile's keep was made from it: the same
     // person's keep is then listed twice, as the profile holds it and as the slab now makes it.
     const isTheProfiles = (keep) => isForTheSamePerson(keep) && JSON.stringify(keep) === JSON.stringify(stored.keep);
+    // The stored file is made again with the slab only for the same holder, so a slab that has
+    // stopped naming that holder leaves the file as it was, and the page says so.
+    if (stored.status === "keep" && made?.ok && !made.holders.some((holder) => holder.made && isForTheSamePerson(holder.keep))) {
+      sentences.push(`The slab does not make ${describeKeep(stored.keep)}, so that file stays as it is whatever becomes of the slab.`);
+    }
+    elements.keepStatus.textContent = sentences.join(" ");
     const rows = [];
     if (slab) {
+      const hasSavedChanges = slabTexts.savedText !== null;
       rows.push(row(`Slab: ${slab.name}`, [
         rowButton("Delete", "the slab", () => {
-          if (!confirm(`Delete the slab saved on profile ${profileId} from this device? The profile’s keep stays.`)) return;
+          if (!confirm(`Delete the slab saved on profile ${profileId} from this device? ${hasSavedChanges ? "The changes saved to it on this site are deleted with it. " : ""}The profile’s keep stays.`)) return;
           forgetSlab(profileId);
+          forgetSavedSlab(profileId);
           void renderKeep();
         }),
         rowButton("Download", "the slab", () => downloadFile(slabFileName(fortNameOfSlab(slab.name)), [slab.bytes], SPREADSHEET_TYPE)),
+      ]));
+      // The saved slab: the profile's with the changes made on the site. Its two buttons are always
+      // here, and the row says why they have nothing to do while the two slabs match.
+      const count = slabs?.ok ? slabs.changes.length : 0;
+      const label = !hasSavedChanges
+        ? "Changes saved on this site: none. The saved slab and the profile’s slab match, so there is nothing to make the profile’s and nothing to delete."
+        : slabs?.ok
+          ? `Changes saved on this site: ${count}, in this browser only and not yet in the profile’s slab.`
+          : "Changes saved on this site, which no longer read.";
+      rows.push(row(label, [
+        plainButton("Make the saved slab the profile’s slab", !hasSavedChanges, async () => {
+          // A second press while the first is still making the keeps would find the store changed
+          // by the first, and say nothing was changed over the first one's success.
+          if (savedSlabIsBeingMade) return;
+          savedSlabIsBeingMade = true;
+          let result;
+          try {
+            result = await makeSavedSlabTheProfiles(profileId);
+          } finally {
+            savedSlabIsBeingMade = false;
+          }
+          const word = stored.status === "keep" ? wordForKeep(stored.keep.meta.type) : "keep";
+          const becameOfTheFile = { remade: ` The profile’s ${word} was made again from it.`, left: ` The profile’s ${word} was left as it is, because the slab does not make it.`, none: "" };
+          await sayOfTheSavedSlab(result.ok ? `The saved slab is now the slab of profile ${profileId}.${becameOfTheFile[result.stored]}` : result.reason);
+        }),
+        plainButton("Delete every change", !hasSavedChanges, async () => {
+          if (!confirm(`Delete ${count === 1 ? "the change" : "every change"} saved on this site for profile ${profileId}? The profile’s slab stays as it is.`)) return;
+          const result = deleteSavedChanges(profileId);
+          await sayOfTheSavedSlab(result.ok ? "The saved changes were deleted. The profile’s slab is as it was." : result.reason);
+        }),
       ]));
     }
     if (stored.status === "keep") {
@@ -457,6 +585,20 @@ const catalogs = readGameCatalogs(games);
       item.appendChild(button);
       return item;
     }));
+    for (const strandedId of savedSlabsWithoutAProfile().filter((slabId) => slabId !== profileId)) {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = `Delete the changes to a slab saved as ${strandedId}`;
+      button.addEventListener("click", () => {
+        if (!confirm(`Delete the changes to a slab saved as ${strandedId} from this device?`)) return;
+        forgetSavedSlab(strandedId);
+        void renderKeep();
+      });
+      item.appendChild(button);
+      elements.strandedKeepsList.appendChild(item);
+      elements.strandedKeeps.hidden = false;
+    }
     for (const strandedId of slabsWithoutAProfile().filter((slabId) => slabId !== profileId)) {
       const item = document.createElement("li");
       const button = document.createElement("button");

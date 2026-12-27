@@ -23,7 +23,7 @@
 <script>
   import { askProfileName } from "../lib/profile-name-dialog.js";
   import { unusedProfileName } from "../lib/shared/profile-names.js";
-  import { PROFILES_CHANGED_EVENT, createProfile, loadSettings, profileIds, saveSettings, switchProfile, takenProfileIds } from "../lib/shared/user-settings.js";
+  import { PROFILES_CHANGED_EVENT, PROFILE_LEAVING_EVENT, createProfile, loadSettings, profileIds, saveSettings, switchProfile, takenProfileIds } from "../lib/shared/user-settings.js";
 
   // No profile's id can be this: an id is never empty.
   const NEW_PROFILE_VALUE = "";
@@ -70,6 +70,7 @@
       },
     });
     if (created) location.reload();
+    return Boolean(created);
   }
 
   // On Windows and Linux an arrow key or a typed letter moves a closed dropdown to another option and
@@ -88,28 +89,44 @@
     if (!waitingOnEnter) return;
     event.preventDefault();
     renderNavProfile();
-    void createAProfile();
+    leaveTheProfile(() => { void createAProfile(); });
   });
   // Left showing "New profile…" and never chosen, the dropdown goes back to the active profile.
   select.addEventListener("blur", () => { if (select.value === NEW_PROFILE_VALUE) renderNavProfile(); });
 
-  select.addEventListener("change", () => {
+  /** Leave the active profile by `go`, unless the page has something to ask first. A page that holds
+   *  work belonging to the active profile cancels the event and calls `go` itself once the person has
+   *  answered, or `stay` when they decide not to leave. `go` resolves whether the page is being
+   *  left: a new profile's name can still be cancelled, and a switch can be refused. */
+  function leaveTheProfile(go) {
+    const asked = new CustomEvent(PROFILE_LEAVING_EVENT, { cancelable: true, detail: { go, stay: renderNavProfile } });
+    if (document.dispatchEvent(asked)) go();
+  }
+
+  function switchTo(profileId) {
     const current = loadSettings(); // another tab may have saved meanwhile
+    try {
+      switchProfile(current, profileId);
+      saveSettings(current);
+      location.reload();
+      return true;
+    } catch (error) {
+      alert(error.message);
+      renderNavProfile();
+      return false;
+    }
+  }
+
+  select.addEventListener("change", () => {
     if (select.value === NEW_PROFILE_VALUE) {
       // Reached by the keyboard with the list closed, the option only shows itself: Enter chooses it.
       if (reachedByKey) return;
       renderNavProfile();
-      void createAProfile();
+      leaveTheProfile(() => createAProfile());
       return;
     }
-    try {
-      switchProfile(current, select.value);
-      saveSettings(current);
-      location.reload();
-    } catch (error) {
-      alert(error.message);
-      renderNavProfile();
-    }
+    const chosenId = select.value;
+    leaveTheProfile(async () => switchTo(chosenId));
   });
   // Saving a keep can save a profile without a reload; the dropdown must not go on saying "not saved yet".
   document.addEventListener(PROFILES_CHANGED_EVENT, renderNavProfile);

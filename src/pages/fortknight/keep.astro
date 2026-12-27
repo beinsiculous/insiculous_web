@@ -12,6 +12,10 @@
 // src/lib/keeps, which make no request; scripts/offline-check.mjs runs this whole page with the
 // network cut and fails on any request at all.
 //
+// A slab chosen while the profile holds changes saved on the site is not taken over them: it is
+// read first, and each saved change is offered to it in a pop-up, to put into it or to leave. What
+// is not taken is listed to copy. Cancel leaves the profile's slab and the saved changes as they were.
+//
 // A file that is refused changes nothing: whatever was listed stays listed and whatever was saved stays
 // saved. Only the status line says why.
 import FaceLayout from "../../layouts/FaceLayout.astro";
@@ -51,6 +55,9 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
   import { keepsOfSlab } from "../../lib/keeps/keeps-of-slab.js";
   import { fortNameOfSlab } from "../../lib/slab/fort-name.js";
   import { ProfileChanged, activeProfileKeep, readActiveKeep, saveKeepToActiveProfile, saveSlabToActiveProfile } from "../../lib/keeps/profile-keeps.js";
+  import { QUESTIONS_ABOUT_SAVED_CHANGES, showChangesNotTaken } from "../../lib/keeps/saved-changes-questions.js";
+  import { offerSavedChangesTo, storeSlabOverSavedChanges } from "../../lib/keeps/saved-slab.js";
+  import { storedSavedSlabText } from "../../lib/keeps/slab-store.js";
   import { readKeepText } from "../../lib/keeps/read-keep.js";
   import { downloadKeep } from "../../lib/download.js";
   import { askProfileName } from "../../lib/profile-name-dialog.js";
@@ -171,15 +178,8 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
     }
   }
 
-  async function readChosenSlab(name, bytes) {
-    const slab = await keepsOfSlab(bytes, fortNameOfSlab(name));
-    if (!slab.ok) {
-      fileStatus.textContent = slab.reason;
-      return;
-    }
-    const { holders } = slab;
-    slabNotYetSaved = { name, bytes };
-    await nameAProfileWhenThereIsNone();
+  /** List the keeps a slab makes, and return in words how many there are. */
+  function listHolders(holders) {
     listKeeps(holders.map((holder) => {
       if (holder.made) return keepRow(holder.keep, { canDownload: true });
       const row = element("li");
@@ -187,7 +187,48 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
       return row;
     }));
     const made = holders.filter((holder) => holder.made).length;
-    fileStatus.textContent = `Read the slab. ${made} keep${made === 1 ? "" : "s"} can be made from it. ${saveTheSlab()}`;
+    return `${made} keep${made === 1 ? "" : "s"} can be made from it.`;
+  }
+
+  /** A slab chosen over changes saved on the site: offer them to it, and store it with the ones
+   *  taken in it. The slab has already read. */
+  async function takeSlabOverSavedChanges(profileId, name, bytes) {
+    const offer = await offerSavedChangesTo({ profileId, name, bytes }, QUESTIONS_ABOUT_SAVED_CHANGES);
+    if (offer.status === "cancelled") {
+      fileStatus.textContent = "Nothing was changed. The slab was not taken, and the changes saved on this site are as they were.";
+      return;
+    }
+    if (offer.status === "refused") {
+      fileStatus.textContent = `The slab was not taken, because the changes saved on this site could not be worked out. ${offer.reason} Delete every change on the Profile page, then choose the slab again.`;
+      return;
+    }
+    try {
+      storeSlabOverSavedChanges(offer.texts, name, offer.bytes);
+    } catch (error) {
+      fileStatus.textContent = error.message;
+      return;
+    }
+    slabNotYetSaved = null;
+    const slab = await keepsOfSlab(offer.bytes, fortNameOfSlab(name));
+    const taken = offer.taken.length;
+    fileStatus.textContent = `Read the slab and put ${taken === 1 ? "1 saved change" : `${taken} saved changes`} into it. ${slab.ok ? listHolders(slab.holders) : ""} It is saved on profile ${profileId}.`;
+    if (offer.notTaken.length > 0) await showChangesNotTaken(offer.notTaken);
+  }
+
+  async function readChosenSlab(name, bytes) {
+    const slab = await keepsOfSlab(bytes, fortNameOfSlab(name));
+    if (!slab.ok) {
+      fileStatus.textContent = slab.reason;
+      return;
+    }
+    const { profileId } = activeProfileKeep();
+    if (storedSavedSlabText(profileId) !== null) {
+      await takeSlabOverSavedChanges(profileId, name, bytes);
+      return;
+    }
+    slabNotYetSaved = { name, bytes };
+    await nameAProfileWhenThereIsNone();
+    fileStatus.textContent = `Read the slab. ${listHolders(slab.holders)} ${saveTheSlab()}`;
   }
 
   async function readChosenKeep(text) {

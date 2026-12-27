@@ -432,7 +432,7 @@ class CommitReviewHookTest(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn("adversarial CODE review", result.stderr)
         self.assertIn("--reviewer=claude", result.stderr)
-        self.assertIn("--reviewer=gemini", result.stderr)
+        self.assertIn("--reviewer=deepseek", result.stderr)
         self.assertIn("review/<subject>/draft.diff", result.stderr)
 
     def test_big_commit_denied_claude(self):
@@ -656,7 +656,7 @@ class PlanReviewHookTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertIn("review/<subject>/plan.md", result.stdout)
         self.assertIn("--reviewer=claude", result.stdout)
-        self.assertIn("--reviewer=gemini", result.stdout)
+        self.assertIn("--reviewer=deepseek", result.stdout)
 
     def test_claude_prints_additional_context_json(self):
         result = run_hook(PLAN_HOOK, "claude", "", self.repository)

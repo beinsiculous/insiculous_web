@@ -16,7 +16,8 @@ The `.mjs` gates are the other half of `npm run verify`, and they are Node, not 
 `scripts/screenshot-pages.mjs` (every page answers 200 and none scrolls sideways, at four viewport
 passes). All three walk `dist/`, so a new page is covered the moment it builds.
 `scripts/offline-check.mjs` (`npm run offline`) is the Fort Knight gate: with the network cut it
-turns an invented slab into keeps on the built site and fails on any request.
+turns an invented slab into keeps on the built site, changes a cell of it on an options page, saves
+and downloads it, and fails on any request.
 
 Shared logic is in `scripts/fk_core/` — one module per responsibility (see its `__init__.py`).
 `scripts/importers/` holds only the interface for future calendar/spreadsheet/photo importers.

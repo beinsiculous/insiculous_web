@@ -16,9 +16,10 @@
 // A profile is created here, on the studio home page and from "New profile…" in the nav's dropdown
 // (src/components/ProfileSwitcher.astro). Each writes a real, saved profile.
 import FaceLayout from "../../layouts/FaceLayout.astro";
-import { facePath } from "../../lib/faces.js";
+import { OVERVIEW_STONE, facePath, stoneOptionsPath } from "../../lib/faces.js";
 
 const keepPage = facePath("fortknight", "keep/");
+const optionsPage = facePath("fortknight", stoneOptionsPath(OVERVIEW_STONE));
 ---
 <FaceLayout title="FortKnight" face="fortknight">
   <section class="panel" id="overviewPanel">
@@ -56,6 +57,8 @@ const keepPage = facePath("fortknight", "keep/");
 
     <div class="button-row">
       <a class="button" href={keepPage}>Slabs to keep →</a>
+      {/* Shown by the script on a Champion's profile, the one that changes a slab. */}
+      <a class="button" id="overviewOptions" href={optionsPage} hidden>Options<span class="visually-hidden"> for the Fort Knight stone</span></a>
       <button type="button" id="createProfileButton" hidden>Create a profile →</button>
     </div>
     <p class="muted" id="profileStatus"></p>
@@ -110,6 +113,7 @@ const keepPage = facePath("fortknight", "keep/");
   if (stored.status === "cleared" || stored.status === "kept") {
     status.textContent = stored.reason;
   } else if (stored.status === "keep") {
+    document.getElementById("overviewOptions").hidden = stored.keep.meta.type !== "Champion";
     const plan = planFortnight(stored.keep);
     // An h2: the prerendered h1 above is the document's one h1 in every state.
     const heading = element("h2", "fortnight-heading", "Your fortnight");

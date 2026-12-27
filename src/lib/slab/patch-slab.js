@@ -264,10 +264,14 @@ export function withRecalculation(workbookXml) {
  *  `tab` is one of the ten as the contract names it, `header` a header the site reads on it, without
  *  its marks, and `rowNumber` the row of the spreadsheet.
  *
+ *  `appendBelow` names, for any tab, a row that added rows go under even when it is empty: a row
+ *  emptied by an earlier patch is still that row to whoever compares two files by row number, and a
+ *  new row written into it would read as the old one changed.
+ *
  *  Resolves `{ ok: true, bytes, appended }`, `appended` the row each `append` was given, in the edits'
  *  order; or `{ ok: false, reason, editIndex }`, one sentence and the edit it is about, with nothing
  *  changed. The file that comes back has not been checked as a slab: readSlab is still the judge of that. */
-export async function patchSlab(bytes, edits) {
+export async function patchSlab(bytes, edits, { appendBelow = {} } = {}) {
   let editIndex = null;
   try {
     const workbook = await openWorkbook(bytes);
@@ -283,6 +287,8 @@ export async function patchSlab(bytes, edits) {
         throw new SlabRefusal(`The \`${tab}\` tab has no headers yet; set the tab up in the spreadsheet first.`);
       }
       const patch = new SheetPatch(tab, xml, layout, workbook);
+      const floor = Object.hasOwn(appendBelow, tab) ? appendBelow[tab] : null;
+      if (Number.isInteger(floor) && floor >= patch.nextRowNumber) patch.nextRowNumber = floor + 1;
       patches.set(tab, { patch, path: sheet.path });
       return patches.get(tab);
     }

@@ -29,6 +29,7 @@
     "src/pages/profile.astro",
     "src/layouts/FaceLayout.astro",
     "src/components/ProfileSwitcher.astro",
+    "src/components/StoneOptions.astro",
     "src/lib"
   ]
 }

@@ -22,6 +22,12 @@ export function stonesWithAPage() {
 export function stonePath(stoneKey) {
   return stoneKey === OVERVIEW_STONE ? "" : `${stoneKey.replace("-", "")}/`;
 }
+/** Where a stone's options page is inside the face: the stone's own address with `options/` after
+ *  it, so the Overview's stone has `options/`. The one place that says it: the pages are built from
+ *  it and every Options button links through it. */
+export function stoneOptionsPath(stoneKey) {
+  return `${stonePath(stoneKey)}options/`;
+}
 /** The face’s menu: the slabs-to-keep page, the eight stones, Achievements. The bar shows the stones
  *  behind one Stones dropdown. Fort Knight leads them and opens the Overview, which draws that stone,
  *  so the Overview has two links: this one and the brand at the left of the bar.

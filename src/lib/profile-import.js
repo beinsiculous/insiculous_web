@@ -6,7 +6,7 @@
 
 import { mergeSiteAchievements } from "./achievements.js";
 import { announceKeepChange, keepKey, storedKeepText } from "./keeps/keep-store.js";
-import { setSlabText, slabOfText, storedSlabText } from "./keeps/slab-store.js";
+import { setSlabText, slabOfText, storedSavedSlabText, storedSlabText } from "./keeps/slab-store.js";
 import { PROFILE_DOWNLOAD_FORMAT, PROFILE_DOWNLOAD_VERSION } from "./profile-download.js";
 import { announceProfiles, loadSettings, profileIds, saveSettings, setActiveWeights, slugifyId } from "./shared/user-settings.js";
 
@@ -65,7 +65,7 @@ export function readProfileFile(text, { withSlab = true, withKeep = true } = {})
 
 /** Whether this device already holds anything under a profile file's name. */
 export function profileIsOnThisDevice(profileId) {
-  return profileIds(loadSettings()).includes(profileId) || storedKeepText(profileId) !== null || storedSlabText(profileId) !== null;
+  return profileIds(loadSettings()).includes(profileId) || storedKeepText(profileId) !== null || storedSlabText(profileId) !== null || storedSavedSlabText(profileId) !== null;
 }
 
 /** Put a read profile file onto this device and make it the active profile. The profile becomes what

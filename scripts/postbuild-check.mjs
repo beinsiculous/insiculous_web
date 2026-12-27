@@ -23,7 +23,8 @@
 //    side by side on one page.
 // 7. Every entry in a face's nav (src/lib/faces.js faceNav) resolves to a real page in dist/. Nothing
 //    else notices a dead nav link: the visual gates walk dist/, so a route that does not exist is
-//    simply absent from what they check.
+//    simply absent from what they check. The same for a stone's Options button: every stone has an
+//    options page in dist/, and the page that draws the stone links to it.
 // 8. Every internal link in built devlog pages (dist/devlog/**/index.html) must resolve to a real
 //    page or asset in dist/. Post bodies link to games, stones, other posts and faces; a dead link
 //    otherwise ships as a silent 404.
@@ -259,7 +260,21 @@ if (existsSync(DIST)) {
   // read when withBase is CALLED — so the route is composed from the face's own `home` instead, which
   // is the same string facePath would prefix. dist/ is laid out from the site root regardless of any
   // configured base path, so composing without it is also the correct thing to look up here.
-  const { FACES, FACE_IDS, faceNav } = await import(new URL('../src/lib/faces.js', import.meta.url));
+  const { FACES, FACE_IDS, faceNav, stoneOptionsPath, stonePath } = await import(new URL('../src/lib/faces.js', import.meta.url));
+  const { STONES } = await import(new URL('../src/lib/slab/contract.js', import.meta.url));
+  // An Options button is written hidden and shown by the page's script, so no walk of the built
+  // pages ever follows it.
+  for (const stone of STONES) {
+    const home = FACES.fortknight.home;
+    const optionsRoute = `${home}${stoneOptionsPath(stone.key)}`;
+    if (!existsSync(join(DIST, optionsRoute, 'index.html'))) {
+      errors.push(`the ${stone.name} stone has no options page in dist/ at /${optionsRoute}. Its Options button would open nothing.`);
+    }
+    const stonePage = join(DIST, home, stonePath(stone.key), 'index.html');
+    if (existsSync(stonePage) && !readFileSync(stonePage, 'utf8').includes(`href="/${optionsRoute}"`)) {
+      errors.push(`the page that draws the ${stone.name} stone, /${home}${stonePath(stone.key)}, has no link to its options page /${optionsRoute}.`);
+    }
+  }
   for (const faceId of FACE_IDS) {
     for (const item of faceNav()) {
       const route = `${FACES[faceId].home}${item.path}`;
