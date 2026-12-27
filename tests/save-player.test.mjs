@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { beforeEach, test } from 'node:test';
 import { deleteProfileWithKeep } from '../src/lib/keeps/profile-keeps.js';
-import { profileSaverFor, savePlayer } from '../src/lib/save-player.js';
+import { profileSaverFor, renamePlayer, savePlayer } from '../src/lib/save-player.js';
 import { parsePlayerCode, playerOf, suggestPlayerCode } from '../src/lib/shared/player-code.js';
 import { PLAYER_MIRROR_KEY, playerMirror } from '../src/lib/shared/player-mirror.js';
 import {
@@ -193,4 +193,40 @@ test('a copied profile gets a code of its own, and an old file takes none away',
   assert.deepEqual(playerOf(settings.weightsProfiles.two), { code: 'TW', color: 'sky', looks: {} });
   const merged = mergeImportedSettings(loadSettings(), { weightsProfiles: { one: { id: 'one', questionnaire: { answers: {} } } } });
   assert.equal(playerOf(merged.weightsProfiles.one).code, 'ON');
+});
+
+test('a new name and the player are saved together, and the keep follows', async () => {
+  saveProfiles(['sam', { looks: { tong: { base: 'candy', accessory: null } } }], ['other', {}]);
+  items.set('beinsiculous.fort-knight-keep.sam', 'a keep');
+  assert.equal(await renamePlayer({ profileId: 'sam', name: 'Jam Fan', code: 'jf' }), 'jam-fan');
+  const settings = loadSettings();
+  assert.deepEqual(profileIds(settings).sort(), ['jam-fan', 'other']);
+  assert.deepEqual(playerOf(settings.weightsProfiles['jam-fan']), { code: 'JF', looks: { tong: { base: 'candy', accessory: null } } });
+  assert.equal(items.get('beinsiculous.fort-knight-keep.jam-fan'), 'a keep');
+  assert.equal(items.has('beinsiculous.fort-knight-keep.sam'), false);
+  assert.equal(mirror().active, 'jam-fan');
+});
+
+test('a refused rename changes neither the name, the player nor the keep', async () => {
+  saveProfiles(['sam', { code: 'SAM' }], ['other', {}]);
+  items.set('beinsiculous.fort-knight-keep.sam', 'a keep');
+  const before = new Map(items);
+  for (const name of ['other', 'constructor', ' ']) {
+    await assert.rejects(renamePlayer({ profileId: 'sam', name, code: 'new' }), undefined, name);
+    assert.deepEqual(items, before);
+  }
+  const setItem = localStorage.setItem;
+  localStorage.setItem = (key, value) => {
+    if (key === SETTINGS_KEY) throw new Error('The quota has been exceeded.');
+    setItem(key, value);
+  };
+  await assert.rejects(renamePlayer({ profileId: 'sam', name: 'jam', code: 'new' }), /quota/);
+  assert.deepEqual(items, before);
+});
+
+test('naming a profile nobody has saved yet saves it', async () => {
+  const profileId = loadSettings().activeWeightsId;
+  await renamePlayer({ profileId, name: 'first', code: 'one' });
+  assert.deepEqual(profileIds(loadSettings()), ['first']);
+  assert.equal(loadSettings().activeWeightsId, 'first');
 });

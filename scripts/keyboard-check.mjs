@@ -97,6 +97,14 @@ async function collectExpectedFocusables(page, isModal, focusRedirects = []) {
         return verticalScroll || horizontalScroll;
       };
 
+      // A radio group is one Tab stop: the chosen radio, or the first when none is. Arrows move inside it.
+      const isRadioSkippedByTab = (element) => {
+        if (element.type !== "radio" || !element.name) return false;
+        const group = [...document.querySelectorAll('input[type="radio"]')]
+          .filter((radio) => radio.name === element.name && radio.form === element.form && !radio.disabled);
+        return element !== (group.find((radio) => radio.checked) ?? group[0]);
+      };
+
       const expected = [];
       if (modalOnly && root instanceof HTMLElement && isScrollableContainer(root)) {
         const index = expected.length;
@@ -106,6 +114,9 @@ async function collectExpectedFocusables(page, isModal, focusRedirects = []) {
 
       for (const element of root.querySelectorAll(selector)) {
         if (element.getAttribute("tabindex") === "-1" || redirects.includes(element.id)) {
+          continue;
+        }
+        if (isRadioSkippedByTab(element)) {
           continue;
         }
         if (element.tagName === "SUMMARY") {

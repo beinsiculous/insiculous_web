@@ -313,6 +313,9 @@ active. Anything that changes the profiles reads them with
 reads as it starts: **the site writes it and the engine only reads it**. A
 running game saves through the function `GameEmbed` hands to the bundle's
 `set_profile_saver`. A bundle without that export ignores all of this.
+`/profile/player/` (`src/lib/player-page.js`) edits the active profile's player
+without loading a game. Every look on it is read at build time from the
+`wardrobe.json` in a game's bundle, never listed on the site.
 The code rule in `src/lib/shared/player-code.js` is a twin of the engine's.
 `scripts/check-game-progress-fixtures.sh` in the working set compares the
 fixtures both are tested on.

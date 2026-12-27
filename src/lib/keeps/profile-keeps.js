@@ -102,14 +102,18 @@ export function saveKeepToActiveProfile(keep, expectedProfileId) {
  *  Throws, having changed nothing, when the profile is no longer there (another tab renamed or deleted
  *  it), and, through newProfileId, when a keep is already stored under the new name: that keep is a
  *  household's, left by an interrupted operation, and a rename must neither overwrite it nor hand it
- *  to this profile. */
-export function renameProfileWithKeep(fromId, typedName) {
+ *  to this profile.
+ *
+ *  `change(settings, newId)`, when given, changes the renamed profile in the same write, so the two are
+ *  saved together or not at all. */
+export function renameProfileWithKeep(fromId, typedName, change) {
   const settings = loadSettingsToChange();
   if (!profileIds(settings).includes(fromId) && settings.activeWeightsId !== fromId) {
     throw new Error(`There is no profile called ${fromId} any more. Reload the page and try again.`);
   }
   const newId = newProfileId(settings, typedName);
   renameProfile(settings, fromId, typedName);
+  change?.(settings, newId);
   const keepText = storedKeepText(fromId);
   if (keepText !== null) localStorage.setItem(keepKey(newId), keepText);
   try {

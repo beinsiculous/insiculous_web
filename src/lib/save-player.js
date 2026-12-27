@@ -3,6 +3,7 @@
 //
 // Each save reads the settings again and changes only the fields it was given. It names its profile,
 // because another tab can switch the active one while a game is asking.
+import { renameProfileWithKeep } from "./keeps/profile-keeps.js";
 import { isPlayerColor, parseLook, parsePlayerCode, playerOf } from "./shared/player-code.js";
 import { unusedProfileName } from "./shared/profile-names.js";
 import { withProfilesLock } from "./shared/profiles-lock.js";
@@ -29,6 +30,22 @@ function checkedChanges({ code, color, look, gameSlug }) {
   return changes;
 }
 
+/** Put the changes on the profile `id` of a settings record, which its caller saves. */
+function applyChanges(settings, id, changes) {
+  const profile = settings.weightsProfiles[id] ?? emptyProfile(id);
+  const player = { ...profile.player, ...changes };
+  if (changes.looks) player.looks = { ...profile.player?.looks, ...changes.looks };
+  settings.weightsProfiles = { ...settings.weightsProfiles, [id]: { ...profile, player } };
+}
+
+function requireStored(id, changes) {
+  const stored = playerOf(loadSettings().weightsProfiles[id]);
+  const isStored = (changes.code === undefined || stored.code === changes.code)
+    && (changes.color === undefined || stored.color === changes.color)
+    && Object.entries(changes.looks ?? {}).every(([slug, look]) => JSON.stringify(stored.looks[slug]) === JSON.stringify(look));
+  if (!isStored) throw new Error("The browser did not keep the change.");
+}
+
 function writeChanges(profileId, changes) {
   const settings = loadSettingsToChange();
   const profiles = settings.weightsProfiles;
@@ -37,18 +54,14 @@ function writeChanges(profileId, changes) {
   if (profileId !== null && !(id in profiles) && id !== settings.activeWeightsId) {
     throw new Error(`There is no profile called ${id} any more.`);
   }
-  const profile = profiles[id] ?? emptyProfile(id);
-  const player = { ...profile.player, ...changes };
-  if (changes.looks) player.looks = { ...profile.player?.looks, ...changes.looks };
-  settings.weightsProfiles = { ...profiles, [id]: { ...profile, player } };
+  applyChanges(settings, id, changes);
   saveSettings(settings);
-
-  const stored = playerOf(loadSettings().weightsProfiles[id]);
-  const isStored = (changes.code === undefined || stored.code === changes.code)
-    && (changes.color === undefined || stored.color === changes.color)
-    && Object.entries(changes.looks ?? {}).every(([slug, look]) => JSON.stringify(stored.looks[slug]) === JSON.stringify(look));
-  if (!isStored) throw new Error("The browser did not keep the change.");
+  requireStored(id, changes);
   return id;
+}
+
+function announceProfiles() {
+  if (typeof document !== "undefined") document.dispatchEvent(new Event(PROFILES_CHANGED_EVENT));
 }
 
 /** Save `code`, `color` and `look` (for `gameSlug`), whichever are given, onto `profileId`. A null
@@ -57,7 +70,20 @@ function writeChanges(profileId, changes) {
 export async function savePlayer({ profileId, ...fields }) {
   const changes = checkedChanges(fields);
   const id = await withProfilesLock(() => writeChanges(profileId ?? null, changes));
-  if (typeof document !== "undefined") document.dispatchEvent(new Event(PROFILES_CHANGED_EVENT));
+  announceProfiles();
+  return id;
+}
+
+/** savePlayer and a new name for the profile, in one write: a refusal leaves both as they were. The
+ *  profile's keep follows its name. Resolves to the new id. */
+export async function renamePlayer({ profileId, name, ...fields }) {
+  const changes = checkedChanges(fields);
+  const id = await withProfilesLock(() => {
+    const newId = renameProfileWithKeep(profileId, name, (settings, renamed) => applyChanges(settings, renamed, changes));
+    requireStored(newId, changes);
+    return newId;
+  });
+  announceProfiles();
   return id;
 }
 

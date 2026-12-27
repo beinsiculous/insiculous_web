@@ -251,6 +251,8 @@ export function setActiveWeights(settings, weights) {
 export function newProfileId(settings, typedName) {
   const id = slugifyId(typedName || "");
   if (!id || !String(typedName || "").trim()) throw new Error("A profile needs a name.");
+  // Profiles are the keys of a plain object, where "constructor" always looks taken.
+  if (id in {}) throw new Error(`A profile cannot be called ${id}. Choose another name.`);
   if (profileIds(settings).includes(id) || id === settings.activeWeightsId) throw new Error(`There is already a profile called ${id}.`);
   // A keep can be left stored under a name no profile has. A profile created, copied or renamed into
   // that name would show that keep as its own, so the name is not free until the keep is deleted.

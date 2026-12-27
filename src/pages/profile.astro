@@ -39,6 +39,7 @@ const catalogs = readGameCatalogs(games);
       <button type="button" id="duplicateProfileButton">Duplicate as…</button>
       <button type="button" id="deleteProfileButton">Delete</button>
     </div>
+    <p><a href="/profile/player/">Edit your player</a>: your code, your color and what you wear in each game.</p>
     <p class="muted">The name becomes the profile’s id — <code>family</code> gives the weights file <code>weights.family.json</code>. Renaming moves the saved answers under the new id. Profiles are switched from the dropdown in the header menu. A keep saved on a profile moves with it when it is renamed and is deleted with it. Your fortnight is on FortKnight’s <a href={facePath("fortknight")}>Overview</a>, shown from the keep saved on the active profile.</p>
   </section>
 
@@ -69,8 +70,8 @@ const catalogs = readGameCatalogs(games);
   <section class="panel" id="gameProgress">
     <h2>Game progress</h2>
     <p class="muted">All players in this browser share scores and achievements, including guests.
-      To change a player’s name or outfit, open <strong>Players</strong> on that game’s title screen.
-      Each game keeps its own player list, separate from your site profile.</p>
+      Games that wear your profile’s look are on <a href="/profile/player/">Your player</a>. Any other
+      game keeps its own list, under <strong>Players</strong> on its title screen.</p>
     <div id="gameProgressRollup"></div>
     <div class="button-row">
       <button type="button" id="exportGameProgressButton">Export game progress</button>
