@@ -4,7 +4,7 @@
 // network, no login, nothing to revoke. Who receives which keep is the fort's own choice, written in the
 // `Keep` column of its `Friends&Family` tab.
 //
-// A person receives only their own part. The Champion's keep is every stone whole. A Knight's keep is
+// A person receives only their own part. The Champion's fort is every stone whole. A Knight's keep is
 // their own `Friends&Family` row and the events and tasks that name them, with the four things every
 // knight shares: the fortnight's days, the day's blocks, the shopping rubric, and when each season
 // starts, which is what gives the days their dates. A row that names a

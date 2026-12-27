@@ -2,7 +2,9 @@
 
 Two JSON formats carry a fort's plan on this site. A **stone** is one part of the plan, cut from
 the fort's slab. A **keep** is the stones one person receives. Both are made in the visitor's
-browser and neither is ever uploaded.
+browser and neither is ever uploaded. A keep of type `Champion` is called a **fort** in words (M,
+2026-12-26: a Champion has a fort, a knight has a keep); its format, its `meta.format` and its
+`meta.type` are the keep's, unchanged.
 
 | format | `meta.format` | written by | machine schema |
 |---|---|---|---|
@@ -153,13 +155,13 @@ The example shows one of the keep's stones, with one row of each tab.
   Guest's keep are named by a slab and listed on the page, and are not made yet; a Public keep is
   not made either.
 - `meta.person` is who the keep is for: the `Code` cell of their `Friends&Family` row. It is
-  `null` only for the Champion's keep of a fort whose `Friends&Family` tab is empty.
+  `null` only for the Champion's fort of a fort whose `Friends&Family` tab is empty.
 - `stones` is an array of stones, each in the stone format above.
 
 Who receives which keep is the fort's choice, written in the `Keep` column of its `Friends&Family`
 tab.
 
-### What a Champion's keep carries
+### What a Champion's fort carries
 
 Every stone, whole: all eight, in the order of the table above.
 
@@ -181,7 +183,9 @@ Every stone, whole: all eight, in the order of the table above.
 
 - A knight is matched by name whatever the letter case and spacing of the cell that names them.
 - A row whose `Category` cell names a category, not a person, belongs to the fort and stays in the
-  Champion's keep.
+  Champion's fort.
+- A tab or a column whose name starts with `000` in the slab is not read: it is in no stone and no
+  keep, the Champion's included.
 - A stone lists what its fort marked with `@` under `shared` (headers, by tab) and `sharedTabs`, as
   it lists stars. The mark is not part of a header or a tab's name. A Knight's keep carries neither
   list: what it holds was settled when it was made.

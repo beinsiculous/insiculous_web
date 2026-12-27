@@ -54,7 +54,7 @@ const stonesWithEmojis = chisel(slabWithEmojis);
 const championKeepWithEmojisSeed = JSON.stringify(makeKeep(stonesWithEmojis, keepHolders(stonesWithEmojis)[0]));
 /** Where the seeded profile's keep is stored. */
 export const SEEDED_KEEP_KEY = keepKey(SEEDED_PROFILE.activeWeightsId);
-/** A saved profile holding the Champion's keep: the state every keep-fed page is audited in. */
+/** A saved profile holding the Champion's fort: the state every keep-fed page is audited in. */
 export const PROFILE_WITH_KEEP_SEED = {
   "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE),
   [SEEDED_KEEP_KEY]: championKeepSeed,
@@ -128,7 +128,7 @@ export const siteAchievements = JSON.stringify({
 });
 
 // Plant the standard localStorage stores before navigation so pages see returning user state: a saved
-// profile holding the Champion's keep, and the games' saves.
+// profile holding the Champion's fort, and the games' saves.
 export async function addPopulatedStateInitScript(target) {
   await target.addInitScript(
     ([settings, keepStorageKey, seed, gameUnlocks, formerKeyUnlocks, siteUnlocks, gameScores, formerGameScores]) => {

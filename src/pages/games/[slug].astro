@@ -30,7 +30,8 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
 <BaseLayout title={`${game.data.title} — Be Insiculous`} description={game.data.blurb} wideMain={true}>
   <header class="game-header">
     <h1>{game.data.title}</h1>
-    <StatusBadge status={game.data.status} />
+    {/* Every game here is playable, so that tag said nothing; a game that is not yet still gets its tag. */}
+    {game.data.status !== 'playable' && <StatusBadge status={game.data.status} />}
   </header>
   <p class="blurb">{game.data.blurb}</p>
 

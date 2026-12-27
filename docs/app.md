@@ -95,7 +95,7 @@ None of these makes a request. The two formats are specified in `docs/keep-forma
 
 ### Keeps and storage
 
-- **Two types are made.** A Champion's keep is every stone whole. A Knight's keep holds their own
+- **Two types are made.** A Champion's fort is every stone whole. A Knight's keep holds their own
   `Friends&Family` row, the `Events` and `Tasks` rows that name them, `Operations`, `Work` and
   `Shopping` whole, and of every other tab only the columns the site reads. A column or a tab the
   fort ends with `@` in its slab travels in every keep, a column with every row of its tab and a
@@ -125,11 +125,11 @@ None of these makes a request. The two formats are specified in `docs/keep-forma
   `*.xlsx` is gitignored. The tests and gates build an invented household's slab in memory
   (`tests/slab_fixture.mjs`) and make their keeps from it.
 - `scripts/offline-check.mjs` (`npm run offline`, in `npm run verify` and the deploy workflow)
-  cuts the network, uploads the invented slab, saves the Champion's keep, downloads a Knight's
+  cuts the network, uploads the invented slab, saves the Champion's fort, downloads a Knight's
   keep, loads that file back and opens the pages that draw the saved keep. Any request made while
   a page holds a household's file fails the gate.
 - The accessibility, announce, keyboard and layout gates audit the keep-fed pages with a
-  Champion's keep made the same way (`scripts/lib/a11y-scenarios.mjs`). Only the accessibility
+  Champion's fort made the same way (`scripts/lib/a11y-scenarios.mjs`). Only the accessibility
   gate, `scripts/a11y-check.mjs`, audits them a second time with a Knight's keep.
 
 ### Not built yet

@@ -110,6 +110,7 @@ const catalogs = readGameCatalogs(games);
   import { askProfileName } from "../lib/profile-name-dialog.js";
   import { forgetKeep, forgetOldKeep, hasOldKeep } from "../lib/keeps/keep-store.js";
   import { describeKeep } from "../lib/keeps/keep-view.js";
+  import { wordForKeep } from "../lib/keeps/keep-words.js";
   import { keepsOfSlab } from "../lib/keeps/keeps-of-slab.js";
   import { ProfileChanged, deleteProfileWithKeep, keepsWithoutAProfile, readActiveKeep, renameProfileWithKeep, saveKeepToActiveProfile, slabsWithoutAProfile } from "../lib/keeps/profile-keeps.js";
   import { forgetSlab, storedSlab } from "../lib/keeps/slab-store.js";
@@ -361,7 +362,7 @@ const catalogs = readGameCatalogs(games);
   }
 
   /** A keep is named by the code of the person it is for. */
-  const codeOf = (keep) => keep.meta.person ?? `${keep.meta.type}’s keep`;
+  const codeOf = (keep) => keep.meta.person ?? `${keep.meta.type}’s ${wordForKeep(keep.meta.type)}`;
 
   // Making the keeps of a saved slab takes a moment, and the panel can be asked to redraw meanwhile:
   // only the newest drawing is put on the page.
@@ -410,7 +411,7 @@ const catalogs = readGameCatalogs(games);
       ]));
     }
     if (stored.status === "keep") {
-      rows.push(row(`${codeOf(stored.keep)}, this profile’s keep`, [
+      rows.push(row(`${codeOf(stored.keep)}, this profile’s ${wordForKeep(stored.keep.meta.type)}`, [
         rowButton("Remove from profile", codeOf(stored.keep), () => removeTheKeep(profileId)),
         rowButton("Download", codeOf(stored.keep), () => downloadKeep(stored.keep)),
       ]));
@@ -421,7 +422,7 @@ const catalogs = readGameCatalogs(games);
       if (!holder.made || isTheProfiles(holder.keep)) continue;
       const label = isForTheSamePerson(holder.keep) ? `${codeOf(holder.keep)}, as the slab has it now` : codeOf(holder.keep);
       rows.push(row(label, [
-        rowButton("Set as profile’s keep", label, () => setAsTheKeep(profileId, holder.keep, holdsAKeep)),
+        rowButton(`Set as profile’s ${wordForKeep(holder.keep.meta.type)}`, label, () => setAsTheKeep(profileId, holder.keep, holdsAKeep)),
         rowButton("Download", label, () => downloadKeep(holder.keep)),
       ]));
     }
@@ -473,7 +474,7 @@ const catalogs = readGameCatalogs(games);
 
   function renderAchievements() {
     // The catalogs give an unlocked game achievement its name and description as the manifest spells them.
-    const { unlockedCount } = renderAchievementsBoard(elements.achievementsBoard, { includeDescriptions: true, gameCatalogs: catalogs });
+    const { unlockedCount } = renderAchievementsBoard(elements.achievementsBoard, { includeDescriptions: true, linkHeadings: true, gameCatalogs: catalogs });
     elements.deleteAchievementsButton.hidden = unlockedCount === 0;
     elements.achievementsStatus.textContent = unlockedCount === 0
       ? "Nothing unlocked on this device yet."

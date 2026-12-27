@@ -75,7 +75,7 @@ test('the Keep column decides who is given a keep, and which types are made yet'
   ]);
 });
 
-test('a fort that names nobody is given a Champion\'s keep with no name on it', async () => {
+test('a fort that names nobody is given a Champion\'s fort with no name on it', async () => {
   const tabs = inventedTabs();
   for (const tab of ['Friends&Family', 'Events', 'Tasks']) rowsOf(tabs, tab).length = 1;
   const stones = await stonesOf(tabs);
@@ -90,7 +90,7 @@ test('a keep of a type not made yet is refused, not guessed at', async () => {
 
 // ----- what each keep holds -----
 
-test('the Champion\'s keep is every stone whole', async () => {
+test('the Champion\'s fort is every stone whole', async () => {
   const stones = await stonesOf();
   const keep = makeKeep(stones, keepHolders(stones)[0]);
   assert.deepEqual(keep.meta, { format: 'fort-knight-keep', version: 7, type: 'Champion', person: 'Rowan Vale' });
