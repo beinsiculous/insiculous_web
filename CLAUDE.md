@@ -95,7 +95,7 @@ migration and editor-window gates → `wrangler deploy` → a request to the liv
 ## Invariants (validate.py enforces most of these)
 - Exactly 14 day keys in canonical order in `data/`: `sun-a, mon-b, tue-a, wed-b, thu-a, fri-b, sat-a, sun-b, mon-a, tue-b, wed-a, thu-b, fri-a, sat-b`. This is the `data/` vocabulary only. The face does not use these keys: a slab numbers its days 1 to 14 in a `Day Key` column, and the face shows Day 1 to Day 14.
 - The neutral five-block day: `too-early, early, midday, late, too-late`; only early/midday/late carry a focus and activities. Questionnaire profiles carry their own 2–5 blocks (`weights.*.json` → `blocks`; rule in `docs/questionnaire.md`; a one-focus-block day's block is keyed `flexible` and shown without a header).
-- The site has one face (`docs/app.md`): FortKnight (`/fortknight/`), plus the shared `/profile/` (the studio's skin and chrome, not a face's) and a landing at `/`. The face's menu is `faceNav()` in `src/lib/faces.js`: **Slabs to keep** (`/fortknight/keep/`), a **Stones** dropdown of the eight stones, and **Achievements**. **Fort Knight** leads the dropdown and opens the Overview, which draws that stone; the brand at the left of the bar is the Overview's other link. Every entry has a page, and `scripts/postbuild-check.mjs` check 7 fails the build if one does not.
+- The site has one face (`docs/app.md`): FortKnight (`/fortknight/`), plus the shared `/profile/` (the studio's skin and chrome, not a face's) and a landing at `/`. The face's menu is `faceNav()` in `src/lib/faces.js`: **Slabs to keep** (`/fortknight/keep/`), a **Stones** dropdown of the eight stones, and **Achievements**. **Fort Knight** leads the dropdown and opens the Overview, which draws that stone; the brand at the left of the bar is the Overview's other link. Every entry has a page, and `scripts/postbuild-check.mjs` check 7 fails the build if one does not, or if a stone has no options page.
 - Eight stones. Seven have a page each through `src/pages/fortknight/[stone].astro`: `fixknit`, `forkknife`, `freshkeep`, `folkknowledge`, `foekiss`, `funknee`, `fretknot` (a stone's key without its hyphen, `stonePath()`). The eighth, Fort Knight, is the agenda itself and is drawn on the Overview (`OVERVIEW_STONE` in `src/lib/faces.js`): its page moved there on 2026-12-25, `stonePath()` sends every link to it to the Overview, and `/fortknight/fortknight/` is a redirect stub. `src/lib/keeps/stone-sections.js` draws a stone's tabs for both. A stone's page draws each tab as it stands today (`src/lib/keeps/stone-today.js`): today's rows of a tab kept by day, the season's row of a tab kept by season, the row of the `Work` block the clock is in, each with a button for the rest, a wheel where the tab is kept by a stretch of time, and links between tabs kept by the same seasons. `Friends&Family` shows the row of the person the keep is for, with a button for all the fort's knights by the keep each receives. Any other tab with no time in it is a table of all its rows (wherever only one column is drawn, a list under that column's header, not a table), and a tab whose name the fort marked with an exclamation point (`Meals!`, `OFF_SCREEN_MARK`; the code says *starred*, from when the mark was an asterisk) shows nothing but a sentence saying so. Fix Knitt was respelled Fix Knit on 2026-12-24, and `/fortknight/fixknitt/` is a redirect stub.
 - The face writes only into the visitor's own browser. `/fortknight/keep/` (titled Slabs to keep) takes a slab or a keep file through one input, lists the keeps a slab names, and saves one onto the active profile or downloads it. The Overview keeps its prose while no keep is saved and draws the fortnight in its place once one is: two weeks of day tiles round the card of today, which names the season and the `Work` block the clock is in with links to their stone pages, the Fort Knight stone's tabs as they stand today (today's tasks under their subjects and its events, each with a button for all fourteen days, and `Shopping` whole), and the wheel of the year's seasons. `/fortknight/days/1/` to `/fortknight/days/14/` draw the same with that day in the card; `src/lib/keeps/fortnight-view.js` draws both, from what `fortnight-plan.js` works out. A day's date comes from the fort's seasons (`src/lib/keeps/fortnight-calendar.js`): a season starts where its `Season Start On The Sunday...` cell says in words and restarts the fortnight on day 1. Words the reader does not know are never guessed at, and a keep with no seasons tab (a Knight's made before 2026-12-25) has none, so in both cases the days are Day 1 to Day 14 with no dates and the page says why. A page with nothing to show says which of the cases it is: no keep saved, a keep that does not carry this stone, or an empty tab. A profile is created from the buttons on `/` and `/fortknight/`.
 - `/fortknight/{build,questionnaire,assistant,ask}/` hard-404 by ruling. Removals get no redirect stub, which is scoped to moves: `myfort`, `settings`, `allocations`, `fortnight`, `fortknight` and `fixknitt` keep theirs, because their targets are alive.
@@ -204,8 +204,8 @@ chain's playgrounds, never merge, and are local-only as of 2026-08-29 — delete
 off it by tracked `hooks/pre-push`, installed by the working set's `scripts/setup.sh`.
 
 The face's routes: the Overview (`/fortknight/`), Slabs to keep (`/fortknight/keep/`), the
-fourteen day pages (`/fortknight/days/1/` to `/fortknight/days/14/`), the seven stone pages and
-`/fortknight/achievements/`; beside them `/profile/` and the studio pages. The landing page shows the
+fourteen day pages (`/fortknight/days/1/` to `/fortknight/days/14/`), the seven stone pages, the
+eight options pages and `/fortknight/achievements/`; beside them `/profile/` and the studio pages. The landing page shows the
 six games under its “The games” heading as a row of capsule-art tiles, each a link to its play page. Fork Knife's
 `/forkknife/*` routes are removed.
 
@@ -229,10 +229,10 @@ entry for each row, `rowNumbers` (the row of the slab, or null for a row that is
 and cannot be removed on the site). A Knight's keep also carries `handedOut`, its own rows as they
 were when it was made: what differs from them is what the knight changed, on the site or in the file.
 `make-keep.js` cuts the rows and the lists in one pass, and `read-keep.js` checks each entry and never
-throws. Nothing edits a slab or a keep yet; the plan is the working set's
-`coordination/slab-editing/plan.md`.
+throws. A Champion edits the slab on the options pages (below); nothing edits a keep yet. The plan is
+the working set's `coordination/slab-editing/plan.md`.
 
-**A slab can be changed, and no page does it yet** (2026-12-26). `src/lib/slab/patch-slab.js`
+**A slab is changed in its own text** (2026-12-26). `src/lib/slab/patch-slab.js`
 (`patchSlab(bytes, edits)`) sets a cell, empties a row or adds one, on a tab named as the contract
 names it and under a header the site reads. The file stays the fort's own: `sheet-spans.js` finds
 the rows and cells of a sheet in its own text and only those are replaced, and `write-zip.js` puts
@@ -246,6 +246,31 @@ usually holds. `patchSlab` refuses in one sentence and does not judge the result
 `readSlab` still does. The site's reader forgives what a spreadsheet program does not, so
 `tests/test_patched_slab.py` opens a patched file the strict way; a change to the patcher is also
 tried by hand on a real slab, outside every repository, in Google Sheets and LibreOffice.
+
+**A Champion edits the slab on an options page** (2026-12-27). Each stone has one:
+`/fortknight/options/` for the Fort Knight stone and `/fortknight/<stone>/options/` for the other
+seven (`stoneOptionsPath()`, `src/components/StoneOptions.astro`), reached by an **Options** button
+that a stone's page and the Overview show only once their script has read a Champion's fort. The page
+draws every row of the stone's tabs as a disclosure of labelled inputs, the off-screen tabs and
+columns included (`editable-tab.js` works out the model, `row-editor.js` draws it): an input's kind
+comes from the shape of the value, a formula cell is shown and not offered, a row can be marked for
+removal or added, and `Operations` takes neither. **Save** patches the working slab with
+`patchSlab` and reads the result with `readSlab`; a refusal changes nothing, leaves what was typed
+and is said beside the tab. What is saved is the **saved slab**, stored as a file under
+`beinsiculous.fort-knight-saved-slab.<profileId>` only while its rows differ from the profile's
+slab's (`saved-slab.js`). The site's pages go on drawing the profile's slab. A change is the
+difference between the two files' rows, paired by slab row number (`changes.js`); nothing keeps a
+list of edits. Leaving an options page with changes saved opens a pop-up (make the saved slab the
+profile's, leave it saved, or stay), and the Keep panel of `/profile/` carries the same two actions
+as buttons, darkened while the two slabs match. Making the saved slab the profile's makes the stored
+fort or keep again when it is the same person's. A newer slab chosen on `/fortknight/keep/`, or a
+profile imported over this one, while changes are saved first offers each change to the new slab
+(`take-changes.js`, `changes-dialog.js`): a change whose row is not as it was is rejected with its
+reason, and what is not taken is listed with a button that copies it. **Every write that touches more
+than one key goes through `writeTogether`** in `profile-keeps.js`: it checks the profile is still
+there and that what it read is still what is stored, removes before it adds so a full store has room,
+and puts everything back if a write is refused. Rename and delete move and forget the saved slab with
+the profile, and no new profile takes a name one is stored under.
 
 **The stones** are what `chisel.js` cuts from those tabs: eight JSON documents
 (`meta.format: "stone"`), each holding the rows of its tabs keyed by header, uninterpreted, and
@@ -310,8 +335,9 @@ second pass of the accessibility gate only.
 **The offline gate** (`scripts/offline-check.mjs`, `npm run offline`, in `npm run verify` and the
 deploy workflow) is "never an Insiculous database" as a check. With the network cut it uploads the
 invented slab, saves the Champion's fort, downloads a Knight's keep, loads that file back and opens
-the pages that draw the saved keep, and it fails on any request made while a page holds a
-household's file.
+the pages that draw the saved keep, then changes a cell on an options page, saves it, makes the saved
+slab the profile's, downloads that slab and reads it back, and it fails on any request made while a
+page holds a household's file.
 
 ## Achievements
 
@@ -438,6 +464,7 @@ Hook behavior is covered by `tests/test_hooks.py`.
 | what Fort Knight is: the words, the slab's ten tabs, the rulings, the open questions | `insiculous/docs/fort-knight.md` in the working set |
 | the slab reader: the contract, the spreadsheet reading, the refusals | `src/lib/slab/contract.js`, `src/lib/slab/read-slab.js`, `src/lib/slab/xlsx.js`, `tests/slab.test.mjs`, `tests/slab_fixture.mjs` |
 | changing a slab: the patcher, where a sheet's rows are, the kinds of cell, the archive writer | `src/lib/slab/patch-slab.js`, `src/lib/slab/sheet-spans.js`, `src/lib/slab/cell-kinds.js`, `src/lib/slab/write-zip.js`, `tests/patch-slab.test.mjs`, `tests/test_patched_slab.py` |
+| editing a slab on the site: the options page, the row editor, the saved slab, changes and the two pop-ups, writing several keys together | `src/components/StoneOptions.astro`, `src/lib/keeps/editable-tab.js`, `row-editor.js`, `saved-slab.js`, `changes.js`, `take-changes.js`, `changes-dialog.js`, `profile-keeps.js` (`writeTogether`), `tests/slab-editing.test.mjs` |
 | the stones: the chisel and the stone schema | `src/lib/slab/chisel.js`, `data/schema/stone.schema.json`, `tests/stones.test.mjs`, `tests/test_stones.py` |
 | the keeps: making, reading, storing, drawing, and the two formats' spec | `src/lib/keeps/`, `data/schema/fort-knight-keep.schema.json`, `docs/keep-format.md`, `tests/keeps.test.mjs`, `tests/test_fort_knight_keep.py` |
 | the offline gate: no request while a page holds a household's file | `scripts/offline-check.mjs` |

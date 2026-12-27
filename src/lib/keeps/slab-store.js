@@ -4,9 +4,15 @@
 // byte for byte and its keeps made again after the site changes how it reads one. Like a keep it is a
 // household's plan: it is never uploaded, and this repository holds none.
 //
-// The key shares no prefix with a keep's, because keep-store.js finds keeps by theirs.
+// A Champion's profile has a second one, the saved slab: the profile's slab with the changes made on
+// the site, stored only while the two differ. It is not part of the profile: a profile's file does not
+// carry it, and it is lost with the browser's storage.
+//
+// No key here shares a prefix with a keep's or with the other's, because each store finds its own by
+// prefix.
 
 const KEY_PREFIX = "beinsiculous.fort-knight-slab.";
+const SAVED_KEY_PREFIX = "beinsiculous.fort-knight-saved-slab.";
 
 export function slabKey(profileId) {
   return `${KEY_PREFIX}${profileId}`;
@@ -66,18 +72,51 @@ export function setSlabText(profileId, text) {
   else localStorage.setItem(slabKey(profileId), text);
 }
 
-/** Every profile id a slab is stored under, saved profile or not. */
-export function slabProfileIds() {
+function profileIdsUnder(prefix) {
   const ids = [];
   try {
     for (let index = 0; index < localStorage.length; index += 1) {
       const key = localStorage.key(index);
-      if (key?.startsWith(KEY_PREFIX)) ids.push(key.slice(KEY_PREFIX.length));
+      if (key?.startsWith(prefix)) ids.push(key.slice(prefix.length));
     }
   } catch {
     // A browser refusing storage holds no slabs.
   }
   return ids.sort();
+}
+
+/** Every profile id a slab is stored under, saved profile or not. */
+export function slabProfileIds() {
+  return profileIdsUnder(KEY_PREFIX);
+}
+
+export function savedSlabKey(profileId) {
+  return `${SAVED_KEY_PREFIX}${profileId}`;
+}
+
+/** The stored text of a profile's saved slab, or null when it has no saved changes or the browser
+ *  refuses storage. */
+export function storedSavedSlabText(profileId) {
+  try {
+    return localStorage.getItem(savedSlabKey(profileId));
+  } catch {
+    return null;
+  }
+}
+
+/** Every profile id a saved slab is stored under, saved profile or not. */
+export function savedSlabProfileIds() {
+  return profileIdsUnder(SAVED_KEY_PREFIX);
+}
+
+/** Forget a profile's saved slab, and with it every change saved on the site. Safe to call when
+ *  there is none. */
+export function forgetSavedSlab(profileId) {
+  try {
+    localStorage.removeItem(savedSlabKey(profileId));
+  } catch {
+    // A browser refusing storage has nothing to forget.
+  }
 }
 
 /** Forget a profile's slab. Safe to call when there is none. */

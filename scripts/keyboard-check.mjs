@@ -351,6 +351,8 @@ async function midiEvilWholeDescriptionFindings(page, canvasId, described) {
   return findings;
 }
 
+const SEGMENTED_INPUT_SELECTOR = 'input[type="date"], input[type="time"], input[type="datetime-local"]';
+
 async function walkPageByTab(page, expectedCount, isModal, editorCanvasId, editorLeave) {
   if (!isModal) {
     await page.evaluate(() => {
@@ -362,7 +364,13 @@ async function walkPageByTab(page, expectedCount, isModal, editorCanvasId, edito
 
   const visited = [];
   const seenIndices = new Set();
-  const maxSteps = expectedCount + 6;
+  // A date or a time input is one element with a Tab stop for each of its parts (the day, the month,
+  // the year), so Tab stays on it for several presses before it moves on.
+  const stopsInsideInputs = await page.evaluate(
+    (selector) => document.querySelectorAll(selector).length * 6,
+    SEGMENTED_INPUT_SELECTOR,
+  );
+  const maxSteps = expectedCount + 6 + stopsInsideInputs;
 
   for (let step = 0; step < maxSteps; step += 1) {
     if (editorCanvasId && visited.at(-1)?.id === editorCanvasId) {
@@ -373,7 +381,7 @@ async function walkPageByTab(page, expectedCount, isModal, editorCanvasId, edito
     } else {
       await page.keyboard.press("Tab");
     }
-    const activeInfo = await page.evaluate(() => {
+    const activeInfo = await page.evaluate((segmentedSelector) => {
       const activeElement = document.activeElement;
       if (!activeElement || activeElement === document.body || activeElement === document.documentElement) {
         return null;
@@ -388,8 +396,9 @@ async function walkPageByTab(page, expectedCount, isModal, editorCanvasId, edito
           .replace(/\s+/g, " ")
           .slice(0, 48),
         focusVisible: activeElement.matches(":focus-visible"),
+        hasPartsOfItsOwn: activeElement.matches(segmentedSelector),
       };
-    });
+    }, SEGMENTED_INPUT_SELECTOR);
 
     if (!activeInfo) {
       if (isModal) {
@@ -399,6 +408,8 @@ async function walkPageByTab(page, expectedCount, isModal, editorCanvasId, edito
     }
 
     if (activeInfo.index !== -1 && seenIndices.has(activeInfo.index)) {
+      // Still inside the same date or time input: the next press moves on.
+      if (activeInfo.hasPartsOfItsOwn && activeInfo.index === visited.at(-1)?.index) continue;
       break;
     }
     if (activeInfo.index !== -1) {

@@ -1,0 +1,10 @@
+---
+// The options page of the Fort Knight stone, which the Overview draws: the slab's Shopping, Events
+// and Tasks tabs, changed by a Champion (src/components/StoneOptions.astro).
+import StoneOptions from "../../components/StoneOptions.astro";
+import { OVERVIEW_STONE } from "../../lib/faces.js";
+import { STONES } from "../../lib/slab/contract.js";
+
+const stone = STONES.find((entry) => entry.key === OVERVIEW_STONE);
+---
+<StoneOptions stone={stone} />

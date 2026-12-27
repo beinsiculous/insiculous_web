@@ -1,0 +1,297 @@
+---
+// A stone's options page: where a Champion changes the rows of the slab's tabs that stone is cut
+// from. One is prerendered for each of the eight stones, the Overview's included, at the address
+// stoneOptionsPath gives (src/lib/faces.js).
+//
+// It is a page and not a pop-up because a table of inputs does not fit a pop-up on a phone. Like a
+// stone's page it says the same thing to everyone until the script runs: the slab lives only in the
+// visitor's own browser.
+//
+// Three states of a change, and the page says which is which. What is typed is in the inputs and
+// nowhere else, and leaving before Save loses it. Save writes it into the saved slab, which is this
+// browser's and not the profile's (src/lib/keeps/saved-slab.js). The profile's slab is what the
+// site's pages are drawn from, and the saved slab becomes it from the pop-up this page opens when
+// it is left, or from the Profile page.
+//
+// Only a profile whose stored file is a Champion's edits a slab here.
+import FaceLayout from "../layouts/FaceLayout.astro";
+import { facePath, stonePath } from "../lib/faces.js";
+
+const { stone } = Astro.props;
+const keepPage = facePath("fortknight", "keep/");
+const stonePage = facePath("fortknight", stonePath(stone.key));
+const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0, -1).join(", ")} and ${stone.tabs.at(-1)}`;
+---
+<FaceLayout title={`${stone.name} options`} face="fortknight">
+  <section class="panel" id="optionsPanel" data-stone={stone.key}>
+    <h1>{stone.name} options</h1>
+    <p class="muted">
+      A Champion changes the rows of the slab’s {tabList} {stone.tabs.length === 1 ? "tab" : "tabs"} here.
+      The slab stays in your browser and is never uploaded.
+    </p>
+    <p id="optionsStatus" role="status" aria-live="polite">No keep is saved on this profile yet.</p>
+    <div class="button-row">
+      <a class="button" id="optionsUpload" href={keepPage}>Upload a slab or load a keep</a>
+      <a class="button" href={stonePage}>Back to {stone.name}</a>
+    </div>
+    <noscript><p class="muted">This page needs JavaScript to read your slab.</p></noscript>
+  </section>
+  <form id="optionsForm" class="options-form" hidden>
+    <div id="optionsBody" class="options-body"></div>
+    <section class="panel" aria-labelledby="optionsSaveHeading">
+      <h2 id="optionsSaveHeading">Save</h2>
+      <p class="muted">
+        What you type is lost if you leave this page before you save. Save keeps your changes in this
+        browser as the saved slab. The site’s pages go on showing the profile’s slab until you make
+        the saved slab the profile’s, which this page offers when you leave it and the Profile page
+        offers at any time.
+      </p>
+      <div class="button-row">
+        <button type="submit" id="optionsSave">Save</button>
+      </div>
+      <p id="optionsSaveStatus" role="status" aria-live="polite"></p>
+    </section>
+  </form>
+</FaceLayout>
+
+<script>
+  import { askChoice } from "../lib/keeps/changes-dialog.js";
+  import { editableTab } from "../lib/keeps/editable-tab.js";
+  import { describeKeep, element } from "../lib/keeps/keep-view.js";
+  import { readActiveKeep } from "../lib/keeps/profile-keeps.js";
+  import { drawTabEditor } from "../lib/keeps/row-editor.js";
+  import { makeSavedSlabTheProfiles, readSlabsOf, saveEdits, slabTextsOf } from "../lib/keeps/saved-slab.js";
+  import { PROFILE_LEAVING_EVENT } from "../lib/shared/user-settings.js";
+  import { STONES } from "../lib/slab/contract.js";
+
+  const panel = document.getElementById("optionsPanel");
+  const status = document.getElementById("optionsStatus");
+  const upload = document.getElementById("optionsUpload");
+  const form = document.getElementById("optionsForm");
+  const body = document.getElementById("optionsBody");
+  const saveButton = document.getElementById("optionsSave");
+  const saveStatus = document.getElementById("optionsSaveStatus");
+  const stone = STONES.find((entry) => entry.key === panel.dataset.stone);
+
+  /** The profile's two slabs as this page read them. Every save hands them back, so a save made
+   *  from what another tab has since replaced is refused. Null until a slab is drawn. */
+  let texts = null;
+  /** What each tab's editor gives when asked what is typed, and where a refusal about the whole tab goes. */
+  let editors = [];
+  /** Set once the person has answered the question about leaving, so the browser does not ask again. */
+  let leavingIsSettled = false;
+  let madeTheSavedSlabTheProfiles = false;
+
+  const countOf = (changes) => (changes.length === 1 ? "1 change is" : `${changes.length} changes are`);
+
+  function describeSaved(name, changes) {
+    status.textContent = changes.length === 0
+      ? `Changing ${name}, the slab saved on this profile. Nothing is saved on top of it.`
+      : `Changing ${name}. ${countOf(changes)} saved in this browser and not yet in the profile’s slab.`;
+  }
+
+  function draw(slab) {
+    editors = [];
+    const sections = stone.tabs.map((tab, index) => {
+      const model = editableTab(slab, tab);
+      const section = element("section", "panel");
+      const heading = element("h2", null, tab);
+      heading.id = `options-tab-${index}`;
+      section.setAttribute("aria-labelledby", heading.id);
+      section.appendChild(heading);
+      const refusal = element("p", "row-editor-refusal");
+      refusal.hidden = true;
+      section.appendChild(refusal);
+      if (model.isOffScreen) section.appendChild(element("p", "stone-note muted", `The ${tab} tab is marked with ! in the slab. It is on no page of the site, and it is changed here like any other.`));
+      if (model.rows.some((row) => row.formulas.length > 0)) {
+        section.appendChild(element("p", "stone-note muted", "A cell that holds a formula shows the result it had when the slab was last saved by a spreadsheet program, and is changed there. The result is worked out again when the slab is next opened in one."));
+      }
+      const editor = drawTabEditor(model, `options-${index}`);
+      section.appendChild(editor.node);
+      editors.push({ tab, refusal, edits: editor.edits, clearRefusals: editor.clearRefusals });
+      return section;
+    });
+    body.replaceChildren(...sections);
+  }
+
+  const typedEdits = () => editors.flatMap((editor) => editor.edits());
+
+  /** Take away what the last save was refused for, before the next one is tried. */
+  function clearRefusals() {
+    for (const editor of editors) {
+      editor.refusal.hidden = true;
+      editor.refusal.textContent = "";
+      editor.clearRefusals();
+    }
+  }
+
+  /** Show a refusal about a whole tab at the top of that tab's section. */
+  function refuseTheTab(reason) {
+    const editor = editors.find((candidate) => reason.includes(`\`${candidate.tab}\` tab`));
+    if (!editor) return;
+    editor.refusal.textContent = reason;
+    editor.refusal.hidden = false;
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    clearRefusals();
+    const typed = typedEdits();
+    if (typed.length === 0) {
+      saveStatus.textContent = "Nothing was changed, so nothing was saved.";
+      return;
+    }
+    saveButton.disabled = true;
+    saveStatus.textContent = "Saving…";
+    let result;
+    try {
+      result = await saveEdits(texts, typed.map((entry) => entry.edit));
+    } catch {
+      result = { ok: false, reason: "The slab could not be changed.", editIndex: null };
+    }
+    saveButton.disabled = false;
+    if (!result.ok) {
+      saveStatus.textContent = `Not saved. ${result.reason}`;
+      if (result.editIndex !== null) typed[result.editIndex].refuse(result.reason);
+      else refuseTheTab(result.reason);
+      return;
+    }
+    texts = result.texts;
+    draw(result.working.slab);
+    describeSaved(result.name, result.changes);
+    saveStatus.textContent = result.changes.length === 0
+      ? "Saved. The saved slab now has the same rows as the profile’s slab, so no change is left to make the profile’s."
+      : `Saved in this browser. ${countOf(result.changes)} not yet in the profile’s slab.`;
+  });
+
+  // ----- leaving -----
+
+  const hasSavedChanges = () => texts !== null && texts.savedText !== null;
+  const hasTypedChanges = () => editors.some((editor) => editor.edits().length > 0);
+
+  /** Ask what becomes of the work on this page, and resolve whether to leave. With changes saved,
+   *  that is what becomes of them; with only something typed, whether to lose it. */
+  async function settleBeforeLeaving() {
+    const typedToo = hasTypedChanges();
+    if (!hasSavedChanges()) {
+      const answer = await askChoice({
+        title: "What you typed is not saved",
+        sentences: ["What you typed on this page since you last saved is lost when you leave it."],
+        choices: [{ value: "leave", label: "Leave without saving" }],
+        cancelLabel: "Stay on this page",
+      });
+      return answer !== null;
+    }
+    const answer = await askChoice({
+      title: "Saved changes are not in the profile’s slab yet",
+      sentences: [
+        "The changes saved on this site are in this browser only. Until the saved slab is made the profile’s slab, the site’s pages do not show them, a downloaded profile does not carry them, and they may be lost.",
+        ...(typedToo ? ["What you typed since you last saved is lost either way."] : []),
+      ],
+      choices: [
+        { value: "make", label: "Make the saved slab the profile’s slab" },
+        { value: "leave", label: "Leave it saved" },
+      ],
+      cancelLabel: "Stay on this page",
+    });
+    if (answer === null) return false;
+    if (answer === "make") {
+      const made = await makeSavedSlabTheProfiles(texts.profileId);
+      if (!made.ok) {
+        saveStatus.textContent = made.reason;
+        return false;
+      }
+      madeTheSavedSlabTheProfiles = true;
+    }
+    return true;
+  }
+
+  const hasWork = () => hasSavedChanges() || hasTypedChanges();
+
+  document.addEventListener("click", (event) => {
+    if (leavingIsSettled || !hasWork()) return;
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+    if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+    const destination = new URL(link.href, location.href);
+    // A link to somewhere on this page leaves nothing.
+    if (destination.origin === location.origin && destination.pathname === location.pathname && destination.search === location.search) return;
+    event.preventDefault();
+    void settleBeforeLeaving().then((leaves) => {
+      if (!leaves) return;
+      leavingIsSettled = true;
+      location.href = link.href;
+    });
+  });
+
+  document.addEventListener(PROFILE_LEAVING_EVENT, (event) => {
+    if (leavingIsSettled || !hasWork()) return;
+    event.preventDefault();
+    const { go, stay } = event.detail;
+    void settleBeforeLeaving().then(async (leaves) => {
+      if (!leaves) {
+        stay();
+        return;
+      }
+      leavingIsSettled = true;
+      // Still here after all: the new profile's name was cancelled, or the switch was refused.
+      if (!(await go())) await stayAfterAll();
+    });
+  });
+
+  /** The page was to be left and was not. It asks again the next time, and when the saved slab was
+   *  made the profile's on the way out it is drawn again from what is stored now. */
+  async function stayAfterAll() {
+    leavingIsSettled = false;
+    if (!madeTheSavedSlabTheProfiles) return;
+    madeTheSavedSlabTheProfiles = false;
+    await start();
+  }
+
+  // A page brought back whole by the Back button shows what was stored when it was left.
+  window.addEventListener("pageshow", (event) => { if (event.persisted) location.reload(); });
+
+  // Closing the tab, going back and typing an address cannot be met with a pop-up of the site's own.
+  window.addEventListener("beforeunload", (event) => {
+    if (leavingIsSettled || !hasWork()) return;
+    event.preventDefault();
+  });
+
+  // ----- starting -----
+
+  async function start() {
+    const stored = readActiveKeep();
+    if (stored.status === "cleared" || stored.status === "kept") {
+      status.textContent = stored.reason;
+      return;
+    }
+    if (stored.status !== "keep") return;
+    if (stored.keep.meta.type !== "Champion") {
+      upload.hidden = true;
+      status.textContent = `This profile holds ${describeKeep(stored.keep)}. Only a Champion’s profile changes a slab here.`;
+      return;
+    }
+    const read = slabTextsOf(stored.profileId);
+    if (read.slabText === null) {
+      status.textContent = `This profile holds ${describeKeep(stored.keep)} and no slab. Upload the fort’s slab to change it here.`;
+      return;
+    }
+    let slabs;
+    try {
+      slabs = await readSlabsOf(read);
+    } catch {
+      slabs = { ok: false, reason: "The slab saved on this profile could not be read." };
+    }
+    if (!slabs.ok) {
+      status.textContent = slabs.reason;
+      return;
+    }
+    texts = read;
+    upload.hidden = true;
+    draw(slabs.working.slab);
+    describeSaved(slabs.name, slabs.changes);
+    form.hidden = false;
+  }
+
+  void start();
+</script>

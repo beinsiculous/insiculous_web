@@ -15,7 +15,7 @@
 // A tab is drawn as it stands today (src/lib/keeps/stone-today.js): today's rows, the season's row,
 // the block of the day's row, each with a button for the rest.
 import FaceLayout from "../../layouts/FaceLayout.astro";
-import { facePath, stonePath, stonesWithAPage } from "../../lib/faces.js";
+import { facePath, stoneOptionsPath, stonePath, stonesWithAPage } from "../../lib/faces.js";
 import { SLAB_TABS } from "../../lib/slab/contract.js";
 
 export function getStaticPaths() {
@@ -26,6 +26,7 @@ const { stone } = Astro.props;
 const categories = stone.tabs.map((tab) => SLAB_TABS.find((contract) => contract.tab === tab).category);
 const categoryList = categories.length === 1 ? categories[0] : `${categories.slice(0, -1).join(", ")} and ${categories.at(-1)}`;
 const keepPage = facePath("fortknight", "keep/");
+const optionsPage = facePath("fortknight", stoneOptionsPath(stone.key));
 ---
 <FaceLayout title={stone.name} face="fortknight">
   <section class="panel" id="stonePanel" data-stone={stone.key}>
@@ -34,6 +35,10 @@ const keepPage = facePath("fortknight", "keep/");
     <p id="stoneStatus" role="status" aria-live="polite">No keep is saved on this profile yet.</p>
     <div class="button-row" id="stonePrompt">
       <a class="button" href={keepPage}>Upload a slab or load a keep</a>
+    </div>
+    {/* Shown by the script on a Champion's profile, the one that changes a slab. */}
+    <div class="button-row" id="stoneOptions" hidden>
+      <a class="button" href={optionsPage}>Options<span class="visually-hidden"> for {stone.name}</span></a>
     </div>
     <noscript><p class="muted">This page needs JavaScript to read your keep.</p></noscript>
   </section>
@@ -55,6 +60,7 @@ const keepPage = facePath("fortknight", "keep/");
 
   function draw(keep) {
     prompt.hidden = true;
+    document.getElementById("stoneOptions").hidden = keep.meta.type !== "Champion";
     const cut = keep.stones.find((entry) => entry.meta.stone === stone.key);
     if (!cut) {
       status.textContent = `This is ${describeKeep(keep)}, which does not carry the ${stone.name} stone.`;
