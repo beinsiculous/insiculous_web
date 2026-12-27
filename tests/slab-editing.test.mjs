@@ -13,10 +13,12 @@ import {
   deleteSavedChanges, makeSavedSlabTheProfiles, offerSavedChangesTo, readSlabsOf, saveEdits, slabTextsOf, storeSlabOverSavedChanges,
   writeOverSavedChanges,
 } from '../src/lib/keeps/saved-slab.js';
+import { SAVED_CHANGE, markSavedChanges, profilesCell, savedRemovalsOf, savedTagOf } from '../src/lib/keeps/saved-marks.js';
 import { savedSlabKey, slabKey, slabOfText, slabText, storedSavedSlabText, storedSlabText } from '../src/lib/keeps/slab-store.js';
 import { sortChanges, takeChanges } from '../src/lib/keeps/take-changes.js';
 import { profileIsOnThisDevice } from '../src/lib/profile-import.js';
 import { createProfile, loadSettings, newProfileId, saveSettings, switchProfile, takenProfileIds } from '../src/lib/shared/user-settings.js';
+import { SLAB_TABS } from '../src/lib/slab/contract.js';
 import { patchSlab } from '../src/lib/slab/patch-slab.js';
 import { readSlab } from '../src/lib/slab/read-slab.js';
 import { buildSlabFile, inventedTabs, inventedTabsWithStars, rowsOf } from './slab_fixture.mjs';
@@ -627,4 +629,93 @@ test('a write over saved changes frees their room first, puts them back when ref
   assert.match(stale.reason, /Another tab changed/);
   assert.equal(ran, false);
   assert.equal(storedSavedSlabText(PROFILE), second.texts.savedText);
+});
+
+test('every choice a dropdown offers reads, and every needed cell left blank is refused', async () => {
+  const bytes = buildSlabFile(inventedTabs());
+  const slab = await readSlab(bytes, 'FortKnight');
+  assert.equal(slab.ok, true, slab.reason);
+  let choicesTried = 0;
+  let neededTried = 0;
+  for (const { tab } of SLAB_TABS) {
+    const model = editableTab(slab, tab, 'FortKnight');
+    const [row] = model.rows;
+    if (row === undefined) continue;
+    for (const [header, choices] of [...Object.entries(model.choices), ...Object.entries(model.suggestions)]) {
+      // A weekday is held to the day it is, so only the one the row has is tried on it.
+      for (const choice of tab === 'Operations' ? [String(row.cells[header])] : choices) {
+        // Two Champions are refused, whichever row says so: that is the fort's rule, not the cell's.
+        if (header === 'Keep' && choice === 'Champion' && row.cells.Keep !== 'Champion') continue;
+        const patched = await patchSlab(bytes, [{ kind: 'set', tab, rowNumber: row.rowNumber, header, value: choice }]);
+        assert.equal(patched.ok, true, `${tab} ${header} ${choice}: ${patched.reason}`);
+        const read = await readSlab(patched.bytes, 'FortKnight');
+        // A change of Keep can leave the fort with no Champion or strand a Responsibility; the cell itself read.
+        if (!(header === 'Keep' && !read.ok)) assert.equal(read.ok, true, `${tab} ${header} ${choice}: ${read.reason}`);
+        choicesTried += 1;
+      }
+    }
+    for (const header of model.needed) {
+      const patched = await patchSlab(bytes, [{ kind: 'set', tab, rowNumber: row.rowNumber, header, value: null }]);
+      assert.equal(patched.ok, true, patched.reason);
+      const read = await readSlab(patched.bytes, 'FortKnight');
+      assert.equal(read.ok, false, `${tab} with a blank ${header} should be refused`);
+      neededTried += 1;
+    }
+  }
+  assert.ok(choicesTried > 40, `only ${choicesTried} choices were tried`);
+  assert.equal(neededTried, 7);
+});
+
+test('a dropdown offers the days, the categories and the fort’s people, and what a column already says', async () => {
+  const tabs = inventedTabs();
+  const slab = await readSlab(buildSlabFile(tabs), 'FortKnight');
+  const tasks = editableTab(slab, 'Tasks', 'FortKnight');
+  assert.deepEqual(tasks.choices['Day Key'], ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']);
+  // A Category may also name several people joined by &, so it is offered a list and not held to one.
+  assert.equal(Object.hasOwn(tasks.choices, 'Category'), false);
+  assert.deepEqual(tasks.suggestions.Category.slice(0, 10), SLAB_TABS.map((contract) => contract.category));
+  assert.ok(tasks.suggestions.Category.includes('Juniper Vale'));
+  assert.equal(new Set(tasks.suggestions.Category).size, tasks.suggestions.Category.length);
+  assert.deepEqual(tasks.needed, ['Day Key', 'Category']);
+  assert.equal(Object.hasOwn(tasks.choices, 'Task'), false);
+  const people = editableTab(slab, 'Friends&Family', 'FortKnight');
+  assert.deepEqual(people.choices.Keep, ['Champion', 'Knight', 'Royal', 'Guest']);
+  assert.equal(people.suggestions.Responsibility[0], 'FortKnight');
+  assert.deepEqual(people.needed, ['Code']);
+  assert.deepEqual(editableTab(slab, 'Shopping', 'FortKnight').needed, []);
+});
+
+test('the keep a saved slab makes has its changed and added rows marked, and its removed rows beside it', async () => {
+  await profileWithSlab();
+  const result = await saveEdits(slabTextsOf(PROFILE), [
+    setTask(2, 'Beat the mats'),
+    { kind: 'remove', tab: 'Tasks', rowNumber: 5 },
+    { kind: 'append', tab: 'Shopping', cells: { Points: 2, Requirements: 'A present for Grandma Fern' } },
+  ]);
+  assert.equal(result.ok, true, result.reason);
+  const slabs = await readSlabsOf(result.texts);
+  const made = await keepsOfSlab(slabs.working.bytes, slabs.fortName);
+  const keep = markSavedChanges(made.holders.find((holder) => holder.type === 'Champion').keep, slabs.changes);
+  const tabs = Object.assign({}, ...keep.stones.map((stone) => stone.tabs));
+
+  const [changed, untouched] = tabs.Tasks;
+  assert.equal(changed[SAVED_CHANGE].kind, 'changed');
+  assert.equal(savedTagOf(changed), 'Saved change');
+  assert.equal(profilesCell(changed, 'Task', false), 'Shake out the mats');
+  assert.equal(profilesCell(changed, 'Subject', false), undefined);
+  assert.equal(savedTagOf(untouched), null);
+  assert.equal(profilesCell(untouched, 'Task', false), undefined);
+  assert.equal(savedTagOf(changed, false), 'Saved change, in a column not shown here');
+  // A cell that says "nothing" is not a blank one.
+  assert.equal(profilesCell({ Note: 'nothing', [SAVED_CHANGE]: { kind: 'changed', before: { Note: null } } }, 'Note', false), 'nothing');
+  assert.equal(profilesCell({ Note: '', [SAVED_CHANGE]: { kind: 'changed', before: { Note: null } } }, 'Note', false), undefined);
+
+  assert.equal(savedTagOf(tabs.Shopping.at(-1)), 'Saved, new row');
+  assert.equal(tabs.Shopping.filter((row) => savedTagOf(row) !== null).length, 1);
+
+  assert.deepEqual(savedRemovalsOf(keep, 'Tasks').map((row) => row.Task), ['Water the tomatoes']);
+  assert.deepEqual(savedRemovalsOf(keep, 'Events'), []);
+  assert.equal(tabs.Tasks.some((row) => row.Task === 'Water the tomatoes'), false);
+  // The marks are not part of the file: a keep written out carries none of them.
+  assert.equal(JSON.stringify(keep).includes('Shake out the mats'), false);
 });

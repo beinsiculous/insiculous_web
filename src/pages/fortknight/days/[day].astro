@@ -34,7 +34,8 @@ const dayPath = (number) => facePath("fortknight", `days/${number}/`);
 </FaceLayout>
 
 <script>
-  import { describeKeep } from "../../../lib/keeps/keep-view.js";
+  import { describeKeep, element } from "../../../lib/keeps/keep-view.js";
+  import { keepWithSavedChanges, savedChangesSentence } from "../../../lib/keeps/saved-view.js";
   import { planFortnight } from "../../../lib/keeps/fortnight-plan.js";
   import { drawFortnight } from "../../../lib/keeps/fortnight-view.js";
   import { readActiveKeep } from "../../../lib/keeps/profile-keeps.js";
@@ -44,7 +45,7 @@ const dayPath = (number) => facePath("fortknight", `days/${number}/`);
   const prompt = document.getElementById("dayPrompt");
   const day = Number(panel.dataset.day);
 
-  function draw(keep) {
+  function draw(keep, savedCount) {
     prompt.hidden = true;
     const plan = planFortnight(keep);
     if (!plan.days.some((row) => row["Day Key"] === day)) {
@@ -52,10 +53,16 @@ const dayPath = (number) => facePath("fortknight", `days/${number}/`);
       return;
     }
     status.textContent = `From ${describeKeep(keep)}.`;
-    drawFortnight(document.getElementById("fortnight"), plan, { shownKey: day, level: 2 });
+    const fortnight = document.getElementById("fortnight");
+    if (savedCount > 0) fortnight.appendChild(element("p", "saved-change saved-change-note", savedChangesSentence(savedCount)));
+    drawFortnight(fortnight, plan, { shownKey: day, level: 2 });
   }
 
   const stored = readActiveKeep();
   if (stored.status === "cleared" || stored.status === "kept") status.textContent = stored.reason;
-  else if (stored.status === "keep") draw(stored.keep);
+  else if (stored.status === "keep") {
+    // While changes are saved on the site, the page draws the saved slab, with each change marked.
+    const saved = await keepWithSavedChanges(stored.profileId, stored.keep);
+    draw(saved?.keep ?? stored.keep, saved?.count ?? 0);
+  }
 </script>

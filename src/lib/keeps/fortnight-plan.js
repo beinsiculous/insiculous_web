@@ -2,6 +2,7 @@
 // the seasons, and the block of the day the clock is in. No DOM here; fortnight-view.js draws what this
 // returns.
 import { localTodayIsoDate } from "../shared/clock.js";
+import { savedRemovalsOf } from "./saved-marks.js";
 import { parseIsoDate } from "../shared/fortknight-rules.js";
 import { DEFAULT_START_WEEKDAY, EMOJI_HEADER, SLAB_TABS, STONES } from "../slab/contract.js";
 import { emojiOfCell } from "./emoji.js";
@@ -106,6 +107,8 @@ export function planFortnight(keep, now = new Date()) {
 
   return {
     tabs, starred, headers, isOffScreen, shown, days, today, spans, fortnight, undatedReason, rowsOn, seasonPeriods, seasonsOfTheYear, seasonNameForThePage, blocksFromNow,
+    /** The rows of a tab that changes saved on the site remove, as the profile's slab has them. */
+    savedRemovals: (tab) => savedRemovalsOf(keep, tab),
     /** The emoji a row's fort gave it, as a screen may show it, or null. */
     emojiOf: (tab, row) => (row === undefined ? null : emojiOfCell(shown(tab, row, EMOJI_HEADER))),
     /** The tabs this keep carries that are kept by season: the ones with a `Season` column of their own. */

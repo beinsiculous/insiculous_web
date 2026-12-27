@@ -36,15 +36,16 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
     </div>
     <noscript><p class="muted">This page needs JavaScript to read your slab.</p></noscript>
   </section>
-  <form id="optionsForm" class="options-form" hidden>
+  <form id="optionsForm" class="options-form" novalidate hidden>
+    <p class="options-needed muted">A box marked * cannot be left empty.</p>
     <div id="optionsBody" class="options-body"></div>
     <section class="panel" aria-labelledby="optionsSaveHeading">
       <h2 id="optionsSaveHeading">Save</h2>
       <p class="muted">
         What you type is lost if you leave this page before you save. Save keeps your changes in this
-        browser as the saved slab. The site’s pages go on showing the profile’s slab until you make
-        the saved slab the profile’s, which this page offers when you leave it and the Profile page
-        offers at any time.
+        browser as the saved slab. The site’s pages show them highlighted, with what the profile’s
+        slab says under each, until you make the saved slab the profile’s, which this page offers
+        when you leave it and the Profile page offers at any time.
       </p>
       <div class="button-row">
         <button type="submit" id="optionsSave">Save</button>
@@ -79,6 +80,8 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
   /** What each tab's editor gives when asked what is typed, and where a refusal about the whole tab goes. */
   let editors = [];
   /** Set once the person has answered the question about leaving, so the browser does not ask again. */
+  /** The fort's name, which a Responsibility cell may say. */
+  let fortName = null;
   let leavingIsSettled = false;
   let madeTheSavedSlabTheProfiles = false;
 
@@ -93,7 +96,7 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
   function draw(slab) {
     editors = [];
     const sections = stone.tabs.map((tab, index) => {
-      const model = editableTab(slab, tab);
+      const model = editableTab(slab, tab, fortName);
       const section = element("section", "panel");
       const heading = element("h2", null, tab);
       heading.id = `options-tab-${index}`;
@@ -108,7 +111,7 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
       }
       const editor = drawTabEditor(model, `options-${index}`);
       section.appendChild(editor.node);
-      editors.push({ tab, refusal, edits: editor.edits, clearRefusals: editor.clearRefusals });
+      editors.push({ tab, refusal, edits: editor.edits, missing: editor.missing, clearRefusals: editor.clearRefusals });
       return section;
     });
     body.replaceChildren(...sections);
@@ -136,6 +139,15 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     clearRefusals();
+    const missing = editors.flatMap((editor) => editor.missing());
+    if (missing.length > 0) {
+      for (const cell of missing) cell.mark();
+      missing[0].focus();
+      saveStatus.textContent = missing.length === 1
+        ? "Not saved. A box marked * is empty, and it is highlighted."
+        : `Not saved. ${missing.length} boxes marked * are empty, and each is highlighted.`;
+      return;
+    }
     const typed = typedEdits();
     if (typed.length === 0) {
       saveStatus.textContent = "Nothing was changed, so nothing was saved.";
@@ -185,7 +197,7 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
     const answer = await askChoice({
       title: "Saved changes are not in the profile’s slab yet",
       sentences: [
-        "The changes saved on this site are in this browser only. Until the saved slab is made the profile’s slab, the site’s pages do not show them, a downloaded profile does not carry them, and they may be lost.",
+        "The changes saved on this site are in this browser only. Until the saved slab is made the profile’s slab, the site’s pages show them highlighted as saved, a downloaded profile and the keeps the slab makes do not carry them, and they may be lost.",
         ...(typedToo ? ["What you typed since you last saved is lost either way."] : []),
       ],
       choices: [
@@ -288,6 +300,7 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
     }
     texts = read;
     upload.hidden = true;
+    fortName = slabs.fortName;
     draw(slabs.working.slab);
     describeSaved(slabs.name, slabs.changes);
     form.hidden = false;

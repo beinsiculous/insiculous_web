@@ -10,7 +10,8 @@
 // beside the first week on a wide one. It is moved in the document, not only on the screen, so the
 // order a keyboard walks is the order the eye reads at every width.
 import { facePath, stonePath } from "../faces.js";
-import { element, renderTabTable } from "./keep-view.js";
+import { element, profilesLine, renderSavedRemovals, renderTabTable, savedTag } from "./keep-view.js";
+import { profilesCell } from "./saved-marks.js";
 import { headersOfRows } from "./read-keep.js";
 import { SEASONS_TAB } from "./fortnight-calendar.js";
 import { drawWheelPicture } from "./season-wheel.js";
@@ -213,7 +214,7 @@ export function drawTaskGroups(plan, rows, level) {
     if (said.length === 0) continue;
     const key = subject === null ? "" : String(subject);
     if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(said);
+    groups.get(key).push({ said, row });
   }
   if (groups.size === 0) return null;
   const wrapper = element("div", "fortnight-task-groups");
@@ -222,9 +223,21 @@ export function drawTaskGroups(plan, rows, level) {
     // One group with no subject is simply the list; a heading is only needed to tell groups apart.
     if (subject !== "" || groups.size > 1) group.appendChild(heading(level, subject === "" ? "No subject" : subject));
     const list = element("ul");
-    for (const [first, ...rest] of tasks) {
+    for (const { said: [first, ...rest], row } of tasks) {
       const item = element("li", null, String(first));
       for (const more of rest) item.append(" ", element("span", "muted", `(${more})`));
+      // Every column the change touched, the day and the subject included: a task that moved
+      // is listed where it now is, and this says where the profile's slab has it.
+      const was = headersOfRows([row], plan.headers.Tasks)
+        .map((header) => [header, profilesCell(row, header, (plan.starred.Tasks ?? []).includes(header))])
+        .filter(([, before]) => before !== undefined)
+        .map(([header, before]) => `${header} ${before}`);
+      const tag = savedTag(row, was.length > 0);
+      if (tag !== null) {
+        item.classList.add("saved-change");
+        item.append(" ", tag);
+        if (was.length > 0) item.appendChild(profilesLine(was.join("; ")));
+      }
       list.appendChild(item);
     }
     group.appendChild(list);
@@ -244,6 +257,8 @@ function listSection(plan, list, dayKey, level) {
   if (list.rows.length === 0) section.appendChild(element("p", "stone-note muted", `No ${list.tab.toLowerCase()} on day ${dayKey}.`));
   else if (list.tab === "Tasks") section.appendChild(drawTaskGroups(plan, list.rows, level + 1) ?? element("p", "stone-note muted", everyColumnStarred));
   else section.appendChild(renderTabTable(list.rows, { labelledBy: title.id, headers: plan.headers[list.tab], omit: ["Day Key"], starred: plan.starred[list.tab] }) ?? element("p", "stone-note muted", everyColumnStarred));
+  const removals = renderSavedRemovals(plan.savedRemovals(list.tab).filter((row) => row["Day Key"] === dayKey), { headers: plan.headers[list.tab], omit: ["Day Key"], starred: plan.starred[list.tab] });
+  if (removals !== null) section.appendChild(removals);
   return section;
 }
 

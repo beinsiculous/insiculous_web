@@ -32,14 +32,15 @@ function summaryOf(model, row) {
 }
 
 /** Draw `model` (editable-tab.js). `idPrefix` starts every id the editor gives out, so two tabs on
- *  one page never share one. Returns `{ node, edits, clearRefusals }`: the editor, a function giving
+ *  one page never share one. Returns `{ node, edits, missing, clearRefusals }`: the editor, a function giving
  *  what is typed now as a list of `{ edit, refuse }`, `edit` one of the patcher's and
  *  `refuse(reason)` showing a sentence beside what the edit came from and moving the focus there,
- *  and a function that takes every such sentence away again. */
+ *  a function giving the cells that cannot be blank and are, each as `{ mark, focus }`, and a
+ *  function that takes every sentence shown away again. */
 export function drawTabEditor(model, idPrefix) {
   const node = element("div", "row-editor");
   if (model.note !== null) node.appendChild(element("p", "stone-note", model.note));
-  if (model.headers.length === 0) return { node, edits: () => [], clearRefusals: () => {} };
+  if (model.headers.length === 0) return { node, edits: () => [], missing: () => [], clearRefusals: () => {} };
 
   const list = element("ul", "row-editor-rows");
   list.setAttribute("role", "list");
@@ -47,8 +48,44 @@ export function drawTabEditor(model, idPrefix) {
   /** What each drawn row gives when asked what was typed in it. Asking changes nothing on the page. */
   const readers = [];
   const items = [];
+  /** What each drawn row gives when asked which of its needed cells are empty. */
+  const missers = [];
   let fieldCount = 0;
   let addedCount = 0;
+
+  /** A dropdown of what a cell may say. The cell's own value is always among them, so a cell nobody
+   *  touches stays as it is written, in whatever letter case; and nothing is chosen for a blank one. */
+  function dropdown(choices, value, isNeeded) {
+    const select = element("select");
+    const options = [...choices];
+    if (shown(value) !== "" && !options.includes(shown(value))) options.push(shown(value));
+    select.appendChild(element("option", null, isNeeded ? "Choose…" : "Nothing"));
+    select.firstChild.value = "";
+    for (const choice of options) {
+      const option = element("option", null, choice);
+      option.value = choice;
+      select.appendChild(option);
+    }
+    select.value = shown(value);
+    return select;
+  }
+
+  /** The id of the list of suggestions for a header, made once for the whole tab. */
+  const suggestionLists = new Map();
+  function suggestionListId(header, suggestions) {
+    if (!suggestionLists.has(header)) {
+      const list = element("datalist");
+      list.id = `${idPrefix}-suggestions-${suggestionLists.size + 1}`;
+      for (const suggestion of suggestions) {
+        const option = element("option");
+        option.value = suggestion;
+        list.appendChild(option);
+      }
+      node.appendChild(list);
+      suggestionLists.set(header, list.id);
+    }
+    return suggestionLists.get(header);
+  }
 
   /** One cell: its label and its input, or its value alone when it holds a formula. `value` is what
    *  the cell holds now and `kind` what a blank one takes. */
@@ -61,21 +98,33 @@ export function drawTabEditor(model, idPrefix) {
         element("span", "row-editor-label", header),
         element("span", "row-editor-formula", `${shown(value)} (a formula’s last result; change it in the spreadsheet)`),
       );
-      return { wrapper, typed: () => undefined };
+      return { wrapper, typed: () => undefined, isMissing: () => false };
     }
+    const isNeeded = model.needed.includes(header);
     const label = element("label", "row-editor-label", header);
     label.htmlFor = id;
-    const ownKind = kindOfValue(value) ?? kind;
+    if (isNeeded) {
+      // The mark is for the eye; the control itself says it is required.
+      const mark = element("span", "row-editor-needed", " *");
+      mark.setAttribute("aria-hidden", "true");
+      label.appendChild(mark);
+    }
+    const choices = Object.hasOwn(model.choices, header) ? model.choices[header] : null;
+    const suggestions = Object.hasOwn(model.suggestions, header) ? model.suggestions[header] : null;
+    const ownKind = choices !== null ? "choice" : suggestions !== null ? "text" : kindOfValue(value) ?? kind;
     // A one-line input drops a cell's line breaks, so a cell with several lines gets a text area.
-    const input = element(hasSeveralLines(value) ? "textarea" : "input");
+    const input = choices !== null ? dropdown(choices, value, isNeeded) : element(hasSeveralLines(value) ? "textarea" : "input");
     input.id = id;
+    input.required = isNeeded;
     const refusal = element("p", "row-editor-refusal");
     refusal.id = `${id}-refusal`;
     refusal.hidden = true;
     if (ownKind === "checkbox") {
       input.type = "checkbox";
       input.checked = value === true;
-    } else {
+    } else if (ownKind !== "choice") {
+      // A list to pick from that still takes anything typed: several people joined by &, say.
+      if (suggestions !== null && input instanceof HTMLInputElement) input.setAttribute("list", suggestionListId(header, suggestions));
       if (input instanceof HTMLTextAreaElement) input.rows = shown(value).split(/\r\n|\r|\n/).length;
       else input.type = INPUT_TYPE_OF_KIND[ownKind] ?? "text";
       if (ownKind === "number") input.inputMode = "decimal";
@@ -90,6 +139,8 @@ export function drawTabEditor(model, idPrefix) {
       wrapper,
       input,
       refusal,
+      /** Whether this is a cell that cannot be blank and is. */
+      isMissing: () => isNeeded && input.type !== "checkbox" && input.value.trim() === "",
       /** What was typed, or undefined when the cell is as it was. A checkbox left unticked over a
        *  blank cell is as it was: blank. */
       typed() {
@@ -99,16 +150,27 @@ export function drawTabEditor(model, idPrefix) {
     };
   }
 
-  function refuseAt(details, target, refusal, reason) {
+  /** Say `reason` beside `target`, with its row opened. */
+  function markAt(details, target, refusal, reason) {
     details.open = true;
     refusal.textContent = reason;
     refusal.hidden = false;
-    if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
+    if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement) {
       target.setAttribute("aria-invalid", "true");
       target.setAttribute("aria-describedby", refusal.id);
     }
+  }
+
+  function refuseAt(details, target, refusal, reason) {
+    markAt(details, target, refusal, reason);
     target.focus();
   }
+
+  /** The cells of a row that cannot be blank and are, each as `{ mark, focus }`. */
+  const missingOf = (details, cells) => cells.filter((cell) => cell.isMissing()).map((cell) => ({
+    mark: () => markAt(details, cell.input, cell.refusal, `${cell.header} cannot be left empty.`),
+    focus: () => cell.input.focus(),
+  }));
 
   function clearRefusals(item) {
     for (const refusal of item.querySelectorAll(".row-editor-refusal")) {
@@ -154,6 +216,8 @@ export function drawTabEditor(model, idPrefix) {
     }
     list.appendChild(item);
     items.push(item);
+    // A row that is being removed needs nothing.
+    missers.push(() => (remove?.checked ? [] : missingOf(details, cells)));
     readers.push(() => {
       if (remove?.checked) {
         return [{ edit: { kind: "remove", tab: model.tab, rowNumber: row.rowNumber }, refuse: (reason) => refuseAt(details, remove, rowRefusal, reason) }];
@@ -193,8 +257,12 @@ export function drawTabEditor(model, idPrefix) {
         }];
       };
       readers.push(reader);
+      // A new row with nothing typed in it is no row, and needs nothing.
+      const misser = () => (reader().length === 0 ? [] : missingOf(details, cells));
+      missers.push(misser);
       discard.addEventListener("click", () => {
         readers.splice(readers.indexOf(reader), 1);
+        missers.splice(missers.indexOf(misser), 1);
         items.splice(items.indexOf(item), 1);
         item.remove();
         addButton.focus();
@@ -209,6 +277,7 @@ export function drawTabEditor(model, idPrefix) {
   return {
     node,
     edits: () => readers.flatMap((reader) => reader()),
+    missing: () => missers.flatMap((misser) => misser()),
     clearRefusals: () => items.forEach(clearRefusals),
   };
 }

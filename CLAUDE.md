@@ -253,12 +253,24 @@ seven (`stoneOptionsPath()`, `src/components/StoneOptions.astro`), reached by an
 that a stone's page and the Overview show only once their script has read a Champion's fort. The page
 draws every row of the stone's tabs as a disclosure of labelled inputs, the off-screen tabs and
 columns included (`editable-tab.js` works out the model, `row-editor.js` draws it): an input's kind
-comes from the shape of the value, a formula cell is shown and not offered, a row can be marked for
+comes from the shape of the value, a cell that takes one of a few values is a dropdown (a day key, a
+weekday, a `Keep`; the cell's own value is always among them), a `Category` or a `Responsibility`
+is a box with a list to pick from that still takes anything typed, since either may name several
+people joined by `&`, a
+cell the reader refuses when blank is marked with an asterisk and Save highlights each one left
+empty and saves nothing (`choices`, `suggestions` and `needed` in `editable-tab.js` say the reader's rules again,
+and a test holds every choice to reading and every needed cell to being refused when blank), a
+formula cell is shown and not offered, a row can be marked for
 removal or added, and `Operations` takes neither. **Save** patches the working slab with
 `patchSlab` and reads the result with `readSlab`; a refusal changes nothing, leaves what was typed
 and is said beside the tab. What is saved is the **saved slab**, stored as a file under
 `beinsiculous.fort-knight-saved-slab.<profileId>` only while its rows differ from the profile's
-slab's (`saved-slab.js`). The site's pages go on drawing the profile's slab. A change is the
+slab's (`saved-slab.js`). **A Champion's pages draw the saved slab while there is one** (M,
+2026-12-27): the Overview, the day pages and the stone pages make the keep again from it
+(`saved-view.js`) and mark each change (`saved-marks.js`, under symbols, never in a file): a changed
+or added row is tinted and tagged in words, what the profile's slab says goes under each changed
+cell, and a removed row is listed under its tab as the profile's slab still has it. The stored fort,
+a downloaded profile and the keeps a slab makes are still the profile's slab's. A change is the
 difference between the two files' rows, paired by slab row number (`changes.js`); nothing keeps a
 list of edits. Leaving an options page with changes saved opens a pop-up (make the saved slab the
 profile's, leave it saved, or stay), and the Keep panel of `/profile/` carries the same two actions

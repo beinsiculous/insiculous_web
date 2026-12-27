@@ -262,14 +262,32 @@ main > * { min-width: 0; }
 .row-editor-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0.75rem 1rem; padding: 0.25rem 0.25rem 1rem; }
 .row-editor-field { display: grid; gap: 0.25rem; align-content: start; min-width: 0; }
 .row-editor-label { font-size: 0.9rem; font-weight: 700; overflow-wrap: anywhere; }
-.row-editor-field input:not([type=checkbox]), .row-editor-field textarea { width: 100%; min-width: 0; padding: 0.35rem 0.5rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: var(--panel-soft); color: var(--ink); }
+.row-editor-field input:not([type=checkbox]), .row-editor-field textarea, .row-editor-field select { width: 100%; min-width: 0; padding: 0.35rem 0.5rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: var(--panel-soft); color: var(--ink); }
 .row-editor-field input[type=checkbox] { justify-self: start; width: 1.25rem; height: 1.25rem; }
 .row-editor-formula { overflow-wrap: anywhere; }
 .row-editor-remove, .row-editor-fixed { grid-column: 1 / -1; margin: 0; }
 .row-editor-fields > button { grid-column: 1 / -1; justify-self: start; }
 .row-editor-refusal { margin: 0 0 0.5rem; font-weight: 700; overflow-wrap: anywhere; }
 .row-editor-field .row-editor-refusal { margin: 0; }
-.row-editor-field input[aria-invalid=true], .row-editor-field textarea[aria-invalid=true] { border-width: 2px; border-color: var(--ink); }
+.row-editor-field input[aria-invalid=true], .row-editor-field textarea[aria-invalid=true], .row-editor-field select[aria-invalid=true] { border-width: 2px; border-color: var(--accent); }
+/* A cell that was refused: a bar down its side as well as the border, so it is found at a glance. */
+.row-editor-field:has([aria-invalid=true]) { padding-left: 0.5rem; border-left: 4px solid var(--accent); }
+.row-editor-needed { color: var(--accent); }
+/* A change saved on the site and not yet in the profile's slab (src/lib/keeps/saved-marks.js): a bar
+   and a tint, and always words as well, since colour alone says nothing to many. */
+.saved-change { background: color-mix(in srgb, var(--accent) 14%, transparent); box-shadow: inset 4px 0 0 var(--accent); }
+li.saved-change, p.saved-change, div.saved-change { padding: 0.35rem 0.5rem 0.35rem 0.75rem; border-radius: 4px; }
+li.saved-change { list-style-position: inside; }
+/* Clear of the bar: the first cell of a row laid out across, and every cell of one that is stacked. */
+tr.saved-change > td:first-child, .stone-table-stacked tr.saved-change > td { padding-left: 0.75rem; }
+@media (width < 48rem) { .stone-table tr.saved-change > td { padding-left: 0.75rem; } }
+.stone-cell-marked { min-width: 0; overflow-wrap: anywhere; }
+.saved-change-tag { font-size: 0.85rem; font-weight: 700; }
+p.saved-change-tag { margin: 0 0 0.5rem; }
+.saved-change-was { display: block; font-size: 0.9rem; }
+.saved-change-note { margin: 0 0 1rem; }
+.saved-removals { margin-top: 1rem; }
+.options-needed { margin: 0 0 1rem; }
 .changes-dialog { width: min(40rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; }
 .changes-dialog p { margin: 0; overflow-wrap: anywhere; }
 .changes-dialog-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.6rem; }

@@ -68,11 +68,13 @@ const inventedSlabBase64 = Buffer.from(inventedSlabBytes).toString("base64");
 
 // A Champion's profile with its slab saved beside the fort: what an options page edits.
 const PROFILE_WITH_SLAB_SEED = { ...PROFILE_WITH_KEEP_SEED, [slabKey(SEEDED_PROFILE.activeWeightsId)]: slabText("FortKnight.xlsx", inventedSlabBytes) };
-// The same with three changes saved on the site and not yet in the profile's slab.
+// The same with four changes saved on the site and not yet in the profile's slab: two rows changed,
+// one added and one removed.
 const slabWithSavedChanges = await patchSlab(inventedSlabBytes, [
   { kind: "set", tab: "Tasks", rowNumber: 2, header: "Task", value: "Beat the mats" },
   { kind: "set", tab: "Tasks", rowNumber: 5, header: "Task", value: "Water the beans" },
   { kind: "append", tab: "Shopping", cells: { Points: "2", Requirements: "A present for Grandma Fern" } },
+  { kind: "remove", tab: "Events", rowNumber: 3 },
 ]);
 if (!slabWithSavedChanges.ok) throw new Error(`the invented slab could not be changed: ${slabWithSavedChanges.reason}`);
 const PROFILE_WITH_SAVED_CHANGES_SEED = {
@@ -412,6 +414,29 @@ export const OPENED_ELEMENT_ROUTES = [
       return true;
     },
   })),
+  // The pages a Champion reads, drawn from the saved slab: each saved change highlighted, with what
+  // the profile's slab says under it, and the removed row listed. Day 1 lists a changed task.
+  ...["/fortknight/", "/fortknight/days/1/"].flatMap((route) => (
+    [["saved changes shown", undefined], ["saved changes shown, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+      route,
+      seed: PROFILE_WITH_SAVED_CHANGES_SEED,
+      label,
+      shots: true,
+      viewport,
+      waitFor: ".saved-change .saved-change-was",
+      // The page makes the saved slab's file before it draws, which a quiet network does not wait for.
+      open: async () => {
+        const menu = document.querySelector("details.menu");
+        if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+        for (let attempt = 0; attempt < 50 && document.querySelector("#fortnight .saved-change-note") === null; attempt += 1) {
+          await new Promise((resolve) => setTimeout(resolve, 100));
+        }
+        if (document.querySelector("#fortnight .saved-change-note") === null) return "the page did not say it is showing saved changes";
+        for (const button of document.querySelectorAll("#fortnight button")) if (button.textContent.startsWith("All ")) button.click();
+        return true;
+      },
+    }))
+  )),
   // The options pages draw nothing but a sentence until a slab is saved beside a Champion's fort, so
   // the page sweep sees none of the editor. Three stones: the Overview's three tabs, the widest tab
   // the household has, with columns it keeps off the screen, and the one tab rows are not added to.

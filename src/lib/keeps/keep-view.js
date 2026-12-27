@@ -11,6 +11,7 @@
 // table's unless its role says so.
 import { cellOf, headersOfRows } from "./read-keep.js";
 import { wordForKeep } from "./keep-words.js";
+import { PROFILES_SLAB_SAYS, profilesCell, savedTagOf } from "./saved-marks.js";
 import { shownValue } from "./shown-value.js";
 
 export { shownValue };
@@ -48,12 +49,34 @@ function fillWithValue(node, value) {
   return node;
 }
 
-function cell(header, value) {
+/** A cell of a table. `tag` is the tag of a row with a saved change, on the row's first cell, and
+ *  `was` what the profile's slab says in place of a changed cell. */
+function cell(header, value, { tag = null, was } = {}) {
   const node = element("td");
   node.setAttribute("role", "cell");
   // The stacked layout prints this beside the value, where the column header is out of sight.
   node.dataset.label = header;
-  return fillWithValue(node, value);
+  if (tag === null && was === undefined) return fillWithValue(node, value);
+  // One child and no more: the stacked layout is a grid of the label and what the cell holds, and
+  // a blank cell is hidden there by being empty, so nothing is added to a cell with no mark.
+  const marked = element("div", "stone-cell-marked");
+  if (tag !== null) marked.append(tag, " ");
+  marked.appendChild(fillWithValue(element("span"), value));
+  if (was !== undefined) marked.appendChild(profilesLine(was));
+  node.appendChild(marked);
+  return node;
+}
+
+/** Under a cell of a row with a saved change: what the profile's slab says there instead. */
+export function profilesLine(text) {
+  return element("span", "saved-change-was", `${PROFILES_SLAB_SAYS}${text}`);
+}
+
+/** The tag of a row with a saved change, for the first thing the row shows. `changeIsShown` is
+ *  whether any of what changed is drawn with it (savedTagOf). */
+export function savedTag(row, changeIsShown = true) {
+  const tag = savedTagOf(row, changeIsShown);
+  return tag === null ? null : element("span", "saved-change-tag", tag);
 }
 
 /** One column on its own, as a list under its header. A table of one column says the header again
@@ -66,7 +89,17 @@ function renderColumnList(rows, header, isStarred) {
   list.setAttribute("aria-label", header);
   for (const row of rows) {
     const value = shownValue(cellOf(row, header), isStarred);
-    if (cellText(value) !== "") list.appendChild(fillWithValue(element("li"), value));
+    const was = profilesCell(row, header, isStarred);
+    if (cellText(value) === "" && was === undefined) continue;
+    const item = element("li");
+    item.appendChild(fillWithValue(element("span"), value));
+    const tag = savedTag(row, was !== undefined);
+    if (tag !== null) {
+      item.classList.add("saved-change");
+      item.append(" ", tag);
+    }
+    if (was !== undefined) item.appendChild(profilesLine(was));
+    list.appendChild(item);
   }
   wrapper.appendChild(list);
   return wrapper;
@@ -109,7 +142,12 @@ export function renderTabTable(rows, { labelledBy, headers: listed = [], omit = 
   for (const row of rows) {
     const line = element("tr");
     line.setAttribute("role", "row");
-    for (const header of headers) line.appendChild(cell(header, shownValue(cellOf(row, header), isStarred(header))));
+    const profiles = headers.map((header) => profilesCell(row, header, isStarred(header)));
+    const tag = savedTag(row, profiles.some((was) => was !== undefined));
+    if (tag !== null) line.classList.add("saved-change");
+    headers.forEach((header, index) => {
+      line.appendChild(cell(header, shownValue(cellOf(row, header), isStarred(header)), { tag: index === 0 ? tag : null, was: profiles[index] }));
+    });
     body.appendChild(line);
   }
   table.appendChild(body);
@@ -121,4 +159,19 @@ export function renderTabTable(rows, { labelledBy, headers: listed = [], omit = 
 export function describeKeep(keep) {
   const { type, person } = keep.meta;
   return person ? `${person}’s ${wordForKeep(type)}` : `the ${type}’s ${wordForKeep(type)}`;
+}
+
+/** The rows the saved changes remove from a tab, as the profile's slab has them, under a line saying
+ *  so; or null when there are none to show. `options` are renderTabTable's. */
+export function renderSavedRemovals(rows, options) {
+  if (rows.length === 0) return null;
+  const table = renderTabTable(rows, options);
+  // One column drawn, and blank in every one of these rows, is a list of nothing.
+  if (table === null || table.querySelector("tr, li") === null) return null;
+  // The tab's own rows are the table its heading names; this one says what it is. One column on its
+  // own is a list under its header, which names itself.
+  if (table instanceof HTMLTableElement) table.setAttribute("aria-label", "Rows removed by saved changes");
+  const wrapper = element("div", "saved-change saved-removals");
+  wrapper.append(element("p", "saved-change-tag", rows.length === 1 ? "Removed by a saved change. The profile’s slab still has this row:" : "Removed by saved changes. The profile’s slab still has these rows:"), table);
+  return wrapper;
 }
