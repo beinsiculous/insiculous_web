@@ -11,8 +11,10 @@ const LOCK_WAIT_MILLISECONDS = 4000;
 export async function withProfilesLock(operation) {
   const locks = globalThis.navigator?.locks;
   if (!locks?.request) return operation();
+  // Some browsers have locks and not this signal. They wait however long the other tab takes.
+  const options = AbortSignal.timeout ? { signal: AbortSignal.timeout(LOCK_WAIT_MILLISECONDS) } : {};
   try {
-    return await locks.request(LOCK_NAME, { signal: AbortSignal.timeout(LOCK_WAIT_MILLISECONDS) }, operation);
+    return await locks.request(LOCK_NAME, options, operation);
   } catch (error) {
     if (error?.name === "TimeoutError") throw new Error("Another tab is saving. Try again.");
     throw error;

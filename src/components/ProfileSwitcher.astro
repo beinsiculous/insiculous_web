@@ -3,9 +3,9 @@
 // reloads the page so every page re-renders from it. Rename/Duplicate/Delete live on the Profile page, and a
 // profile is created from the buttons on / and /fortknight/ (src/lib/profile-name-dialog.js).
 //
-// It offers no "New profile…" option. That option redirected to a face's questionnaire to fill in and save,
-// and the creation chain left main on 2026-08-30 (preserved at the tag `creation-chain-parked`) — so there is
-// nowhere for it to go and nothing to finish. Creating a profile lives where achievements happen instead.
+// Its last option is "New profile…" (M, 2026-12-26): choosing it asks for a name in the same dialog the
+// buttons on / and /fortknight/ open, and makes the new profile active. It is an option and not a profile,
+// so the dropdown goes back to the active profile while the dialog is open and if it is dismissed.
 //
 // Rendered in exactly one place per page, never two. The ids below are fixed, so a second copy on one page
 // ships duplicate navProfile / navProfileSelect ids and fails the axe gate on duplicate-id. Both layouts now
@@ -21,8 +21,13 @@
   <slot />
 </div>
 <script>
+  import { askProfileName } from "../lib/profile-name-dialog.js";
+  import { unusedProfileName } from "../lib/shared/profile-names.js";
   import { withProfilesLock } from "../lib/shared/profiles-lock.js";
-  import { PROFILES_CHANGED_EVENT, loadSettings, loadSettingsToChange, profileIds, saveSettings, switchProfile } from "../lib/shared/user-settings.js";
+  import { PROFILES_CHANGED_EVENT, PROFILE_LEAVING_EVENT, createProfile, loadSettings, loadSettingsToChange, profileIds, saveSettings, switchProfile, takenPlayerCodes, takenProfileIds } from "../lib/shared/user-settings.js";
+
+  // No profile's id can be this: an id is never empty.
+  const NEW_PROFILE_VALUE = "";
 
   const container = document.getElementById("navProfile");
   const select = document.getElementById("navProfileSelect");
@@ -43,23 +48,90 @@
       option.textContent = label;
       select.appendChild(option);
     }
+    const newProfile = document.createElement("option");
+    newProfile.value = NEW_PROFILE_VALUE;
+    newProfile.textContent = "New profile…";
+    select.appendChild(newProfile);
     select.value = activeId && options.some((option) => option.value === activeId) ? activeId : savedIds[0];
   }
 
-  select.addEventListener("change", async () => {
-    // Captured first, so a failed switch can put the dropdown back where it was.
-    const previousId = loadSettings().activeWeightsId;
+  async function createAProfile() {
+    const current = loadSettings();
+    const takenIds = takenProfileIds(current);
+    const created = await askProfileName({
+      title: "Create a profile",
+      name: unusedProfileName(takenIds),
+      takenIds,
+      takenCodes: takenPlayerCodes(current),
+      confirmLabel: "Create profile",
+      canCancel: true,
+      commit(typedName, code) {
+        const settings = loadSettingsToChange(); // re-read here: the dialog may have been open a while
+        createProfile(settings, typedName, { code });
+        saveSettings(settings);
+        return settings.activeWeightsId;
+      },
+    });
+    if (created) location.reload();
+    return Boolean(created);
+  }
+
+  // On Windows and Linux an arrow key or a typed letter moves a closed dropdown to another option and
+  // fires change at once. Arriving on "New profile…" that way must not open a dialog nobody asked
+  // for, so a change that follows such a key only shows the option, and Enter then chooses it. A
+  // click, or Enter in an open list, chooses it directly.
+  let reachedByKey = false;
+  select.addEventListener("pointerdown", () => { reachedByKey = false; });
+  select.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter") {
+      reachedByKey = !["Tab", "Shift", "Escape", " "].includes(event.key);
+      return;
+    }
+    const waitingOnEnter = reachedByKey && select.value === NEW_PROFILE_VALUE;
+    reachedByKey = false;
+    if (!waitingOnEnter) return;
+    event.preventDefault();
+    renderNavProfile();
+    leaveTheProfile(() => { void createAProfile(); });
+  });
+  // Left showing "New profile…" and never chosen, the dropdown goes back to the active profile.
+  select.addEventListener("blur", () => { if (select.value === NEW_PROFILE_VALUE) renderNavProfile(); });
+
+  /** Leave the active profile by `go`, unless the page has something to ask first. A page that holds
+   *  work belonging to the active profile cancels the event and calls `go` itself once the person has
+   *  answered, or `stay` when they decide not to leave. `go` resolves whether the page is being
+   *  left: a new profile's name can still be cancelled, and a switch can be refused. */
+  function leaveTheProfile(go) {
+    const asked = new CustomEvent(PROFILE_LEAVING_EVENT, { cancelable: true, detail: { go, stay: renderNavProfile } });
+    if (document.dispatchEvent(asked)) go();
+  }
+
+  async function switchTo(profileId) {
     try {
       await withProfilesLock(() => {
         const current = loadSettingsToChange(); // another tab may have saved meanwhile
-        switchProfile(current, select.value);
+        switchProfile(current, profileId);
         saveSettings(current);
       });
       location.reload();
+      return true;
     } catch (error) {
       alert(error.message);
-      select.value = previousId;
+      renderNavProfile();
+      return false;
     }
+  }
+
+  select.addEventListener("change", () => {
+    if (select.value === NEW_PROFILE_VALUE) {
+      // Reached by the keyboard with the list closed, the option only shows itself: Enter chooses it.
+      if (reachedByKey) return;
+      renderNavProfile();
+      leaveTheProfile(() => createAProfile());
+      return;
+    }
+    const chosenId = select.value;
+    leaveTheProfile(async () => switchTo(chosenId));
   });
   // Saving a keep can save a profile without a reload; the dropdown must not go on saying "not saved yet".
   document.addEventListener(PROFILES_CHANGED_EVENT, renderNavProfile);

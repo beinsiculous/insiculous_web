@@ -6,10 +6,12 @@
 // identical populated states and opened disclosure scenarios.
 
 import { keepKey } from "../../src/lib/keeps/keep-store.js";
+import { savedSlabKey, slabKey, slabText } from "../../src/lib/keeps/slab-store.js";
 import { keepHolders, makeKeep } from "../../src/lib/keeps/make-keep.js";
 import { chisel } from "../../src/lib/slab/chisel.js";
+import { patchSlab } from "../../src/lib/slab/patch-slab.js";
 import { readSlab } from "../../src/lib/slab/read-slab.js";
-import { inventedTabsWithEmojis, buildSlabFile, inventedTabsWithStars } from "../../tests/slab_fixture.mjs";
+import { inventedTabsWithEmojis, buildSlabFile, inventedTabsWithStars, rowsOf } from "../../tests/slab_fixture.mjs";
 
 export const WIDE_FACE_VIEWPORT = { width: 1920, height: 900 };
 
@@ -53,7 +55,7 @@ const stonesWithEmojis = chisel(slabWithEmojis);
 const championKeepWithEmojisSeed = JSON.stringify(makeKeep(stonesWithEmojis, keepHolders(stonesWithEmojis)[0]));
 /** Where the seeded profile's keep is stored. */
 export const SEEDED_KEEP_KEY = keepKey(SEEDED_PROFILE.activeWeightsId);
-/** A saved profile holding the Champion's keep: the state every keep-fed page is audited in. */
+/** A saved profile holding the Champion's fort: the state every keep-fed page is audited in. */
 export const PROFILE_WITH_KEEP_SEED = {
   "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE),
   [SEEDED_KEEP_KEY]: championKeepSeed,
@@ -63,6 +65,27 @@ const PROFILE_WITH_EMOJI_KEEP_SEED = { ...PROFILE_WITH_KEEP_SEED, [SEEDED_KEEP_K
 // a storage record the scenario reads and removes before it builds the file.
 const SLAB_HANDOVER_KEY = "gate.invented-slab";
 const inventedSlabBase64 = Buffer.from(inventedSlabBytes).toString("base64");
+
+// A Champion's profile with its slab saved beside the fort: what an options page edits.
+const PROFILE_WITH_SLAB_SEED = { ...PROFILE_WITH_KEEP_SEED, [slabKey(SEEDED_PROFILE.activeWeightsId)]: slabText("FortKnight.xlsx", inventedSlabBytes) };
+// The same with four changes saved on the site and not yet in the profile's slab: two rows changed,
+// one added and one removed.
+const slabWithSavedChanges = await patchSlab(inventedSlabBytes, [
+  { kind: "set", tab: "Tasks", rowNumber: 2, header: "Task", value: "Beat the mats" },
+  { kind: "set", tab: "Tasks", rowNumber: 5, header: "Task", value: "Water the beans" },
+  { kind: "append", tab: "Shopping", cells: { Points: "2", Requirements: "A present for Grandma Fern" } },
+  { kind: "remove", tab: "Events", rowNumber: 3 },
+]);
+if (!slabWithSavedChanges.ok) throw new Error(`the invented slab could not be changed: ${slabWithSavedChanges.reason}`);
+const PROFILE_WITH_SAVED_CHANGES_SEED = {
+  ...PROFILE_WITH_SLAB_SEED,
+  [savedSlabKey(SEEDED_PROFILE.activeWeightsId)]: slabText("FortKnight.xlsx", slabWithSavedChanges.bytes),
+};
+// A newer slab from the spreadsheet, in which one of the rows changed on the site has changed too:
+// offered the saved changes, it takes two and one is rejected.
+const newerTabs = inventedTabsWithStars();
+rowsOf(newerTabs, "Tasks")[4][3] = "Water the peas";
+const newerSlabBase64 = Buffer.from(buildSlabFile(newerTabs)).toString("base64");
 
 // The /profile/ achievements board renders its unlocked rows and delete button, and /games/ its
 // board and a tile's progress line, only when a game has recorded unlocks — seed invented saves so
@@ -127,7 +150,7 @@ export const siteAchievements = JSON.stringify({
 });
 
 // Plant the standard localStorage stores before navigation so pages see returning user state: a saved
-// profile holding the Champion's keep, and the games' saves.
+// profile holding the Champion's fort, and the games' saves.
 export async function addPopulatedStateInitScript(target) {
   await target.addInitScript(
     ([settings, keepStorageKey, seed, gameUnlocks, formerKeyUnlocks, siteUnlocks, gameScores, formerGameScores]) => {
@@ -199,20 +222,98 @@ const openMainMenu = () => {
   return true;
 };
 
-const openGameProgressRestore = async () => {
-  const input = document.getElementById("importGameProgressInput");
-  if (!(input instanceof HTMLInputElement) || input.disabled) return "game-progress import is unavailable";
+// Game progress comes back with a profile's file, the one way it is imported.
+const openProfileImport = async () => {
+  const input = document.getElementById("importProfileInput");
+  if (!(input instanceof HTMLInputElement) || input.disabled) return "profile import is unavailable";
   const backup = {
     format: "beinsiculous.game-progress",
     version: 1,
     saves: { "beinsiculous.games.bratdog.scores": { modes: { solo: [{ score: 42, at: 1756252800 }] } } },
   };
-  const file = new File([JSON.stringify(backup)], "progress.json", { type: "application/json" });
+  const profile = {
+    meta: { format: "beinsiculous-profile", version: 2 },
+    profile: { name: "rowan", saved: null },
+    achievements: null,
+    gameProgress: JSON.stringify(backup),
+  };
+  const file = new File([JSON.stringify(profile)], "profile.json", { type: "application/json" });
   const transfer = new DataTransfer();
   transfer.items.add(file);
   input.files = transfer.files;
   input.dispatchEvent(new Event("change", { bubbles: true }));
   return true;
+};
+
+// An options page with a slab to change: a row of each tab opened onto its inputs, and a new row.
+const openOptionsRows = () => {
+  const menu = document.querySelector("details.menu");
+  if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+  const rows = document.querySelectorAll("#optionsBody section details.row-editor-row:first-of-type");
+  if (rows.length === 0) return "the options page drew no row to open";
+  for (const row of document.querySelectorAll("#optionsBody section li:first-child > details.row-editor-row")) row.open = true;
+  const add = [...document.querySelectorAll("#optionsBody button")].find((button) => button.textContent.startsWith("Add a row to "));
+  if (add) {
+    add.click();
+    // Adding a row moves the focus into it. The keyboard gate walks from the top of the page, and a
+    // blur alone leaves the walk starting where the focus was.
+    const top = document.createElement("span");
+    top.tabIndex = -1;
+    document.body.prepend(top);
+    top.focus();
+    top.remove();
+  }
+  return true;
+};
+
+// Leaving an options page with changes saved: the pop-up that asks what becomes of them.
+const openLeavingDialog = () => {
+  const menu = document.querySelector("details.menu");
+  if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+  const back = [...document.querySelectorAll("#optionsPanel a")].find((link) => link.textContent.startsWith("Back to "));
+  if (!back) return "the options page has no way back to its stone";
+  back.click();
+  return true;
+};
+
+// A newer slab chosen over saved changes: the pop-up that offers each change to it.
+const chooseNewerSlab = () => {
+  const menu = document.querySelector("details.menu");
+  if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+  const input = document.getElementById("fileInput");
+  const encoded = localStorage.getItem("gate.invented-slab");
+  if (!(input instanceof HTMLInputElement) || !encoded) return "the file input or the invented slab is missing";
+  localStorage.removeItem("gate.invented-slab");
+  const bytes = Uint8Array.from(atob(encoded), (character) => character.charCodeAt(0));
+  const transfer = new DataTransfer();
+  transfer.items.add(new File([bytes], "FortKnight.xlsx"));
+  input.files = transfer.files;
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+  return true;
+};
+
+// The same, with the ticked changes put in: the pop-up that lists what was not taken.
+const takeNewerSlab = async () => {
+  const menu = document.querySelector("details.menu");
+  if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+  const input = document.getElementById("fileInput");
+  const encoded = localStorage.getItem("gate.invented-slab");
+  if (!(input instanceof HTMLInputElement) || !encoded) return "the file input or the invented slab is missing";
+  localStorage.removeItem("gate.invented-slab");
+  const bytes = Uint8Array.from(atob(encoded), (character) => character.charCodeAt(0));
+  const transfer = new DataTransfer();
+  transfer.items.add(new File([bytes], "FortKnight.xlsx"));
+  input.files = transfer.files;
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+  for (let attempt = 0; attempt < 50; attempt += 1) {
+    const confirm = [...document.querySelectorAll("dialog.changes-dialog[open] button")].find((button) => button.textContent === "Put the ticked changes in");
+    if (confirm) {
+      confirm.click();
+      return true;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  return "the pop-up offering the saved changes did not open";
 };
 
 const expectStackedGameChrome = () => {
@@ -300,22 +401,114 @@ export const OPENED_ELEMENT_ROUTES = [
       return true;
     },
   },
+  // The Keep panel's list: the saved slab, the profile's keep, and each other keep the slab makes.
+  ...[["slab and keeps listed", undefined], ["slab and keeps listed, phone", { width: 390, height: 844 }]].map(([label, viewport]) => ({
+    route: "/profile/",
+    seed: { ...PROFILE_WITH_KEEP_SEED, [slabKey(SEEDED_PROFILE.activeWeightsId)]: slabText("FortKnight.xlsx", inventedSlabBytes) },
+    label,
+    shots: true,
+    viewport,
+    waitFor: "#keepRows li:nth-child(3) button",
+    open: () => {
+      const menu = document.querySelector("details.menu");
+      if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+      return true;
+    },
+  })),
+  // The Keep panel with changes saved on the site: the saved slab's two buttons, no longer darkened.
+  ...[["saved changes listed", undefined], ["saved changes listed, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+    route: "/profile/",
+    seed: PROFILE_WITH_SAVED_CHANGES_SEED,
+    label,
+    shots: true,
+    viewport,
+    waitFor: "#keepRows li:nth-child(2) button:not(:disabled)",
+    open: () => {
+      const menu = document.querySelector("details.menu");
+      if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+      return true;
+    },
+  })),
+  // The pages a Champion reads, drawn from the saved slab: each saved change highlighted, with what
+  // the profile's slab says under it, and the removed row listed. Day 1 lists a changed task.
+  ...["/fortknight/", "/fortknight/days/1/"].flatMap((route) => (
+    [["saved changes shown", undefined], ["saved changes shown, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+      route,
+      seed: PROFILE_WITH_SAVED_CHANGES_SEED,
+      label,
+      shots: true,
+      viewport,
+      waitFor: ".saved-change .saved-change-was",
+      // The page makes the saved slab's file before it draws, which a quiet network does not wait for.
+      open: async () => {
+        const menu = document.querySelector("details.menu");
+        if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+        for (let attempt = 0; attempt < 50 && document.querySelector("#fortnight .saved-change-note") === null; attempt += 1) {
+          await new Promise((resolve) => setTimeout(resolve, 100));
+        }
+        if (document.querySelector("#fortnight .saved-change-note") === null) return "the page did not say it is showing saved changes";
+        for (const button of document.querySelectorAll("#fortnight button")) if (button.textContent.startsWith("All ")) button.click();
+        return true;
+      },
+    }))
+  )),
+  // The options pages draw nothing but a sentence until a slab is saved beside a Champion's fort, so
+  // the page sweep sees none of the editor. Three stones: the Overview's three tabs, the widest tab
+  // the household has, with columns it keeps off the screen, and the one tab rows are not added to.
+  ...["/fortknight/options/", "/fortknight/folkknowledge/options/", "/fortknight/fixknit/options/"].flatMap((route) => (
+    [["rows open", undefined], ["rows open, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+      route,
+      seed: PROFILE_WITH_SLAB_SEED,
+      label,
+      shots: true,
+      viewport,
+      waitFor: "#optionsBody details.row-editor-row[open] input",
+      open: openOptionsRows,
+    }))
+  )),
+  ...[["leaving with saved changes", undefined], ["leaving with saved changes, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+    route: "/fortknight/options/",
+    seed: PROFILE_WITH_SAVED_CHANGES_SEED,
+    label,
+    shots: true,
+    viewport,
+    waitFor: "dialog.changes-dialog[open] button",
+    open: openLeavingDialog,
+  })),
+  ...[["saved changes offered to a newer slab", undefined], ["saved changes offered to a newer slab, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+    route: "/fortknight/keep/",
+    seed: { ...PROFILE_WITH_SAVED_CHANGES_SEED, [SLAB_HANDOVER_KEY]: newerSlabBase64 },
+    label,
+    shots: true,
+    viewport,
+    waitFor: "dialog.changes-dialog[open] input[type=checkbox]",
+    open: chooseNewerSlab,
+  })),
+  ...[["changes not taken", undefined], ["changes not taken, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+    route: "/fortknight/keep/",
+    seed: { ...PROFILE_WITH_SAVED_CHANGES_SEED, [SLAB_HANDOVER_KEY]: newerSlabBase64 },
+    label,
+    shots: true,
+    viewport,
+    waitFor: "dialog.changes-dialog[open] .changes-dialog-lines li",
+    open: takeNewerSlab,
+  })),
   {
     route: "/profile/",
     seed: {},
-    label: "game progress restored",
+    label: "profile imported with game progress",
     shots: true,
-    waitFor: "#gameProgressStatus:not(:empty)",
-    open: openGameProgressRestore,
+    waitFor: "#gameProgressRollup .high-scores",
+    open: openProfileImport,
   },
   {
     route: "/profile/",
     seed: {},
-    label: "game progress restored, phone",
+    label: "profile imported with game progress, phone",
     shots: true,
     viewport: { width: 390, height: 844 },
-    waitFor: "#gameProgressStatus:not(:empty)",
-    open: openGameProgressRestore,
+    waitFor: "#gameProgressRollup .high-scores",
+    open: openProfileImport,
   },
   {
     route: "/fortknight/achievements/",
@@ -370,7 +563,7 @@ export const OPENED_ELEMENT_ROUTES = [
     waitFor: "details.nav-stones[open]",
     open: () => {
       const inside = document.querySelectorAll(".nav-stones-panel a");
-      if (inside.length !== 7) return `expected seven stones in the dropdown, found ${inside.length}`;
+      if (inside.length !== 8) return `expected eight stones in the dropdown, found ${inside.length}`;
       const details = document.querySelector("details.nav-stones");
       if (!details) return "details.nav-stones not found";
       details.open = true;
@@ -388,7 +581,7 @@ export const OPENED_ELEMENT_ROUTES = [
     waitFor: "details.nav-stones[open]",
     open: () => {
       const inside = document.querySelectorAll(".nav-stones-panel a");
-      if (inside.length !== 7) return `expected seven stones in the dropdown, found ${inside.length}`;
+      if (inside.length !== 8) return `expected eight stones in the dropdown, found ${inside.length}`;
       const menu = document.querySelector("details.menu");
       const details = document.querySelector("details.nav-stones");
       if (!menu || !details) return "details.menu or details.nav-stones not found";

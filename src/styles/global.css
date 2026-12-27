@@ -136,6 +136,13 @@ td a {
   text-underline-offset: 3px;
 }
 
+/* A link that is the title in a heading, beside text that is not one: the achievement board's
+   game titles and its FortKnight. Underlined for the same reason as the prose links above. */
+.heading-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 /* The studio's button-shaped link. Lived in src/pages/index.astro's scoped <style> until the
    devlog needed one too; a rule copied into a second file is a rule that drifts. Note the two
    faces have their own unrelated .button in src/styles/faces.css — no page loads both, because
@@ -321,6 +328,47 @@ header .nav-profile select {
 .name-dialog-error {
   color: var(--text-bright);
   margin: 0;
+}
+
+/* ---------- the pop-ups about changes to a slab (src/lib/keeps/changes-dialog.js) ---------- */
+/* They wear the frame above and add a list. The face pages carry the same rules in faces.css. */
+.changes-dialog {
+  width: min(40rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+}
+.changes-dialog p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.changes-dialog-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+}
+.changes-dialog-list li {
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border);
+  overflow-wrap: anywhere;
+  display: grid;
+  gap: 0.25rem;
+}
+.changes-dialog-choice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.6rem;
+  align-items: start;
+}
+.changes-dialog .changes-dialog-choice input {
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 0;
+  margin: 0.15rem 0 0;
+}
+.changes-dialog-status:empty {
+  display: none;
 }
 
 /* Keyboard focus must be obvious everywhere. The browser default outline was the only indicator

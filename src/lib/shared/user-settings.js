@@ -3,6 +3,7 @@
 // weights.questionnaire.answers), one of them active, plus device-only extras. Nothing secret lives here.
 import { DAY_KEY_ORDER } from "./fortknight-rules.js";
 import { keepProfileIds } from "../keeps/keep-store.js";
+import { savedSlabProfileIds, slabProfileIds } from "../keeps/slab-store.js";
 import { playerOf } from "./player-code.js";
 import { writePlayerMirror } from "./player-mirror.js";
 import { randomProfileName } from "./profile-names.js";
@@ -109,17 +110,24 @@ function freeProfileId(profiles, wanted) {
   return `${wanted}-${counter}`;
 }
 
+/** `incoming` with the player `current` has, wherever its own says nothing. A file from before players
+ *  had codes, or from a device where a game was never played, must not take one away. */
+export function withPlayerKept(incoming, current) {
+  const [here, there] = [playerOf(current), playerOf(incoming)];
+  const { player: replaced, ...profile } = incoming;
+  const looks = { ...here.looks, ...there.looks };
+  const player = { ...here, ...there, looks };
+  if (Object.keys(looks).length === 0) delete player.looks;
+  return Object.keys(player).length ? { ...profile, player } : profile;
+}
+
 /** Merge the profiles of an imported settings file into a device's: profiles in the file are added or updated,
  *  the device's others are kept, the file's device extras win; the active profile is the file's when it carries
  *  one, else the device's. Pure — returns a new settings object. */
 export function mergeImportedSettings(current, imported) {
   const weightsProfiles = { ...(current.weightsProfiles || {}) };
   for (const [id, profile] of Object.entries(imported.weightsProfiles || {})) {
-    // A file from before players had codes must not take one away.
-    const player = { ...weightsProfiles[id]?.player, ...profile.player };
-    const looks = { ...weightsProfiles[id]?.player?.looks, ...profile.player?.looks };
-    if (Object.keys(looks).length) player.looks = looks;
-    weightsProfiles[id] = Object.keys(player).length ? { ...profile, player } : profile;
+    weightsProfiles[id] = withPlayerKept(profile, weightsProfiles[id]);
   }
   const activeWeightsId = imported.weightsProfiles?.[imported.activeWeightsId] ? imported.activeWeightsId : current.activeWeightsId;
   return { ...imported, weightsProfiles, activeWeightsId };
@@ -232,6 +240,16 @@ export function loadSettingsToChange() {
  *  profile switcher can redraw. Pages that reload after saving have no need of it. */
 export const PROFILES_CHANGED_EVENT = "beinsiculous:profiles-changed";
 
+/** Dispatched on document, cancelable, by the header's profile switcher before it leaves the active
+ *  profile for another. Its detail is `{ go, stay }`: a page with something to ask first cancels the
+ *  event and calls one of the two itself. */
+export const PROFILE_LEAVING_EVENT = "beinsiculous:profile-leaving";
+
+/** Tell the page a profile was saved without a reload. */
+export function announceProfiles() {
+  if (typeof document !== "undefined") document.dispatchEvent(new Event(PROFILES_CHANGED_EVENT));
+}
+
 // ----- profiles (pure operations on a settings object; callers save) -----
 
 /** Saved profile ids in stored order; the active one is `settings.activeWeightsId` (which may not be saved yet). */
@@ -257,13 +275,15 @@ export function newProfileId(settings, typedName) {
   // A keep can be left stored under a name no profile has. A profile created, copied or renamed into
   // that name would show that keep as its own, so the name is not free until the keep is deleted.
   if (keepProfileIds().includes(id)) throw new Error(`A keep is already saved on this device under the name ${id}. Choose another name, or delete that keep on the Profile page.`);
+  if (slabProfileIds().includes(id)) throw new Error(`A slab is already saved on this device under the name ${id}. Choose another name, or delete that slab on the Profile page.`);
+  if (savedSlabProfileIds().includes(id)) throw new Error(`Changes to a slab are already saved on this device under the name ${id}. Choose another name, or delete those changes on the Profile page.`);
   return id;
 }
 
 /** Every id newProfileId would refuse: the saved profiles, the active one even when it is not saved
  *  yet, and any name a keep is stored under. What a generated name must avoid. */
 export function takenProfileIds(settings) {
-  return [...new Set([...profileIds(settings), settings.activeWeightsId, ...keepProfileIds()])];
+  return [...new Set([...profileIds(settings), settings.activeWeightsId, ...keepProfileIds(), ...slabProfileIds(), ...savedSlabProfileIds()])];
 }
 
 /** The codes this device's profiles have, which a suggestion avoids. */
@@ -282,7 +302,9 @@ export function emptyProfile(id) {
   return { id, questionnaire: { answers: {} } };
 }
 
-/** A new profile with nothing in it but its player, active at once. */
+/** A new profile with nothing in it but its player, saved and active at once. Saved, because only a
+ *  saved profile is listed in the dropdown: one left unsaved would be lost the moment the person
+ *  switched away from it. */
 export function createProfile(settings, typedName, player = {}) {
   const profile = emptyProfile(newProfileId(settings, typedName));
   return setActiveWeights(settings, Object.keys(player).length ? { ...profile, player } : profile);

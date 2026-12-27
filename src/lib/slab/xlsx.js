@@ -8,6 +8,7 @@
 // A cell's value is a string, a number or a boolean. A time of day arrives as "HH:MM" and a date as
 // "YYYY-MM-DD", the forms the rest of the site uses: a spreadsheet stores both as a bare number, and
 // only the cell's number format says which it is.
+import { columnOf, rangeAFormulaFills } from "./cell-names.js";
 import { SlabRefusal } from "./refusal.js";
 import { xmlTokens } from "./xml.js";
 import { openZip } from "./zip.js";
@@ -45,7 +46,7 @@ function formatKind(formatCode) {
 }
 
 /** For each cell style index, what its number format shows. */
-function readStyleKinds(stylesXml) {
+export function readStyleKinds(stylesXml) {
   const customFormats = new Map();
   const kinds = [];
   let insideCellFormats = false;
@@ -91,17 +92,6 @@ function readStringItems(xml, itemName) {
   return items;
 }
 
-/** The 1-based column a cell reference names: "A7" is 1, "AB7" is 28. */
-function columnOf(reference) {
-  let column = 0;
-  for (const letter of reference) {
-    const code = letter.charCodeAt(0);
-    if (code < 65 || code > 90) break;
-    column = column * 26 + (code - 64);
-  }
-  return column;
-}
-
 function twoDigits(value) {
   return String(value).padStart(2, "0");
 }
@@ -133,14 +123,31 @@ function numberValue(text, kind, epoch) {
   return kind === "date" ? date : `${date}T${timeText(minutesIntoDay)}`;
 }
 
-/** One sheet's rows that hold anything: `{ number, cells }`, `cells` a Map from 1-based column to value. */
-function readSheetRows(sheetXml, sheetName, sharedStrings, styleKinds, epoch) {
+/** A cell that holds a formula error. It is handed on as the cell's value and not refused here,
+ *  because only the slab's reader knows whether the cell is in a column its fort keeps to the slab. */
+export class FormulaError {
+  constructor(reference, sheetName, shown) {
+    this.reference = reference;
+    this.sheetName = sheetName;
+    this.shown = shown;
+  }
+
+  refusal() {
+    return new SlabRefusal(`Cell ${this.reference} of the \`${this.sheetName}\` tab holds a formula error (${this.shown}); correct the cell and upload again.`);
+  }
+}
+
+/** One sheet's rows that hold anything: `{ number, cells, formulaColumns }`, `cells` a Map from 1-based
+ *  column to value and `formulaColumns` the columns whose cell holds a formula, stored result or none. */
+export function readSheetRows(sheetXml, sheetName, sharedStrings, styleKinds, epoch) {
   const rows = [];
   let row = null;
   let cell = null;
   let capture = null; // "value" inside <v>, "inline" inside an inline string's <t>
   let phoneticDepth = 0;
   let previousRowNumber = 0;
+  const filledRanges = [];
+  let widestColumn = 0;
 
   function finishCell() {
     const { reference, type, style, valueText, inlineText } = cell;
@@ -151,9 +158,8 @@ function readSheetRows(sheetXml, sheetName, sharedStrings, styleKinds, epoch) {
     else if (type === "inlineStr") value = inlineText;
     else if (type === "str" || type === "d") value = valueText;
     else if (type === "b") value = valueText === "" ? null : valueText === "1";
-    else if (type === "e") {
-      throw new SlabRefusal(`Cell ${reference} of the \`${sheetName}\` tab holds a formula error (${valueText}); correct the cell and upload again.`);
-    } else if (valueText !== "") value = numberValue(valueText, styleKinds[style] ?? "number", epoch);
+    else if (type === "e") value = new FormulaError(reference, sheetName, valueText);
+    else if (valueText !== "") value = numberValue(valueText, styleKinds[style] ?? "number", epoch);
     if (value !== null && value !== "") row.cells.set(cell.column, value);
   }
 
@@ -162,11 +168,12 @@ function readSheetRows(sheetXml, sheetName, sharedStrings, styleKinds, epoch) {
       if (token.name === "row") {
         const number = Number(token.attributes.r) || previousRowNumber + 1;
         previousRowNumber = number;
-        row = { number, cells: new Map(), nextColumn: 1 };
+        row = { number, cells: new Map(), formulaColumns: new Set(), nextColumn: 1 };
         if (token.selfClosing) row = null;
       } else if (token.name === "c" && row) {
         const column = token.attributes.r ? columnOf(token.attributes.r) : row.nextColumn;
         row.nextColumn = column + 1;
+        widestColumn = Math.max(widestColumn, column);
         cell = {
           column,
           reference: token.attributes.r ?? `in row ${row.number}`,
@@ -176,7 +183,14 @@ function readSheetRows(sheetXml, sheetName, sharedStrings, styleKinds, epoch) {
           inlineText: "",
         };
         if (token.selfClosing) cell = null;
-      } else if (cell && token.name === "v" && !token.selfClosing) capture = "value";
+      } else if (cell && token.name === "f") {
+        row.formulaColumns.add(cell.column);
+        // One formula can fill a whole range, and only the cell it is written in carries it: the rest
+        // of the range holds stored results that look like values someone typed.
+        const range = rangeAFormulaFills(token.attributes);
+        if (range) filledRanges.push(range);
+      }
+      else if (cell && token.name === "v" && !token.selfClosing) capture = "value";
       else if (cell && token.name === "rPh" && !token.selfClosing) phoneticDepth += 1;
       else if (cell && token.name === "t" && !token.selfClosing && phoneticDepth === 0) capture = "inline";
     } else if (token.type === "close") {
@@ -186,11 +200,18 @@ function readSheetRows(sheetXml, sheetName, sharedStrings, styleKinds, epoch) {
         finishCell();
         cell = null;
       } else if (token.name === "row" && row) {
-        if (row.cells.size > 0) rows.push({ number: row.number, cells: row.cells });
+        if (row.cells.size > 0) rows.push({ number: row.number, cells: row.cells, formulaColumns: row.formulaColumns });
         row = null;
       }
     } else if (cell && capture === "value") cell.valueText += token.text;
     else if (cell && capture === "inline") cell.inlineText += token.text;
+  }
+  for (const range of filledRanges) {
+    for (const filled of rows) {
+      if (filled.number < range.firstRow || filled.number > range.lastRow) continue;
+      // No further than the sheet's cells go: a range may name every column a sheet can have.
+      for (let column = range.firstColumn; column <= Math.min(range.lastColumn, widestColumn); column += 1) filled.formulaColumns.add(column);
+    }
   }
   return rows;
 }
@@ -207,14 +228,18 @@ function partPath(target) {
   return segments.join("/");
 }
 
-/** Read a workbook from the bytes of an .xlsx file. Resolves `{ sheets: [{ name, rows }] }` in the
- *  workbook's tab order; throws a SlabRefusal when the file is not a readable workbook or a cell holds
- *  a formula error. */
-export async function readWorkbook(bytes) {
+/** Open a workbook held in the bytes of an .xlsx file, without reading any sheet. Resolves
+ *  `{ archive, readText, sheets, workbookPath, sharedStrings, styleKinds, epoch }`: `sheets` lists
+ *  `{ name, path }` in the workbook's tab order, `path` the sheet's part of the archive or null when
+ *  the file has none for it, and `readText(path)` resolves a part's text. Throws a SlabRefusal when
+ *  the file is not a readable workbook. */
+export async function openWorkbook(bytes) {
   const archive = openZip(bytes);
-  const decoder = new TextDecoder();
+  // ignoreBOM keeps a byte order mark in the text, so a part written back starts as it started.
+  const decoder = new TextDecoder("utf-8", { ignoreBOM: true });
   const readText = async (name) => decoder.decode(await archive.read(name));
-  if (!archive.has("xl/workbook.xml") || !archive.has("xl/_rels/workbook.xml.rels")) {
+  const workbookPath = "xl/workbook.xml";
+  if (!archive.has(workbookPath) || !archive.has("xl/_rels/workbook.xml.rels")) {
     throw new SlabRefusal(NOT_A_SPREADSHEET);
   }
 
@@ -230,24 +255,40 @@ export async function readWorkbook(bytes) {
     if (Object.hasOwn(partOfType, type) && target) partOfType[type] = partPath(target);
   }
 
-  const sheetEntries = [];
+  const sheets = [];
   let epoch = EPOCH_1900;
-  for (const token of xmlTokens(await readText("xl/workbook.xml"))) {
+  for (const token of xmlTokens(await readText(workbookPath))) {
     if (token.type !== "open") continue;
     if (token.name === "workbookPr" && ["1", "true"].includes(token.attributes.date1904)) epoch = EPOCH_1904;
-    if (token.name === "sheet") sheetEntries.push({ name: token.attributes.name ?? "", target: targets.get(token.attributes.id) });
+    if (token.name === "sheet") {
+      const target = targets.get(token.attributes.id);
+      const path = target ? partPath(target) : null;
+      sheets.push({ name: token.attributes.name ?? "", path: path !== null && archive.has(path) ? path : null });
+    }
   }
 
   const sharedStrings = archive.has(partOfType.sharedStrings)
     ? readStringItems(await readText(partOfType.sharedStrings), "si")
     : [];
   const styleKinds = archive.has(partOfType.styles) ? readStyleKinds(await readText(partOfType.styles)) : [];
+  return { archive, readText, sheets, workbookPath, sharedStrings, styleKinds, epoch };
+}
 
+/** Read a workbook from the bytes of an .xlsx file. Resolves `{ sheets: [{ name, rows }] }` in the
+ *  workbook's tab order; throws a SlabRefusal when the file is not a readable workbook. A cell that
+ *  holds a formula error has a FormulaError for its value. A sheet whose name `isLeftUnread` accepts is
+ *  listed with no rows, and its part of the file is never opened. */
+export async function readWorkbook(bytes, { isLeftUnread = () => false } = {}) {
+  const workbook = await openWorkbook(bytes);
   const sheets = [];
-  for (const entry of sheetEntries) {
-    if (!entry.target || !archive.has(partPath(entry.target))) throw new SlabRefusal(NOT_A_SPREADSHEET);
-    const sheetXml = await readText(partPath(entry.target));
-    sheets.push({ name: entry.name, rows: readSheetRows(sheetXml, entry.name, sharedStrings, styleKinds, epoch) });
+  for (const entry of workbook.sheets) {
+    if (isLeftUnread(entry.name)) {
+      sheets.push({ name: entry.name, rows: [] });
+      continue;
+    }
+    if (entry.path === null) throw new SlabRefusal(NOT_A_SPREADSHEET);
+    const sheetXml = await workbook.readText(entry.path);
+    sheets.push({ name: entry.name, rows: readSheetRows(sheetXml, entry.name, workbook.sharedStrings, workbook.styleKinds, workbook.epoch) });
   }
   return { sheets };
 }

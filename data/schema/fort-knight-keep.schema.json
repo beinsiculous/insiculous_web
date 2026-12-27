@@ -6,13 +6,14 @@
   "properties": {
     "meta": {
       "type": "object",
-      "required": ["format", "version", "type", "person"],
+      "required": ["format", "version", "type", "person", "fort"],
       "additionalProperties": false,
       "properties": {
         "format": { "const": "fort-knight-keep" },
-        "version": { "type": "integer", "const": 7 },
+        "version": { "type": "integer", "const": 8 },
         "type": { "enum": ["Champion", "Knight"] },
-        "person": { "type": ["string", "null"] }
+        "person": { "type": ["string", "null"] },
+        "fort": { "type": "string", "pattern": "\\S" }
       }
     },
     "stones": {

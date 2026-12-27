@@ -56,7 +56,7 @@ visitor sees.
 This repository is **public** and holds nobody's schedule. The archived `FortKnight.xlsx` and the
 owner's own import document live outside it, in `source/` (gitignored). A person's schedule reaches
 this site one way only: as a slab or a keep file the visitor chooses in their own browser. It is
-read there, a keep made from it is kept in `localStorage`, and nothing is uploaded. Never through
+read there, the slab and a keep made from it are kept in `localStorage`, and nothing is uploaded. Never through
 `data/`.
 
 ## Commands (stdlib Python 3 and Node 24 — `npm ci` is the only install)
@@ -95,8 +95,8 @@ migration and editor-window gates → `wrangler deploy` → a request to the liv
 ## Invariants (validate.py enforces most of these)
 - Exactly 14 day keys in canonical order in `data/`: `sun-a, mon-b, tue-a, wed-b, thu-a, fri-b, sat-a, sun-b, mon-a, tue-b, wed-a, thu-b, fri-a, sat-b`. This is the `data/` vocabulary only. The face does not use these keys: a slab numbers its days 1 to 14 in a `Day Key` column, and the face shows Day 1 to Day 14.
 - The neutral five-block day: `too-early, early, midday, late, too-late`; only early/midday/late carry a focus and activities. Questionnaire profiles carry their own 2–5 blocks (`weights.*.json` → `blocks`; rule in `docs/questionnaire.md`; a one-focus-block day's block is keyed `flexible` and shown without a header).
-- The site has one face (`docs/app.md`): FortKnight (`/fortknight/`), plus the shared `/profile/` (the studio's skin and chrome, not a face's) and a landing at `/`. The face's menu is `faceNav()` in `src/lib/faces.js`: **Slabs to keep** (`/fortknight/keep/`), a **Stones** dropdown of the seven stones that have a page, and **Achievements**. The Overview has no entry, and neither has the Fort Knight stone it draws: the brand at the left of the bar is its link. Every entry has a page, and `scripts/postbuild-check.mjs` check 7 fails the build if one does not.
-- Eight stones. Seven have a page each through `src/pages/fortknight/[stone].astro`: `fixknit`, `forkknife`, `freshkeep`, `folkknowledge`, `foekiss`, `funknee`, `fretknot` (a stone's key without its hyphen, `stonePath()`). The eighth, Fort Knight, is the agenda itself and is drawn on the Overview (`OVERVIEW_STONE` in `src/lib/faces.js`): its page moved there on 2026-12-25, `stonePath()` sends every link to it to the Overview, and `/fortknight/fortknight/` is a redirect stub. `src/lib/keeps/stone-sections.js` draws a stone's tabs for both. A stone's page draws each tab as it stands today (`src/lib/keeps/stone-today.js`): today's rows of a tab kept by day, the season's row of a tab kept by season, the row of the `Work` block the clock is in, each with a button for the rest, a wheel where the tab is kept by a stretch of time, and links between tabs kept by the same seasons. `Friends&Family` shows the row of the person the keep is for, with a button for all the fort's knights by the keep each receives. Any other tab with no time in it is a table of all its rows, and a tab whose name the fort marked with an exclamation point (`Meals!`, `OFF_SCREEN_MARK`; the code says *starred*, from when the mark was an asterisk) shows nothing but a sentence saying so. Fix Knitt was respelled Fix Knit on 2026-12-24, and `/fortknight/fixknitt/` is a redirect stub.
+- The site has one face (`docs/app.md`): FortKnight (`/fortknight/`), plus the shared `/profile/` (the studio's skin and chrome, not a face's) and a landing at `/`. The face's menu is `faceNav()` in `src/lib/faces.js`: **Slabs to keep** (`/fortknight/keep/`), a **Stones** dropdown of the eight stones, and **Achievements**. **Fort Knight** leads the dropdown and opens the Overview, which draws that stone; the brand at the left of the bar is the Overview's other link. Every entry has a page, and `scripts/postbuild-check.mjs` check 7 fails the build if one does not, or if a stone has no options page.
+- Eight stones. Seven have a page each through `src/pages/fortknight/[stone].astro`: `fixknit`, `forkknife`, `freshkeep`, `folkknowledge`, `foekiss`, `funknee`, `fretknot` (a stone's key without its hyphen, `stonePath()`). The eighth, Fort Knight, is the agenda itself and is drawn on the Overview (`OVERVIEW_STONE` in `src/lib/faces.js`): its page moved there on 2026-12-25, `stonePath()` sends every link to it to the Overview, and `/fortknight/fortknight/` is a redirect stub. `src/lib/keeps/stone-sections.js` draws a stone's tabs for both. A stone's page draws each tab as it stands today (`src/lib/keeps/stone-today.js`): today's rows of a tab kept by day, the season's row of a tab kept by season, the row of the `Work` block the clock is in, each with a button for the rest, a wheel where the tab is kept by a stretch of time, and links between tabs kept by the same seasons. `Friends&Family` shows the row of the person the keep is for, with a button for all the fort's knights by the keep each receives. Any other tab with no time in it is a table of all its rows (wherever only one column is drawn, a list under that column's header, not a table), and a tab whose name the fort marked with an exclamation point (`Meals!`, `OFF_SCREEN_MARK`; the code says *starred*, from when the mark was an asterisk) shows nothing but a sentence saying so. Fix Knitt was respelled Fix Knit on 2026-12-24, and `/fortknight/fixknitt/` is a redirect stub.
 - The face writes only into the visitor's own browser. `/fortknight/keep/` (titled Slabs to keep) takes a slab or a keep file through one input, lists the keeps a slab names, and saves one onto the active profile or downloads it. The Overview keeps its prose while no keep is saved and draws the fortnight in its place once one is: two weeks of day tiles round the card of today, which names the season and the `Work` block the clock is in with links to their stone pages, the Fort Knight stone's tabs as they stand today (today's tasks under their subjects and its events, each with a button for all fourteen days, and `Shopping` whole), and the wheel of the year's seasons. `/fortknight/days/1/` to `/fortknight/days/14/` draw the same with that day in the card; `src/lib/keeps/fortnight-view.js` draws both, from what `fortnight-plan.js` works out. A day's date comes from the fort's seasons (`src/lib/keeps/fortnight-calendar.js`): a season starts where its `Season Start On The Sunday...` cell says in words and restarts the fortnight on day 1. Words the reader does not know are never guessed at, and a keep with no seasons tab (a Knight's made before 2026-12-25) has none, so in both cases the days are Day 1 to Day 14 with no dates and the page says why. A page with nothing to show says which of the cases it is: no keep saved, a keep that does not carry this stone, or an empty tab. A profile is created from the buttons on `/` and `/fortknight/`.
 - `/fortknight/{build,questionnaire,assistant,ask}/` hard-404 by ruling. Removals get no redirect stub, which is scoped to moves: `myfort`, `settings`, `allocations`, `fortnight`, `fortknight` and `fixknitt` keep theirs, because their targets are alive.
 - Ten categories: `meals, cleaning, work, spirituality-development, friends-family, health, operations, events, shopping, tasks` (+ `flexible` pseudo-focus). The set is closed. On a slab each category is one tab, and the ten tabs are cut into eight stones because the Fort Knight stone takes `Shopping`, `Events` and `Tasks` (`STONES` in `src/lib/slab/contract.js`; `data/schema/stone.schema.json` enumerates both). Subjects are a fort's own, and `data/categories.json` is the shipped default. The category is `work`, not `working`.
@@ -126,7 +126,29 @@ file list, the classifier and the two prompts lived in `src/lib/shared/workspace
 which carries a status banner saying the same thing. **`/profile/` has no workspace downloads and no
 page promises any** — it holds the profile actions, the stored keep and the achievements board.
 Named profiles per device still live at `settings.weightsProfiles` with one `activeWeightsId`,
-switched from the nav dropdown; that part is live and is `src/lib/shared/user-settings.js`.
+switched from the nav dropdown, whose last option, **New profile…**, asks for a name and creates one
+(`createProfile` saves it, so the dropdown lists it); that part is live and is
+`src/lib/shared/user-settings.js`. **A profile is whole and holds everything** (M, 2026-12-26):
+**Download profile** on `/profile/` saves one file with the profile and the achievements and high
+scores this browser recorded (`src/lib/profile-download.js`, `meta.format: "beinsiculous-profile"`),
+with or without its slab and its keep (two checkboxes; a part left out is absent from the file, which
+is not the `null` of a profile that has none), and **Import profile** reads that file back
+(`src/lib/profile-import.js`): the profile becomes what the file says and is made active, a part
+the file lacks or the checkboxes turn away leaves this device's as it is, the site's achievements are
+added to, and the games' saves go through `restoreGameProgress`. Game progress is imported and
+exported no other way: the page has no button for it alone. A game progress backup exported on its
+own before that (`format: "beinsiculous.game-progress"`) is still restored by **Import profile**,
+which changes no profile for it. The only files that come out of or go
+into a profile on their own are a slab (`.xlsx`) and a home file (a keep or a fort, `.json`).
+
+**A slab is saved on the profile** (M, 2026-12-26). A slab that reads on `/fortknight/keep/` is stored
+as the file it was under `beinsiculous.fort-knight-slab.<profileId>` (`src/lib/keeps/slab-store.js`),
+replacing the one before it; `profile-keeps.js` moves it on rename and deletes it with the profile. With
+no profile saved, choosing a slab or a keep first opens the profile namer. The Keep panel of `/profile/`
+lists the slab (Delete, Download), the profile's keep (Remove from profile, Download) and each other
+keep the slab makes (Set as profile’s keep, or fort for a Champion's, Download), made again from the stored bytes by
+`src/lib/keeps/keeps-of-slab.js`, which the Slabs to keep page uses too. The Achievements panel holds
+the board and each game's progress and high scores together.
 
 ## The site (Astro 7, Node 24)
 Static build, deployed to Cloudflare as a static-assets Worker. No UI framework; the face pages are
@@ -182,8 +204,9 @@ chain's playgrounds, never merge, and are local-only as of 2026-08-29 — delete
 off it by tracked `hooks/pre-push`, installed by the working set's `scripts/setup.sh`.
 
 The face's routes: the Overview (`/fortknight/`), Slabs to keep (`/fortknight/keep/`), the
-fourteen day pages (`/fortknight/days/1/` to `/fortknight/days/14/`), the seven stone pages and
-`/fortknight/achievements/`; beside them `/profile/` and the studio pages. Fork Knife's
+fourteen day pages (`/fortknight/days/1/` to `/fortknight/days/14/`), the seven stone pages, the
+eight options pages and `/fortknight/achievements/`; beside them `/profile/` and the studio pages. The landing page shows the
+six games under its “The games” heading as a row of capsule-art tiles, each a link to its play page. Fork Knife's
 `/forkknife/*` routes are removed.
 
 **The slab** is the fort's one spreadsheet: ten tabs, one per category. Only the columns the site
@@ -200,6 +223,67 @@ dependency and either returns the ten tabs as plain rows or refuses with one pla
 the tab and the cell. It refuses and never repairs, so a keep cannot disagree with the spreadsheet
 the fort is looking at. `*.xlsx` is gitignored here, and the tests build theirs in memory.
 
+**A stone says where its rows are** (version 8, 2026-12-26). Beside each tab's rows it lists, one
+entry for each row, `rowNumbers` (the row of the slab, or null for a row that is in none), `formulas`
+(the headers of the row's formula cells) and `fixed` (true when the row holds a formula in any column
+and cannot be removed on the site). A Knight's keep also carries `handedOut`, its own rows as they
+were when it was made: what differs from them is what the knight changed, on the site or in the file.
+`make-keep.js` cuts the rows and the lists in one pass, and `read-keep.js` checks each entry and never
+throws. A Champion edits the slab on the options pages (below); nothing edits a keep yet. The plan is
+the working set's `coordination/slab-editing/plan.md`.
+
+**A slab is changed in its own text** (2026-12-26). `src/lib/slab/patch-slab.js`
+(`patchSlab(bytes, edits)`) sets a cell, empties a row or adds one, on a tab named as the contract
+names it and under a header the site reads. The file stays the fort's own: `sheet-spans.js` finds
+the rows and cells of a sheet in its own text and only those are replaced, and `write-zip.js` puts
+every other entry of the archive back byte for byte, as `zip.js` lists them. Rows are never
+renumbered: a removed row is emptied under the headers the site reads and its line stays, and an
+added row goes under the last row that holds anything. A formula is never written over and a row
+that holds one is not removed, and a file with a formula anywhere is told to calculate again when it
+is next opened. A cell that is written loses the link it carried. A cell keeps its kind (`cell-kinds.js`): a number cell takes a number, a date, a
+time and a checkbox their own, text stays text, and a cell with no kind takes what its column
+usually holds. `patchSlab` refuses in one sentence and does not judge the result as a slab:
+`readSlab` still does. The site's reader forgives what a spreadsheet program does not, so
+`tests/test_patched_slab.py` opens a patched file the strict way; a change to the patcher is also
+tried by hand on a real slab, outside every repository, in Google Sheets and LibreOffice.
+
+**A Champion edits the slab on an options page** (2026-12-27). Each stone has one:
+`/fortknight/options/` for the Fort Knight stone and `/fortknight/<stone>/options/` for the other
+seven (`stoneOptionsPath()`, `src/components/StoneOptions.astro`), reached by an **Options** button
+that a stone's page and the Overview show only once their script has read a Champion's fort. The page
+draws every row of the stone's tabs as a disclosure of labelled inputs, the off-screen tabs and
+columns included (`editable-tab.js` works out the model, `row-editor.js` draws it): an input's kind
+comes from the shape of the value, a cell that takes one of a few values is a dropdown (a day key, a
+weekday, a `Keep`; the cell's own value is always among them), a `Category` or a `Responsibility`
+is a box with a list to pick from that still takes anything typed, since either may name several
+people joined by `&`, a
+cell the reader refuses when blank is marked with an asterisk and Save highlights each one left
+empty and saves nothing (`choices`, `suggestions` and `needed` in `editable-tab.js` say the reader's rules again,
+and a test holds every choice to reading and every needed cell to being refused when blank), a
+formula cell is shown and not offered, a row can be marked for
+removal or added, and `Operations` takes neither. **Save** patches the working slab with
+`patchSlab` and reads the result with `readSlab`; a refusal changes nothing, leaves what was typed
+and is said beside the tab. What is saved is the **saved slab**, stored as a file under
+`beinsiculous.fort-knight-saved-slab.<profileId>` only while its rows differ from the profile's
+slab's (`saved-slab.js`). **A Champion's pages draw the saved slab while there is one** (M,
+2026-12-27): the Overview, the day pages and the stone pages make the keep again from it
+(`saved-view.js`) and mark each change (`saved-marks.js`, under symbols, never in a file): a changed
+or added row is tinted and tagged in words, what the profile's slab says goes under each changed
+cell, and a removed row is listed under its tab as the profile's slab still has it. The stored fort,
+a downloaded profile and the keeps a slab makes are still the profile's slab's. A change is the
+difference between the two files' rows, paired by slab row number (`changes.js`); nothing keeps a
+list of edits. Leaving an options page with changes saved opens a pop-up (make the saved slab the
+profile's, leave it saved, or stay), and the Keep panel of `/profile/` carries the same two actions
+as buttons, darkened while the two slabs match. Making the saved slab the profile's makes the stored
+fort or keep again when it is the same person's. A newer slab chosen on `/fortknight/keep/`, or a
+profile imported over this one, while changes are saved first offers each change to the new slab
+(`take-changes.js`, `changes-dialog.js`): a change whose row is not as it was is rejected with its
+reason, and what is not taken is listed with a button that copies it. **Every write that touches more
+than one key goes through `writeTogether`** in `profile-keeps.js`: it checks the profile is still
+there and that what it read is still what is stored, removes before it adds so a full store has room,
+and puts everything back if a write is refused. Rename and delete move and forget the saved slab with
+the profile, and no new profile takes a name one is stored under.
+
 **The stones** are what `chisel.js` cuts from those tabs: eight JSON documents
 (`meta.format: "stone"`), each holding the rows of its tabs keyed by header, uninterpreted, and
 `headers`, each tab's headers in the slab's order, which is what a page draws a table's columns from
@@ -208,15 +292,30 @@ Knit stone also carries `fortnight.startWeekday`, the weekday of day 1, and
 `fortnight.operationsAreDefault`, true when the `Operations` tab was empty and the fourteen days are
 the default ones starting on a Sunday.
 
+**A Champion has a fort and a knight has a keep** (M, 2026-12-26). A fort is what a slab builds: the
+keep files and the Champion's own fort file. The Champion's file is still a keep in the code and the
+format (`meta.format: "fort-knight-keep"`, `type: "Champion"`); only its name in words is a fort, and
+`wordForKeep()` in `src/lib/keeps/keep-words.js` is where a page gets the word.
+
 **The keep** is made from the stones for one person by `src/lib/keeps/make-keep.js`:
-`{ meta: { format: "fort-knight-keep", version, type, person }, stones }`. Who receives which type
+`{ meta: { format: "fort-knight-keep", version, type, person, fort }, stones }`. `fort` is the fort's
+name, which is its slab's file name without `.xlsx` (`src/lib/slab/fort-name.js`) and is passed to
+`readSlab`, `keepsOfSlab` and `makeKeep`, since it is not inside the file. Who receives which type
 is the `Keep` column of the slab's `Friends&Family` tab. Two types are made today. A **Champion's**
-keep is every stone whole. A **Knight's** keep holds their own `Friends&Family` row, the `Events`
-and `Tasks` rows whose `Category` cell names them, `Operations`, `Work` and `Shopping` whole, and of every other tab the columns the site reads
+keep is every stone whole. A **Knight's** keep holds the `Friends&Family` row of each of their people, the `Events`
+and `Tasks` rows whose `Category` cell names one of them (a knight's people are the knight and the
+royals and guests their `Responsibility` cell names, by code or by the fort's name for all of them;
+`src/lib/keeps/knights-rows.js` is the one rule), `Operations`, `Work` and `Shopping` whole, and of every other tab the columns the site reads
 (`required` and `readWhenPresent`; the seasons' are what give a knight's days their dates). A fort
 adds to that with `@` (`SHARED_MARK`): a column whose header ends in it travels in every keep with
 every row of its tab, and a tab whose name ends in it travels whole. The mark is never part of the
-name, and a stone lists what was marked under `shared` and `sharedTabs`;
+name, and a stone lists what was marked under `shared` and `sharedTabs`. A tab or a column whose
+name starts with `000` (`SLAB_ONLY_PREFIX`) is the fort's own: `read-slab.js` does not read it, so it
+is in no stone, no keep and on no page, and a slab may carry any number of such tabs beside its ten.
+A fort may say the same three rules in words: a rules row, the row directly under a tab's headers,
+holds `Slab only`, `Off screen`, `Every keep` or `Off screen and every keep` under a column
+(`RULES_ROW_WORDS`), and counts as the marks do. A row with one of those in it and anything else
+beside it is refused;
 a stone none of whose tabs a knight receives does not travel at all. `read-keep.js` is the one
 check a loaded or stored keep gets before a page draws it, and it is looser than the schema on
 purpose: it ignores a field, stone or tab it does not know, and it refuses a `meta.version`
@@ -238,7 +337,7 @@ date evaluator over a keep.
 
 **A slab, a stone or a keep is somebody's real schedule, so none is ever committed here.**
 `scripts/fk_core/no_schedules.py` enforces that: it refuses any JSON whose `meta.format` is
-`"keep"`, `"myfort"`, `"stone"` or `"fort-knight-keep"`, or which carries `meta`, `calendar`,
+`"keep"`, `"myfort"`, `"stone"`, `"fort-knight-keep"` or `"beinsiculous-profile"`, or which carries `meta`, `calendar`,
 `days` and `tasks` together, and it reports files it cannot read instead of skipping them.
 `validate.py` runs it, and `npm run verify` runs `validate.py`. **It exempts no file.** The gates
 that need a keep (`scripts/lib/a11y-scenarios.mjs`) make one at run time from the invented slab,
@@ -247,9 +346,10 @@ second pass of the accessibility gate only.
 
 **The offline gate** (`scripts/offline-check.mjs`, `npm run offline`, in `npm run verify` and the
 deploy workflow) is "never an Insiculous database" as a check. With the network cut it uploads the
-invented slab, saves the Champion's keep, downloads a Knight's keep, loads that file back and opens
-the pages that draw the saved keep, and it fails on any request made while a page holds a
-household's file.
+invented slab, saves the Champion's fort, downloads a Knight's keep, loads that file back and opens
+the pages that draw the saved keep, then changes a cell on an options page, saves it, makes the saved
+slab the profile's, downloads that slab and reads it back, and it fails on any request made while a
+page holds a household's file.
 
 ## Achievements
 
@@ -273,20 +373,19 @@ same reason a keep has a key of its own, `src/lib/keeps/keep-store.js`). Initial
 saved keep was made before the site's last change to the format: `read-keep.js` reads only today's
 version, by M's ruling that an update bumps old keeps out, and `readActiveKeep()` unlocks it.
 
-The every-achievement board is the Achievements panel of `/profile/` (`#achievements`). It was
+The board of all three types is the Achievements panel of `/profile/` (`#achievements`). It was
 its own studio page with a nav entry, `/achievements/`, until 2026-11-13; that route is now a
 redirect stub, because the board moved rather than went. Every game’s full list comes from its
 bundle’s `achievements.json`, the engine’s own registry
 exported by the game’s native binary (`--achievements-manifest`, written by the engine repo’s
 `scripts/build_wasm.sh`) and read
-at build time; a playable game without a manifest fails the build. The profile board lists all three
-types locked **and** unlocked with descriptions, unlocked sorting above locked within each group and
-each game group displaying its full manifest (hidden entries masked until unlocked); it runs the
-page’s length, with no scroll box. A game’s play page (`/games/<slug>/`) carries that one game’s
+at build time; a playable game without a manifest fails the build. The profile board lists only what
+was unlocked, of all three types (M, 2026-12-25): each row carries its description (`includeDescriptions`), a group with nothing unlocked is not drawn, and a
+locked achievement is seen only on its game’s play page. A game’s title in a heading there is a link to its play page, in the board and in the per-game progress under it, and the word FortKnight a link to the Overview (`linkHeadings`). It runs the page’s length, with no scroll box, and one button under it deletes every achievement, the games’ and the site’s. A game’s play page (`/games/<slug>/`) carries that one game’s
 full list beside the embed, together with default controls, win conditions and best-per-mode scores;
 it redraws achievements and scores immediately from the engine’s `insiculous-save` event (polling is
-only the fallback for older bundles). `/profile/` also has a compact per-game progress rollup and a
-versioned game achievement/high-score export/import panel. Scores use the engine’s
+only the fallback for older bundles). `/profile/` also has a compact per-game progress rollup; the games’
+achievements and high scores are exported and imported with the profile’s file only. Scores use the engine’s
 `beinsiculous.games.<slug>.scores` documents, merged across current and former keys with the native
 dedupe/order/ten-entry cap (`src/lib/games-scores.js`). `/games/` stays unlocked-only,
 using the manifests’ names instead of prettified ids;
@@ -393,6 +492,8 @@ Hook behavior is covered by `tests/test_hooks.py`.
 | the meal plan / Fork Knife (menu, prep + cooking tasks) | `docs/meal-plan.md`, `data/schema/meal-plan.schema.json`, `scripts/fk_core/meal_plan.py` |
 | what Fort Knight is: the words, the slab's ten tabs, the rulings, the open questions | `insiculous/docs/fort-knight.md` in the working set |
 | the slab reader: the contract, the spreadsheet reading, the refusals | `src/lib/slab/contract.js`, `src/lib/slab/read-slab.js`, `src/lib/slab/xlsx.js`, `tests/slab.test.mjs`, `tests/slab_fixture.mjs` |
+| changing a slab: the patcher, where a sheet's rows are, the kinds of cell, the archive writer | `src/lib/slab/patch-slab.js`, `src/lib/slab/sheet-spans.js`, `src/lib/slab/cell-kinds.js`, `src/lib/slab/write-zip.js`, `tests/patch-slab.test.mjs`, `tests/test_patched_slab.py` |
+| editing a slab on the site: the options page, the row editor, the saved slab, changes and the two pop-ups, writing several keys together | `src/components/StoneOptions.astro`, `src/lib/keeps/editable-tab.js`, `row-editor.js`, `saved-slab.js`, `changes.js`, `take-changes.js`, `changes-dialog.js`, `profile-keeps.js` (`writeTogether`), `tests/slab-editing.test.mjs` |
 | the stones: the chisel and the stone schema | `src/lib/slab/chisel.js`, `data/schema/stone.schema.json`, `tests/stones.test.mjs`, `tests/test_stones.py` |
 | the keeps: making, reading, storing, drawing, and the two formats' spec | `src/lib/keeps/`, `data/schema/fort-knight-keep.schema.json`, `docs/keep-format.md`, `tests/keeps.test.mjs`, `tests/test_fort_knight_keep.py` |
 | the offline gate: no request while a page holds a household's file | `scripts/offline-check.mjs` |

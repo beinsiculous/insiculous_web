@@ -25,6 +25,9 @@ import AccessibilityControls from '../components/AccessibilityControls.astro';
  * The wordmark and the footer stay: they are the page's navigation and
  * contentinfo landmarks, which the announce gate requires of every page.
  *
+ * `underTheNotch` lets the page reach under a phone's notch and home bar; the page then keeps
+ * clear of them itself, with the safe-area insets.
+ *
  * `headingId` and `headingTabindex` are for an application whose own script
  * finds the page's heading and sends focus to it, as MIDI Evil's does when the
  * editor is left; the `head` slot takes a page's own meta elements.
@@ -34,6 +37,7 @@ interface Props {
   description?: string;
   noindex?: boolean;
   windowed?: boolean;
+  underTheNotch?: boolean;
   headingId?: string;
   headingTabindex?: string;
 }
@@ -43,17 +47,19 @@ const {
   description = 'Be Insiculous — an Artificial Intelligence Development Studio: a Rust game engine and the games that run on it, and planning software driven by your own AI assistant.',
   noindex = false,
   windowed = false,
+  underTheNotch = false,
   headingId,
   headingTabindex,
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
+const viewport = `width=device-width, initial-scale=1${underTheNotch ? ', viewport-fit=cover' : ''}`;
 ---
 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content={viewport} />
     <link rel="icon" type="image/jpeg" href="/beinsiculous.jpg" />
     <link rel="apple-touch-icon" href="/beinsiculous.jpg" />
     <meta name="description" content={description} />

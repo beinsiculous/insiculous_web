@@ -15,7 +15,7 @@
 // A tab is drawn as it stands today (src/lib/keeps/stone-today.js): today's rows, the season's row,
 // the block of the day's row, each with a button for the rest.
 import FaceLayout from "../../layouts/FaceLayout.astro";
-import { facePath, stonePath, stonesWithAPage } from "../../lib/faces.js";
+import { facePath, stoneOptionsPath, stonePath, stonesWithAPage } from "../../lib/faces.js";
 import { SLAB_TABS } from "../../lib/slab/contract.js";
 
 export function getStaticPaths() {
@@ -26,6 +26,7 @@ const { stone } = Astro.props;
 const categories = stone.tabs.map((tab) => SLAB_TABS.find((contract) => contract.tab === tab).category);
 const categoryList = categories.length === 1 ? categories[0] : `${categories.slice(0, -1).join(", ")} and ${categories.at(-1)}`;
 const keepPage = facePath("fortknight", "keep/");
+const optionsPage = facePath("fortknight", stoneOptionsPath(stone.key));
 ---
 <FaceLayout title={stone.name} face="fortknight">
   <section class="panel" id="stonePanel" data-stone={stone.key}>
@@ -35,6 +36,10 @@ const keepPage = facePath("fortknight", "keep/");
     <div class="button-row" id="stonePrompt">
       <a class="button" href={keepPage}>Upload a slab or load a keep</a>
     </div>
+    {/* Shown by the script on a Champion's profile, the one that changes a slab. */}
+    <div class="button-row" id="stoneOptions" hidden>
+      <a class="button" href={optionsPage}>Options<span class="visually-hidden"> for {stone.name}</span></a>
+    </div>
     <noscript><p class="muted">This page needs JavaScript to read your keep.</p></noscript>
   </section>
   <div id="stoneBody"></div>
@@ -43,7 +48,9 @@ const keepPage = facePath("fortknight", "keep/");
 <script>
   import { planFortnight } from "../../lib/keeps/fortnight-plan.js";
   import { describeKeep } from "../../lib/keeps/keep-view.js";
+  import { element } from "../../lib/keeps/keep-view.js";
   import { readActiveKeep } from "../../lib/keeps/profile-keeps.js";
+  import { keepWithSavedChanges, savedChangesSentence } from "../../lib/keeps/saved-view.js";
   import { drawStoneSections } from "../../lib/keeps/stone-sections.js";
   import { STONES } from "../../lib/slab/contract.js";
 
@@ -53,18 +60,24 @@ const keepPage = facePath("fortknight", "keep/");
   const body = document.getElementById("stoneBody");
   const stone = STONES.find((entry) => entry.key === panel.dataset.stone);
 
-  function draw(keep) {
+  function draw(keep, savedCount) {
     prompt.hidden = true;
+    document.getElementById("stoneOptions").hidden = keep.meta.type !== "Champion";
     const cut = keep.stones.find((entry) => entry.meta.stone === stone.key);
     if (!cut) {
       status.textContent = `This is ${describeKeep(keep)}, which does not carry the ${stone.name} stone.`;
       return;
     }
     status.textContent = `From ${describeKeep(keep)}.`;
+    if (savedCount > 0) body.appendChild(element("p", "saved-change saved-change-note", savedChangesSentence(savedCount)));
     body.append(...drawStoneSections(keep, planFortnight(keep), cut, stone.tabs, { level: 2, idOfTab: (tab) => `tab-${stone.tabs.indexOf(tab)}` }));
   }
 
   const stored = readActiveKeep();
   if (stored.status === "cleared" || stored.status === "kept") status.textContent = stored.reason;
-  else if (stored.status === "keep") draw(stored.keep);
+  else if (stored.status === "keep") {
+    // While changes are saved on the site, the page draws the saved slab, with each change marked.
+    const saved = await keepWithSavedChanges(stored.profileId, stored.keep);
+    draw(saved?.keep ?? stored.keep, saved?.count ?? 0);
+  }
 </script>

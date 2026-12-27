@@ -6,6 +6,7 @@ import StatusBadge from '../../components/StatusBadge.astro';
 import GameEmbed from '../../components/GameEmbed.astro';
 import { publishedPosts } from '../../lib/devlog-posts.js';
 import { readGameCatalogs } from '../../lib/games-catalog-files.js';
+import { readGameWardrobes } from '../../lib/wardrobe-files.js';
 
 export async function getStaticPaths() {
   const games = await getCollection('games');
@@ -20,6 +21,8 @@ const { Content } = await render(game);
 
 // Only a playable game has a manifest (readGameCatalogs skips the rest), so only it has a board.
 const [catalog] = readGameCatalogs([game]);
+// A bundle with a wardrobe plays as the site's profiles; one without keeps a list of its own.
+const wearsProfile = readGameWardrobes([game]).length > 0;
 
 const now = new Date();
 const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
@@ -30,7 +33,8 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
 <BaseLayout title={`${game.data.title} — Be Insiculous`} description={game.data.blurb} wideMain={true}>
   <header class="game-header">
     <h1>{game.data.title}</h1>
-    <StatusBadge status={game.data.status} />
+    {/* Every game here is playable, so that tag said nothing; a game that is not yet still gets its tag. */}
+    {game.data.status !== 'playable' && <StatusBadge status={game.data.status} />}
   </header>
   <p class="blurb">{game.data.blurb}</p>
 
@@ -48,6 +52,9 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
     />
 
     <aside class="game-information" aria-label={`${game.data.title} information`}>
+      <div class="button-row games-link">
+        <a class="button" href="/games/">browse the games →</a>
+      </div>
       <section>
         <h2>Default controls</h2>
         <p class="muted">Keys you remap in the game take precedence over these defaults.</p>
@@ -57,7 +64,17 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
           <li>Using touch and one controller? Press a button on the controller so the browser can detect it. In <strong>Settings → Controls</strong>, set <strong>Player</strong> to P2, then <strong>Gamepad</strong> to Pad 1.</li>
         </ul>
       </section>
-      {game.data.wasm && (
+      {wearsProfile && (
+        <section>
+          <h2>Your player</h2>
+          <p>Your first match asks for a code, a color, a look and gear. Everything is filled in already, so choose <strong>Play</strong> to start as you are. After that the game goes straight to the match.</p>
+          <p>Choose <strong>Profile</strong> at the title or in the pause menu to change any of it, or do it on <a href="/profile/player/">Your player</a> without opening the game. Both change the same profile.</p>
+          <p>A second player at the same screen picks another profile saved in this browser, or makes one.</p>
+          <p>On a phone, scroll below the game to reach the same controls as buttons.</p>
+          <p class="muted">Anyone playing with you sees your code. Everyone using this browser shares scores and achievements. If you see <strong>Session only</strong>, changes last until you leave the page.</p>
+        </section>
+      )}
+      {game.data.wasm && !wearsProfile && (
         <section>
           <h2>Players</h2>
           <p>Jump straight in as a guest. To save a look, open <strong>Players</strong> at the title.</p>

@@ -251,6 +251,51 @@ main > * { min-width: 0; }
 .name-dialog-error:empty { display: none; }
 .name-dialog-error { color: var(--ink); margin: 0; }
 
+/* ---------- the row editor and the pop-ups about changes ---------- */
+/* Built in script (src/lib/keeps/row-editor.js, changes-dialog.js), so the rules live here. The
+   pop-ups' frame is .name-dialog above; global.css carries the same .changes-dialog rules for the
+   Profile page. */
+.options-form, .options-body { display: grid; gap: 1.25rem; min-width: 0; }
+.row-editor-rows { margin: 0 0 1rem; padding: 0; list-style: none; }
+.row-editor-rows > li { border-top: 1px solid var(--line); }
+.row-editor-row > summary { padding: 0.6rem 0.25rem; overflow-wrap: anywhere; }
+.row-editor-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0.75rem 1rem; padding: 0.25rem 0.25rem 1rem; }
+.row-editor-field { display: grid; gap: 0.25rem; align-content: start; min-width: 0; }
+.row-editor-label { font-size: 0.9rem; font-weight: 700; overflow-wrap: anywhere; }
+.row-editor-field input:not([type=checkbox]), .row-editor-field textarea, .row-editor-field select { width: 100%; min-width: 0; padding: 0.35rem 0.5rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: var(--panel-soft); color: var(--ink); }
+.row-editor-field input[type=checkbox] { justify-self: start; width: 1.25rem; height: 1.25rem; }
+.row-editor-formula { overflow-wrap: anywhere; }
+.row-editor-remove, .row-editor-fixed { grid-column: 1 / -1; margin: 0; }
+.row-editor-fields > button { grid-column: 1 / -1; justify-self: start; }
+.row-editor-refusal { margin: 0 0 0.5rem; font-weight: 700; overflow-wrap: anywhere; }
+.row-editor-field .row-editor-refusal { margin: 0; }
+.row-editor-field input[aria-invalid=true], .row-editor-field textarea[aria-invalid=true], .row-editor-field select[aria-invalid=true] { border-width: 2px; border-color: var(--accent); }
+/* A cell that was refused: a bar down its side as well as the border, so it is found at a glance. */
+.row-editor-field:has([aria-invalid=true]) { padding-left: 0.5rem; border-left: 4px solid var(--accent); }
+.row-editor-needed { color: var(--accent); }
+/* A change saved on the site and not yet in the profile's slab (src/lib/keeps/saved-marks.js): a bar
+   and a tint, and always words as well, since colour alone says nothing to many. */
+.saved-change { background: color-mix(in srgb, var(--accent) 14%, transparent); box-shadow: inset 4px 0 0 var(--accent); }
+li.saved-change, p.saved-change, div.saved-change { padding: 0.35rem 0.5rem 0.35rem 0.75rem; border-radius: 4px; }
+li.saved-change { list-style-position: inside; }
+/* Clear of the bar: the first cell of a row laid out across, and every cell of one that is stacked. */
+tr.saved-change > td:first-child, .stone-table-stacked tr.saved-change > td { padding-left: 0.75rem; }
+@media (width < 48rem) { .stone-table tr.saved-change > td { padding-left: 0.75rem; } }
+.stone-cell-marked { min-width: 0; overflow-wrap: anywhere; }
+.saved-change-tag { font-size: 0.85rem; font-weight: 700; }
+p.saved-change-tag { margin: 0 0 0.5rem; }
+.saved-change-was { display: block; font-size: 0.9rem; }
+.saved-change-note { margin: 0 0 1rem; }
+.saved-removals { margin-top: 1rem; }
+.options-needed { margin: 0 0 1rem; }
+.changes-dialog { width: min(40rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; }
+.changes-dialog p { margin: 0; overflow-wrap: anywhere; }
+.changes-dialog-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.6rem; }
+.changes-dialog-list li { padding-top: 0.6rem; border-top: 1px solid var(--line); overflow-wrap: anywhere; display: grid; gap: 0.25rem; }
+.changes-dialog-choice { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: start; }
+.changes-dialog .changes-dialog-choice input { width: 1.25rem; height: 1.25rem; padding: 0; margin: 0.15rem 0 0; }
+.changes-dialog-status:empty { display: none; }
+
 /* ---------- mobile (phones) ---------- */
 /* Everything below only narrows geometry; the wide layout above is untouched. Tables that were
    built as rows of columns become stacked cards with their column captions drawn by ::before.
@@ -279,6 +324,10 @@ main > * { min-width: 0; }
 .stone-table th, .stone-table td { padding: 0.45rem 0.6rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .stone-table th { font-size: 0.9rem; letter-spacing: 0.03em; }
 .stone-note { margin: 0 0 1.25rem; }
+/* One column on its own: its header once, then its values as a list. */
+.stone-column-header { margin: 0 0 0.35rem; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.03em; }
+.stone-column-list { margin: 0 0 1.25rem; padding-left: 1.25rem; }
+.stone-column-list li { padding: 0.2rem 0; overflow-wrap: anywhere; }
 /* Stacked: each row is a block of header and value pairs. The header row stays in the accessibility
    tree, clipped like .visually-hidden, so a screen reader still announces columns. The printed label is
    given empty alternative text where the browser supports it, so it is not read a second time.

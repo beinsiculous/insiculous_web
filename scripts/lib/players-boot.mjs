@@ -21,6 +21,35 @@ async function press(page, key) {
   await advance(page);
 }
 
+/** A game that wears the site's profiles has their name and code to edit, and no list of its own. */
+async function checkCodeInput(page, dialog) {
+  assert.equal(await dialog.getByRole('button', { name: /^New player/ }).count(), 0);
+  await dialog.getByRole('button', { name: /^Code / }).click();
+  const field = dialog.getByRole('textbox');
+  await checkFocus(page, field);
+  await field.fill('zap');
+  await advance(page);
+  await press(page, 'Enter');
+  await dialog.getByRole('button', { name: /^Code\s+ZAP$/ }).waitFor({ state: 'attached' });
+}
+
+/** The first match opens the creator, and Play saves what it holds onto the site's profile. */
+async function verifyCreatorSaves(page, dialog, slug) {
+  const play = dialog.getByRole('button', { name: 'Play', exact: true });
+  await page.locator('#game-canvas').focus();
+  await chooseOnTitle(page, /^(single|one|1)\b/i);
+  const deadline = Date.now() + 10_000;
+  while (await play.count() === 0 && Date.now() < deadline) await press(page, 'Enter');
+  await play.click();
+  await dialog.waitFor({ state: 'detached' });
+  const saved = await page.evaluate(() => {
+    const settings = JSON.parse(localStorage.getItem('fortknight.user-settings'));
+    return settings.weightsProfiles[settings.activeWeightsId]?.player;
+  });
+  assert.match(saved?.code ?? '', /^.{1,3}$/u, 'the creator saves a code');
+  assert.ok(saved.color && saved.looks?.[slug]?.base, `the creator saves a color and a look: ${JSON.stringify(saved)}`);
+}
+
 async function checkPlayerInput(page, dialog, seat) {
   const second = dialog.getByRole('button', { name: 'Seat P2' });
   await page.keyboard.down('Enter');
@@ -101,15 +130,23 @@ async function checkFocus(page, element) {
   assert.deepEqual(layout, { focused: true, visible: true, readable: true, fits: true });
 }
 
-async function openPlayers(page) {
+/** Move the title to the row `label` matches and return its text. */
+async function chooseOnTitle(page, label) {
   // Startup suppresses the first presses until enough simulation time has elapsed, and a game
   // with a party mode has one more row above Players.
   const choice = page.locator('#arcade-menu-choice');
   const deadline = Date.now() + 5000;
-  const isPlayers = async () => /^players\b/i.test((await choice.textContent()).trim());
-  while (!await isPlayers() && Date.now() < deadline) await press(page, 'ArrowDown');
-  assert.ok(await isPlayers(), `the title offers Players (stopped on "${await choice.textContent()}")`);
+  const row = async () => (await choice.textContent()).trim();
+  while (!label.test(await row()) && Date.now() < deadline) await press(page, 'ArrowDown');
+  assert.match(await row(), label, 'the title offers the row');
+  return row();
+}
+
+/** Open Players, or Profile in a game that wears the site's profiles. Resolves to whether it does. */
+async function openPlayers(page) {
+  const row = await chooseOnTitle(page, /^(players|profile)\b/i);
   await press(page, 'Enter');
+  return /^profile/i.test(row);
 }
 
 async function turnWithFocus(page, gear, initial) {
@@ -126,13 +163,15 @@ async function turnWithFocus(page, gear, initial) {
 export async function verifyPlayerRotation(page, landscape) {
   await page.waitForFunction(() => document.getElementById('arcade-menu-choice')?.textContent.trim());
   await page.locator('#game-canvas').focus();
-  await openPlayers(page);
+  const wearsProfile = await openPlayers(page);
   const dialog = page.getByRole('dialog');
-  await dialog.getByRole('button', { name: /^New player/ }).tap();
-  await dialog.getByRole('textbox').fill('Mallow');
-  await advance(page);
-  await press(page, 'Enter');
-  await dialog.getByRole('button', { name: 'P1 Mallow (1)' }).waitFor();
+  if (!wearsProfile) {
+    await dialog.getByRole('button', { name: /^New player/ }).tap();
+    await dialog.getByRole('textbox').fill('Mallow');
+    await advance(page);
+    await press(page, 'Enter');
+    await dialog.getByRole('button', { name: 'P1 Mallow (1)' }).waitFor();
+  }
   const gear = dialog.getByRole('button', { name: /^Gear / });
   await gear.tap();
   await advance(page);
@@ -192,7 +231,7 @@ export async function verifyPlayers(page, slug) {
     window.dispatchEvent(new CustomEvent('insiculous-save', { detail: key }));
     return award;
   }, achievementKey);
-  await openPlayers(page);
+  const wearsProfile = await openPlayers(page);
   const seat = dialog.getByRole('button', { name: 'Seat P1' });
   await checkFocus(page, seat);
   await press(page, 'Shift+Tab');
@@ -204,7 +243,8 @@ export async function verifyPlayers(page, slug) {
     const style = getComputedStyle(element);
     return style.display !== 'grid' && parseFloat(style.marginBlockStart) > 0;
   }), true, 'Messages need space away from the controls');
-  await checkPlayerInput(page, dialog, seat);
+  if (wearsProfile) await checkCodeInput(page, dialog);
+  else await checkPlayerInput(page, dialog, seat);
   assert.equal(await page.locator('dialog[open]').count(), 0);
   const gear = dialog.getByRole('button', { name: /^Gear / });
   await pressPartlyVisibleGear(page, gear);
@@ -216,4 +256,5 @@ export async function verifyPlayers(page, slug) {
   await page.locator('dialog[open] .name-dialog-cancel').click();
   assert.equal(await page.evaluate(key => localStorage.getItem(key), achievementKey), achievement);
   assert.equal(await page.evaluate(key => localStorage.getItem(key), 'beinsiculous.games.' + slug + '.players'), null);
+  if (wearsProfile) await verifyCreatorSaves(page, dialog, slug);
 }

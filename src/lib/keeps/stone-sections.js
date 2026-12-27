@@ -1,7 +1,7 @@
 // The tabs of a stone, each a panel under its own heading: the tab as it stands today
 // (stone-today.js), or the sentence saying why there is nothing to show. A stone's page draws its
 // tabs with this, and the Overview draws the Fort Knight stone's with it.
-import { element } from "./keep-view.js";
+import { element, renderSavedRemovals } from "./keep-view.js";
 import { drawStoneTab } from "./stone-today.js";
 
 /** Why a tab has no rows, in the keep's own terms. */
@@ -39,6 +39,8 @@ export function drawStoneSections(keep, plan, cut, tabs, { level, idOfTab, undat
     }
     if (rows.length === 0) section.appendChild(element("p", "stone-note", emptyTabNote(keep, tab)));
     else section.appendChild(drawStoneTab(plan, tab, { headingId: heading.id, level, undatedIsSaid }));
+    const removals = renderSavedRemovals(plan.savedRemovals(tab), { headers: plan.headers[tab], starred: plan.starred[tab] });
+    if (removals !== null) section.appendChild(removals);
   }
   return sections;
 }

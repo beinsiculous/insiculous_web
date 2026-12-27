@@ -7,6 +7,10 @@
 //    length of the current element's text under it, so the editor does not jump as focus moves,
 //    and every stop's name, role and state, the text's first sentence, stay in sight: at the
 //    sweep's window and again at a phone's width, where the current element reserves four lines.
+// 5. With a finger, at five phone sizes: MIDI Evil's page has 44-pixel buttons that nothing covers,
+//    one row over the editor and one under it, and the rest of the window is the editor's. With
+//    Full description open the editor keeps its bars and some of what is under them. The same clear
+//    of a notch and a home bar, and at twice the text the header's links never meet.
 //
 // Focus-ring contrast against custom backgrounds cannot be verified mechanically here and stays
 // a human visual check.
@@ -50,9 +54,16 @@ if (only && filteredRoutes.length === 0) {
 
 const MIDI_EVIL_ROUTE = "/midi-evil/play/";
 // The smallest phones the buttons under its canvas stay in view on, upright and on its side.
-const MIDI_EVIL_SMALL_PHONES = [[320, 568], [640, 360]];
+const MIDI_EVIL_SMALL_PHONES = [[320, 568], [640, 360], [390, 664], [664, 390], [568, 320]];
 // The narrowest phone the site is held to, where MIDI Evil's current element reserves four lines.
 const MIDI_EVIL_PHONE = { width: 320, height: 568 };
+// A phone's notch and home bar, upright and on its side, and a tablet's home bar.
+const NO_INSETS = { top: 0, right: 0, bottom: 0, left: 0 };
+const MIDI_EVIL_NOTCHES = [
+  [390, 844, { top: 47, right: 0, bottom: 34, left: 0 }],
+  [844, 390, { top: 0, right: 47, bottom: 21, left: 47 }],
+  [820, 1180, { top: 24, right: 0, bottom: 20, left: 0 }],
+];
 
 // What the bundle's shell.json says of the editor's page, carried on the page's wrapper: every id
 // of the application's this check needs. Its sentinels hand focus to the canvas inside the same
@@ -211,6 +222,83 @@ async function midiEvilFoldFindings(page) {
   });
 }
 
+// What a finger finds: every button and link round the editor inside the part of the window the
+// insets leave, met by a press at its middle, and off the editor and each other. On a phone each is
+// also 44 pixels each way, the editor is as wide as that part and has all its height but the two
+// rows round it, and the lines that repeat what is under the finger are out of sight, though still
+// the description; opened whole, they leave the editor its bars and some of what is under them.
+async function midiEvilFingerFindings(page, canvasId, { insets = NO_INSETS, phone = true, whole = false } = {}) {
+  const described = await describedMidiEvil(page);
+  return page.evaluate(
+    ([canvasId, currentId, insets, phone, whole]) => {
+      const findings = [];
+      const least = 44;
+      const inside = { left: insets.left, top: insets.top, right: innerWidth - insets.right, bottom: innerHeight - insets.bottom };
+      const meet = (one, other) => Math.min(one.right, other.right) - Math.max(one.left, other.left) > 0.5
+        && Math.min(one.bottom, other.bottom) - Math.max(one.top, other.top) > 0.5;
+      const boxOf = (element) => element.getBoundingClientRect();
+      const canvas = boxOf(document.getElementById(canvasId));
+      const nameOf = (element) => element.getAttribute("aria-label") ?? element.innerText.trim();
+      const pressed = [...document.querySelectorAll(".midi-evil-shell button, .app-bar summary, .app-bar a, .app-footer a")];
+      for (const [index, element] of pressed.entries()) {
+        const box = boxOf(element);
+        const name = nameOf(element);
+        const met = document.elementFromPoint((box.left + box.right) / 2, (box.top + box.bottom) / 2);
+        if (!element.contains(met)) findings.push(`a press on '${name}' meets ${met?.tagName ?? "nothing"}`);
+        if (meet(box, canvas)) findings.push(`'${name}' is over the editor`);
+        for (const other of pressed.slice(index + 1)) {
+          if (meet(box, boxOf(other))) findings.push(`'${name}' meets '${nameOf(other)}'`);
+        }
+        if (phone && (box.width < least - 0.5 || box.height < least - 0.5)) {
+          findings.push(`'${name}' is ${Math.round(box.width)} by ${Math.round(box.height)}, less than a finger's 44`);
+        }
+        if (box.left < inside.left - 0.5 || box.right > inside.right + 0.5 || box.top < inside.top - 0.5 || box.bottom > inside.bottom + 0.5) {
+          findings.push(`'${name}' is not wholly in the window`);
+        }
+      }
+      if (!phone) return findings;
+      const [wide, high] = [inside.right - inside.left, inside.bottom - inside.top];
+      if (Math.abs(canvas.width - wide) > 1) findings.push(`the editor is ${canvas.width} wide in ${wide}`);
+      const current = document.getElementById(currentId);
+      if (whole) {
+        const kept = innerWidth > innerHeight ? 140 : 220;
+        if (canvas.height < kept) findings.push(`Full description leaves the editor ${Math.round(canvas.height)} pixels, under ${kept}`);
+        if (boxOf(current).height < 40) findings.push("Full description is under two lines high");
+        return findings;
+      }
+      if (high - canvas.height > 2 * least + 5) findings.push(`the page takes ${Math.round(high - canvas.height)} of the height from the editor`);
+      if (boxOf(current.closest("section")).height > 1) findings.push("the current element is in sight");
+      if (!document.getElementById(canvasId).getAttribute("aria-describedby")?.split(" ").includes(currentId)) {
+        findings.push("the current element does not describe the editor");
+      }
+      return findings;
+    },
+    [canvasId, described.current, insets, phone, whole],
+  );
+}
+
+// Where the header's links meet each other, its heading, or the window's edge, at a large text size.
+function midiEvilHeaderFindings(page) {
+  return page.evaluate(() => {
+    const parts = [...document.querySelectorAll(".app-bar .wordmark, .app-bar summary, .app-bar .app-title, .app-footer a")];
+    const findings = [];
+    for (const [index, element] of parts.entries()) {
+      const box = element.getBoundingClientRect();
+      if (box.right > innerWidth + 0.5 || element.scrollWidth > element.clientWidth + 1 && element.clientWidth > 0) {
+        findings.push(`'${element.innerText.trim()}' runs out of its room`);
+      }
+      for (const other of parts.slice(index + 1)) {
+        const its = other.getBoundingClientRect();
+        if (Math.min(box.right, its.right) - Math.max(box.left, its.left) > 0.5
+          && Math.min(box.bottom, its.bottom) - Math.max(box.top, its.top) > 0.5) {
+          findings.push(`'${element.innerText.trim()}' meets '${other.innerText.trim()}'`);
+        }
+      }
+    }
+    return findings;
+  });
+}
+
 // From Leave the editor back through every stop of MIDI Evil by Shift+Tab: it leaves to the notes'
 // button, its canvas keeps one height, and every stop's name, role and state are in sight.
 async function midiEvilBackwardFindings(page, canvasId) {
@@ -274,6 +362,8 @@ async function midiEvilWholeDescriptionFindings(page, canvasId, described) {
   return findings;
 }
 
+const SEGMENTED_INPUT_SELECTOR = 'input[type="date"], input[type="time"], input[type="datetime-local"]';
+
 async function walkPageByTab(page, expectedCount, isModal, editorCanvasId, editorLeave) {
   if (!isModal) {
     await page.evaluate(() => {
@@ -285,7 +375,13 @@ async function walkPageByTab(page, expectedCount, isModal, editorCanvasId, edito
 
   const visited = [];
   const seenIndices = new Set();
-  const maxSteps = expectedCount + 6;
+  // A date or a time input is one element with a Tab stop for each of its parts (the day, the month,
+  // the year), so Tab stays on it for several presses before it moves on.
+  const stopsInsideInputs = await page.evaluate(
+    (selector) => document.querySelectorAll(selector).length * 6,
+    SEGMENTED_INPUT_SELECTOR,
+  );
+  const maxSteps = expectedCount + 6 + stopsInsideInputs;
 
   for (let step = 0; step < maxSteps; step += 1) {
     if (editorCanvasId && visited.at(-1)?.id === editorCanvasId) {
@@ -296,7 +392,7 @@ async function walkPageByTab(page, expectedCount, isModal, editorCanvasId, edito
     } else {
       await page.keyboard.press("Tab");
     }
-    const activeInfo = await page.evaluate(() => {
+    const activeInfo = await page.evaluate((segmentedSelector) => {
       const activeElement = document.activeElement;
       if (!activeElement || activeElement === document.body || activeElement === document.documentElement) {
         return null;
@@ -311,8 +407,9 @@ async function walkPageByTab(page, expectedCount, isModal, editorCanvasId, edito
           .replace(/\s+/g, " ")
           .slice(0, 48),
         focusVisible: activeElement.matches(":focus-visible"),
+        hasPartsOfItsOwn: activeElement.matches(segmentedSelector),
       };
-    });
+    }, SEGMENTED_INPUT_SELECTOR);
 
     if (!activeInfo) {
       if (isModal) {
@@ -322,6 +419,8 @@ async function walkPageByTab(page, expectedCount, isModal, editorCanvasId, edito
     }
 
     if (activeInfo.index !== -1 && seenIndices.has(activeInfo.index)) {
+      // Still inside the same date or time input: the next press moves on.
+      if (activeInfo.hasPartsOfItsOwn && activeInfo.index === visited.at(-1)?.index) continue;
       break;
     }
     if (activeInfo.index !== -1) {
@@ -403,6 +502,47 @@ try {
       analyzedPages += 1;
     } finally {
       await phoneContext.close();
+    }
+
+    const fingerContext = await browser.newContext({ viewport: MIDI_EVIL_PHONE, hasTouch: true, isMobile: true });
+    try {
+      const fingerPage = await fingerContext.newPage();
+      await fingerPage.goto(`http://localhost:${port}${MIDI_EVIL_ROUTE}`, { waitUntil: "networkidle" });
+      const canvasId = await startedMidiEvilCanvas(fingerPage);
+      for (const [width, height] of MIDI_EVIL_SMALL_PHONES) {
+        await fingerPage.setViewportSize({ width, height });
+        await fingerPage.waitForTimeout(500);
+        for (const whole of [false, true]) {
+          if (whole) await fingerPage.getByRole("button", { name: "Full description" }).tap();
+          for (const finding of await midiEvilFingerFindings(fingerPage, canvasId, { whole })) {
+            failures.push(`${MIDI_EVIL_ROUTE} (a finger, ${width} by ${height}${whole ? ", Full description open" : ""}): ${finding}`);
+          }
+        }
+        await fingerPage.getByRole("button", { name: "Full description" }).tap();
+      }
+      const session = await fingerContext.newCDPSession(fingerPage);
+      for (const [width, height, insets] of MIDI_EVIL_NOTCHES) {
+        await session.send("Emulation.setSafeAreaInsetsOverride", { insets });
+        await fingerPage.setViewportSize({ width, height });
+        await fingerPage.waitForTimeout(500);
+        for (const finding of await midiEvilFingerFindings(fingerPage, canvasId, { insets, phone: Math.min(width, height) < 600 })) {
+          failures.push(`${MIDI_EVIL_ROUTE} (a notch, ${width} by ${height}): ${finding}`);
+        }
+      }
+      await session.send("Emulation.setSafeAreaInsetsOverride", { insets: NO_INSETS });
+      for (const [width, height] of MIDI_EVIL_SMALL_PHONES) {
+        await fingerPage.setViewportSize({ width, height });
+        for (const text of ["125%", "150%", "200%"]) {
+          await fingerPage.evaluate((size) => { document.documentElement.style.fontSize = size; }, text);
+          await fingerPage.waitForTimeout(150);
+          for (const finding of await midiEvilHeaderFindings(fingerPage)) {
+            failures.push(`${MIDI_EVIL_ROUTE} (${width} by ${height}, text at ${text}): ${finding}`);
+          }
+        }
+      }
+      analyzedPages += 1;
+    } finally {
+      await fingerContext.close();
     }
   }
 

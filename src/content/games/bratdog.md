@@ -10,7 +10,7 @@ winConditions:
   - 'Eat to grow and score. In versus play the last dog standing wins. A simultaneous crash is a draw.'
   - 'Party takes two to eight dogs. The last one running wins, and if the last ones fall together it is a draw.'
 status: 'playable'
-wasm: '/games/bratdog/v17/game.js'
+wasm: '/games/bratdog/v18/game.js'
 editor: '/playground/snake/v10/game.js'
 controller:
   maxPlayers: 8
@@ -20,10 +20,13 @@ controller:
     - action: 'action-1'
       label: 'Start'
 screenshots:
-  - src: '/images/bratdog-play.png'
-    alt: 'Frank rounds a corner in a spiked collar. Beans turns the other way in a picnic bow.'
-  - src: '/images/bratdog-players.png'
-    alt: 'Frank previews a turn with smoke spots and a spiked collar.'
+  - src: '/images/bratdog-play-2026-12.png'
+    alt: 'P2 doubles back on a long tail while P1 trots across a kitchen with two pretzels on the floor.'
+  - src: '/images/bratdog-players-2026-12.png'
+    alt: 'The guest in seat P2 looks up in the Turn pose, with smoke spots and a spiked collar.'
+editorScreenshot:
+  src: '/images/bratdog-play.png'
+  alt: 'Frank rounds a corner in a spiked collar. Beans turns the other way in a picnic bow.'
 capsule: '/images/capsules/ai_bratdog_capsule_256x256.png'
 namePlate: '/images/capsules/ai_bratdog_name_256x64.png'
 order: 4
@@ -32,7 +35,8 @@ order: 4
 Frank is a bratwurst dachshund on the hunt for pretzels, cheese bites
 and bacon bones. Each snack adds ten points and one more piece of dog.
 Pick grill stripes or a dappled coat and fasten a bow or spiked collar
-at the neck. Your pattern runs all the way to the tip of your tail.
+at the neck. Your pattern runs all the way to the tip of your tail, and
+every snack goes down as a lump you can watch travel.
 
 Two dogs share one kitchen in **Versus**. Dodge the counter, your own
 tail and the other dog. A head-on crash takes you both out.

@@ -8,7 +8,7 @@ import { isPlayerColor, parseLook, parsePlayerCode, playerOf } from "./shared/pl
 import { unusedProfileName } from "./shared/profile-names.js";
 import { withProfilesLock } from "./shared/profiles-lock.js";
 import {
-  PROFILES_CHANGED_EVENT, emptyProfile, loadSettings, loadSettingsToChange, saveSettings, takenProfileIds,
+  announceProfiles, emptyProfile, loadSettings, loadSettingsToChange, saveSettings, takenProfileIds,
 } from "./shared/user-settings.js";
 
 /** The given fields, checked. Throws on one that is not what it says. */
@@ -58,10 +58,6 @@ function writeChanges(profileId, changes) {
   saveSettings(settings);
   requireStored(id, changes);
   return id;
-}
-
-function announceProfiles() {
-  if (typeof document !== "undefined") document.dispatchEvent(new Event(PROFILES_CHANGED_EVENT));
 }
 
 /** Save `code`, `color` and `look` (for `gameSlug`), whichever are given, onto `profileId`. A null

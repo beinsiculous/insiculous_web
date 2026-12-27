@@ -1,0 +1,13 @@
+---
+// A stone's options page, one for each stone that has a page of its own
+// (src/components/StoneOptions.astro). The Overview's stone has its own at ../options.astro.
+import StoneOptions from "../../../components/StoneOptions.astro";
+import { stonePath, stonesWithAPage } from "../../../lib/faces.js";
+
+export function getStaticPaths() {
+  return stonesWithAPage().map((stone) => ({ params: { stone: stonePath(stone.key).slice(0, -1) }, props: { stone } }));
+}
+
+const { stone } = Astro.props;
+---
+<StoneOptions stone={stone} />

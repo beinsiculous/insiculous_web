@@ -3,16 +3,19 @@
 // network cut, and the page makes no request of any kind while it does.
 //
 // The built site is loaded once, then the browser context goes offline and every request it attempts
-// is recorded. The whole loop runs inside that: upload an invented slab, save the Champion's keep,
+// is recorded. The whole loop runs inside that: upload an invented slab, save the Champion's fort,
 // download a Knight's keep, load that downloaded file back, and open the pages that draw the saved
-// keep. A page is fetched online, as any page is, and may fetch nothing but its own files; once it
-// holds the household's file, it may request nothing at all.
+// keep. Then a Champion changes a cell of the slab on an options page, saves it, makes the saved slab
+// the profile's and downloads it, and the downloaded file is read back as a slab. A page is fetched
+// online, as any page is, and may fetch nothing but its own files; once it holds the household's
+// file, it may request nothing at all.
 //
 // The slab is built in memory by tests/slab_fixture.mjs. No spreadsheet is committed here.
 import { chromium } from "playwright";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { serveDist } from "./lib/serve-dist.mjs";
+import { readSlab } from "../src/lib/slab/read-slab.js";
 import { buildSlabFile, inventedTabs } from "../tests/slab_fixture.mjs";
 
 const DIST = resolve(import.meta.dirname, "..", "dist");
@@ -69,19 +72,22 @@ await page.goto(`${origin}/fortknight/keep/`, { waitUntil: "networkidle" });
 let downloadedKeepText = "";
 await offline(async () => {
   await page.setInputFiles("#fileInput", { name: "FortKnight.xlsx", mimeType: SPREADSHEET_TYPE, buffer: Buffer.from(buildSlabFile(inventedTabs())) });
+  // No profile is saved yet, so the page asks for the name of one before it reads the file.
+  await page.fill("#nameDialogInput", "Vale Fort");
+  await page.getByRole("button", { name: "Create profile" }).click();
   await page.waitForFunction(() => document.getElementById("fileStatus").textContent.startsWith("Read the slab."), null, { timeout: 15000 });
-  check((await status.textContent()) === "Read the slab. 3 keeps can be made from it.", `unexpected status after the slab: ${await status.textContent()}`);
+  check((await status.textContent()) === "Read the slab. 3 keeps can be made from it. It is saved on profile vale-fort.", `unexpected status after the slab: ${await status.textContent()}`);
   check((await page.locator("#keepsList li").count()) === 5, "the list should name five people: three keeps made and two not made yet");
 
-  await page.getByRole("button", { name: "Save Rowan Vale’s keep to this profile" }).click();
+  await page.getByRole("button", { name: "Save Rowan Vale’s fort to this profile" }).click();
   await page.waitForFunction(() => document.getElementById("fileStatus").textContent.startsWith("Saved "), null, { timeout: 5000 });
-  check(/holds Rowan Vale’s keep/.test(await page.locator("#savedStatus").textContent()), "the saved line should name the Champion's keep");
+  check(/holds Rowan Vale’s fort/.test(await page.locator("#savedStatus").textContent()), "the saved line should name the Champion's fort");
 
   const [download] = await Promise.all([
     page.waitForEvent("download"),
     page.getByRole("button", { name: "Download Juniper Vale’s keep" }).click(),
   ]);
-  check(download.suggestedFilename() === "fort-knight-keep-knight-juniper-vale.json", `unexpected download name: ${download.suggestedFilename()}`);
+  check(download.suggestedFilename() === "Juniper Vale_FortKnight.json", `unexpected download name: ${download.suggestedFilename()}`);
   downloadedKeepText = readFileSync(await download.path(), "utf8");
   check(JSON.parse(downloadedKeepText).meta.person === "Juniper Vale", "the downloaded file should be Juniper Vale's keep");
 
@@ -102,6 +108,8 @@ for (const [route, expectation] of [
   ["/fortknight/days/3/", async () => (await page.locator("#fortnight table").count()) === 1 && (await page.locator(".fortnight-cell").count()) === 14],
   ["/fortknight/fixknit/", async () => (await page.locator('#stoneBody [id^="tab-"]').count()) === 1],
   ["/fortknight/funknee/", async () => /does not carry the Fun Knee stone/.test(await page.locator("#stoneStatus").textContent())],
+  // The profile page makes the saved slab's keeps again to list them: the slab, the changes saved to it, the profile's keep and the two others.
+  ["/profile/", async () => page.waitForFunction(() => document.querySelectorAll("#keepRows li").length === 5, null, { timeout: 5000 }).then(() => true, () => false)],
 ]) {
   await page.goto(`${origin}${route}`, { waitUntil: "networkidle" });
   await offline(async () => {
@@ -109,6 +117,50 @@ for (const [route, expectation] of [
     await page.waitForTimeout(250);
   });
 }
+
+// A Champion changes the slab. The profile holds a Knight's keep by now, so the Champion's fort is
+// set back first; only a Champion's profile edits a slab.
+await page.goto(`${origin}/profile/`, { waitUntil: "networkidle" });
+await offline(async () => {
+  await page.getByRole("button", { name: "Set as profile’s fort: Rowan Vale" }).click();
+  await page.waitForFunction(() => /holds Rowan Vale’s fort/.test(document.getElementById("keepStatus").textContent), null, { timeout: 5000 });
+});
+
+await page.goto(`${origin}/fortknight/options/`, { waitUntil: "networkidle" });
+await offline(async () => {
+  await page.waitForSelector("#optionsForm:not([hidden])", { timeout: 5000 });
+  const tasks = page.locator("#optionsBody > section", { has: page.locator("h2", { hasText: /^Tasks$/ }) });
+  await tasks.locator("summary").first().click();
+  await tasks.locator("details[open]").getByLabel("Task", { exact: true }).fill("Beat the mats");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await page.waitForFunction(() => document.getElementById("optionsSaveStatus").textContent.startsWith("Saved in this browser. 1 change is"), null, { timeout: 15000 });
+  await page.waitForTimeout(250);
+});
+
+// Leaving that page with a change saved gets the browser's own question, which the dialog handler
+// above answers.
+await page.goto(`${origin}/profile/`, { waitUntil: "networkidle" });
+await offline(async () => {
+  await page.getByRole("button", { name: "Make the saved slab the profile’s slab" }).click();
+  await page.waitForFunction(() => document.getElementById("savedSlabStatus").textContent.startsWith("The saved slab is now the slab of profile vale-fort. The profile’s fort was made again from it."), null, { timeout: 15000 });
+  // The panel is drawn again once the slab's keeps have been made again.
+  const isDarkened = await page.waitForFunction(() => [...document.querySelectorAll("#keepRows button")].some((button) => button.textContent.startsWith("Make the saved slab") && button.disabled), null, { timeout: 5000 }).then(() => true, () => false);
+  check(isDarkened, "with the saved slab made the profile's, its button should be darkened");
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Download: the slab" }).click(),
+  ]);
+  check(download.suggestedFilename() === "FortKnight.xlsx", `unexpected slab download name: ${download.suggestedFilename()}`);
+  const slab = await readSlab(new Uint8Array(readFileSync(await download.path())));
+  check(slab.ok, `the downloaded slab does not read: ${slab.reason}`);
+  check(slab.ok && slab.tabs.Tasks[0].Task === "Beat the mats", "the downloaded slab should carry the cell changed on the site");
+});
+
+await page.goto(`${origin}/fortknight/days/1/`, { waitUntil: "networkidle" });
+await offline(async () => {
+  check((await page.locator("#fortnight").textContent()).includes("Beat the mats"), "day 1 should show the fort made again from the changed slab");
+  await page.waitForTimeout(250);
+});
 
 check(forbiddenRequests.length === 0, `requests were made that a page holding a household's plan must not make:\n  ${forbiddenRequests.join("\n  ")}`);
 } finally {
@@ -121,4 +173,4 @@ if (failures.length) {
   for (const failure of failures) console.error(`  - ${failure}`);
   process.exit(1);
 }
-console.log("offline check: a slab became keeps, a keep was saved, downloaded and loaded back, and the fortnight was drawn, with no request made");
+console.log("offline check: a slab became keeps, a keep was saved, downloaded and loaded back, the fortnight was drawn, and a cell of the slab was changed, saved, made the profile's and downloaded, with no request made");

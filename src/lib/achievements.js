@@ -23,7 +23,7 @@ import {
 } from "./games-achievements.js";
 import { askProfileName } from "./profile-name-dialog.js";
 import { unusedProfileName } from "./shared/profile-names.js";
-import { PROFILES_CHANGED_EVENT, createProfile, loadSettings, loadSettingsToChange, profileIds, saveSettings, takenPlayerCodes, takenProfileIds } from "./shared/user-settings.js";
+import { announceProfiles, createProfile, loadSettings, loadSettingsToChange, profileIds, saveSettings, takenPlayerCodes, takenProfileIds } from "./shared/user-settings.js";
 
 const SITE_ACHIEVEMENTS_KEY = "beinsiculous.achievements";
 const PROFILE_PROMPT_KEY = "beinsiculous.achievements.profile-prompt";
@@ -88,6 +88,36 @@ export function unlockAchievement(achievementId) {
     return true;
   } catch {
     return false; // storage refused
+  }
+}
+
+/**
+ * Add the unlocks of another site-achievement record to this browser's, as a profile file carries
+ * them. Nothing here is removed: an id in both keeps its earlier date. Returns how many were new.
+ * Never throws; a record that is not one, or storage the browser refuses, adds nothing.
+ */
+export function mergeSiteAchievements(record) {
+  try {
+    const incoming = unlocksFromSaveFile(record);
+    if (!incoming.length) return 0;
+    // A Map, so an id such as __proto__ is an entry like any other. A store that cannot be read is
+    // read as empty, as readSiteUnlocks reads it.
+    const dates = new Map(readSiteUnlocks().map(({ id, unlockedAt }) => [id, unlockedAt]));
+    let added = 0;
+    for (const { id, unlockedAt } of incoming) {
+      if (!dates.has(id)) {
+        dates.set(id, unlockedAt);
+        added += 1;
+      } else if (unlockedAt && (!dates.get(id) || unlockedAt < dates.get(id))) {
+        // A date supersedes no date, and of two dates the earlier wins.
+        dates.set(id, unlockedAt);
+      }
+    }
+    const unlocks = Object.fromEntries([...dates].map(([id, unlockedAt]) => [id, { unlocked_at: unlockedAt ? Math.floor(unlockedAt.getTime() / 1000) : null }]));
+    localStorage.setItem(SITE_ACHIEVEMENTS_KEY, JSON.stringify({ unlocks }));
+    return added;
+  } catch {
+    return 0;
   }
 }
 
@@ -161,7 +191,7 @@ export async function maybePromptForProfile(options = {}) {
         const settings = loadSettingsToChange(); // re-read here: the dialog may have been open a while
         createProfile(settings, typedName, { code });
         saveSettings(settings);
-        document.dispatchEvent(new Event(PROFILES_CHANGED_EVENT));
+        announceProfiles(); // no reload follows, and the header's dropdown must list the new profile
         setPromptFlag("created");
         return settings.activeWeightsId;
       },
@@ -196,6 +226,10 @@ export function gameAchievementProgress(catalog) {
  * `{ rendered, unlockedCount, totalCount }` so the caller can show its own empty-state copy or
  * status line.
  *
+ * `includeDescriptions` (default false) has an unlocked row say what it was earned for wherever
+ * that is known: a site achievement's description from the registry, a game's from its catalog.
+ * The profile's board asks for it, being the one place a site achievement is explained.
+ *
  * `includeLocked` (default false — a board of what was earned) turns on the spine:
  * - For site types, every ACHIEVEMENTS entry renders, unlocked or not, with its description —
  *   unlocked first (dated oldest first, undated last, the store's order), then the locked entries,
@@ -217,18 +251,24 @@ export function gameAchievementProgress(catalog) {
  * for `h2` to avoid skipping a level; under an `h2` section header — `/profile/`, `/games/` and a
  * game's play page — the default `h3` is right.
  *
- * @param {{ types?: string[], includeLocked?: boolean, gameCatalogs?: import("./games-catalog.js").GameCatalog[], gameSlugs?: string[], headingLevel?: number }} [options]
+ * `linkHeadings` (default false) makes a game's title in its heading a link to the game's play
+ * page and the word FortKnight a link to the planner's Overview. The profile's board asks for it;
+ * a game's own play page must not, since its heading would link to the page it is on.
+ *
+ * @param {{ types?: string[], includeLocked?: boolean, includeDescriptions?: boolean, gameCatalogs?: import("./games-catalog.js").GameCatalog[], gameSlugs?: string[], headingLevel?: number, linkHeadings?: boolean }} [options]
  */
 export function renderAchievementsBoard(
   container,
   {
     types = [...ACHIEVEMENT_TYPES],
     includeLocked = false,
+    includeDescriptions = false,
     // The cast is for the type checker reading this untyped module from a page: a bare `[]`
     // default is inferred as never[], and every page would then be refused its catalogs.
     gameCatalogs = /** @type {import("./games-catalog.js").GameCatalog[]} */ ([]),
     gameSlugs = /** @type {string[] | undefined} */ (undefined),
     headingLevel = 3,
+    linkHeadings = false,
   } = {}
 ) {
   const wanted = new Set(types);
@@ -237,13 +277,24 @@ export function renderAchievementsBoard(
   let unlockedCount = 0;
   let totalCount = 0;
 
-  const renderGroup = (heading, rows, note = null, fullListKnown = false) => {
+  const renderGroup = (heading, rows, note = null, fullListKnown = false, href = null) => {
     if (!rows.length) return;
     const headingElement = document.createElement(`h${headingLevel}`);
     const unlockedGroupCount = rows.filter((row) => !row.locked).length;
-    headingElement.textContent = fullListKnown
-      ? `${heading} — ${unlockedGroupCount} of ${rows.length} unlocked`
-      : `${heading} — ${unlockedGroupCount} unlocked`;
+    const count = fullListKnown
+      ? `${unlockedGroupCount} of ${rows.length} unlocked`
+      : `${unlockedGroupCount} unlocked`;
+    if (linkHeadings && href) {
+      const link = document.createElement("a");
+      link.className = "heading-link";
+      link.href = href;
+      link.textContent = heading;
+      const countElement = document.createElement("span");
+      countElement.textContent = ` — ${count}`;
+      headingElement.append(link, countElement);
+    } else {
+      headingElement.textContent = `${heading} — ${count}`;
+    }
     const list = document.createElement("ul");
     list.className = "achievement-list";
     for (const row of rows) {
@@ -281,6 +332,7 @@ export function renderAchievementsBoard(
         const catalog = catalogsBySlug.get(slug);
         const unlocks = loadGameUnlocks(slug);
         const title = catalog?.title || defaultTitle;
+        const playPage = `/games/${slug}/`;
 
         if (!catalog) {
           if (!unlocks.length) continue;
@@ -293,7 +345,8 @@ export function renderAchievementsBoard(
             includeLocked
               ? "The full achievement list lives in the game — this board only sees what this browser has unlocked."
               : null,
-            false
+            false,
+            playPage
           );
         } else if (!includeLocked) {
           if (!unlocks.length) continue;
@@ -306,11 +359,13 @@ export function renderAchievementsBoard(
               const catalogEntry = catalogEntriesById.get(unlock.id);
               return {
                 title: catalogEntry ? catalogEntry.name : achievementTitleFromId(unlock.id),
+                description: includeDescriptions && catalogEntry ? catalogEntry.description : "",
                 unlockedAt: unlock.unlockedAt,
               };
             }),
             null,
-            false
+            false,
+            playPage
           );
         } else {
           const catalogEntriesById = new Map(
@@ -336,11 +391,12 @@ export function renderAchievementsBoard(
             }));
 
           const rows = [...unlockedRows, ...lockedRows];
-          renderGroup(title, rows, null, true);
+          renderGroup(title, rows, null, true, playPage);
         }
       }
     } else {
       const heading = type === "fortknight" ? "FortKnight" : "Be Insiculous";
+      const href = type === "fortknight" ? "/fortknight/" : null;
       const unlocked = siteUnlocks.filter((unlock) => unlock.type === type);
       if (includeLocked) {
         const unlockedIds = new Set(unlocked.map((unlock) => unlock.id));
@@ -358,13 +414,14 @@ export function renderAchievementsBoard(
             locked: true,
           })),
         ];
-        renderGroup(heading, rows, null, true);
+        renderGroup(heading, rows, null, true, href);
       } else {
         renderGroup(
           heading,
-          unlocked.map((unlock) => ({ title: unlock.title, unlockedAt: unlock.unlockedAt })),
+          unlocked.map((unlock) => ({ title: unlock.title, description: includeDescriptions ? unlock.description : "", unlockedAt: unlock.unlockedAt })),
           null,
-          false
+          false,
+          href
         );
       }
     }

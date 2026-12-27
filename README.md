@@ -6,8 +6,8 @@ deliberately read as two different websites:
 
 - **The studio** (`/`, `/games/`, `/devlog/`, `/engine/`) — the game studio. All six games are
   playable in the browser through embedded WebAssembly builds from the Insiculous 2D engine
-  (Rust); desktop builds run the same code natively. `/profile/` boards every achievement the
-  site knows — the site’s own registry entries and each game’s full manifest, locked and unlocked;
+  (Rust); desktop builds run the same code natively. `/profile/` boards what this device has unlocked —
+  of the site’s own registry and of each game’s manifest, each with its description;
   each game’s play page boards that game’s full list, and `/games/` shows each tile’s progress and
   the unlocked game achievements by name (`/achievements/`, the board’s old page, is a stub pointing at `/profile/#achievements`). The games listed on this site are free and may use AI art; the
   games we sell carry none, live in their own repositories, and ship on Steam and/or Android and
@@ -20,7 +20,7 @@ deliberately read as two different websites:
   (`/fortknight/`) shows the fortnight on real dates with today in the middle, each day has a page
   (`/fortknight/days/1/` to `/fortknight/days/14/`), and each stone has a page
   (`/fortknight/fixknit/` and seven more). **Achievements** (`/fortknight/achievements/`) shows the
-  active profile's unlocked fortnight achievements (`/profile/` holds the every-achievement board).
+  active profile's unlocked fortnight achievements (`/profile/` holds the board of every kind).
 
 Nothing a household plans is uploaded or stored server-side: the slab, the stones and the keeps
 stay in the visitor's browser, and `npm run offline` fails the deploy if a page holding one makes
@@ -132,10 +132,11 @@ saved players, choose **Guest** for a seat to play without changing a saved
 outfit. Pause and open **Players** to change gear during a match.
 
 Everyone who plays in this browser shares scores and achievements. The
-site profile is separate until a game's bundle can use it. It holds a code
+site profile holds a code
 of 1 to 3 characters, a color and a look for each game. The site writes
-them and the game reads them (`src/lib/save-player.js`). A game progress backup includes high scores and
-achievements only. If storage is blocked, outfits work for the session.
+them and the game reads them (`src/lib/save-player.js`). A profile’s file carries them with the games’
+high scores and achievements, never the players a game saved on its own. If storage is blocked, outfits
+work for the session.
 Clearing site data removes saved players along with other local data.
 
 `/profile/player/` changes the active profile's name, code, color and looks

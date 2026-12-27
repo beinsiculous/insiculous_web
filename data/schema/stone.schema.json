@@ -1,7 +1,7 @@
 {
   "$comment": "A stone: the rows of the slab tabs it is cut from, each row keyed by its header (src/lib/slab/chisel.js). The tabs here, and the headers each tab's rows must have, are the slab contract's (src/lib/slab/contract.js), and tests/test_stones.py holds the two together; a row's other headers are its fort's own. Uses only the keywords scripts/fk_core/validate.py's check_schema supports, which the same test checks. Never committed: a stone is a household's plan.",
   "type": "object",
-  "required": ["meta", "tabs", "headers"],
+  "required": ["meta", "tabs", "headers", "rowNumbers", "formulas", "fixed"],
   "additionalProperties": false,
   "properties": {
     "meta": {
@@ -14,7 +14,7 @@
         },
         "version": {
           "type": "integer",
-          "const": 7
+          "const": 8
         },
         "stone": {
           "enum": ["fort-knight", "fix-knit", "fork-knife", "fresh-keep", "folk-knowledge", "foe-kiss", "fun-knee", "fret-knot"]
@@ -52,11 +52,12 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["Code", "Keep"],
+            "required": ["Code", "Keep", "Responsibility"],
             "additionalProperties": { "type": ["string", "number", "boolean", "null"] },
             "properties": {
               "Code": { "type": ["string", "number", "boolean", "null"] },
-              "Keep": { "type": ["string", "number", "boolean", "null"] }
+              "Keep": { "type": ["string", "number", "boolean", "null"] },
+              "Responsibility": { "type": ["string", "number", "boolean", "null"] }
             }
           }
         },
@@ -447,6 +448,67 @@
       "uniqueItems": true,
       "items": {
         "enum": ["Cleaning", "Friends&Family", "Health", "Meals", "Operations", "Spirituality&Development", "Work", "Events", "Shopping", "Tasks"]
+      }
+    },
+    "rowNumbers": {
+      "$comment": "Beside each tab's rows, one entry for each row in the same order: the row's number in the slab, or null for a row that is in no row of it (a default Operations day, or a row added since).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Cleaning": { "type": "array", "items": { "type": ["integer", "null"], "minimum": 1 } },
+        "Friends&Family": { "type": "array", "items": { "type": ["integer", "null"], "minimum": 1 } },
+        "Health": { "type": "array", "items": { "type": ["integer", "null"], "minimum": 1 } },
+        "Meals": { "type": "array", "items": { "type": ["integer", "null"], "minimum": 1 } },
+        "Operations": { "type": "array", "items": { "type": ["integer", "null"], "minimum": 1 } },
+        "Spirituality&Development": { "type": "array", "items": { "type": ["integer", "null"], "minimum": 1 } },
+        "Work": { "type": "array", "items": { "type": ["integer", "null"], "minimum": 1 } },
+        "Events": { "type": "array", "items": { "type": ["integer", "null"], "minimum": 1 } },
+        "Shopping": { "type": "array", "items": { "type": ["integer", "null"], "minimum": 1 } },
+        "Tasks": { "type": "array", "items": { "type": ["integer", "null"], "minimum": 1 } }
+      }
+    },
+    "formulas": {
+      "$comment": "Beside each tab's rows, one entry for each row: the headers of the row's cells that hold a formula in the slab.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Cleaning": { "type": "array", "items": { "type": "array", "uniqueItems": true, "items": { "type": "string" } } },
+        "Friends&Family": { "type": "array", "items": { "type": "array", "uniqueItems": true, "items": { "type": "string" } } },
+        "Health": { "type": "array", "items": { "type": "array", "uniqueItems": true, "items": { "type": "string" } } },
+        "Meals": { "type": "array", "items": { "type": "array", "uniqueItems": true, "items": { "type": "string" } } },
+        "Operations": { "type": "array", "items": { "type": "array", "uniqueItems": true, "items": { "type": "string" } } },
+        "Spirituality&Development": { "type": "array", "items": { "type": "array", "uniqueItems": true, "items": { "type": "string" } } },
+        "Work": { "type": "array", "items": { "type": "array", "uniqueItems": true, "items": { "type": "string" } } },
+        "Events": { "type": "array", "items": { "type": "array", "uniqueItems": true, "items": { "type": "string" } } },
+        "Shopping": { "type": "array", "items": { "type": "array", "uniqueItems": true, "items": { "type": "string" } } },
+        "Tasks": { "type": "array", "items": { "type": "array", "uniqueItems": true, "items": { "type": "string" } } }
+      }
+    },
+    "fixed": {
+      "$comment": "Beside each tab's rows, one entry for each row: true when the row holds a formula in any column of the slab, and so cannot be removed on the site.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Cleaning": { "type": "array", "items": { "type": "boolean" } },
+        "Friends&Family": { "type": "array", "items": { "type": "boolean" } },
+        "Health": { "type": "array", "items": { "type": "boolean" } },
+        "Meals": { "type": "array", "items": { "type": "boolean" } },
+        "Operations": { "type": "array", "items": { "type": "boolean" } },
+        "Spirituality&Development": { "type": "array", "items": { "type": "boolean" } },
+        "Work": { "type": "array", "items": { "type": "boolean" } },
+        "Events": { "type": "array", "items": { "type": "boolean" } },
+        "Shopping": { "type": "array", "items": { "type": "boolean" } },
+        "Tasks": { "type": "array", "items": { "type": "boolean" } }
+      }
+    },
+    "handedOut": {
+      "$comment": "In a Knight's keep only: by tab, the rows that are the knight's to change, as they were when the keep was made, each with its row of the slab. Only the tabs whose rows belong to people have any.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Friends&Family": { "type": "array", "items": { "type": "object", "required": ["rowNumber", "cells"], "additionalProperties": false, "properties": { "rowNumber": { "type": "integer", "minimum": 1 }, "cells": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean", "null"] } } } } },
+        "Events": { "type": "array", "items": { "type": "object", "required": ["rowNumber", "cells"], "additionalProperties": false, "properties": { "rowNumber": { "type": "integer", "minimum": 1 }, "cells": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean", "null"] } } } } },
+        "Tasks": { "type": "array", "items": { "type": "object", "required": ["rowNumber", "cells"], "additionalProperties": false, "properties": { "rowNumber": { "type": "integer", "minimum": 1 }, "cells": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean", "null"] } } } } }
       }
     },
     "fortnight": {

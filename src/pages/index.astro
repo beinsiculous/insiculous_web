@@ -1,18 +1,22 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const games = (await getCollection('games')).sort((first, second) => first.data.order - second.data.order);
 ---
 
 <BaseLayout
   title="Be Insiculous — Artificial Intelligence Development Studio"
-  description="Be Insiculous — an Artificial Intelligence Development Studio: a Rust game engine and six games, and planning software driven by your own AI assistant."
+  description="Be Insiculous — an Artificial Intelligence Development Studio: a Rust game engine and six games, a music workstation, and planning software driven by your own AI assistant."
 >
   <section class="hero">
     <p class="section-label">artificial intelligence development studio</p>
     <h1>Be Insiculous</h1>
     <p class="lede">
       We develop with agentic workflows and build the tools that use them — a
-      Rust game engine and six games, and planning software driven by your own
-      AI assistant. Engine, games, and site are all public repositories.
+      Rust game engine and six games, MIDI Evil, the music workstation their
+      songs are composed in, and planning software driven by your own AI
+      assistant. Engine, games, workstation and site are all public repositories.
     </p>
   </section>
 
@@ -20,6 +24,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
        maintained; it matches the sentence on /games/. Change it there first. -->
   <section>
     <h2>The games</h2>
+    {/* Each tile is one link whose only content is the game's capsule art, so the art's alt is the
+        game's name: it is the link's accessible name. /games/ shows the name plates beside the art.
+        role="list" is explicit because WebKit drops a list's semantics once list-style is none. */}
+    <ul class="game-row" role="list">
+      {games.map((game) => (
+        <li>
+          <a href={`/games/${game.id}/`}>
+            <img src={game.data.capsule} alt={game.data.title} width="256" height="256" decoding="async" />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <div class="button-row games-link">
+      <a class="button" href="/games/">browse the games →</a>
+    </div>
     <p>
       All six are in alpha, and all of them run on <strong>Insiculous 2D</strong> — our own
       2D engine, written in Rust. Each one is two-player, and each has
@@ -46,6 +65,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </section>
 
   <section>
+    <h2>The workstation</h2>
+    <p>
+      <a href="/midi-evil/">MIDI Evil</a> is the music workstation, written in Rust: original
+      synthesis, drum pads, a mixer with effects, <code>.evil</code> projects, and Standard MIDI
+      in and out.
+    </p>
+    <p>
+      It is where the engine’s songs are composed. A song crosses to the engine as a
+      standard <code>.mid</code> file, and the games play it from there.
+    </p>
+    <div class="button-row">
+      <a class="button" href="/midi-evil/play/">open it in the browser →</a>
+    </div>
+  </section>
+
+  <section>
     <h2>The planner</h2>
     <p>
       <a href="/fortknight/">FortKnight</a> is the planner: a repeating fourteen-day
@@ -66,19 +101,73 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   <section class="cta">
     <a class="button" href="/fortknight/keep/">make your keep →</a>
-    <a class="button" href="/games/">browse the games →</a>
     <a class="button secondary" href="/playground/">play on the playground →</a>
     <a class="button secondary" href="/midi-evil/">meet MIDI Evil →</a>
     <a class="button secondary" href="/devlog/">read the devlog →</a>
   </section>
 </BaseLayout>
 
+<style>
+  /* Six across where there is room, then three, then two: the tiles shrink with the row and never
+     below a size a thumb can hit. */
+  .game-row {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .games-link {
+    margin: 0 0 1.5rem;
+  }
+
+  @media (width < 48rem) {
+    .game-row {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (width < 24rem) {
+    .game-row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .game-row a {
+    display: block;
+    padding: 0.25rem;
+    border: 4px solid var(--accent-dim);
+    border-radius: 0.75rem;
+  }
+
+  .game-row a:hover {
+    border-color: var(--accent);
+  }
+
+  .game-row a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* The art is drawn at its own size; smoothing would blur it. */
+  .game-row img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 0.25rem;
+    image-rendering: pixelated;
+  }
+</style>
+
 <script>
   import { askProfileName } from "../lib/profile-name-dialog.js";
   import { PROFILE_PATH } from "../lib/faces.js";
   import { withBase } from "../lib/paths.js";
   import { unusedProfileName } from "../lib/shared/profile-names.js";
-  import { PROFILES_CHANGED_EVENT, createProfile, loadSettings, loadSettingsToChange, saveSettings, takenPlayerCodes, takenProfileIds } from "../lib/shared/user-settings.js";
+  import { announceProfiles, createProfile, loadSettings, loadSettingsToChange, saveSettings, takenPlayerCodes, takenProfileIds } from "../lib/shared/user-settings.js";
 
   // The button starts hidden and is revealed here: it does nothing without JavaScript, and a dead
   // button is worse than no button (the FortKnight overview's create-profile button sets the rule).
@@ -103,7 +192,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         const settings = loadSettingsToChange(); // re-read here: the dialog may have been open a while
         createProfile(settings, typedName, { code });
         saveSettings(settings);
-        document.dispatchEvent(new Event(PROFILES_CHANGED_EVENT));
+        announceProfiles(); // no reload follows, and the header's dropdown must list the new profile
         return settings.activeWeightsId;
       },
     });

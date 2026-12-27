@@ -2,14 +2,16 @@
 
 Two JSON formats carry a fort's plan on this site. A **stone** is one part of the plan, cut from
 the fort's slab. A **keep** is the stones one person receives. Both are made in the visitor's
-browser and neither is ever uploaded.
+browser and neither is ever uploaded. A keep of type `Champion` is called a **fort** in words (M,
+2026-12-26: a Champion has a fort, a knight has a keep); its format, its `meta.format` and its
+`meta.type` are the keep's, unchanged.
 
 | format | `meta.format` | written by | machine schema |
 |---|---|---|---|
 | stone | `stone` | `src/lib/slab/chisel.js` | `data/schema/stone.schema.json` |
 | keep | `fort-knight-keep` | `src/lib/keeps/make-keep.js` | `data/schema/fort-knight-keep.schema.json` |
 
-Both are at version 7: version 1 could not say which columns a fort keeps off the screen, version 2 could not say which tabs, versions 2 and 3 marked a cell with an asterisk where version 4 marks it with an exclamation point, and up to version 4 every tab had one fixed list of headers where version 5 has the fort's own beside the required ones, version 6 headed the people's column `Name` where it was `Recipient`, and version 7 tells a fort's people apart by the `Code` column. A keep older than version 7 is refused. The schemas certify what this site writes; `tests/test_stones.py` and
+Both are at version 8, which names a keep's fort and says where each row is in the slab; before it, version 1 could not say which columns a fort keeps off the screen, version 2 could not say which tabs, versions 2 and 3 marked a cell with an asterisk where version 4 marks it with an exclamation point, and up to version 4 every tab had one fixed list of headers where version 5 has the fort's own beside the required ones, version 6 headed the people's column `Name` where it was `Recipient`, and version 7 told a fort's people apart by the `Code` column. A keep older than version 8 is refused. The schemas certify what this site writes; `tests/test_stones.py` and
 `tests/test_fort_knight_keep.py` hold them to the code.
 
 **Neither is ever committed.** A stone or a keep is a household's plan, and this repository is
@@ -29,7 +31,7 @@ What a slab is, and the rulings behind these formats, are in the working set's
 {
   "meta": {
     "format": "stone",
-    "version": 7,
+    "version": 8,
     "stone": "fret-knot",
     "name": "Fret Knot",
     "categories": ["Work"]
@@ -41,7 +43,10 @@ What a slab is, and the rulings behind these formats, are in the working set's
       { "Block": "Late", "Timeframe": "5:00 PM - 10:00 PM" }
     ]
   },
-  "headers": { "Work": ["Block", "Timeframe"] }
+  "headers": { "Work": ["Block", "Timeframe"] },
+  "rowNumbers": { "Work": [2, 3, 4] },
+  "formulas": { "Work": [[], [], []] },
+  "fixed": { "Work": [false, false, false] }
 }
 ```
 
@@ -59,6 +64,15 @@ What a slab is, and the rulings behind these formats, are in the working set's
   columns. The keys of a row are not: a JSON object written by a browser puts a header that is a
   whole number, such as `2026`, before every other. In a Knight's keep the list covers only the
   tabs that travel.
+- `rowNumbers`, `formulas` and `fixed` are three lists beside each tab's rows, one entry for each
+  row in the same order. `rowNumbers` is the row's number in the slab's spreadsheet, or `null` for a
+  row that is in no row of it: a default `Operations` day, or a row added since the keep was made.
+  The site never renumbers a slab's rows, so a number names a row for as long as its fort does not
+  sort or move rows in a spreadsheet program. `formulas` lists the headers of the row's cells that
+  hold a formula in the slab, whose value here is the formula's last stored result. `fixed` is
+  `true` when the row holds a formula in any column, one kept to the slab included, and so cannot
+  be removed on the site. They are lists and not keys of a row because a row is keyed by its
+  fort's headers and by nothing else.
 - A cell is a string, a number, a boolean, or `null` for a blank. A time of day is `"HH:MM"` and a
   date is `"YYYY-MM-DD"`.
 - Nothing is interpreted. A stone carries the plan as the fort wrote it, and a row stays in the
@@ -89,7 +103,7 @@ starred headers of each tab that has any, by name.
 A fort marks a header in its slab with an exclamation point (`Shirt!`) to keep that column off the screen; the field says *starred* because the mark was an asterisk until 2026-12-25. The row keys never
 carry the mark. A cell keeps whatever the fort wrote, so a cell of a starred column that the fort
 wants shown still ends in its mark (`"Leo!"`); a page shows it without the mark. A stone with no
-starred column has no `starred`. In a Knight's keep the list covers only the tabs that travel. Nine headers cannot be starred,
+starred column has no `starred`. In a Knight's keep the list covers only the tabs that travel. Ten headers cannot be starred,
 because the site reads their columns (`HEADERS_THE_SITE_READS` in `src/lib/slab/contract.js`), and a
 slab that stars one is refused.
 
@@ -120,13 +134,14 @@ rows numbered 1 to 14 from a Sunday, with every other cell `null`, and `operatio
 {
   "meta": {
     "format": "fort-knight-keep",
-    "version": 7,
+    "version": 8,
     "type": "Knight",
-    "person": "Juniper Vale"
+    "person": "Juniper Vale",
+    "fort": "Vale House"
   },
   "stones": [
     {
-      "meta": { "format": "stone", "version": 7, "stone": "fort-knight", "name": "Fort Knight", "categories": ["Shopping", "Events", "Tasks"] },
+      "meta": { "format": "stone", "version": 8, "stone": "fort-knight", "name": "Fort Knight", "categories": ["Shopping", "Events", "Tasks"] },
       "tabs": {
         "Shopping": [
           { "Points": 3, "Requirements": "Replaces something worn out" }
@@ -153,13 +168,16 @@ The example shows one of the keep's stones, with one row of each tab.
   Guest's keep are named by a slab and listed on the page, and are not made yet; a Public keep is
   not made either.
 - `meta.person` is who the keep is for: the `Code` cell of their `Friends&Family` row. It is
-  `null` only for the Champion's keep of a fort whose `Friends&Family` tab is empty.
+  `null` only for the Champion's fort of a fort whose `Friends&Family` tab is empty.
+- `meta.fort` is the fort's name: the name of its slab's file without `.xlsx`, or `FortKnight`
+  when the file has no name to give (`fortNameOfSlab` in `src/lib/slab/fort-name.js`). The name
+  is not inside the spreadsheet, so whatever reads a slab or makes a keep is told it.
 - `stones` is an array of stones, each in the stone format above.
 
 Who receives which keep is the fort's choice, written in the `Keep` column of its `Friends&Family`
 tab.
 
-### What a Champion's keep carries
+### What a Champion's fort carries
 
 Every stone, whole: all eight, in the order of the table above.
 
@@ -168,10 +186,10 @@ Every stone, whole: all eight, in the order of the table above.
 | stone | tab | what travels |
 |---|---|---|
 | Fort Knight | `Shopping` | every row |
-| Fort Knight | `Events` | the rows whose `Category` cell names the knight, alone or among several codes joined by `&` |
-| Fort Knight | `Tasks` | the rows whose `Category` cell names the knight, alone or among several codes joined by `&` |
+| Fort Knight | `Events` | the rows whose `Category` cell names one of the knight's people, alone or among several codes joined by `&` |
+| Fort Knight | `Tasks` | the rows whose `Category` cell names one of the knight's people, alone or among several codes joined by `&` |
 | Fix Knit | `Operations` | every row, with the stone's `fortnight` object |
-| Folk Knowledge | `Friends&Family` | the knight's own row |
+| Folk Knowledge | `Friends&Family` | the row of each of the knight's people |
 | Fret Knot | `Work` | every row |
 | Foe Kiss | `Spirituality&Development` | every row, but only the columns the site reads: `Season`, `Season Start On The Sunday...` and `Emoji`. They are what date a knight's days. A tab that has columns but not both of the first two does not travel |
 | Fork Knife | `Meals` | every row, but only `Season` |
@@ -179,9 +197,32 @@ Every stone, whole: all eight, in the order of the table above.
 | any | a tab whose name ends in `@` in the slab | every row, whole |
 | any | a column whose header ends in `@` in the slab | every row of its tab, other people's included, with that column |
 
+- **A knight's people** are the knight and the royals and guests the knight looks after, which the
+  `Responsibility` cell of the knight's own `Friends&Family` row says: their codes, several joined
+  by `&`, or the fort's name for every royal and every guest. It never reaches another knight, the
+  Champion or a row given no keep, and a slab whose cell says otherwise is refused.
+  `src/lib/keeps/knights-rows.js` is the one place that rule lives.
+- **A Knight's keep carries `handedOut`** in each stone that has a tab whose rows belong to
+  people: by tab, each row that is one of the knight's people's, as it was when the keep was made,
+  with its row of the slab.
+
+  ```json
+  "handedOut": { "Tasks": [{ "rowNumber": 4, "cells": { "Day Key": 2, "Category": "Juniper Vale", "Subject": "School", "Task": "Pack the library bag" } }] }
+  ```
+
+  Those are the rows a knight may change. What differs between them and the tab's rows when the
+  keep goes back to its Champion is what the knight changed, wherever the change was made: on the
+  site, by hand in the file, or by an assistant. A row of the tab whose number is in `handedOut`
+  and differs was changed; a row of `handedOut` with no row of that number in the tab was removed;
+  a row of the tab with `null` for its number was added. A row that travels only for an `@`
+  column or tab is not in `handedOut`, and nothing done to it is a change. Whoever edits the file
+  leaves `handedOut` and the numbers alone, adds a row at the end of its tab, and, when removing
+  a row, removes its entry from `rowNumbers`, `formulas` and `fixed` too.
 - A knight is matched by name whatever the letter case and spacing of the cell that names them.
 - A row whose `Category` cell names a category, not a person, belongs to the fort and stays in the
-  Champion's keep.
+  Champion's fort.
+- A tab or a column whose name starts with `000` in the slab is not read: it is in no stone and no
+  keep, the Champion's included.
 - A stone lists what its fort marked with `@` under `shared` (headers, by tab) and `sharedTabs`, as
   it lists stars. The mark is not part of a header or a tab's name. A Knight's keep carries neither
   list: what it holds was settled when it was made.
@@ -207,6 +248,13 @@ still loads:
   format bumps old keeps out, by M's ruling of 2026-12-25, until she rules otherwise. A Champion's is
   told to upload the slab, and a Knight's to ask their Champion for a new one.
 - A `headers` that is not lists of header names by tab refuses the whole keep.
+- A `meta.fort` that is not a name refuses it.
+- `rowNumbers`, `formulas` and `fixed` are checked entry by entry. A list shorter than its tab's
+  rows is filled out as a row added since would be (`null`, no formulas, not fixed), so a row added
+  at the end of a tab in the file reads. A list longer than its rows, a number given to two rows, or
+  an entry of another kind refuses the keep: such a list says where rows are that it cannot.
+- A `handedOut` that is not rows of cells by tab, each with a row number given once, refuses it.
+- `readKeep` never throws, whatever it is given: the pages call it while they start.
 - `meta.format` `keep` or `myfort`, the formats from before the rebuild, is refused with a sentence
   saying the site no longer reads them.
 - A `meta.type` the site does not make yet is refused.
@@ -227,7 +275,9 @@ A refusal is one plain sentence and changes nothing that was already saved.
   (`src/lib/keeps/keep-store.js`). It moves with the profile on rename, is deleted with it, and can
   be deleted on its own from `/profile/`.
 - **Downloaded.** The same page downloads a keep made from a slab as
-  `fort-knight-keep-<type>-<person>.json`, for example `fort-knight-keep-knight-juniper-vale.json`.
+  `[CODE]_[Fort Name].json`, for example `Juniper Vale_Vale House.json`, and the keep of a fort
+  that lists no people as `Champion_[Fort Name].json`; a slab downloads as `[Fort Name].xlsx`. A
+  character a file system refuses becomes a hyphen in the file's name only (`src/lib/download.js`).
   That file is what a Champion hands a knight, and what a person gives to an AI assistant. A knight
   loads it through the same file input the Champion uses for the slab.
 - **Shown.** The Overview, the day pages and the stone pages draw the keep saved on the active

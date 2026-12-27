@@ -77,6 +77,12 @@ async function playByTouch(browser, origin, route, { orientation, viewport }) {
   try {
     await context.addInitScript(observeWebGpuSubmissions);
     await context.addInitScript(() => localStorage.setItem('beinsiculous.achievements.profile-prompt', 'dismissed'));
+    // A player who has been here before: a game that wears profiles asks a new one for a look first.
+    await context.addInitScript((game) => localStorage.setItem('fortknight.user-settings', JSON.stringify({
+      schemaVersion: 3,
+      activeWeightsId: 'bramble',
+      weightsProfiles: { bramble: { id: 'bramble', player: { code: 'BRA', color: 'gold', looks: { [game]: { base: 'default', accessory: null } } } } },
+    })), slug);
     const page = await context.newPage();
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(`${origin}${route}`);
@@ -157,12 +163,29 @@ async function playByTouch(browser, origin, route, { orientation, viewport }) {
 
     await page.waitForTimeout(STARTUP_CARDS_MILLISECONDS);
     // The drag above crossed the title and highlighted a row under it. Which one differs by game.
+    const choice = page.locator('#arcade-menu-choice');
+    const isFirstRow = async () => /^(single|one|1)\b/i.test((await choice.textContent()).trim());
     if (controls.down) {
-      const choice = page.locator('#arcade-menu-choice');
-      const isFirstRow = async () => /^(single|one|1)\b/i.test((await choice.textContent()).trim());
       for (let press = 0; press < 10 && !await isFirstRow(); press += 1) await tap(controls.down);
-      assert.ok(await isFirstRow(), `Down reaches the title's first row (stopped on "${await choice.textContent()}")`);
+    } else {
+      // No Down on this pad: a finger sliding across a row highlights it and, unlike a tap, does not
+      // choose it. Off the first row and back, so a slide that highlights nothing cannot pass.
+      const { picture } = controls;
+      const middle = picture.x + picture.width / 2;
+      const slideUntil = async (first) => {
+        for (let y = picture.y + 20; y < picture.y + picture.height && await isFirstRow() !== first; y += 12) {
+          await touch('touchStart', [{ x: middle - 40, y }]);
+          for (let step = 1; step <= 5; step += 1) await touch('touchMove', [{ x: middle - 40 + step * 16, y }]);
+          await touch('touchEnd', []);
+          const deadline = Date.now() + 300;
+          while (await isFirstRow() !== first && Date.now() < deadline) await settle(30);
+        }
+        assert.equal(await isFirstRow(), first, `a sliding finger moves the title's highlight (on "${await choice.textContent()}")`);
+      };
+      await slideUntil(false);
+      await slideUntil(true);
     }
+    assert.ok(await isFirstRow(), `the title's first row is reached (stopped on "${await choice.textContent()}")`);
     // The menus, by the action button: the first row of each leads to a match.
     const title = await look('title');
     let screen = title;
@@ -198,8 +221,14 @@ async function playByTouch(browser, origin, route, { orientation, viewport }) {
     const row = await gear.evaluate(button =>
       Array.from(button.closest('[role="dialog"]').querySelectorAll('button')).indexOf(button)
     );
+    // The label changes on the game's next frame, however long a busy machine takes over it.
+    const gearChangesFrom = async (label, step) => {
+      const deadline = Date.now() + 5_000;
+      while (await gear.textContent() === label && Date.now() < deadline) await settle(50);
+      assert.notEqual(await gear.textContent(), label, step);
+    };
     await tap(gearOnPause(controls.picture, row));
-    assert.notEqual(await gear.textContent(), originalGear, 'a tap changes Gear');
+    await gearChangesFrom(originalGear, 'a tap changes Gear');
     await look('equipped');
     assert.deepEqual(await place(), beforePlayers, 'the canvas stays in place while choosing gear');
     await tap(controls.menu);
@@ -210,14 +239,17 @@ async function playByTouch(browser, origin, route, { orientation, viewport }) {
     await look('discarded');
     if (orientation === 'landscape') {
       // A collapsing address bar changes the height as the player reads below Gear.
+      const heldGear = await gear.textContent();
       await gear.tap();
+      // The page brings Gear into view once its label changes, so the reader scrolls away after that.
+      await gearChangesFrom(heldGear, 'the page button changes Gear');
       await settle();
       await gear.evaluate(button => window.scrollBy({
         top: button.getBoundingClientRect().bottom + 120, behavior: 'instant',
       }));
       await settle();
       const reading = await gear.boundingBox();
-      assert.ok(reading.y + reading.height < 0);
+      assert.ok(reading.y + reading.height < 0, 'the reader has scrolled below Gear');
       await page.setViewportSize({ ...viewport, height: viewport.height + 50 });
       await settle();
       const after = await gear.boundingBox();

@@ -16,6 +16,8 @@ The shapes it knows, and why they are that specific:
   * `meta`, `calendar`, `days` and `tasks` ALL present — a `champion_keep.json`.
   * `meta.format == "stone"` — a stone, cut from a household's slab by src/lib/slab/chisel.js. It
     carries the slab's own rows: people, sizes, health reminders, events and tasks.
+  * `meta.format == "beinsiculous-profile"` — a profile downloaded from /profile/ by
+    src/lib/profile-download.js. It carries that profile's slab and keep whole.
   * `meta.format == "fort-knight-keep"` — a keep made from those stones by src/lib/keeps/make-keep.js.
 
 A bare `tasks` or `days` key is NOT the test, and that is the whole subtlety. `data/questionnaire.json`
@@ -60,6 +62,8 @@ def describe_schedule_document(parsed):
         return "a stone (meta.format is \"stone\")"
     if isinstance(meta, dict) and meta.get("format") == "fort-knight-keep":
         return "a Fort Knight keep (meta.format is \"fort-knight-keep\")"
+    if isinstance(meta, dict) and meta.get("format") == "beinsiculous-profile":
+        return "a downloaded profile (meta.format is \"beinsiculous-profile\")"
     if {"meta", "calendar", "days", "tasks"} <= set(parsed):
         return "a Fort Knight champion keep (meta, calendar, days and tasks together)"
     return None

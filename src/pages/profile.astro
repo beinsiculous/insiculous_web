@@ -9,7 +9,7 @@ import { readGameCatalogs } from "../lib/games-catalog-files.js";
 import "../styles/app-widgets.css";
 
 // Profile (FortKnight's, held by the studio): the active profile (switch, name, Duplicate, Delete), the stored
-// keep and the achievements board — the every-achievement board, locked entries included, which was
+// keep and the achievements board — what was unlocked, of all three kinds — which was
 // its own page (/achievements/, now a stub pointing at this page's #achievements) until it moved here. The assistant-workspace downloads and the pages that edited a profile's
 // answers belong to the creation chain, removed from main on 2026-08-30 and preserved at the tag
 // `creation-chain-parked` — this page holds everything a profile still has.
@@ -36,10 +36,20 @@ const catalogs = readGameCatalogs(games);
     </form>
     <p class="muted" id="profileStatus"></p>
     <div class="button-row" id="profileActions">
+      <button type="button" id="downloadProfileButton">Download profile</button>
+      <label class="button secondary" for="importProfileInput">Import profile</label>
+      <input type="file" id="importProfileInput" accept="application/json,.json" />
       <button type="button" id="duplicateProfileButton">Duplicate as…</button>
       <button type="button" id="deleteProfileButton">Delete</button>
     </div>
     <p><a href="/profile/player/">Edit your player</a>: your code, your color and what you wear in each game.</p>
+    <fieldset class="profile-file-parts">
+      <legend>A profile’s file, downloaded or imported</legend>
+      <label><input type="checkbox" id="withSlabInput" checked /> With its slab</label>
+      <label><input type="checkbox" id="withKeepInput" checked /> With its keep or fort</label>
+    </fieldset>
+    <p class="muted" id="downloadProfileStatus" role="status"></p>
+    <p class="muted">Download profile saves one file holding this profile whole: its name, and the achievements and high scores recorded in this browser, with its slab and its keep or fort unless you untick them. Import profile reads such a file back, on this device or another, and makes that profile the active one; a part that is unticked, or that the file was downloaded without, leaves this device’s as it is. Import profile also restores a game progress backup this site exported on its own before. The file is made and read on this device and nothing is uploaded.</p>
     <p class="muted">The name becomes the profile’s id — <code>family</code> gives the weights file <code>weights.family.json</code>. Renaming moves the saved answers under the new id. Profiles are switched from the dropdown in the header menu. A keep saved on a profile moves with it when it is renamed and is deleted with it. Your fortnight is on FortKnight’s <a href={facePath("fortknight")}>Overview</a>, shown from the keep saved on the active profile.</p>
   </section>
 
@@ -47,15 +57,17 @@ const catalogs = readGameCatalogs(games);
     <h2>Keep</h2>
     <p class="muted">
       A keep is made from your fort’s slab on FortKnight’s <a href={facePath("fortknight", "keep/")}>Slabs to keep</a> page
-      and saved onto a profile. It stays on this device only: it was never uploaded and this site holds no copy of it.
+      and saved onto a profile, and the slab is saved beside it. Both stay on this device only: neither was ever uploaded and this site holds no copy of them.
     </p>
-    <p class="muted" id="keepStatus">Checking…</p>
-    <div class="button-row" id="keepActions" hidden>
-      <button type="button" id="deleteKeepButton">Delete this profile’s keep from this device</button>
-    </div>
+    <p class="muted" id="keepStatus" role="status">Checking…</p>
+    {/* What became of the saved slab when one of its two buttons was pressed. It takes the focus
+        then, since the list under it is drawn again and the button pressed is gone. */}
+    <p class="muted" id="savedSlabStatus" role="status" tabindex="-1"></p>
+    {/* The profile's slab, then the keeps: the profile's own first, then each other keep its slab makes. */}
+    <ul class="keep-rows" id="keepRows" role="list"></ul>
     <div id="strandedKeeps" hidden>
-      <h3>Keeps without a profile</h3>
-      <p class="muted">These keeps are stored on this device under a name no saved profile has. Nothing shows them, and they can be deleted here.</p>
+      <h3>Keeps and slabs without a profile</h3>
+      <p class="muted">These are stored on this device under a name no saved profile has. Nothing shows them, and they can be deleted here.</p>
       <ul id="strandedKeepsList"></ul>
     </div>
     <div id="oldKeep" hidden>
@@ -67,40 +79,33 @@ const catalogs = readGameCatalogs(games);
     </div>
   </section>
 
-  <section class="panel" id="gameProgress">
-    <h2>Game progress</h2>
-    <p class="muted">All players in this browser share scores and achievements, including guests.
-      Games that wear your profile’s look are on <a href="/profile/player/">Your player</a>. Any other
-      game keeps its own list, under <strong>Players</strong> on its title screen.</p>
-    <div id="gameProgressRollup"></div>
-    <div class="button-row">
-      <button type="button" id="exportGameProgressButton">Export game progress</button>
-      <label class="button secondary" for="importGameProgressInput">Import game progress</label>
-      <input type="file" id="importGameProgressInput" accept="application/json,.json" />
-      <button type="button" id="deleteScoresButton">Delete recorded high scores</button>
-    </div>
-    <p class="muted">Backups contain game achievements and high scores only. Importing or deleting progress leaves players and outfits in place. Close or reload old game tabs before importing or deleting.</p>
-    <p class="muted" id="gameProgressStatus" role="status"></p>
-  </section>
-
-  <!-- id="achievements" is the moved /achievements/ page's landing point; the stub there names it. -->
+  <!-- One panel for everything earned: the board of what was unlocked, then each game's progress and
+       high scores. id="achievements" is the moved /achievements/ page's landing point; the stub there
+       names it. The panel runs the page's full length rather than scrolling inside a box: it is the last
+       one, so nothing below it is pushed out of reach, and one scroll is simpler to read by keyboard and
+       screen reader than a region nested in the page. -->
   <section class="panel" id="achievements">
     <h2>Achievements</h2>
     <p class="muted">
-      Three kinds live here: the studio’s (Be Insiculous), the games’ and FortKnight’s. Every
-      achievement is listed — locked entries included, with each game’s full list taken from its
-      own manifest. Everything is recorded on this device only — nothing is uploaded, and no server
-      holds a copy.
+      Three kinds live here: the studio’s (Be Insiculous), the games’ and FortKnight’s. Only what
+      has been unlocked is listed; each game’s page lists its own in full. Everything is recorded
+      on this device only — nothing is uploaded, and no server holds a copy.
     </p>
-    <!-- The board runs the page's full length rather than scrolling inside a box: it is the last
-         panel, so nothing below it is pushed out of reach, and one scroll is simpler to read by
-         keyboard and screen reader than a region nested in the page. -->
     <div id="achievementsBoard" data-catalogs={JSON.stringify(catalogs)}></div>
-    <p class="muted" id="achievementsStatus" role="status"></p>
-    <div class="button-row" id="achievementsActions" hidden>
-      <button type="button" id="deleteSiteAchievementsButton">Delete site achievements</button>
-      <button type="button" id="deleteGameAchievementsButton">Delete game achievements</button>
+    <div id="gameProgress">
+      <div id="gameProgressRollup"></div>
     </div>
+    <p class="muted" id="achievementsStatus" role="status"></p>
+    <div class="button-row">
+      <button type="button" id="deleteAchievementsButton" hidden>Delete achievements</button>
+      <button type="button" id="deleteScoresButton">Delete recorded high scores</button>
+    </div>
+    <p class="muted" id="deleteAchievementsStatus" role="status"></p>
+    <p class="muted" id="gameProgressStatus" role="status"></p>
+    <p class="muted">All players in this browser share scores and achievements, including guests.
+      Games that wear your profile’s look are on <a href="/profile/player/">Your player</a>. Any other
+      game keeps its own list, under <strong>Players</strong> on its title screen.
+      Game achievements and high scores travel in a profile’s file, with Download profile and Import profile above. Importing or deleting them leaves players and outfits in place. Close or reload old game tabs before importing or deleting.</p>
   </section>
 
 </BaseLayout>
@@ -112,9 +117,25 @@ const catalogs = readGameCatalogs(games);
   import { askProfileName } from "../lib/profile-name-dialog.js";
   import { forgetKeep, forgetOldKeep, hasOldKeep } from "../lib/keeps/keep-store.js";
   import { describeKeep } from "../lib/keeps/keep-view.js";
-  import { deleteProfileWithKeep, keepsWithoutAProfile, readActiveKeep, renameProfileWithKeep } from "../lib/keeps/profile-keeps.js";
+  import { wordForKeep } from "../lib/keeps/keep-words.js";
+  import { keepsOfSlab } from "../lib/keeps/keeps-of-slab.js";
+  import { fortNameOfSlab } from "../lib/slab/fort-name.js";
+  import { ProfileChanged, deleteProfileWithKeep, keepsWithoutAProfile, readActiveKeep, renameProfileWithKeep, saveKeepToActiveProfile, savedSlabsWithoutAProfile, slabsWithoutAProfile } from "../lib/keeps/profile-keeps.js";
+  import { forgetSavedSlab, forgetSlab, slabOfText, slabText, storedSlab } from "../lib/keeps/slab-store.js";
+  import { showNotTaken } from "../lib/keeps/changes-dialog.js";
+  import { readKeepText } from "../lib/keeps/read-keep.js";
+  import { QUESTIONS_ABOUT_SAVED_CHANGES, showChangesNotTaken } from "../lib/keeps/saved-changes-questions.js";
+  import {
+    deleteSavedChanges, lineOfRejected, makeSavedSlabTheProfiles, offerSavedChangesTo, readSlabsOf, slabTextsOf, writeOverSavedChanges,
+  } from "../lib/keeps/saved-slab.js";
+  import { readSlab } from "../lib/slab/read-slab.js";
+  import { normalizeName } from "../lib/slab/normalize.js";
+  import { downloadFile, downloadKeep, slabFileName } from "../lib/download.js";
+  import { importProfile, profileIsOnThisDevice, readProfileFile } from "../lib/profile-import.js";
   import { clearGameAchievements } from "../lib/games-achievements.js";
-  import { clearSiteAchievements, renderAchievementsBoard } from "../lib/achievements.js";
+  import { profileDownload } from "../lib/profile-download.js";
+  import { slugifyId } from "../lib/shared/user-settings.js";
+  import { clearSiteAchievements, renderAchievementsBoard, unlockAchievement } from "../lib/achievements.js";
   import { readEmbeddedCatalogs } from "../lib/games-catalog.js";
   import { exportGameProgress, GAME_PROGRESS_V1_KEYS, jsonNumberSourceAccessAvailable, restoreGameProgress } from "../lib/games-backup.js";
   import { allGameStorageKeys } from "../lib/games-saves.js";
@@ -124,8 +145,9 @@ const catalogs = readGameCatalogs(games);
 
   const elements = {
     keepStatus: document.getElementById("keepStatus"),
-    keepActions: document.getElementById("keepActions"),
-    deleteKeepButton: document.getElementById("deleteKeepButton"),
+    savedSlabStatus: document.getElementById("savedSlabStatus"),
+    keepRows: document.getElementById("keepRows"),
+    importProfileInput: document.getElementById("importProfileInput"),
     strandedKeeps: document.getElementById("strandedKeeps"),
     strandedKeepsList: document.getElementById("strandedKeepsList"),
     oldKeep: document.getElementById("oldKeep"),
@@ -141,12 +163,13 @@ const catalogs = readGameCatalogs(games);
     deleteProfileButton: document.getElementById("deleteProfileButton"),
     achievementsBoard: document.getElementById("achievementsBoard"),
     achievementsStatus: document.getElementById("achievementsStatus"),
-    achievementsActions: document.getElementById("achievementsActions"),
-    deleteSiteAchievementsButton: document.getElementById("deleteSiteAchievementsButton"),
-    deleteGameAchievementsButton: document.getElementById("deleteGameAchievementsButton"),
+    deleteAchievementsButton: document.getElementById("deleteAchievementsButton"),
+    deleteAchievementsStatus: document.getElementById("deleteAchievementsStatus"),
+    downloadProfileButton: document.getElementById("downloadProfileButton"),
+    downloadProfileStatus: document.getElementById("downloadProfileStatus"),
     gameProgressRollup: document.getElementById("gameProgressRollup"),
-    exportGameProgressButton: document.getElementById("exportGameProgressButton"),
-    importGameProgressInput: document.getElementById("importGameProgressInput"),
+    withSlabInput: document.getElementById("withSlabInput"),
+    withKeepInput: document.getElementById("withKeepInput"),
     deleteScoresButton: document.getElementById("deleteScoresButton"),
     gameProgressStatus: document.getElementById("gameProgressStatus"),
   };
@@ -195,6 +218,151 @@ const catalogs = readGameCatalogs(games);
       elements.renameStatus.textContent = error.message;
     }
   });
+  elements.downloadProfileButton.addEventListener("click", () => {
+    const settings = loadSettings();
+    // Another tab may have renamed or deleted the profile this page shows; its file would be empty.
+    if (settings.activeWeightsId !== shownProfileId && !profileIds(settings).includes(shownProfileId)) {
+      elements.downloadProfileStatus.textContent = `Profile ${shownProfileId} is no longer on this device. Reload the page and download again.`;
+      return;
+    }
+    let storage = null;
+    try {
+      storage = localStorage;
+    } catch {
+      // The browser refuses storage: the file then says what little the page still knows.
+    }
+    // The games' saves ride along as their own backup, and the line below says when they could not.
+    const games = jsonNumberSourceAccessAvailable() ? exportGameProgress() : { text: null, skipped: [], reason: "unsupported" };
+    const gamesSentence = games.text
+      ? skippedText(games.skipped)
+      : games.reason === "empty" && !games.skipped.length
+        ? ""
+        : ` Game achievements and high scores are not in the file${games.reason === "too-large" ? ": they are over the 1 MiB backup limit" : games.reason === "unsupported" ? ": this browser cannot back them up" : ""}.${skippedText(games.skipped)}`;
+    const parts = { withSlab: elements.withSlabInput.checked, withKeep: elements.withKeepInput.checked };
+    const text = JSON.stringify(profileDownload(settings, shownProfileId, storage, games.text, parts), null, 2) + "\n";
+    downloadFile(`beinsiculous-profile-${slugifyId(shownProfileId) || "profile"}.json`, [text], "application/json");
+    elements.downloadProfileStatus.textContent = `Profile ${shownProfileId} downloaded.${gamesSentence}`;
+  });
+  /** In words, what an import does to the slab or the keep this device holds for the profile. */
+  function whatBecomesOf(part, text) {
+    if (text === undefined) return `Its ${part} here stays as it is.`;
+    return text === null ? `The file has no ${part}, so the one here is removed.` : `Its ${part} here is replaced.`;
+  }
+
+  /** In words, what became of the games' saves a profile file carried. */
+  async function restoreTheGamesOf(file) {
+    if (file.gameProgressText === null) {
+      return file.hasUnreadGameSaves ? " Its game achievements and high scores are in an older form this site no longer reads, and were not restored." : "";
+    }
+    let outcome;
+    try {
+      outcome = await restoreGameProgress(file.gameProgressText);
+    } catch {
+      return " Its game achievements and high scores could not be restored in this browser.";
+    }
+    if (outcome.status === "restored") {
+      recentlyDeletedKeys.clear();
+      return ` Its game achievements and high scores were restored.${skippedText(outcome.skipped)}`;
+    }
+    if (outcome.status === "busy") return " Its game achievements and high scores were not restored: close open game pages and import the file again.";
+    if (outcome.status === "unavailable") return " Its game achievements and high scores could not be restored: this browser does not support coordinated game-progress restore.";
+    if (outcome.status === "partial") return ` Restoring its game achievements and high scores failed and the rollback was incomplete: ${outcome.message}`;
+    if (outcome.status === "failed") return ` Restoring its game achievements and high scores failed; the saves that were here were put back. ${outcome.message}`;
+    return ` Its game achievements and high scores were not restored: ${outcome.message}`;
+  }
+
+  elements.importProfileInput.addEventListener("change", async () => {
+    const chosen = elements.importProfileInput.files?.[0];
+    if (!chosen) return;
+    elements.importProfileInput.disabled = true;
+    try {
+      const file = readProfileFile(await chosen.text(), { withSlab: elements.withSlabInput.checked, withKeep: elements.withKeepInput.checked });
+      if (!file.ok) {
+        elements.downloadProfileStatus.textContent = file.reason;
+      } else if (file.onlyGameProgress) {
+        elements.downloadProfileStatus.textContent = "That file is a game progress backup from before game progress moved into the profile’s file. It holds no profile, so no profile was changed.";
+        elements.downloadProfileStatus.textContent += await restoreTheGamesOf(file);
+        refreshProgress(true);
+      } else if (!profileIsOnThisDevice(file.profileId) || confirm(`Profile ${file.profileId} is already on this device. Replace it with the file’s? ${whatBecomesOf("slab", file.slabText)} ${whatBecomesOf("keep", file.keepText)}`)) {
+        const settled = await settleSavedChangesBeforeImport(file);
+        let imported = false;
+        if (settled === null) {
+          elements.downloadProfileStatus.textContent = "Nothing was imported, and the changes saved on this site are as they were.";
+        } else {
+          try {
+            // The saved changes go first, to make room, and come back if the import is refused.
+            const written = await withProfilesLock(() => (settled.removesSavedChanges
+              ? writeOverSavedChanges(settled.texts, () => importProfile(settled.file))
+              : (importProfile(settled.file), { ok: true })));
+            imported = written.ok;
+            if (!written.ok) elements.downloadProfileStatus.textContent = `Nothing was imported. ${written.reason}`;
+          } catch {
+            elements.downloadProfileStatus.textContent = "This browser would not store the profile, so it was not imported.";
+            void renderKeep();
+          }
+        }
+        if (imported) {
+          // The page is redrawn before the games' saves are tried, so it shows the new profile
+          // whatever becomes of them.
+          elements.downloadProfileStatus.textContent = `Profile ${file.profileId} imported, and it is now the active profile.`;
+          renderProfile();
+          void renderKeep();
+          refreshProgress(true);
+          elements.downloadProfileStatus.textContent += await restoreTheGamesOf(file);
+          refreshProgress(true);
+          if (settled.notTaken.length > 0) await showChangesNotTaken(settled.notTaken);
+        }
+      }
+    } catch {
+      elements.downloadProfileStatus.textContent = "That file could not be read.";
+    } finally {
+      // Cleared so that choosing the same file again is still a change.
+      elements.importProfileInput.value = "";
+      elements.importProfileInput.disabled = false;
+    }
+  });
+  /** A profile's file imported over changes saved on the site. The changes are offered to the slab
+   *  in the file, and with one taken the file's keep is made again from that slab. A file with no
+   *  slab that reads has nowhere to put them: they are listed to copy, and removed only when the
+   *  person says so. Resolves `{ file, removesSavedChanges, texts, notTaken }`, the file to import
+   *  and the two slabs as they were stored when the person was asked, or null when the person
+   *  cancelled and nothing is to be imported. */
+  async function settleSavedChangesBeforeImport(file) {
+    const texts = slabTextsOf(file.profileId);
+    const untouched = { file, removesSavedChanges: false, texts, notTaken: [] };
+    // A slab that is not being imported leaves the profile's as it is, and its saved changes with it.
+    if (texts.savedText === null || file.slabText === undefined) return untouched;
+    const slab = file.slabText === null ? null : slabOfText(file.slabText);
+    const fortName = slab === null ? null : fortNameOfSlab(slab.name);
+    const reads = slab !== null && (await readSlab(slab.bytes, fortName)).ok;
+    const offer = reads ? await offerSavedChangesTo({ profileId: file.profileId, name: slab.name, bytes: slab.bytes }, QUESTIONS_ABOUT_SAVED_CHANGES) : null;
+    if (offer?.status === "cancelled") return null;
+    if (offer?.status === "taken") {
+      let { keepText } = file;
+      const stored = offer.taken.length > 0 && typeof keepText === "string" ? readKeepText(keepText) : null;
+      if (stored?.ok) {
+        const made = await keepsOfSlab(offer.bytes, fortName);
+        const holder = made.ok
+          ? made.holders.find((candidate) => candidate.made && candidate.type === stored.keep.meta.type && normalizeName(candidate.person) === normalizeName(stored.keep.meta.person))
+          : undefined;
+        if (holder !== undefined) keepText = JSON.stringify(holder.keep);
+      }
+      return { file: { ...file, keepText, slabText: slabText(slab.name, offer.bytes) }, removesSavedChanges: true, texts: offer.texts, notTaken: offer.notTaken };
+    }
+    // No slab in the file that reads, or saved changes that can no longer be worked out.
+    const slabs = await readSlabsOf(texts);
+    const lines = slabs.ok ? slabs.changes.map((change) => lineOfRejected(change, "The imported profile has no slab to take it.")) : [];
+    const agreed = lines.length > 0
+      ? await showNotTaken({
+          title: "Importing removes the saved changes",
+          lead: `The file has no slab that reads, so the changes saved on this site for profile ${file.profileId} have nowhere to go. Copy them if you want to make them again.`,
+          lines,
+          confirmLabel: "Remove the saved changes and import",
+        })
+      : confirm(`The changes saved on this site for profile ${file.profileId} can no longer be read, and importing removes them. Import the profile?`);
+    return agreed ? { file, removesSavedChanges: true, texts, notTaken: [] } : null;
+  }
+
   elements.duplicateProfileButton.addEventListener("click", async () => {
     const current = loadSettings();
     const takenIds = takenProfileIds(current);
@@ -215,7 +383,7 @@ const catalogs = readGameCatalogs(games);
     if (copied) location.reload();
   });
   elements.deleteProfileButton.addEventListener("click", async () => {
-    if (!confirm(`Delete profile ${shownProfileId} from this device? Its saved answers and its keep are removed.`)) return;
+    if (!confirm(`Delete profile ${shownProfileId} from this device? Its player, its saved answers, its slab, the changes saved to the slab on this site and its keep are removed.`)) return;
     let deleted = false;
     try {
       await withProfilesLock(() => deleteProfileWithKeep(shownProfileId));
@@ -229,46 +397,232 @@ const catalogs = readGameCatalogs(games);
       location.reload();
     }
   });
-  /** The profile whose keep the Keep panel is describing, for the same reason as shownProfileId. */
-  let shownKeepProfileId = null;
 
-  /** What is on this device, never what is in it: whose keep the active profile holds, any keep no
-   *  profile holds, and whether a keep from before the rebuild is still stored. */
-  function renderKeep() {
+  const SPREADSHEET_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
+  /** A button of a row. Its accessible name carries what it acts on, so a list of rows is not a list
+   *  of identical "Download" buttons. */
+  function rowButton(text, target, onClick) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = text;
+    button.setAttribute("aria-label", `${text}: ${target}`);
+    button.addEventListener("click", onClick);
+    return button;
+  }
+
+  /** A button whose words say all it does. `isDisabled` darkens it; the row it is on says why. */
+  function plainButton(text, isDisabled, onClick) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = text;
+    button.disabled = isDisabled;
+    button.addEventListener("click", onClick);
+    return button;
+  }
+
+  let savedSlabIsBeingMade = false;
+
+  /** Say what became of the saved slab, draw the panel again, and put the focus on the sentence:
+   *  the button that was pressed is gone with the list it was in. */
+  async function sayOfTheSavedSlab(sentence) {
+    elements.savedSlabStatus.textContent = sentence;
+    await renderKeep();
+    refreshProgress(true);
+    elements.savedSlabStatus.focus();
+  }
+
+  function row(label, buttons) {
+    const item = document.createElement("li");
+    const name = document.createElement("span");
+    name.className = "keep-row-name";
+    name.textContent = label;
+    item.append(name, ...buttons);
+    return item;
+  }
+
+  // Each row acts on the profile it was drawn for, never on "whichever is active now": the list is
+  // redrawn after a moment's work, and a row of the profile before can still be on the page.
+  function removeTheKeep(profileId) {
+    if (!confirm(`Remove the keep from profile ${profileId}? It is deleted from this device.`)) return;
+    forgetKeep(profileId);
+    void renderKeep();
+  }
+
+  async function setAsTheKeep(profileId, keep, profileHoldsAKeep) {
+    if (profileHoldsAKeep && !confirm(`Profile ${profileId} already holds a keep. Replace it with ${describeKeep(keep)}?`)) return;
+    try {
+      await withProfilesLock(() => saveKeepToActiveProfile(keep, profileId));
+    } catch (error) {
+      elements.keepStatus.textContent = error instanceof ProfileChanged ? error.message : "This browser would not store the keep. Nothing was changed.";
+      return;
+    }
+    unlockAchievement("moved-in");
+    void renderKeep();
+    refreshProgress(true);
+  }
+
+  /** A keep is named by the code of the person it is for. */
+  const codeOf = (keep) => keep.meta.person ?? `${keep.meta.type}’s ${wordForKeep(keep.meta.type)}`;
+
+  // Making the keeps of a saved slab takes a moment, and the panel can be asked to redraw meanwhile:
+  // only the newest drawing is put on the page.
+  let keepDrawings = 0;
+
+  /** What is on this device: the profile's slab, its keep, each other keep its slab makes, any keep
+   *  no profile holds, and whether a keep from before the rebuild is still stored. */
+  async function renderKeep() {
+    keepDrawings += 1;
+    const thisDrawing = keepDrawings;
     const stored = readActiveKeep();
-    shownKeepProfileId = stored.profileId;
-    elements.keepActions.hidden = stored.status === "none" || stored.status === "cleared";
-    if (stored.status === "keep") elements.keepStatus.textContent = `Profile ${stored.profileId} holds ${describeKeep(stored.keep)}.`;
-    else if (stored.status === "none") elements.keepStatus.textContent = `No keep is saved on profile ${stored.profileId} yet.`;
-    else elements.keepStatus.textContent = stored.reason;
+    const profileId = stored.profileId;
+    const slab = storedSlab(profileId);
+    const slabTexts = slabTextsOf(profileId);
+    let made = null;
+    let slabs = null;
+    if (slab) {
+      try {
+        made = await keepsOfSlab(slab.bytes, fortNameOfSlab(slab.name));
+      } catch {
+        made = { ok: false, reason: "The saved slab could not be read." };
+      }
+      try {
+        slabs = await readSlabsOf(slabTexts);
+      } catch {
+        slabs = { ok: false, reason: "The slab could not be read." };
+      }
+      if (thisDrawing !== keepDrawings) return;
+    }
 
-    const stranded = keepsWithoutAProfile().filter((profileId) => profileId !== stored.profileId);
+    const sentences = [];
+    if (stored.status === "keep") sentences.push(`Profile ${profileId} holds ${describeKeep(stored.keep)}.`);
+    else if (stored.status === "none") sentences.push(`No keep is saved on profile ${profileId} yet.`);
+    else sentences.push(stored.reason);
+    if (made && !made.ok) sentences.push(`The saved slab no longer makes keeps: ${made.reason}`);
+
+    const holdsAKeep = stored.status === "keep" || stored.status === "kept";
+    const isForTheSamePerson = (keep) => stored.status === "keep" && keep.meta.type === stored.keep.meta.type
+      && normalizeName(keep.meta.person) === normalizeName(stored.keep.meta.person);
+    // The slab may have been uploaded again since the profile's keep was made from it: the same
+    // person's keep is then listed twice, as the profile holds it and as the slab now makes it.
+    const isTheProfiles = (keep) => isForTheSamePerson(keep) && JSON.stringify(keep) === JSON.stringify(stored.keep);
+    // The stored file is made again with the slab only for the same holder, so a slab that has
+    // stopped naming that holder leaves the file as it was, and the page says so.
+    if (stored.status === "keep" && made?.ok && !made.holders.some((holder) => holder.made && isForTheSamePerson(holder.keep))) {
+      sentences.push(`The slab does not make ${describeKeep(stored.keep)}, so that file stays as it is whatever becomes of the slab.`);
+    }
+    elements.keepStatus.textContent = sentences.join(" ");
+    const rows = [];
+    if (slab) {
+      const hasSavedChanges = slabTexts.savedText !== null;
+      rows.push(row(`Slab: ${slab.name}`, [
+        rowButton("Delete", "the slab", () => {
+          if (!confirm(`Delete the slab saved on profile ${profileId} from this device? ${hasSavedChanges ? "The changes saved to it on this site are deleted with it. " : ""}The profile’s keep stays.`)) return;
+          forgetSlab(profileId);
+          forgetSavedSlab(profileId);
+          void renderKeep();
+        }),
+        rowButton("Download", "the slab", () => downloadFile(slabFileName(fortNameOfSlab(slab.name)), [slab.bytes], SPREADSHEET_TYPE)),
+      ]));
+      // The saved slab: the profile's with the changes made on the site. Its two buttons are always
+      // here, and the row says why they have nothing to do while the two slabs match.
+      const count = slabs?.ok ? slabs.changes.length : 0;
+      const label = !hasSavedChanges
+        ? "Changes saved on this site: none. The saved slab and the profile’s slab match, so there is nothing to make the profile’s and nothing to delete."
+        : slabs?.ok
+          ? `Changes saved on this site: ${count}, in this browser only and not yet in the profile’s slab.`
+          : "Changes saved on this site, which no longer read.";
+      rows.push(row(label, [
+        plainButton("Make the saved slab the profile’s slab", !hasSavedChanges, async () => {
+          // A second press while the first is still making the keeps would find the store changed
+          // by the first, and say nothing was changed over the first one's success.
+          if (savedSlabIsBeingMade) return;
+          savedSlabIsBeingMade = true;
+          let result;
+          try {
+            result = await makeSavedSlabTheProfiles(profileId);
+          } finally {
+            savedSlabIsBeingMade = false;
+          }
+          const word = stored.status === "keep" ? wordForKeep(stored.keep.meta.type) : "keep";
+          const becameOfTheFile = { remade: ` The profile’s ${word} was made again from it.`, left: ` The profile’s ${word} was left as it is, because the slab does not make it.`, none: "" };
+          await sayOfTheSavedSlab(result.ok ? `The saved slab is now the slab of profile ${profileId}.${becameOfTheFile[result.stored]}` : result.reason);
+        }),
+        plainButton("Delete every change", !hasSavedChanges, async () => {
+          if (!confirm(`Delete ${count === 1 ? "the change" : "every change"} saved on this site for profile ${profileId}? The profile’s slab stays as it is.`)) return;
+          const result = deleteSavedChanges(profileId);
+          await sayOfTheSavedSlab(result.ok ? "The saved changes were deleted. The profile’s slab is as it was." : result.reason);
+        }),
+      ]));
+    }
+    if (stored.status === "keep") {
+      rows.push(row(`${codeOf(stored.keep)}, this profile’s ${wordForKeep(stored.keep.meta.type)}`, [
+        rowButton("Remove from profile", codeOf(stored.keep), () => removeTheKeep(profileId)),
+        rowButton("Download", codeOf(stored.keep), () => downloadKeep(stored.keep)),
+      ]));
+    } else if (stored.status === "kept") {
+      rows.push(row("A saved keep this page cannot read", [rowButton("Remove from profile", "the saved keep", () => removeTheKeep(profileId))]));
+    }
+    for (const holder of made?.ok ? made.holders : []) {
+      if (!holder.made || isTheProfiles(holder.keep)) continue;
+      const label = isForTheSamePerson(holder.keep) ? `${codeOf(holder.keep)}, as the slab has it now` : codeOf(holder.keep);
+      rows.push(row(label, [
+        rowButton(`Set as profile’s ${wordForKeep(holder.keep.meta.type)}`, label, () => setAsTheKeep(profileId, holder.keep, holdsAKeep)),
+        rowButton("Download", label, () => downloadKeep(holder.keep)),
+      ]));
+    }
+    elements.keepRows.replaceChildren(...rows);
+
+    const stranded = keepsWithoutAProfile().filter((strandedId) => strandedId !== profileId);
     elements.strandedKeeps.hidden = stranded.length === 0;
-    elements.strandedKeepsList.replaceChildren(...stranded.map((profileId) => {
+    elements.strandedKeepsList.replaceChildren(...stranded.map((strandedId) => {
       const item = document.createElement("li");
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = `Delete the keep saved as ${profileId}`;
+      button.textContent = `Delete the keep saved as ${strandedId}`;
       button.addEventListener("click", () => {
-        if (!confirm(`Delete the keep saved as ${profileId} from this device?`)) return;
-        forgetKeep(profileId);
-        renderKeep();
+        if (!confirm(`Delete the keep saved as ${strandedId} from this device?`)) return;
+        forgetKeep(strandedId);
+        void renderKeep();
       });
       item.appendChild(button);
       return item;
     }));
+    for (const strandedId of savedSlabsWithoutAProfile().filter((slabId) => slabId !== profileId)) {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = `Delete the changes to a slab saved as ${strandedId}`;
+      button.addEventListener("click", () => {
+        if (!confirm(`Delete the changes to a slab saved as ${strandedId} from this device?`)) return;
+        forgetSavedSlab(strandedId);
+        void renderKeep();
+      });
+      item.appendChild(button);
+      elements.strandedKeepsList.appendChild(item);
+      elements.strandedKeeps.hidden = false;
+    }
+    for (const strandedId of slabsWithoutAProfile().filter((slabId) => slabId !== profileId)) {
+      const item = document.createElement("li");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = `Delete the slab saved as ${strandedId}`;
+      button.addEventListener("click", () => {
+        if (!confirm(`Delete the slab saved as ${strandedId} from this device?`)) return;
+        forgetSlab(strandedId);
+        void renderKeep();
+      });
+      item.appendChild(button);
+      elements.strandedKeepsList.appendChild(item);
+      elements.strandedKeeps.hidden = false;
+    }
     elements.oldKeep.hidden = !hasOldKeep();
   }
 
-  elements.deleteKeepButton.addEventListener("click", () => {
-    if (!confirm(`Delete the keep saved on profile ${shownKeepProfileId} from this device? Upload your slab again to bring it back.`)) return;
-    forgetKeep(shownKeepProfileId);
-    renderKeep();
-  });
   elements.deleteOldKeepButton.addEventListener("click", () => {
     if (!confirm("Delete the old keep from this device? This site can no longer show it.")) return;
     forgetOldKeep();
-    renderKeep();
+    void renderKeep();
   });
 
   const catalogs = readEmbeddedCatalogs(elements.achievementsBoard);
@@ -278,14 +632,12 @@ const catalogs = readGameCatalogs(games);
   let progressSignature = null;
 
   function renderAchievements() {
-    const { unlockedCount, totalCount } = renderAchievementsBoard(elements.achievementsBoard, {
-      includeLocked: true,
-      gameCatalogs: catalogs,
-    });
-    elements.achievementsActions.hidden = unlockedCount === 0;
+    // The catalogs give an unlocked game achievement its name and description as the manifest spells them.
+    const { unlockedCount } = renderAchievementsBoard(elements.achievementsBoard, { includeDescriptions: true, linkHeadings: true, gameCatalogs: catalogs });
+    elements.deleteAchievementsButton.hidden = unlockedCount === 0;
     elements.achievementsStatus.textContent = unlockedCount === 0
-      ? `Nothing unlocked on this device yet — ${totalCount} to find.`
-      : `${unlockedCount} of ${totalCount} achievements unlocked on this device.`;
+      ? "Nothing unlocked on this device yet."
+      : `${unlockedCount} ${unlockedCount === 1 ? "achievement" : "achievements"} unlocked on this device.`;
   }
 
   function currentProgressSignature() {
@@ -313,85 +665,37 @@ const catalogs = readGameCatalogs(games);
     return skipped.length ? ` Skipped: ${skipped.join(", ")}.` : "";
   }
 
-  const numberSourceAccess = jsonNumberSourceAccessAvailable();
-  const coordinationAccess = gameProgressLocksAvailable();
-  if (!numberSourceAccess || !coordinationAccess) {
-    elements.gameProgressStatus.textContent = [
-      !coordinationAccess ? "Import requires Web Locks in this browser." : "",
-      !numberSourceAccess ? "Backup and import require exact JSON number validation, which this browser does not support." : "",
-    ].filter(Boolean).join(" ");
-  }
-  elements.exportGameProgressButton.disabled = !numberSourceAccess;
-  elements.importGameProgressInput.disabled = !numberSourceAccess || !coordinationAccess;
-
-  elements.exportGameProgressButton.addEventListener("click", () => {
-    const result = exportGameProgress();
-    if (!result.text) {
-      elements.gameProgressStatus.textContent = result.reason === "too-large"
-        ? "This backup is over the 1 MiB restore limit; no file was downloaded."
-        : `No supported game progress is available to export.${skippedText(result.skipped)}`;
-      return;
-    }
-    const blob = new Blob([result.text], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "beinsiculous-game-progress.json";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 0);
-    elements.gameProgressStatus.textContent = `Game progress downloaded.${skippedText(result.skipped)}`;
-  });
-
-  elements.importGameProgressInput.addEventListener("change", async () => {
-    const file = elements.importGameProgressInput.files?.[0];
-    if (!file) return;
-    elements.importGameProgressInput.disabled = true;
-    try {
-      const outcome = await restoreGameProgress(await file.text());
-      if (outcome.status === "restored") {
-        recentlyDeletedKeys.clear();
-        elements.gameProgressStatus.textContent = `Restored ${outcome.written.length} save document${outcome.written.length === 1 ? "" : "s"}.${skippedText(outcome.skipped)}`;
-      } else {
-        elements.gameProgressStatus.textContent = outcome.status === "busy"
-          ? "Close open game pages and retry the import."
-          : outcome.status === "unavailable"
-            ? "This browser does not support coordinated game-progress restore."
-            : outcome.status === "partial"
-              ? `Import failed and rollback was incomplete: ${outcome.message}`
-              : outcome.status === "failed"
-                ? `Import failed; the original saves were restored. ${outcome.message}`
-                : outcome.message;
-      }
-      refreshProgress();
-    } finally {
-      elements.importGameProgressInput.value = "";
-      elements.importGameProgressInput.disabled = !numberSourceAccess || !coordinationAccess;
-    }
-  });
-
+  /** Delete every game's saves of one kind, with the site's own achievements when the kind is
+   *  achievements: one button deletes them all. The site's need no game page closed, so they go
+   *  first and whatever happens to the games', and the line under the button says what is left. */
   async function deleteGameDocuments(kind) {
     const closingInstruction = gameProgressLocksAvailable() ? "Close game pages before continuing." : "Close every game page first; this browser cannot detect them.";
-    if (!confirm(`Delete recorded ${kind === "scores" ? "high scores" : "game achievements"} from this device? ${closingInstruction}`)) return;
+    if (!confirm(`Delete ${kind === "scores" ? "recorded high scores" : "all achievements"} from this device? ${closingInstruction}`)) return;
     const keys = GAME_PROGRESS_V1_KEYS.filter((key) => key.endsWith(`.${kind}`));
-    const outcome = await withExclusiveGameProgressMutation(() => {
-      if (kind === "scores") clearGameScores(keys);
-      else clearGameAchievements(keys);
-      for (const key of keys) recentlyDeletedKeys.add(key);
-    }, { allowWithoutLock: true });
-    elements.gameProgressStatus.textContent = outcome.status === "busy"
-      ? "Close open game pages and retry deletion."
-      : `Recorded ${kind === "scores" ? "high scores" : "game achievements"} deleted.`;
-    refreshProgress();
+    if (kind === "achievements") clearSiteAchievements();
+    let gamesDeleted = false;
+    try {
+      const outcome = await withExclusiveGameProgressMutation(() => {
+        if (kind === "scores") clearGameScores(keys);
+        else clearGameAchievements(keys);
+        for (const key of keys) recentlyDeletedKeys.add(key);
+      }, { allowWithoutLock: true });
+      gamesDeleted = outcome.status !== "busy";
+    } catch {
+      // The browser refused the lock outright; the games' saves stand, and the line below says so.
+    }
+    if (kind === "scores") {
+      elements.gameProgressStatus.textContent = gamesDeleted ? "Recorded high scores deleted." : "Close open game pages and retry deletion.";
+    } else {
+      elements.deleteAchievementsStatus.textContent = gamesDeleted
+        ? "All achievements deleted."
+        : "Be Insiculous and FortKnight achievements deleted. The games’ are still here: close open game pages and delete again.";
+    }
+    refreshProgress(true);
   }
 
   elements.deleteScoresButton.addEventListener("click", () => { void deleteGameDocuments("scores"); });
-  elements.deleteGameAchievementsButton.addEventListener("click", () => { void deleteGameDocuments("achievements"); });
-  elements.deleteSiteAchievementsButton.addEventListener("click", () => {
-    if (!confirm("Delete Be Insiculous and FortKnight achievements from this device?")) return;
-    clearSiteAchievements();
-    elements.gameProgressStatus.textContent = "Site achievements deleted.";
-    refreshProgress(true);
-  });
+  elements.deleteAchievementsButton.addEventListener("click", () => { void deleteGameDocuments("achievements"); });
 
   window.addEventListener("storage", (event) => {
     if (!event.key || !progressKeys.includes(event.key)) return;
@@ -404,7 +708,7 @@ const catalogs = readGameCatalogs(games);
   window.addEventListener("pageshow", (event) => { if (event.persisted) refreshProgress(); });
 
   renderProfile();
-  renderKeep();
+  void renderKeep();
   refreshProgress(true);
 </script>
 
@@ -435,7 +739,42 @@ const catalogs = readGameCatalogs(games);
     overflow-wrap: anywhere;
   }
 
-  #importGameProgressInput {
+  #importProfileInput {
     max-width: 100%;
+  }
+
+  /* A fieldset is as wide as its longest word unless told otherwise, which at 200% text is wider
+     than a phone. */
+  .profile-file-parts {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0 0 1rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+  }
+
+  .keep-rows {
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .keep-rows :global(li) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .keep-rows :global(.keep-row-name) {
+    flex: 1 1 12rem;
+    overflow-wrap: anywhere;
   }
 </style>

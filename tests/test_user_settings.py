@@ -128,7 +128,8 @@ class SettingsMigrationTests(unittest.TestCase):
         """
         result = run_node(script, {})
         self.assertIsNone(result["unsavedActive"])
-        self.assertEqual(result["afterCreate"], ["family-time", ["my-weights", "family-time"], {"id": "family-time", "questionnaire": {"answers": {}}}], "a new profile is saved with nothing in it, and active")
+        self.assertEqual(result["afterCreate"], ["family-time", ["my-weights", "family-time"], {"id": "family-time", "questionnaire": {"answers": {}}}],
+                         "a new profile is saved and active at once, so the dropdown lists it")
         self.assertIn("already a profile", result["errors"]["duplicateUnsaved"])
         self.assertIn("needs a name", result["errors"]["blank"])
         self.assertIn("not been saved yet", result["errors"]["duplicateUnsavedSource"])

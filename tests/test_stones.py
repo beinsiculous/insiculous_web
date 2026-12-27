@@ -112,6 +112,18 @@ class StoneSchemaTest(unittest.TestCase):
         self.assertEqual(self.problems({**stone, "tabs": {"Tasks": [{**task, "Emoji": "🌱"}]}}), [], "a column of the fort's own")
         self.assertTrue(self.problems({**stone, "tabs": {"Tasks": [{"Task": "a row missing its other required headers"}]}}))
         self.assertTrue(self.problems({**stone, "tabs": {"Friends & Family": []}}), "a tab is named as the slab names it")
+        without_row_numbers = {key: value for key, value in stone.items() if key != "rowNumbers"}
+        self.assertTrue(self.problems(without_row_numbers), "a stone says where each row is in the slab")
+        self.assertEqual(self.problems({**stone, "rowNumbers": {**stone["rowNumbers"], "Tasks": [None] * len(stone["tabs"]["Tasks"])}}), [])
+        self.assertTrue(self.problems({**stone, "rowNumbers": {**stone["rowNumbers"], "Tasks": ["2"]}}))
+        self.assertTrue(self.problems({**stone, "rowNumbers": {**stone["rowNumbers"], "Tasks": [0]}}), "a row number counts from 1")
+        self.assertTrue(self.problems({**stone, "rowNumbers": {**stone["rowNumbers"], "Chores": []}}))
+        self.assertTrue(self.problems({**stone, "handedOut": {"Shopping": []}}), "only a tab whose rows belong to people has rows handed out")
+        self.assertTrue(self.problems({**stone, "formulas": {**stone["formulas"], "Tasks": ["Task"]}}), "one list of headers for each row")
+        self.assertTrue(self.problems({**stone, "fixed": {**stone["fixed"], "Tasks": ["no"]}}))
+        self.assertEqual(self.problems({**stone, "handedOut": {"Tasks": [{"rowNumber": 2, "cells": task}]}}), [])
+        self.assertTrue(self.problems({**stone, "handedOut": {"Tasks": [{"rowNumber": 0, "cells": task}]}}))
+        self.assertTrue(self.problems({**stone, "handedOut": {"Tasks": [{"cells": task}]}}))
 
 
 if __name__ == "__main__":

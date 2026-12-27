@@ -13,7 +13,7 @@ winConditions:
   - 'Put the patty on the right grill for P1 or the left grill for P2. A single point ahead wins once you reach seven. If both sides reach seven together, keep playing until someone leads.'
   - 'In the 4-Player Arena the first player or team to seven points wins. Play free-for-all with a grill each, or 2v2 with a grill for each team.'
 status: 'playable'
-wasm: '/games/tong/v18/game.js'
+wasm: '/games/tong/v19/game.js'
 editor: '/playground/pong/v11/game.js'
 playgroundProject: 'tong'
 controller:
@@ -24,18 +24,21 @@ controller:
     - action: 'action-1'
       label: 'Grip'
 screenshots:
-  - src: '/images/tong-play.png'
-    alt: 'Snip and Flip reach for the same patty. Their striped and checked grips have different bow ties.'
-  - src: '/images/tong-players.png'
-    alt: 'Snip previews the Snap pose with candy stripes and a mustard bow.'
+  - src: '/images/tong-play-2026-12.png'
+    alt: 'P1 in candy stripes and P2 in ice checks reach for the same patty, each with a bow tie under the hinge.'
+  - src: '/images/tong-players-2026-12.png'
+    alt: 'The guest in seat P1 closes its tips in the Snap pose, in candy stripes with a mustard bow.'
+editorScreenshot:
+  src: '/images/tong-play.png'
+  alt: 'Snip and Flip reach for the same patty. Their striped and checked grips have different bow ties.'
 capsule: '/images/capsules/ai_tong_capsule_256x256.png'
 namePlate: '/images/capsules/ai_tong_name_256x64.png'
 order: 1
 ---
 
-Pick candy stripes or ice checks for your handles. Clip a bow tie to the
-hinge and watch it turn with you. The same grips fit **The Food Pyramid**.
-You can wear a different pair in each game.
+Pick candy stripes or ice checks for your handles. Then hang something off
+them: a bow tie, a bandana, a bell, a wind-up key or a pair of sweatbands.
+Your tongs keep an eye on wherever you point them.
 
 Close the tips around a patty and head for the grill across the counter. You
 move more slowly with dinner in your jaws. If a rival gets there first, snatch

@@ -3,12 +3,18 @@
 //
 // One file input takes either. A slab is read, checked and chiselled into stones here in the browser,
 // and the page lists the keeps the slab names: each can be downloaded as a file, or saved to the
-// profile active on this device. A keep file, the kind a Champion hands a knight, is checked and
-// offered for saving the same way.
+// profile active on this device. A slab that reads is itself saved onto that profile, replacing the
+// one it held, so its keeps can be made again from the Profile page. A keep file, the kind a
+// Champion hands a knight, is checked and offered for saving the same way. When no profile is saved
+// on the device, choosing a file first asks for a name to save it under.
 //
 // Nothing is uploaded. The reading, the chiselling and the keeps are all src/lib/slab and
 // src/lib/keeps, which make no request; scripts/offline-check.mjs runs this whole page with the
 // network cut and fails on any request at all.
+//
+// A slab chosen while the profile holds changes saved on the site is not taken over them: it is
+// read first, and each saved change is offered to it in a pop-up, to put into it or to leave. What
+// is not taken is listed to copy. Cancel leaves the profile's slab and the saved changes as they were.
 //
 // A file that is refused changes nothing: whatever was listed stays listed and whatever was saved stays
 // saved. Only the status line says why.
@@ -19,7 +25,8 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
     <h1>Slabs to keep</h1>
     <p>
       Choose your fort’s slab, the Fort Knight spreadsheet, to make its keeps. Or choose a keep someone
-      gave you, to save it here. The file is read in your browser and is never uploaded.
+      gave you, to save it here. The file is read in your browser and is never uploaded. A slab is
+      saved onto your profile on this device, where the Profile page lists it with its keeps.
     </p>
     <div class="button-row">
       <label class="file-button">Choose a slab or a keep
@@ -45,13 +52,18 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
   import { unlockAchievement } from "../../lib/achievements.js";
   import { KEEP_CHANGED_EVENT } from "../../lib/keeps/keep-store.js";
   import { describeKeep, element } from "../../lib/keeps/keep-view.js";
-  import { keepHolders, makeKeep } from "../../lib/keeps/make-keep.js";
-  import { ProfileChanged, activeProfileKeep, readActiveKeep, saveKeepToActiveProfile } from "../../lib/keeps/profile-keeps.js";
+  import { keepsOfSlab } from "../../lib/keeps/keeps-of-slab.js";
+  import { fortNameOfSlab } from "../../lib/slab/fort-name.js";
+  import { ProfileChanged, activeProfileKeep, readActiveKeep, saveKeepToActiveProfile, saveSlabToActiveProfile } from "../../lib/keeps/profile-keeps.js";
+  import { QUESTIONS_ABOUT_SAVED_CHANGES, showChangesNotTaken } from "../../lib/keeps/saved-changes-questions.js";
+  import { offerSavedChangesTo, storeSlabOverSavedChanges } from "../../lib/keeps/saved-slab.js";
+  import { storedSavedSlabText } from "../../lib/keeps/slab-store.js";
   import { readKeepText } from "../../lib/keeps/read-keep.js";
-  import { chisel } from "../../lib/slab/chisel.js";
-  import { readSlab } from "../../lib/slab/read-slab.js";
+  import { downloadKeep } from "../../lib/download.js";
+  import { askProfileName } from "../../lib/profile-name-dialog.js";
+  import { unusedProfileName } from "../../lib/shared/profile-names.js";
   import { withProfilesLock } from "../../lib/shared/profiles-lock.js";
-  import { slugifyId } from "../../lib/shared/user-settings.js";
+  import { announceProfiles, createProfile, loadSettings, loadSettingsToChange, profileIds, saveSettings, takenPlayerCodes, takenProfileIds } from "../../lib/shared/user-settings.js";
   import { facePath } from "../../lib/faces.js";
 
   const fileInput = document.getElementById("fileInput");
@@ -75,7 +87,16 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
     }
   }
 
+  /** The slab the list was made from, until it is saved: with no profile named when it was read, it
+   *  is saved with the first keep that is. */
+  let slabNotYetSaved = null;
+
   async function save(keep) {
+    await nameAProfileWhenThereIsNone();
+    if (!profileIds(loadSettings()).length) {
+      fileStatus.textContent = "Nothing was saved, because no profile was named. You can still download it.";
+      return;
+    }
     const { profileId, hasKeep } = activeProfileKeep();
     if (hasKeep && !confirm(`Profile ${profileId} already holds a keep. Replace it with ${describeKeep(keep)}?`)) return;
     try {
@@ -90,19 +111,11 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
       return;
     }
     unlockAchievement("moved-in");
-    fileStatus.textContent = `Saved ${describeKeep(keep)} to profile ${profileId}.`;
+    fileStatus.textContent = `Saved ${describeKeep(keep)} to profile ${profileId}.${slabNotYetSaved ? ` The slab: ${(await saveTheSlab(profileId)).toLowerCase()}` : ""}`;
   }
 
   function download(keep) {
-    const name = `fort-knight-keep-${slugifyId(`${keep.meta.type} ${keep.meta.person ?? ""}`)}.json`;
-    const address = URL.createObjectURL(new Blob([JSON.stringify(keep, null, 2) + "\n"], { type: "application/json" }));
-    const link = element("a");
-    link.href = address;
-    link.download = name;
-    link.click();
-    // Not revoked at once: outside Chromium the download starts after this function returns, and an
-    // address revoked by then downloads nothing.
-    setTimeout(() => URL.revokeObjectURL(address), 60_000);
+    const name = downloadKeep(keep);
     fileStatus.textContent = `Downloaded ${describeKeep(keep)} as ${name}.`;
   }
 
@@ -114,7 +127,7 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
     const saveButton = element("button", null, "Save to this profile");
     saveButton.type = "button";
     saveButton.setAttribute("aria-label", `Save ${describeKeep(keep)} to this profile`);
-    saveButton.addEventListener("click", () => save(keep));
+    saveButton.addEventListener("click", () => { void save(keep); });
     row.appendChild(saveButton);
     if (canDownload) {
       const downloadButton = element("button", null, "Download");
@@ -131,30 +144,107 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
     keepsPanel.hidden = false;
   }
 
-  async function readChosenSlab(bytes) {
-    const slab = await readSlab(bytes);
-    if (!slab.ok) {
-      fileStatus.textContent = slab.reason;
-      return;
+  /** With no profile saved on the device, ask for the name of one to save to. Asked only once a file
+   *  has read, so a refused file changes nothing. Dismissing it saves nothing and loses nothing: the
+   *  keeps are still listed, and saving one asks again. */
+  async function nameAProfileWhenThereIsNone() {
+    const current = loadSettings();
+    if (profileIds(current).length) return;
+    const takenIds = takenProfileIds(current);
+    await askProfileName({
+      title: "Name the profile to save this to",
+      name: unusedProfileName(takenIds),
+      takenIds,
+      takenCodes: takenPlayerCodes(current),
+      confirmLabel: "Create profile",
+      canCancel: true,
+      commit(typedName, code) {
+        const settings = loadSettingsToChange(); // re-read here: the dialog may have been open a while
+        createProfile(settings, typedName, { code });
+        saveSettings(settings);
+        announceProfiles();
+        return settings.activeWeightsId;
+      },
+    });
+    describeSaved();
+  }
+
+  /** Save the slab that was read onto the active profile, and say in a few words what became of it.
+   *  `expectedProfileId` is the profile its keep was just saved on, when there is one. */
+  async function saveTheSlab(expectedProfileId) {
+    if (!profileIds(loadSettings()).length) return "It is not saved, because no profile was named.";
+    try {
+      const { name, bytes } = slabNotYetSaved;
+      const profileId = await withProfilesLock(() => saveSlabToActiveProfile(name, bytes, expectedProfileId));
+      slabNotYetSaved = null;
+      return `It is saved on profile ${profileId}.`;
+    } catch (error) {
+      if (error instanceof ProfileChanged) return "It is not saved, because the profile was changed in another tab.";
+      return "This browser would not store the slab, so it is not saved.";
     }
-    const stones = chisel(slab);
-    const holders = keepHolders(stones);
+  }
+
+  /** List the keeps a slab makes, and return in words how many there are. */
+  function listHolders(holders) {
     listKeeps(holders.map((holder) => {
-      if (holder.made) return keepRow(makeKeep(stones, holder), { canDownload: true });
+      if (holder.made) return keepRow(holder.keep, { canDownload: true });
       const row = element("li");
       row.appendChild(element("span", "keeps-who", `${holder.person}: a ${holder.type}’s keep is not made yet.`));
       return row;
     }));
     const made = holders.filter((holder) => holder.made).length;
-    fileStatus.textContent = `Read the slab. ${made} keep${made === 1 ? "" : "s"} can be made from it.`;
+    return `${made} keep${made === 1 ? "" : "s"} can be made from it.`;
   }
 
-  function readChosenKeep(text) {
+  /** A slab chosen over changes saved on the site: offer them to it, and store it with the ones
+   *  taken in it. The slab has already read. */
+  async function takeSlabOverSavedChanges(profileId, name, bytes) {
+    const offer = await offerSavedChangesTo({ profileId, name, bytes }, QUESTIONS_ABOUT_SAVED_CHANGES);
+    if (offer.status === "cancelled") {
+      fileStatus.textContent = "Nothing was changed. The slab was not taken, and the changes saved on this site are as they were.";
+      return;
+    }
+    if (offer.status === "refused") {
+      fileStatus.textContent = `The slab was not taken, because the changes saved on this site could not be worked out. ${offer.reason} Delete every change on the Profile page, then choose the slab again.`;
+      return;
+    }
+    try {
+      storeSlabOverSavedChanges(offer.texts, name, offer.bytes);
+    } catch (error) {
+      fileStatus.textContent = error.message;
+      return;
+    }
+    slabNotYetSaved = null;
+    const slab = await keepsOfSlab(offer.bytes, fortNameOfSlab(name));
+    const taken = offer.taken.length;
+    fileStatus.textContent = `Read the slab and put ${taken === 1 ? "1 saved change" : `${taken} saved changes`} into it. ${slab.ok ? listHolders(slab.holders) : ""} It is saved on profile ${profileId}.`;
+    if (offer.notTaken.length > 0) await showChangesNotTaken(offer.notTaken);
+  }
+
+  async function readChosenSlab(name, bytes) {
+    const slab = await keepsOfSlab(bytes, fortNameOfSlab(name));
+    if (!slab.ok) {
+      fileStatus.textContent = slab.reason;
+      return;
+    }
+    const { profileId } = activeProfileKeep();
+    if (storedSavedSlabText(profileId) !== null) {
+      await takeSlabOverSavedChanges(profileId, name, bytes);
+      return;
+    }
+    slabNotYetSaved = { name, bytes };
+    await nameAProfileWhenThereIsNone();
+    fileStatus.textContent = `Read the slab. ${listHolders(slab.holders)} ${await saveTheSlab()}`;
+  }
+
+  async function readChosenKeep(text) {
     const result = readKeepText(text);
     if (!result.ok) {
       fileStatus.textContent = result.reason;
       return;
     }
+    slabNotYetSaved = null;
+    await nameAProfileWhenThereIsNone();
     listKeeps([keepRow(result.keep, { canDownload: false })]);
     fileStatus.textContent = `Read ${describeKeep(result.keep)}.`;
   }
@@ -170,8 +260,8 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
       const bytes = new Uint8Array(await file.arrayBuffer());
       // Told apart by content, not by name: a spreadsheet is a zip, and every zip starts "PK".
       const isASpreadsheet = bytes[0] === 0x50 && bytes[1] === 0x4b;
-      if (isASpreadsheet) await readChosenSlab(bytes);
-      else readChosenKeep(new TextDecoder().decode(bytes));
+      if (isASpreadsheet) await readChosenSlab(file.name, bytes);
+      else await readChosenKeep(new TextDecoder().decode(bytes));
     } catch {
       fileStatus.textContent = "That file could not be read.";
     }
