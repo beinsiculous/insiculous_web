@@ -736,17 +736,17 @@ test('the keep a saved slab makes has its changed and added rows marked, and its
 
   const [changed, untouched] = tabs.Tasks;
   assert.equal(changed[SAVED_CHANGE].kind, 'changed');
-  assert.equal(savedTagOf(changed), 'Saved change');
+  assert.equal(savedTagOf(changed), 'Changed by a saved change.');
   assert.equal(profilesCell(changed, 'Task', false), 'Shake out the mats');
   assert.equal(profilesCell(changed, 'Subject', false), undefined);
   assert.equal(savedTagOf(untouched), null);
   assert.equal(profilesCell(untouched, 'Task', false), undefined);
-  assert.equal(savedTagOf(changed, false), 'Saved change, in a column not shown here');
+  assert.equal(savedTagOf(changed, false), 'Changed by a saved change, in a column not shown here.');
   // A cell that says "nothing" is not a blank one.
   assert.equal(profilesCell({ Note: 'nothing', [SAVED_CHANGE]: { kind: 'changed', before: { Note: null } } }, 'Note', false), 'nothing');
   assert.equal(profilesCell({ Note: '', [SAVED_CHANGE]: { kind: 'changed', before: { Note: null } } }, 'Note', false), undefined);
 
-  assert.equal(savedTagOf(tabs.Shopping.at(-1)), 'Saved, new row');
+  assert.equal(savedTagOf(tabs.Shopping.at(-1)), 'Added by a saved change.');
   assert.equal(tabs.Shopping.filter((row) => savedTagOf(row) !== null).length, 1);
 
   assert.deepEqual(savedRemovalsOf(keep, 'Tasks').map((row) => row.Task), ['Water the tomatoes']);
