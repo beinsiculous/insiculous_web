@@ -7,11 +7,11 @@
 // at a keep that is gone, and a household's keep is never stranded under a name no profile has.
 //
 // The profile operations in user-settings.js stay pure and know nothing of keeps. Pages that rename or
-// delete a profile call these instead.
+// delete a profile call these instead. Call each one that saves inside withProfilesLock.
 import { unlockAchievement } from "../achievements.js";
 import { KEEP_VERSION } from "./make-keep.js";
 import {
-  PROFILES_CHANGED_EVENT, activeWeights, deleteProfile, loadSettings, newProfileId, profileIds, renameProfile, saveSettings, setActiveWeights,
+  PROFILES_CHANGED_EVENT, activeWeights, deleteProfile, emptyProfile, forgetDeviceDefaultProfileId, loadSettings, loadSettingsToChange, newProfileId, profileIds, renameProfile, saveSettings, setActiveWeights,
 } from "../shared/user-settings.js";
 import { announceKeepChange, keepKey, keepProfileIds, readStoredKeep, storedKeepText } from "./keep-store.js";
 
@@ -73,7 +73,7 @@ export function activeProfileKeep() {
  *  keep. Another tab can switch profiles while that question is open; the save is then refused with
  *  ProfileChanged, because the profile it would land on is not the one they agreed to replace. */
 export function saveKeepToActiveProfile(keep, expectedProfileId) {
-  const settings = loadSettings();
+  const settings = loadSettingsToChange();
   const profileId = settings.activeWeightsId;
   if (expectedProfileId !== undefined && profileId !== expectedProfileId) {
     throw new ProfileChanged(`The active profile changed from ${expectedProfileId} to ${profileId} in another tab. Nothing was saved. Choose Save again to save to ${profileId}.`);
@@ -83,7 +83,7 @@ export function saveKeepToActiveProfile(keep, expectedProfileId) {
   localStorage.setItem(keepKey(profileId), JSON.stringify(keep));
   if (profileIsNew) {
     try {
-      setActiveWeights(settings, { id: profileId, questionnaire: { answers: {} } });
+      setActiveWeights(settings, emptyProfile(profileId));
       saveSettings(settings);
     } catch (error) {
       restoreKeepText(profileId, earlierText);
@@ -104,7 +104,7 @@ export function saveKeepToActiveProfile(keep, expectedProfileId) {
  *  household's, left by an interrupted operation, and a rename must neither overwrite it nor hand it
  *  to this profile. */
 export function renameProfileWithKeep(fromId, typedName) {
-  const settings = loadSettings();
+  const settings = loadSettingsToChange();
   if (!profileIds(settings).includes(fromId) && settings.activeWeightsId !== fromId) {
     throw new Error(`There is no profile called ${fromId} any more. Reload the page and try again.`);
   }
@@ -128,8 +128,9 @@ export function renameProfileWithKeep(fromId, typedName) {
 /** Delete a profile and its keep. The settings are saved first: if that is refused the keep is untouched,
  *  and once it succeeds the keep is removed, so deleting a profile never leaves its keep behind. */
 export function deleteProfileWithKeep(profileId) {
-  const settings = loadSettings();
+  const settings = loadSettingsToChange();
   deleteProfile(settings, profileId);
+  if (profileIds(settings).length === 0) forgetDeviceDefaultProfileId();
   saveSettings(settings);
   const hadKeep = storedKeepText(profileId) !== null;
   restoreKeepText(profileId, null);

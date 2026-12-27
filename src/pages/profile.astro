@@ -105,8 +105,9 @@ const catalogs = readGameCatalogs(games);
 </BaseLayout>
 
 <script>
-  import { activeWeights, duplicateProfile, loadSettings, profileIds, saveSettings, takenProfileIds } from "../lib/shared/user-settings.js";
+  import { activeWeights, duplicateProfile, loadSettings, loadSettingsToChange, profileIds, saveSettings, takenPlayerCodes, takenProfileIds } from "../lib/shared/user-settings.js";
   import { unusedProfileName } from "../lib/shared/profile-names.js";
+  import { withProfilesLock } from "../lib/shared/profiles-lock.js";
   import { askProfileName } from "../lib/profile-name-dialog.js";
   import { forgetKeep, forgetOldKeep, hasOldKeep } from "../lib/keeps/keep-store.js";
   import { describeKeep } from "../lib/keeps/keep-view.js";
@@ -180,14 +181,14 @@ const catalogs = readGameCatalogs(games);
     elements.renameStatus.textContent = "";
   });
 
-  elements.profileNameForm.addEventListener("submit", (event) => {
+  elements.profileNameForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const name = elements.profileNameInput.value;
     elements.renameStatus.textContent = "";
     if (!name.trim() || name.trim() === shownProfileId) return;
     // The name is the id (weights.<id>.json): everything saved under the old id moves; the nav dropdown follows on reload.
     try {
-      renameProfileWithKeep(shownProfileId, name);
+      await withProfilesLock(() => renameProfileWithKeep(shownProfileId, name));
       location.reload();
     } catch (error) {
       elements.renameStatus.textContent = error.message;
@@ -200,22 +201,23 @@ const catalogs = readGameCatalogs(games);
       title: `Name the copy of ${current.activeWeightsId}`,
       name: unusedProfileName(takenIds),
       takenIds,
+      takenCodes: takenPlayerCodes(current),
       confirmLabel: "Duplicate",
       canCancel: true,
-      commit(typed) {
-        const settings = loadSettings(); // re-read here: the dialog may have been open a while
-        duplicateProfile(settings, settings.activeWeightsId, typed);
+      commit(typed, code) {
+        const settings = loadSettingsToChange(); // re-read here: the dialog may have been open a while
+        duplicateProfile(settings, settings.activeWeightsId, typed, code);
         saveSettings(settings);
         return settings.activeWeightsId;
       },
     });
     if (copied) location.reload();
   });
-  elements.deleteProfileButton.addEventListener("click", () => {
+  elements.deleteProfileButton.addEventListener("click", async () => {
     if (!confirm(`Delete profile ${shownProfileId} from this device? Its saved answers and its keep are removed.`)) return;
     let deleted = false;
     try {
-      deleteProfileWithKeep(shownProfileId);
+      await withProfilesLock(() => deleteProfileWithKeep(shownProfileId));
       deleted = true;
     } catch (error) {
       elements.profileStatus.textContent = error.message;

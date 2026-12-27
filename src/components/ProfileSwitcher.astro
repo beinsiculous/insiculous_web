@@ -21,7 +21,8 @@
   <slot />
 </div>
 <script>
-  import { PROFILES_CHANGED_EVENT, loadSettings, profileIds, saveSettings, switchProfile } from "../lib/shared/user-settings.js";
+  import { withProfilesLock } from "../lib/shared/profiles-lock.js";
+  import { PROFILES_CHANGED_EVENT, loadSettings, loadSettingsToChange, profileIds, saveSettings, switchProfile } from "../lib/shared/user-settings.js";
 
   const container = document.getElementById("navProfile");
   const select = document.getElementById("navProfileSelect");
@@ -45,13 +46,15 @@
     select.value = activeId && options.some((option) => option.value === activeId) ? activeId : savedIds[0];
   }
 
-  select.addEventListener("change", () => {
-    const current = loadSettings(); // another tab may have saved meanwhile
+  select.addEventListener("change", async () => {
     // Captured first, so a failed switch can put the dropdown back where it was.
-    const previousId = current.activeWeightsId;
+    const previousId = loadSettings().activeWeightsId;
     try {
-      switchProfile(current, select.value);
-      saveSettings(current);
+      await withProfilesLock(() => {
+        const current = loadSettingsToChange(); // another tab may have saved meanwhile
+        switchProfile(current, select.value);
+        saveSettings(current);
+      });
       location.reload();
     } catch (error) {
       alert(error.message);

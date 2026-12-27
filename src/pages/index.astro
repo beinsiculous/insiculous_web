@@ -78,7 +78,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   import { PROFILE_PATH } from "../lib/faces.js";
   import { withBase } from "../lib/paths.js";
   import { unusedProfileName } from "../lib/shared/profile-names.js";
-  import { createProfile, loadSettings, profileIds, saveSettings, takenProfileIds } from "../lib/shared/user-settings.js";
+  import { PROFILES_CHANGED_EVENT, createProfile, loadSettings, loadSettingsToChange, saveSettings, takenPlayerCodes, takenProfileIds } from "../lib/shared/user-settings.js";
 
   // The button starts hidden and is revealed here: it does nothing without JavaScript, and a dead
   // button is worse than no button (the FortKnight overview's create-profile button sets the rule).
@@ -96,12 +96,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       title: "Create a profile",
       name: unusedProfileName(takenIds),
       takenIds,
+      takenCodes: takenPlayerCodes(current),
       confirmLabel: "Create profile",
       canCancel: true,
-      commit(typedName) {
-        const settings = loadSettings(); // re-read here: the dialog may have been open a while
-        createProfile(settings, typedName);
+      commit(typedName, code) {
+        const settings = loadSettingsToChange(); // re-read here: the dialog may have been open a while
+        createProfile(settings, typedName, { code });
         saveSettings(settings);
+        document.dispatchEvent(new Event(PROFILES_CHANGED_EVENT));
         return settings.activeWeightsId;
       },
     });

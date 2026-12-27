@@ -50,6 +50,7 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
   import { readKeepText } from "../../lib/keeps/read-keep.js";
   import { chisel } from "../../lib/slab/chisel.js";
   import { readSlab } from "../../lib/slab/read-slab.js";
+  import { withProfilesLock } from "../../lib/shared/profiles-lock.js";
   import { slugifyId } from "../../lib/shared/user-settings.js";
   import { facePath } from "../../lib/faces.js";
 
@@ -74,13 +75,13 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
     }
   }
 
-  function save(keep) {
+  async function save(keep) {
     const { profileId, hasKeep } = activeProfileKeep();
     if (hasKeep && !confirm(`Profile ${profileId} already holds a keep. Replace it with ${describeKeep(keep)}?`)) return;
     try {
       // The profile named in the question above is passed along, so a profile switched in another tab
       // while the question was open is refused, not silently written to.
-      saveKeepToActiveProfile(keep, profileId);
+      await withProfilesLock(() => saveKeepToActiveProfile(keep, profileId));
     } catch (error) {
       fileStatus.textContent = error instanceof ProfileChanged
         ? error.message

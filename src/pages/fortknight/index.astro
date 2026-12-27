@@ -130,16 +130,14 @@ const keepPage = facePath("fortknight", "keep/");
 </script>
 
 <script>
-  import { loadSettings, newProfileId, profileIds, saveSettings, setActiveWeights, takenProfileIds } from "../../lib/shared/user-settings.js";
+  import { createProfile, loadSettings, loadSettingsToChange, profileIds, saveSettings, takenPlayerCodes, takenProfileIds } from "../../lib/shared/user-settings.js";
+  import { askProfileName } from "../../lib/profile-name-dialog.js";
   import { unusedProfileName } from "../../lib/shared/profile-names.js";
   import { PROFILE_PATH } from "../../lib/faces.js";
   import { withBase } from "../../lib/paths.js";
 
-  // Creating a profile lives here for good. It writes a real, saved profile rather than only making one
-  // active: `createProfile` sets the active id and leaves the saving to its caller, and the creation chain
-  // that used to do that is gone — which is the whole reason the nav's "New profile…" is not offered
-  // (src/components/ProfileSwitcher.astro). The name is rolled for you; you can change it on the Profile
-  // page, which is where this lands.
+  // The name and code are rolled for you and can be changed in the pop-up, or on the Profile page, which
+  // is where this lands.
   //
   // The button starts hidden and is only revealed here: it is the one control on the page that does
   // nothing without JavaScript, and a dead button is worse than no button.
@@ -154,18 +152,26 @@ const keepPage = facePath("fortknight", "keep/");
       : "No profile on this device yet.";
   }
 
-  createButton.addEventListener("click", () => {
-    const settings = loadSettings(); // re-read: another tab may have saved since this page loaded
-    try {
-      const id = newProfileId(settings, unusedProfileName(takenProfileIds(settings)));
-      setActiveWeights(settings, { id, questionnaire: { answers: {} } });
-      saveSettings(settings);
-      // withBase, not the bare PROFILE_PATH: it is site-root relative, and from /fortknight/ the bare
-      // form would resolve to /fortknight/profile/. FaceLayout builds the nav's link the same way.
-      location.href = withBase(PROFILE_PATH);
-    } catch (error) {
-      status.textContent = error.message;
-    }
+  createButton.addEventListener("click", async () => {
+    const current = loadSettings();
+    const takenIds = takenProfileIds(current);
+    const created = await askProfileName({
+      title: "Create a profile",
+      name: unusedProfileName(takenIds),
+      takenIds,
+      takenCodes: takenPlayerCodes(current),
+      confirmLabel: "Create profile",
+      canCancel: true,
+      commit(typedName, code) {
+        const settings = loadSettingsToChange(); // re-read here: the dialog may have been open a while
+        createProfile(settings, typedName, { code });
+        saveSettings(settings);
+        return settings.activeWeightsId;
+      },
+    });
+    // withBase, not the bare PROFILE_PATH: it is site-root relative, and from /fortknight/ the bare
+    // form would resolve to /fortknight/profile/. FaceLayout builds the nav's link the same way.
+    if (created) location.href = withBase(PROFILE_PATH);
   });
 
   render();

@@ -132,7 +132,9 @@ saved players, choose **Guest** for a seat to play without changing a saved
 outfit. Pause and open **Players** to change gear during a match.
 
 Everyone who plays in this browser shares scores and achievements. The
-site profile is separate. A game progress backup includes high scores and
+site profile is separate until a game's bundle can use it. It holds a code
+of 1 to 3 characters, a color and a look for each game. The site writes
+them and the game reads them (`src/lib/save-player.js`). A game progress backup includes high scores and
 achievements only. If storage is blocked, outfits work for the session.
 Clearing site data removes saved players along with other local data.
 
