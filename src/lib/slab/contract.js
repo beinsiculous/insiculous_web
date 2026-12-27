@@ -16,7 +16,7 @@
 
 export const SLAB_TABS = Object.freeze([
   { tab: "Cleaning", category: "Cleaning", required: ["Room"], readWhenPresent: [] },
-  { tab: "Friends&Family", category: "Friends & Family", required: ["Code", "Keep"], readWhenPresent: [] },
+  { tab: "Friends&Family", category: "Friends & Family", required: ["Code", "Keep", "Responsibility"], readWhenPresent: [] },
   { tab: "Health", category: "Health", required: [], readWhenPresent: [] },
   { tab: "Meals", category: "Meals", required: ["Season"], readWhenPresent: [] },
   { tab: "Operations", category: "Operations", required: ["Day Key", "Weekday"], readWhenPresent: ["MEAL/TASK", "Day Type", "7:30 AM Inspection"] },
@@ -51,6 +51,19 @@ export const OFF_SCREEN_MARK = "!";
  *  column travels with every row of its tab, and a marked tab travels whole, whoever the keep is for.
  *  The mark is on the tab or the column, never part of its name. */
 export const SHARED_MARK = "@";
+/** What a fort starts a tab's name or a header with to keep it to the slab: such a tab or column is
+ *  not read, so it is in no stone and no keep, the Champion's included, and on no page. */
+export const SLAB_ONLY_PREFIX = "000";
+/** The same three rules in words, for a fort that would sooner choose from a dropdown than type a mark:
+ *  a rules row, the row directly under a tab's headers, says one of these under a column, in any letter
+ *  case. What a rules row says is added to what the header's own marks say. */
+export const RULES_ROW_WORDS = Object.freeze({
+  "slab only": Object.freeze({ slabOnly: true }),
+  "off screen": Object.freeze({ offScreen: true }),
+  "every keep": Object.freeze({ everyKeep: true }),
+  "off screen and every keep": Object.freeze({ offScreen: true, everyKeep: true }),
+  "every keep and off screen": Object.freeze({ offScreen: true, everyKeep: true }),
+});
 /** The mark before this one, named only to tell a fort that still writes it what to write instead. */
 export const FORMER_OFF_SCREEN_MARK = "*";
 
@@ -60,7 +73,7 @@ export const FORMER_OFF_SCREEN_MARK = "*";
  *  The other columns the site reads are read and shown both, so a fort may still keep one off the screen. */
 export const HEADERS_THE_SITE_READS = Object.freeze({
   Cleaning: ["Room"],
-  "Friends&Family": ["Code", "Keep"],
+  "Friends&Family": ["Code", "Keep", "Responsibility"],
   Operations: ["Day Key", "Weekday", "7:30 AM Inspection"],
   Events: ["Day Key", "Category"],
   Tasks: ["Day Key", "Category"],
@@ -70,6 +83,10 @@ export const HEADERS_THE_SITE_READS = Object.freeze({
  *  of a wheel, the seasons and the blocks of the day, the emojis stand in the slices where numbers
  *  otherwise do. It is never required. */
 export const EMOJI_HEADER = "Emoji";
+
+/** The keep types a `Responsibility` cell may name the holders of: a knight is responsible for royals
+ *  and guests, never for another knight or the Champion. */
+export const KEEP_TYPES_LOOKED_AFTER = Object.freeze(["Royal", "Guest"]);
 
 /** The weekday a fortnight starts on when the slab's `Operations` tab is empty. */
 export const DEFAULT_START_WEEKDAY = "Sunday";

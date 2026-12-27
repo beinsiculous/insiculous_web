@@ -250,7 +250,11 @@ export function gameAchievementProgress(catalog) {
  * for `h2` to avoid skipping a level; under an `h2` section header — `/profile/`, `/games/` and a
  * game's play page — the default `h3` is right.
  *
- * @param {{ types?: string[], includeLocked?: boolean, includeDescriptions?: boolean, gameCatalogs?: import("./games-catalog.js").GameCatalog[], gameSlugs?: string[], headingLevel?: number }} [options]
+ * `linkHeadings` (default false) makes a game's title in its heading a link to the game's play
+ * page and the word FortKnight a link to the planner's Overview. The profile's board asks for it;
+ * a game's own play page must not, since its heading would link to the page it is on.
+ *
+ * @param {{ types?: string[], includeLocked?: boolean, includeDescriptions?: boolean, gameCatalogs?: import("./games-catalog.js").GameCatalog[], gameSlugs?: string[], headingLevel?: number, linkHeadings?: boolean }} [options]
  */
 export function renderAchievementsBoard(
   container,
@@ -263,6 +267,7 @@ export function renderAchievementsBoard(
     gameCatalogs = /** @type {import("./games-catalog.js").GameCatalog[]} */ ([]),
     gameSlugs = /** @type {string[] | undefined} */ (undefined),
     headingLevel = 3,
+    linkHeadings = false,
   } = {}
 ) {
   const wanted = new Set(types);
@@ -271,13 +276,24 @@ export function renderAchievementsBoard(
   let unlockedCount = 0;
   let totalCount = 0;
 
-  const renderGroup = (heading, rows, note = null, fullListKnown = false) => {
+  const renderGroup = (heading, rows, note = null, fullListKnown = false, href = null) => {
     if (!rows.length) return;
     const headingElement = document.createElement(`h${headingLevel}`);
     const unlockedGroupCount = rows.filter((row) => !row.locked).length;
-    headingElement.textContent = fullListKnown
-      ? `${heading} — ${unlockedGroupCount} of ${rows.length} unlocked`
-      : `${heading} — ${unlockedGroupCount} unlocked`;
+    const count = fullListKnown
+      ? `${unlockedGroupCount} of ${rows.length} unlocked`
+      : `${unlockedGroupCount} unlocked`;
+    if (linkHeadings && href) {
+      const link = document.createElement("a");
+      link.className = "heading-link";
+      link.href = href;
+      link.textContent = heading;
+      const countElement = document.createElement("span");
+      countElement.textContent = ` — ${count}`;
+      headingElement.append(link, countElement);
+    } else {
+      headingElement.textContent = `${heading} — ${count}`;
+    }
     const list = document.createElement("ul");
     list.className = "achievement-list";
     for (const row of rows) {
@@ -315,6 +331,7 @@ export function renderAchievementsBoard(
         const catalog = catalogsBySlug.get(slug);
         const unlocks = loadGameUnlocks(slug);
         const title = catalog?.title || defaultTitle;
+        const playPage = `/games/${slug}/`;
 
         if (!catalog) {
           if (!unlocks.length) continue;
@@ -327,7 +344,8 @@ export function renderAchievementsBoard(
             includeLocked
               ? "The full achievement list lives in the game — this board only sees what this browser has unlocked."
               : null,
-            false
+            false,
+            playPage
           );
         } else if (!includeLocked) {
           if (!unlocks.length) continue;
@@ -345,7 +363,8 @@ export function renderAchievementsBoard(
               };
             }),
             null,
-            false
+            false,
+            playPage
           );
         } else {
           const catalogEntriesById = new Map(
@@ -371,11 +390,12 @@ export function renderAchievementsBoard(
             }));
 
           const rows = [...unlockedRows, ...lockedRows];
-          renderGroup(title, rows, null, true);
+          renderGroup(title, rows, null, true, playPage);
         }
       }
     } else {
       const heading = type === "fortknight" ? "FortKnight" : "Be Insiculous";
+      const href = type === "fortknight" ? "/fortknight/" : null;
       const unlocked = siteUnlocks.filter((unlock) => unlock.type === type);
       if (includeLocked) {
         const unlockedIds = new Set(unlocked.map((unlock) => unlock.id));
@@ -393,13 +413,14 @@ export function renderAchievementsBoard(
             locked: true,
           })),
         ];
-        renderGroup(heading, rows, null, true);
+        renderGroup(heading, rows, null, true, href);
       } else {
         renderGroup(
           heading,
           unlocked.map((unlock) => ({ title: unlock.title, description: includeDescriptions ? unlock.description : "", unlockedAt: unlock.unlockedAt })),
           null,
-          false
+          false,
+          href
         );
       }
     }

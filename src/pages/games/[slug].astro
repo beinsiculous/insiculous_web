@@ -30,7 +30,8 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
 <BaseLayout title={`${game.data.title} — Be Insiculous`} description={game.data.blurb} wideMain={true}>
   <header class="game-header">
     <h1>{game.data.title}</h1>
-    <StatusBadge status={game.data.status} />
+    {/* Every game here is playable, so that tag said nothing; a game that is not yet still gets its tag. */}
+    {game.data.status !== 'playable' && <StatusBadge status={game.data.status} />}
   </header>
   <p class="blurb">{game.data.blurb}</p>
 
@@ -48,6 +49,9 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
     />
 
     <aside class="game-information" aria-label={`${game.data.title} information`}>
+      <div class="button-row games-link">
+        <a class="button" href="/games/">browse the games →</a>
+      </div>
       <section>
         <h2>Default controls</h2>
         <p class="muted">Keys you remap in the game take precedence over these defaults.</p>

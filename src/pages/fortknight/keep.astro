@@ -49,6 +49,7 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
   import { KEEP_CHANGED_EVENT } from "../../lib/keeps/keep-store.js";
   import { describeKeep, element } from "../../lib/keeps/keep-view.js";
   import { keepsOfSlab } from "../../lib/keeps/keeps-of-slab.js";
+  import { fortNameOfSlab } from "../../lib/slab/fort-name.js";
   import { ProfileChanged, activeProfileKeep, readActiveKeep, saveKeepToActiveProfile, saveSlabToActiveProfile } from "../../lib/keeps/profile-keeps.js";
   import { readKeepText } from "../../lib/keeps/read-keep.js";
   import { downloadKeep } from "../../lib/download.js";
@@ -171,7 +172,7 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
   }
 
   async function readChosenSlab(name, bytes) {
-    const slab = await keepsOfSlab(bytes);
+    const slab = await keepsOfSlab(bytes, fortNameOfSlab(name));
     if (!slab.ok) {
       fileStatus.textContent = slab.reason;
       return;

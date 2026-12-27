@@ -50,7 +50,9 @@ function findTagEnd(xml, tagStart) {
 
 /** The document's tokens, in order: `{ type: "open", name, attributes, selfClosing }`,
  *  `{ type: "close", name }` and `{ type: "text", text }`. Declarations, comments and processing
- *  instructions are skipped. */
+ *  instructions are skipped. A tag also says where it is, for the code that changes a part in its own
+ *  text: `start` and `end`, the offsets of its `<` and of the character after its `>`, and
+ *  `qualifiedName`, its name as written, prefix included. */
 export function* xmlTokens(xml) {
   let position = 0;
   while (position < xml.length) {
@@ -73,15 +75,16 @@ export function* xmlTokens(xml) {
       position = tagEnd + 1;
       if (body.startsWith("?") || body.startsWith("!")) continue;
       if (body.startsWith("/")) {
-        yield { type: "close", name: localName(body.slice(1).trim()) };
+        yield { type: "close", name: localName(body.slice(1).trim()), qualifiedName: body.slice(1).trim(), start: tagStart, end: position };
         continue;
       }
       const selfClosing = body.endsWith("/");
       const content = selfClosing ? body.slice(0, -1) : body;
       const nameEnd = content.search(/\s/);
-      const name = localName(nameEnd === -1 ? content : content.slice(0, nameEnd));
+      const qualifiedName = nameEnd === -1 ? content : content.slice(0, nameEnd);
+      const name = localName(qualifiedName);
       const attributes = nameEnd === -1 ? {} : readAttributes(content.slice(nameEnd));
-      yield { type: "open", name, attributes, selfClosing };
+      yield { type: "open", name, qualifiedName, attributes, selfClosing, start: tagStart, end: position };
     }
   }
 }

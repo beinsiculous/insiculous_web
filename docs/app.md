@@ -23,7 +23,7 @@ their own device. **Nothing is uploaded, and there is no backend to upload to.**
 |---|---|
 | `/fortknight/` | **Overview.** Prose saying what the product is, which is also the no-keep state and the no-JavaScript fallback. With a keep saved on the active profile, the fortnight takes the prose's place: a strip of seven day tiles, the card of today (weekday and date, day number, `MEAL/TASK` and `Day Type`, the 7:30 AM inspection, its tasks and events counted in two circles that link down to the lists, and a line for each stretch of time the day is in: its season, with a link to the page of each tab kept by season, and the `Work` block the clock is in), the second week's strip, the Fort Knight stone's three tabs as they stand today (today's tasks under their subjects and today's events, each with an **All 14 days** button, and the `Shopping` tab whole; `src/lib/keeps/stone-sections.js`), and the wheel of the year's seasons with its list. A wheel's slices and its list carry numbers, or the emojis of the tab's `Emoji` column when every slice has one of its own (`src/lib/keeps/emoji.js`). The Fort Knight stone is the agenda itself, so the Overview is where it is drawn and it has no page of its own. Where fourteen tiles fit in a row the two weeks sit side by side at the top. Each tile links to its day page. Carries the Create-a-profile button. |
 | `/fortknight/keep/` | **Slabs to keep.** One file input takes a slab (`.xlsx`) or a keep (`.json`), told apart by content. A slab is read and chiselled, saved onto the active profile as the file it was, and the page lists the keeps it names: each can be saved to the active profile or downloaded. With no profile saved, choosing a file first asks for a profile's name. `/profile/` lists the saved slab, the profile's keep and each other keep the slab makes, and downloads or imports the whole profile as one file. A keep file is checked and offered for saving. A type not made yet is listed as not made yet. A refused file changes nothing; the status line says why. |
-| `/fortknight/days/1/` to `/fortknight/days/14/` | **A day.** The Overview's fortnight with this day in the card instead of today, drawn by the same code (`src/lib/keeps/fortnight-view.js`), without the wheel. The block of the day is shown on today's card only. Previous and next links count from 1 to 14. |
+| `/fortknight/days/1/` to `/fortknight/days/14/` | **A day.** The Overview's fortnight with this day in the card instead of today, drawn by the same code (`src/lib/keeps/fortnight-view.js`), without the wheel. The block of the day is shown on today's card only. Previous and next links count from 1 to 14; the brand and the Stones dropdown lead back to the Overview. |
 | `/fortknight/<stone>/` | **A stone.** One page for each of seven stones through `src/pages/fortknight/[stone].astro`: `fixknit`, `forkknife`, `freshkeep`, `folkknowledge`, `foekiss`, `funknee`, `fretknot`. Each tab is drawn as it stands today (`src/lib/keeps/stone-today.js`): a tab kept by day (`Operations`, `Events`, `Tasks`) shows today's rows, and says so when there are none, with an **All 14 days** button; a tab kept by season (`Meals`, `Spirituality&Development`) shows the row of the season it is, with **Next season** and **All seasons** buttons, the wheel of the year and a link to each other tab kept by the same seasons; `Work` shows the row of the block the clock is in, with **Next block** and **All blocks** and, when the blocks make up one whole day, a wheel of the day. `Friends&Family` shows the row of the person the keep is for, with an **All fort knights** button that lists every row under Champion fort knights, Guest fort knights, Royal fort knights and Fort knights, then the rows that receive no keep (`src/lib/keeps/fort-knights.js`). Any other tab with no time in it is a table of all its rows. The eighth stone, Fort Knight, is drawn on the Overview, and `stonePath()` in `src/lib/faces.js` sends every link to it there. A tab whose name the fort marked with `!` shows one sentence saying so. When the days have no dates a tab kept by day or by season is drawn whole. |
 | `/fortknight/achievements/` | **Achievements.** The active profile's unlocked fortnight achievements, read from the site's achievement store. |
 
@@ -95,7 +95,7 @@ None of these makes a request. The two formats are specified in `docs/keep-forma
 
 ### Keeps and storage
 
-- **Two types are made.** A Champion's keep is every stone whole. A Knight's keep holds their own
+- **Two types are made.** A Champion's fort is every stone whole. A Knight's keep holds their own
   `Friends&Family` row, the `Events` and `Tasks` rows that name them, `Operations`, `Work` and
   `Shopping` whole, and of every other tab only the columns the site reads. A column or a tab the
   fort ends with `@` in its slab travels in every keep, a column with every row of its tab and a
@@ -125,11 +125,11 @@ None of these makes a request. The two formats are specified in `docs/keep-forma
   `*.xlsx` is gitignored. The tests and gates build an invented household's slab in memory
   (`tests/slab_fixture.mjs`) and make their keeps from it.
 - `scripts/offline-check.mjs` (`npm run offline`, in `npm run verify` and the deploy workflow)
-  cuts the network, uploads the invented slab, saves the Champion's keep, downloads a Knight's
+  cuts the network, uploads the invented slab, saves the Champion's fort, downloads a Knight's
   keep, loads that file back and opens the pages that draw the saved keep. Any request made while
   a page holds a household's file fails the gate.
 - The accessibility, announce, keyboard and layout gates audit the keep-fed pages with a
-  Champion's keep made the same way (`scripts/lib/a11y-scenarios.mjs`). Only the accessibility
+  Champion's fort made the same way (`scripts/lib/a11y-scenarios.mjs`). Only the accessibility
   gate, `scripts/a11y-check.mjs`, audits them a second time with a Knight's keep.
 
 ### Not built yet
