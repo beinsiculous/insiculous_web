@@ -132,9 +132,16 @@ saved players, choose **Guest** for a seat to play without changing a saved
 outfit. Pause and open **Players** to change gear during a match.
 
 Everyone who plays in this browser shares scores and achievements. The
-site profile is separate. A profile’s file carries the games’ high scores and
-achievements, never the players. If storage is blocked, outfits work for the session.
+site profile holds a code
+of 1 to 3 characters, a color and a look for each game. The site writes
+them and the game reads them (`src/lib/save-player.js`). A profile’s file carries them with the games’
+high scores and achievements, never the players a game saved on its own. If storage is blocked, outfits
+work for the session.
 Clearing site data removes saved players along with other local data.
+
+`/profile/player/` changes the active profile's name, code, color and looks
+without loading a game. Its choices come from the `wardrobe.json` in each
+bundle. A game whose bundle has none is not listed.
 
 On the play page, Tab reaches the game. When Players is open, Tab moves
 between its controls. Close it with Cancel or Escape to return to the game,
@@ -173,7 +180,8 @@ Convention for shipping a playable game:
    `public/games/<slug>/v1/` → `game.js`, `game_bg.wasm`, `achievements.json`, assets.
    The engine repo’s `insiculous_2d/scripts/build_wasm.sh` writes `achievements.json` from the
    game’s own binary (`--achievements-manifest`), which needs the host libraries `pkg-config`,
-   `libasound2-dev` and `libudev-dev`. The manifest describes the wasm beside it: regenerate the
+   `libasound2-dev` and `libudev-dev`. A game that lists what its players wear also gets
+   `wardrobe.json` and a `wardrobe/` folder of pictures, which `/profile/player/` offers. The manifest describes the wasm beside it: regenerate the
    two together, never one without the other.
 3. Stage the version directory and run `npm run bundles:record -- games/<slug>/v1`.
    Use `playground/<slug>/vN` for a game editor or `playground/vN` for the standalone

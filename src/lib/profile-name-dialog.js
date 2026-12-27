@@ -7,7 +7,9 @@
 // Styles live in BOTH src/styles/global.css (the studio pages — any of them can open this via the
 // first-achievement prompt in src/lib/achievements.js) and src/styles/faces.css (the face pages),
 // under the same class names — those two files are deliberately not shared.
+import { parsePlayerCode, suggestPlayerCode } from "./shared/player-code.js";
 import { unusedProfileName } from "./shared/profile-names.js";
+import { withProfilesLock } from "./shared/profiles-lock.js";
 
 let dialog = null; // built once, on first use
 let pending = null; // the in-flight ask, so a double-click cannot call showModal() on an open dialog
@@ -22,6 +24,8 @@ function buildDialog() {
     <form class="name-dialog-form" method="post">
       <h2 id="nameDialogTitle"></h2>
       <label class="inline-field">Name <input type="text" id="nameDialogInput" autocomplete="off" required /></label>
+      <label class="inline-field" id="nameDialogCodeField">Code <input type="text" id="nameDialogCode" autocomplete="off" autocapitalize="characters" aria-describedby="nameDialogCodeHint" /></label>
+      <p class="muted" id="nameDialogCodeHint">1 to 3 letters or numbers. It names you in every game, and anyone playing with you sees it.</p>
       <p class="muted name-dialog-error" id="nameDialogError" role="status" aria-live="polite"></p>
       <div class="button-row">
         <button type="button" class="name-dialog-cancel">Cancel</button>
@@ -38,11 +42,13 @@ function buildDialog() {
  *  close on backdrop click, and adding it would throw away a typed name on a stray drag-select).
  *
  *  `commit(name)` does the read-modify-write and may throw — its message is shown and the dialog stays
- *  open so the name can be fixed or rerolled. It MUST call loadSettings() itself, here inside the submit
- *  handler: the dialog can sit open for minutes, so anything read before it opened may be stale and must
- *  never be written back (another tab may have saved meanwhile).
+ *  open so the name can be fixed or rerolled. It runs inside the profiles lock, and it MUST call
+ *  loadSettingsToChange() itself: the dialog can sit open for minutes, so anything read before it opened
+ *  may be stale and must never be written back (another tab may have saved meanwhile).
  *
  *  `takenIds` is what Regenerate avoids — every id the commit would reject, the active one included.
+ *  `takenCodes`, when given, asks for the player's code too: `commit` gets it as its second argument.
+ *  They are the codes a suggestion avoids. Two profiles may share one; two people in a match may not.
  *  `canCancel` false = the thing being named already exists, so there is nothing to cancel.
  *
  *  The typed lines below are what the TypeScript-checked callers (the studio pages) compile
@@ -55,13 +61,15 @@ function buildDialog() {
  *  @param {string[]} [options.takenIds]
  *  @param {string} [options.confirmLabel]
  *  @param {boolean} [options.canCancel]
- *  @param {(typedName: string) => (string | null | undefined)} options.commit
+ *  @param {string[]} [options.takenCodes]
+ *  @param {(typedName: string, code: string) => (string | null | undefined)} options.commit
  */
-export function askProfileName({ title, name, takenIds = [], confirmLabel = "Save name", canCancel = false, commit }) {
+export function askProfileName({ title, name, takenIds = [], confirmLabel = "Save name", canCancel = false, takenCodes, commit }) {
   if (pending) return pending; // a second ask while one is open joins it rather than throwing InvalidStateError
   dialog = dialog || buildDialog();
   const form = dialog.querySelector("form");
   const input = dialog.querySelector("#nameDialogInput");
+  const codeInput = dialog.querySelector("#nameDialogCode");
   const error = dialog.querySelector("#nameDialogError");
   const cancelButton = dialog.querySelector(".name-dialog-cancel");
   const regenerateButton = dialog.querySelector(".name-dialog-regenerate");
@@ -72,40 +80,73 @@ export function askProfileName({ title, name, takenIds = [], confirmLabel = "Sav
   cancelButton.hidden = !canCancel;
   input.value = name || "";
   error.textContent = "";
+  const asksForCode = takenCodes !== undefined;
+  for (const id of ["nameDialogCodeField", "nameDialogCodeHint"]) dialog.querySelector(`#${id}`).hidden = !asksForCode;
+  codeInput.required = asksForCode;
+  let suggestedCode = ""; // follows the name until the person types a code of their own
+  const suggestCode = () => {
+    if (!asksForCode || codeInput.value !== suggestedCode) return;
+    suggestedCode = suggestPlayerCode(input.value, takenCodes);
+    codeInput.value = suggestedCode;
+  };
+  codeInput.value = "";
+  suggestCode();
 
   pending = new Promise((resolve) => {
     let chosen = null; // set by a commit that went through; anything else is a dismissal
 
-    const onSubmit = (event) => {
+    let isSaving = false; // a dialog closed now would report a dismissal of a name about to be saved
+
+    const onSubmit = async (event) => {
       event.preventDefault();
+      if (isSaving) return;
       error.textContent = "";
+      const code = asksForCode ? parsePlayerCode(codeInput.value) : "";
+      if (code === null) {
+        error.textContent = "A code is 1 to 3 letters or numbers.";
+        codeInput.focus();
+        return;
+      }
+      isSaving = true;
       try {
-        chosen = commit(input.value) ?? input.value.trim();
+        chosen = await withProfilesLock(() => commit(input.value, code) ?? input.value.trim());
       } catch (problem) {
         error.textContent = problem.message; // stay open: without a Cancel button, closing here is a dead end
         input.focus();
         return;
+      } finally {
+        isSaving = false;
       }
       dialog.close();
     };
-    const onCancel = () => dialog.close();
+    const onCancel = () => {
+      if (!isSaving) dialog.close();
+    };
+    const onEscape = (event) => {
+      if (isSaving) event.preventDefault();
+    };
     const onRegenerate = () => {
       input.value = unusedProfileName(takenIds);
+      suggestCode();
       error.textContent = "";
       input.focus();
     };
     const onClose = () => {
       form.removeEventListener("submit", onSubmit);
+      input.removeEventListener("input", suggestCode);
       cancelButton.removeEventListener("click", onCancel);
       regenerateButton.removeEventListener("click", onRegenerate);
+      dialog.removeEventListener("cancel", onEscape);
       dialog.removeEventListener("close", onClose);
       pending = null;
       resolve(chosen);
     };
 
     form.addEventListener("submit", onSubmit);
+    input.addEventListener("input", suggestCode);
     cancelButton.addEventListener("click", onCancel);
     regenerateButton.addEventListener("click", onRegenerate);
+    dialog.addEventListener("cancel", onEscape);
     dialog.addEventListener("close", onClose);
     dialog.showModal();
     input.focus();

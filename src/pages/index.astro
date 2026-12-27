@@ -167,7 +167,7 @@ const games = (await getCollection('games')).sort((first, second) => first.data.
   import { PROFILE_PATH } from "../lib/faces.js";
   import { withBase } from "../lib/paths.js";
   import { unusedProfileName } from "../lib/shared/profile-names.js";
-  import { announceProfiles, createProfile, loadSettings, saveSettings, takenProfileIds } from "../lib/shared/user-settings.js";
+  import { announceProfiles, createProfile, loadSettings, loadSettingsToChange, saveSettings, takenPlayerCodes, takenProfileIds } from "../lib/shared/user-settings.js";
 
   // The button starts hidden and is revealed here: it does nothing without JavaScript, and a dead
   // button is worse than no button (the FortKnight overview's create-profile button sets the rule).
@@ -185,11 +185,12 @@ const games = (await getCollection('games')).sort((first, second) => first.data.
       title: "Create a profile",
       name: unusedProfileName(takenIds),
       takenIds,
+      takenCodes: takenPlayerCodes(current),
       confirmLabel: "Create profile",
       canCancel: true,
-      commit(typedName) {
-        const settings = loadSettings(); // re-read here: the dialog may have been open a while
-        createProfile(settings, typedName);
+      commit(typedName, code) {
+        const settings = loadSettingsToChange(); // re-read here: the dialog may have been open a while
+        createProfile(settings, typedName, { code });
         saveSettings(settings);
         announceProfiles(); // no reload follows, and the header's dropdown must list the new profile
         return settings.activeWeightsId;

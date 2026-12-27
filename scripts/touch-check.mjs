@@ -77,6 +77,12 @@ async function playByTouch(browser, origin, route, { orientation, viewport }) {
   try {
     await context.addInitScript(observeWebGpuSubmissions);
     await context.addInitScript(() => localStorage.setItem('beinsiculous.achievements.profile-prompt', 'dismissed'));
+    // A player who has been here before: a game that wears profiles asks a new one for a look first.
+    await context.addInitScript((game) => localStorage.setItem('fortknight.user-settings', JSON.stringify({
+      schemaVersion: 3,
+      activeWeightsId: 'bramble',
+      weightsProfiles: { bramble: { id: 'bramble', player: { code: 'BRA', color: 'gold', looks: { [game]: { base: 'default', accessory: null } } } } },
+    })), slug);
     const page = await context.newPage();
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(`${origin}${route}`);

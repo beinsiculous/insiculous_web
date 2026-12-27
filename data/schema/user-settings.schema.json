@@ -51,7 +51,7 @@
     },
     "weightsProfiles": {
       "type": "object",
-      "description": "Named weights profiles this device keeps, keyed by weights id (weights.schema.json; each profile's id equals its key and the questionnaire answers ride inside at questionnaire.answers). Derived on device from the answers whenever Settings are saved. A profile that was created but never saved has no entry yet.",
+      "description": "Named weights profiles this device keeps, keyed by weights id (weights.schema.json; each profile's id equals its key and the questionnaire answers ride inside at questionnaire.answers). Derived on device from the answers whenever Settings are saved. A profile that was created but never saved has no entry yet. `player` holds the code, color and game looks (src/lib/shared/player-code.js).",
       "additionalProperties": {
         "type": "object"
       }

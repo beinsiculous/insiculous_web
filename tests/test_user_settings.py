@@ -99,13 +99,14 @@ class SettingsMigrationTests(unittest.TestCase):
             const out = {};
             const settings = defaultSettings();
             out.unsavedActive = activeWeights(settings);
+            switchProfile(settings, "not-saved");
+            const errors = {};
+            try { duplicateProfile(settings, "not-saved", "x"); } catch (error) { errors.duplicateUnsavedSource = error.message; }
             setActiveWeights(settings, { id: "my-weights", questionnaire: { answers: { startup: { groupSize: 1 } } } });
             createProfile(settings, "Family Time");
             out.afterCreate = [settings.activeWeightsId, profileIds(settings), activeWeights(settings)];
-            const errors = {};
             try { createProfile(settings, "family time"); } catch (error) { errors.duplicateUnsaved = error.message; }
             try { createProfile(settings, "  "); } catch (error) { errors.blank = error.message; }
-            try { duplicateProfile(settings, "never-saved", "x"); } catch (error) { errors.duplicateUnsavedSource = error.message; }
             setActiveWeights(settings, { id: "family-time", questionnaire: { answers: { startup: { groupSize: 4 } } } });
             duplicateProfile(settings, "family-time", "Family B");
             out.afterDuplicate = [settings.activeWeightsId, profileIds(settings), activeWeights(settings).questionnaire.answers.startup.groupSize];

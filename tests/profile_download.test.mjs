@@ -185,3 +185,19 @@ test('a file that is not a profile is refused in one sentence', () => {
   const partial = readProfileFile(JSON.stringify({ meta: { format: 'beinsiculous-profile', version: 1 }, profile: { name: 'a', saved: [] }, keep: 'x', slab: { name: 1 }, achievements: [], gameProgress: {} }));
   assert.deepEqual([partial.saved, partial.keepText, partial.slabText, partial.achievements, partial.gameProgressText], [null, null, null, null, null]);
 });
+
+test('a player travels in the file, and a file without one leaves the player here alone', () => {
+  const savedIn = (player) => ({ profileId: 'rowan', saved: { questionnaire: { answers: {} }, ...(player ? { player } : {}) } });
+  const playerHere = () => loadSettings().weightsProfiles.rowan.player;
+  const grape = { base: 'grape', accessory: 'crown' };
+  device.clear();
+  importProfile(savedIn({ code: 'ROW', color: 'violet', looks: { 'toast-busters': grape } }));
+  assert.deepEqual(playerHere(), { code: 'ROW', color: 'violet', looks: { 'toast-busters': grape } });
+  importProfile(savedIn(null));
+  assert.deepEqual(playerHere(), { code: 'ROW', color: 'violet', looks: { 'toast-busters': grape } });
+  // A handed-over file can hold anything: what is not a code or a look is left out.
+  importProfile(savedIn({ code: '<b>', color: 'gold', looks: { tong: { base: 'candy' }, bratdog: { base: '../x' } } }));
+  assert.deepEqual(playerHere(), { code: 'ROW', color: 'gold', looks: { 'toast-busters': grape, tong: { base: 'candy', accessory: null } } });
+  importProfile(savedIn('not a player'));
+  assert.equal(playerHere().code, 'ROW');
+});
