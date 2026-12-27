@@ -217,6 +217,15 @@ dependency and either returns the ten tabs as plain rows or refuses with one pla
 the tab and the cell. It refuses and never repairs, so a keep cannot disagree with the spreadsheet
 the fort is looking at. `*.xlsx` is gitignored here, and the tests build theirs in memory.
 
+**A stone says where its rows are** (version 8, 2026-12-26). Beside each tab's rows it lists, one
+entry for each row, `rowNumbers` (the row of the slab, or null for a row that is in none), `formulas`
+(the headers of the row's formula cells) and `fixed` (true when the row holds a formula in any column
+and cannot be removed on the site). A Knight's keep also carries `handedOut`, its own rows as they
+were when it was made: what differs from them is what the knight changed, on the site or in the file.
+`make-keep.js` cuts the rows and the lists in one pass, and `read-keep.js` checks each entry and never
+throws. Nothing edits a slab or a keep yet; the plan is the working set's
+`coordination/slab-editing/plan.md`.
+
 **The stones** are what `chisel.js` cuts from those tabs: eight JSON documents
 (`meta.format: "stone"`), each holding the rows of its tabs keyed by header, uninterpreted, and
 `headers`, each tab's headers in the slab's order, which is what a page draws a table's columns from
@@ -231,10 +240,14 @@ format (`meta.format: "fort-knight-keep"`, `type: "Champion"`); only its name in
 `wordForKeep()` in `src/lib/keeps/keep-words.js` is where a page gets the word.
 
 **The keep** is made from the stones for one person by `src/lib/keeps/make-keep.js`:
-`{ meta: { format: "fort-knight-keep", version, type, person }, stones }`. Who receives which type
+`{ meta: { format: "fort-knight-keep", version, type, person, fort }, stones }`. `fort` is the fort's
+name, which is its slab's file name without `.xlsx` (`src/lib/slab/fort-name.js`) and is passed to
+`readSlab`, `keepsOfSlab` and `makeKeep`, since it is not inside the file. Who receives which type
 is the `Keep` column of the slab's `Friends&Family` tab. Two types are made today. A **Champion's**
-keep is every stone whole. A **Knight's** keep holds their own `Friends&Family` row, the `Events`
-and `Tasks` rows whose `Category` cell names them, `Operations`, `Work` and `Shopping` whole, and of every other tab the columns the site reads
+keep is every stone whole. A **Knight's** keep holds the `Friends&Family` row of each of their people, the `Events`
+and `Tasks` rows whose `Category` cell names one of them (a knight's people are the knight and the
+royals and guests their `Responsibility` cell names, by code or by the fort's name for all of them;
+`src/lib/keeps/knights-rows.js` is the one rule), `Operations`, `Work` and `Shopping` whole, and of every other tab the columns the site reads
 (`required` and `readWhenPresent`; the seasons' are what give a knight's days their dates). A fort
 adds to that with `@` (`SHARED_MARK`): a column whose header ends in it travels in every keep with
 every row of its tab, and a tab whose name ends in it travels whole. The mark is never part of the

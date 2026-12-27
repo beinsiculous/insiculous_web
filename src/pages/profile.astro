@@ -112,10 +112,11 @@ const catalogs = readGameCatalogs(games);
   import { describeKeep } from "../lib/keeps/keep-view.js";
   import { wordForKeep } from "../lib/keeps/keep-words.js";
   import { keepsOfSlab } from "../lib/keeps/keeps-of-slab.js";
+  import { fortNameOfSlab } from "../lib/slab/fort-name.js";
   import { ProfileChanged, deleteProfileWithKeep, keepsWithoutAProfile, readActiveKeep, renameProfileWithKeep, saveKeepToActiveProfile, slabsWithoutAProfile } from "../lib/keeps/profile-keeps.js";
   import { forgetSlab, storedSlab } from "../lib/keeps/slab-store.js";
   import { normalizeName } from "../lib/slab/normalize.js";
-  import { downloadFile, downloadKeep } from "../lib/download.js";
+  import { downloadFile, downloadKeep, slabFileName } from "../lib/download.js";
   import { importProfile, profileIsOnThisDevice, readProfileFile } from "../lib/profile-import.js";
   import { clearGameAchievements } from "../lib/games-achievements.js";
   import { profileDownload } from "../lib/profile-download.js";
@@ -379,7 +380,7 @@ const catalogs = readGameCatalogs(games);
     let made = null;
     if (slab) {
       try {
-        made = await keepsOfSlab(slab.bytes);
+        made = await keepsOfSlab(slab.bytes, fortNameOfSlab(slab.name));
       } catch {
         made = { ok: false, reason: "The saved slab could not be read." };
       }
@@ -407,7 +408,7 @@ const catalogs = readGameCatalogs(games);
           forgetSlab(profileId);
           void renderKeep();
         }),
-        rowButton("Download", "the slab", () => downloadFile(slab.name || "FortKnight.xlsx", [slab.bytes], SPREADSHEET_TYPE)),
+        rowButton("Download", "the slab", () => downloadFile(slabFileName(fortNameOfSlab(slab.name)), [slab.bytes], SPREADSHEET_TYPE)),
       ]));
     }
     if (stored.status === "keep") {

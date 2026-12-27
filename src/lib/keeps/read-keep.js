@@ -59,6 +59,58 @@ function readStarredTabs(starredTabs, tabNames) {
   return tabNames.filter((tab) => starredTabs.includes(tab));
 }
 
+function isARowNumber(value) {
+  return Number.isInteger(value) && value >= 1;
+}
+
+/** The three lists a stone keeps beside each tab's rows, for the tabs given, each made as long as its
+ *  tab's rows: `{ rowNumbers, formulas, fixed }`, or null when one is not the shape it must be. A list
+ *  shorter than its rows is filled out as a row with no place in the slab would be, since a keep may
+ *  be edited off the site and a row added at the end of a tab has no entry. A list longer than its
+ *  rows, or one that gives two rows the same number, says where rows are that it cannot, and is refused. */
+function readListsBesideTheRows(stone, tabs) {
+  const read = { rowNumbers: {}, formulas: {}, fixed: {} };
+  const shapes = {
+    rowNumbers: { isAnEntry: (entry) => entry === null || isARowNumber(entry), missing: () => null },
+    formulas: { isAnEntry: (entry) => Array.isArray(entry) && entry.every((header) => typeof header === "string"), missing: () => [] },
+    fixed: { isAnEntry: (entry) => typeof entry === "boolean", missing: () => false },
+  };
+  for (const [list, shape] of Object.entries(shapes)) {
+    if (stone[list] !== undefined && !isPlainObject(stone[list])) return null;
+    for (const [tab, rows] of Object.entries(tabs)) {
+      // Only a list that is not there at all is filled out: one that is there and is not a list says nothing a page can use.
+      const written = stone[list]?.[tab];
+      const listed = written === undefined ? [] : written;
+      if (!Array.isArray(listed) || listed.length > rows.length || !listed.every(shape.isAnEntry)) return null;
+      read[list][tab] = [...listed, ...Array.from({ length: rows.length - listed.length }, shape.missing)];
+    }
+  }
+  for (const numbers of Object.values(read.rowNumbers)) {
+    const placed = numbers.filter((number) => number !== null);
+    if (new Set(placed).size !== placed.length) return null;
+  }
+  return read;
+}
+
+/** The rows a Knight's keep says were handed out, for the tabs given, or null when the list is not one:
+ *  by tab, `{ rowNumber, cells }`, no row of the slab twice. */
+function readHandedOut(handedOut, tabNames) {
+  if (handedOut === undefined) return {};
+  if (!isPlainObject(handedOut)) return null;
+  const known = {};
+  for (const tab of tabNames) {
+    const rows = handedOut[tab];
+    if (rows === undefined) continue;
+    if (!Array.isArray(rows)) return null;
+    for (const row of rows) {
+      if (!isPlainObject(row) || !isARowNumber(row.rowNumber) || !isPlainObject(row.cells) || !Object.values(row.cells).every(isCell)) return null;
+    }
+    if (new Set(rows.map((row) => row.rowNumber)).size !== rows.length) return null;
+    known[tab] = rows;
+  }
+  return known;
+}
+
 /** The known stones of a keep, each with only its known tabs, or null when one is not the shape the pages
  *  draw. A stone given twice is refused: the check below would pass on the first and a page would draw the second. */
 function readStones(stones) {
@@ -80,8 +132,11 @@ function readStones(stones) {
     const starred = readStarred(stone.starred, Object.keys(tabs));
     const starredTabs = readStarredTabs(stone.starredTabs, Object.keys(tabs));
     const headers = readHeaders(stone.headers, Object.keys(tabs));
-    if (starred === null || starredTabs === null || headers === null) return null;
-    const read = { ...stone, tabs };
+    const lists = readListsBesideTheRows(stone, tabs);
+    const handedOut = readHandedOut(stone.handedOut, Object.keys(tabs));
+    if (starred === null || starredTabs === null || headers === null || lists === null || handedOut === null) return null;
+    const read = { ...stone, tabs, ...lists };
+    if (stone.handedOut !== undefined) read.handedOut = handedOut;
     if (stone.headers !== undefined) read.headers = headers;
     if (stone.starred !== undefined) read.starred = starred;
     if (stone.starredTabs !== undefined) read.starredTabs = starredTabs;
@@ -99,11 +154,20 @@ function laysOutTheFortnight(fixKnit) {
 
 /** Decide whether parsed JSON is a keep this site can draw. Returns `{ ok: true, keep }`, the keep with
  *  only the stones and tabs this site knows, or `{ ok: false, reason }`, one sentence, with
- *  `bumped: true` when the keep is one an update to the site left behind. */
+ *  `bumped: true` when the keep is one an update to the site left behind. It never throws: the pages
+ *  call it while they start, on a file anyone may have edited. */
 export function readKeep(parsed) {
+  try {
+    return readKeepOrThrow(parsed);
+  } catch {
+    return { ok: false, reason: NOT_A_KEEP };
+  }
+}
+
+function readKeepOrThrow(parsed) {
   const refuse = (reason) => ({ ok: false, reason });
   if (!isPlainObject(parsed) || !isPlainObject(parsed.meta)) return refuse(NOT_A_KEEP);
-  const { format, version, type, person } = parsed.meta;
+  const { format, version, type, person, fort } = parsed.meta;
   if (FORMATS_BEFORE_THE_REBUILD.includes(format)) {
     return refuse("That is a keep from before Fort Knight was rebuilt, which this site no longer reads; upload your slab to make a new one.");
   }
@@ -122,6 +186,7 @@ export function readKeep(parsed) {
     };
   }
   if (!KEEP_TYPES_MADE.includes(type)) return refuse(`That is a ${type}'s keep, which this site does not show yet.`);
+  if (typeof fort !== "string" || fort.trim() === "") return refuse(NOT_A_KEEP);
 
   const stones = readStones(parsed.stones);
   if (stones === null || !laysOutTheFortnight(stones.find((stone) => stone.meta.stone === "fix-knit"))) return refuse(NOT_A_KEEP);

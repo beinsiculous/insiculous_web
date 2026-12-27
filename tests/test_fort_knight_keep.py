@@ -83,7 +83,7 @@ class FortKnightKeepSchemaTest(unittest.TestCase):
 
     def test_the_keep_of_a_fort_that_names_nobody_conforms(self):
         keeps = run_node(MAKE_EVERY_KEEP, {"emptyTabs": ["Friends&Family", "Events", "Tasks"]})
-        self.assertEqual([keep["meta"] for keep in keeps], [{"format": "fort-knight-keep", "version": 7, "type": "Champion", "person": None}])
+        self.assertEqual([keep["meta"] for keep in keeps], [{"format": "fort-knight-keep", "version": 8, "type": "Champion", "person": None, "fort": "FortKnight"}])
         self.assertEqual(self.problems(keeps[0]), [])
 
     def test_the_schema_refuses_what_is_not_a_keep(self):
@@ -92,6 +92,7 @@ class FortKnightKeepSchemaTest(unittest.TestCase):
         self.assertTrue(self.problems({**keep, "meta": {**keep["meta"], "type": "Royal"}}))
         self.assertTrue(self.problems({**keep, "meta": {**keep["meta"], "version": True}}))
         self.assertTrue(self.problems({**keep, "stones": []}))
+        self.assertTrue(self.problems({**keep, "meta": {**keep["meta"], "fort": " "}}), "a fort has a name")
         self.assertTrue(self.problems({**keep, "days": {}}))
         self.assertTrue(self.problems({**keep, "stones": [{**keep["stones"][0], "calendar": {}}]}), "each stone is held to the stone schema")
 

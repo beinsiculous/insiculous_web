@@ -102,6 +102,15 @@ function columnOf(reference) {
   return column;
 }
 
+/** The rows and columns a range reference covers, `B2:C10` or the one cell `B2`, or null when it is
+ *  not one. */
+function rangeOf(reference) {
+  const match = /^([A-Z]+)(\d+)(?::([A-Z]+)(\d+))?$/.exec(reference ?? "");
+  if (!match) return null;
+  const [, firstLetters, firstRow, lastLetters = firstLetters, lastRow = firstRow] = match;
+  return { firstColumn: columnOf(firstLetters), lastColumn: columnOf(lastLetters), firstRow: Number(firstRow), lastRow: Number(lastRow) };
+}
+
 function twoDigits(value) {
   return String(value).padStart(2, "0");
 }
@@ -147,7 +156,8 @@ export class FormulaError {
   }
 }
 
-/** One sheet's rows that hold anything: `{ number, cells }`, `cells` a Map from 1-based column to value. */
+/** One sheet's rows that hold anything: `{ number, cells, formulaColumns }`, `cells` a Map from 1-based
+ *  column to value and `formulaColumns` the columns whose cell holds a formula, stored result or none. */
 function readSheetRows(sheetXml, sheetName, sharedStrings, styleKinds, epoch) {
   const rows = [];
   let row = null;
@@ -155,6 +165,7 @@ function readSheetRows(sheetXml, sheetName, sharedStrings, styleKinds, epoch) {
   let capture = null; // "value" inside <v>, "inline" inside an inline string's <t>
   let phoneticDepth = 0;
   let previousRowNumber = 0;
+  const filledRanges = [];
 
   function finishCell() {
     const { reference, type, style, valueText, inlineText } = cell;
@@ -175,7 +186,7 @@ function readSheetRows(sheetXml, sheetName, sharedStrings, styleKinds, epoch) {
       if (token.name === "row") {
         const number = Number(token.attributes.r) || previousRowNumber + 1;
         previousRowNumber = number;
-        row = { number, cells: new Map(), nextColumn: 1 };
+        row = { number, cells: new Map(), formulaColumns: new Set(), nextColumn: 1 };
         if (token.selfClosing) row = null;
       } else if (token.name === "c" && row) {
         const column = token.attributes.r ? columnOf(token.attributes.r) : row.nextColumn;
@@ -189,7 +200,14 @@ function readSheetRows(sheetXml, sheetName, sharedStrings, styleKinds, epoch) {
           inlineText: "",
         };
         if (token.selfClosing) cell = null;
-      } else if (cell && token.name === "v" && !token.selfClosing) capture = "value";
+      } else if (cell && token.name === "f") {
+        row.formulaColumns.add(cell.column);
+        // One formula can fill a whole range, and only the cell it is written in carries it: the rest
+        // of the range holds stored results that look like values someone typed.
+        const range = token.attributes.t === "array" ? rangeOf(token.attributes.ref) : null;
+        if (range) filledRanges.push(range);
+      }
+      else if (cell && token.name === "v" && !token.selfClosing) capture = "value";
       else if (cell && token.name === "rPh" && !token.selfClosing) phoneticDepth += 1;
       else if (cell && token.name === "t" && !token.selfClosing && phoneticDepth === 0) capture = "inline";
     } else if (token.type === "close") {
@@ -199,11 +217,17 @@ function readSheetRows(sheetXml, sheetName, sharedStrings, styleKinds, epoch) {
         finishCell();
         cell = null;
       } else if (token.name === "row" && row) {
-        if (row.cells.size > 0) rows.push({ number: row.number, cells: row.cells });
+        if (row.cells.size > 0) rows.push({ number: row.number, cells: row.cells, formulaColumns: row.formulaColumns });
         row = null;
       }
     } else if (cell && capture === "value") cell.valueText += token.text;
     else if (cell && capture === "inline") cell.inlineText += token.text;
+  }
+  for (const range of filledRanges) {
+    for (const filled of rows) {
+      if (filled.number < range.firstRow || filled.number > range.lastRow) continue;
+      for (let column = range.firstColumn; column <= range.lastColumn; column += 1) filled.formulaColumns.add(column);
+    }
   }
   return rows;
 }

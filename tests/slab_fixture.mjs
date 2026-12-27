@@ -111,7 +111,8 @@ function zipArchive(files, { compression, streamed, localExtraBytes, archiveComm
 /** Build an .xlsx file from `[{ tab, rows }]`, each row an array of cells. A cell is a string, a number,
  *  a boolean, null for blank, or one of: `{ time: "HH:MM" }`, `{ date: "YYYY-MM-DD" }`,
  *  `{ number, formatCode }` (a number shown through a number format of the test's choosing),
- *  `{ formula, text }` (a formula with its cached text), `{ error: "#REF!" }`,
+ *  `{ formula, text }` (a formula with its cached text), `{ arrayFormula, fills, number }` (one formula
+ *  that fills the range `fills`, written in this cell, with its cached number), `{ error: "#REF!" }`,
  *  `{ runs: [text, ...], phonetic }` (a string split into runs, with an optional phonetic guide).
  *
  *  Options, each off unless given: `compression` ("deflate" or "stored"), `streamed`, `localExtraBytes`,
@@ -156,6 +157,7 @@ export function buildSlabFile(tabs, options = {}) {
     if (cell.date) return open(` s="${styleFor(DATE_FORMAT)}"`) + value(dateSerial(cell.date, date1904)) + close;
     if (cell.formatCode) return open(` s="${styleFor(cell.formatCode)}"`) + value(cell.number) + close;
     if (cell.error) return open(' t="e"') + `<${prefix}f>A1/0</${prefix}f>` + value(cell.error) + close;
+    if (cell.arrayFormula) return open("") + `<${prefix}f t="array" ref="${cell.fills}">${escapeXml(cell.arrayFormula)}</${prefix}f>` + value(cell.number) + close;
     if (cell.formula) return open(' t="str"') + `<${prefix}f>${escapeXml(cell.formula)}</${prefix}f>` + value(cell.text) + close;
     if (cell.runs) {
       const runs = cell.runs.map((run) => `<r><rPr><b/></rPr>${textItem(run)}</r>`).join("");
@@ -220,7 +222,7 @@ const INVENTED_ROWS = {
     ["Bath and basin", "Family", "Bathroom"],
   ],
   "Friends&Family": [
-    ["Rowan Vale", { date: "2026-11-02" }, "RV", "Champion", "M", "32", 9, "5 ft 6", "Leo", "Libra", "Warm autumn", 32, 30, null, "Classic", "Rectangle", "Prefers wool"],
+    ["Rowan Vale", { date: "2026-11-02" }, "RV", "Champion", "M", "32", 9, "5 ft 6", "Leo", "Libra", "Warm autumn", 32, 30, null, "Classic", "Rectangle", "Prefers wool", "FortKnight"],
     ["Juniper Vale", { date: "2026-11-02" }, "JV", "Knight", "S", null, 7, null, "Aries", null, "Cool summer", null, null, null, null, null, null],
     ["Ash Vale", { date: "2026-10-12" }, "AV", "Knight", "L", "34", null, null, null, null, "Deep winter", 34, 32, null, "Sporty", null, null],
     ["Grandma Fern", { date: "2026-09-01" }, "GF", "Royal", null, null, null, null, "Pisces", null, "Soft summer", null, null, null, null, null, "Reads large print"],
@@ -286,7 +288,7 @@ export const INVENTED_HEADERS = Object.freeze({
   Cleaning: ["Area", "Bagua", "Room"],
   "Friends&Family": [
     "Code", "Date Verified", "Initials", "Keep", "Shirt", "Pants", "Shoe", "Height", "Sun-sign",
-    "Venus-rising", "Physical Coloring", "Waist", "Inseam", "Bust", "Style", "Body Type", "Notes",
+    "Venus-rising", "Physical Coloring", "Waist", "Inseam", "Bust", "Style", "Body Type", "Notes", "Responsibility",
   ],
   Health: ["Conditions", "Reminder"],
   Meals: [

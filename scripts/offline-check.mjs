@@ -84,7 +84,7 @@ await offline(async () => {
     page.waitForEvent("download"),
     page.getByRole("button", { name: "Download Juniper Vale’s keep" }).click(),
   ]);
-  check(download.suggestedFilename() === "fort-knight-keep-knight-juniper-vale.json", `unexpected download name: ${download.suggestedFilename()}`);
+  check(download.suggestedFilename() === "Juniper Vale_FortKnight.json", `unexpected download name: ${download.suggestedFilename()}`);
   downloadedKeepText = readFileSync(await download.path(), "utf8");
   check(JSON.parse(downloadedKeepText).meta.person === "Juniper Vale", "the downloaded file should be Juniper Vale's keep");
 
