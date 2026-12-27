@@ -14,11 +14,11 @@ const BUTTON_HEIGHT = 48;
 const MENU = { width: 72, height: 44 };
 
 /** Each game's buttons in order, whether its pad only goes sideways, and its menus between the
-    title and a match. */
+    title and a match, a level card included: Menu on one leaves for the title. */
 const GAMES = {
   tong: { buttons: ['action'], aims: true, menusToAMatch: 3 },
   'food-pyramid': { buttons: ['bite', 'open', 'action'], sideways: true, menusToAMatch: 2 },
-  'toast-busters': { buttons: ['action'], sideways: true, menusToAMatch: 2 },
+  'toast-busters': { buttons: ['action'], sideways: true, menusToAMatch: 3 },
   bratdog: { buttons: ['action'], menusToAMatch: 2 },
   meatieroids: { buttons: ['thrust', 'action'], sideways: true, menusToAMatch: 2 },
   'chicken-coop': { buttons: ['action'], menusToAMatch: 2 },
