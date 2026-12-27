@@ -7,15 +7,16 @@ const games = (await getCollection('games')).sort((first, second) => first.data.
 
 <BaseLayout
   title="Be Insiculous — Artificial Intelligence Development Studio"
-  description="Be Insiculous — an Artificial Intelligence Development Studio: a Rust game engine and six games, and planning software driven by your own AI assistant."
+  description="Be Insiculous — an Artificial Intelligence Development Studio: a Rust game engine and six games, a music workstation, and planning software driven by your own AI assistant."
 >
   <section class="hero">
     <p class="section-label">artificial intelligence development studio</p>
     <h1>Be Insiculous</h1>
     <p class="lede">
       We develop with agentic workflows and build the tools that use them — a
-      Rust game engine and six games, and planning software driven by your own
-      AI assistant. Engine, games, and site are all public repositories.
+      Rust game engine and six games, MIDI Evil, the music workstation their
+      songs are composed in, and planning software driven by your own AI
+      assistant. Engine, games, workstation and site are all public repositories.
     </p>
   </section>
 
@@ -61,6 +62,22 @@ const games = (await getCollection('games')).sort((first, second) => first.data.
       where you build with the engine in a tab and keep projects saved directly in your browser.
     </p>
     <!-- PLACEHOLDER: a paragraph on the art direction (Deion the Insiculous) goes here when it's public. -->
+  </section>
+
+  <section>
+    <h2>The workstation</h2>
+    <p>
+      <a href="/midi-evil/">MIDI Evil</a> is the music workstation, written in Rust: original
+      synthesis, drum pads, a mixer with effects, <code>.evil</code> projects, and Standard MIDI
+      in and out.
+    </p>
+    <p>
+      It is where the engine’s songs are composed. A song crosses to the engine as a
+      standard <code>.mid</code> file, and the games play it from there.
+    </p>
+    <div class="button-row">
+      <a class="button" href="/midi-evil/play/">open it in the browser →</a>
+    </div>
   </section>
 
   <section>
