@@ -200,15 +200,22 @@ const openMainMenu = () => {
   return true;
 };
 
-const openGameProgressRestore = async () => {
-  const input = document.getElementById("importGameProgressInput");
-  if (!(input instanceof HTMLInputElement) || input.disabled) return "game-progress import is unavailable";
+// Game progress comes back with a profile's file, the one way it is imported.
+const openProfileImport = async () => {
+  const input = document.getElementById("importProfileInput");
+  if (!(input instanceof HTMLInputElement) || input.disabled) return "profile import is unavailable";
   const backup = {
     format: "beinsiculous.game-progress",
     version: 1,
     saves: { "beinsiculous.games.bratdog.scores": { modes: { solo: [{ score: 42, at: 1756252800 }] } } },
   };
-  const file = new File([JSON.stringify(backup)], "progress.json", { type: "application/json" });
+  const profile = {
+    meta: { format: "beinsiculous-profile", version: 2 },
+    profile: { name: "rowan", saved: null },
+    achievements: null,
+    gameProgress: JSON.stringify(backup),
+  };
+  const file = new File([JSON.stringify(profile)], "profile.json", { type: "application/json" });
   const transfer = new DataTransfer();
   transfer.items.add(file);
   input.files = transfer.files;
@@ -303,19 +310,19 @@ export const OPENED_ELEMENT_ROUTES = [
   {
     route: "/profile/",
     seed: {},
-    label: "game progress restored",
+    label: "profile imported with game progress",
     shots: true,
-    waitFor: "#gameProgressStatus:not(:empty)",
-    open: openGameProgressRestore,
+    waitFor: "#gameProgressRollup .high-scores",
+    open: openProfileImport,
   },
   {
     route: "/profile/",
     seed: {},
-    label: "game progress restored, phone",
+    label: "profile imported with game progress, phone",
     shots: true,
     viewport: { width: 390, height: 844 },
-    waitFor: "#gameProgressStatus:not(:empty)",
-    open: openGameProgressRestore,
+    waitFor: "#gameProgressRollup .high-scores",
+    open: openProfileImport,
   },
   {
     route: "/fortknight/achievements/",

@@ -128,12 +128,16 @@ page promises any** — it holds the profile actions, the stored keep and the ac
 Named profiles per device still live at `settings.weightsProfiles` with one `activeWeightsId`,
 switched from the nav dropdown, whose last option, **New profile…**, asks for a name and creates one
 (`createProfile` saves it, so the dropdown lists it); that part is live and is
-`src/lib/shared/user-settings.js`. **Download profile** on `/profile/` saves one file with the
-profile, its keep and the achievements and high scores this browser recorded
-(`src/lib/profile-download.js`, `meta.format: "beinsiculous-profile"`), with its slab, and **Import
-profile** reads that file back (`src/lib/profile-import.js`): the profile becomes what the file says and
-is made active, the site's achievements are added to, and the games' saves go through
-`restoreGameProgress`.
+`src/lib/shared/user-settings.js`. **A profile is whole and holds everything** (M, 2026-12-26):
+**Download profile** on `/profile/` saves one file with the profile and the achievements and high
+scores this browser recorded (`src/lib/profile-download.js`, `meta.format: "beinsiculous-profile"`),
+with or without its slab and its keep (two checkboxes; a part left out is absent from the file, which
+is not the `null` of a profile that has none), and **Import profile** reads that file back
+(`src/lib/profile-import.js`): the profile becomes what the file says and is made active, a part
+the file lacks or the checkboxes turn away leaves this device's as it is, the site's achievements are
+added to, and the games' saves go through `restoreGameProgress`. Game progress is imported and
+exported no other way: the page has no button for it alone. The only files that come out of or go
+into a profile on their own are a slab (`.xlsx`) and a home file (a keep or a fort, `.json`).
 
 **A slab is saved on the profile** (M, 2026-12-26). A slab that reads on `/fortknight/keep/` is stored
 as the file it was under `beinsiculous.fort-knight-slab.<profileId>` (`src/lib/keeps/slab-store.js`),
@@ -325,8 +329,8 @@ was unlocked, of all three types (M, 2026-12-25): each row carries its descripti
 locked achievement is seen only on its game’s play page. A game’s title in a heading there is a link to its play page, in the board and in the per-game progress under it, and the word FortKnight a link to the Overview (`linkHeadings`). It runs the page’s length, with no scroll box, and one button under it deletes every achievement, the games’ and the site’s. A game’s play page (`/games/<slug>/`) carries that one game’s
 full list beside the embed, together with default controls, win conditions and best-per-mode scores;
 it redraws achievements and scores immediately from the engine’s `insiculous-save` event (polling is
-only the fallback for older bundles). `/profile/` also has a compact per-game progress rollup and a
-versioned game achievement/high-score export/import panel. Scores use the engine’s
+only the fallback for older bundles). `/profile/` also has a compact per-game progress rollup; the games’
+achievements and high scores are exported and imported with the profile’s file only. Scores use the engine’s
 `beinsiculous.games.<slug>.scores` documents, merged across current and former keys with the native
 dedupe/order/ten-entry cap (`src/lib/games-scores.js`). `/games/` stays unlocked-only,
 using the manifests’ names instead of prettified ids;

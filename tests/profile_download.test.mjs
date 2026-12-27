@@ -23,13 +23,13 @@ const { loadSettings, profileIds } = await import('../src/lib/shared/user-settin
 
 const SLAB_BYTES = Uint8Array.from({ length: 70000 }, (unused, index) => index % 251);
 
-function aDownload() {
+function aDownload(parts = {}) {
   stored.clear();
   stored.set(keepKey('rowan'), JSON.stringify({ meta: { format: 'fort-knight-keep' }, stones: {} }));
   stored.set(keepKey('juniper'), JSON.stringify({ meta: { person: 'someone else' } }));
   stored.set(slabKey('rowan'), slabText('FortKnight.xlsx', SLAB_BYTES));
   stored.set('beinsiculous.achievements', JSON.stringify({ unlocks: { 'moved-in': { unlocked_at: 100 } } }));
-  return profileDownload({ weightsProfiles: { rowan: { id: 'rowan', questionnaire: { answers: {} } } } }, 'rowan', storage, '{"format":"beinsiculous.game-progress"}\n', new Date('2026-12-26T00:00:00Z'));
+  return profileDownload({ weightsProfiles: { rowan: { id: 'rowan', questionnaire: { answers: {} } } } }, 'rowan', storage, '{"format":"beinsiculous.game-progress"}\n', { downloadedAt: new Date('2026-12-26T00:00:00Z'), ...parts });
 }
 
 test('the download carries the profile, its slab, its keep, the achievements and the games\' backup', () => {
@@ -68,11 +68,34 @@ test('a downloaded profile is imported whole and becomes the active profile', ()
   assert.equal(file.gameProgressText, '{"format":"beinsiculous.game-progress"}\n');
 });
 
-test('a file with no keep or slab removes the ones stored under its name', () => {
+test('a profile is downloaded with or without its slab and its keep', () => {
+  assert.deepEqual([Object.hasOwn(aDownload({ withSlab: false }), 'slab'), Object.hasOwn(aDownload({ withSlab: false }), 'keep')], [false, true]);
+  assert.deepEqual([Object.hasOwn(aDownload({ withKeep: false }), 'slab'), Object.hasOwn(aDownload({ withKeep: false }), 'keep')], [true, false]);
+  const bare = aDownload({ withSlab: false, withKeep: false });
+  assert.deepEqual(Object.keys(bare), ['meta', 'profile', 'achievements', 'gameProgress']);
+});
+
+test('a part the file was downloaded without, or that is turned away, leaves this device’s as it is', () => {
+  const keptAfter = (document, options) => {
+    device.clear();
+    device.set(keepKey('rowan'), 'the keep here');
+    device.set(slabKey('rowan'), slabText('here.xlsx', SLAB_BYTES));
+    const file = readProfileFile(JSON.stringify(document), options);
+    assert.equal(importProfile(file), 'rowan');
+    return [device.get(keepKey('rowan')) === 'the keep here', storedSlab('rowan').name];
+  };
+  assert.deepEqual(keptAfter(aDownload({ withSlab: false, withKeep: false })), [true, 'here.xlsx']);
+  assert.deepEqual(keptAfter(aDownload({ withSlab: false })), [false, 'here.xlsx']);
+  assert.deepEqual(keptAfter(aDownload(), { withKeep: false }), [true, 'FortKnight.xlsx']);
+  assert.deepEqual(keptAfter(aDownload(), { withSlab: false, withKeep: false }), [true, 'here.xlsx']);
+  assert.deepEqual(loadSettings().activeWeightsId, 'rowan');
+});
+
+test('a file that says the profile has no keep or slab removes the ones stored under its name', () => {
   device.clear();
   device.set(keepKey('ash'), '{}');
   device.set(slabKey('ash'), slabText('old.xlsx', SLAB_BYTES));
-  const file = readProfileFile(JSON.stringify({ meta: { format: 'beinsiculous-profile', version: 1 }, profile: { name: 'Ash' } }));
+  const file = readProfileFile(JSON.stringify({ meta: { format: 'beinsiculous-profile', version: 1 }, profile: { name: 'Ash' }, keep: null, slab: null }));
   assert.equal(file.ok, true, file.reason);
   assert.equal(importProfile(file), 'ash');
   assert.equal(device.has(keepKey('ash')), false);
@@ -99,6 +122,29 @@ test('a refused write puts back the keep and the slab that were there', () => {
   assert.equal(device.has(slabKey('rowan')), false);
 });
 
+test('a refused write leaves alone the parts the import was not taking', () => {
+  device.clear();
+  device.set(keepKey('rowan'), 'the keep here');
+  device.set(slabKey('rowan'), slabText('here.xlsx', SLAB_BYTES));
+  const file = readProfileFile(JSON.stringify(aDownload()), { withSlab: false, withKeep: false });
+  const { setItem, removeItem } = globalThis.localStorage;
+  const removed = [];
+  globalThis.localStorage.setItem = (key, value) => {
+    // Storage is full: nothing more can be written, not even what was there before.
+    throw new Error(`QuotaExceededError ${key} ${String(value).length}`);
+  };
+  globalThis.localStorage.removeItem = (key) => { removed.push(key); removeItem(key); };
+  try {
+    assert.throws(() => importProfile(file), /QuotaExceededError/);
+  } finally {
+    globalThis.localStorage.setItem = setItem;
+    globalThis.localStorage.removeItem = removeItem;
+  }
+  assert.deepEqual(removed, []);
+  assert.equal(device.get(keepKey('rowan')), 'the keep here');
+  assert.equal(storedSlab('rowan').name, 'here.xlsx');
+});
+
 test('achievements merge by date, whatever the store held', async () => {
   const { mergeSiteAchievements } = await import('../src/lib/achievements.js');
   const unlocksAfter = (before, incoming) => {
@@ -121,6 +167,7 @@ test('a file that is not a profile is refused in one sentence', () => {
   assert.equal(refusal('not json'), 'That file is not a profile downloaded from this site.');
   assert.equal(refusal({ meta: { format: 'fort-knight-keep' } }), 'That file is not a profile downloaded from this site.');
   assert.equal(refusal(null), 'That file is not a profile downloaded from this site.');
+  assert.match(refusal({ format: 'beinsiculous.game-progress', version: 1, saves: {} }), /game progress backup from before/);
   assert.match(refusal({ meta: { format: 'beinsiculous-profile', version: 3 }, profile: { name: 'a' } }), /newer version of this site/);
   for (const version of [null, undefined, 0, -1, 1.5, '1', false]) {
     assert.equal(refusal({ meta: { format: 'beinsiculous-profile', version }, profile: { name: 'a' } }), 'That file is not a profile downloaded from this site.', String(version));

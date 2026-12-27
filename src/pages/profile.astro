@@ -42,8 +42,13 @@ const catalogs = readGameCatalogs(games);
       <button type="button" id="duplicateProfileButton">Duplicate as…</button>
       <button type="button" id="deleteProfileButton">Delete</button>
     </div>
+    <fieldset class="profile-file-parts">
+      <legend>A profile’s file, downloaded or imported</legend>
+      <label><input type="checkbox" id="withSlabInput" checked /> With its slab</label>
+      <label><input type="checkbox" id="withKeepInput" checked /> With its keep or fort</label>
+    </fieldset>
     <p class="muted" id="downloadProfileStatus" role="status"></p>
-    <p class="muted">Download profile saves one file holding everything this device keeps for this profile: its name, its slab, its keep, and the achievements and high scores recorded in this browser. Import profile reads such a file back, on this device or another, and makes that profile the active one. The file is made and read on this device and nothing is uploaded.</p>
+    <p class="muted">Download profile saves one file holding this profile whole: its name, and the achievements and high scores recorded in this browser, with its slab and its keep or fort unless you untick them. Import profile reads such a file back, on this device or another, and makes that profile the active one; a part that is unticked, or that the file was downloaded without, leaves this device’s as it is. The file is made and read on this device and nothing is uploaded.</p>
     <p class="muted">The name becomes the profile’s id — <code>family</code> gives the weights file <code>weights.family.json</code>. Renaming moves the saved answers under the new id. Profiles are switched from the dropdown in the header menu. A keep saved on a profile moves with it when it is renamed and is deleted with it. Your fortnight is on FortKnight’s <a href={facePath("fortknight")}>Overview</a>, shown from the keep saved on the active profile.</p>
   </section>
 
@@ -90,16 +95,13 @@ const catalogs = readGameCatalogs(games);
     <div class="button-row">
       <button type="button" id="deleteAchievementsButton" hidden>Delete achievements</button>
       <button type="button" id="deleteScoresButton">Delete recorded high scores</button>
-      <button type="button" id="exportGameProgressButton">Export game progress</button>
-      <label class="button secondary" for="importGameProgressInput">Import game progress</label>
-      <input type="file" id="importGameProgressInput" accept="application/json,.json" />
     </div>
     <p class="muted" id="deleteAchievementsStatus" role="status"></p>
     <p class="muted" id="gameProgressStatus" role="status"></p>
     <p class="muted">All players in this browser share scores and achievements, including guests.
       To change a player’s name or outfit, open <strong>Players</strong> on that game’s title screen.
       Each game keeps its own player list, separate from your site profile.
-      Game progress backups contain game achievements and high scores only. Importing or deleting progress leaves players and outfits in place. Close or reload old game tabs before importing or deleting.</p>
+      Game achievements and high scores travel in a profile’s file, with Download profile and Import profile above. Importing or deleting them leaves players and outfits in place. Close or reload old game tabs before importing or deleting.</p>
   </section>
 
 </BaseLayout>
@@ -153,8 +155,8 @@ const catalogs = readGameCatalogs(games);
     downloadProfileButton: document.getElementById("downloadProfileButton"),
     downloadProfileStatus: document.getElementById("downloadProfileStatus"),
     gameProgressRollup: document.getElementById("gameProgressRollup"),
-    exportGameProgressButton: document.getElementById("exportGameProgressButton"),
-    importGameProgressInput: document.getElementById("importGameProgressInput"),
+    withSlabInput: document.getElementById("withSlabInput"),
+    withKeepInput: document.getElementById("withKeepInput"),
     deleteScoresButton: document.getElementById("deleteScoresButton"),
     gameProgressStatus: document.getElementById("gameProgressStatus"),
   };
@@ -223,10 +225,17 @@ const catalogs = readGameCatalogs(games);
       : games.reason === "empty" && !games.skipped.length
         ? ""
         : ` Game achievements and high scores are not in the file${games.reason === "too-large" ? ": they are over the 1 MiB backup limit" : games.reason === "unsupported" ? ": this browser cannot back them up" : ""}.${skippedText(games.skipped)}`;
-    const text = JSON.stringify(profileDownload(settings, shownProfileId, storage, games.text), null, 2) + "\n";
+    const parts = { withSlab: elements.withSlabInput.checked, withKeep: elements.withKeepInput.checked };
+    const text = JSON.stringify(profileDownload(settings, shownProfileId, storage, games.text, parts), null, 2) + "\n";
     downloadFile(`beinsiculous-profile-${slugifyId(shownProfileId) || "profile"}.json`, [text], "application/json");
     elements.downloadProfileStatus.textContent = `Profile ${shownProfileId} downloaded.${gamesSentence}`;
   });
+  /** In words, what an import does to the slab or the keep this device holds for the profile. */
+  function whatBecomesOf(part, text) {
+    if (text === undefined) return `Its ${part} here stays as it is.`;
+    return text === null ? `The file has no ${part}, so the one here is removed.` : `Its ${part} here is replaced.`;
+  }
+
   /** In words, what became of the games' saves a profile file carried. */
   async function restoreTheGamesOf(file) {
     if (file.gameProgressText === null) {
@@ -254,10 +263,10 @@ const catalogs = readGameCatalogs(games);
     if (!chosen) return;
     elements.importProfileInput.disabled = true;
     try {
-      const file = readProfileFile(await chosen.text());
+      const file = readProfileFile(await chosen.text(), { withSlab: elements.withSlabInput.checked, withKeep: elements.withKeepInput.checked });
       if (!file.ok) {
         elements.downloadProfileStatus.textContent = file.reason;
-      } else if (!profileIsOnThisDevice(file.profileId) || confirm(`Profile ${file.profileId} is already on this device. Replace it, its slab and its keep with the file’s?`)) {
+      } else if (!profileIsOnThisDevice(file.profileId) || confirm(`Profile ${file.profileId} is already on this device. Replace it with the file’s? ${whatBecomesOf("slab", file.slabText)} ${whatBecomesOf("keep", file.keepText)}`)) {
         let imported = false;
         try {
           importProfile(file);
@@ -507,62 +516,6 @@ const catalogs = readGameCatalogs(games);
     return skipped.length ? ` Skipped: ${skipped.join(", ")}.` : "";
   }
 
-  const numberSourceAccess = jsonNumberSourceAccessAvailable();
-  const coordinationAccess = gameProgressLocksAvailable();
-  if (!numberSourceAccess || !coordinationAccess) {
-    elements.gameProgressStatus.textContent = [
-      !coordinationAccess ? "Import requires Web Locks in this browser." : "",
-      !numberSourceAccess ? "Backup and import require exact JSON number validation, which this browser does not support." : "",
-    ].filter(Boolean).join(" ");
-  }
-  elements.exportGameProgressButton.disabled = !numberSourceAccess;
-  elements.importGameProgressInput.disabled = !numberSourceAccess || !coordinationAccess;
-
-  elements.exportGameProgressButton.addEventListener("click", () => {
-    const result = exportGameProgress();
-    if (!result.text) {
-      elements.gameProgressStatus.textContent = result.reason === "too-large"
-        ? "This backup is over the 1 MiB restore limit; no file was downloaded."
-        : `No supported game progress is available to export.${skippedText(result.skipped)}`;
-      return;
-    }
-    const blob = new Blob([result.text], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "beinsiculous-game-progress.json";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 0);
-    elements.gameProgressStatus.textContent = `Game progress downloaded.${skippedText(result.skipped)}`;
-  });
-
-  elements.importGameProgressInput.addEventListener("change", async () => {
-    const file = elements.importGameProgressInput.files?.[0];
-    if (!file) return;
-    elements.importGameProgressInput.disabled = true;
-    try {
-      const outcome = await restoreGameProgress(await file.text());
-      if (outcome.status === "restored") {
-        recentlyDeletedKeys.clear();
-        elements.gameProgressStatus.textContent = `Restored ${outcome.written.length} save document${outcome.written.length === 1 ? "" : "s"}.${skippedText(outcome.skipped)}`;
-      } else {
-        elements.gameProgressStatus.textContent = outcome.status === "busy"
-          ? "Close open game pages and retry the import."
-          : outcome.status === "unavailable"
-            ? "This browser does not support coordinated game-progress restore."
-            : outcome.status === "partial"
-              ? `Import failed and rollback was incomplete: ${outcome.message}`
-              : outcome.status === "failed"
-                ? `Import failed; the original saves were restored. ${outcome.message}`
-                : outcome.message;
-      }
-      refreshProgress();
-    } finally {
-      elements.importGameProgressInput.value = "";
-      elements.importGameProgressInput.disabled = !numberSourceAccess || !coordinationAccess;
-    }
-  });
-
   /** Delete every game's saves of one kind, with the site's own achievements when the kind is
    *  achievements: one button deletes them all. The site's need no game page closed, so they go
    *  first and whatever happens to the games', and the line under the button says what is left. */
@@ -637,9 +590,23 @@ const catalogs = readGameCatalogs(games);
     overflow-wrap: anywhere;
   }
 
-  #importGameProgressInput,
   #importProfileInput {
     max-width: 100%;
+  }
+
+  /* A fieldset is as wide as its longest word unless told otherwise, which at 200% text is wider
+     than a phone. */
+  .profile-file-parts {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0 0 1rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
   }
 
   .keep-rows {
