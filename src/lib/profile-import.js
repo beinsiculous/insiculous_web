@@ -14,13 +14,25 @@ const isAPlainObject = (value) => value !== null && typeof value === "object" &&
 
 /** Check a profile file's text. Resolves to { ok: false, reason }, one plain sentence, or to
  *  { ok: true, profileId, saved, keepText, slabText, achievements, gameProgressText,
- *  hasUnreadGameSaves }, where each of the four before the last is null when the file carries none. */
-export function readProfileFile(text) {
+ *  hasUnreadGameSaves }, where each of the four before the last is null when the file carries none.
+ *
+ *  `keepText` and `slabText` are undefined, not null, for a part that is not being imported: one the
+ *  file was downloaded without, or one the caller turns away with `withKeep` or `withSlab` false.
+ *  importProfile leaves this device's alone for those.
+ *
+ *  A game progress backup from before game progress moved into the profile's file resolves to
+ *  { ok: true, onlyGameProgress: true, gameProgressText }: there is no profile in it to import. */
+export function readProfileFile(text, { withSlab = true, withKeep = true } = {}) {
   let parsed;
   try {
     parsed = JSON.parse(text);
   } catch {
     return { ok: false, reason: "That file is not a profile downloaded from this site." };
+  }
+  // The games' backup this site once exported on its own. No such file is made any more, and one
+  // someone still holds is restored: it names no profile, so it carries the games' saves and nothing else.
+  if (isAPlainObject(parsed) && parsed.format === "beinsiculous.game-progress") {
+    return { ok: true, onlyGameProgress: true, gameProgressText: text, hasUnreadGameSaves: false };
   }
   if (!isAPlainObject(parsed) || parsed.meta?.format !== PROFILE_DOWNLOAD_FORMAT) {
     return { ok: false, reason: "That file is not a profile downloaded from this site." };
@@ -37,12 +49,13 @@ export function readProfileFile(text) {
   const profileId = /[a-z0-9]/i.test(name) ? slugifyId(name) : "";
   if (!profileId) return { ok: false, reason: "That profile file names no profile." };
   const slabAsText = isAPlainObject(parsed.slab) ? JSON.stringify(parsed.slab) : null;
+  const carries = (part) => Object.hasOwn(parsed, part);
   return {
     ok: true,
     profileId,
     saved: isAPlainObject(parsed.profile.saved) ? parsed.profile.saved : null,
-    keepText: isAPlainObject(parsed.keep) ? JSON.stringify(parsed.keep) : null,
-    slabText: slabAsText !== null && slabOfText(slabAsText) !== null ? slabAsText : null,
+    keepText: !withKeep || !carries("keep") ? undefined : isAPlainObject(parsed.keep) ? JSON.stringify(parsed.keep) : null,
+    slabText: !withSlab || !carries("slab") ? undefined : slabAsText !== null && slabOfText(slabAsText) !== null ? slabAsText : null,
     achievements: isAPlainObject(parsed.achievements) ? parsed.achievements : null,
     gameProgressText: typeof parsed.gameProgress === "string" ? parsed.gameProgress : null,
     // A version 1 file's game saves, in a form nothing restores: the page says so, not nothing.
@@ -57,7 +70,8 @@ export function profileIsOnThisDevice(profileId) {
 
 /** Put a read profile file onto this device and make it the active profile. The profile becomes what
  *  the file says: its keep and its slab replace the ones stored under that name, and are removed
- *  when the file carries none. The site's achievements are added to, never replaced. The games' saves
+ *  when the file says the profile has none. A part that is not being imported (undefined) is left
+ *  as this device has it. The site's achievements are added to, never replaced. The games' saves
  *  are the caller's to restore, since that waits on open game pages.
  *
  *  The keep and the slab are written before the settings and put back if a later write is refused,
@@ -67,16 +81,22 @@ export function importProfile(file) {
   const earlierKeepText = storedKeepText(profileId);
   const earlierSlabText = storedSlabText(profileId);
   const setKeepText = (text) => (text === null ? localStorage.removeItem(keepKey(profileId)) : localStorage.setItem(keepKey(profileId), text));
+  const takesKeep = file.keepText !== undefined;
+  const takesSlab = file.slabText !== undefined;
   try {
-    setKeepText(file.keepText);
-    setSlabText(profileId, file.slabText);
+    if (takesKeep) setKeepText(file.keepText);
+    if (takesSlab) setSlabText(profileId, file.slabText);
     const settings = loadSettings();
     setActiveWeights(settings, { questionnaire: { answers: {} }, ...file.saved, id: profileId });
     saveSettings(settings);
   } catch (error) {
     // Storage that is full is the likeliest refusal, so what the import wrote is removed first, to
     // make room, and each earlier text is put back on its own: one refusal must not stop the other.
-    for (const undo of [() => setKeepText(null), () => setSlabText(profileId, null), () => setSlabText(profileId, earlierSlabText), () => setKeepText(earlierKeepText)]) {
+    // A part the import never wrote is not touched here either: removing it to put it back could
+    // lose it for good in storage that is full.
+    const undoKeep = takesKeep ? [() => setKeepText(null), () => setKeepText(earlierKeepText)] : [];
+    const undoSlab = takesSlab ? [() => setSlabText(profileId, null), () => setSlabText(profileId, earlierSlabText)] : [];
+    for (const undo of [undoKeep[0], undoSlab[0], undoSlab[1], undoKeep[1]].filter(Boolean)) {
       try {
         undo();
       } catch {

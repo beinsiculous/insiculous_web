@@ -10,7 +10,8 @@
 // from the central directory's, shared and inline strings, strings split into runs, sheet paths that do
 // not follow tab order or that step through "./", parts named in another letter case, prefixed tags, the
 // 1904 date system, number formats of any shape, blank cells written as empty elements, rows that carry
-// formatting but no value, and an archive comment.
+// formatting but no value, rows written as one empty tag, cells that do not say their column, the
+// validations, links and drawings an export carries beside its rows, and an archive comment.
 import { crc32, deflateRawSync } from "node:zlib";
 import { SLAB_TABS } from "../src/lib/slab/contract.js";
 
@@ -49,13 +50,13 @@ function timeSerial(time) {
 
 /** A zip archive from `[name, text]` pairs. `streamed` writes each entry the way a streaming writer
  *  does: zeros in the local header and the real sizes in a data descriptor after the data. */
-function zipArchive(files, { compression, streamed, localExtraBytes, archiveComment }) {
+function zipArchive(files, { compression, streamed, localExtraBytes, archiveComment, nameOf = (name) => name }) {
   const encoder = new TextEncoder();
   const localParts = [];
   const centralParts = [];
   let offset = 0;
   for (const [name, text] of files) {
-    const nameBytes = encoder.encode(name);
+    const nameBytes = encoder.encode(nameOf(name));
     const content = encoder.encode(text);
     const data = compression === "stored" ? content : deflateRawSync(content);
     const checksum = crc32(content);
@@ -111,20 +112,30 @@ function zipArchive(files, { compression, streamed, localExtraBytes, archiveComm
 /** Build an .xlsx file from `[{ tab, rows }]`, each row an array of cells. A cell is a string, a number,
  *  a boolean, null for blank, or one of: `{ time: "HH:MM" }`, `{ date: "YYYY-MM-DD" }`,
  *  `{ number, formatCode }` (a number shown through a number format of the test's choosing),
- *  `{ formula, text }` (a formula with its cached text), `{ error: "#REF!" }`,
- *  `{ runs: [text, ...], phonetic }` (a string split into runs, with an optional phonetic guide).
+ *  `{ formula, text }` (a formula with its cached text), `{ arrayFormula, fills, number, formulaType }` (one
+ *  formula that fills the range `fills`, written in this cell, with its cached number; an array
+ *  formula unless `formulaType` says `dataTable`), `{ error: "#REF!" }`,
+ *  `{ runs: [text, ...], phonetic }` (a string split into runs, with an optional phonetic guide),
+ *  `{ blankWithFormat: formatCode }` (a cell that holds nothing and carries a number format).
  *
  *  Options, each off unless given: `compression` ("deflate" or "stored"), `streamed`, `localExtraBytes`,
  *  `strings` ("shared" or "inline"), `absoluteTargets`, `dotTargets`, `reversedSheetFiles`, `tagPrefix`,
  *  `date1904`, `timeFormatCode`, `emptyElementBlanks` (write a blank cell as an element with no value
  *  instead of leaving it out), `formattedBlankRows` (how many value-less rows to append to every
- *  sheet), `sharedStringsFile` and `stylesFile` (those parts' names), `archiveComment` (a Buffer). */
+ *  sheet, each with a `spans` hint), `emptyRows` (how many rows written as one empty tag to append
+ *  after those), `cellsWithoutReferences` (no cell says its column, so a blank is written as an empty
+ *  element to hold its place; `"some"` for column B's alone), `sheetsExtras` (every sheet carries a validation, a hyperlink on each of
+ *  `linkedCells` and a drawing after its rows, and the workbook part an extension list after its sheets, as an export
+ *  from Google Sheets does), `mixedCaseParts` (the sheets' parts are named in another letter case than
+ *  the relationships name them), `sharedStringsFile` and `stylesFile` (those parts' names),
+ *  `archiveComment` (a Buffer). */
 export function buildSlabFile(tabs, options = {}) {
   const {
     compression = "deflate", streamed = false, localExtraBytes = 0, strings = "shared",
     absoluteTargets = false, dotTargets = false, reversedSheetFiles = false, tagPrefix = "", date1904 = false,
     timeFormatCode = DEFAULT_TIME_FORMAT, emptyElementBlanks = false, formattedBlankRows = 0,
     sharedStringsFile = "sharedStrings.xml", stylesFile = "styles.xml", archiveComment = Buffer.alloc(0),
+    emptyRows = 0, cellsWithoutReferences = false, sheetsExtras = false, mixedCaseParts = false, linkedCells = ["A1"],
   } = options;
   // Style 0 is General; every other style is a number format, added the first time a cell asks for it.
   const formatCodes = [];
@@ -138,10 +149,13 @@ export function buildSlabFile(tabs, options = {}) {
   const textItem = (text) => `<t xml:space="preserve">${escapeXml(text)}</t>`;
 
   function cellXml(cell, reference) {
-    const open = (attributes) => `<${prefix}c r="${reference}"${attributes}>`;
+    const hasNoReference = cellsWithoutReferences === true || (cellsWithoutReferences === "some" && reference.startsWith("B"));
+    const place = hasNoReference ? "" : ` r="${reference}"`;
+    const open = (attributes) => `<${prefix}c${place}${attributes}>`;
     const close = `</${prefix}c>`;
     const value = (text) => `<${prefix}v>${escapeXml(text)}</${prefix}v>`;
     if (cell === null || cell === undefined) {
+      if (cellsWithoutReferences) return `<${prefix}c${place}/>`;
       if (!emptyElementBlanks) return "";
       // The three shapes a serializer gives a cell that holds nothing.
       return [open(' t="s"') + close, open(' t="s"') + `<${prefix}v/>` + close, open(' t="b"') + close][reference.length % 3];
@@ -152,10 +166,12 @@ export function buildSlabFile(tabs, options = {}) {
       if (strings === "inline") return open(' t="inlineStr"') + `<${prefix}is>${textItem(cell).replace(/<(\/?)t/g, `<$1${prefix}t`)}</${prefix}is>` + close;
       return open(' t="s"') + value(sharedIndex(textItem(cell))) + close;
     }
+    if (cell.blankWithFormat) return `<${prefix}c${place} s="${styleFor(cell.blankWithFormat)}"/>`;
     if (cell.time) return open(` s="${styleFor(timeFormatCode)}"`) + value(timeSerial(cell.time)) + close;
     if (cell.date) return open(` s="${styleFor(DATE_FORMAT)}"`) + value(dateSerial(cell.date, date1904)) + close;
     if (cell.formatCode) return open(` s="${styleFor(cell.formatCode)}"`) + value(cell.number) + close;
     if (cell.error) return open(' t="e"') + `<${prefix}f>A1/0</${prefix}f>` + value(cell.error) + close;
+    if (cell.arrayFormula) return open("") + `<${prefix}f t="${cell.formulaType ?? "array"}" ref="${cell.fills}">${escapeXml(cell.arrayFormula)}</${prefix}f>` + value(cell.number) + close;
     if (cell.formula) return open(' t="str"') + `<${prefix}f>${escapeXml(cell.formula)}</${prefix}f>` + value(cell.text) + close;
     if (cell.runs) {
       const runs = cell.runs.map((run) => `<r><rPr><b/></rPr>${textItem(run)}</r>`).join("");
@@ -172,10 +188,17 @@ export function buildSlabFile(tabs, options = {}) {
     });
     for (let extra = 0; extra < formattedBlankRows; extra += 1) {
       const rowNumber = rows.length + extra + 1;
-      rowXmls.push(`<${prefix}row r="${rowNumber}"><${prefix}c r="A${rowNumber}" s="${styleFor(DATE_FORMAT)}"/><${prefix}c r="B${rowNumber}" s="0"/></${prefix}row>`);
+      rowXmls.push(`<${prefix}row r="${rowNumber}" spans="1:2"><${prefix}c r="A${rowNumber}" s="${styleFor(DATE_FORMAT)}"/><${prefix}c r="B${rowNumber}" s="0"/></${prefix}row>`);
+    }
+    for (let extra = 0; extra < emptyRows; extra += 1) {
+      rowXmls.push(`<${prefix}row r="${rows.length + formattedBlankRows + extra + 1}" s="0" customFormat="1"/>`);
     }
     const namespace = tagPrefix ? `xmlns:${tagPrefix}="${MAIN_NAMESPACE}"` : `xmlns="${MAIN_NAMESPACE}"`;
-    return `<?xml version="1.0" encoding="UTF-8"?><${prefix}worksheet ${namespace}><${prefix}sheetData>${rowXmls.join("")}</${prefix}sheetData></${prefix}worksheet>`;
+    const extras = sheetsExtras
+      ? `<${prefix}dataValidations count="1"><${prefix}dataValidation type="list" sqref="A2:A40"><${prefix}formula1>"Fixed,Flexible"</${prefix}formula1></${prefix}dataValidation></${prefix}dataValidations>`
+        + `<${prefix}hyperlinks>${linkedCells.map((linked, index) => `<${prefix}hyperlink ref="${linked}" r:id="rId${index + 1}"/>`).join("")}</${prefix}hyperlinks><${prefix}drawing r:id="rId${linkedCells.length + 1}"/>`
+      : "";
+    return `<?xml version="1.0" encoding="UTF-8"?><${prefix}worksheet ${namespace} xmlns:r="${RELATIONSHIPS_NAMESPACE}"><${prefix}sheetData>${rowXmls.join("")}</${prefix}sheetData>${extras}</${prefix}worksheet>`;
   });
 
   // The file a sheet lives in is whatever the relationships part says. Reversing the numbering makes
@@ -187,7 +210,7 @@ export function buildSlabFile(tabs, options = {}) {
   const workbookXml = `<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="${MAIN_NAMESPACE}" xmlns:r="${RELATIONSHIPS_NAMESPACE}">`
     + `<workbookPr${date1904 ? ' date1904="1"' : ""}/><sheets>`
     + tabs.map(({ tab }, index) => `<sheet name="${escapeXml(tab)}" sheetId="${index + 1}" r:id="rId${index + 1}"/>`).join("")
-    + "</sheets></workbook>";
+    + `</sheets>${sheetsExtras ? '<extLst><ext uri="{00000000-0000-0000-0000-000000000000}"/></extLst>' : ""}</workbook>`;
   const workbookRelationships = `<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="${PACKAGE_RELATIONSHIPS}">`
     + tabs.map((unused, index) => `<Relationship Id="rId${index + 1}" Type="${RELATIONSHIPS_NAMESPACE}/worksheet" Target="${target(index)}"/>`).join("")
     + `<Relationship Id="rIdStrings" Type="${RELATIONSHIPS_NAMESPACE}/sharedStrings" Target="${targetPrefix}${sharedStringsFile}"/>`
@@ -209,7 +232,8 @@ export function buildSlabFile(tabs, options = {}) {
     [`xl/${sharedStringsFile}`, sharedStringsXml],
     ...sheetXmls.map((xml, index) => [`xl/worksheets/sheet${fileNumber(index)}.xml`, xml]),
   ];
-  return zipArchive(files, { compression, streamed, localExtraBytes, archiveComment });
+  const nameOf = (name) => (mixedCaseParts ? name.replace("xl/worksheets/sheet", "xl/Worksheets/Sheet") : name);
+  return zipArchive(files, { compression, streamed, localExtraBytes, archiveComment, nameOf });
 }
 
 const INVENTED_ROWS = {
@@ -220,7 +244,7 @@ const INVENTED_ROWS = {
     ["Bath and basin", "Family", "Bathroom"],
   ],
   "Friends&Family": [
-    ["Rowan Vale", { date: "2026-11-02" }, "RV", "Champion", "M", "32", 9, "5 ft 6", "Leo", "Libra", "Warm autumn", 32, 30, null, "Classic", "Rectangle", "Prefers wool"],
+    ["Rowan Vale", { date: "2026-11-02" }, "RV", "Champion", "M", "32", 9, "5 ft 6", "Leo", "Libra", "Warm autumn", 32, 30, null, "Classic", "Rectangle", "Prefers wool", "FortKnight"],
     ["Juniper Vale", { date: "2026-11-02" }, "JV", "Knight", "S", null, 7, null, "Aries", null, "Cool summer", null, null, null, null, null, null],
     ["Ash Vale", { date: "2026-10-12" }, "AV", "Knight", "L", "34", null, null, null, null, "Deep winter", 34, 32, null, "Sporty", null, null],
     ["Grandma Fern", { date: "2026-09-01" }, "GF", "Royal", null, null, null, null, "Pisces", null, "Soft summer", null, null, null, null, null, "Reads large print"],
@@ -286,7 +310,7 @@ export const INVENTED_HEADERS = Object.freeze({
   Cleaning: ["Area", "Bagua", "Room"],
   "Friends&Family": [
     "Code", "Date Verified", "Initials", "Keep", "Shirt", "Pants", "Shoe", "Height", "Sun-sign",
-    "Venus-rising", "Physical Coloring", "Waist", "Inseam", "Bust", "Style", "Body Type", "Notes",
+    "Venus-rising", "Physical Coloring", "Waist", "Inseam", "Bust", "Style", "Body Type", "Notes", "Responsibility",
   ],
   Health: ["Conditions", "Reminder"],
   Meals: [

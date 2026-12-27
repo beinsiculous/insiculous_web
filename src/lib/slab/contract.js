@@ -16,7 +16,7 @@
 
 export const SLAB_TABS = Object.freeze([
   { tab: "Cleaning", category: "Cleaning", required: ["Room"], readWhenPresent: [] },
-  { tab: "Friends&Family", category: "Friends & Family", required: ["Code", "Keep"], readWhenPresent: [] },
+  { tab: "Friends&Family", category: "Friends & Family", required: ["Code", "Keep", "Responsibility"], readWhenPresent: [] },
   { tab: "Health", category: "Health", required: [], readWhenPresent: [] },
   { tab: "Meals", category: "Meals", required: ["Season"], readWhenPresent: [] },
   { tab: "Operations", category: "Operations", required: ["Day Key", "Weekday"], readWhenPresent: ["MEAL/TASK", "Day Type", "7:30 AM Inspection"] },
@@ -73,7 +73,7 @@ export const FORMER_OFF_SCREEN_MARK = "*";
  *  The other columns the site reads are read and shown both, so a fort may still keep one off the screen. */
 export const HEADERS_THE_SITE_READS = Object.freeze({
   Cleaning: ["Room"],
-  "Friends&Family": ["Code", "Keep"],
+  "Friends&Family": ["Code", "Keep", "Responsibility"],
   Operations: ["Day Key", "Weekday", "7:30 AM Inspection"],
   Events: ["Day Key", "Category"],
   Tasks: ["Day Key", "Category"],
@@ -83,6 +83,10 @@ export const HEADERS_THE_SITE_READS = Object.freeze({
  *  of a wheel, the seasons and the blocks of the day, the emojis stand in the slices where numbers
  *  otherwise do. It is never required. */
 export const EMOJI_HEADER = "Emoji";
+
+/** The keep types a `Responsibility` cell may name the holders of: a knight is responsible for royals
+ *  and guests, never for another knight or the Champion. */
+export const KEEP_TYPES_LOOKED_AFTER = Object.freeze(["Royal", "Guest"]);
 
 /** The weekday a fortnight starts on when the slab's `Operations` tab is empty. */
 export const DEFAULT_START_WEEKDAY = "Sunday";

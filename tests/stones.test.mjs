@@ -99,3 +99,32 @@ test('a slab with no star cuts stones with no starred list', async () => {
   const { stones } = await stonesOf(inventedTabs());
   assert.equal(stones.some((stone) => Object.hasOwn(stone, 'starred')), false);
 });
+
+test('a stone lists, beside each tab\'s rows, where each is in the slab, its formula cells and whether it can be removed', async () => {
+  const tabs = inventedTabs();
+  const shopping = rowsOf(tabs, 'Shopping');
+  shopping[0].push('Total');
+  shopping[2].push({ formula: 'A3*2', text: '4' });
+  shopping.splice(2, 0, []);
+  const { stones } = await stonesOf(tabs);
+  const fortKnight = stones.find((stone) => stone.meta.stone === 'fort-knight');
+  assert.deepEqual(fortKnight.rowNumbers, { Shopping: [2, 4, 5], Events: [2, 3, 4], Tasks: [2, 3, 4, 5, 6, 7, 8] });
+  assert.deepEqual(fortKnight.formulas.Shopping, [[], ['Total'], []]);
+  assert.deepEqual(fortKnight.fixed.Shopping, [false, true, false]);
+  for (const stone of stones) {
+    for (const [tab, rows] of Object.entries(stone.tabs)) {
+      for (const list of ['rowNumbers', 'formulas', 'fixed']) assert.equal(stone[list][tab].length, rows.length, `${tab} ${list}`);
+      for (const row of rows) assert.deepEqual(Object.getOwnPropertySymbols(row), [], 'a row is its headers and nothing else');
+    }
+  }
+});
+
+test('the default days of an empty Operations tab are in no row of the slab', async () => {
+  const tabs = inventedTabs();
+  rowsOf(tabs, 'Operations').length = 1;
+  const { stones } = await stonesOf(tabs);
+  const fixKnit = stones.find((stone) => stone.meta.stone === 'fix-knit');
+  assert.deepEqual(fixKnit.rowNumbers.Operations, Array(14).fill(null));
+  assert.deepEqual(fixKnit.formulas.Operations, Array(14).fill([]));
+  assert.deepEqual(fixKnit.fixed.Operations, Array(14).fill(false));
+});

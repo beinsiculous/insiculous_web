@@ -19,12 +19,14 @@
 // The Fix Knit stone carries one thing its tab only implies: the weekday the fortnight starts on, which
 // is the weekday of day 1. A fort chooses it by what it writes there.
 import { DAYS_IN_A_FORTNIGHT, DEFAULT_START_WEEKDAY, SLAB_TABS, STONES, WEEKDAYS } from "./contract.js";
+import { ROW_FORMULAS, ROW_IS_FIXED, ROW_NUMBER } from "./row-facts.js";
 
 export const STONE_FORMAT = "stone";
-/** 7 since a fort's people are told apart by their `Code`, as 6 was for the header `Name`. 5 since a tab's columns became the fort's own, but for the required ones: a reader that knows only
+/** 8 since a stone says which row of the slab each of its rows is, which of its cells hold a formula
+ *  and which rows cannot be removed, and a fort's people have a `Responsibility`. 7 since a fort's people are told apart by their `Code`, as 6 was for the header `Name`. 5 since a tab's columns became the fort's own, but for the required ones: a reader that knows only
  *  the version before draws the columns it expects and would leave a fort's own out. 4 was for the mark
  *  becoming an exclamation point, 3 for starred tabs and 2 for starred columns. */
-export const STONE_VERSION = 7;
+export const STONE_VERSION = 8;
 
 /** A tab's row as a stone holds it: its headers, in order, and nothing else. The reader's row number
  *  rides under a symbol, which this leaves behind. */
@@ -60,6 +62,12 @@ export function chisel({ tabs, headers, starred = {}, starredTabs = [], shared =
       // The order of a tab's columns. A row's keys cannot carry it: JSON keeps keys in the order an
       // object has them, and an object puts a header that is a whole number before every other.
       headers: Object.fromEntries(stone.tabs.map((tab) => [tab, [...headers[tab]]])),
+      // Three lists beside each tab's rows, one entry for each row in the same order: where the row is in
+      // the slab, which of its cells hold a formula, and whether it can be removed. They are lists and
+      // not keys of a row because a row is keyed by its fort's headers and by nothing else.
+      rowNumbers: Object.fromEntries(stone.tabs.map((tab) => [tab, tabs[tab].map((row) => row[ROW_NUMBER] ?? null)])),
+      formulas: Object.fromEntries(stone.tabs.map((tab) => [tab, tabs[tab].map((row) => [...(row[ROW_FORMULAS] ?? [])])])),
+      fixed: Object.fromEntries(stone.tabs.map((tab) => [tab, tabs[tab].map((row) => row[ROW_IS_FIXED] === true)])),
     };
     const starredHere = stone.tabs.filter((tab) => (starred[tab] ?? []).length > 0).map((tab) => [tab, [...starred[tab]]]);
     if (starredHere.length > 0) cut.starred = Object.fromEntries(starredHere);
@@ -76,6 +84,10 @@ export function chisel({ tabs, headers, starred = {}, starredTabs = [], shared =
         // A tab left empty but for its header row keeps the columns its fort gave it.
         if (cut.headers.Operations.length === 0) cut.headers.Operations = [...contracts.get("Operations").required];
         cut.tabs.Operations = defaultOperations(cut.headers.Operations);
+        // A default day is in no row of the slab.
+        cut.rowNumbers.Operations = cut.tabs.Operations.map(() => null);
+        cut.formulas.Operations = cut.tabs.Operations.map(() => []);
+        cut.fixed.Operations = cut.tabs.Operations.map(() => false);
       }
       // operationsAreDefault travels with the stone so a page can say the days are a starting point the
       // fort has not filled in, rather than presenting them as the fort's own plan.

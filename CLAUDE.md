@@ -128,12 +128,18 @@ page promises any** — it holds the profile actions, the stored keep and the ac
 Named profiles per device still live at `settings.weightsProfiles` with one `activeWeightsId`,
 switched from the nav dropdown, whose last option, **New profile…**, asks for a name and creates one
 (`createProfile` saves it, so the dropdown lists it); that part is live and is
-`src/lib/shared/user-settings.js`. **Download profile** on `/profile/` saves one file with the
-profile, its keep and the achievements and high scores this browser recorded
-(`src/lib/profile-download.js`, `meta.format: "beinsiculous-profile"`), with its slab, and **Import
-profile** reads that file back (`src/lib/profile-import.js`): the profile becomes what the file says and
-is made active, the site's achievements are added to, and the games' saves go through
-`restoreGameProgress`.
+`src/lib/shared/user-settings.js`. **A profile is whole and holds everything** (M, 2026-12-26):
+**Download profile** on `/profile/` saves one file with the profile and the achievements and high
+scores this browser recorded (`src/lib/profile-download.js`, `meta.format: "beinsiculous-profile"`),
+with or without its slab and its keep (two checkboxes; a part left out is absent from the file, which
+is not the `null` of a profile that has none), and **Import profile** reads that file back
+(`src/lib/profile-import.js`): the profile becomes what the file says and is made active, a part
+the file lacks or the checkboxes turn away leaves this device's as it is, the site's achievements are
+added to, and the games' saves go through `restoreGameProgress`. Game progress is imported and
+exported no other way: the page has no button for it alone. A game progress backup exported on its
+own before that (`format: "beinsiculous.game-progress"`) is still restored by **Import profile**,
+which changes no profile for it. The only files that come out of or go
+into a profile on their own are a slab (`.xlsx`) and a home file (a keep or a fort, `.json`).
 
 **A slab is saved on the profile** (M, 2026-12-26). A slab that reads on `/fortknight/keep/` is stored
 as the file it was under `beinsiculous.fort-knight-slab.<profileId>` (`src/lib/keeps/slab-store.js`),
@@ -217,6 +223,30 @@ dependency and either returns the ten tabs as plain rows or refuses with one pla
 the tab and the cell. It refuses and never repairs, so a keep cannot disagree with the spreadsheet
 the fort is looking at. `*.xlsx` is gitignored here, and the tests build theirs in memory.
 
+**A stone says where its rows are** (version 8, 2026-12-26). Beside each tab's rows it lists, one
+entry for each row, `rowNumbers` (the row of the slab, or null for a row that is in none), `formulas`
+(the headers of the row's formula cells) and `fixed` (true when the row holds a formula in any column
+and cannot be removed on the site). A Knight's keep also carries `handedOut`, its own rows as they
+were when it was made: what differs from them is what the knight changed, on the site or in the file.
+`make-keep.js` cuts the rows and the lists in one pass, and `read-keep.js` checks each entry and never
+throws. Nothing edits a slab or a keep yet; the plan is the working set's
+`coordination/slab-editing/plan.md`.
+
+**A slab can be changed, and no page does it yet** (2026-12-26). `src/lib/slab/patch-slab.js`
+(`patchSlab(bytes, edits)`) sets a cell, empties a row or adds one, on a tab named as the contract
+names it and under a header the site reads. The file stays the fort's own: `sheet-spans.js` finds
+the rows and cells of a sheet in its own text and only those are replaced, and `write-zip.js` puts
+every other entry of the archive back byte for byte, as `zip.js` lists them. Rows are never
+renumbered: a removed row is emptied under the headers the site reads and its line stays, and an
+added row goes under the last row that holds anything. A formula is never written over and a row
+that holds one is not removed, and a file with a formula anywhere is told to calculate again when it
+is next opened. A cell that is written loses the link it carried. A cell keeps its kind (`cell-kinds.js`): a number cell takes a number, a date, a
+time and a checkbox their own, text stays text, and a cell with no kind takes what its column
+usually holds. `patchSlab` refuses in one sentence and does not judge the result as a slab:
+`readSlab` still does. The site's reader forgives what a spreadsheet program does not, so
+`tests/test_patched_slab.py` opens a patched file the strict way; a change to the patcher is also
+tried by hand on a real slab, outside every repository, in Google Sheets and LibreOffice.
+
 **The stones** are what `chisel.js` cuts from those tabs: eight JSON documents
 (`meta.format: "stone"`), each holding the rows of its tabs keyed by header, uninterpreted, and
 `headers`, each tab's headers in the slab's order, which is what a page draws a table's columns from
@@ -231,10 +261,14 @@ format (`meta.format: "fort-knight-keep"`, `type: "Champion"`); only its name in
 `wordForKeep()` in `src/lib/keeps/keep-words.js` is where a page gets the word.
 
 **The keep** is made from the stones for one person by `src/lib/keeps/make-keep.js`:
-`{ meta: { format: "fort-knight-keep", version, type, person }, stones }`. Who receives which type
+`{ meta: { format: "fort-knight-keep", version, type, person, fort }, stones }`. `fort` is the fort's
+name, which is its slab's file name without `.xlsx` (`src/lib/slab/fort-name.js`) and is passed to
+`readSlab`, `keepsOfSlab` and `makeKeep`, since it is not inside the file. Who receives which type
 is the `Keep` column of the slab's `Friends&Family` tab. Two types are made today. A **Champion's**
-keep is every stone whole. A **Knight's** keep holds their own `Friends&Family` row, the `Events`
-and `Tasks` rows whose `Category` cell names them, `Operations`, `Work` and `Shopping` whole, and of every other tab the columns the site reads
+keep is every stone whole. A **Knight's** keep holds the `Friends&Family` row of each of their people, the `Events`
+and `Tasks` rows whose `Category` cell names one of them (a knight's people are the knight and the
+royals and guests their `Responsibility` cell names, by code or by the fort's name for all of them;
+`src/lib/keeps/knights-rows.js` is the one rule), `Operations`, `Work` and `Shopping` whole, and of every other tab the columns the site reads
 (`required` and `readWhenPresent`; the seasons' are what give a knight's days their dates). A fort
 adds to that with `@` (`SHARED_MARK`): a column whose header ends in it travels in every keep with
 every row of its tab, and a tab whose name ends in it travels whole. The mark is never part of the
@@ -312,8 +346,8 @@ was unlocked, of all three types (M, 2026-12-25): each row carries its descripti
 locked achievement is seen only on its game’s play page. A game’s title in a heading there is a link to its play page, in the board and in the per-game progress under it, and the word FortKnight a link to the Overview (`linkHeadings`). It runs the page’s length, with no scroll box, and one button under it deletes every achievement, the games’ and the site’s. A game’s play page (`/games/<slug>/`) carries that one game’s
 full list beside the embed, together with default controls, win conditions and best-per-mode scores;
 it redraws achievements and scores immediately from the engine’s `insiculous-save` event (polling is
-only the fallback for older bundles). `/profile/` also has a compact per-game progress rollup and a
-versioned game achievement/high-score export/import panel. Scores use the engine’s
+only the fallback for older bundles). `/profile/` also has a compact per-game progress rollup; the games’
+achievements and high scores are exported and imported with the profile’s file only. Scores use the engine’s
 `beinsiculous.games.<slug>.scores` documents, merged across current and former keys with the native
 dedupe/order/ten-entry cap (`src/lib/games-scores.js`). `/games/` stays unlocked-only,
 using the manifests’ names instead of prettified ids;
@@ -403,6 +437,7 @@ Hook behavior is covered by `tests/test_hooks.py`.
 | the meal plan / Fork Knife (menu, prep + cooking tasks) | `docs/meal-plan.md`, `data/schema/meal-plan.schema.json`, `scripts/fk_core/meal_plan.py` |
 | what Fort Knight is: the words, the slab's ten tabs, the rulings, the open questions | `insiculous/docs/fort-knight.md` in the working set |
 | the slab reader: the contract, the spreadsheet reading, the refusals | `src/lib/slab/contract.js`, `src/lib/slab/read-slab.js`, `src/lib/slab/xlsx.js`, `tests/slab.test.mjs`, `tests/slab_fixture.mjs` |
+| changing a slab: the patcher, where a sheet's rows are, the kinds of cell, the archive writer | `src/lib/slab/patch-slab.js`, `src/lib/slab/sheet-spans.js`, `src/lib/slab/cell-kinds.js`, `src/lib/slab/write-zip.js`, `tests/patch-slab.test.mjs`, `tests/test_patched_slab.py` |
 | the stones: the chisel and the stone schema | `src/lib/slab/chisel.js`, `data/schema/stone.schema.json`, `tests/stones.test.mjs`, `tests/test_stones.py` |
 | the keeps: making, reading, storing, drawing, and the two formats' spec | `src/lib/keeps/`, `data/schema/fort-knight-keep.schema.json`, `docs/keep-format.md`, `tests/keeps.test.mjs`, `tests/test_fort_knight_keep.py` |
 | the offline gate: no request while a page holds a household's file | `scripts/offline-check.mjs` |

@@ -49,6 +49,9 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
     />
 
     <aside class="game-information" aria-label={`${game.data.title} information`}>
+      <div class="button-row games-link">
+        <a class="button" href="/games/">browse the games →</a>
+      </div>
       <section>
         <h2>Default controls</h2>
         <p class="muted">Keys you remap in the game take precedence over these defaults.</p>
