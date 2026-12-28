@@ -212,7 +212,7 @@ test('a header with spaces at either end is the header, and text cells are trimm
 
 test('names are matched whatever their letter case or spacing, and written back one way', async () => {
   const tabs = inventedTabs();
-  rowsOf(tabs, 'Tasks')[3][1] = 'juniper  vale';
+  rowsOf(tabs, 'Tasks')[3][1] = 'j  v';
   rowsOf(tabs, 'Tasks')[1][1] = 'friends&family';
   rowsOf(tabs, 'Friends&Family')[2][3] = 'knight';
   rowsOf(tabs, 'Operations')[1][1] = 'sunday';
@@ -272,7 +272,8 @@ const REFUSALS = [
   ['a weekday not written in full', (tabs) => { rowsOf(tabs, 'Operations')[3][1] = 'Tue'; }, 'Cell B4 of the `Operations` tab must be a weekday written in full, such as Sunday, and it says `Tue`.'],
   ['weekdays that do not run on', (tabs) => { rowsOf(tabs, 'Operations')[3][1] = 'Friday'; }, 'Cell B4 of the `Operations` tab says Friday for day 3; counting on from day 1, a Sunday, it must be Tuesday.'],
   ['a blank Name', (tabs) => { rowsOf(tabs, 'Friends&Family')[6][0] = null; }, 'Cell A7 of the `Friends&Family` tab is blank; every row needs a `Code`.'],
-  ['a Name twice', (tabs) => { rowsOf(tabs, 'Friends&Family')[6][0] = 'ASH VALE'; }, 'The `Friends&Family` tab names `ASH VALE` twice, in rows 4 and 7; each `Code` must be different.'],
+  ['a Code of four characters', (tabs) => { rowsOf(tabs, 'Friends&Family')[6][0] = 'BISC'; }, 'Cell A7 of the `Friends&Family` tab says `BISC`; a `Code` is one to 3 characters.'],
+  ['a Name twice', (tabs) => { rowsOf(tabs, 'Friends&Family')[6][0] = 'av'; }, 'The `Friends&Family` tab names `av` twice, in rows 4 and 7; each `Code` must be different.'],
   ['a Keep cell that is not a keep type', (tabs) => { rowsOf(tabs, 'Friends&Family')[1][3] = 'Commander'; }, 'Cell D2 of the `Friends&Family` tab says `Commander`; a `Keep` cell must be Champion, Knight, Royal or Guest, or blank.'],
   ['no Champion', (tabs) => { rowsOf(tabs, 'Friends&Family')[1][3] = 'Knight'; }, 'The `Friends&Family` tab names no Champion; exactly one row\'s `Keep` cell must say Champion.'],
   ['two Champions', (tabs) => { rowsOf(tabs, 'Friends&Family')[2][3] = 'Champion'; }, 'The `Friends&Family` tab names 2 Champions, in rows 2 and 3; exactly one row\'s `Keep` cell must say Champion.'],
@@ -449,13 +450,13 @@ test('a Responsibility cell names royals and guests by code, or says the fort\'s
     rowsOf(tabs, 'Friends&Family')[2][17] = written;
     return tabs;
   };
-  for (const accepted of ['Grandma Fern', 'cousin reed', 'Grandma Fern & Cousin Reed', 'fort knight', null]) {
+  for (const accepted of ['GF', 'c r', 'GF & CR', 'fort knight', null]) {
     const result = await read(withResponsibility(accepted));
     assert.equal(result.ok, true, result.reason);
   }
   const mustBe = /Cell R3 of the `Friends&Family` tab says `.+`; a `Responsibility` cell must be blank, or name the `Code` of a Royal or a Guest, or several joined by `&`, or say the fort's name, which is the slab's file name: `FortKnight`\.$/;
   // Nobody of that code, a knight, the Champion, someone given no keep, and another fort's name.
-  for (const refused of ['Uncle Moss', 'Ash Vale', 'Rowan Vale', 'Biscuit', 'Grandma Fern & Ash Vale', 'Vale House']) {
+  for (const refused of ['Uncle Moss', 'AV', 'RV', 'BI', 'GF & AV', 'Vale House']) {
     assert.match((await read(withResponsibility(refused))).reason, mustBe, refused);
   }
 });
@@ -509,7 +510,7 @@ test('one formula that fills a range makes a formula cell of every cell it fills
 test('in a fort named as one of its royals is coded, a Responsibility cell names that royal', async () => {
   const tabs = inventedTabs();
   rowsOf(tabs, 'Friends&Family')[1][17] = null;
-  rowsOf(tabs, 'Friends&Family')[2][17] = 'Grandma Fern';
-  const result = await readSlab(buildSlabFile(tabs), 'Grandma Fern');
+  rowsOf(tabs, 'Friends&Family')[2][17] = 'GF';
+  const result = await readSlab(buildSlabFile(tabs), 'GF');
   assert.equal(result.ok, true, result.reason);
 });

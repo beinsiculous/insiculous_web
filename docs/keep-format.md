@@ -136,7 +136,7 @@ rows numbered 1 to 14 from a Sunday, with every other cell `null`, and `operatio
     "format": "fort-knight-keep",
     "version": 8,
     "type": "Knight",
-    "person": "Juniper Vale",
+    "person": "JV",
     "fort": "Vale House"
   },
   "stones": [
@@ -150,11 +150,11 @@ rows numbered 1 to 14 from a Sunday, with every other cell `null`, and `operatio
           {
             "Day Key": 3, "Description": "Library story hour", "Estimated Start": "10:00", "Estimated End": "11:00",
             "Flexibility": "Fixed", "Travel/Prep Complete": "09:30", "Time Start": null, "Time Finished": null,
-            "Category": "Juniper Vale", "Link": "https://example.org/story-hour"
+            "Category": "JV", "Link": "https://example.org/story-hour"
           }
         ],
         "Tasks": [
-          { "Day Key": 2, "Category": "Juniper Vale", "Subject": "School", "Task": "Pack the library bag" }
+          { "Day Key": 2, "Category": "JV", "Subject": "School", "Task": "Pack the library bag" }
         ]
       }
     }
@@ -207,7 +207,7 @@ Every stone, whole: all eight, in the order of the table above.
   with its row of the slab.
 
   ```json
-  "handedOut": { "Tasks": [{ "rowNumber": 4, "cells": { "Day Key": 2, "Category": "Juniper Vale", "Subject": "School", "Task": "Pack the library bag" } }] }
+  "handedOut": { "Tasks": [{ "rowNumber": 4, "cells": { "Day Key": 2, "Category": "JV", "Subject": "School", "Task": "Pack the library bag" } }] }
   ```
 
   Those are the rows a knight may change. What differs between them and the tab's rows when the
@@ -275,7 +275,7 @@ A refusal is one plain sentence and changes nothing that was already saved.
   (`src/lib/keeps/keep-store.js`). It moves with the profile on rename, is deleted with it, and can
   be deleted on its own from `/profile/`.
 - **Downloaded.** The same page downloads a keep made from a slab as
-  `[CODE]_[Fort Name].json`, for example `Juniper Vale_Vale House.json`, and the keep of a fort
+  `[CODE]_[Fort Name].json`, for example `JV_Vale House.json`, and the keep of a fort
   that lists no people as `Champion_[Fort Name].json`; a slab downloads as `[Fort Name].xlsx`. A
   character a file system refuses becomes a hyphen in the file's name only (`src/lib/download.js`).
   That file is what a Champion hands a knight, and what a person gives to an AI assistant. A knight

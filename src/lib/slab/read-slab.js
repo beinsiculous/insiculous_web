@@ -11,7 +11,7 @@
 // A tab's columns are the fort's own, but for the ones the contract requires: those must be there under
 // their exact headers, in any column. What comes out is keyed by each header's name, trimmed and without
 // its mark, so a stray space after a header in the spreadsheet does not reach a stone.
-import { DAYS_IN_A_FORTNIGHT, FORMER_OFF_SCREEN_MARK, INSPECTION_HEADER, KEEP_TYPES, KEEP_TYPES_LOOKED_AFTER, MOST_BLOCKS_IN_A_DAY, OFF_SCREEN_MARK, RULES_ROW_WORDS, SHARED_MARK, SLAB_ONLY_PREFIX, SLAB_TABS, WEEKDAYS, HEADERS_THE_SITE_READS } from "./contract.js";
+import { DAYS_IN_A_FORTNIGHT, FORMER_OFF_SCREEN_MARK, INSPECTION_HEADER, KEEP_TYPES, KEEP_TYPES_LOOKED_AFTER, MOST_BLOCKS_IN_A_DAY, MOST_CHARACTERS_IN_A_CODE, OFF_SCREEN_MARK, RULES_ROW_WORDS, SHARED_MARK, SLAB_ONLY_PREFIX, SLAB_TABS, WEEKDAYS, HEADERS_THE_SITE_READS } from "./contract.js";
 import { cellName } from "./cell-names.js";
 import { DEFAULT_FORT_NAME } from "./fort-name.js";
 import { normalizeName, peopleNamed } from "./normalize.js";
@@ -288,6 +288,10 @@ function checkPeople({ rows, columnOf }) {
       throw new SlabRefusal(`Cell ${cellName(codeColumn, row[ROW_NUMBER])} of the \`Friends&Family\` tab is blank; every row needs a \`Code\`.`);
     }
     const code = String(row.Code);
+    // Counted in code points, so a letter with an accent typed as one is one, and so is a plain emoji.
+    if ([...code.trim()].length > MOST_CHARACTERS_IN_A_CODE) {
+      throw new SlabRefusal(`Cell ${cellName(codeColumn, row[ROW_NUMBER])} of the \`Friends&Family\` tab says \`${code}\`; a \`Code\` is one to ${MOST_CHARACTERS_IN_A_CODE} characters.`);
+    }
     const earlier = people.get(normalizeName(code));
     if (earlier) {
       throw new SlabRefusal(`The \`Friends&Family\` tab names \`${code}\` twice, in rows ${earlier[ROW_NUMBER]} and ${row[ROW_NUMBER]}; each \`Code\` must be different.`);

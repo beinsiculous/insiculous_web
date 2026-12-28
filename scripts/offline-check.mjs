@@ -79,26 +79,26 @@ await offline(async () => {
   check((await status.textContent()) === "Read the slab. 3 keeps can be made from it. It is saved on profile vale-fort.", `unexpected status after the slab: ${await status.textContent()}`);
   check((await page.locator("#keepsList li").count()) === 5, "the list should name five people: three keeps made and two not made yet");
 
-  await page.getByRole("button", { name: "Save Rowan Vale’s fort to this profile" }).click();
+  await page.getByRole("button", { name: "Save RV’s fort to this profile" }).click();
   await page.waitForFunction(() => document.getElementById("fileStatus").textContent.startsWith("Saved "), null, { timeout: 5000 });
-  check(/holds Rowan Vale’s fort/.test(await page.locator("#savedStatus").textContent()), "the saved line should name the Champion's fort");
+  check(/holds RV’s fort/.test(await page.locator("#savedStatus").textContent()), "the saved line should name the Champion's fort");
 
   const [download] = await Promise.all([
     page.waitForEvent("download"),
-    page.getByRole("button", { name: "Download Juniper Vale’s keep" }).click(),
+    page.getByRole("button", { name: "Download JV’s keep" }).click(),
   ]);
-  check(download.suggestedFilename() === "Juniper Vale_FortKnight.json", `unexpected download name: ${download.suggestedFilename()}`);
+  check(download.suggestedFilename() === "JV_FortKnight.json", `unexpected download name: ${download.suggestedFilename()}`);
   downloadedKeepText = readFileSync(await download.path(), "utf8");
-  check(JSON.parse(downloadedKeepText).meta.person === "Juniper Vale", "the downloaded file should be Juniper Vale's keep");
+  check(JSON.parse(downloadedKeepText).meta.person === "JV", "the downloaded file should be JV's keep");
 
   await page.setInputFiles("#fileInput", { name: "keep.json", mimeType: "application/json", buffer: Buffer.from(downloadedKeepText) });
-  await page.waitForFunction(() => document.getElementById("fileStatus").textContent.startsWith("Read Juniper"), null, { timeout: 5000 });
-  await page.getByRole("button", { name: "Save Juniper Vale’s keep to this profile" }).click();
-  await page.waitForFunction(() => document.getElementById("fileStatus").textContent.startsWith("Saved Juniper"), null, { timeout: 5000 });
+  await page.waitForFunction(() => document.getElementById("fileStatus").textContent.startsWith("Read JV"), null, { timeout: 5000 });
+  await page.getByRole("button", { name: "Save JV’s keep to this profile" }).click();
+  await page.waitForFunction(() => document.getElementById("fileStatus").textContent.startsWith("Saved JV"), null, { timeout: 5000 });
 
   await page.setInputFiles("#fileInput", { name: "notes.json", mimeType: "application/json", buffer: Buffer.from('{"meta": {"format": "keep"}}') });
   await page.waitForFunction(() => document.getElementById("fileStatus").textContent.includes("before Fort Knight was rebuilt"), null, { timeout: 5000 });
-  check(/holds Juniper Vale’s keep/.test(await page.locator("#savedStatus").textContent()), "a refused file must leave the saved keep alone");
+  check(/holds JV’s keep/.test(await page.locator("#savedStatus").textContent()), "a refused file must leave the saved keep alone");
 });
 
 // The pages that draw the saved keep. Each is loaded, and then watched with the network cut while it
@@ -122,8 +122,8 @@ for (const [route, expectation] of [
 // set back first; only a Champion's profile edits a slab.
 await page.goto(`${origin}/profile/`, { waitUntil: "networkidle" });
 await offline(async () => {
-  await page.getByRole("button", { name: "Set as profile’s fort: Rowan Vale" }).click();
-  await page.waitForFunction(() => /holds Rowan Vale’s fort/.test(document.getElementById("keepStatus").textContent), null, { timeout: 5000 });
+  await page.getByRole("button", { name: "Set as profile’s fort: RV" }).click();
+  await page.waitForFunction(() => /holds RV’s fort/.test(document.getElementById("keepStatus").textContent), null, { timeout: 5000 });
 });
 
 await page.goto(`${origin}/fortknight/options/`, { waitUntil: "networkidle" });

@@ -40,7 +40,7 @@ class DescribeScheduleDocumentTests(unittest.TestCase):
         self.assertEqual(describe_schedule_document(stone), 'a stone (meta.format is "stone")')
 
     def test_it_names_a_keep_made_from_stones(self):
-        keep = {"meta": {"format": "fort-knight-keep", "version": 1, "type": "Knight", "person": "Juniper Vale"}, "stones": []}
+        keep = {"meta": {"format": "fort-knight-keep", "version": 1, "type": "Knight", "person": "JV"}, "stones": []}
         self.assertEqual(describe_schedule_document(keep), 'a Fort Knight keep (meta.format is "fort-knight-keep")')
         profile = {"meta": {"format": "beinsiculous-profile", "version": 1}, "profile": {"name": "vale-fort"}, "slab": None, "keep": None}
         self.assertEqual(describe_schedule_document(profile), 'a downloaded profile (meta.format is "beinsiculous-profile")')
