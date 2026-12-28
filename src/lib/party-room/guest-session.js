@@ -160,6 +160,7 @@ export function createGuestRoomSession(options = {}) {
   let lastNonZeroAim = { x: 0, y: 0 };
   let aimHoldSeq = 0;
   let holdGroupSeq = 0;
+  let interruptedAtSeq = 0;
   let aimReleaseSeq = 0;
   let lastReleaseAim = { x: 0, y: 0 };
   let lastReleaseAtMs = null;
@@ -242,7 +243,7 @@ export function createGuestRoomSession(options = {}) {
     }
   }
 
-  function transmitCurrentInput() {
+  function transmitCurrentInput(reliable = false) {
     if (status === 'closed' || !peerChannel || !roomState || roomState.seat === null) return false;
     inputSequence += 1;
     const sentAtMs = Math.max(0, Math.floor(now()));
@@ -286,9 +287,10 @@ export function createGuestRoomSession(options = {}) {
           }
         : {}),
       sentAtMs,
+      interruptedAtSeq,
       sequence: inputSequence,
     });
-    peerChannel.send(envelope, { reliable: false });
+    peerChannel.send(envelope, { reliable });
     lastSentMove = { x: currentInput.moveX, y: currentInput.moveY };
     sentMenuDirection = stepMenuDirection(sentMenuDirection, currentInput.moveX, currentInput.moveY);
     return true;
@@ -302,7 +304,8 @@ export function createGuestRoomSession(options = {}) {
         if (status === 'closed') return;
         // A pending coalesce timer would duplicate the state this echo is already carrying.
         clearCoalesceTimer();
-        transmitCurrentInput();
+        // A lost terminal packet has no heartbeat behind it. Keep the first two sends fast.
+        transmitCurrentInput(!hasActiveInput(currentInput) && delayMs === RELEASE_ECHO_DELAYS_MS.at(-1));
       }, delayMs);
       releaseEchoTimerIds.push(timerId);
     }
@@ -568,7 +571,7 @@ export function createGuestRoomSession(options = {}) {
     });
   }
 
-  function setInputState({ actionMask = 0, moveX = 0, moveY = 0, aimX = 0, aimY = 0 }) {
+  function setInputState({ actionMask = 0, moveX = 0, moveY = 0, aimX = 0, aimY = 0, interrupted = false }) {
     if (status === 'closed') return false;
     const nextInput = {
       mask: sanitizeActionMask(actionMask),
@@ -585,6 +588,20 @@ export function createGuestRoomSession(options = {}) {
       || nextInput.aimX !== previousInput.aimX
       || nextInput.aimY !== previousInput.aimY
     );
+    if (changed && interrupted && (previousInput.mask & COMBINED_HOLD_MASK)
+      && !(nextInput.mask & COMBINED_HOLD_MASK)) {
+      clearCoalesceTimer();
+      clearReleaseEchoTimers();
+      recentAimReleases = [];
+      lastNonZeroAim = { x: 0, y: 0 };
+      // Repeat the boundary on later snapshots in case the cancel packet is lost.
+      interruptedAtSeq = inputSequence + 1;
+      currentInput = nextInput;
+      transmitCurrentInput(true);
+      scheduleReleaseEchoes();
+      syncHeartbeat();
+      return true;
+    }
     if (!changed) return false;
 
     const aimEngaged = (previousInput.mask & REMOTE_ACTION.AIM_HOLD) === 0
@@ -620,13 +637,25 @@ export function createGuestRoomSession(options = {}) {
       if (nextInput.aimX !== 0 || nextInput.aimY !== 0) {
         lastNonZeroAim = { x: nextInput.aimX, y: nextInput.aimY };
       }
+      // A key or assist button can supersede a lost analog turn while the stick is centered.
+      const directions = REMOTE_ACTION.AIM_LEFT | REMOTE_ACTION.AIM_RIGHT | REMOTE_ACTION.AIM_UP | REMOTE_ACTION.AIM_DOWN;
+      if ((previousInput.mask & REMOTE_ACTION.AIM_HOLD) && !(nextInput.mask & directions)
+        && !previousInput.aimX && !previousInput.aimY && !nextInput.aimX && !nextInput.aimY) {
+        const held = bit => Number(Boolean(previousInput.mask & bit));
+        const x = held(REMOTE_ACTION.AIM_RIGHT) - held(REMOTE_ACTION.AIM_LEFT);
+        const y = held(REMOTE_ACTION.AIM_UP) - held(REMOTE_ACTION.AIM_DOWN);
+        if (x || y) lastNonZeroAim = { x, y };
+      }
       if (aimEngaged) {
         aimHoldSeq += 1;
       }
       if (holdGroupStarted) {
         holdGroupSeq += 1;
       }
-      if (aimReleased) {
+      if (aimReleased && interrupted) {
+        // A surviving Grip keeps ownership. Never log the lost aim finger as a throw.
+        lastNonZeroAim = { x: 0, y: 0 };
+      } else if (aimReleased) {
         const releaseCentered = previousInput.aimX === 0
           && previousInput.aimY === 0
           && nextInput.aimX === 0
@@ -659,21 +688,18 @@ export function createGuestRoomSession(options = {}) {
 
   function releaseAllInputs() {
     clearCoalesceTimer();
-    return setInputState({ actionMask: 0, moveX: 0, moveY: 0, aimX: 0, aimY: 0 });
+    if (!hasActiveInput(currentInput)) {
+      // A terminal snapshot can have been lost during transport fallback.
+      transmitCurrentInput(true);
+      return false;
+    }
+    return setInputState({ interrupted: true });
   }
 
   function disconnect() {
     if (status === 'closed') return;
     if (status === 'open' && hasActiveInput(currentInput)) {
-      const previousMask = currentInput.mask;
-      if ((previousMask & REMOTE_ACTION.AIM_HOLD) !== 0) {
-        recordAimRelease(0, currentInput.aimX === 0 && currentInput.aimY === 0);
-      }
-      currentInput = { mask: 0, moveX: 0, moveY: 0, aimX: 0, aimY: 0 };
-      lastSentMove = { x: 0, y: 0 };
-      sentMenuDirection = 'neutral';
-      transmitCurrentInput();
-      recentAimReleases = [];
+      releaseAllInputs();
     }
     status = 'closed';
     clearIdentityTimer();

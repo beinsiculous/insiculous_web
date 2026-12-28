@@ -33,14 +33,15 @@ export function stickRadii(bounds) {
   return { ringRadius, puckRadius, travelRadius };
 }
 
-export function evaluateFloatingStick(bounds, currentOrigin, fingerPoint) {
+export function evaluateFloatingStick(bounds, currentOrigin, fingerPoint, aim = false) {
   const { ringRadius, puckRadius, travelRadius } = stickRadii(bounds);
   let logicalOrigin = currentOrigin ?? clampPoint(fingerPoint, bounds, 0);
   const rawOffsetX = fingerPoint.x - logicalOrigin.x;
   const rawOffsetY = fingerPoint.y - logicalOrigin.y;
   const rawLength = Math.hypot(rawOffsetX, rawOffsetY);
 
-  if (rawLength > travelRadius) {
+  // The aim origin stays under the initial contact even after overshooting the ring.
+  if (!aim && rawLength > travelRadius) {
     const scale = travelRadius / rawLength;
     logicalOrigin = clampPoint(
       {
@@ -150,14 +151,14 @@ export function bindFloatingStickElement(
     return { x: rect.left, y: rect.top, width: rect.width, height: rect.height };
   }
 
-  function finishOwner(pointerId, finalEvent, evaluateFinalPoint) {
+  function finishOwner(pointerId, finalEvent, evaluateFinalPoint, interrupted = !evaluateFinalPoint) {
     if (activePointerId !== pointerId) return false;
     if (evaluateFinalPoint && finalEvent) {
       const bounds = readBounds();
       const sample = evaluateFloatingStick(bounds, logicalOrigin, {
         x: finalEvent.clientX,
         y: finalEvent.clientY,
-      });
+      }, latchEngagement);
       logicalOrigin = sample.logicalOrigin;
       engaged = latchEngagement ? (engaged || sample.deflected) : sample.deflected;
       applyVisuals(sample, bounds);
@@ -168,7 +169,7 @@ export function bindFloatingStickElement(
     engaged = false;
     lastMoveEvent = null;
     clearVisuals();
-    onRelease?.(pointerId);
+    onRelease?.(pointerId, interrupted);
     return true;
   }
 
@@ -196,11 +197,11 @@ export function bindFloatingStickElement(
     if (destroyed || event.pointerId !== activePointerId || event === lastMoveEvent) return;
     lastMoveEvent = event;
     if (event.pointerType === 'mouse' && event.buttons === 0) {
-      finishOwner(event.pointerId, event, false);
+      finishOwner(event.pointerId, event, false, false);
       return;
     }
     const bounds = readBounds();
-    const sample = evaluateFloatingStick(bounds, logicalOrigin, { x: event.clientX, y: event.clientY });
+    const sample = evaluateFloatingStick(bounds, logicalOrigin, { x: event.clientX, y: event.clientY }, latchEngagement);
     logicalOrigin = sample.logicalOrigin;
     engaged = latchEngagement ? (engaged || sample.deflected) : sample.deflected;
     applyVisuals(sample, bounds);

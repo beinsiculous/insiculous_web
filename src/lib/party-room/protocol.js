@@ -247,6 +247,7 @@ export function createInputEnvelope({
   aimY = 0,
   aimHoldSeq = 0,
   holdGroupSeq = 0,
+  interruptedAtSeq = 0,
   aimReleaseSeq = 0,
   releaseAimX = 0,
   releaseAimY = 0,
@@ -281,6 +282,9 @@ export function createInputEnvelope({
     && holdGroupSeq > 0
   ) {
     envelope.holdGroupSeq = holdGroupSeq;
+  }
+  if (Number.isSafeInteger(interruptedAtSeq) && interruptedAtSeq > 0 && interruptedAtSeq <= envelope.seq) {
+    envelope.interruptedAtSeq = interruptedAtSeq;
   }
   if (Number.isSafeInteger(sentAtMs) && sentAtMs >= 0) {
     envelope.sentAtMs = sentAtMs;
@@ -484,6 +488,9 @@ function validateChannelEnvelopeObject(raw) {
         && raw.holdGroupSeq > 0
       ) {
         message.holdGroupSeq = raw.holdGroupSeq;
+      }
+      if (Number.isSafeInteger(raw.interruptedAtSeq) && raw.interruptedAtSeq > 0 && raw.interruptedAtSeq <= raw.seq) {
+        message.interruptedAtSeq = raw.interruptedAtSeq;
       }
       if (Number.isSafeInteger(raw.sentAtMs) && raw.sentAtMs >= 0) {
         message.sentAtMs = raw.sentAtMs;
