@@ -1,0 +1,159 @@
+{
+  "version": 1,
+  "slots": [
+    {
+      "id": "neck",
+      "label": "Lid"
+    },
+    {
+      "id": "head",
+      "label": "Topping"
+    }
+  ],
+  "looks": [
+    {
+      "id": "strawberry",
+      "label": "Strawberry",
+      "picture": "wardrobe/strawberry.png",
+      "body": "wardrobe/strawberry.only.body.png",
+      "gear": [
+        {
+          "id": "gold",
+          "label": "Gold lid",
+          "picture": "wardrobe/strawberry.gold.png",
+          "slot": "neck",
+          "layer": "wardrobe/strawberry.gold.layer.png"
+        },
+        {
+          "id": "gingham",
+          "label": "Gingham",
+          "picture": "wardrobe/strawberry.gingham.png",
+          "slot": "neck",
+          "layer": "wardrobe/strawberry.gingham.layer.png"
+        },
+        {
+          "id": "crown",
+          "label": "Crown",
+          "picture": "wardrobe/strawberry.crown.png",
+          "slot": "head",
+          "layer": "wardrobe/strawberry.crown.layer.png"
+        },
+        {
+          "id": "frosting",
+          "label": "Frosting",
+          "picture": "wardrobe/strawberry.frosting.png",
+          "slot": "head",
+          "layer": "wardrobe/strawberry.frosting.layer.png"
+        }
+      ]
+    },
+    {
+      "id": "grape",
+      "label": "Grape",
+      "picture": "wardrobe/grape.png",
+      "body": "wardrobe/grape.only.body.png",
+      "gear": [
+        {
+          "id": "gold",
+          "label": "Gold lid",
+          "picture": "wardrobe/grape.gold.png",
+          "slot": "neck",
+          "layer": "wardrobe/grape.gold.layer.png"
+        },
+        {
+          "id": "gingham",
+          "label": "Gingham",
+          "picture": "wardrobe/grape.gingham.png",
+          "slot": "neck",
+          "layer": "wardrobe/grape.gingham.layer.png"
+        },
+        {
+          "id": "crown",
+          "label": "Crown",
+          "picture": "wardrobe/grape.crown.png",
+          "slot": "head",
+          "layer": "wardrobe/grape.crown.layer.png"
+        },
+        {
+          "id": "frosting",
+          "label": "Frosting",
+          "picture": "wardrobe/grape.frosting.png",
+          "slot": "head",
+          "layer": "wardrobe/grape.frosting.layer.png"
+        }
+      ]
+    },
+    {
+      "id": "choco_nut",
+      "label": "Choco-nut",
+      "picture": "wardrobe/choco_nut.png",
+      "body": "wardrobe/choco_nut.only.body.png",
+      "gear": [
+        {
+          "id": "gold",
+          "label": "Gold lid",
+          "picture": "wardrobe/choco_nut.gold.png",
+          "slot": "neck",
+          "layer": "wardrobe/choco_nut.gold.layer.png"
+        },
+        {
+          "id": "gingham",
+          "label": "Gingham",
+          "picture": "wardrobe/choco_nut.gingham.png",
+          "slot": "neck",
+          "layer": "wardrobe/choco_nut.gingham.layer.png"
+        },
+        {
+          "id": "crown",
+          "label": "Crown",
+          "picture": "wardrobe/choco_nut.crown.png",
+          "slot": "head",
+          "layer": "wardrobe/choco_nut.crown.layer.png"
+        },
+        {
+          "id": "frosting",
+          "label": "Frosting",
+          "picture": "wardrobe/choco_nut.frosting.png",
+          "slot": "head",
+          "layer": "wardrobe/choco_nut.frosting.layer.png"
+        }
+      ]
+    },
+    {
+      "id": "peanut_butter",
+      "label": "Peanut butter",
+      "picture": "wardrobe/peanut_butter.png",
+      "body": "wardrobe/peanut_butter.only.body.png",
+      "gear": [
+        {
+          "id": "gold",
+          "label": "Gold lid",
+          "picture": "wardrobe/peanut_butter.gold.png",
+          "slot": "neck",
+          "layer": "wardrobe/peanut_butter.gold.layer.png"
+        },
+        {
+          "id": "gingham",
+          "label": "Gingham",
+          "picture": "wardrobe/peanut_butter.gingham.png",
+          "slot": "neck",
+          "layer": "wardrobe/peanut_butter.gingham.layer.png"
+        },
+        {
+          "id": "crown",
+          "label": "Crown",
+          "picture": "wardrobe/peanut_butter.crown.png",
+          "slot": "head",
+          "layer": "wardrobe/peanut_butter.crown.layer.png"
+        },
+        {
+          "id": "frosting",
+          "label": "Frosting",
+          "picture": "wardrobe/peanut_butter.frosting.png",
+          "slot": "head",
+          "layer": "wardrobe/peanut_butter.frosting.layer.png"
+        }
+      ]
+    }
+  ]
+}

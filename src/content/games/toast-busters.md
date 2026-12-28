@@ -9,7 +9,7 @@ controls:
 winConditions:
   - 'Save every Toasted on all seven levels to win. You lose if they reach your head height or every jar runs out of lives.'
 status: 'playable'
-wasm: '/games/toast-busters/v21/game.js'
+wasm: '/games/toast-busters/v22/game.js'
 editor: '/playground/invaders/v13/game.js'
 controller:
   maxPlayers: 2

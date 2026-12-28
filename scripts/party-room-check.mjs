@@ -315,11 +315,15 @@ async function checkGuestPlays(browser, origin, host, { direct, action }, errors
         return right !== null && isTurned(right);
       };
       await dragStick("aim", deltaY);
-      const deadline = Date.now() + waitMilliseconds;
+      const started = Date.now();
+      const deadline = started + waitMilliseconds;
       while (!(await hasTurned()) && Date.now() < deadline) await delay(20);
+      const elapsed = Date.now() - started;
       await page.mouse.up();
       await delay(AIM_TURN_MILLISECONDS);
-      return (await readTongs(host.page, "remote")).right;
+      const row = (await readTongs(host.page, "remote")).right;
+      console.log(`${transport} aim drag ${deltaY}px, observed for ${elapsed}ms, release row ${row}`);
+      return row;
     };
     // The tong may already aim down, which nothing would show, so this first turn is only given time. Should it come
     // late, the lowest row seen while aiming up still takes it in.
