@@ -14,7 +14,7 @@ winConditions:
   - 'In the 4-Player Arena the first player or team to seven points wins. Play free-for-all with a grill each, or 2v2 with a grill for each team.'
 status: 'playable'
 wasm: '/games/tong/v24/game.js'
-editor: '/playground/pong/v12/game.js'
+editor: '/playground/pong/v13/game.js'
 playgroundProject: 'tong'
 controller:
   maxPlayers: 4

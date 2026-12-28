@@ -11,7 +11,7 @@ winConditions:
   - 'Party takes two to eight dogs. The last one running wins, and if the last ones fall together it is a draw.'
 status: 'playable'
 wasm: '/games/bratdog/v22/game.js'
-editor: '/playground/snake/v11/game.js'
+editor: '/playground/snake/v12/game.js'
 controller:
   maxPlayers: 8
   hostPlaysLocally: true
