@@ -9,7 +9,7 @@ import { join, resolve } from 'node:path';
 import { chromium } from 'playwright';
 import { serveDist } from './lib/serve-dist.mjs';
 import { gameBundleRoutes } from './lib/game-bundle-boot.mjs';
-import { verifyPlayerRotation } from './lib/players-boot.mjs';
+import { gearRow, verifyPlayerRotation } from './lib/players-boot.mjs';
 import { observeWebGpuSubmissions, waitForWebGpuFrames } from './lib/webgpu-browser.mjs';
 import { controlsOn, gearOnPause, pauseRow, PHONES } from './lib/touch-layout.mjs';
 
@@ -134,7 +134,7 @@ async function playByTouch(browser, origin, route, { orientation, viewport }) {
 
     // A game with rows to step through: Gear changes on the canvas and on the page, and Menu discards it.
     const useRows = async (dialog, beforePlayers) => {
-      const gear = dialog.getByRole('button', { name: /^Gear / });
+      const gear = gearRow(dialog);
       await gear.waitFor({ state: 'attached', timeout: 5_000 });
       const originalGear = await gear.textContent();
       const row = await gear.evaluate(button =>

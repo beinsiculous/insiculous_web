@@ -23,6 +23,10 @@ async function press(page, key) {
 
 const button = (dialog, name) => dialog.getByRole('button', { name, exact: true });
 
+/** The first row of gear. A game whose players wear one piece calls it Gear; one that has a row for
+ *  each place names the place. */
+export const gearRow = (dialog) => dialog.getByRole('button', { name: /^(Gear|Costume|Head) / }).first();
+
 /** The first of the pictures not chosen yet, by name: which one that is changes once it is. */
 async function choosePicture(page, dialog) {
   const names = await dialog.locator('button[aria-pressed="false"]').allTextContents();
@@ -224,7 +228,7 @@ export async function verifyPlayerRotation(page, landscape) {
     await turnPictures(page, dialog, landscape);
     return;
   }
-  const gear = dialog.getByRole('button', { name: /^Gear / });
+  const gear = gearRow(dialog);
   await gear.tap();
   await advance(page);
   await turnWithFocus(page, gear, landscape);
@@ -244,7 +248,7 @@ async function checkRows(page, dialog, portrait) {
     return style.display !== 'grid' && parseFloat(style.marginBlockStart) > 0;
   }), true, 'Messages need space away from the controls');
   await checkPlayerInput(page, dialog, seat);
-  const gear = dialog.getByRole('button', { name: /^Gear / });
+  const gear = gearRow(dialog);
   await pressPartlyVisibleGear(page, gear);
   await turnWithFocus(page, gear, portrait);
 }
