@@ -229,7 +229,7 @@ entry for each row, `rowNumbers` (the row of the slab, or null for a row that is
 and cannot be removed on the site). A Knight's keep also carries `handedOut`, its own rows as they
 were when it was made: what differs from them is what the knight changed, on the site or in the file.
 `make-keep.js` cuts the rows and the lists in one pass, and `read-keep.js` checks each entry and never
-throws. A Champion edits the slab on the options pages (below); nothing edits a keep yet. The plan is
+throws. A Champion edits the slab on the options pages and a knight their keep (both below). The plan is
 the working set's `coordination/slab-editing/plan.md`.
 
 **A slab is changed in its own text** (2026-12-26). `src/lib/slab/patch-slab.js`
@@ -291,6 +291,24 @@ than one key goes through `writeTogether`** in `profile-keeps.js`: it checks the
 there and that what it read is still what is stored, removes before it adds so a full store has room,
 and puts everything back if a write is refused. Rename and delete move and forget the saved slab with
 the profile, and no new profile takes a name one is stored under.
+
+**A knight edits their keep on the same options pages** (2026-12-27). Any profile whose stored file is
+not a Champion's changes that file, never a slab (`src/lib/keeps/knights-keep.js`). The rows a knight
+changes are the ones handed out as theirs (`handedOut`: their own and those of the royals and guests
+they are responsible for) on `Friends&Family`, `Events` and `Tasks`, every column the keep carries,
+the off-screen ones included, apart from a formula and `Code`, `Keep` and `Responsibility`, which are
+shown and not offered. Tasks and events are added, with a `Category` chosen among the knight's
+people, the knight first, and removed; a changed or removed row can be put back as it was handed
+out. A row the keep carries only because the fort gives it to every keep is shown and not changed,
+and a tab that is the fort's (`Shopping`, `Operations`, `Work`) is a sentence. The **Options** button
+shows to a knight on the Overview and Folk Knowledge, the two stones with rows of their own
+(`hasRowsToChange`). **Save** writes into the keep on the profile through `writeTogether`, after the
+changed keep has passed `readKeep` and each changed task or event has a day from 1 to 14 and a
+`Category` naming one of the knight's people; there is no second copy as a slab has, and the pages
+draw the keep as saved. Nothing lists the changes: they are what differs between `handedOut` and
+the keep's rows (`knightsChanges`), so the options page shows them, a downloaded keep carries them,
+and a change made in the file reads the same. Taking them into the slab is the Champion's side and
+is not built, and the page says so in words.
 
 **The stones** are what `chisel.js` cuts from those tabs: eight JSON documents
 (`meta.format: "stone"`), each holding the rows of its tabs keyed by header, uninterpreted, and
@@ -502,6 +520,7 @@ Hook behavior is covered by `tests/test_hooks.py`.
 | the slab reader: the contract, the spreadsheet reading, the refusals | `src/lib/slab/contract.js`, `src/lib/slab/read-slab.js`, `src/lib/slab/xlsx.js`, `tests/slab.test.mjs`, `tests/slab_fixture.mjs` |
 | changing a slab: the patcher, where a sheet's rows are, the kinds of cell, the archive writer | `src/lib/slab/patch-slab.js`, `src/lib/slab/sheet-spans.js`, `src/lib/slab/cell-kinds.js`, `src/lib/slab/write-zip.js`, `tests/patch-slab.test.mjs`, `tests/test_patched_slab.py` |
 | editing a slab on the site: the options page, the row editor, the saved slab, changes and the two pop-ups, writing several keys together | `src/components/StoneOptions.astro`, `src/lib/keeps/editable-tab.js`, `row-editor.js`, `saved-slab.js`, `changes.js`, `take-changes.js`, `changes-dialog.js`, `profile-keeps.js` (`writeTogether`), `tests/slab-editing.test.mjs` |
+| a knight editing their keep: whose rows, what a save writes, the changes since it was handed out | `src/lib/keeps/knights-keep.js`, `src/lib/keeps/knights-rows.js`, `src/components/StoneOptions.astro`, `tests/knights-keep.test.mjs` |
 | the stones: the chisel and the stone schema | `src/lib/slab/chisel.js`, `data/schema/stone.schema.json`, `tests/stones.test.mjs`, `tests/test_stones.py` |
 | the keeps: making, reading, storing, drawing, and the two formats' spec | `src/lib/keeps/`, `data/schema/fort-knight-keep.schema.json`, `docs/keep-format.md`, `tests/keeps.test.mjs`, `tests/test_fort_knight_keep.py` |
 | the offline gate: no request while a page holds a household's file | `scripts/offline-check.mjs` |

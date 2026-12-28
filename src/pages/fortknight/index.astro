@@ -57,7 +57,7 @@ const optionsPage = facePath("fortknight", stoneOptionsPath(OVERVIEW_STONE));
 
     <div class="button-row">
       <a class="button" href={keepPage}>Slabs to keep →</a>
-      {/* Shown by the script on a Champion's profile, the one that changes a slab. */}
+      {/* Shown by the script once it has read a keep with rows its holder changes: a Champion's fort, or a keep with tasks and events of its holder's own. */}
       <a class="button" id="overviewOptions" href={optionsPage} hidden>Options<span class="visually-hidden"> for the Fort Knight stone</span></a>
       <button type="button" id="createProfileButton" hidden>Create a profile →</button>
     </div>
@@ -69,6 +69,7 @@ const optionsPage = facePath("fortknight", stoneOptionsPath(OVERVIEW_STONE));
 
 <script>
   import { describeKeep, element } from "../../lib/keeps/keep-view.js";
+  import { hasRowsToChange } from "../../lib/keeps/knights-keep.js";
   import { planFortnight } from "../../lib/keeps/fortnight-plan.js";
   import { drawFortnight, drawYearWheel, TABS_LISTED_BY_DAY } from "../../lib/keeps/fortnight-view.js";
   import { readActiveKeep } from "../../lib/keeps/profile-keeps.js";
@@ -119,7 +120,7 @@ const optionsPage = facePath("fortknight", stoneOptionsPath(OVERVIEW_STONE));
   if (stored.status === "cleared" || stored.status === "kept") {
     status.textContent = stored.reason;
   } else if (stored.status === "keep") {
-    document.getElementById("overviewOptions").hidden = stored.keep.meta.type !== "Champion";
+    document.getElementById("overviewOptions").hidden = !hasRowsToChange(stored.keep, OVERVIEW_STONE);
     // While changes are saved on the site, the page draws the saved slab, with each change marked.
     const saved = await keepWithSavedChanges(stored.profileId, stored.keep);
     const keep = saved?.keep ?? stored.keep;
