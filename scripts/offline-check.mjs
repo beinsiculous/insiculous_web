@@ -7,7 +7,7 @@
 // download a Knight's keep, load that downloaded file back, and open the pages that draw the saved
 // keep. Then a Champion changes a cell of the slab on an options page, saves it, makes the saved slab
 // the profile's and downloads it, and the downloaded file is read back as a slab. Last, a keep goes
-// out and comes back: a knight changes two tasks of their keep and downloads it, the Champion
+// out and comes back: a knight changes two tasks of their keep, makes the saved keep the profile's and downloads it, the Champion
 // replaces that knight's keep with the file, approves one change and leaves the other, copies the
 // one not taken, and the slab downloaded after holds the one and not the other. Then the fort lays
 // its slab out another way, the people on `Operations` and the days on `Health`, and the pages
@@ -113,8 +113,8 @@ for (const [route, expectation] of [
   ["/fortknight/days/3/", async () => (await page.locator("#fortnight table").count()) === 1 && (await page.locator(".fortnight-cell").count()) === 14],
   ["/fortknight/fixknit/", async () => (await page.locator('#stoneBody [id^="tab-"]').count()) === 1],
   ["/fortknight/funknee/", async () => /does not carry the Fun Knee stone/.test(await page.locator("#stoneStatus").textContent())],
-  // The profile page makes the saved slab's keeps again to list them: the slab, the changes saved to it, the profile's keep and the two others.
-  ["/profile/", async () => page.waitForFunction(() => document.querySelectorAll("#keepRows li").length === 5, null, { timeout: 5000 }).then(() => true, () => false)],
+  // The profile page makes the saved slab's keeps again to list them: the slab, the changes saved to it, the profile's keep, the changes saved to that and the two others.
+  ["/profile/", async () => page.waitForFunction(() => document.querySelectorAll("#keepRows li").length === 6, null, { timeout: 5000 }).then(() => true, () => false)],
 ]) {
   await page.goto(`${origin}${route}`, { waitUntil: "networkidle" });
   await offline(async () => {
@@ -185,19 +185,31 @@ await offline(async () => {
   await rows.nth(1).locator("summary").click();
   await rows.nth(1).getByLabel("Task", { exact: true }).fill("Walk Biscuit");
   await page.getByRole("button", { name: "Save", exact: true }).click();
-  await page.waitForFunction(() => document.getElementById("optionsSaveStatus").textContent.startsWith("Saved in the keep on this profile. 2 changes"), null, { timeout: 15000 });
+  await page.waitForFunction(() => document.getElementById("optionsSaveStatus").textContent.startsWith("Saved in this browser. 2 changes are not yet in the profile’s keep."), null, { timeout: 15000 });
   await page.waitForTimeout(250);
 });
 
 let returnedKeepText = "";
 await page.goto(`${origin}/profile/`, { waitUntil: "networkidle" });
 await offline(async () => {
+  // What was saved is in the saved keep, and a downloaded keep carries it only once that is the profile's.
+  const [early] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Download: JV", exact: true }).click(),
+  ]);
+  check(!readFileSync(await early.path(), "utf8").includes("Pack the swimming bag"), "a keep downloaded before the saved keep is made the profile's should not carry the saved changes");
+  await page.getByRole("button", { name: "Make the saved keep the profile’s keep" }).click();
+  await page.waitForFunction(() => document.getElementById("savedSlabStatus").textContent.startsWith("The saved keep is now the keep of profile vale-fort."), null, { timeout: 5000 });
+  // The panel is drawn again from what is stored now, and its Download button with it.
+  const isDarkened = await page.waitForFunction(() => [...document.querySelectorAll("#keepRows button")].some((button) => button.textContent.startsWith("Make the saved keep") && button.disabled), null, { timeout: 5000 }).then(() => true, () => false);
+  check(isDarkened, "with the saved keep made the profile's, its button should be darkened");
   const [download] = await Promise.all([
     page.waitForEvent("download"),
     page.getByRole("button", { name: "Download: JV", exact: true }).click(),
   ]);
   check(download.suggestedFilename() === "JV_FortKnight.json", `unexpected name for the changed keep: ${download.suggestedFilename()}`);
   returnedKeepText = readFileSync(await download.path(), "utf8");
+  check(returnedKeepText.includes("Pack the swimming bag"), "the keep downloaded after should carry the changes");
   // Back on the Champion's device: the fort is the profile's file again.
   await page.getByRole("button", { name: "Set as profile’s fort: RV" }).click();
   await page.waitForFunction(() => /holds RV’s fort/.test(document.getElementById("keepStatus").textContent), null, { timeout: 5000 });

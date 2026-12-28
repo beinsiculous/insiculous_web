@@ -11,7 +11,7 @@
 // table's unless its role says so.
 import { cellOf, headersOfRows } from "./read-keep.js";
 import { wordForKeep } from "./keep-words.js";
-import { PROFILES_SLAB_SAYS, profilesCell, savedTagOf } from "./saved-marks.js";
+import { profilesCell, profilesSays, savedOver, savedTagOf } from "./saved-marks.js";
 import { shownValue } from "./shown-value.js";
 
 export { shownValue };
@@ -49,8 +49,8 @@ function fillWithValue(node, value) {
   return node;
 }
 
-/** A cell of a table. `was` is what the profile's slab says in place of a changed cell. */
-function cell(header, value, { was } = {}) {
+/** A cell of a table. `was` is what the profile's slab or keep says in place of a changed cell of `row`. */
+function cell(header, value, { was, row } = {}) {
   const node = element("td");
   node.setAttribute("role", "cell");
   // The stacked layout prints this beside the value, where the column header is out of sight.
@@ -60,14 +60,14 @@ function cell(header, value, { was } = {}) {
   // a blank cell is hidden there by being empty, so nothing is added to a cell with no mark.
   const marked = element("div", "stone-cell-marked");
   marked.appendChild(fillWithValue(element("span"), value));
-  if (was !== undefined) marked.appendChild(profilesLine(was));
+  if (was !== undefined) marked.appendChild(profilesLine(was, row));
   node.appendChild(marked);
   return node;
 }
 
-/** Under a cell of a row with a saved change: what the profile's slab says there instead. */
-export function profilesLine(text) {
-  return element("span", "saved-change-was", `${PROFILES_SLAB_SAYS}${text}`);
+/** Under a cell of `row`, a row with a saved change: what the profile's slab, or its keep, says there instead. */
+export function profilesLine(text, row) {
+  return element("span", "saved-change-was", `${profilesSays(row)}${text}`);
 }
 
 /** The tag of a row with a saved change, for the first thing the row shows. `changeIsShown` is
@@ -96,7 +96,7 @@ function renderColumnList(rows, header, isStarred) {
       item.classList.add("saved-change");
       item.append(" ", tag);
     }
-    if (was !== undefined) item.appendChild(profilesLine(was));
+    if (was !== undefined) item.appendChild(profilesLine(was, row));
     list.appendChild(item);
   }
   wrapper.appendChild(list);
@@ -156,7 +156,7 @@ export function renderTabTable(rows, { labelledBy, headers: listed = [], omit = 
       line.classList.add("saved-change");
     }
     headers.forEach((header, index) => {
-      line.appendChild(cell(header, shownValue(cellOf(row, header), isStarred(header)), { was: profiles[index] }));
+      line.appendChild(cell(header, shownValue(cellOf(row, header), isStarred(header)), { was: profiles[index], row }));
     });
     body.appendChild(line);
   }
@@ -182,6 +182,6 @@ export function renderSavedRemovals(rows, options) {
   // own is a list under its header, which names itself.
   if (table instanceof HTMLTableElement) table.setAttribute("aria-label", "Rows removed by saved changes");
   const wrapper = element("div", "saved-change saved-removals");
-  wrapper.append(element("p", "saved-change-tag", rows.length === 1 ? "Removed by a saved change. The profile’s slab still has this row:" : "Removed by saved changes. The profile’s slab still has these rows:"), table);
+  wrapper.append(element("p", "saved-change-tag", rows.length === 1 ? `Removed by a saved change. The profile’s ${savedOver(rows[0])} still has this row:` : `Removed by saved changes. The profile’s ${savedOver(rows[0])} still has these rows:`), table);
   return wrapper;
 }

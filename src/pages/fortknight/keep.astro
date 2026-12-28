@@ -50,7 +50,7 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
 
 <script>
   import { unlockAchievement } from "../../lib/achievements.js";
-  import { KEEP_CHANGED_EVENT } from "../../lib/keeps/keep-store.js";
+  import { KEEP_CHANGED_EVENT, storedSavedKeepText } from "../../lib/keeps/keep-store.js";
   import { describeKeep, element } from "../../lib/keeps/keep-view.js";
   import { keepsOfSlab } from "../../lib/keeps/keeps-of-slab.js";
   import { fortNameOfSlab } from "../../lib/slab/fort-name.js";
@@ -98,7 +98,8 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
       return;
     }
     const { profileId, hasKeep } = activeProfileKeep();
-    if (hasKeep && !confirm(`Profile ${profileId} already holds a keep. Replace it with ${describeKeep(keep)}?`)) return;
+    const savedGoToo = storedSavedKeepText(profileId) === null ? "" : " The changes saved to the keep on this site, which are not in it yet, are deleted with it.";
+    if (hasKeep && !confirm(`Profile ${profileId} already holds a keep. Replace it with ${describeKeep(keep)}?${savedGoToo}`)) return;
     try {
       // The profile named in the question above is passed along, so a profile switched in another tab
       // while the question was open is refused, not silently written to.

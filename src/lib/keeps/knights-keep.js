@@ -5,6 +5,8 @@
 // were handed out as theirs, their own and those of the people they are responsible for, and adds
 // and removes tasks and events. Every other row in the keep is the fort's, shown and not changed.
 //
+// What is saved here goes into the saved keep, not the profile's (saved-keep.js).
+//
 // Nothing is recorded as a change. A Knight's keep carries its own rows as they were handed out
 // (make-keep.js), and a change is whatever differs between those and the keep's rows now
 // (changes.js), so a change made here and one made in the file read the same to the Champion.
@@ -16,10 +18,8 @@ import { FIXED_TYPE_OF_TAB } from "../slab/tab-types.js";
 import { normalizeName, peopleNamed } from "../slab/normalize.js";
 import { changesBetween } from "./changes.js";
 import { kindOfColumn, kindOfValue } from "./editable-tab.js";
-import { keepKey } from "./keep-store.js";
 import { codesOf, headerThatSaysWhose, isOneOfTheirRows, knightsPeople } from "./knights-rows.js";
-import { writeTogether } from "./profile-keeps.js";
-import { headersOfRows, readKeep, readKeepText, rowsOfType } from "./read-keep.js";
+import { headersOfRows, readKeep, rowsOfType } from "./read-keep.js";
 
 /** The tabs a knight adds rows to and removes rows from. */
 export const TABS_A_KNIGHT_ADDS_TO = Object.freeze(["Events", "Tasks"]);
@@ -328,21 +328,4 @@ export function withKnightsEdits(keep, edits) {
   const read = readKeep(changed);
   if (!read.ok) return { ok: false, reason: `That would leave a keep this site cannot read, so nothing was saved. ${read.reason}`, editIndex: null };
   return { ok: true, keep: read.keep };
-}
-
-/** Save `edits` into the keep of the profile `profileId`, whose stored text was `keepText` when the
- *  page drew it. Returns `{ ok: false, reason, editIndex }` with nothing stored, as when another tab
- *  has changed the keep since; or `{ ok: true, keep, keepText }`, the keep as it is stored now. */
-export function saveKnightsEdits(profileId, keepText, edits) {
-  const stored = readKeepText(keepText);
-  if (!stored.ok) return { ok: false, reason: stored.reason, editIndex: null };
-  const changed = withKnightsEdits(stored.keep, edits);
-  if (!changed.ok) return changed;
-  const text = JSON.stringify(changed.keep);
-  try {
-    writeTogether(profileId, { [keepKey(profileId)]: keepText }, { [keepKey(profileId)]: text });
-  } catch (error) {
-    return { ok: false, reason: error.message, editIndex: null };
-  }
-  return { ok: true, keep: changed.keep, keepText: text };
 }

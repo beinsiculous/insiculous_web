@@ -5,7 +5,7 @@
 // before any page draws it (read-keep.js for the keep, read-slab.js for the slab).
 
 import { mergeSiteAchievements } from "./achievements.js";
-import { announceKeepChange, keepKey, storedKeepText } from "./keeps/keep-store.js";
+import { announceKeepChange, forgetSavedKeep, keepKey, storedKeepText, storedSavedKeepText } from "./keeps/keep-store.js";
 import { setSlabText, slabOfText, storedSavedSlabText, storedSlabText } from "./keeps/slab-store.js";
 import { PROFILE_DOWNLOAD_FORMAT, PROFILE_DOWNLOAD_VERSION } from "./profile-download.js";
 import { announceProfiles, emptyProfile, loadSettings, loadSettingsToChange, profileIds, saveSettings, setActiveWeights, slugifyId, withPlayerKept } from "./shared/user-settings.js";
@@ -65,12 +65,13 @@ export function readProfileFile(text, { withSlab = true, withKeep = true } = {})
 
 /** Whether this device already holds anything under a profile file's name. */
 export function profileIsOnThisDevice(profileId) {
-  return profileIds(loadSettings()).includes(profileId) || storedKeepText(profileId) !== null || storedSlabText(profileId) !== null || storedSavedSlabText(profileId) !== null;
+  return profileIds(loadSettings()).includes(profileId) || storedKeepText(profileId) !== null || storedSavedKeepText(profileId) !== null || storedSlabText(profileId) !== null || storedSavedSlabText(profileId) !== null;
 }
 
 /** Put a read profile file onto this device and make it the active profile. The profile becomes what
  *  the file says: its keep and its slab replace the ones stored under that name, and are removed
- *  when the file says the profile has none. A part that is not being imported (undefined) is left
+ *  when the file says the profile has none. Changes saved on the site to a keep that is replaced or
+ *  removed go with it: the page asks first. A part that is not being imported (undefined) is left
  *  as this device has it, and so are a code, a color or a game's look that the file says nothing of.
  *  Call it inside withProfilesLock. The site's achievements are added to, never replaced. The games' saves
  *  are the caller's to restore, since that waits on open game pages.
@@ -107,6 +108,7 @@ export function importProfile(file) {
     }
     throw error;
   }
+  if (takesKeep) forgetSavedKeep(profileId);
   if (file.achievements) mergeSiteAchievements(file.achievements);
   announceProfiles();
   announceKeepChange();

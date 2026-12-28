@@ -1,19 +1,23 @@
-// The keep a Champion's pages draw while changes are saved on the site: the one the saved slab
-// makes, its rows marked with what differs from the profile's slab (saved-marks.js).
+// The keep a profile's pages draw while changes are saved on the site, its rows marked with what
+// differs from what the profile holds (saved-marks.js): for a Champion the one the saved slab makes,
+// and for anyone else the saved keep (saved-keep.js).
 import { normalizeName } from "../slab/normalize.js";
 import { keepsOfSlab } from "./keeps-of-slab.js";
+import { keepWithSavedKeepChanges } from "./saved-keep.js";
 import { markSavedChanges } from "./saved-marks.js";
 import { readSlabsOf, slabTextsOf } from "./saved-slab.js";
 
-/** Resolves `{ keep, count, texts }`, the Champion's file the saved slab makes in place of `keep`,
- *  the profile's stored one, with its rows marked, how many changes are saved, and the two slabs'
- *  stored texts as they were read; or null when the
- *  pages should draw the stored keep as it is: nothing is saved, the file is not a Champion's or is
- *  another fort's, the saved slab no longer reads, or it no longer makes a Champion's file. Never
- *  throws. */
+/** Resolves `{ keep, count, texts, of }`: the file to draw in place of `keep`, the profile's stored
+ *  one, with its rows marked, how many changes are saved, the stored texts of the two slabs or the
+ *  two keeps as they were read, and `of`, `"slab"` or `"keep"`, which of the two the changes are saved
+ *  over. For a Champion the file is the one the saved slab makes, and for anyone else the saved keep.
+ *
+ *  Null when the pages should draw the stored keep as it is: nothing is saved, a Champion's file is
+ *  another fort's, what is saved no longer reads, or the saved slab no longer makes a Champion's
+ *  file. Never throws. */
 export async function keepWithSavedChanges(profileId, keep) {
   try {
-    if (keep.meta.type !== "Champion") return null;
+    if (keep.meta.type !== "Champion") return keepWithSavedKeepChanges(profileId);
     const texts = slabTextsOf(profileId);
     if (texts.savedText === null) return null;
     const slabs = await readSlabsOf(texts);
@@ -25,13 +29,13 @@ export async function keepWithSavedChanges(profileId, keep) {
     // their own code is still shown what they saved.
     const holder = made.ok ? made.holders.find((candidate) => candidate.made && candidate.type === "Champion") : undefined;
     if (holder === undefined) return null;
-    return { keep: markSavedChanges(holder.keep, slabs.changes), count: slabs.changes.length, texts };
+    return { keep: markSavedChanges(holder.keep, slabs.changes), count: slabs.changes.length, texts, of: "slab" };
   } catch {
     return null;
   }
 }
 
-/** The sentence a page says when it is showing saved changes. */
-export function savedChangesSentence(count) {
-  return `${count === 1 ? "One change saved on this site is" : `${count} changes saved on this site are`} shown here, highlighted, with what the profile’s slab says under ${count === 1 ? "it" : "each"}. ${count === 1 ? "It is" : "They are"} not in the profile’s slab yet: Accept changes puts ${count === 1 ? "it" : "them"} there, and Delete all changes drops ${count === 1 ? "it" : "them"}.`;
+/** The sentence a page says when it is showing saved changes. `of` is what they are saved over, `"slab"` or `"keep"`. */
+export function savedChangesSentence(count, of) {
+  return `${count === 1 ? "One change saved on this site is" : `${count} changes saved on this site are`} shown here, highlighted, with what the profile’s ${of} says under ${count === 1 ? "it" : "each"}. ${count === 1 ? "It is" : "They are"} not in the profile’s ${of} yet: Accept changes puts ${count === 1 ? "it" : "them"} there, and Delete all changes drops ${count === 1 ? "it" : "them"}.`;
 }

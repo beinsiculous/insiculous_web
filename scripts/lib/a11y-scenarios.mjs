@@ -5,7 +5,7 @@
 // Centralising these definitions ensures that all accessibility and layout gates audit the
 // identical populated states and opened disclosure scenarios.
 
-import { keepKey } from "../../src/lib/keeps/keep-store.js";
+import { keepKey, savedKeepKey } from "../../src/lib/keeps/keep-store.js";
 import { withKnightsEdits } from "../../src/lib/keeps/knights-keep.js";
 import { readKeepText, rowsOfType } from "../../src/lib/keeps/read-keep.js";
 import { savedSlabKey, slabKey, slabText } from "../../src/lib/keeps/slab-store.js";
@@ -96,6 +96,13 @@ if (!knightsKeepChanged.ok) throw new Error(`the invented knight's keep could no
 const PROFILE_WITH_CHANGED_KNIGHTS_KEEP_SEED = {
   "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE),
   [SEEDED_KEEP_KEY]: JSON.stringify(knightsKeepChanged.keep),
+};
+// The same changes saved on the site and not yet in the profile's keep: the keep as it was handed
+// out, with the saved keep beside it.
+const PROFILE_WITH_A_KNIGHTS_SAVED_KEEP_SEED = {
+  "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE),
+  [SEEDED_KEEP_KEY]: knightKeepSeed,
+  [savedKeepKey(SEEDED_PROFILE.activeWeightsId)]: JSON.stringify(knightsKeepChanged.keep),
 };
 // A keep that comes back to its Champion, against a slab in which the knight shares a task: a task
 // changed and one added, the shared task removed, which has three answers, and a `Keep` changed in
@@ -518,13 +525,12 @@ export const OPENED_ELEMENT_ROUTES = [
     waitFor: ".game-chrome",
     open: expectGridGameChrome,
   },
-  // A face folds its navigation away on a phone, so its pop-up is opened on the wide page.
-  ...[["/", { width: 390, height: 844 }], ["/fortknight/", WIDE_FACE_VIEWPORT]].map(([route, viewport]) => ({
-    route,
+  {
+    route: "/",
     seed: {},
     label: "create a profile",
     shots: true,
-    viewport,
+    viewport: { width: 390, height: 844 },
     waitFor: "dialog.name-dialog[open] #nameDialogCode",
     open: () => {
       const button = document.getElementById("createProfileButton");
@@ -532,7 +538,7 @@ export const OPENED_ELEMENT_ROUTES = [
       button.click();
       return true;
     },
-  })),
+  },
   {
     route: "/profile/",
     seed: { "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE) },
@@ -648,6 +654,48 @@ export const OPENED_ELEMENT_ROUTES = [
     viewport,
     waitFor: "dialog.changes-dialog[open] button",
     open: openLeavingDialog,
+  })),
+  // A knight's saved keep: the pop-up on leaving an options page, the two buttons of the Keep panel,
+  // and the Overview drawn from the saved keep with each change highlighted.
+  ...[["a knight leaving with saved changes", undefined], ["a knight leaving with saved changes, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+    route: "/fortknight/options/",
+    seed: PROFILE_WITH_A_KNIGHTS_SAVED_KEEP_SEED,
+    label,
+    shots: true,
+    viewport,
+    waitFor: "dialog.changes-dialog[open] button",
+    open: openLeavingDialog,
+  })),
+  ...[["a knight’s saved changes listed", undefined], ["a knight’s saved changes listed, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+    route: "/profile/",
+    seed: PROFILE_WITH_A_KNIGHTS_SAVED_KEEP_SEED,
+    label,
+    shots: true,
+    viewport,
+    waitFor: "#keepRows li:nth-child(2) button:not(:disabled)",
+    open: () => {
+      const menu = document.querySelector("details.menu");
+      if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+      return true;
+    },
+  })),
+  ...[["a knight’s saved changes shown", undefined], ["a knight’s saved changes shown, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+    route: "/fortknight/",
+    seed: PROFILE_WITH_A_KNIGHTS_SAVED_KEEP_SEED,
+    label,
+    shots: true,
+    viewport,
+    waitFor: ".saved-change .saved-change-was",
+    open: async () => {
+      const menu = document.querySelector("details.menu");
+      if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+      for (let attempt = 0; attempt < 50 && document.querySelector("#fortnight .saved-change-note") === null; attempt += 1) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+      if (document.querySelector("#fortnight .saved-change-note") === null) return "the page did not say it is showing a knight’s saved changes";
+      for (const button of document.querySelectorAll("#fortnight button")) if (button.textContent.startsWith("All ")) button.click();
+      return true;
+    },
   })),
   ...[["saved changes offered to a newer slab", undefined], ["saved changes offered to a newer slab, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
     route: "/fortknight/keep/",
