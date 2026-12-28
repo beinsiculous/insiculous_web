@@ -432,12 +432,12 @@ test("the people's tab shows the keep's own person, and every fort knight by the
   const { champion, knight } = await keepsOf(inventedTabs());
   const plan = planFortnight(champion, utc("2027-01-05"));
   const people = plan.tabs["Friends&Family"];
-  assert.equal(plan.person, "Rowan Vale");
-  assert.equal(ownFortKnightRow(people, plan.person).Code, "Rowan Vale");
+  assert.equal(plan.person, "RV");
+  assert.equal(ownFortKnightRow(people, plan.person).Code, "RV");
   assert.equal(ownFortKnightRow(people, "Nobody Here"), null);
   assert.equal(ownFortKnightRow(people, null), null);
   assert.equal(ownFortKnightRow(people, " "), null);
-  assert.equal(ownFortKnightRow(people, "rowan  vale").Code, "Rowan Vale");
+  assert.equal(ownFortKnightRow(people, "r  v").Code, "RV");
   assert.equal(ownFortKnightRow([{ Code: 101, Keep: "Champion" }], "101").Code, 101);
   assert.deepEqual([...FORT_KNIGHT_GROUP_TYPES].sort(), [...KEEP_TYPES].sort());
   assert.deepEqual(fortKnightGroups([{ Code: "A", Keep: "champion" }, { Code: "B", Keep: "Squire" }]).map((group) => group.title), ["Champion fort knights", "No keep"]);
@@ -448,11 +448,11 @@ test("the people's tab shows the keep's own person, and every fort knight by the
 
   const groups = fortKnightGroups(people);
   assert.deepEqual(groups.map((group) => [group.title, group.rows.map((row) => row.Code)]), [
-    ["Champion fort knights", ["Rowan Vale"]],
-    ["Guest fort knights", ["Cousin Reed"]],
-    ["Royal fort knights", ["Grandma Fern"]],
-    ["Fort knights", ["Juniper Vale", "Ash Vale"]],
-    ["No keep", ["Biscuit"]],
+    ["Champion fort knights", ["RV"]],
+    ["Guest fort knights", ["CR"]],
+    ["Royal fort knights", ["GF"]],
+    ["Fort knights", ["JV", "AV"]],
+    ["No keep", ["BI"]],
   ]);
   assert.equal(groups.reduce((count, group) => count + group.rows.length, 0), people.length);
 

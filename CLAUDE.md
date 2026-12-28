@@ -260,7 +260,8 @@ a new joining is written in the spreadsheet), a dropdown whose choices come from
 can change waits while the saved slab differs from the profile's in those columns (M, 2026-12-27;
 `CHOICES_COME_FROM` in `editable-tab.js`: a `Responsibility` on `Code` and `Keep`, a `Category` on
 `Code`, an inspected room on `Room`), shown and not offered until the changes are accepted or
-deleted, and a tab whose new row would need one takes no new row meanwhile, a
+deleted, and a tab whose new row would need one takes no new row meanwhile, a `Code` is one to three characters (M, 2026-12-27; `MOST_CHARACTERS_IN_A_CODE`): the reader refuses a longer
+one in a slab and in a Save alike, and the box itself takes whatever is typed so nothing is cut short unseen, a
 cell the reader refuses when blank is marked with an asterisk and Save highlights each one left
 empty and saves nothing (`choices` and `needed` in `editable-tab.js` say the reader's rules again,
 and a test holds every choice to reading and every needed cell to being refused when blank), a

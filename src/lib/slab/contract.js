@@ -100,5 +100,8 @@ export const KEEP_TYPES = Object.freeze(["Champion", "Knight", "Royal", "Guest"]
 /** The weekdays, as the site writes each one, in the order a week runs. */
 export const WEEKDAYS = Object.freeze(["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]);
 
+/** The most characters a `Code` of `Friends&Family` has. It has at least one: a blank one is refused. */
+export const MOST_CHARACTERS_IN_A_CODE = 3;
+
 export const DAYS_IN_A_FORTNIGHT = 14;
 export const MOST_BLOCKS_IN_A_DAY = 24;

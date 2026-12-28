@@ -54,7 +54,7 @@ beforeEach(() => {
 
 /** A saved profile holding the invented household's slab and, unless `person` is null, the keep the
  *  slab makes for `person`. Returns the slab's bytes. */
-async function profileWithSlab({ tabs = inventedTabs(), person = 'Rowan Vale' } = {}) {
+async function profileWithSlab({ tabs = inventedTabs(), person = 'RV' } = {}) {
   const settings = loadSettings();
   createProfile(settings, 'Vale Fort');
   saveSettings(settings);
@@ -119,7 +119,7 @@ test('an edit, an added row and a removed row each reach the saved slab and leav
   const profilesText = storedSlabText(PROFILE);
   const result = await saved([
     setTask(2, 'Beat the mats'),
-    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': '4', Category: 'Ash Vale', Subject: 'Garden', Task: 'Prune the roses' } },
+    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': '4', Category: 'AV', Subject: 'Garden', Task: 'Prune the roses' } },
     { kind: 'remove', tab: 'Tasks', rowNumber: 6 },
   ]);
   assert.equal(storedSlabText(PROFILE), profilesText);
@@ -132,7 +132,7 @@ test('an edit, an added row and a removed row each reach the saved slab and leav
 
 test('an added row edited and then removed after a reload leaves no change, and no saved slab', async () => {
   await profileWithSlab();
-  const first = await saved([{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '4', Category: 'Ash Vale', Subject: 'Garden', Task: 'Prune the roses' } }]);
+  const first = await saved([{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '4', Category: 'AV', Subject: 'Garden', Task: 'Prune the roses' } }]);
   assert.deepEqual(first.changes.map((change) => change.kind), ['added']);
   // A reload: the page reads the texts again.
   const second = await saved([setTask(9, 'Prune the apple tree')]);
@@ -198,7 +198,7 @@ test('making the saved slab the profile’s stores the remade file, and no saved
 });
 
 test('a stored Knight’s file whose person left the slab is left alone, and never becomes a Champion’s', async () => {
-  await profileWithSlab({ person: 'Juniper Vale' });
+  await profileWithSlab({ person: 'JV' });
   const keepText = localStorage.getItem(keepKey(PROFILE));
   await saved([
     { kind: 'remove', tab: 'Tasks', rowNumber: 4 },
@@ -307,11 +307,11 @@ async function savedChangesAndANewSlab() {
     { kind: 'set', tab: 'Cleaning', rowNumber: 2, header: 'Area', value: 'Porch' },
     setTask(5, 'Water the beans'),
     { kind: 'set', tab: 'Shopping', rowNumber: 2, header: 'Requirements', value: 'Worn through' },
-    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': '4', Category: 'Ash Vale', Subject: 'Garden', Task: 'Prune the roses' } },
+    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': '4', Category: 'AV', Subject: 'Garden', Task: 'Prune the roses' } },
   ]);
   const tabs = inventedTabs();
   rowsOf(tabs, 'Tasks')[4][3] = 'Water the peas';
-  rowsOf(tabs, 'Tasks').push([4, 'Ash Vale', 'Garden', 'Prune the roses']);
+  rowsOf(tabs, 'Tasks').push([4, 'AV', 'Garden', 'Prune the roses']);
   rowsOf(tabs, 'Shopping')[0][1] = 'Needs';
   return buildSlabFile(tabs);
 }
@@ -341,7 +341,7 @@ test('a new slab meets saved changes: one approved, one left, one whose row chan
     'Shopping, row 2: Requirements changed from “Replaces something worn out” to “Worn through”. Not taken: The slab’s Shopping tab has no Requirements column.',
     'Tasks, row 5: Task changed from “Water the tomatoes” to “Water the beans”. Not taken: Row 5 of the slab’s Tasks tab is not as it was when this change was made.',
     'Cleaning, row 2: Area changed from “Entry” to “Porch”. Not taken: You left it.',
-    'Tasks: a row added, with Day Key 4, Category “Ash Vale”, Subject “Garden”, Task “Prune the roses”. Not taken: The slab already has a row like it.',
+    'Tasks: a row added, with Day Key 4, Category “AV”, Subject “Garden”, Task “Prune the roses”. Not taken: The slab already has a row like it.',
   ]);
 
   storeSlabOverSavedChanges(offer.texts, SLAB_NAME, offer.bytes);
@@ -418,8 +418,8 @@ test('three changes of which one stops the slab reading keep the other two', asy
   const [first] = rowsOfSlab(slab).Tasks;
   const changes = [
     { kind: 'changed', tab: 'Tasks', rowNumber: 2, before: first.cells, after: { ...first.cells, Task: 'Beat the mats' } },
-    { kind: 'added', tab: 'Tasks', rowNumber: null, after: { 'Day Key': 40, Category: 'Ash Vale', Subject: 'Garden', Task: 'Never' } },
-    { kind: 'added', tab: 'Tasks', rowNumber: null, after: { 'Day Key': 4, Category: 'Ash Vale', Subject: 'Garden', Task: 'Prune the roses' } },
+    { kind: 'added', tab: 'Tasks', rowNumber: null, after: { 'Day Key': 40, Category: 'AV', Subject: 'Garden', Task: 'Never' } },
+    { kind: 'added', tab: 'Tasks', rowNumber: null, after: { 'Day Key': 4, Category: 'AV', Subject: 'Garden', Task: 'Prune the roses' } },
   ];
   const result = await takeChanges(bytes, 'FortKnight', changes);
   assert.deepEqual(result.taken, [changes[0], changes[2]]);
@@ -572,7 +572,7 @@ test('a row added after the tab’s last row was removed is an added row, not th
   const last = rowsOfSlab(await readSlab(buildSlabFile(inventedTabs()))).Tasks.at(-1);
   const removed = await saveEdits(slabTextsOf(PROFILE), [{ kind: 'remove', tab: 'Tasks', rowNumber: last.rowNumber }]);
   assert.equal(removed.ok, true, removed.reason);
-  const added = await saveEdits(removed.texts, [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': 4, Category: 'Ash Vale', Subject: 'Garden', Task: 'Prune the roses' } }]);
+  const added = await saveEdits(removed.texts, [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': 4, Category: 'AV', Subject: 'Garden', Task: 'Prune the roses' } }]);
   assert.equal(added.ok, true, added.reason);
   assert.deepEqual(added.changes.map((change) => [change.kind, change.rowNumber]), [['removed', last.rowNumber], ['added', last.rowNumber + 1]]);
 });
@@ -673,7 +673,7 @@ test('a dropdown offers the days, the categories and the fort’s people, and wh
   const tasks = editableTab(slab, 'Tasks', 'FortKnight');
   assert.deepEqual(tasks.choices['Day Key'], ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']);
   assert.deepEqual(tasks.choices.Category.slice(0, 10), SLAB_TABS.map((contract) => contract.category));
-  assert.ok(tasks.choices.Category.includes('Juniper Vale'));
+  assert.ok(tasks.choices.Category.includes('JV'));
   assert.equal(new Set(tasks.choices.Category).size, tasks.choices.Category.length);
   assert.deepEqual(tasks.needed, ['Day Key', 'Category']);
   assert.equal(Object.hasOwn(tasks.choices, 'Task'), false);
@@ -684,8 +684,7 @@ test('a dropdown offers the days, the categories and the fort’s people, and wh
   const rooms = editableTab(slab, 'Operations', 'FortKnight').choices['7:30 AM Inspection'];
   assert.ok(rooms.includes('Kitchen'));
   assert.equal(new Set(rooms).size, rooms.length);
-  assert.deepEqual(people.needed, ['Code']);
-  assert.deepEqual(tasks.waiting, {});
+  assert.deepEqual(people.needed, ['Code']);  assert.deepEqual(tasks.waiting, {});
   assert.equal(tasks.canBeAdded, true);
 });
 
@@ -779,8 +778,8 @@ test('a Champion who changed their own code has their fort made again when the s
   const slabNow = (await readSlabsOf(slabTextsOf(PROFILE))).working.slab;
   const naming = ['Events', 'Tasks'].flatMap((tab) => rowsOfSlab(slabNow)[tab]
     .filter((entry) => entry.cells.Category === before.meta.person)
-    .map((entry) => ({ kind: 'set', tab, rowNumber: entry.rowNumber, header: 'Category', value: 'Rowan of the Vale' })));
-  await saved([{ kind: 'set', tab: 'Friends&Family', rowNumber: row.rowNumber, header: 'Code', value: 'Rowan of the Vale' }, ...naming]);
+    .map((entry) => ({ kind: 'set', tab, rowNumber: entry.rowNumber, header: 'Category', value: 'ROV' })));
+  await saved([{ kind: 'set', tab: 'Friends&Family', rowNumber: row.rowNumber, header: 'Code', value: 'ROV' }, ...naming]);
   assert.deepEqual(await makeSavedSlabTheProfiles(PROFILE), { ok: true, stored: 'remade' });
-  assert.equal(JSON.parse(localStorage.getItem(keepKey(PROFILE))).meta.person, 'Rowan of the Vale');
+  assert.equal(JSON.parse(localStorage.getItem(keepKey(PROFILE))).meta.person, 'ROV');
 });
