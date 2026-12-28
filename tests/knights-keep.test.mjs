@@ -4,8 +4,9 @@ import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 import { describeChange } from '../src/lib/keeps/changes.js';
 import { keepFileName } from '../src/lib/download.js';
-import { keepKey, readStoredKeep, storedKeepText } from '../src/lib/keeps/keep-store.js';
-import { hasRowsToChange, knightsChanges, knightsTab, saveKnightsEdits, withKnightsEdits } from '../src/lib/keeps/knights-keep.js';
+import { keepKey, storedKeepText, storedSavedKeepText } from '../src/lib/keeps/keep-store.js';
+import { hasRowsToChange, knightsChanges, knightsTab, withKnightsEdits } from '../src/lib/keeps/knights-keep.js';
+import { keepTextsOf, readKeepsOf, saveKnightsEdits } from '../src/lib/keeps/saved-keep.js';
 import { keepHolders, makeKeep } from '../src/lib/keeps/make-keep.js';
 import { readKeepText, starredOfKeep } from '../src/lib/keeps/read-keep.js';
 import { shownValue } from '../src/lib/keeps/shown-value.js';
@@ -230,9 +231,10 @@ test('a refused save stores nothing', async () => {
   saveSettings(settings);
   const text = JSON.stringify(keep);
   localStorage.setItem(keepKey(PROFILE), text);
-  const result = saveKnightsEdits(PROFILE, text, [{ kind: 'set', tab: 'Tasks', rowIndex: 0, rowNumber: 4, header: 'Day Key', value: '0' }]);
+  const result = saveKnightsEdits(keepTextsOf(PROFILE), [{ kind: 'set', tab: 'Tasks', rowIndex: 0, rowNumber: 4, header: 'Day Key', value: '0' }]);
   assert.equal(result.ok, false);
   assert.equal(storedKeepText(PROFILE), text);
+  assert.equal(storedSavedKeepText(PROFILE), null);
 });
 
 test('Code, Keep and Responsibility are locked, and so are a formula, another tab and a row that is not theirs', async () => {
@@ -287,27 +289,31 @@ test('a cell keeps its kind: a number stays a number, text stays text, and a tim
 
 // ----- the store -----
 
-test('a save writes the keep on the profile, and a second tab that saved first stops it', async () => {
+test('a save writes the saved keep and leaves the profile\'s, and a second tab that saved first stops it', async () => {
   const keep = await keepFor('JV');
   const settings = loadSettings();
   createProfile(settings, 'Juniper');
   saveSettings(settings);
   const text = JSON.stringify(keep);
   localStorage.setItem(keepKey(PROFILE), text);
-  // Two tabs open on two stones of the one keep, each holding the text it read.
-  const first = saveKnightsEdits(PROFILE, text, [{ kind: 'set', tab: 'Friends&Family', rowIndex: 0, rowNumber: 3, header: 'Shirt', value: 'L' }]);
+  // Two tabs open on two stones of the one keep, each holding the texts it read.
+  const read = keepTextsOf(PROFILE);
+  const first = saveKnightsEdits(read, [{ kind: 'set', tab: 'Friends&Family', rowIndex: 0, rowNumber: 3, header: 'Shirt', value: 'L' }]);
   assert.equal(first.ok, true, first.reason);
-  assert.equal(storedKeepText(PROFILE), first.keepText);
-  const second = saveKnightsEdits(PROFILE, text, [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '3', Category: 'JV', Task: 'Sweep' } }]);
+  assert.equal(storedKeepText(PROFILE), text, 'the profile\'s keep is as it was');
+  assert.equal(storedSavedKeepText(PROFILE), first.texts.savedText);
+  const second = saveKnightsEdits(read, [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '3', Category: 'JV', Task: 'Sweep' } }]);
   assert.equal(second.ok, false);
   assert.match(second.reason, /Another tab changed what is saved/);
-  assert.equal(storedKeepText(PROFILE), first.keepText, 'the first tab\'s save is not written over');
+  assert.equal(storedSavedKeepText(PROFILE), first.texts.savedText, 'the first tab\'s save is not written over');
   // Reloaded, the second tab saves on top of the first.
-  const reloaded = saveKnightsEdits(PROFILE, storedKeepText(PROFILE), [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '3', Category: 'JV', Task: 'Sweep' } }]);
+  const reloaded = saveKnightsEdits(keepTextsOf(PROFILE), [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '3', Category: 'JV', Task: 'Sweep' } }]);
   assert.equal(reloaded.ok, true, reloaded.reason);
-  const stored = readStoredKeep(PROFILE);
-  assert.equal(stored.status, 'keep');
-  assert.equal(lines(stored.keep).length, 2);
+  assert.equal(reloaded.changes.length, 2);
+  const keeps = readKeepsOf(keepTextsOf(PROFILE));
+  assert.equal(keeps.ok, true, keeps.reason);
+  assert.equal(lines(keeps.working).length, 2);
+  assert.equal(lines(keeps.profiles).length, 0);
 });
 
 // ----- the pages -----

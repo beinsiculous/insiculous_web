@@ -238,7 +238,7 @@ export function drawTaskGroups(plan, rows, level) {
       if (tag !== null) {
         item.classList.add("saved-change");
         item.append(" ", tag);
-        if (was.length > 0) item.appendChild(profilesLine(was.join("; ")));
+        if (was.length > 0) item.appendChild(profilesLine(was.join("; "), row));
       }
       list.appendChild(item);
     }

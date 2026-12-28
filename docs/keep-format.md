@@ -295,7 +295,10 @@ A refusal is one plain sentence and changes nothing that was already saved.
 - **Saved on a profile.** `/fortknight/keep/` saves a keep onto the active profile, in
   `localStorage` under `beinsiculous.fort-knight-keep.<profileId>`, one keep per profile
   (`src/lib/keeps/keep-store.js`). It moves with the profile on rename, is deleted with it, and can
-  be deleted on its own from `/profile/`.
+  be deleted on its own from `/profile/`. A knight's changes saved on the site and not yet accepted
+  are a second keep beside it, under `beinsiculous.fort-knight-saved-keep.<profileId>`
+  (`src/lib/keeps/saved-keep.js`): the same format, never downloaded, and removed with the keep it
+  was saved over.
 - **Downloaded.** The same page downloads a keep made from a slab as
   `[CODE]_[Fort Name].json`, for example `JV_Vale House.json`; a slab downloads as `[Fort Name].xlsx`. A
   character a file system refuses becomes a hyphen in the file's name only (`src/lib/download.js`).

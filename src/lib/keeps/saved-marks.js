@@ -12,6 +12,9 @@ import { shownValue } from "./shown-value.js";
 /** On a row: `{ kind: "changed", before }`, `before` the row's cells in the profile's slab, or
  *  `{ kind: "added" }`. */
 export const SAVED_CHANGE = Symbol("the saved change of a row");
+/** On a marked row, and on a removed one: `"keep"` when the change is saved over the profile's
+ *  keep (saved-keep.js). A change saved over the profile's slab has none. */
+export const SAVED_OVER = Symbol("what the row's change is saved over");
 /** On a keep: the rows the saved changes remove, as `{ tab: [cells] }`. */
 export const SAVED_REMOVALS = Symbol("the rows the saved changes remove");
 
@@ -65,5 +68,13 @@ export function savedTagOf(row, changeIsShown = true) {
   return changeIsShown ? "Changed by a saved change." : "Changed by a saved change, in a column not shown here.";
 }
 
-/** The words that go before what the profile's slab says. */
-export const PROFILES_SLAB_SAYS = "Profile’s slab: ";
+/** What a marked or removed row's change is saved over, in a word: the profile's `slab`, or its
+ *  `keep`. */
+export function savedOver(row) {
+  return row?.[SAVED_OVER] === "keep" ? "keep" : "slab";
+}
+
+/** The words that go before what the profile's slab, or its keep, says of a marked row. */
+export function profilesSays(row) {
+  return `Profile’s ${savedOver(row)}: `;
+}

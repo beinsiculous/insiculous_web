@@ -13,7 +13,7 @@ import { KEEP_VERSION } from "./make-keep.js";
 import {
   announceProfiles, activeWeights, deleteProfile, emptyProfile, forgetDeviceDefaultProfileId, loadSettings, loadSettingsToChange, newProfileId, profileIds, renameProfile, saveSettings, setActiveWeights,
 } from "../shared/user-settings.js";
-import { announceKeepChange, keepKey, keepProfileIds, readStoredKeep, storedKeepText } from "./keep-store.js";
+import { announceKeepChange, forgetSavedKeep, keepKey, keepProfileIds, readStoredKeep, savedKeepKey, savedKeepProfileIds, storedKeepText, storedSavedKeepText } from "./keep-store.js";
 import { forgetSavedSlab, forgetSlab, savedSlabKey, savedSlabProfileIds, setSlabText, slabProfileIds, slabText, storedSavedSlabText, storedSlabText } from "./slab-store.js";
 
 /** Thrown when the active profile is no longer the one the person was shown and agreed to. */
@@ -135,7 +135,8 @@ function refuseAnotherProfile(profileId, expectedProfileId) {
   throw new ProfileChanged(`The active profile changed from ${expectedProfileId} to ${profileId} in another tab. Nothing was saved. Choose Save again to save to ${profileId}.`);
 }
 
-/** Save a keep onto the active profile and return that profile's id. A profile that is active but not
+/** Save a keep onto the active profile and return that profile's id. Changes saved on the site to
+ *  the keep it replaces go with that keep: the page asks before it calls this. A profile that is active but not
  *  saved yet is saved first, under the name it already has, so the keep is never stored under a name
  *  the profile list does not hold. Throws when the browser refuses storage, having changed nothing.
  *
@@ -159,6 +160,7 @@ export function saveKeepToActiveProfile(keep, expectedProfileId) {
     }
     announceProfiles();
   }
+  forgetSavedKeep(profileId);
   announceKeepChange();
   return profileId;
 }
@@ -190,7 +192,7 @@ export function saveSlabToActiveProfile(name, bytes, expectedProfileId) {
   return profileId;
 }
 
-/** Rename a profile and move its keep, its slab and its saved slab with it. Returns the new id. The keep is written under the new
+/** Rename a profile and move its keep, its saved keep, its slab and its saved slab with it. Returns the new id. The keep is written under the new
  *  name before the settings are saved and removed from the old name only after, so a refusal part-way
  *  leaves the profile and its keep where they were.
  *
@@ -212,8 +214,10 @@ export function renameProfileWithKeep(fromId, typedName, change) {
   const keepText = storedKeepText(fromId);
   const itsSlabText = storedSlabText(fromId);
   const itsSavedSlabText = storedSavedSlabText(fromId);
+  const itsSavedKeepText = storedSavedKeepText(fromId);
   if (keepText !== null) localStorage.setItem(keepKey(newId), keepText);
   try {
+    if (itsSavedKeepText !== null) localStorage.setItem(savedKeepKey(newId), itsSavedKeepText);
     // The slabs move as the keep does: written under the new name first, removed from the old last.
     if (itsSlabText !== null) setSlabText(newId, itsSlabText);
     if (itsSavedSlabText !== null) localStorage.setItem(savedSlabKey(newId), itsSavedSlabText);
@@ -222,8 +226,10 @@ export function renameProfileWithKeep(fromId, typedName, change) {
     if (keepText !== null) restoreKeepText(newId, null);
     if (itsSlabText !== null) forgetSlab(newId);
     if (itsSavedSlabText !== null) forgetSavedSlab(newId);
+    if (itsSavedKeepText !== null) forgetSavedKeep(newId);
     throw error;
   }
+  if (itsSavedKeepText !== null) forgetSavedKeep(fromId);
   if (itsSlabText !== null) forgetSlab(fromId);
   if (itsSavedSlabText !== null) forgetSavedSlab(fromId);
   if (keepText !== null) {
@@ -233,7 +239,7 @@ export function renameProfileWithKeep(fromId, typedName, change) {
   return newId;
 }
 
-/** Delete a profile, its keep, its slab and its saved slab. The settings are saved first: if that is refused the keep is untouched,
+/** Delete a profile, its keep, its saved keep, its slab and its saved slab. The settings are saved first: if that is refused the keep is untouched,
  *  and once it succeeds the keep is removed, so deleting a profile never leaves its keep behind. */
 export function deleteProfileWithKeep(profileId) {
   const settings = loadSettingsToChange();
@@ -242,6 +248,7 @@ export function deleteProfileWithKeep(profileId) {
   saveSettings(settings);
   const hadKeep = storedKeepText(profileId) !== null;
   restoreKeepText(profileId, null);
+  forgetSavedKeep(profileId);
   forgetSlab(profileId);
   forgetSavedSlab(profileId);
   if (hadKeep) announceKeepChange();
@@ -265,4 +272,11 @@ export function slabsWithoutAProfile() {
 export function savedSlabsWithoutAProfile() {
   const saved = new Set(profileIds(loadSettings()));
   return savedSlabProfileIds().filter((profileId) => !saved.has(profileId));
+}
+
+/** And for saved keeps, the changes a knight saved on the site: profile ids that have one stored
+ *  and no saved profile. */
+export function savedKeepsWithoutAProfile() {
+  const saved = new Set(profileIds(loadSettings()));
+  return savedKeepProfileIds().filter((profileId) => !saved.has(profileId));
 }
