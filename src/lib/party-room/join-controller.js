@@ -15,7 +15,8 @@ import {
   transportModeLabel,
 } from './controller-layouts.js';
 import { mountGameView } from './game-view.js';
-import { createGuestRoomSession } from './guest-session.js';
+import { createGuestRoomSession, fetchRoom } from './guest-session.js';
+import { PLAYER_COLORS } from '../shared/player-code.js';
 import { REMOTE_ACTION, normalizeRoomCode } from './protocol.js';
 import { bindFloatingStickElement } from './touch-stick.js';
 
@@ -63,6 +64,7 @@ export function mountJoinController(root, options = {}) {
   const controllerPanel = root.querySelector('#controller-panel');
   const seatBanner = root.querySelector('#seat-banner');
   const seatLabel = root.querySelector('#seat-label');
+  const seatNote = root.querySelector('#seat-note');
   const gameTitle = root.querySelector('#controller-game-title');
   const transportBadge = root.querySelector('#controller-transport');
   const menuButton = root.querySelector('#controller-menu');
@@ -77,6 +79,9 @@ export function mountJoinController(root, options = {}) {
   }
 
   const createSession = options.createGuestRoomSession ?? createGuestRoomSession;
+  const readRoom = options.fetchRoom ?? fetchRoom;
+  /** Asks who this guest is, from mountJoinPlayer. */
+  const player = options.player ?? null;
   const origin = options.origin ?? globalThis.location?.origin ?? 'https://beinsiculous.com';
   const search = options.search ?? globalThis.location?.search ?? '';
   const vibrate = options.vibrate ?? (
@@ -103,6 +108,9 @@ export function mountJoinController(root, options = {}) {
   let connecting = false;
   let hapticsEnabled = typeof vibrate === 'function';
   let customIdentity = null;
+  /** What the host let this guest play as, and whether it is waiting for other letters. */
+  let ownIdentity = null;
+  let isPickingLetters = false;
   let activeButtonsByBit = new Map();
   let stickBinders = [];
   let activeControllerDescriptor = null;
@@ -232,8 +240,7 @@ export function mountJoinController(root, options = {}) {
 
   function applySeatIdentity(seat) {
     const fallback = defaultSeatIdentity(seat);
-    const label = customIdentity?.label || fallback.label;
-    const colorHex = customIdentity?.colorHex || fallback.colorHex;
+    const { label, colorHex } = customIdentity ?? ownIdentity ?? fallback;
     if (seatLabel) seatLabel.textContent = label;
     if (seatBanner) seatBanner.style.setProperty('--seat-color', colorHex);
   }
@@ -744,6 +751,65 @@ export function mountJoinController(root, options = {}) {
     controllerPad.focus();
   }
 
+  /** The host's answer to who this guest is. */
+  async function followIdentityReply(activeSession, identity, reply) {
+    if (reply.result === 'accepted') {
+      const color = PLAYER_COLORS.find(({ id }) => id === reply.color) ?? PLAYER_COLORS[0];
+      const isNew = ownIdentity?.label !== reply.code || ownIdentity.colorHex !== color.hex;
+      // Whatever was shown before they were let in, a request to reload included, is over.
+      if (ownIdentity === null) customIdentity = null;
+      ownIdentity = { label: reply.code, colorHex: color.hex };
+      isPickingLetters = false;
+      player.cancel();
+      player.letIn(identity);
+      if (controllerPanel.hidden) showControllerView(activeSession.getState());
+      else applySeatIdentity(activeSession.getState()?.seat ?? 0);
+      const isOtherColor = identity.color && identity.color !== color.id;
+      // A line of its own: the status line has moved on to the picture before anyone reads it.
+      if (seatNote) seatNote.textContent = isOtherColor ? `Someone has your color, so you are ${color.name} here.` : '';
+      if (isNew) announceStatus(`You are ${reply.code}.`);
+      return;
+    }
+    // Said twice, it is still one question.
+    if (isPickingLetters) return;
+    ownIdentity = null;
+    customIdentity = null;
+    isPickingLetters = true;
+    clearInputs();
+    syncPressedVisuals(0);
+    activeSession.releaseAllInputs();
+    controllerPanel.hidden = true;
+    announceStatus('');
+    const next = await player.askForOtherCode(identity);
+    // Leaving, or being let in after all, has answered it already.
+    if (session !== activeSession || !isPickingLetters) return;
+    if (next === null) {
+      activeSession.disconnect();
+      return;
+    }
+    announceStatus(`Asking to play as ${next.code}…`);
+    showControllerView(activeSession.getState());
+    introduce(activeSession, next);
+  }
+
+  /** The player the host has been told of last, which its answers are about. */
+  let introduced = null;
+  function introduce(activeSession, identity) {
+    introduced = identity;
+    isPickingLetters = false;
+    activeSession.identify(identity);
+  }
+
+  /** Who joins, once the room is known to be open. Throws what the room says, and null is no longer joining. */
+  async function askWhoJoins(roomCode) {
+    const room = await readRoom(roomCode, { origin });
+    joinPanel.hidden = true;
+    announceStatus('');
+    const identity = await player.introduce(room.game);
+    joinPanel.hidden = false;
+    return identity;
+  }
+
   async function joinRoom(rawCode) {
     if (connecting || session) return;
     const normalized = normalizeRoomCode(rawCode);
@@ -755,6 +821,9 @@ export function mountJoinController(root, options = {}) {
 
     connecting = true;
     customIdentity = null;
+    ownIdentity = null;
+    isPickingLetters = false;
+    if (seatNote) seatNote.textContent = '';
     privateAnalogAim = null;
     codeInput.value = normalized;
     codeInput.disabled = true;
@@ -764,6 +833,22 @@ export function mountJoinController(root, options = {}) {
     }
     showError('');
     announceStatus(`Joining room ${normalized}…`);
+
+    let identity = null;
+    if (player) {
+      try {
+        identity = await askWhoJoins(normalized);
+      } catch (error) {
+        refuseJoin(error);
+        return;
+      }
+      if (identity === null) {
+        connecting = false;
+        showJoinView();
+        return;
+      }
+      announceStatus(`Joining room ${normalized}…`);
+    }
 
     let latestPicture = 0;
     const activeSession = createSession({
@@ -819,6 +904,14 @@ export function mountJoinController(root, options = {}) {
         latestPicture = pictureRevision;
         gameView.setPictureHeld(pictureHeld);
       },
+      onIdentityReply(reply) {
+        if (session === activeSession) void followIdentityReply(activeSession, introduced, reply);
+      },
+      onIdentityUnanswered() {
+        if (session === activeSession && ownIdentity === null) {
+          announceStatus('The game has not answered yet. If your buttons work, you can play.');
+        }
+      },
       onStream(stream) {
         if (session !== activeSession) return;
         gameView.setStream(stream);
@@ -840,7 +933,10 @@ export function mountJoinController(root, options = {}) {
         connecting = false;
         clearInputs();
         syncPressedVisuals(0);
-        const description = describeRoomCloseReason(reason);
+        const description = isPickingLetters && reason === 'kicked'
+          ? 'Your seat was let go. Join again to pick other letters.'
+          : describeRoomCloseReason(reason);
+        player?.cancel();
         showJoinView({ focusInput: true });
         if (reason === 'guest-left') {
           showError('');
@@ -858,9 +954,13 @@ export function mountJoinController(root, options = {}) {
       const initialState = await activeSession.connect(normalized);
       connecting = false;
       showControllerView(initialState);
-      const identity = defaultSeatIdentity(initialState.seat);
       const label = initialState.controller?.title || initialState.game || `room ${initialState.roomCode}`;
-      announceStatus(`Connected to ${label} as ${identity.label}.`);
+      if (identity) {
+        announceStatus(`Joining ${label} as ${identity.code}…`);
+        introduce(activeSession, identity);
+      } else {
+        announceStatus(`Connected to ${label} as ${defaultSeatIdentity(initialState.seat).label}.`);
+      }
     } catch (error) {
       const alreadyClosedByUser = session !== activeSession || error?.code === 'session-closed';
       if (session === activeSession) {
@@ -868,12 +968,15 @@ export function mountJoinController(root, options = {}) {
       }
       connecting = false;
       clearInputs();
-      if (alreadyClosedByUser) return;
-      showJoinView({ focusInput: true });
-      const message = error?.message || 'Unable to join that party room.';
-      showError(message);
-      announceStatus('Could not join room.');
+      if (!alreadyClosedByUser) refuseJoin(error);
     }
+  }
+
+  function refuseJoin(error) {
+    connecting = false;
+    showJoinView({ focusInput: true });
+    showError(error?.message || 'Unable to join that party room.');
+    announceStatus('Could not join room.');
   }
 
   joinForm.addEventListener('submit', (event) => {

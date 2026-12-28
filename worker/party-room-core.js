@@ -425,6 +425,8 @@ export class PartyRoomCore {
 
     if (envelope.action === 'kick') {
       const guestEntry = this.getGuestEntries().find((entry) => entry.meta.seat === envelope.seat);
+      // They have left already, and someone else may have the seat now.
+      if (envelope.peerId !== undefined && guestEntry?.meta.peerId !== envelope.peerId) return;
       if (!guestEntry) {
         safeSend(socket, createErrorEnvelope('seat-not-found', 'No guest is currently connected in that seat.'));
         return;

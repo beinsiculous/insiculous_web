@@ -7,6 +7,7 @@ import {
   INPUT_HEARTBEAT_INTERVAL_MS,
   REMOTE_ACTION,
   createHeartbeatEnvelope,
+  createIdentityEnvelope,
   createInputEnvelope,
   createRelayEnvelope,
   createSignalEnvelope,
@@ -22,6 +23,8 @@ const MENU_AXIS_THRESHOLD = 0.5;
 const MENU_RELEASE_THRESHOLD = 0.35;
 const MENU_CONE_HYSTERESIS = 0.15;
 const MAX_AIM_RELEASE_HISTORY = 4;
+/** How long to wait for the host's answer before each time an identity is sent again. The last repeats. */
+const IDENTITY_RETRY_DELAYS_MS = Object.freeze([500, 1000, 1000, 2000, 5000]);
 const RELEASE_ECHO_DELAYS_MS = Object.freeze([40, 100]);
 const COMBINED_HOLD_MASK = REMOTE_ACTION.ACTION_1 | REMOTE_ACTION.AIM_HOLD;
 
@@ -97,6 +100,16 @@ const defaultNow = () => (
     : Date.now()
 );
 
+/** What the room service says of an open room, or a throw with its reason and `code`. */
+export async function fetchRoom(roomCode, { origin, fetch: fetchImpl = globalThis.fetch?.bind(globalThis) } = {}) {
+  const response = await fetchImpl(`${resolveOrigins(origin).httpOrigin}/api/room/${roomCode}`, { method: 'GET' });
+  const body = await response.json().catch(() => ({}));
+  if (response.ok) return body;
+  const error = new Error(body.message || 'Unable to join that room.');
+  error.code = body.code || 'room-unavailable';
+  throw error;
+}
+
 export function createGuestRoomSession(options = {}) {
   const fetchImpl = options.fetch ?? globalThis.fetch?.bind(globalThis);
   const WebSocketCtor = options.WebSocketCtor ?? globalThis.WebSocket;
@@ -123,6 +136,8 @@ export function createGuestRoomSession(options = {}) {
   const onCue = options.onCue ?? (() => {});
   const onFrame = options.onFrame ?? (() => {});
   const onPrivate = options.onPrivate ?? (() => {});
+  const onIdentityReply = options.onIdentityReply ?? (() => {});
+  const onIdentityUnanswered = options.onIdentityUnanswered ?? (() => {});
   const onStream = options.onStream ?? (() => {});
   const onTransportMode = options.onTransportMode ?? (() => {});
   const onClosed = options.onClosed ?? (() => {});
@@ -149,6 +164,10 @@ export function createGuestRoomSession(options = {}) {
   let lastReleaseAim = { x: 0, y: 0 };
   let lastReleaseAtMs = null;
   let recentAimReleases = [];
+  let identityMessage = null;
+  let identityAttempts = 0;
+  let identityRevision = 0;
+  let identityTimerId = null;
 
   function closeSocket(targetSocket, code = 1000, reason = '') {
     if (!targetSocket) return;
@@ -305,6 +324,36 @@ export function createGuestRoomSession(options = {}) {
     }
   }
 
+  function sendIdentity() {
+    clearIdentityTimer();
+    if (status === 'closed' || identityMessage === null) return;
+    peerChannel?.send(identityMessage, { reliable: true });
+    const delayMs = IDENTITY_RETRY_DELAYS_MS[Math.min(identityAttempts, IDENTITY_RETRY_DELAYS_MS.length - 1)];
+    identityAttempts += 1;
+    if (identityAttempts === IDENTITY_RETRY_DELAYS_MS.length) onIdentityUnanswered();
+    identityTimerId = setTimer(sendIdentity, delayMs);
+  }
+
+  function clearIdentityTimer() {
+    if (identityTimerId !== null) clearTimer(identityTimerId);
+    identityTimerId = null;
+  }
+
+  function receiveIdentityReply(reply) {
+    if (reply.seq !== identityMessage?.seq || reply.revision <= identityRevision) return;
+    identityRevision = reply.revision;
+    clearIdentityTimer();
+    onIdentityReply(reply);
+  }
+
+  /** Tell the host who this guest is, and keep telling them until they answer. Before the room is
+   *  joined it waits for that. */
+  function identify({ code, color, look }) {
+    identityMessage = createIdentityEnvelope({ seq: (identityMessage?.seq ?? -1) + 1, code, color, look });
+    identityAttempts = 0;
+    if (status === 'open') sendIdentity();
+  }
+
   function ensurePeerChannel() {
     if (peerChannel || status === 'closed') return peerChannel;
     peerChannel = new PeerChannel({
@@ -336,6 +385,8 @@ export function createGuestRoomSession(options = {}) {
           onFrame(envelope);
         } else if (envelope.t === 'private') {
           onPrivate(envelope);
+        } else if (envelope.t === 'identity-reply') {
+          receiveIdentityReply(envelope);
         } else if (envelope.t === 'heartbeat') {
           peerChannel?.send(
             createHeartbeatEnvelope(
@@ -375,30 +426,17 @@ export function createGuestRoomSession(options = {}) {
     }
 
     status = 'opening';
-    const { httpOrigin, wsOrigin } = resolveOrigins(options.origin);
+    const { wsOrigin } = resolveOrigins(options.origin);
 
     if (!options.skipPreflight && typeof fetchImpl === 'function') {
-      let statusResponse;
-      let statusBody = {};
       try {
-        statusResponse = await fetchImpl(`${httpOrigin}/api/room/${roomCode}`, {
-          method: 'GET',
-        });
-        statusBody = await statusResponse.json().catch(() => ({}));
-      } catch (fetchError) {
-        if (status === 'opening') status = 'idle';
-        throw fetchError;
-      }
-      if (status !== 'opening') {
-        const error = new Error('Guest room session was disconnected before joining.');
-        error.code = 'session-closed';
-        throw error;
-      }
-      if (!statusResponse.ok) {
-        status = 'idle';
-        const error = new Error(statusBody.message || 'Unable to join that room.');
-        error.code = statusBody.code || 'room-unavailable';
-        throw error;
+        await fetchRoom(roomCode, { origin: options.origin, fetch: fetchImpl });
+      } catch (error) {
+        // Leaving while this waited is said below, whatever the service answered.
+        if (status === 'opening') {
+          status = 'idle';
+          throw error;
+        }
       }
     }
 
@@ -460,6 +498,7 @@ export function createGuestRoomSession(options = {}) {
             cancelPendingConnect = null;
             // Establish the guest-to-host clock baseline before any unreliable input arrives.
             peerChannel?.send(createHeartbeatEnvelope(Math.max(0, Math.floor(now()))));
+            sendIdentity();
             resolve(getState());
           }
           return;
@@ -637,6 +676,7 @@ export function createGuestRoomSession(options = {}) {
       recentAimReleases = [];
     }
     status = 'closed';
+    clearIdentityTimer();
     clearCoalesceTimer();
     clearReleaseEchoTimers();
     if (cancelPendingConnect) {
@@ -661,6 +701,7 @@ export function createGuestRoomSession(options = {}) {
 
   return {
     connect,
+    identify,
     setInputState,
     releaseAllInputs,
     disconnect,

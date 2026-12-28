@@ -72,6 +72,7 @@ export function createHostRoomSession(options = {}) {
 
   const onRoomState = options.onRoomState ?? (() => {});
   const onRemoteInput = options.onRemoteInput ?? (() => {});
+  const onGuestIdentity = options.onGuestIdentity ?? (() => {});
   const onSeatCleared = options.onSeatCleared ?? (() => {});
   const onPeerConnection = options.onPeerConnection ?? (() => {});
   const onTransportChange = options.onTransportChange ?? (() => {});
@@ -907,6 +908,10 @@ export function createHostRoomSession(options = {}) {
       }
       return;
     }
+    if (envelope.t === 'identity') {
+      onGuestIdentity(peerEntry.peerId, envelope);
+      return;
+    }
     if (envelope.t !== 'input') return;
     if (envelope.seq <= peerEntry.lastInputSeq) return;
     peerEntry.lastInputSeq = envelope.seq;
@@ -1299,8 +1304,8 @@ export function createHostRoomSession(options = {}) {
     return sendSocketEnvelope(createHostControlEnvelope('unlock'));
   }
 
-  function kickSeat(seat) {
-    return sendSocketEnvelope(createHostControlEnvelope('kick', seat));
+  function kickSeat(seat, peerId) {
+    return sendSocketEnvelope(createHostControlEnvelope('kick', seat, peerId));
   }
 
   function endRoom() {

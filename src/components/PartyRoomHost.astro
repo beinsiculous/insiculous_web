@@ -193,7 +193,8 @@ const serializedConfig = JSON.stringify({
     min-width: 0;
   }
 
-  .party-btn {
+  /* Global, because the host controller makes the Kick buttons. */
+  .party-room-host :global(.party-btn) {
     background: var(--surface);
     color: var(--text-bright);
     border: 1px solid var(--border-bright);
@@ -209,32 +210,32 @@ const serializedConfig = JSON.stringify({
     white-space: normal;
   }
 
-  .party-btn:hover:not(:disabled) {
+  .party-room-host :global(.party-btn):hover:not(:disabled) {
     border-color: var(--accent);
     color: var(--accent);
   }
 
-  .party-btn:disabled {
+  .party-room-host :global(.party-btn):disabled {
     opacity: 0.65;
     cursor: default;
   }
 
-  .party-btn-primary {
+  .party-room-host :global(.party-btn-primary) {
     background: var(--accent);
     color: var(--bg);
     border-color: var(--accent);
   }
 
-  .party-btn-primary:hover:not(:disabled) {
+  .party-room-host :global(.party-btn-primary):hover:not(:disabled) {
     filter: brightness(1.1);
     color: var(--bg);
   }
 
-  .party-btn-danger {
+  .party-room-host :global(.party-btn-danger) {
     border-color: var(--accent-dim);
   }
 
-  .party-btn-quiet {
+  .party-room-host :global(.party-btn-quiet) {
     min-height: 36px;
     padding: 0.25rem 0.6rem;
     font-size: 0.78rem;
