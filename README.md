@@ -125,6 +125,12 @@ placeholder is gone.
 
 ## Arcade players
 
+Toast Busters makes a player with pictures, one question at a time, before
+a profile's first match: letters, color, look, then a screen for each place
+gear is worn. **Profile** at the title or in the pause menu opens the same
+screens. The rest of this section is about the other games' **Players**
+window, until each of them gets the pictures too.
+
 Choose **Players** on a game’s title screen to create a nickname, edit an
 outfit or swap seats. Each game saves its own roster in this browser. Start
 a match directly to play as a guest on a fresh device. On a device with

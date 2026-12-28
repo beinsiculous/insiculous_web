@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { readGameWardrobes } from '../src/lib/wardrobe-files.js';
-import { parseWardrobe, wornLook } from '../src/lib/wardrobe.js';
+import { parseWardrobe, pictureOf, wornLook } from '../src/lib/wardrobe.js';
 
 const item = (id, name = id) => ({ id, label: id.toUpperCase(), picture: `wardrobe/${name}.png` });
 const manifest = () => ({
@@ -18,9 +18,10 @@ const manifest = () => ({
 const parse = (document) => parseWardrobe(JSON.stringify(document), 'some-game');
 
 test('a wardrobe is read in the order the game lists it', () => {
-  const looks = parse(manifest());
+  const { looks, places } = parse(manifest());
+  assert.deepEqual(places, [{ id: 'accessory', label: 'Gear' }]);
   assert.deepEqual(looks.map((look) => look.id), ['plain', 'grape']);
-  assert.deepEqual(looks[1].gear[1], { id: 'crown', label: 'CROWN', picture: 'wardrobe/grape.crown.png' });
+  assert.deepEqual(looks[1].gear[1], { id: 'crown', label: 'CROWN', picture: 'wardrobe/grape.crown.png', place: 'accessory', layer: null });
 });
 
 test('a wardrobe that is not what the engine writes is refused, naming the game', () => {
@@ -43,13 +44,59 @@ test('a wardrobe that is not what the engine writes is refused, naming the game'
 });
 
 test('a saved pair is worn whole or not at all, as in the engine', () => {
-  const looks = parse(manifest());
+  const wardrobe = parse(manifest());
   const fallback = { base: 'plain', accessory: null, isOffered: false };
-  assert.deepEqual(wornLook(looks, { base: 'grape', accessory: 'crown' }), { base: 'grape', accessory: 'crown', isOffered: true });
-  assert.deepEqual(wornLook(looks, { base: 'grape', accessory: null }), { base: 'grape', accessory: null, isOffered: true });
-  assert.deepEqual(wornLook(looks, { base: 'plain', accessory: 'crown' }), fallback);
-  assert.deepEqual(wornLook(looks, { base: 'gone', accessory: 'hat' }), fallback);
-  assert.deepEqual(wornLook(looks, undefined), fallback);
+  assert.deepEqual(wornLook(wardrobe, { base: 'grape', accessory: 'crown' }), { base: 'grape', accessory: 'crown', isOffered: true });
+  assert.deepEqual(wornLook(wardrobe, { base: 'grape', accessory: null }), { base: 'grape', accessory: null, isOffered: true });
+  assert.deepEqual(wornLook(wardrobe, { base: 'plain', accessory: 'crown' }), fallback);
+  assert.deepEqual(wornLook(wardrobe, { base: 'gone', accessory: 'hat' }), fallback);
+  assert.deepEqual(wornLook(wardrobe, undefined), fallback);
+});
+
+const slotted = () => {
+  const gear = (id, slot) => ({ ...item(id, `plain.${id}`), slot, layer: `wardrobe/plain.${id}.layer.png` });
+  return {
+    version: 1,
+    slots: [{ id: 'neck', label: 'Lid' }, { id: 'head', label: 'Topping' }],
+    clashes: [['gold', 'cream']],
+    looks: [{ ...item('plain'), body: 'wardrobe/plain.only.body.png', gear: [gear('gold', 'neck'), gear('crown', 'head'), gear('cream', 'head')] }],
+  };
+};
+
+test('gear in slots is worn together, laid over the look from the body out', () => {
+  const wardrobe = parse(slotted());
+  const both = { base: 'plain', accessory: null, neck: 'gold', head: 'crown' };
+  assert.deepEqual(wornLook(wardrobe, both), { ...both, isOffered: true });
+  assert.deepEqual(pictureOf(wardrobe, both), {
+    pictures: ['wardrobe/plain.only.body.png', 'wardrobe/plain.gold.layer.png', 'wardrobe/plain.crown.layer.png'],
+    label: 'PLAIN with GOLD and CROWN',
+  });
+  assert.deepEqual(pictureOf(wardrobe, { base: 'plain', accessory: null }), { pictures: ['wardrobe/plain.png'], label: 'PLAIN' });
+});
+
+test('a piece saved before there were slots goes to its slot, and what clashes is not worn', () => {
+  const wardrobe = parse(slotted());
+  const fallback = { base: 'plain', accessory: null, isOffered: false };
+  assert.deepEqual(wornLook(wardrobe, { base: 'plain', accessory: 'crown' }), { base: 'plain', accessory: null, head: 'crown', isOffered: true });
+  assert.deepEqual(wornLook(wardrobe, { base: 'plain', accessory: null, neck: 'gold', head: 'cream' }), fallback);
+  assert.deepEqual(wornLook(wardrobe, { base: 'plain', accessory: null, neck: 'crown' }), fallback);
+  assert.deepEqual(wornLook(wardrobe, { base: 'plain', accessory: null, body: 'apron' }), fallback);
+});
+
+test('gear with no place or no layer, and an unknown slot, are refused', () => {
+  const broken = [
+    (document) => { document.slots[0].id = 'feet'; },
+    (document) => { document.slots[1].id = 'neck'; },
+    (document) => { delete document.looks[0].gear[0].layer; },
+    (document) => { delete document.looks[0].gear[0].slot; },
+    (document) => { document.looks[0].body = '../secret.png'; },
+    (document) => { document.clashes = [['gold']]; },
+  ];
+  for (const breakIt of broken) {
+    const document = slotted();
+    breakIt(document);
+    assert.throws(() => parse(document), /some-game/, breakIt.toString());
+  }
 });
 
 test('only games whose bundle has a wardrobe are listed, and a missing picture fails the build', () => {

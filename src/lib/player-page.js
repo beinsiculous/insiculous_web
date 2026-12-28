@@ -3,7 +3,7 @@
 import { renamePlayer, savePlayer } from "./save-player.js";
 import { parsePlayerCode, playerOf, suggestPlayerCode } from "./shared/player-code.js";
 import { activeWeights, loadSettings, slugifyId, takenPlayerCodes } from "./shared/user-settings.js";
-import { wornLook } from "./wardrobe.js";
+import { goTogether, pictureOf, wornLook } from "./wardrobe.js";
 
 const checkedValue = (form, name) => form.querySelector(`input[name="${name}"]:checked`)?.value;
 
@@ -30,41 +30,58 @@ function onSubmit(form, status, save) {
 }
 
 /** One game's form. It saves to `page.profileId` once `page.playerSave` settles, which can rename it. */
-function startGame(form, looks, page, saved) {
-  const { slug } = form.dataset;
+function startGame(form, wardrobe, page, saved) {
+  const { slug, places, looks } = wardrobe;
   const status = form.querySelector("[data-status]");
   const preview = form.querySelector("[data-preview]");
   const gearGroups = [...form.querySelectorAll("[data-gear-of]")];
-  const gearName = (base) => `${slug}-gear-${base}`;
+  const gearName = (base, place) => `${slug}-${place}-${base}`;
   const chosen = () => {
     const base = checkedValue(form, `${slug}-look`);
-    return { base, accessory: checkedValue(form, gearName(base)) || null };
+    const look = { base, accessory: null };
+    for (const { id: place } of places) {
+      const piece = checkedValue(form, gearName(base, place));
+      if (piece) look[place] = piece;
+    }
+    return look;
   };
 
   const draw = () => {
-    const { base, accessory } = chosen();
-    for (const group of gearGroups) group.hidden = group.dataset.gearOf !== base;
-    const look = looks.find((candidate) => candidate.id === base);
-    const gear = look.gear.find((item) => item.id === accessory);
-    preview.src = (gear ?? look).picture;
-    preview.alt = gear ? `${look.label} with ${gear.label}` : look.label;
+    const look = chosen();
+    for (const group of gearGroups) group.hidden = group.dataset.gearOf !== look.base;
+    const { pictures, label } = pictureOf(wardrobe, look);
+    preview.setAttribute("aria-label", label);
+    preview.replaceChildren(...pictures.map((source) => Object.assign(new Image(192, 192), { src: source, alt: "" })));
   };
 
-  const worn = wornLook(looks, saved);
+  /** Put on whatever is wanted in each place, as far as `base` has it and it goes with `first`, then
+   *  with what is on already. */
+  const wear = (base, wanted, first) => {
+    const { gear } = looks.find((candidate) => candidate.id === base);
+    const worn = [];
+    for (const place of [first, ...places.map(({ id }) => id).filter((id) => id !== first)]) {
+      const piece = gear.find((item) => item.place === place && item.id === wanted[place]);
+      const isWorn = piece !== undefined && worn.every((other) => goTogether(wardrobe, piece.id, other));
+      if (isWorn) worn.push(piece.id);
+      check(form, gearName(base, place), isWorn ? piece.id : "");
+    }
+  };
+
+  const worn = wornLook(wardrobe, saved);
   check(form, `${slug}-look`, worn.base);
-  for (const look of looks) check(form, gearName(look.id), look.id === worn.base ? worn.accessory ?? "" : "");
+  let wanted = worn;
+  for (const look of looks) wear(look.id, look.id === worn.base ? worn : {}, places[0].id);
   draw();
   if (saved === undefined) status.textContent = "Not set up yet.";
   else if (!worn.isOffered) status.textContent = "The game no longer has the look you saved, so you wear this one. Yours is kept until you save another.";
 
-  let gearWanted = worn.accessory ?? "";
   form.addEventListener("change", (event) => {
-    if (event.target.name === `${slug}-look`) {
-      const look = looks.find((candidate) => candidate.id === event.target.value);
-      check(form, gearName(look.id), look.gear.some((item) => item.id === gearWanted) ? gearWanted : "");
-    } else {
-      gearWanted = event.target.value;
-    }
+    const base = checkedValue(form, `${slug}-look`);
+    const { place } = event.target.dataset;
+    if (place !== undefined) wanted = { ...chosen(), [place]: event.target.value };
+    wear(base, wanted, place ?? places[0].id);
+    // What just came off for this piece must not come back with the next look.
+    if (place !== undefined) wanted = chosen();
     draw();
     status.textContent = "Not saved yet.";
   });
@@ -121,7 +138,7 @@ export function startPlayerPage(wardrobes) {
     return "Saved.";
   });
 
-  for (const { slug, looks } of wardrobes) {
-    startGame(document.querySelector(`form[data-slug="${slug}"]`), looks, page, player.looks[slug]);
+  for (const wardrobe of wardrobes) {
+    startGame(document.querySelector(`form[data-slug="${wardrobe.slug}"]`), wardrobe, page, player.looks[wardrobe.slug]);
   }
 }

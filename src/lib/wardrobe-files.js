@@ -8,7 +8,7 @@ import { parseWardrobe } from "./wardrobe.js";
  *  bundle from before wardrobes has none, and its game is left out.
  *  @param {Array<any>} games - from getCollection("games")
  *  @param {string} [publicDirectory]
- *  @returns {Array<{ slug: string, title: string, looks: import("./wardrobe.js").Look[] }>} */
+ *  @returns {Array<{ slug: string, title: string } & import("./wardrobe.js").Wardrobe>} */
 export function readGameWardrobes(games, publicDirectory = PUBLIC_DIRECTORY) {
   return games
     .filter((game) => Boolean(game.data.wasm))
@@ -17,13 +17,18 @@ export function readGameWardrobes(games, publicDirectory = PUBLIC_DIRECTORY) {
       const bundlePath = path.posix.dirname(game.data.wasm);
       const file = path.join(publicDirectory, bundlePath, "wardrobe.json");
       if (!existsSync(file)) return [];
-      const onSite = (item) => {
-        const picture = `${bundlePath}/${item.picture}`;
+      const onSite = (relative) => {
+        const picture = `${bundlePath}/${relative}`;
         if (!existsSync(path.join(publicDirectory, picture))) throw new Error(`The wardrobe of ${game.id} names a picture that is missing: ${picture}`);
-        return { ...item, picture };
+        return picture;
       };
-      const looks = parseWardrobe(readFileSync(file, "utf8"), game.id)
-        .map((look) => ({ ...onSite(look), gear: look.gear.map(onSite) }));
-      return [{ slug: game.id, title: game.data.title, looks }];
+      const wardrobe = parseWardrobe(readFileSync(file, "utf8"), game.id);
+      const looks = wardrobe.looks.map((look) => ({
+        ...look,
+        picture: onSite(look.picture),
+        body: onSite(look.body),
+        gear: look.gear.map((item) => ({ ...item, picture: onSite(item.picture), layer: item.layer && onSite(item.layer) })),
+      }));
+      return [{ slug: game.id, title: game.data.title, ...wardrobe, looks }];
     });
 }

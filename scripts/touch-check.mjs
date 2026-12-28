@@ -132,6 +132,95 @@ async function playByTouch(browser, origin, route, { orientation, viewport }) {
       return after;
     };
 
+    // A game with rows to step through: Gear changes on the canvas and on the page, and Menu discards it.
+    const useRows = async (dialog, beforePlayers) => {
+      const gear = dialog.getByRole('button', { name: /^Gear / });
+      await gear.waitFor({ state: 'attached', timeout: 5_000 });
+      const originalGear = await gear.textContent();
+      const row = await gear.evaluate(button =>
+        Array.from(button.closest('[role="dialog"]').querySelectorAll('button')).indexOf(button)
+      );
+      // The label changes on the game's next frame, however long a busy machine takes over it.
+      const gearChangesFrom = async (label, step) => {
+        const deadline = Date.now() + 5_000;
+        while (await gear.textContent() === label && Date.now() < deadline) await settle(50);
+        assert.notEqual(await gear.textContent(), label, step);
+      };
+      await tap(gearOnPause(controls.picture, row));
+      await gearChangesFrom(originalGear, 'a tap changes Gear');
+      await look('equipped');
+      assert.deepEqual(await place(), beforePlayers, 'the canvas stays in place while choosing gear');
+      await tap(controls.menu);
+      await dialog.waitFor({ state: 'detached', timeout: 5_000 });
+      await expectSelected('players', 'Menu returns to Players on the pause menu');
+      await tap(pauseRow(box, design, slug, 'players'));
+      assert.equal(await gear.textContent(), originalGear, 'Menu discarded the previous Gear change');
+      await look('discarded');
+      if (orientation === 'landscape') {
+        // A collapsing address bar changes the height as the player reads below Gear.
+        const heldGear = await gear.textContent();
+        await gear.tap();
+        // The page brings Gear into view once its label changes, so the reader scrolls away after that.
+        await gearChangesFrom(heldGear, 'the page button changes Gear');
+        await settle();
+        await gear.evaluate(button => window.scrollBy({
+          top: button.getBoundingClientRect().bottom + 120, behavior: 'instant',
+        }));
+        await settle();
+        const reading = await gear.boundingBox();
+        assert.ok(reading.y + reading.height < 0, 'the reader has scrolled below Gear');
+        await page.setViewportSize({ ...viewport, height: viewport.height + 50 });
+        await settle();
+        const after = await gear.boundingBox();
+        assert.ok(await gear.evaluate(button => button === document.activeElement));
+        assert.ok(after.y + after.height < 0, 'changing only height keeps the reading position');
+        await page.setViewportSize(viewport);
+        await settle();
+        await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), beforePlayers.scroll);
+        await settle();
+      }
+      await tap(controls.menu);
+      await dialog.waitFor({ state: 'detached', timeout: 5_000 });
+    };
+    // A game with pictures to tap. They have the whole canvas, the on-screen controls' room included.
+    const usePictures = async (dialog, beforePlayers) => {
+      const heading = dialog.getByRole('heading');
+      const onCanvas = (across, down) => ({ x: box.x + across, y: box.y + down });
+      const next = onCanvas(box.width * 0.75, box.height - 40);
+      const headingChangesFrom = async (text, step) => {
+        const deadline = Date.now() + 5_000;
+        while (await heading.textContent() === text && Date.now() < deadline) await settle(50);
+        assert.notEqual(await heading.textContent(), text, step);
+      };
+      const letters = dialog.getByRole('textbox');
+      const drawn = await letters.boundingBox();
+      assert.ok(drawn.x >= box.x && drawn.x + drawn.width <= box.x + box.width + 1, 'the box for letters lies on the canvas');
+      assert.ok(drawn.y >= box.y && drawn.y + drawn.height <= box.y + box.height + 1 && drawn.height >= 44, 'the box for letters is a finger tall');
+      await tap({ x: drawn.x + drawn.width / 2, y: drawn.y + drawn.height / 2 });
+      assert.ok(await letters.evaluate((element) => document.activeElement === element), "a finger lands on the real box, which opens a phone's keyboard");
+      await letters.fill('ZIP');
+      await look('letters');
+      const seen = new Set();
+      for (let step = 0; step < 8; step += 1) {
+        const text = await heading.textContent();
+        const last = dialog.getByRole('button', { name: 'Done', exact: true });
+        if (await last.count() > 0) break;
+        seen.add(text);
+        await tap(next);
+        await headingChangesFrom(text, `the big button leaves "${text}"`);
+        await look(`step-${step + 1}`);
+      }
+      assert.ok(seen.size >= 3, `the big button walks through the screens: ${[...seen].join(', ')}`);
+      const gear = dialog.locator('button[aria-pressed="false"]').first();
+      const name = await gear.textContent();
+      await gear.evaluate((button) => button.click());
+      await settle();
+      assert.equal(await dialog.getByRole('button', { name, exact: true }).getAttribute('aria-pressed'), 'true', `${name} goes on`);
+      await look('equipped');
+      assert.deepEqual(await place(), beforePlayers, 'the canvas stays in place while choosing');
+      await tap(next);
+    };
+
     // The page: the canvas is the phone's width, leaves page to scroll by, and moves nothing.
     assert.ok(Math.abs(box.width - viewport.width) < 1, `the canvas is ${box.width}px wide on a ${viewport.width}px phone`);
     assert.ok(box.height <= viewport.height - 60, 'some page stays in view to scroll by');
@@ -214,55 +303,10 @@ async function playByTouch(browser, origin, route, { orientation, viewport }) {
     const beforePlayers = await place();
     await tap(pauseRow(box, design, slug, 'players'));
     const dialog = page.getByRole('dialog');
-    const gear = dialog.getByRole('button', { name: /^Gear / });
-    await gear.waitFor({ state: 'attached', timeout: 5_000 });
-    const originalGear = await gear.textContent();
-    await expectAnotherScreen(pausedAgain, 'players', 'a tap opens Players');
-    const row = await gear.evaluate(button =>
-      Array.from(button.closest('[role="dialog"]').querySelectorAll('button')).indexOf(button)
-    );
-    // The label changes on the game's next frame, however long a busy machine takes over it.
-    const gearChangesFrom = async (label, step) => {
-      const deadline = Date.now() + 5_000;
-      while (await gear.textContent() === label && Date.now() < deadline) await settle(50);
-      assert.notEqual(await gear.textContent(), label, step);
-    };
-    await tap(gearOnPause(controls.picture, row));
-    await gearChangesFrom(originalGear, 'a tap changes Gear');
-    await look('equipped');
-    assert.deepEqual(await place(), beforePlayers, 'the canvas stays in place while choosing gear');
-    await tap(controls.menu);
-    await dialog.waitFor({ state: 'detached', timeout: 5_000 });
-    await expectSelected('players', 'Menu returns to Players on the pause menu');
-    await tap(pauseRow(box, design, slug, 'players'));
-    assert.equal(await gear.textContent(), originalGear, 'Menu discarded the previous Gear change');
-    await look('discarded');
-    if (orientation === 'landscape') {
-      // A collapsing address bar changes the height as the player reads below Gear.
-      const heldGear = await gear.textContent();
-      await gear.tap();
-      // The page brings Gear into view once its label changes, so the reader scrolls away after that.
-      await gearChangesFrom(heldGear, 'the page button changes Gear');
-      await settle();
-      await gear.evaluate(button => window.scrollBy({
-        top: button.getBoundingClientRect().bottom + 120, behavior: 'instant',
-      }));
-      await settle();
-      const reading = await gear.boundingBox();
-      assert.ok(reading.y + reading.height < 0, 'the reader has scrolled below Gear');
-      await page.setViewportSize({ ...viewport, height: viewport.height + 50 });
-      await settle();
-      const after = await gear.boundingBox();
-      assert.ok(await gear.evaluate(button => button === document.activeElement));
-      assert.ok(after.y + after.height < 0, 'changing only height keeps the reading position');
-      await page.setViewportSize(viewport);
-      await settle();
-      await page.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), beforePlayers.scroll);
-      await settle();
-    }
-    await tap(controls.menu);
-    await dialog.waitFor({ state: 'detached', timeout: 5_000 });
-    await expectSelected('players', 'Menu still leaves the match paused after reopening');
+    await dialog.waitFor({ state: 'attached', timeout: 5_000 });
+    if (await dialog.locator('.arcade-player-controls').count() > 0) await usePictures(dialog, beforePlayers);
+    else await useRows(dialog, beforePlayers);
+    await expectSelected('players', 'the match is still paused after reopening');
     await tap(pauseRow(box, design, slug, 'settings'));
     const settings = await expectAnotherScreen(pausedAgain, 'settings', 'a tap opens Settings');
     await tap(controls.menu);

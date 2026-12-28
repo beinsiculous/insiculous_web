@@ -34,12 +34,17 @@ export function isPlayerColor(id) {
   return PLAYER_COLORS.some((color) => color.id === id);
 }
 
-/** { base, accessory } with a null accessory for bare, or null when it is not a look. */
+/** Where on a character gear is worn, from the piece next to them outward. */
+export const GEAR_SLOTS = ["body", "neck", "head"];
+
+/** `{ base, accessory }` with a null accessory for bare, and `body`, `neck` and `head` where one is
+ *  worn, or null when it is not a look. The engine's `Outfit` is the same record. */
 export function parseLook(look) {
-  const base = look?.base;
-  const accessory = look?.accessory ?? null;
   const isId = (id) => typeof id === "string" && LOOK_ID.test(id);
-  return isId(base) && (accessory === null || isId(accessory)) ? { base, accessory } : null;
+  const parsed = { base: look?.base, accessory: look?.accessory ?? null };
+  for (const slot of GEAR_SLOTS) if ((look?.[slot] ?? null) !== null) parsed[slot] = look[slot];
+  const { base, accessory, ...pieces } = parsed;
+  return isId(base) && (accessory === null || isId(accessory)) && Object.values(pieces).every(isId) ? parsed : null;
 }
 
 /** A code to start from: the name's initials, else its first letter and a number. `taken` are codes. */

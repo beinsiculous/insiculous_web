@@ -21,32 +21,61 @@ async function press(page, key) {
   await advance(page);
 }
 
-/** A game that wears the site's profiles has their name and code to edit, and no list of its own. */
-async function checkCodeInput(page, dialog) {
-  assert.equal(await dialog.getByRole('button', { name: /^New player/ }).count(), 0);
-  await dialog.getByRole('button', { name: /^Code / }).click();
-  const field = dialog.getByRole('textbox');
-  await checkFocus(page, field);
-  await field.fill('zap');
+const button = (dialog, name) => dialog.getByRole('button', { name, exact: true });
+
+/** The first of the pictures not chosen yet, by name: which one that is changes once it is. */
+async function choosePicture(page, dialog) {
+  const names = await dialog.locator('button[aria-pressed="false"]').allTextContents();
+  const tabs = new Set(['Player', 'Letters', 'Color', 'Look', 'Lid', 'Topping', 'Gear']);
+  const choice = button(dialog, names.find((name) => !tabs.has(name)));
+  await choice.click();
   await advance(page);
-  await press(page, 'Enter');
-  await dialog.getByRole('button', { name: /^Code\s+ZAP$/ }).waitFor({ state: 'attached' });
+  assert.equal(await choice.getAttribute('aria-pressed'), 'true', 'a chosen picture says so');
+  return choice;
 }
 
-/** The first match opens the creator, and Play saves what it holds onto the site's profile. */
+/** The creator opens on the letters, in a box laid over the one it draws, and holds the focus. */
+async function checkLetters(page, dialog) {
+  const letters = dialog.getByRole('textbox');
+  await letters.waitFor({ state: 'attached' });
+  const isTyping = () => letters.evaluate((element) => document.activeElement === element);
+  assert.ok(await isTyping(), 'the letters are ready to be typed');
+  const [box, picture] = [await letters.boundingBox(), await page.locator('#game-canvas').boundingBox()];
+  assert.ok(box.x >= picture.x - 1 && box.x + box.width <= picture.x + picture.width + 1
+    && box.y >= picture.y - 1 && box.y + box.height <= picture.y + picture.height + 1, `the box lies on the canvas: ${JSON.stringify({ box, picture })}`);
+  await press(page, 'Shift+Tab');
+  assert.ok(!await isTyping(), 'the keyboard can leave the box');
+  await press(page, 'Tab');
+  assert.ok(await isTyping(), 'the focus goes round inside the dialog');
+  assert.equal(await dialog.getByRole('button').evaluateAll((controls) => controls.every((control) => control.hidden || control.textContent.trim())), true);
+}
+
+/** The first match asks for a player. Enter goes on from the letters, a picture is chosen, and the
+ *  big button saves what the screens hold onto the site's profile. */
 async function verifyCreatorSaves(page, dialog, slug) {
-  const play = dialog.getByRole('button', { name: 'Play', exact: true });
   await page.locator('#game-canvas').focus();
   await chooseOnTitle(page, /^(single|one|1)\b/i);
   const deadline = Date.now() + 10_000;
-  while (await play.count() === 0 && Date.now() < deadline) await press(page, 'Enter');
+  while (await dialog.count() === 0 && Date.now() < deadline) await press(page, 'Enter');
+  await checkLetters(page, dialog);
+  const letters = dialog.getByRole('textbox');
+  await letters.fill('zap');
+  await advance(page);
+  await press(page, 'Enter');
+  await letters.waitFor({ state: 'hidden' });
+  await choosePicture(page, dialog);
+  const play = button(dialog, 'Play');
+  for (let step = 0; step < 8 && await play.count() === 0; step += 1) {
+    await button(dialog, 'Next').click();
+    await advance(page);
+  }
   await play.click();
   await dialog.waitFor({ state: 'detached' });
   const saved = await page.evaluate(() => {
     const settings = JSON.parse(localStorage.getItem('fortknight.user-settings'));
     return settings.weightsProfiles[settings.activeWeightsId]?.player;
   });
-  assert.match(saved?.code ?? '', /^.{1,3}$/u, 'the creator saves a code');
+  assert.equal(saved?.code, 'ZAP', 'the creator saves the letters');
   assert.ok(saved.color && saved.looks?.[slug]?.base, `the creator saves a color and a look: ${JSON.stringify(saved)}`);
 }
 
@@ -159,6 +188,25 @@ async function turnWithFocus(page, gear, initial) {
   }
 }
 
+/** A phone shows the picture screens on the canvas alone. The big button works however it is held. */
+async function turnPictures(page, dialog, landscape) {
+  const canvas = page.locator('#game-canvas');
+  const heading = dialog.getByRole('heading');
+  for (const size of [{ width: landscape.height, height: landscape.width }, landscape]) {
+    await page.setViewportSize(size);
+    await advance(page);
+    await waitForLayout(page);
+    await canvas.scrollIntoViewIfNeeded();
+    const box = await canvas.boundingBox();
+    assert.ok(box.x >= 0 && box.x + box.width <= size.width + 1, `the canvas fits ${size.width} px across`);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    const before = await heading.textContent();
+    await page.touchscreen.tap(box.x + box.width * 0.75, box.y + box.height - 40);
+    await advance(page);
+    assert.notEqual(await heading.textContent(), before, 'the big button is where it was drawn');
+  }
+}
+
 /** A named player adds Rename and Delete, moving Gear onto another row on a phone. */
 export async function verifyPlayerRotation(page, landscape) {
   await page.waitForFunction(() => document.getElementById('arcade-menu-choice')?.textContent.trim());
@@ -172,10 +220,33 @@ export async function verifyPlayerRotation(page, landscape) {
     await press(page, 'Enter');
     await dialog.getByRole('button', { name: 'P1 Mallow (1)' }).waitFor();
   }
+  if (wearsProfile) {
+    await turnPictures(page, dialog, landscape);
+    return;
+  }
   const gear = dialog.getByRole('button', { name: /^Gear / });
   await gear.tap();
   await advance(page);
   await turnWithFocus(page, gear, landscape);
+}
+
+/** The dialog of a game that keeps its own players: a list of rows to step through. */
+async function checkRows(page, dialog, portrait) {
+  const seat = dialog.getByRole('button', { name: 'Seat P1' });
+  await checkFocus(page, seat);
+  await press(page, 'Shift+Tab');
+  await checkFocus(page, dialog.getByRole('button').last());
+  await press(page, 'Tab');
+  await checkFocus(page, seat);
+  const notice = dialog.locator('#player-menu-notice');
+  assert.equal(await notice.evaluate(element => {
+    const style = getComputedStyle(element);
+    return style.display !== 'grid' && parseFloat(style.marginBlockStart) > 0;
+  }), true, 'Messages need space away from the controls');
+  await checkPlayerInput(page, dialog, seat);
+  const gear = dialog.getByRole('button', { name: /^Gear / });
+  await pressPartlyVisibleGear(page, gear);
+  await turnWithFocus(page, gear, portrait);
 }
 
 /** One fresh context per game. Leave the shared scores and player slot separate. */
@@ -232,23 +303,18 @@ export async function verifyPlayers(page, slug) {
     return award;
   }, achievementKey);
   const wearsProfile = await openPlayers(page);
-  const seat = dialog.getByRole('button', { name: 'Seat P1' });
-  await checkFocus(page, seat);
-  await press(page, 'Shift+Tab');
-  await checkFocus(page, dialog.getByRole('button').last());
-  await press(page, 'Tab');
-  await checkFocus(page, seat);
-  const notice = dialog.locator('#player-menu-notice');
-  assert.equal(await notice.evaluate(element => {
-    const style = getComputedStyle(element);
-    return style.display !== 'grid' && parseFloat(style.marginBlockStart) > 0;
-  }), true, 'Messages need space away from the controls');
-  if (wearsProfile) await checkCodeInput(page, dialog);
-  else await checkPlayerInput(page, dialog, seat);
+  if (wearsProfile) {
+    await checkLetters(page, dialog);
+    await button(dialog, 'Color').click();
+    await advance(page);
+    await turnWithFocus(page, button(dialog, 'Color'), portrait);
+    // Escape goes back a screen, then out. Nothing was changed, so nothing is saved.
+    await press(page, 'Escape');
+    await checkLetters(page, dialog);
+  } else {
+    await checkRows(page, dialog, portrait);
+  }
   assert.equal(await page.locator('dialog[open]').count(), 0);
-  const gear = dialog.getByRole('button', { name: /^Gear / });
-  await pressPartlyVisibleGear(page, gear);
-  await turnWithFocus(page, gear, portrait);
   await press(page, 'Escape');
   await dialog.waitFor({ state: 'detached' });
   await checkFocus(page, canvas);
