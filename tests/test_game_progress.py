@@ -96,7 +96,7 @@ class FixtureContractTests(unittest.TestCase):
 class ServedBundleContractTests(unittest.TestCase):
     def test_served_wasm_digests_match_the_progress_compatibility_contract(self):
         expected = {
-            "tong/v22": "a982d6838f89bef371d11789ca4e0f0da2258d6e65940d72217dccf1c2530e25",
+            "tong/v23": "6cffee5827fed10309754ee14bc1bedcb0a8e377bbe91cd10171320457b3f782",
             "food-pyramid/v16": "ffe5d764f233590e7acf664521bb5277ad3c9a14853fc874079408e37999e04a",
             "toast-busters/v21": "c915c4518d4ac3fb53ef6ceda68f38947de0c4e8d9c16ab4eca582c43eb6d6e7",
             "bratdog/v21": "cd4460447ffedc708718c351f121adbe62a8e480879e07896f4b8a06a0cf9d86",

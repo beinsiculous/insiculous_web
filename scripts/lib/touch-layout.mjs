@@ -16,7 +16,7 @@ const MENU = { width: 72, height: 44 };
 /** Each game's buttons in order, whether its pad only goes sideways, and its menus between the
     title and a match, a level card included: Menu on one leaves for the title. */
 const GAMES = {
-  tong: { buttons: ['action'], aims: true, menusToAMatch: 3 },
+  tong: { buttons: ['action'], aims: true, sticks: true, menusToAMatch: 3 },
   'food-pyramid': { buttons: ['bite', 'open', 'action'], sideways: true, menusToAMatch: 2 },
   'toast-busters': { buttons: ['action'], sideways: true, menusToAMatch: 3 },
   bratdog: { buttons: ['action'], menusToAMatch: 2 },
@@ -57,7 +57,9 @@ function arrangement(box, design, slug) {
   };
   const left = { x: box.x + MARGIN + 20, y: bottom - PAD_SIDE / 2 };
   const down = GAMES[slug].sideways ? null : { x: box.x + MARGIN + PAD_SIDE / 2, y: bottom - 20 };
-  return { action, menu, left, down, picture, menusToAMatch };
+  const moveCenter = { x: box.x + MARGIN + PAD_SIDE / 2, y: bottom - PAD_SIDE / 2 };
+  const sticks = Boolean(GAMES[slug].sticks);
+  return { action, menu, left, down, moveCenter, sticks, picture, menusToAMatch };
 }
 
 /** The controls to touch, in the page's CSS pixels. */

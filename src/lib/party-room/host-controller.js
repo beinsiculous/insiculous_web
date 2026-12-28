@@ -3,7 +3,12 @@
 // forwards insiculous-room-cue CustomEvents back to guests, and manages
 // accessible status announcements, QR rendering, copy-link, lock, kick, and end.
 
-import { defaultSeatIdentity, transportModeLabel } from './controller-layouts.js';
+import {
+  defaultSeatIdentity,
+  legacyMaskFromAxes,
+  resolveControllerLayout,
+  transportModeLabel,
+} from './controller-layouts.js';
 import { createGameBroadcast } from './game-broadcast.js';
 import { createHostRoomSession } from './host-session.js';
 import { ROOM_CUE_EVENT, ROOM_PROTOCOL_VERSION } from './protocol.js';
@@ -50,6 +55,10 @@ export function mountHostPartyRoom(root, options = {}) {
   }
   if (!config) return null;
 
+  const layoutSupportsTwinSticks = Boolean(
+    resolveControllerLayout({ layout: config.layout, actions: config.actions }).supportsTwinSticks
+  );
+
   let session = null;
   let broadcast = null;
   let currentInviteUrl = '';
@@ -58,6 +67,27 @@ export function mountHostPartyRoom(root, options = {}) {
   let openAnnouncementSent = false;
   let gameBootState = options.initialBootState ?? 'booting';
   let bootedBridge = null;
+
+  function bridgeSupportsAnalogAim(bridge) {
+    return typeof bridge?.set_remote_player_axes === 'function';
+  }
+
+  function shareAnalogAimCapability(seat) {
+    if (!layoutSupportsTwinSticks) return;
+    const bridge = resolveBridge();
+    if (!session || typeof session.sendToSeat !== 'function' || !bridge) return;
+    session.sendToSeat(
+      seat,
+      { v: ROOM_PROTOCOL_VERSION, t: 'private', seat, data: { analogAim: bridgeSupportsAnalogAim(bridge) } },
+      { reliable: true }
+    );
+  }
+
+  function shareAnalogAimToAll() {
+    for (const entry of session?.getState()?.seats ?? []) {
+      shareAnalogAimCapability(entry.seat);
+    }
+  }
 
   function resolveBridge() {
     return bootedBridge ?? getWasmBridge();
@@ -225,6 +255,7 @@ export function mountHostPartyRoom(root, options = {}) {
       gameBootState = 'ready';
       if (session && !publishSeats(session.getState()?.seats)) return;
       broadcast?.start();
+      shareAnalogAimToAll();
       if (session && openAnnouncementSent) {
         announceStatus('Game ready — controller input connected.');
       }
@@ -316,6 +347,8 @@ export function mountHostPartyRoom(root, options = {}) {
     broadcast = activeBroadcast;
     if (gameBootState === 'ready') activeBroadcast.start();
 
+    const initialAnalogAim = layoutSupportsTwinSticks
+      && (gameBootState === 'ready' ? bridgeSupportsAnalogAim(currentBridge) : true);
     const activeSession = createSession({
       origin,
       maxSeats: config.maxPlayers,
@@ -324,14 +357,18 @@ export function mountHostPartyRoom(root, options = {}) {
       controller: {
         layout: config.layout,
         title: config.title,
+        analogAim: initialAnalogAim,
         actions: config.actions,
       },
       onRoomState(state) {
         if (broadcast !== activeBroadcast || !publishSeats(state.seats)) return;
         const nextSeatIds = new Set(state.seats.map((entry) => entry.peerId));
-        if (openAnnouncementSent) {
-          for (const entry of state.seats) {
-            if (!previousSeatIds.has(entry.peerId)) {
+        for (const entry of state.seats) {
+          if (!previousSeatIds.has(entry.peerId)) {
+            if (gameBootState === 'ready') {
+              shareAnalogAimCapability(entry.seat);
+            }
+            if (openAnnouncementSent) {
               const identity = defaultSeatIdentity(entry.seat);
               announceStatus(`${identity.label} joined.`);
             }
@@ -341,11 +378,13 @@ export function mountHostPartyRoom(root, options = {}) {
         syncLockButton(state.locked);
         renderSeats(state);
       },
-      onRemoteInput(seat, actionMask, moveX, moveY) {
+      onRemoteInput(seat, actionMask, moveX, moveY, aimX = 0, aimY = 0) {
         if (broadcast !== activeBroadcast) return;
         const bridge = resolveBridge();
-        if (bridgeSupportsRemoteInput(bridge)) {
-          bridge.set_remote_player_input(seat, actionMask, moveX, moveY);
+        if (bridgeSupportsAnalogAim(bridge)) {
+          bridge.set_remote_player_axes(seat, actionMask, moveX, moveY, aimX, aimY);
+        } else if (bridgeSupportsRemoteInput(bridge)) {
+          bridge.set_remote_player_input(seat, legacyMaskFromAxes(actionMask, aimX, aimY), moveX, moveY);
         }
       },
       onSeatCleared(seat) {
@@ -361,7 +400,9 @@ export function mountHostPartyRoom(root, options = {}) {
         publishSeats(publishedSeats.filter((entry) => entry.seat !== seat), true);
       },
       onTransportChange(seat, mode) {
-        if (broadcast === activeBroadcast && mode === 'webrtc') sharePictureState(seat);
+        if (broadcast !== activeBroadcast) return;
+        if (mode === 'webrtc') sharePictureState(seat);
+        shareAnalogAimCapability(seat);
       },
       onPeerConnection(peerConnection) {
         if (broadcast !== activeBroadcast) return;
