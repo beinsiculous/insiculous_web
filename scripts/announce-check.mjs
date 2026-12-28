@@ -128,6 +128,8 @@ try {
     for (const [key, value] of Object.entries(records)) localStorage.setItem(key, value);
   }, PROFILE_WITH_MOVED_TABS_SEED);
   const movedPage = await movedContext.newPage();
+  // The fixture has no block from 10 pm to 6 am. Only an active block offers “All blocks”.
+  await movedPage.clock.setFixedTime(new Date(2026, 11, 24, 18, 30));
   for (const route of filteredRoutes.filter((candidate) => MOVED_TABS_ROUTES.has(candidate))) {
     await movedPage.goto(`http://localhost:${port}${route}`, { waitUntil: "networkidle" });
     const { waitFor, sentinels } = MOVED_TABS_ROUTES.get(route);
