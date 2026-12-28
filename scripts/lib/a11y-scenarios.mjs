@@ -240,7 +240,7 @@ export const MOVED_TABS_ROUTES = new Map([
   ["/fortknight/fixknit/", { waitFor: DRAWN_STONE, sentinels: ["Operations", "text:All fort knights"] }],
   ["/fortknight/funknee/", { waitFor: DRAWN_STONE, sentinels: ["Health", "text:All 14 days"] }],
   ["/fortknight/folkknowledge/", { waitFor: DRAWN_STONE, sentinels: ["Friends&Family", "text:Water bottles before leaving"] }],
-  ["/fortknight/freshkeep/", { waitFor: DRAWN_STONE, sentinels: ["Cleaning", "text:6:00 AM - 12:00 PM"] }],
+  ["/fortknight/freshkeep/", { waitFor: DRAWN_STONE, sentinels: ["Cleaning", "text:All blocks"] }],
   ["/fortknight/fretknot/", { waitFor: DRAWN_STONE, sentinels: ["Work", "text:Kitchen"] }],
   ["/fortknight/foekiss/", { waitFor: DRAWN_STONE, sentinels: ["Spirituality&Development", "text:Replaces something worn out"] }],
   ["/fortknight/forkknife/", { waitFor: DRAWN_STONE, sentinels: ["Meals", "text:All seasons of Meals"] }],
