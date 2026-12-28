@@ -11,7 +11,7 @@ winConditions:
   - 'Rotten Egg takes three to eight players. Reach a basket before they run out. The last chicken left wins.'
 status: 'playable'
 wasm: '/games/chicken-coop/v24/game.js'
-editor: '/playground/frogger/v11/game.js'
+editor: '/playground/frogger/v12/game.js'
 controller:
   maxPlayers: 8
   hostPlaysLocally: true
