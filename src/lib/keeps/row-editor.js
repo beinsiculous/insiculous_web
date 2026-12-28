@@ -8,7 +8,8 @@
 // fourteen change together with one button.
 //
 // Nothing is changed here. The editor says what was typed as edits, and the page saves them or does
-// not: the patcher's for a slab (patch-slab.js), and for a keep the same with a row's place in the
+// not. A row with something typed in it shows a round button with a check mark, which submits the
+// page's form as its Save button does: it saves the whole page and not the one row. The edits are the patcher's for a slab (patch-slab.js), and for a keep the same with a row's place in the
 // keep beside them, and one more that puts a row back as it was handed out (knights-keep.js). A
 // refusal is shown beside the cell it is about.
 //
@@ -248,13 +249,33 @@ export function drawTabEditor(model, idPrefix) {
     return { item, details, fields, rowRefusal };
   }
 
-  /** A tick box across a row's fields, with its words. */
-  function rowChoice(fields, words) {
+  /** The foot of a row's fields: its tick boxes, with the check mark that saves the page beside
+   *  them. The mark is shown only while `reader`, set by the row once it has one, gives an edit. */
+  function rowFoot(item, fields) {
+    const foot = element("div", "row-editor-foot");
+    const choices = element("div", "row-editor-choices");
+    const save = element("button", "row-editor-save");
+    save.type = "submit";
+    save.hidden = true;
+    const mark = element("span", null, "✓");
+    mark.setAttribute("aria-hidden", "true");
+    save.append(mark, element("span", "visually-hidden", "Save every change on this page"));
+    foot.append(choices, save);
+    fields.appendChild(foot);
+    const watched = { choices, reader: () => [] };
+    const show = () => { save.hidden = watched.reader().length === 0; };
+    item.addEventListener("input", show);
+    item.addEventListener("change", show);
+    return watched;
+  }
+
+  /** A tick box at the foot of a row's fields, with its words. */
+  function rowChoice(choices, words) {
     const label = element("label", "row-editor-remove");
     const box = element("input");
     box.type = "checkbox";
     label.append(box, ` ${words}`);
-    fields.appendChild(label);
+    choices.appendChild(label);
     return box;
   }
 
@@ -275,12 +296,14 @@ export function drawTabEditor(model, idPrefix) {
     const { item, details, fields, rowRefusal } = rowShell(summaryOf(model, row, ", removed"), `${name} of ${model.tab}, removed`);
     const headers = model.headers.filter((header) => kindOfValue(row.cells[header]) !== null);
     fields.append(...headers.map((header) => field(header, row.cells[header], model.kinds[header], false, true).wrapper));
-    const putBack = rowChoice(fields, `Put ${name.toLowerCase()} back when saving`);
+    const foot = rowFoot(item, fields);
+    const putBack = rowChoice(foot.choices, `Put ${name.toLowerCase()} back when saving`);
     list.appendChild(item);
     items.push(item);
-    readers.push(() => (putBack.checked
+    foot.reader = () => (putBack.checked
       ? [{ edit: { kind: "restore", tab: model.tab, rowNumber: row.rowNumber }, refuse: (reason) => refuseAt(details, putBack, rowRefusal, reason) }]
-      : []));
+      : []);
+    readers.push(foot.reader);
   }
 
   function drawRow(row) {
@@ -296,13 +319,12 @@ export function drawTabEditor(model, idPrefix) {
     fields.append(...cells.map((cell) => cell.wrapper));
     const swapCell = swap === null ? undefined : cells.find((cell) => cell.header === swap.header);
     if (swapCell !== undefined) swapCells.push({ row, value: swapCell.wrapper.querySelector(".row-editor-formula") });
-    const putBack = row.canBePutBack ? rowChoice(fields, `Put ${name.toLowerCase()} back as it was handed out when saving`) : null;
-    let remove = null;
     if (model.canBeRemoved && row.fixed) {
       fields.appendChild(element("p", "row-editor-fixed muted", "This row holds a formula, so it is removed in the spreadsheet and not here."));
-    } else if (model.canBeRemoved) {
-      remove = rowChoice(fields, `Remove ${name.toLowerCase()} when saving`);
     }
+    const foot = rowFoot(item, fields);
+    const putBack = row.canBePutBack ? rowChoice(foot.choices, `Put ${name.toLowerCase()} back as it was handed out when saving`) : null;
+    const remove = model.canBeRemoved && !row.fixed ? rowChoice(foot.choices, `Remove ${name.toLowerCase()} when saving`) : null;
     list.appendChild(item);
     items.push(item);
     // Removing a row and putting it back are one choice of two: ticking either unticks the other.
@@ -312,7 +334,7 @@ export function drawTabEditor(model, idPrefix) {
     }
     // A row that is being removed or put back needs nothing.
     missers.push(() => (remove?.checked || putBack?.checked ? [] : missingOf(details, cells)));
-    readers.push(() => {
+    foot.reader = () => {
       if (remove?.checked) {
         return [{ edit: { kind: "remove", tab: model.tab, rowNumber: row.rowNumber, ...place }, refuse: (reason) => refuseAt(details, remove, rowRefusal, reason) }];
       }
@@ -324,7 +346,8 @@ export function drawTabEditor(model, idPrefix) {
         edit: { kind: "set", tab: model.tab, rowNumber: row.rowNumber, header: cell.header, value: cell.typed(), ...place },
         refuse: (reason) => refuseAt(details, cell.input, cell.refusal, reason),
       }));
-    });
+    };
+    readers.push(foot.reader);
   }
 
   for (const row of model.rows) drawRow(row);
@@ -345,6 +368,7 @@ export function drawTabEditor(model, idPrefix) {
       const discard = element("button", null, `Discard ${name.toLowerCase()}`);
       discard.type = "button";
       fields.appendChild(discard);
+      const foot = rowFoot(item, fields);
       details.open = true;
       list.appendChild(item);
       items.push(item);
@@ -357,6 +381,7 @@ export function drawTabEditor(model, idPrefix) {
           refuse: (reason) => refuseAt(details, firstControl(), rowRefusal, reason),
         }];
       };
+      foot.reader = reader;
       readers.push(reader);
       // A new row with nothing typed in it is no row, and needs nothing.
       const misser = () => (reader().length === 0 ? [] : missingOf(details, cells));

@@ -11,6 +11,7 @@
 import { unlockAchievement } from "../achievements.js";
 import { KEEP_VERSION } from "./make-keep.js";
 import { unusedProfileName } from "../shared/profile-names.js";
+import { profilePictureOf } from "../shared/player-code.js";
 import {
   announceProfiles, activeWeights, createProfile, deleteProfile, emptyProfile, forgetDeviceDefaultProfileId, loadSettings, loadSettingsToChange, newProfileId, profileIds, renameProfile, saveSettings, setActiveWeights, takenProfileIds,
 } from "../shared/user-settings.js";
@@ -243,7 +244,7 @@ export function renameProfileWithKeep(fromId, typedName, change) {
 /** Delete a profile, its keep, its saved keep, its slab and its saved slab. The settings are saved first: if that is refused the keep is untouched,
  *  and once it succeeds the keep is removed, so deleting a profile never leaves its keep behind.
  *
- *  With `carryPlayer`, the last profile's code, color and looks are kept: a player lives on a profile
+ *  With `carryPlayer`, the last profile's code, color, looks and picture are kept: a player lives on a profile
  *  and nowhere else, so they go onto a new one under a name of its own, which becomes the active
  *  profile. Returns that profile's id, or null when nothing was carried: other profiles are left,
  *  each with its own player, or the deleted one had none. Throws, having changed nothing, when no
@@ -253,14 +254,16 @@ export function deleteProfileWithKeep(profileId, { carryPlayer = false } = {}) {
   // Another tab can rename or delete it while this one shows it. Going on would delete nothing
   // of that profile and, for a caller that deletes more beside it, everything else.
   if (!profileIds(settings).includes(profileId)) throw new Error(`There is no profile called ${profileId} any more. Reload this page to see the profiles saved now.`);
-  const player = settings.weightsProfiles[profileId].player;
+  const storedPlayer = settings.weightsProfiles[profileId].player;
+  const player = storedPlayer !== null && typeof storedPlayer === "object" ? storedPlayer : {};
+  const picture = profilePictureOf(settings.weightsProfiles[profileId]) ?? null;
   deleteProfile(settings, profileId);
   let carriedTo = null;
   if (profileIds(settings).length === 0) {
     forgetDeviceDefaultProfileId();
-    if (carryPlayer && player !== null && typeof player === "object" && Object.keys(player).length > 0) {
+    if (carryPlayer && (Object.keys(player).length > 0 || picture !== null)) {
       // Never the deleted name: a game still open on it would save the profile back into being.
-      createProfile(settings, unusedProfileName([...takenProfileIds(settings), profileId]), player);
+      createProfile(settings, unusedProfileName([...takenProfileIds(settings), profileId]), player, picture);
       carriedTo = settings.activeWeightsId;
     }
   }

@@ -5,6 +5,7 @@ import '../styles/global.css';
 import AccessibilityBootScript from '../components/AccessibilityBootScript.astro';
 import AccessibilityControls from '../components/AccessibilityControls.astro';
 import ProfileSwitcher from '../components/ProfileSwitcher.astro';
+import ProfilePictureChoices from '../components/ProfilePictureChoices.astro';
 import { KOFI_URL, KOFI_LABEL, KOFI_TITLE } from '../lib/site-links.js';
 
 interface Props {
@@ -143,6 +144,7 @@ const isActive = (href: string) =>
         </p>
       </div>
     </footer>
+    <ProfilePictureChoices />
   </body>
 </html>
 

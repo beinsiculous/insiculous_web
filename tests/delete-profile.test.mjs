@@ -129,6 +129,30 @@ test('with game progress saved, the last profile\'s player goes onto a new profi
   assert.deepEqual(present(SHARED_KEYS), SHARED_KEYS);
 });
 
+test('with game progress saved, the last profile\'s picture goes onto the new profile with its player', async () => {
+  aDevice('rowan');
+  aBrowser();
+  const stored = JSON.parse(device.get('fortknight.user-settings'));
+  stored.weightsProfiles.rowan.picture = 'tong';
+  device.set('fortknight.user-settings', JSON.stringify(stored));
+  const outcome = await deleteProfileFromThisDevice('rowan', { keepGameProgress: true });
+  const carried = loadSettings().weightsProfiles[outcome.carriedTo];
+  assert.equal(carried.picture, 'tong');
+  assert.deepEqual(carried.player, PLAYER);
+});
+
+test('a last profile with a picture and no player carries the picture', async () => {
+  aDevice('rowan');
+  aBrowser();
+  const stored = JSON.parse(device.get('fortknight.user-settings'));
+  delete stored.weightsProfiles.rowan.player;
+  stored.weightsProfiles.rowan.picture = 'tong';
+  device.set('fortknight.user-settings', JSON.stringify(stored));
+  const outcome = await deleteProfileFromThisDevice('rowan', { keepGameProgress: true });
+  assert.notEqual(outcome.carriedTo, null);
+  assert.equal(loadSettings().weightsProfiles[outcome.carriedTo].picture, 'tong');
+});
+
 test('a last profile with no player carries nothing', async () => {
   aDevice('rowan');
   aBrowser();

@@ -47,6 +47,14 @@ export function parseLook(look) {
   return isId(base) && (accessory === null || isId(accessory)) && Object.values(pieces).every(isId) ? parsed : null;
 }
 
+const GAME_SLUG = /^[a-z0-9-]{1,64}$/;
+
+/** The game whose look a stored profile shows as its picture, or null. It is the profile's own and
+ *  not its player's: no game reads it, so it stays out of playerOf and the copy the games read. */
+export function profilePictureOf(profile) {
+  return typeof profile?.picture === "string" && GAME_SLUG.test(profile.picture) ? profile.picture : null;
+}
+
 /** A code to start from: the name's initials, else its first letter and a number. `taken` are codes. */
 export function suggestPlayerCode(name, taken = []) {
   const words = String(name).split(/[\s-]+/).filter(Boolean);

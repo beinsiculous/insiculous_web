@@ -316,6 +316,9 @@ const openMainMenu = () => {
 
 // Game progress comes back with a profile's file, the one way it is imported.
 const openProfileImport = async () => {
+  // The file input waits behind Edit profile. This function runs in the page, so it cannot share a helper.
+  document.getElementById("editProfileButton")?.click();
+  if (document.getElementById("profileOptions")?.hidden !== false) return "Edit profile did not show the profile's options";
   const input = document.getElementById("importProfileInput");
   if (!(input instanceof HTMLInputElement) || input.disabled) return "profile import is unavailable";
   const backup = {
@@ -362,6 +365,13 @@ const openOptionsRows = () => {
     document.body.prepend(top);
     top.focus();
     top.remove();
+  }
+  // Something typed in an open row, so the check mark that saves the page is shown and audited.
+  const typed = document.querySelector("#optionsBody details.row-editor-row[open] input[type=text]");
+  if (typed instanceof HTMLInputElement) {
+    typed.value = `${typed.value}x`;
+    typed.dispatchEvent(new Event("input", { bubbles: true }));
+    if (document.querySelector("#optionsBody .row-editor-save:not([hidden])") === null) return "typing in a row did not show its check mark";
   }
   return true;
 };
@@ -547,15 +557,41 @@ export const OPENED_ELEMENT_ROUTES = [
     label: "dialog",
     waitFor: "dialog.name-dialog[open]",
     open: () => {
-      // The Duplicate control is hidden until a profile is saved; the seed above saves one.
+      // The Duplicate control waits behind Edit profile, and is hidden until a profile is saved; the seed above saves one.
+      document.getElementById("editProfileButton")?.click();
       const button = document.getElementById("duplicateProfileButton");
-      if (!button || button.hidden) {
+      if (!button || button.hidden || button.closest("[hidden]")) {
         return "could not open the profile-name dialog — the a11y pass over it did not run";
       }
       button.click();
       return true;
     },
   },
+  // A game's look form waits behind the Edit button of its row in Achievements, and the profile's
+  // picture is drawn beside its name only once one is saved.
+  ...[["a game’s look being edited", undefined], ["a game’s look being edited, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+    route: "/profile/",
+    seed: {
+      "fortknight.user-settings": JSON.stringify({
+        ...SEEDED_PROFILE,
+        weightsProfiles: { "lucky-garden-poet": { ...SEEDED_PROFILE.weightsProfiles["lucky-garden-poet"], picture: "tong", player: { code: "LG", color: "sky", looks: { tong: { base: "ice", accessory: "mustard" } } } } },
+      }),
+    },
+    label,
+    shots: true,
+    viewport,
+    waitFor: "#lookEditor-tong:not([hidden]) input:checked",
+    open: () => {
+      document.getElementById("editProfileButton")?.click();
+      const button = document.querySelector('[data-game-look="tong"] button');
+      if (!button) return "Tong has no Edit button in its row of Achievements";
+      button.click();
+      // Another look chosen and not saved, so the form's check mark is shown and audited.
+      document.querySelector('#lookEditor-tong input[name="tong-look"]:not(:checked)')?.click();
+      if (document.querySelector("#lookEditor-tong .save-mark:not([hidden])") === null) return "choosing a look did not show the form's check mark";
+      return document.getElementById("profilePicture")?.hidden === false || "the profile's picture is not shown";
+    },
+  })),
   // The pop-up that asks before a profile is deleted, where the page is widest and narrowest.
   ...[["delete profile dialog", undefined], ["delete profile dialog, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
     route: "/profile/",
@@ -565,8 +601,9 @@ export const OPENED_ELEMENT_ROUTES = [
     viewport,
     waitFor: "dialog.name-dialog[open] #deleteProfileKeepGameProgress",
     open: () => {
+      document.getElementById("editProfileButton")?.click();
       const button = document.getElementById("deleteProfileButton");
-      if (!button || button.hidden) return "could not open the delete-profile dialog: its a11y pass did not run";
+      if (!button || button.hidden || button.closest("[hidden]")) return "could not open the delete-profile dialog: its a11y pass did not run";
       button.click();
       return true;
     },

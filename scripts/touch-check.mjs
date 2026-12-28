@@ -70,6 +70,47 @@ async function turnWithGear(browser, url) {
   }
 }
 
+// A saved player skips the first letters screen. At 360 px its labels can
+// start below the usual minimum font size, even when wider phones fit them.
+async function firstBratdogMatch(browser, url) {
+  const page = await browser.newPage({
+    viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true, deviceScaleFactor: 3,
+  });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  try {
+    await page.addInitScript(observeWebGpuSubmissions);
+    await page.goto(url);
+    await waitForWebGpuFrames(page, 2, BOOT_TIMEOUT_MILLISECONDS);
+    const canvas = page.locator('#game-canvas');
+    await canvas.evaluate((element) => element.scrollIntoView({ block: 'end' }));
+    await page.waitForTimeout(STARTUP_CARDS_MILLISECONDS);
+    const { controls: { action } } = await canvasControls(canvas, 'bratdog');
+    const start = () => page.touchscreen.tap(action.x, action.y);
+    await start();
+    await page.locator('#arcade-menu-choice', { hasText: 'Normal' }).waitFor({ state: 'attached', timeout: 5000 });
+    await start();
+    const creator = page.getByRole('dialog');
+    await creator.waitFor({ state: 'attached', timeout: 5000 });
+    const frames = await page.evaluate(() => window.renderSubmissions);
+    await waitForWebGpuFrames(page, frames + 3, 5000);
+    if (SCREENSHOTS) await page.screenshot({ path: join(SCREENSHOTS, 'bratdog-first-player.png') });
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+}
+
+async function canvasControls(canvas, slug) {
+  const box = await canvas.boundingBox();
+  assert.ok(box, 'the canvas has a box');
+  const design = await canvas.evaluate((element) => {
+    const [width, height] = getComputedStyle(element).getPropertyValue('--game-aspect').split('/').map(Number);
+    return { width, height };
+  });
+  return { box, design, controls: controlsOn(box, design, slug) };
+}
+
 async function playByTouch(browser, origin, route, { orientation, viewport }) {
   const slug = route.split('/')[2];
   const context = await browser.newContext({ viewport, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
@@ -90,13 +131,7 @@ async function playByTouch(browser, origin, route, { orientation, viewport }) {
     const canvas = page.locator('#game-canvas');
     await canvas.evaluate((element) => element.scrollIntoView({ block: 'end' }));
     const devtools = await context.newCDPSession(page);
-    const box = await canvas.boundingBox();
-    assert.ok(box, 'the canvas has a box');
-    const design = await canvas.evaluate((element) => {
-      const [width, height] = getComputedStyle(element).getPropertyValue('--game-aspect').split('/').map(Number);
-      return { width, height };
-    });
-    const controls = controlsOn(box, design, slug);
+    const { box, design, controls } = await canvasControls(canvas, slug);
 
     let shot = 0;
     const look = async (name) => {
@@ -501,6 +536,9 @@ try {
     await attempt(`${route} fits a tablet at every text size`, () => fitsATablet(browser, origin, route));
     await attempt(`${route} site menu on a phone`, () => menuOpensUnderTheBar(browser, origin, route));
     if (!layoutOnly) {
+      if (route === '/games/bratdog/') {
+        await attempt('Bratdog draws the first player at 360 px', () => firstBratdogMatch(browser, origin + route));
+      }
       await attempt(`${route} keeps Gear in view after rotation`, () => turnWithGear(browser, origin + route));
       for (const phone of PHONES) {
         await attempt(`${route} ${phone.orientation}`, () => playByTouch(browser, origin, route, phone));
