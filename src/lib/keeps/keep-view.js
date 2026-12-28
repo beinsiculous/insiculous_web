@@ -49,18 +49,16 @@ function fillWithValue(node, value) {
   return node;
 }
 
-/** A cell of a table. `tag` is the tag of a row with a saved change, on the row's first cell, and
- *  `was` what the profile's slab says in place of a changed cell. */
-function cell(header, value, { tag = null, was } = {}) {
+/** A cell of a table. `was` is what the profile's slab says in place of a changed cell. */
+function cell(header, value, { was } = {}) {
   const node = element("td");
   node.setAttribute("role", "cell");
   // The stacked layout prints this beside the value, where the column header is out of sight.
   node.dataset.label = header;
-  if (tag === null && was === undefined) return fillWithValue(node, value);
+  if (was === undefined) return fillWithValue(node, value);
   // One child and no more: the stacked layout is a grid of the label and what the cell holds, and
   // a blank cell is hidden there by being empty, so nothing is added to a cell with no mark.
   const marked = element("div", "stone-cell-marked");
-  if (tag !== null) marked.append(tag, " ");
   marked.appendChild(fillWithValue(element("span"), value));
   if (was !== undefined) marked.appendChild(profilesLine(was));
   node.appendChild(marked);
@@ -144,9 +142,21 @@ export function renderTabTable(rows, { labelledBy, headers: listed = [], omit = 
     line.setAttribute("role", "row");
     const profiles = headers.map((header) => profilesCell(row, header, isStarred(header)));
     const tag = savedTag(row, profiles.some((was) => was !== undefined));
-    if (tag !== null) line.classList.add("saved-change");
+    if (tag !== null) {
+      // What the mark means goes in a row of its own above the marked one, across the whole table,
+      // so it reads before the row's cells in either layout.
+      const says = element("tr", "saved-change saved-change-says");
+      says.setAttribute("role", "row");
+      const across = element("td");
+      across.setAttribute("role", "cell");
+      across.colSpan = headers.length;
+      across.appendChild(tag);
+      says.appendChild(across);
+      body.appendChild(says);
+      line.classList.add("saved-change");
+    }
     headers.forEach((header, index) => {
-      line.appendChild(cell(header, shownValue(cellOf(row, header), isStarred(header)), { tag: index === 0 ? tag : null, was: profiles[index] }));
+      line.appendChild(cell(header, shownValue(cellOf(row, header), isStarred(header)), { was: profiles[index] }));
     });
     body.appendChild(line);
   }
