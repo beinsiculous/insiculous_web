@@ -8,6 +8,7 @@ import {
   defaultSeatIdentity,
   describeRoomCloseReason,
   directionBitsAt,
+  turnSlideBits,
   hapticPatternMs,
   keyboardCodeToBit,
   resolveControllerLayout,
@@ -119,7 +120,7 @@ export function mountJoinController(root, options = {}) {
   let preferredTouchStyle = readPreferredTouchStyle(storage);
 
   /** Pointers pressed on the directions, which steer until they lift or everything is let go. */
-  const thumbs = new Set();
+  const thumbs = new Map();
   /** Pointers pressed on ordinary pad buttons, kept for fallback release when capture fails. */
   const padButtonPointers = new Set();
   /** Touch pointer IDs mapped to their platform Touch.identifier for per-finger reconciliation. */
@@ -222,10 +223,14 @@ export function mountJoinController(root, options = {}) {
     }
   }
 
-  function publishCurrentInput() {
+  let reconcilingTouches = false;
+  function publishCurrentInput(interrupted = false) {
+    // Stick release callbacks run inside reconciliation, before all fingers are accounted for.
+    if (reconcilingTouches) return;
     const state = combiner.currentState();
-    syncPressedVisuals(state.actionMask);
-    session?.setInputState(state);
+    const climbing = controllerPad.dataset.layout === 'rotate-thrust-fire' && (state.actionMask & REMOTE_ACTION.AIM_UP);
+    syncPressedVisuals(state.actionMask | (climbing ? REMOTE_ACTION.MOVE_UP : 0));
+    session?.setInputState(interrupted ? { ...state, interrupted: true } : state);
     return state;
   }
 
@@ -282,9 +287,9 @@ export function mountJoinController(root, options = {}) {
     });
 
     const releasePointer = (event) => {
-      padButtonPointers.delete(event.pointerId);
+      if (!padButtonPointers.delete(event.pointerId)) return;
       combiner.releasePointer(event.pointerId);
-      publishCurrentInput();
+      publishCurrentInput(event.type !== 'pointerup' && bit === REMOTE_ACTION.ACTION_1);
     };
     button.addEventListener('pointerup', (event) => {
       // The click comes with the release, however long the button was held.
@@ -327,7 +332,7 @@ export function mountJoinController(root, options = {}) {
 
     button.addEventListener('blur', () => {
       combiner.releaseButtonKey(bit);
-      publishCurrentInput();
+      publishCurrentInput(bit === REMOTE_ACTION.ACTION_1);
     });
   }
 
@@ -348,13 +353,26 @@ export function mountJoinController(root, options = {}) {
       return directionBitsAt(directions, pad, stacked ? { x: down, y: across } : { x: across, y: down }, box);
     };
     const hold = (event) => {
-      const bits = directionsAt(event);
+      const thumb = thumbs.get(event.pointerId);
+      let bits = directionsAt(event);
+      if (pad.turn && thumb) {
+        const box = group.getBoundingClientRect();
+        const first = buttons[0].getBoundingClientRect();
+        const stacked = buttons[1].getBoundingClientRect().top >= first.top + first.height;
+        // When the two keys stack vertically, the upward slide is also how
+        // players change keys. Keep their ordinary slide and explicit Thrust.
+        if (!stacked && box.width > 0) {
+          const across = (event.clientX - box.left) / box.width - 0.5;
+          bits = turnSlideBits(across, thumb.startY - event.clientY, thumb.bits, bits);
+        }
+        thumb.bits = bits;
+      }
       if (bits) combiner.pressPointer(event.pointerId, bits);
       else combiner.releasePointer(event.pointerId);
       publishCurrentInput();
     };
     group.addEventListener('pointerdown', (event) => {
-      thumbs.add(event.pointerId);
+      thumbs.set(event.pointerId, { startY: event.clientY, bits: 0 });
       if (event.target.closest?.('button')) return;
       // Between the buttons, or on the pad's name, where no button takes the press and its release.
       event.preventDefault();
@@ -623,9 +641,9 @@ export function mountJoinController(root, options = {}) {
         }
         publishCurrentInput();
       },
-      onRelease(pointerId) {
+      onRelease(pointerId, interrupted) {
         combiner.releasePointer(pointerId);
-        publishCurrentInput();
+        publishCurrentInput(interrupted && role === 'aim');
       },
     });
     stickBinders.push(binder);
@@ -684,7 +702,9 @@ export function mountJoinController(root, options = {}) {
             extraClass: `pad-dir-${control.action.split('-')[1]}`,
           }));
         }
-        letThumbSlide(directionGroup, directions, { mode: resolved.directionalMode, diagonals: resolved.diagonals });
+        letThumbSlide(directionGroup, directions, {
+          mode: resolved.directionalMode, diagonals: resolved.diagonals, turn: resolved.layout === 'rotate-thrust-fire',
+        });
         controllerPad.append(directionGroup);
       }
     }
@@ -1108,7 +1128,7 @@ export function mountJoinController(root, options = {}) {
     const releasedButton = padButtonPointers.delete(event.pointerId);
     if (releasedThumb || releasedButton) {
       combiner.releasePointer(event.pointerId);
-      publishCurrentInput();
+      publishCurrentInput(event.type === 'pointercancel' && releasedButton);
     }
     if (event.pointerType === 'touch') {
       fingers.delete(event.pointerId);
@@ -1143,20 +1163,34 @@ export function mountJoinController(root, options = {}) {
       }
     }
 
-    for (const finger of toDrop) {
-      fingers.delete(finger);
-      touchIdByPointerId.delete(finger);
-      removePendingTouchPointer(finger);
-      thumbs.delete(finger);
-      thumbs.delete(finger);
-      padButtonPointers.delete(finger);
-      for (const binder of stickBinders) binder.releasePointer(finger);
-      for (const releaseAimPointer of aimAssistReleasePointers) releaseAimPointer(finger);
-      combiner.releasePointer(finger);
+    const lifted = new Set(event.type === 'touchend'
+      ? [...(event.changedTouches ?? [])].map(touch => touch.identifier) : []);
+    const grip = REMOTE_ACTION.ACTION_1 | REMOTE_ACTION.AIM_HOLD;
+    let interrupted = false;
+    let liftedGrip = false;
+    reconcilingTouches = true;
+    try {
+      for (const finger of toDrop) {
+        const intentional = lifted.has(touchIdByPointerId.get(finger));
+        const held = combiner.currentState().actionMask & grip;
+        fingers.delete(finger);
+        touchIdByPointerId.delete(finger);
+        removePendingTouchPointer(finger);
+        thumbs.delete(finger);
+        padButtonPointers.delete(finger);
+        for (const binder of stickBinders) binder.releasePointer(finger);
+        for (const releaseAimPointer of aimAssistReleasePointers) releaseAimPointer(finger);
+        combiner.releasePointer(finger);
+        if (held & ~combiner.currentState().actionMask) {
+          if (intentional) liftedGrip = true;
+          else interrupted = true;
+        }
+      }
+    } finally {
+      reconcilingTouches = false;
     }
-    if (!statesEqual(before, combiner.currentState())) {
-      publishCurrentInput();
-    }
+    // An identified lift owns the throw even if another grip finger was lost.
+    if (!statesEqual(before, combiner.currentState())) publishCurrentInput(interrupted && !liftedGrip);
   };
   const touchListeners = [['pointerdown', noteFinger], ['pointerup', forgetFinger],
     ['pointercancel', forgetFinger], ['touchstart', dropLostTouches],
@@ -1177,6 +1211,7 @@ export function mountJoinController(root, options = {}) {
   windowTarget?.addEventListener?.('pointerup', handleWindowPointerEnd);
   windowTarget?.addEventListener?.('pointercancel', handleWindowPointerEnd);
   windowTarget?.addEventListener?.('blur', releaseAll);
+  windowTarget?.addEventListener?.('orientationchange', releaseAll);
   windowTarget?.addEventListener?.('pagehide', handlePageHide);
   for (const [type, listener] of touchListeners) windowTarget?.addEventListener?.(type, listener, touchListening);
   documentTarget?.addEventListener?.('visibilitychange', handleVisibilityChange);
@@ -1201,6 +1236,7 @@ export function mountJoinController(root, options = {}) {
       windowTarget?.removeEventListener?.('pointerup', handleWindowPointerEnd);
       windowTarget?.removeEventListener?.('pointercancel', handleWindowPointerEnd);
       windowTarget?.removeEventListener?.('blur', releaseAll);
+      windowTarget?.removeEventListener?.('orientationchange', releaseAll);
       windowTarget?.removeEventListener?.('pagehide', handlePageHide);
       for (const [type, listener] of touchListeners) windowTarget?.removeEventListener?.(type, listener, touchListening);
       documentTarget?.removeEventListener?.('visibilitychange', handleVisibilityChange);

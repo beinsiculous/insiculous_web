@@ -6,6 +6,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import {
   directionBitsAt,
+  turnSlideBits,
   actionNameToBit,
   createInputCombiner,
   defaultSeatIdentity,
@@ -607,6 +608,25 @@ function roomHarness({ pending, brokenRelease = false } = {}) {
   return { host, elements, sessions, boot, occupied, input, messages, get picture() { return picture; } };
 }
 
+test('only an accepted guest can cancel the grip in their seat', async () => {
+  const { host, sessions, boot, messages } = roomHarness();
+  const cancellations = [];
+  boot.cancel_remote_grip = (seat) => cancellations.push(seat);
+  boot.local_players = () => JSON.stringify([{ seat: 0, label: 'HO', color: null }]);
+  host.notifyGameBooted(boot);
+  await host.startRoom();
+  const { events } = sessions[0];
+  events.onInputInterrupted(1);
+  events.onGuestIdentity('peer_1', { seq: 0, code: 'HO', color: null, look: null });
+  assert.match(JSON.stringify(messages), /code-taken/);
+  events.onInputInterrupted(1);
+  assert.deepEqual(cancellations, []);
+  events.onGuestIdentity('peer_1', { seq: 1, code: 'GG', color: null, look: null });
+  events.onInputInterrupted(1);
+  assert.deepEqual(cancellations, [1]);
+  host.destroy();
+});
+
 test('an idle guest keeps their assigned seat through boot, transport changes and input silence', async () => {
   const { host, elements, sessions, boot, occupied, input } = roomHarness();
   await host.startRoom();
@@ -864,7 +884,7 @@ test('floating stick matches shared touch-stick-v1 fixtures and FNV-1a-64 digest
       digest = (digest * 1099511628211n) & ((1n << 64n) - 1n);
     }
   }
-  assert.equal(digest.toString(16).padStart(16, '0'), 'e10de4363f5470b2');
+  assert.equal(digest.toString(16).padStart(16, '0'), '02f9dded1f71b93b');
 
   const fixture = JSON.parse(readFileSync(new URL('gestures.json', fixtureDir), 'utf8'));
   const close = (actual, expected, label) => {
@@ -877,7 +897,7 @@ test('floating stick matches shared touch-stick-v1 fixtures and FNV-1a-64 digest
   for (const testCase of fixture.cases) {
     let origin = null;
     for (const [stepIndex, step] of testCase.steps.entries()) {
-      const sample = evaluateFloatingStick(testCase.bounds, origin, step.touch);
+      const sample = evaluateFloatingStick(testCase.bounds, origin, step.touch, testCase.aim);
       origin = sample.logicalOrigin;
       const label = `${testCase.name} step ${stepIndex}`;
       close(sample.axes[0], step.expect.axes[0], `${label} axes[0]`);
@@ -1037,6 +1057,40 @@ test('join controller enables twin sticks only with analogAim, keeps stick axes 
   assert.ok(afterLostAim.moveX > 0.9, 'remaining move thumb stays active');
   assert.equal(afterLostAim.aimY, 0, 'lost aim thumb releases');
   assert.equal(afterLostAim.actionMask & REMOTE_ACTION.AIM_HOLD, 0);
+
+  modern.windowTarget.dispatch('touchcancel', { touches: [] });
+  gripButton.dispatch('pointerup', { pointerId: 13 });
+  const start = (element, pointerId, clientX, other = []) => {
+    const point = { pointerId, pointerType: 'touch', clientX, clientY: 66, preventDefault() {} };
+    modern.windowTarget.dispatch('pointerdown', point);
+    element.dispatch('pointerdown', point);
+    const touch = { identifier: pointerId, clientX, clientY: 66 };
+    modern.windowTarget.dispatch('touchstart', { touches: [...other, touch], changedTouches: [touch] });
+    return touch;
+  };
+  const grip = start(gripButton, 51, 150);
+  start(moveStick, 52, 66, [grip]);
+  moveStick.dispatch('pointermove', { pointerId: 52, clientX: 120, clientY: 66 });
+  const count = modern.published.length;
+  modern.windowTarget.dispatch('touchcancel', { touches: [] });
+  assert.equal(modern.published.length, count + 1);
+  assert.equal(modern.published.at(-1).interrupted, true);
+  for (const type of ['touchend', 'touchcancel']) {
+    const aimed = start(aimStick, 53, 266);
+    aimStick.dispatch('pointermove', { pointerId: 53, clientX: 266, clientY: 10 });
+    assert.ok(modern.published.at(-1).actionMask & REMOTE_ACTION.AIM_HOLD);
+    modern.windowTarget.dispatch(type, { type, touches: [], changedTouches: [aimed] });
+    assert.equal(Boolean(modern.published.at(-1).interrupted), type === 'touchcancel');
+  }
+  const lostGrip = start(gripButton, 54, 150);
+  const liftedAim = start(aimStick, 55, 266, [lostGrip]);
+  aimStick.dispatch('pointermove', { pointerId: 55, clientX: 266, clientY: 10 });
+  modern.windowTarget.dispatch('touchend', { type: 'touchend', touches: [], changedTouches: [liftedAim] });
+  assert.equal(modern.published.at(-1).actionMask, 0);
+  assert.equal(Boolean(modern.published.at(-1).interrupted), false);
+  gripButton.dispatch('keydown', { code: 'Space', preventDefault() {} });
+  gripButton.dispatch('blur', {});
+  assert.equal(modern.published.at(-1).interrupted, true);
 
   // Toggling to D-pads clears held state and switches DOM.
   toggle.dispatch('click', { detail: 1 });
@@ -1840,4 +1894,13 @@ test('aim-assist tracks overlapping Space and Enter keys and floating sticks ign
   }
   binder.destroy();
   guest.destroy();
+});
+
+test('turn slides use the engine thresholds and leave menu Up alone', () => {
+  const samples = JSON.parse(readFileSync(new URL('./fixtures/touch-stick-v1/turn-slide.json', import.meta.url), 'utf8'));
+  let held = 0;
+  for (const sample of samples) {
+    held = turnSlideBits(sample.across, sample.climb, held, sample.ordinary);
+    assert.equal(held, sample.expected);
+  }
 });

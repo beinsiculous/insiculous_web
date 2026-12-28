@@ -96,12 +96,12 @@ class FixtureContractTests(unittest.TestCase):
 class ServedBundleContractTests(unittest.TestCase):
     def test_served_wasm_digests_match_the_progress_compatibility_contract(self):
         expected = {
-            "tong/v24": "97aaf5440b4c3b87da83e0105856f98a22294678f058daf123249cc2430b8b0a",
+            "tong/v25": "88bd6a2a90a848fb2e0a5199070d7de37bb70e26a1b9593ee7a792ef446afb74",
             "food-pyramid/v16": "ffe5d764f233590e7acf664521bb5277ad3c9a14853fc874079408e37999e04a",
-            "toast-busters/v21": "c915c4518d4ac3fb53ef6ceda68f38947de0c4e8d9c16ab4eca582c43eb6d6e7",
-            "bratdog/v22": "1ca5b6577f5e5c6d736a0a4947edde45f2bfcf158a0ead9abc76af04496bec09",
-            "meatieroids/v19": "902a9fe29f503e9818fc830fefb6ed5daecb57a7d5071faf17e9f52dfd9c460b",
-            "chicken-coop/v22": "15a3c1d0612c61d4b6b797961be2b4cb2dd3554609fc901930a266326c2c3575",
+            "toast-busters/v22": "1cc7c35658e82fa76847f051889b2d41a06d1e4fa1296780ae7c5804c099995b",
+            "bratdog/v23": "78d133395fd741be2028c6c8f68132fa4fa5dceb15d691d210b4d978803a7d17",
+            "meatieroids/v20": "a3c69f863574907650bd605cf3f8347391b7fa16837409c18488e75666613c1e",
+            "chicken-coop/v23": "ba09beff1d654c5c3adb6500ef116a48069a0f1e2d451dac74b7bdc5e01882fe",
         }
         script = (
             f'import {{ gameBundleRoutes }} from {json.dumps(BUNDLE_ROUTES_MODULE)};'

@@ -218,7 +218,12 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
       // A canvas tap focuses its matching button. Keep the picture under
       // the finger until the player chooses a page control or uses a key.
       let touchingCanvas = false;
+      let readingPage = false;
       let mouseButton: HTMLButtonElement | null = null;
+      document.addEventListener('pointerdown', event => {
+        readingPage = !(event.target instanceof Node) || !gameStage?.contains(event.target);
+      }, true);
+      document.addEventListener('wheel', () => { readingPage = true; }, { passive: true });
       gameStage?.addEventListener('pointerdown', event => {
         touchingCanvas = event.target instanceof HTMLCanvasElement && event.pointerType === 'touch';
         mouseButton = event.pointerType === 'mouse' && event.target instanceof HTMLButtonElement ? event.target : null;
@@ -232,6 +237,11 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
         const followPicture = touchingCanvas && dialog && !(control instanceof HTMLInputElement);
         if (followPicture && reason !== 'turn') return;
         const readable = dialog && dialog.clientWidth > 1;
+        if (reason === 'turn' && touchingCanvas && control instanceof HTMLCanvasElement) {
+          if (readingPage) return;
+          control.scrollIntoView({ block: 'end', inline: 'nearest', behavior: 'instant' });
+          return;
+        }
         if (!readable && reason !== 'keyboard' && !readingControls) return;
         readingControls = Boolean(readable);
         const target = readable && !followPicture ? control : gameStage.querySelector('canvas');

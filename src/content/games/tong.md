@@ -13,7 +13,7 @@ winConditions:
   - 'Put the patty on the right grill for P1 or the left grill for P2. A single point ahead wins once you reach seven. If both sides reach seven together, keep playing until someone leads.'
   - 'In the 4-Player Arena the first player or team to seven points wins. Play free-for-all with a grill each, or 2v2 with a grill for each team.'
 status: 'playable'
-wasm: '/games/tong/v24/game.js'
+wasm: '/games/tong/v25/game.js'
 editor: '/playground/pong/v12/game.js'
 playgroundProject: 'tong'
 controller:
