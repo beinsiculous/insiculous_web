@@ -1,0 +1,10 @@
+---
+// The pictures a new profile can be given, for the profile-name dialog (src/lib/profile-name-dialog.js),
+// which any page can open and which is built in script: each game with a wardrobe, drawn as its first
+// look, which is what a profile wears before it chooses another.
+import { getCollection } from "astro:content";
+import { readGameWardrobes } from "../lib/wardrobe-files.js";
+
+const choices = readGameWardrobes(await getCollection("games")).map(({ slug, title, looks }) => ({ slug, title, picture: looks[0].picture }));
+---
+<script type="application/json" id="profilePictureChoices" is:inline set:html={JSON.stringify(choices).replaceAll("<", "\\u003c")} />

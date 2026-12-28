@@ -94,16 +94,19 @@ export function parseAriaSnapshot(text) {
 
     // Standard shape:
     // role [optional "name"] [optional [attr] / [attr=value] ...] [optional : or : text]
+    // A name that starts and ends with a slash comes unquoted, as Playwright writes a pattern: a
+    // household may head a column `/MEAL/TASK/`.
     const nodeMatch = item.match(
-      /^([a-z][a-z0-9_-]*)(?:\s+"((?:[^"\\]|\\.)*)")?((?:\s+\[[^\]]+\])*)(?:\s*:\s*(.*)|\s*)?$/
+      /^([a-z][a-z0-9_-]*)(?:\s+(?:"((?:[^"\\]|\\.)*)"|(\/.+?\/)))?((?:\s+\[[^\]]+\])*)(?:\s*:\s*(.*)|\s*)?$/
     );
 
     if (nodeMatch) {
       const role = nodeMatch[1];
       const rawName = nodeMatch[2];
-      const rawAttrs = nodeMatch[3];
+      const slashedName = nodeMatch[3];
+      const rawAttrs = nodeMatch[4];
 
-      const name = rawName !== undefined ? rawName.replace(/\\([\\"])/g, "$1") : "";
+      const name = rawName !== undefined ? rawName.replace(/\\([\\"])/g, "$1") : slashedName ?? "";
       const attributes = {};
       if (rawAttrs) {
         for (const attrMatch of rawAttrs.matchAll(/\[([a-zA-Z0-9_-]+)(?:=([^\]]*))?\]/g)) {
@@ -119,7 +122,7 @@ export function parseAriaSnapshot(text) {
         }
       }
 
-      nodes.push({ depth, role, name, attributes, text: nodeMatch[4] || "" });
+      nodes.push({ depth, role, name, attributes, text: nodeMatch[5] || "" });
       lastDisposition = "node";
       waitingForQuoteClose = false;
       continue;

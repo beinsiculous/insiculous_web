@@ -19,7 +19,8 @@ import { DEFAULT_FORT_NAME } from "./fort-name.js";
 import { normalizeName, peopleNamed } from "./normalize.js";
 import { ROW_FORMULAS, ROW_IS_FIXED, ROW_NUMBER } from "./row-facts.js";
 import { SlabRefusal } from "./refusal.js";
-import { FIXED_TYPE_OF_TAB, REQUIRED_TYPES, TAB_TYPES, columnsNeededBy, typeClaimedBy, typeOfEmptyTab, typeOfTab } from "./tab-types.js";
+import { FIXED_TYPE_OF_TAB, REQUIRED_TYPES, TAB_TYPES, columnsNeededBy, rhythmIn, rhythmNameOf, typeClaimedBy, typeOfEmptyTab, typeOfTab } from "./tab-types.js";
+import { writtenValue } from "../keeps/shown-value.js";
 import { FormulaError, readWorkbook } from "./xlsx.js";
 
 export { ROW_NUMBER };
@@ -257,8 +258,10 @@ function checkDayKeys(tab, { rows, columnOf }) {
 }
 
 /** The days tab lays out the whole fortnight: days 1 to 14 once each, in any row order, with full
- *  weekday names that run on from day 1. */
-function checkDays(tab, { rows, columnOf }) {
+ *  weekday names that run on from day 1, and in a rhythm column the header's two names taking turns
+ *  from day 1. `starredHeaders` are the tab's columns kept off the screen, whose cells may end in the
+ *  mark that shows one. */
+function checkDays(tab, { rows, columnOf }, starredHeaders) {
   const weekdayColumn = columnOf.get("Weekday");
   const rowOfDay = new Map();
   for (const row of rows) {
@@ -288,6 +291,34 @@ function checkDays(tab, { rows, columnOf }) {
         `Cell ${cellName(weekdayColumn, row[ROW_NUMBER])} of the \`${tab}\` tab says ${row.Weekday} for day ${dayNumber}; counting on from day 1, a ${rowOfDay.get(1).Weekday}, it must be ${expected}.`,
       );
     }
+  }
+
+  const rhythm = rhythmIn([...columnOf.keys()]);
+  if (rhythm === null) return;
+  const rhythmColumn = columnOf.get(rhythm.header);
+  const isStarred = starredHeaders.includes(rhythm.header);
+  const [first, second] = rhythm.names;
+  let firstDayName = null;
+  for (let dayNumber = 1; dayNumber <= DAYS_IN_A_FORTNIGHT; dayNumber += 1) {
+    const row = rowOfDay.get(dayNumber);
+    const cell = row[rhythm.header];
+    const written = writtenValue(cell, isStarred);
+    const name = rhythmNameOf(rhythm, written);
+    if (name === null) {
+      throw new SlabRefusal(
+        `Cell ${cellName(rhythmColumn, row[ROW_NUMBER])} of the \`${tab}\` tab must say \`${first}\` or \`${second}\`, the two its header \`${rhythm.header}\` names${written === null ? ", and it is blank" : `, and it says \`${written}\``}.`,
+      );
+    }
+    firstDayName ??= name;
+    const expected = dayNumber % 2 === 1 ? firstDayName : rhythm.names.find((other) => other !== firstDayName);
+    if (name !== expected) {
+      throw new SlabRefusal(
+        `Cell ${cellName(rhythmColumn, row[ROW_NUMBER])} of the \`${tab}\` tab says ${name} for day ${dayNumber}; the days take turns from day 1, which is ${firstDayName}, so it must be ${expected}.`,
+      );
+    }
+    // Written as the header spells it, as a weekday is, with the cell's own mark left on. A number or
+    // a checkbox that says a name (`/1/2/`) stays what it is: its cell takes no word.
+    if (typeof cell === "string") row[rhythm.header] = written === cell ? name : `${name}${OFF_SCREEN_MARK}`;
   }
 }
 
@@ -543,7 +574,7 @@ export async function readSlab(bytes, fortName = DEFAULT_FORT_NAME) {
     const [peopleTab, daysTab, seasonStartsTab] = REQUIRED_TYPES.map((type) => tabOfType.get(type));
     // `Events` and `Tasks` too: this is what turns a day key typed as text into the number the pages compare with.
     for (const tab of [daysTab, ...Object.keys(FIXED_TYPE_OF_TAB)]) checkDayKeys(tab, read[tab]);
-    checkDays(daysTab, read[daysTab]);
+    checkDays(daysTab, read[daysTab], starred[daysTab] ?? []);
     const people = checkPeople(peopleTab, read[peopleTab]);
     checkResponsibilities(peopleTab, read[peopleTab], fortName);
     for (const tab of Object.keys(FIXED_TYPE_OF_TAB)) checkCategoryCells(tab, read[tab], people, peopleTab);

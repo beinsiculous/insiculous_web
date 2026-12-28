@@ -146,6 +146,19 @@ await offline(async () => {
   await page.waitForTimeout(250);
 });
 
+// The days take turns between the two names of their rhythm column, so the column is changed whole,
+// with one button, and saved as fourteen cells.
+await page.goto(`${origin}/fortknight/fixknit/options/`, { waitUntil: "networkidle" });
+await offline(async () => {
+  await page.waitForSelector("#optionsForm:not([hidden])", { timeout: 5000 });
+  const swap = page.getByRole("button", { name: "Swap MEAL and TASK" });
+  await swap.click();
+  check((await swap.getAttribute("aria-pressed")) === "true", "the swap button should say it is pressed");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await page.waitForFunction(() => document.getElementById("optionsSaveStatus").textContent.startsWith("Saved in this browser. 15 changes are"), null, { timeout: 15000 });
+  await page.waitForTimeout(250);
+});
+
 // Leaving that page with a change saved gets the browser's own question, which the dialog handler
 // above answers.
 await page.goto(`${origin}/profile/`, { waitUntil: "networkidle" });
@@ -163,11 +176,13 @@ await offline(async () => {
   const slab = await readSlab(new Uint8Array(readFileSync(await download.path())));
   check(slab.ok, `the downloaded slab does not read: ${slab.reason}`);
   check(slab.ok && slab.tabs.Tasks[0].Description === "Beat the mats", "the downloaded slab should carry the cell changed on the site");
+  check(slab.ok && slab.tabs.Operations.slice(0, 2).map((row) => row["/MEAL/TASK/"]).join() === "MEAL,TASK", "the downloaded slab should carry the days' two names swapped");
 });
 
 await page.goto(`${origin}/fortknight/days/1/`, { waitUntil: "networkidle" });
 await offline(async () => {
   check((await page.locator("#fortnight").textContent()).includes("Beat the mats"), "day 1 should show the fort made again from the changed slab");
+  check((await page.locator(".fortnight-card-marks").textContent()).includes("MEAL Prep"), "day 1's card should say the swapped kind of day with its day type");
   await page.waitForTimeout(250);
 });
 

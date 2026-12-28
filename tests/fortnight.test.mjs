@@ -506,3 +506,31 @@ test("the people's tab shows the keep's own person, and every fort knight by the
   assert.deepEqual(knightsPeople, [ownFortKnightRow(knightsPeople, knightsPlan.person)]);
   assert.deepEqual(fortKnightGroups(knightsPeople).map((group) => group.title), ["Fort knights"]);
 });
+
+test("a day's card says its kind: the rhythm's turn with the day type, or with the weekday where there is none", async () => {
+  const now = new Date(2026, 11, 24, 18, 30);
+  const kinds = async (change) => {
+    const tabs = inventedTabs();
+    change(rowsOf(tabs, "Operations"));
+    const plan = planFortnight((await keepsOf(tabs)).champion, now);
+    return plan.days.slice(0, 3).map((day) => plan.dayKindOf(day));
+  };
+  const column = (rows, header) => rows[0].indexOf(header);
+  assert.deepEqual(await kinds(() => {}), ["TASK Prep", "MEAL Focus", "TASK Prep"]);
+  // A blank day type, one kept off the screen and none at all each leave the weekday to stand in.
+  assert.deepEqual(await kinds((rows) => { rows[2][column(rows, "Day Type")] = null; }), ["TASK Prep", "MEAL Monday", "TASK Prep"]);
+  assert.deepEqual(await kinds((rows) => { rows[0][column(rows, "Day Type")] = "Day Type!"; }), ["TASK Sunday", "MEAL Monday", "TASK Tuesday"]);
+  assert.deepEqual(await kinds((rows) => { rows[0][column(rows, "Day Type")] = "Notes"; }), ["TASK Sunday", "MEAL Monday", "TASK Tuesday"]);
+  // A rhythm column kept off the screen is as good as none, but for a cell that shows itself.
+  assert.deepEqual(await kinds((rows) => { rows[0][column(rows, "/MEAL/TASK/")] = "/MEAL/TASK/!"; rows[2][2] = "MEAL!"; }), ["Prep", "MEAL Focus", "Prep"]);
+  assert.deepEqual(await kinds((rows) => { rows[0][column(rows, "/MEAL/TASK/")] = "Kind"; }), ["Prep", "Focus", "Prep"]);
+  assert.deepEqual(await kinds((rows) => { for (const row of rows) row.length = 2; }), [null, null, null]);
+});
+
+test("a keep whose rhythm header is not two names draws its days without one, and never throws", async () => {
+  const { champion } = await keepsOf(inventedTabs());
+  const keep = JSON.parse(JSON.stringify(champion).replaceAll("/MEAL/TASK/", "/MEAL/TASK"));
+  assert.equal(readKeep(keep).ok, true);
+  const plan = planFortnight(keep, new Date(2026, 11, 24, 18, 30));
+  assert.equal(plan.dayKindOf(plan.days[0]), "Prep");
+});

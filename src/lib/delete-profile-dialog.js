@@ -9,7 +9,7 @@
 function sharedDataSentence({ keepGameProgress, otherProfileCount, carriesPlayer, canSeeOpenPages }) {
   if (keepGameProgress) {
     const kept = "The achievements, the high scores, the games’ settings and the game-editor projects stay in this browser.";
-    return carriesPlayer ? `${kept} The player’s code, color and looks are kept on a new profile with a new name.` : kept;
+    return carriesPlayer ? `${kept} The player’s code, color, looks and picture are kept on a new profile with a new name.` : kept;
   }
   const gone = "The achievements, the high scores, the games’ settings, the game-editor projects and the display preferences in this browser are deleted too.";
   const shared = otherProfileCount === 0 ? "" : ` They are shared, so the ${otherProfileCount === 1 ? "other profile" : `${otherProfileCount} other profiles`} saved here ${otherProfileCount === 1 ? "loses" : "lose"} them as well.`;
@@ -19,7 +19,7 @@ function sharedDataSentence({ keepGameProgress, otherProfileCount, carriesPlayer
 }
 
 /** Ask whether to delete the profile `profileId`. `otherProfileCount` is how many other profiles
- *  are saved on the device, `hasPlayer` whether this one has a code, a color or a look, and
+ *  are saved on the device, `hasPlayer` whether this one has a code, a color, a look or a picture, and
  *  `canSeeOpenPages` whether the browser can tell that a game or an editor page is open.
  *  Resolves `{ keepGameProgress }` when Delete profile is pressed, or null when the dialog is
  *  cancelled, by its button or by Escape. */

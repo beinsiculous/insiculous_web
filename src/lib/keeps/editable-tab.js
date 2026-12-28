@@ -12,11 +12,12 @@
 // blank, and the cells that take one of a few values. They are said again so that a page can offer
 // a choice and mark what is needed before Save, and tests/slab-editing.test.mjs holds the pair
 // together: every choice offered must read, and every needed cell left blank must be refused.
-import { DAYS_IN_A_FORTNIGHT, INSPECTION_HEADER, KEEP_TYPES, KEEP_TYPES_LOOKED_AFTER, SLAB_TABS, WEEKDAYS } from "../slab/contract.js";
+import { DAYS_IN_A_FORTNIGHT, INSPECTION_HEADER, KEEP_TYPES, KEEP_TYPES_LOOKED_AFTER, OFF_SCREEN_MARK, SLAB_TABS, WEEKDAYS } from "../slab/contract.js";
 import { changedHeaders } from "./changes.js";
 import { normalizeName } from "../slab/normalize.js";
 import { ROW_FORMULAS, ROW_IS_FIXED, ROW_NUMBER } from "../slab/row-facts.js";
-import { tabOfType } from "../slab/tab-types.js";
+import { writtenValue } from "./shown-value.js";
+import { rhythmIn, rhythmNameOf, tabOfType } from "../slab/tab-types.js";
 
 /** The headers, by type of tab, whose cell the reader refuses when it is blank. */
 const NEEDED_CELLS = Object.freeze({
@@ -88,6 +89,28 @@ function waitingOf(slab, tab, headers, changes) {
   return waiting;
 }
 
+/** The swap a days tab offers, or null: `{ header, names, values }`, the rhythm column, its two names
+ *  and, by row number, what each row's cell says once the two have changed places. The reader holds
+ *  the fourteen cells to taking turns, so one cell cannot be changed alone and the whole column is
+ *  changed at once. Null when the column holds a formula, or a cell that is not text (a fort may name
+ *  its days `/1/2/` or `/True/False/`, and a number's or a checkbox's cell takes no word): that
+ *  column is changed in the spreadsheet. A cell that ends in the mark that shows it keeps the mark. */
+function swapOf(slab, tab, rhythm) {
+  const rows = slab.tabs[tab];
+  if (rows.some((row) => row[ROW_FORMULAS].includes(rhythm.header) || typeof row[rhythm.header] !== "string")) return null;
+  const isOffScreen = (slab.starred[tab] ?? []).includes(rhythm.header);
+  const values = {};
+  for (const row of rows) {
+    const cell = row[rhythm.header];
+    const written = writtenValue(cell, isOffScreen);
+    const name = rhythmNameOf(rhythm, written);
+    if (name === null) return null;
+    const other = rhythm.names.find((candidate) => candidate !== name);
+    values[row[ROW_NUMBER]] = written === cell ? other : `${other}${OFF_SCREEN_MARK}`;
+  }
+  return { header: rhythm.header, names: [...rhythm.names], values };
+}
+
 /** Whether `text`, shaped 2026-12-31, is a day the calendar has. */
 function isADate(text) {
   const [year, month, day] = text.split("-").map(Number);
@@ -148,7 +171,9 @@ export function kindOfColumn(rows, header) {
  *  values the list of them, `waiting` giving a header whose dropdown waits on saved changes the
  *  sentence that says so, `needed` the headers whose cell cannot be left blank, whether rows
  *  `canBeAdded` and `canBeRemoved`, whether the tab `isOffScreen`, and `note`, a sentence about the
- *  whole tab or null. `changes` are the changes saved on the site and not yet the profile's
+ *  whole tab or null, `swap` what a days tab's rhythm column becomes when its two names change
+ *  places (swapOf) or null, and `locked` the headers shown and not offered, each with the sentence
+ *  that says why. `changes` are the changes saved on the site and not yet the profile's
  *  (changes.js). */
 export function editableTab(slab, tab, fortName, changes = []) {
   const headers = slab.headers[tab];
@@ -157,6 +182,9 @@ export function editableTab(slab, tab, fortName, changes = []) {
   const holdsTheDays = type === "days";
   const needed = (Object.hasOwn(NEEDED_CELLS, type) ? NEEDED_CELLS[type] : []).filter((header) => headers.includes(header));
   const waitsOn = waitingOf(slab, tab, headers, changes);
+  const rhythm = holdsTheDays ? rhythmIn(headers) : null;
+  const swap = rhythm === null ? null : swapOf(slab, tab, rhythm);
+  const turns = rhythm === null ? null : `The days take turns, so ${rhythm.names[0]} and ${rhythm.names[1]} are swapped on all fourteen days at once`;
   // A new row needs every needed cell, and a dropdown that waits cannot be given one.
   const neededAndWaiting = needed.find((header) => Object.hasOwn(waitsOn, header));
   let note = null;
@@ -180,6 +208,8 @@ export function editableTab(slab, tab, fortName, changes = []) {
     canBeRemoved: !holdsTheDays,
     isOffScreen: slab.starredTabs.includes(tab),
     offScreenHeaders: [...(slab.starred[tab] ?? [])],
+    swap,
+    locked: rhythm === null ? {} : { [rhythm.header]: swap === null ? `${turns}, in the spreadsheet.` : `${turns}, with the button above the rows.` },
     note,
   };
 }

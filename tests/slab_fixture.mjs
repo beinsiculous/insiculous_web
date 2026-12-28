@@ -319,7 +319,7 @@ export const INVENTED_HEADERS = Object.freeze({
     "Special Occasion Meals", "Salad Dressings", "Soup - Sandwich - Salad on Cooking Saturdays",
     "Desserts", "Special Occasion Desserts",
   ],
-  Operations: ["Day Key", "Weekday", "MEAL/TASK", "Day Type", "7:30 AM Inspection"],
+  Operations: ["Day Key", "Weekday", "/MEAL/TASK/", "Day Type", "7:30 AM Inspection"],
   "Spirituality&Development": ["Season", "Season Start On The Sunday...", "Gregorian Equivalent", "Celebrated Heritage", "Bible Concept Focus", "Other Themes"],
   Work: ["Block", "Timeframe"],
   Events: [

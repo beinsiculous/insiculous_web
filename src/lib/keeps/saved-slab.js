@@ -20,7 +20,7 @@ import { COMMIT_SAVED_KEEP_LABEL } from "./saved-keep.js";
 import { ProfileChanged, StoreChanged, readActiveKeep, writeTogether } from "./profile-keeps.js";
 import { readKeepText } from "./read-keep.js";
 import { savedSlabKey, slabKey, slabOfText, slabText, storedSavedSlabText, storedSlabText } from "./slab-store.js";
-import { sortChanges, takeChanges } from "./take-changes.js";
+import { sortChanges, takeChanges, withoutTheSwap } from "./take-changes.js";
 
 const UNREADABLE_SAVED_CHANGES = "The changes saved on this site can no longer be read. The Profile page deletes them.";
 
@@ -238,7 +238,8 @@ export function lineOfRejected(change, reason) {
  *  - `confirmOtherFort(profilesFortName, newFortName)`, asked when the slab is another fort's by
  *    its name, resolves whether to go on;
  *  - `askAboutChanges(sorted)`, given every saved change sorted against the new slab
- *    (take-changes.js), resolves the changes approved, or null to cancel.
+ *    (take-changes.js), resolves the changes approved, or null to cancel. A swap of the days'
+ *    rhythm is not among them: the new slab's own rhythm stands (withoutTheSwap).
  *
  *  Resolves `{ status: "cancelled" }`, having stored nothing; `{ status: "refused", reason }` when
  *  the saved changes cannot be worked out; or `{ status: "taken", texts, bytes, taken, notTaken }`:
@@ -253,7 +254,7 @@ export async function offerSavedChangesTo({ profileId, name, bytes }, { confirmO
   if (normalizeName(fortName) !== normalizeName(slabs.fortName) && !(await confirmOtherFort(slabs.fortName, fortName))) return { status: "cancelled" };
   const newSlab = await readSlab(bytes, fortName);
   if (!newSlab.ok) return { status: "refused", reason: newSlab.reason };
-  const sorted = sortChanges(newSlab, slabs.changes, slabs.working.slab.types);
+  const sorted = sortChanges(newSlab, withoutTheSwap(slabs.working.slab, slabs.changes), slabs.working.slab.types);
   const approved = await askAboutChanges(sorted);
   if (approved === null) return { status: "cancelled" };
   const result = await takeChanges(bytes, fortName, approved);

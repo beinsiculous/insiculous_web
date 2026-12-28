@@ -187,9 +187,10 @@ export async function maybePromptForProfile(options = {}) {
       takenCodes: takenPlayerCodes(current),
       confirmLabel: "Create profile",
       canCancel: true,
-      commit(typedName, code) {
+      withPicture: true,
+      commit(typedName, code, picture) {
         const settings = loadSettingsToChange(); // re-read here: the dialog may have been open a while
-        createProfile(settings, typedName, { code });
+        createProfile(settings, typedName, { code }, picture);
         saveSettings(settings);
         announceProfiles(); // no reload follows, and the header's dropdown must list the new profile
         setPromptFlag("created");

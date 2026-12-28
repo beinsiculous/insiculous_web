@@ -102,6 +102,12 @@ class ParseAriaSnapshotTests(unittest.TestCase):
         self.assertEqual(nodes[5]["role"], "group")
         self.assertEqual(nodes[5]["name"], "")
 
+    def test_a_name_between_slashes_comes_unquoted(self):
+        nodes = self.parse('- row:\n  - columnheader /MEAL/TASK/\n  - button /A/B/ [pressed]: see /here/there/\n  - cell "MEAL"')
+        self.assertEqual([node["name"] for node in nodes], ["", "/MEAL/TASK/", "/A/B/", "MEAL"])
+        self.assertEqual(nodes[2]["attributes"], {"pressed": True})
+        self.assertEqual(nodes[2]["text"], "see /here/there/")
+
     def test_continuation_lines_fold_into_previous_node(self):
         sample = "\n".join([
             '- link "Line one',

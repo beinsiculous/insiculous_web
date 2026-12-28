@@ -2,6 +2,7 @@
 import "../styles/faces.css";
 import FaceNav from "../components/FaceNav.astro";
 import ProfileSwitcher from "../components/ProfileSwitcher.astro";
+import ProfilePictureChoices from "../components/ProfilePictureChoices.astro";
 import AccessibilityBootScript from "../components/AccessibilityBootScript.astro";
 import AccessibilityControls from "../components/AccessibilityControls.astro";
 import { withBase } from "../lib/paths.js";
@@ -85,5 +86,6 @@ const favicon = `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' view
   <footer class="site-footer muted">
     <a href={withBase("accessibility/")}>Accessibility</a>
   </footer>
+  <ProfilePictureChoices />
 </body>
 </html>

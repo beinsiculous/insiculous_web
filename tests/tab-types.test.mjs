@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { SlabRefusal } from '../src/lib/slab/refusal.js';
-import { FIXED_TYPE_OF_TAB, REQUIRED_TYPES, TAB_TYPES, isSeasonStartHeader, typeClaimedBy, typeOfEmptyTab, typeOfTab } from '../src/lib/slab/tab-types.js';
+import { FIXED_TYPE_OF_TAB, REQUIRED_TYPES, TAB_TYPES, isSeasonStartHeader, rhythmIn, rhythmNameOf, typeClaimedBy, typeOfEmptyTab, typeOfTab } from '../src/lib/slab/tab-types.js';
 
 const cellOf = (header) => `<${header}>`;
 const typed = (tab, headers) => typeOfTab(tab, headers, cellOf);
@@ -99,4 +99,18 @@ test('the type a tab’s columns point at is told without asking whether the tab
 
 test('without a way to name a cell, a refusal names the header and is still a refusal', () => {
   assert.throws(() => typeOfTab('Health', ['code', 'Keep', 'Responsibility']), (error) => error instanceof SlabRefusal && error.message === 'Cell headed `code` of the `Health` tab must say `Code` exactly: the site reads that column by its header.');
+});
+
+test('a page finds a rhythm column without ever refusing one', () => {
+  assert.deepEqual(rhythmIn(['Day Key', 'Weekday', '/MEAL/TASK/']), { header: '/MEAL/TASK/', names: ['MEAL', 'TASK'] });
+  assert.deepEqual(rhythmIn(['/ Meal  Prep / Task /']), { header: '/ Meal  Prep / Task /', names: ['Meal Prep', 'Task'] });
+  for (const headers of [['Day Key', 'Weekday'], ['MEAL/TASK'], ['/MEAL/'], ['/MEAL/TASK'], ['/A/B/C/'], ['/A/a/'], ['/A/B/', '/C/D/']]) assert.equal(rhythmIn(headers), null, headers.join(', '));
+  const rhythm = rhythmIn(['/Meal Prep/Task/']);
+  assert.deepEqual(['meal  prep', ' TASK ', 'MealPrep', null, 7].map((cell) => rhythmNameOf(rhythm, cell)), ['Meal Prep', 'Task', null, null, null]);
+});
+
+test('a rhythm column claims nothing: only the days tab is held to its shape', () => {
+  assert.deepEqual(typed('Health', ['Day Key', 'Weekday', '/MEAL/TASK/']), { type: 'days', roles: {}, claim: 'Weekday' });
+  assert.deepEqual(typed('Health', ['Reminder', '/MEAL/']), { type: 'plain', roles: {}, claim: null });
+  assert.match(refusal('Health', ['Day Key', 'Weekday', '/MEAL/']), /^Cell <\/MEAL\/> of the `Health` tab says `\/MEAL\/`;/);
 });

@@ -65,9 +65,10 @@
       takenCodes: takenPlayerCodes(current),
       confirmLabel: "Create profile",
       canCancel: true,
-      commit(typedName, code) {
+      withPicture: true,
+      commit(typedName, code, picture) {
         const settings = loadSettingsToChange(); // re-read here: the dialog may have been open a while
-        createProfile(settings, typedName, { code });
+        createProfile(settings, typedName, { code }, picture);
         saveSettings(settings);
         return settings.activeWeightsId;
       },

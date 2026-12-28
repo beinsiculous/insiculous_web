@@ -617,7 +617,7 @@ test('the season-start column is found whatever follows its first words, however
 
 test('a header the site reads is refused when it is spelled in another letter case or spacing, on whichever tab it is', async () => {
   assert.equal(await refusalOf(inventedTabsMoved(), (tabs) => rename(tabs, 'Health', 'Weekday', 'Week day')), 'Cell B1 of the `Health` tab must say `Weekday` exactly: the site reads that column by its header.');
-  assert.equal(await refusalOf(inventedTabsMoved(), (tabs) => rename(tabs, 'Health', 'MEAL/TASK', 'meal/task')), 'Cell C1 of the `Health` tab must say `MEAL/TASK` exactly: the site reads that column by its header.');
+  assert.equal(await refusalOf(inventedTabsMoved(), (tabs) => rename(tabs, 'Health', 'Day Type', 'day type')), 'Cell D1 of the `Health` tab must say `Day Type` exactly: the site reads that column by its header.');
   assert.equal(await refusalOf(inventedTabsMoved(), (tabs) => rename(tabs, 'Operations', 'Code', 'code')), 'Cell A1 of the `Operations` tab must say `Code` exactly: the site reads that column by its header.');
   assert.equal(await refusalOf(inventedTabs(), (tabs) => { headersOf(tabs, 'Health').push('room'); }), 'Cell C1 of the `Health` tab must say `Room` exactly: the site reads that column by its header.');
 });
@@ -692,4 +692,72 @@ test('a day key typed as text on Events or Tasks comes out a number, wherever th
   const result = await read(tabs);
   assert.equal(result.ok, true, result.reason);
   assert.deepEqual([result.tabs.Tasks[0]['Day Key'], result.tabs.Events[0]['Day Key']], [1, 3]);
+});
+
+const RHYTHM_COLUMN = INVENTED_HEADERS.Operations.indexOf('/MEAL/TASK/');
+const rhythmCells = (tabs, tab = 'Operations') => rowsOf(tabs, tab).slice(1).map((row) => row[RHYTHM_COLUMN]);
+
+test('a rhythm column gives the days two names that take turns, read as its header spells them', async () => {
+  const tabs = inventedTabs();
+  rename(tabs, 'Operations', '/MEAL/TASK/', '/ Meal  Prep /Task/');
+  for (const row of rowsOf(tabs, 'Operations').slice(1)) row[RHYTHM_COLUMN] = row[RHYTHM_COLUMN] === 'MEAL' ? ' meal prep' : 'TASK';
+  const result = await read(tabs);
+  assert.equal(result.ok, true, result.reason);
+  assert.deepEqual(result.tabs.Operations.map((row) => row['/ Meal  Prep /Task/']), Array.from({ length: 14 }, (_, index) => (index % 2 === 0 ? 'Task' : 'Meal Prep')));
+  // Either name may have day 1, and the tab the days are on makes no difference.
+  const moved = inventedTabsMoved();
+  for (const row of rowsOf(moved, 'Health').slice(1)) row[RHYTHM_COLUMN] = row[RHYTHM_COLUMN] === 'MEAL' ? 'TASK' : 'MEAL';
+  const swapped = await read(moved);
+  assert.equal(swapped.ok, true, swapped.reason);
+  assert.equal(swapped.tabs.Health.find((row) => row['Day Key'] === 1)['/MEAL/TASK/'], 'MEAL');
+});
+
+test('a rhythm column is the fort’s to leave out, and the old header is a column of its own', async () => {
+  for (const header of ['MEAL/TASK', 'Kind']) {
+    const tabs = inventedTabs();
+    rename(tabs, 'Operations', '/MEAL/TASK/', header);
+    rowsOf(tabs, 'Operations')[3][RHYTHM_COLUMN] = 'anything';
+    const result = await read(tabs);
+    assert.equal(result.ok, true, result.reason);
+    assert.equal(result.tabs.Operations[2][header], 'anything');
+  }
+  // On a tab that is not the days, a header that starts with a slash is the fort's own too.
+  const tabs = inventedTabs();
+  headersOf(tabs, 'Health').push('/A/');
+  assert.equal((await read(tabs)).ok, true);
+});
+
+test('a rhythm header that is not two different names is refused, and so is a second one', async () => {
+  for (const header of ['/MEAL/', '/MEAL/TASK', '/MEAL/TASK/REST/', '/MEAL//', '/Meal/ MEAL /', '/']) {
+    assert.equal(
+      await refusalAfter((tabs) => rename(tabs, 'Operations', '/MEAL/TASK/', header)),
+      `Cell C1 of the \`Operations\` tab says \`${header}\`; on the days tab a header that starts with \`/\` names the two kinds of day between slashes, two different ones, as \`/MEAL/TASK/\` does.`,
+      header,
+    );
+  }
+  assert.equal(
+    await refusalAfter((tabs) => rename(tabs, 'Operations', 'Day Type', '/Focus/Prep/')),
+    'The `Operations` tab has two columns whose headers start with `/`, in cells C1 and D1; the days take turns one way, so keep one.',
+  );
+});
+
+test('a rhythm cell that is neither name, or breaks the turn, is refused by its cell', async () => {
+  assert.equal(await refusalAfter((tabs) => { rowsOf(tabs, 'Operations')[5][RHYTHM_COLUMN] = null; }), 'Cell C6 of the `Operations` tab must say `MEAL` or `TASK`, the two its header `/MEAL/TASK/` names, and it is blank.');
+  assert.equal(await refusalAfter((tabs) => { rowsOf(tabs, 'Operations')[1][RHYTHM_COLUMN] = 'Rest'; }), 'Cell C2 of the `Operations` tab must say `MEAL` or `TASK`, the two its header `/MEAL/TASK/` names, and it says `Rest`.');
+  assert.equal(await refusalAfter((tabs) => { rowsOf(tabs, 'Operations')[4][RHYTHM_COLUMN] = 'task'; }), 'Cell C5 of the `Operations` tab says TASK for day 4; the days take turns from day 1, which is TASK, so it must be MEAL.');
+});
+
+test('a rhythm column kept off the screen is still held to its turns, and a cell may show itself', async () => {
+  const tabs = inventedTabs();
+  rename(tabs, 'Operations', '/MEAL/TASK/', '/MEAL/TASK/!');
+  rowsOf(tabs, 'Operations')[2][RHYTHM_COLUMN] = 'meal!';
+  const result = await read(tabs);
+  assert.equal(result.ok, true, result.reason);
+  assert.deepEqual(result.starred.Operations, ['/MEAL/TASK/']);
+  assert.deepEqual(result.tabs.Operations.slice(0, 3).map((row) => row['/MEAL/TASK/']), ['TASK', 'MEAL!', 'TASK']);
+  assert.equal(
+    await refusalAfter((changed) => { rename(changed, 'Operations', '/MEAL/TASK/', '/MEAL/TASK/!'); rowsOf(changed, 'Operations')[2][RHYTHM_COLUMN] = 'TASK!'; }),
+    'Cell C3 of the `Operations` tab says TASK for day 2; the days take turns from day 1, which is TASK, so it must be MEAL.',
+  );
+  assert.equal(rhythmCells(inventedTabs()).length, 14);
 });

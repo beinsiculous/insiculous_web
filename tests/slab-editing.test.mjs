@@ -850,3 +850,69 @@ test('a saved change to a tab that is another type in the newer slab is rejected
   assert.equal(taken.ok, true, taken.reason);
   assert.equal(taken.tabs.Health.length, 14);
 });
+
+test('the days tab offers its rhythm column as one swap, which saves as fourteen cells that still take turns', async () => {
+  const bytes = buildSlabFile(inventedTabs());
+  const slab = await readSlab(bytes);
+  const operations = editableTab(slab, 'Operations');
+  assert.deepEqual(operations.swap.names, ['MEAL', 'TASK']);
+  assert.equal(operations.swap.header, '/MEAL/TASK/');
+  assert.deepEqual(Object.keys(operations.locked), ['/MEAL/TASK/']);
+  assert.deepEqual(operations.rows.map((row) => operations.swap.values[row.rowNumber]), operations.rows.map((row) => (row.cells['/MEAL/TASK/'] === 'MEAL' ? 'TASK' : 'MEAL')));
+  const edits = operations.rows.map((row) => ({ kind: 'set', tab: 'Operations', rowNumber: row.rowNumber, header: '/MEAL/TASK/', value: operations.swap.values[row.rowNumber] }));
+  const patched = await patchSlab(bytes, edits);
+  assert.equal(patched.ok, true, patched.reason);
+  const swapped = await readSlab(patched.bytes);
+  assert.equal(swapped.ok, true, swapped.reason);
+  assert.deepEqual(swapped.tabs.Operations.slice(0, 2).map((row) => row['/MEAL/TASK/']), ['MEAL', 'TASK']);
+  // One cell of it changed alone is what the reader refuses, which is why no cell is offered.
+  const alone = await readSlab((await patchSlab(bytes, [edits[0]])).bytes);
+  assert.equal(alone.ok, false);
+});
+
+test('a swap keeps a cell’s own mark, and a tab with no rhythm column, or a formula in it, offers none', async () => {
+  const starred = inventedTabs();
+  const headers = rowsOf(starred, 'Operations')[0];
+  const column = headers.indexOf('/MEAL/TASK/');
+  headers[column] = '/MEAL/TASK/!';
+  rowsOf(starred, 'Operations')[1][column] = 'TASK!';
+  const model = editableTab(await slabOf(starred), 'Operations');
+  assert.deepEqual([model.swap.values[2], model.swap.values[3]], ['MEAL!', 'TASK']);
+  const without = inventedTabs();
+  rowsOf(without, 'Operations')[0][column] = 'Kind';
+  const plain = editableTab(await slabOf(without), 'Operations');
+  assert.deepEqual([plain.swap, plain.locked], [null, {}]);
+  assert.equal(editableTab(await slabOf(inventedTabs()), 'Tasks').swap, null);
+  // Days named by numbers are held to their turns all the same, and are swapped in the spreadsheet.
+  const numbered = inventedTabs();
+  rowsOf(numbered, 'Operations')[0][column] = '/1/2/';
+  rowsOf(numbered, 'Operations').slice(1).forEach((row, index) => { row[column] = (index % 2) + 1; });
+  const counted = editableTab(await slabOf(numbered), 'Operations');
+  assert.equal(counted.swap, null);
+  assert.match(counted.locked['/1/2/'], /in the spreadsheet\.$/);
+  assert.match(model.locked['/MEAL/TASK/'], /with the button above the rows\.$/);
+  assert.equal(editableTab(await slabOf(inventedTabsMoved()), 'Health').swap.header, '/MEAL/TASK/');
+});
+
+test('a swap saved on the site is not carried to a newer slab, and a day’s other changes still are', async () => {
+  await profileWithSlab();
+  await saved([
+    ...Array.from({ length: 14 }, (unused, index) => ({ kind: 'set', tab: 'Operations', rowNumber: index + 2, header: '/MEAL/TASK/', value: index % 2 === 0 ? 'MEAL' : 'TASK' })),
+    { kind: 'set', tab: 'Operations', rowNumber: 3, header: 'Day Type', value: 'Rest' },
+    setTask(2, 'Beat the mats'),
+  ]);
+  let offered;
+  const offer = await offerSavedChangesTo({ profileId: PROFILE, name: SLAB_NAME, bytes: buildSlabFile(inventedTabs()) }, {
+    confirmOtherFort: () => assert.fail('the fort has the same name'),
+    askAboutChanges: async (sorted) => {
+      offered = sorted;
+      return sorted.map((entry) => entry.change);
+    },
+  });
+  assert.deepEqual(offered.map((entry) => [entry.change.tab, entry.change.rowNumber, entry.status]), [['Operations', 3, 'ready'], ['Tasks', 2, 'ready']]);
+  assert.equal(offer.status, 'taken');
+  assert.deepEqual(offer.notTaken, []);
+  const slab = await readSlab(offer.bytes);
+  assert.equal(slab.ok, true, slab.reason);
+  assert.deepEqual(slab.tabs.Operations.slice(0, 2).map((row) => [row['/MEAL/TASK/'], row['Day Type']]), [['TASK', 'Prep'], ['MEAL', 'Rest']]);
+});

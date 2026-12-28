@@ -133,7 +133,7 @@ Named profiles per device still live at `settings.weightsProfiles` with one `act
 switched from the nav dropdown, whose last option, **New profile…**, asks for a name and creates one
 (`createProfile` saves it, so the dropdown lists it); that part is live and is
 `src/lib/shared/user-settings.js`. **A profile is whole and holds everything** (M, 2026-12-26):
-**Download profile** on `/profile/` saves one file with the profile and the achievements and high
+**Download profile** on `/profile/` (behind the **Edit profile** button beside the profile's name, with the name form, Import, Duplicate and Delete) saves one file with the profile and the achievements and high
 scores this browser recorded (`src/lib/profile-download.js`, `meta.format: "beinsiculous-profile"`),
 with or without its slab and its keep (two checkboxes; a part left out is absent from the file, which
 is not the `null` of a profile that has none), and **Import profile** reads that file back
@@ -252,7 +252,7 @@ name**; two fixtures with the tabs moved (`tests/slab_fixture.mjs`) run through 
 browser gates to catch one that does. Only the columns the site cannot work without are fixed
 (`required`, by type): each must be on its tab under its exact header, in any column.
 `readWhenPresent` lists the columns the site also reads when a tab has them and does without when it
-has not: the day marks and the inspection on the days tab, `Emoji` on the season-start tab and the
+has not: the day type and the inspection on the days tab, `Emoji` on the season-start tab and the
 blocks tab, and `Description` on `Events`, which names an event's row on an options page. Every other column is the fort's own, to add, rename, move or remove, and
 is displayed under whatever header it has, so no page may read a column that is in neither list, and a page
 that reads one from `readWhenPresent` must draw sensibly without it. `Emoji` (`EMOJI_HEADER`) is
@@ -309,7 +309,18 @@ cell the reader refuses when blank is marked with an asterisk and Save highlight
 empty and saves nothing (`choices` and `needed` in `editable-tab.js` say the reader's rules again,
 and a test holds every choice to reading and every needed cell to being refused when blank), a
 formula cell is shown and not offered, a row can be marked for
-removal or added, and the days tab takes neither. **Save** patches the working slab with
+removal or added, and the days tab takes neither. **The days take turns in a rhythm column**
+(M, 2026-12-28, ruling 113; `rhythmIn()` in `tab-types.js`): a header of the days tab that starts
+with `/` and names two kinds of day, as `/MEAL/TASK/` does, is found by its shape, not listed in
+`readWhenPresent`, and is in no `roles`. The reader refuses any other header there that starts with
+`/`, and holds the fourteen cells to the two names alternating from day 1; a page finds the column
+with `rhythmIn`, which never throws, because a keep was never held to that. A day's card says its
+kind with its `Day Type`, or with its weekday where it has none on the screen (`dayKindOf` in
+`fortnight-plan.js`). On the options page the column's cells are shown and not offered and one
+button, **Swap MEAL and TASK**, changes all fourteen, coming out of the editor's `edits()` as
+fourteen ordinary edits (`swap` in `editable-tab.js`); a column that holds a formula, a number or
+a checkbox is swapped in the spreadsheet. A saved swap is not offered to a newer slab
+(`withoutTheSwap` in `take-changes.js`). **Save** patches the working slab with
 `patchSlab` and reads the result with `readSlab`; a refusal changes nothing, leaves what was typed
 and is said beside the tab. What is saved is the **saved slab**, stored as a file under
 `beinsiculous.fort-knight-saved-slab.<profileId>` only while its rows differ from the profile's
@@ -517,8 +528,15 @@ active. Anything that changes the profiles reads them with
 reads as it starts: **the site writes it and the engine only reads it**. A
 running game saves through the function `GameEmbed` hands to the bundle's
 `set_profile_saver`. A bundle without that export ignores all of this.
-`/profile/player/` (`src/lib/player-page.js`) edits the active profile's player
-without loading a game. Every look on it is read at build time from the
+`/profile/` (`src/lib/player-page.js`) edits the active profile's player
+without loading a game (`/profile/player/`, its page until 2026-12-28, is a
+stub pointing at `/profile/#profileOptions`, an address that opens Edit profile): code and color
+behind **Edit profile**, and each game's look behind the **Edit** button of its
+row in Achievements, which shows what is worn. A profile's `picture` names the
+game whose look is drawn beside its name; it is the profile's own, outside
+`player`, so the copy the games read never carries it. The profile-name dialog offers one
+wherever it creates a profile, from the choices `ProfilePictureChoices.astro`
+writes into both layouts. Every look on it is read at build time from the
 `wardrobe.json` in a game's bundle, never listed on the site.
 The code rule in `src/lib/shared/player-code.js` is a twin of the engine's.
 `scripts/check-game-progress-fixtures.sh` in the working set compares the

@@ -1,0 +1,19 @@
+---
+// A player's code and color, behind Edit profile on the Profile page. src/lib/player-page.js fills
+// them in and saves them.
+import { PLAYER_COLORS } from "../lib/shared/player-code.js";
+---
+<div class="player-fields">
+  <label class="player-field player-code">Code <input type="text" id="playerCode" autocomplete="off" autocapitalize="characters" aria-describedby="playerCodeHint" required /></label>
+</div>
+<p class="muted" id="playerCodeHint">A code is 1 to 3 letters or numbers. It names you in every game, and anyone playing with you sees it.</p>
+<fieldset class="player-choices player-colors">
+  <legend>Color</legend>
+  {PLAYER_COLORS.map((color) => (
+    <label>
+      <input type="radio" name="color" value={color.id} />
+      <span class="player-swatch" style={`background: ${color.hex}`} aria-hidden="true"></span>
+      {color.name}
+    </label>
+  ))}
+</fieldset>
