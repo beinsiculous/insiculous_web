@@ -206,6 +206,15 @@ export function createHostRoomSession(options = {}) {
     }
   }
 
+  function interruptGrip(peerEntry, sequence) {
+    peerEntry.lastInterruption = sequence;
+    expireActiveAimHold(peerEntry);
+    peerEntry.activeHoldGroupSeq = 0;
+    peerEntry.lastEmittedMask = 0;
+    peerEntry.lastNonAimMask = 0;
+    options.onInputInterrupted?.(peerEntry.seat);
+  }
+
   function expireStalePendingCalibration(peerEntry, currentMs) {
     peerEntry.pendingRecalibrationInputs = peerEntry.pendingRecalibrationInputs.filter(
       (item) => (currentMs - item.arrivedAtMs) < remoteInputTimeoutMs
@@ -222,6 +231,12 @@ export function createHostRoomSession(options = {}) {
     let simulatedNonAimMask = peerEntry.lastNonAimMask;
     for (const item of peerEntry.pendingPostReleaseInputs) {
       if ((currentMs - item.arrivedAtMs) >= remoteInputTimeoutMs) {
+        // Stale movement must expire, but a cancellation is a boundary. A neutral
+        // guest sends no more heartbeats to correct a missed one.
+        if ((item.envelope.interruptedAtSeq ?? 0) > peerEntry.lastInterruption) {
+          interruptGrip(peerEntry, item.envelope.interruptedAtSeq);
+          recordEmission(peerEntry, 0, 0, 0, 0, 0);
+        }
         const expiredNonAimMask = item.envelope.mask & ~REMOTE_ACTION.AIM_HOLD;
         if (expiredNonAimMask !== simulatedNonAimMask) {
           simulatedNonAimMask = expiredNonAimMask;
@@ -394,6 +409,7 @@ export function createHostRoomSession(options = {}) {
   ) {
     if (envelope.seq <= peerEntry.lastAcceptedInputSeq) return;
     const previousAcceptedSeq = peerEntry.lastAcceptedInputSeq;
+    const interrupted = (envelope.interruptedAtSeq ?? 0) > peerEntry.lastInterruption;
     const networkCongested = isNetworkCongested(peerEntry, arrivedAtMs);
     const incomingAimHold = (envelope.mask & REMOTE_ACTION.AIM_HOLD) !== 0;
     const incomingNonAimMask = envelope.mask & ~REMOTE_ACTION.AIM_HOLD;
@@ -401,7 +417,8 @@ export function createHostRoomSession(options = {}) {
       peerEntry.pendingCalibrationReleases.size > 0
       && !networkCongested
       && (
-        incomingAimHold
+        interrupted
+        || incomingAimHold
         || incomingNonAimMask !== peerEntry.lastNonAimMask
         || hasPendingReleaseMaskMismatch(peerEntry, incomingNonAimMask)
         || peerEntry.pendingPostReleaseInputs.length > 0
@@ -411,6 +428,13 @@ export function createHostRoomSession(options = {}) {
       bufferPostReleaseInput(peerEntry, envelope, originArrivedAtMs, hasSentAtMs);
       scheduleRecalibrationRetry(peerEntry);
       return;
+    }
+    if (interrupted) {
+      interruptGrip(peerEntry, envelope.interruptedAtSeq);
+      peerEntry.pendingCalibrationReleases.clear();
+      peerEntry.pendingPostReleaseInputs.length = 0;
+      peerEntry.pendingRecalibrationInputs.length = 0;
+      clearRecalibrationTimer(peerEntry);
     }
     peerEntry.lastAcceptedInputSeq = envelope.seq;
     const holdTimedOut = peerEntry.aimHoldActive
@@ -852,6 +876,7 @@ export function createHostRoomSession(options = {}) {
   }
 
   function handlePeerChannelMessage(peerEntry, envelope) {
+    if (peers.get(peerEntry.peerId) !== peerEntry) return;
     if (envelope.t === 'heartbeat') {
       const arrivedAtMs = now();
       if (Number.isSafeInteger(envelope.timestamp) && envelope.timestamp >= 0) {
@@ -975,6 +1000,7 @@ export function createHostRoomSession(options = {}) {
         seat: entry.seat,
         lastInputSeq: -1,
         lastAcceptedInputSeq: -1,
+        lastInterruption: 0,
         lastAimReleaseSeq: 0,
         lastEmittedMask: 0,
         lastEmittedMoveX: 0,

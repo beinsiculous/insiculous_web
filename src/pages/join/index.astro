@@ -53,13 +53,13 @@ const wardrobes = readGameWardrobes(await getCollection('games'));
       <p id="player-message"></p>
       <form id="player-form" class="player-form" novalidate>
         <div id="player-code-field" class="join-field player-code">
-          <label for="player-code">Your letters</label>
+          <label for="player-code">Pick 1 to 3 letters</label>
           <input id="player-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="player-code-hint player-problem" />
-          <p id="player-code-hint" class="join-hint">1 to 3 letters or numbers. Everyone playing sees them.</p>
+          <p id="player-code-hint" class="join-hint">They show who you are in multiplayer. Numbers work too.</p>
         </div>
         <p id="player-problem" class="player-problem" role="alert"></p>
         <fieldset id="player-colors" class="player-choices player-colors">
-          <legend>Your color</legend>
+          <legend>Pick your color</legend>
           {PLAYER_COLORS.map((color, index) => (
             <label>
               <input type="radio" name="color" value={color.id} checked={index === 0} />

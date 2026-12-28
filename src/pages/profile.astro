@@ -74,7 +74,7 @@ const wardrobes = readGameWardrobes(games);
         <label class="button secondary" for="importProfileInput">Import profile</label>
         <input type="file" id="importProfileInput" accept="application/json,.json" />
         <button type="button" id="duplicateProfileButton">Duplicate as…</button>
-        <button type="button" id="deleteProfileButton">Delete</button>
+        <button type="button" id="deleteProfileButton">Delete profile</button>
       </div>
       <fieldset class="profile-file-parts">
         <legend>A profile’s file, downloaded or imported</legend>
@@ -83,7 +83,7 @@ const wardrobes = readGameWardrobes(games);
       </fieldset>
       <p class="muted" id="downloadProfileStatus" role="status"></p>
       <p class="muted">Download profile saves one file holding this profile whole: its name, and the achievements and high scores recorded in this browser, with its slab and its keep or fort unless you untick them. Import profile reads such a file back, on this device or another, and makes that profile the active one; a part that is unticked, or that the file was downloaded without, leaves this device’s as it is. Import profile also restores a game progress backup this site exported on its own before. The file is made and read on this device and nothing is uploaded.</p>
-      <p class="muted">The name becomes the profile’s id — <code>family</code> gives the weights file <code>weights.family.json</code>. Renaming moves the saved answers under the new id. Profiles are switched from the dropdown in the header menu. A keep saved on a profile moves with it when it is renamed and is deleted with it. Your fortnight is on FortKnight’s <a href={facePath("fortknight")}>Overview</a>, shown from the keep saved on the active profile.</p>
+      <p class="muted">The name becomes the profile’s id — <code>family</code> gives the weights file <code>weights.family.json</code>. Renaming moves the saved answers under the new id. Profiles are switched from the dropdown in the header menu. A keep saved on a profile moves with it when it is renamed and is deleted with it. Delete profile asks first, and deletes the achievements, the high scores, the games’ settings and the game-editor projects in this browser as well unless you tick Save game progress. Your fortnight is on FortKnight’s <a href={facePath("fortknight")}>Overview</a>, shown from the keep saved on the active profile.</p>
     </div>
   </section>
 
@@ -174,7 +174,7 @@ const wardrobes = readGameWardrobes(games);
   import { wordForKeep } from "../lib/keeps/keep-words.js";
   import { keepsOfSlab } from "../lib/keeps/keeps-of-slab.js";
   import { fortNameOfSlab } from "../lib/slab/fort-name.js";
-  import { deleteProfileWithKeep, keepsWithoutAProfile, renameProfileWithKeep, savedKeepsWithoutAProfile, savedSlabsWithoutAProfile, slabsWithoutAProfile } from "../lib/keeps/profile-keeps.js";
+  import { keepsWithoutAProfile, renameProfileWithKeep, savedKeepsWithoutAProfile, savedSlabsWithoutAProfile, slabsWithoutAProfile } from "../lib/keeps/profile-keeps.js";
   import { forgetSavedSlab, forgetSlab, slabOfText, slabText, storedSlab } from "../lib/keeps/slab-store.js";
   import { showNotTaken } from "../lib/keeps/changes-dialog.js";
   import { readKeepText } from "../lib/keeps/read-keep.js";
@@ -189,6 +189,9 @@ const wardrobes = readGameWardrobes(games);
   import { importProfile, profileIsOnThisDevice, readProfileFile } from "../lib/profile-import.js";
   import { clearGameAchievements } from "../lib/games-achievements.js";
   import { profileDownload } from "../lib/profile-download.js";
+  import { deleteProfileFromThisDevice } from "../lib/delete-profile.js";
+  import { openPagesCanBeSeen } from "../lib/device-data.js";
+  import { askToDeleteProfile } from "../lib/delete-profile-dialog.js";
   import { slugifyId } from "../lib/shared/user-settings.js";
   import { clearSiteAchievements, renderAchievementsBoard } from "../lib/achievements.js";
   import { readEmbeddedCatalogs } from "../lib/games-catalog.js";
@@ -271,6 +274,14 @@ const wardrobes = readGameWardrobes(games);
     });
   }
   discloses(elements.editProfileButton, elements.profileOptions);
+  // A link to #profileOptions is a link to what the button hides, and a hidden place cannot be gone to.
+  const openOptionsForTheAddress = () => {
+    if (location.hash !== "#profileOptions" || !elements.profileOptions.hidden) return;
+    elements.editProfileButton.click();
+    elements.profileOptions.scrollIntoView();
+  };
+  window.addEventListener("hashchange", openOptionsForTheAddress);
+  openOptionsForTheAddress();
 
   const wardrobes = JSON.parse(document.getElementById("wardrobes")?.textContent ?? "[]");
   const wardrobesBySlug = new Map(wardrobes.map((wardrobe) => [wardrobe.slug, wardrobe]));
@@ -507,13 +518,32 @@ const wardrobes = readGameWardrobes(games);
     if (copied) location.reload();
   });
   elements.deleteProfileButton.addEventListener("click", async () => {
-    if (!confirm(`Delete profile ${shownProfileId} from this device? Its player, its saved answers, its slab, its keep and the changes saved to either on this site are removed.`)) return;
+    const profileId = shownProfileId;
+    const settings = loadSettings();
+    if (!profileIds(settings).includes(profileId)) {
+      elements.downloadProfileStatus.textContent = `There is no profile called ${profileId} any more. Reload this page to see the profiles saved now.`;
+      return;
+    }
+    const answer = await askToDeleteProfile({
+      canSeeOpenPages: openPagesCanBeSeen(),
+      profileId,
+      otherProfileCount: profileIds(settings).filter((id) => id !== profileId).length,
+      hasPlayer: Object.keys(settings.weightsProfiles?.[profileId]?.player ?? {}).length > 0 || profilePictureOf(settings.weightsProfiles?.[profileId]) !== undefined,
+    });
+    if (answer === null) return;
     let deleted = false;
     try {
-      await withProfilesLock(() => deleteProfileWithKeep(shownProfileId));
-      deleted = true;
+      const outcome = await deleteProfileFromThisDevice(profileId, answer);
+      if (outcome.status === "busy") {
+        elements.downloadProfileStatus.textContent = "Nothing was deleted: a game or a game editor is open in this browser and would save its progress back. Close those pages and delete again.";
+      } else {
+        deleted = true;
+        // The page is about to be drawn again, so this one sentence cannot wait on it.
+        if (outcome.editorProjects === "blocked") alert("The profile is deleted. A game editor is still open in this browser, and its projects are deleted when that page is closed.");
+        if (outcome.editorProjects === "refused") alert("The profile is deleted. This browser would not delete the game-editor projects, and they are still on this device.");
+      }
     } catch (error) {
-      elements.profileStatus.textContent = error.message;
+      elements.downloadProfileStatus.textContent = error.message;
     }
     if (deleted) {
       // Reload either way: with no profile left, this page's own empty state is the honest answer and it

@@ -215,6 +215,17 @@ export function loadSettings() {
   }
 }
 
+/** Remove the copies kept of the record before each migration. They hold the profiles as they were,
+ *  so a device that is to hold nothing of a person's must not keep them. */
+export function forgetSettingsBackups() {
+  const backups = [];
+  for (let index = 0; index < localStorage.length; index += 1) {
+    const key = localStorage.key(index);
+    if (key !== null && key.startsWith(`${STORAGE_KEY}.`)) backups.push(key);
+  }
+  for (const key of backups) localStorage.removeItem(key);
+}
+
 export function saveSettings(settings) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
   writePlayerMirror(withDeviceDefaultName({ ...settings }));

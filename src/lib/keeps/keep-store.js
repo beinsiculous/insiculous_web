@@ -10,15 +10,15 @@ import { readKeepText } from "./read-keep.js";
 /** Dispatched on document whenever a keep is saved or forgotten, so components that show one can redraw. */
 export const KEEP_CHANGED_EVENT = "beinsiculous:fort-knight-keep-changed";
 
-const KEY_PREFIX = "beinsiculous.fort-knight-keep.";
+export const KEEP_KEY_PREFIX = "beinsiculous.fort-knight-keep.";
 // Shares no prefix with a keep's key, because each store finds its own by prefix.
-const SAVED_KEY_PREFIX = "beinsiculous.fort-knight-saved-keep.";
+export const SAVED_KEEP_KEY_PREFIX = "beinsiculous.fort-knight-saved-keep.";
 
 /** The storage key of the keep saved the site read before it was rebuilt. Only ever removed. */
 export const OLD_KEEP_KEY = "beinsiculous.keep";
 
 export function keepKey(profileId) {
-  return `${KEY_PREFIX}${profileId}`;
+  return `${KEEP_KEY_PREFIX}${profileId}`;
 }
 
 /** Tell the page a keep changed. Called only once storage holds its final state, because a listener
@@ -75,13 +75,13 @@ function profileIdsUnder(prefix) {
 
 /** Every profile id a keep is stored under, saved profile or not. */
 export function keepProfileIds() {
-  return profileIdsUnder(KEY_PREFIX);
+  return profileIdsUnder(KEEP_KEY_PREFIX);
 }
 
 /** The key of a profile's saved keep: its keep with the changes its holder saved on the site and
  *  has not yet made the profile's (saved-keep.js). Stored only while the two differ. */
 export function savedKeepKey(profileId) {
-  return `${SAVED_KEY_PREFIX}${profileId}`;
+  return `${SAVED_KEEP_KEY_PREFIX}${profileId}`;
 }
 
 /** The stored text of a profile's saved keep, or null when it has no saved changes or the browser
@@ -96,7 +96,7 @@ export function storedSavedKeepText(profileId) {
 
 /** Every profile id a saved keep is stored under, saved profile or not. */
 export function savedKeepProfileIds() {
-  return profileIdsUnder(SAVED_KEY_PREFIX);
+  return profileIdsUnder(SAVED_KEEP_KEY_PREFIX);
 }
 
 /** Forget a profile's saved keep, and with it every change saved to its keep on the site. Safe to

@@ -315,11 +315,15 @@ async function checkGuestPlays(browser, origin, host, { direct, action }, errors
         return right !== null && isTurned(right);
       };
       await dragStick("aim", deltaY);
-      const deadline = Date.now() + waitMilliseconds;
+      const started = Date.now();
+      const deadline = started + waitMilliseconds;
       while (!(await hasTurned()) && Date.now() < deadline) await delay(20);
+      const elapsed = Date.now() - started;
       await page.mouse.up();
       await delay(AIM_TURN_MILLISECONDS);
-      return (await readTongs(host.page, "remote")).right;
+      const row = (await readTongs(host.page, "remote")).right;
+      console.log(`${transport} aim drag ${deltaY}px, observed for ${elapsed}ms, release row ${row}`);
+      return row;
     };
     // The tong may already aim down, which nothing would show, so this first turn is only given time. Should it come
     // late, the lowest row seen while aiming up still takes it in.
@@ -357,10 +361,14 @@ async function checkGuestPlays(browser, origin, host, { direct, action }, errors
 async function checkPlay(browser, origin) {
   const errors = [];
   const host = await hostTong(browser, origin, errors);
-  // Down first: the top of the table is behind the score's own tongs, where a tong cannot be read.
-  await checkGuestPlays(browser, origin, host, { direct: true, action: "move-down" }, errors);
-  await checkGuestPlays(browser, origin, host, { direct: false, action: "move-up" }, errors);
-  assert.deepEqual(errors, [], "no page or console errors");
+  try {
+    // Down first: the top of the table is behind the score's own tongs, where a tong cannot be read.
+    await checkGuestPlays(browser, origin, host, { direct: true, action: "move-down" }, errors);
+    await checkGuestPlays(browser, origin, host, { direct: false, action: "move-up" }, errors);
+    assert.deepEqual(errors, [], "no page or console errors");
+  } finally {
+    await host.page.context().close();
+  }
 }
 
 /** A phone's canvas holds its own controls too, which are no use to a guest and take half the picture's room. */
@@ -666,16 +674,27 @@ for (const signal of ["SIGINT", "SIGTERM"]) {
 let browser;
 try {
   browser = await launchWebGpuChromium();
-  const outcomes = await Promise.allSettled([
-    checkApi(origin),
-    checkPlay(browser, origin),
-    checkPhoneHost(browser, origin),
-    checkIdentity(browser, origin),
-    ...CONTROLLERS.map((controller) => checkPad(browser, origin, controller)),
-  ].map((check) => within(CHECK_MILLISECONDS, "a check", check)));
-  const failures = outcomes.filter((outcome) => outcome.status === "rejected");
-  for (const { reason } of failures) console.error(`party-room-check: FAILED ${reason.message}`);
-  if (failures.length > 0) process.exitCode = 1;
+  // Software rendering on CI shares the CPU with the layout audits. Starting all
+  // the rooms together can starve the first two frames and the next pointer move.
+  const checks = [
+    ["identity", () => checkIdentity(browser, origin)],
+    ["play", () => checkPlay(browser, origin)],
+    ["phone host", () => checkPhoneHost(browser, origin)],
+    ["api", () => checkApi(origin)],
+    ...CONTROLLERS.map((controller) => [controller.layout, () => checkPad(browser, origin, controller)]),
+  ];
+  async function runChecks() {
+    while (checks.length) {
+      const [name, check] = checks.shift();
+      try {
+        await within(CHECK_MILLISECONDS, name, check());
+      } catch (error) {
+        console.error(`party-room-check: FAILED ${name}: ${error.stack ?? error}`);
+        process.exitCode = 1;
+      }
+    }
+  }
+  await Promise.all([runChecks(), runChecks()]);
 } finally {
   await browser?.close();
   await stop();

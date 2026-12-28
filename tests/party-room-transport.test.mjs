@@ -4064,10 +4064,10 @@ test('uncalibrated lost flick followed immediately by held second gesture replay
   host.endRoom();
 });
 
-test('uncalibrated flick followed by Grip press before probe completion delivers flick throw before Grip hold', async () => {
+for (const cancel of [false, true, 'expire']) test(`uncalibrated flick precedes a later Grip press (cancel=${cancel})`, async () => {
   const network = createSimulatedNetwork();
   let clockMs = 1000;
-  let dropNextProbes = 1;
+  let dropNextProbes = cancel === 'expire' ? Infinity : 1;
   let dropFirstFlick = true;
   let nextTimerId = 1;
   const timers = new Map();
@@ -4130,6 +4130,7 @@ test('uncalibrated flick followed by Grip press before probe completion delivers
     setTimer,
     clearTimer,
     now: () => clockMs,
+    onInputInterrupted() { received.push({ interrupted: true }); },
     onRemoteInput(seat, mask, moveX, moveY, aimX, aimY) {
       received.push({ seat, mask, moveX, moveY, aimX, aimY });
     },
@@ -4163,6 +4164,21 @@ test('uncalibrated flick followed by Grip press before probe completion delivers
   await flushMicrotasks();
   assert.deepEqual(received, []);
 
+  if (cancel) {
+    clockMs += 10;
+    guest.setInputState({ interrupted: true });
+    await flushMicrotasks();
+    assert.deepEqual(received, []);
+  }
+  if (cancel === 'expire') {
+    await advanceTo(clockMs + 2_000);
+    assert.deepEqual(received, [
+      { interrupted: true },
+      { seat: 1, mask: 0, moveX: 0, moveY: 0, aimX: 0, aimY: 0 },
+    ]);
+    host.endRoom();
+    return;
+  }
   // Once the retry probe completes, the flick throw precedes the Grip hold and its surviving echoes.
   received.length = 0;
   await advanceTo(clockMs + 150);
@@ -4171,8 +4187,9 @@ test('uncalibrated flick followed by Grip press before probe completion delivers
     { seat: 1, mask: 0, moveX: 0, moveY: 0, aimX: 0, aimY: 0 },
     { seat: 1, mask: REMOTE_ACTION.ACTION_1, moveX: 0, moveY: 0, aimX: 0, aimY: 0 },
   ]);
-  for (const echo of received.slice(3)) {
-    assert.deepEqual(echo, { seat: 1, mask: REMOTE_ACTION.ACTION_1, moveX: 0, moveY: 0, aimX: 0, aimY: 0 });
+  if (cancel) assert.deepEqual(received[3], { interrupted: true });
+  for (const echo of received.slice(cancel ? 4 : 3)) {
+    assert.deepEqual(echo, { seat: 1, mask: cancel ? 0 : REMOTE_ACTION.ACTION_1, moveX: 0, moveY: 0, aimX: 0, aimY: 0 });
   }
 
   host.endRoom();
@@ -5143,4 +5160,101 @@ test('centered-stick release preserves active digital aim under clean and lossy 
   ]);
 
   host.endRoom();
+});
+
+test('a centered guest can supersede a missing analog turn, then cancel another hold without a throw', async () => {
+  const network = createSimulatedNetwork();
+  let clockMs = 10_000;
+  let drop = false;
+  let delayed;
+  const snapshots = [];
+  class GuestSocket extends network.WebSocketCtor {
+    send(raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed.t === 'relay' && parsed.payload?.t === 'input') {
+        snapshots.push(parsed.payload);
+        if (drop) {
+          delayed = () => super.send(raw);
+          return;
+        }
+      }
+      super.send(raw);
+    }
+  }
+  const inputs = [];
+  const interruptions = [];
+  const options = {
+    origin: 'https://beinsiculous.com', fetch: network.fetch, WebSocketCtor: network.WebSocketCtor,
+    PeerConnectionCtor: null, now: () => clockMs,
+  };
+  const host = createHostRoomSession({
+    ...options, maxSeats: 2,
+    onRemoteInput(seat, mask, moveX, moveY, aimX, aimY) {
+      inputs.push({ seat, mask, moveX, moveY, aimX, aimY });
+    },
+    onInputInterrupted: seat => interruptions.push(seat),
+  });
+  const guest = createGuestRoomSession({ ...options, WebSocketCtor: GuestSocket, heartbeatIntervalMs: 0 });
+  try {
+    await guest.connect((await host.open()).roomCode);
+    await flushMicrotasks();
+    const send = (actionMask, aimX = 0, interrupted = false) => {
+      clockMs += 30;
+      guest.setInputState({ actionMask, aimX, moveX: 0.5, interrupted });
+    };
+    const hold = REMOTE_ACTION.AIM_HOLD;
+    send(hold, -1);
+    drop = true;
+    send(hold, 1);
+    drop = false;
+    send(hold);
+    send(hold | REMOTE_ACTION.AIM_UP);
+    send(hold);
+    send(0);
+    await flushMicrotasks();
+    assert.equal(inputs.at(-1).mask, 0);
+    assert.equal(inputs.filter(input => input.aimX || input.aimY).at(-1).aimY, 1);
+    assert.deepEqual(interruptions, []);
+
+    send(hold, 1);
+    drop = true;
+    send(0, 0, true);
+    drop = false;
+    send(REMOTE_ACTION.MOVE_LEFT);
+    await flushMicrotasks();
+    delayed();
+    delayed();
+    await flushMicrotasks();
+    assert.deepEqual(interruptions, [1]);
+    assert.equal(inputs.at(-1).mask, REMOTE_ACTION.MOVE_LEFT);
+    assert.equal(inputs.at(-1).moveX, 0.5);
+    assert.equal(inputs.at(-1).aimX, 0);
+
+    guest.releaseAllInputs();
+    await flushMicrotasks();
+    assert.deepEqual(interruptions, [1], 'movement alone never cancels a grip');
+    send(hold, 1);
+    drop = true;
+    send(0);
+    drop = false;
+    guest.releaseAllInputs();
+    await flushMicrotasks();
+    assert.deepEqual(interruptions, [1], 'blur after an intentional lift must preserve its echo');
+    assert.equal(inputs.at(-1).mask, 0);
+    assert.equal(inputs.at(-1).moveX, 0);
+
+    for (const remaining of [REMOTE_ACTION.ACTION_1, hold]) {
+      clockMs += 2_000;
+      send(hold | REMOTE_ACTION.ACTION_1, 1);
+      send(remaining, remaining === hold ? 1 : 0, true);
+      assert.equal(snapshots.at(-1).aimReleaseSeq ?? 0, 0, 'neither cancellation order emits a throw');
+      send(0, 0, true);
+      await flushMicrotasks();
+      assert.equal(inputs.at(-1).mask, 0);
+    }
+    assert.deepEqual(interruptions, [1, 1, 1]);
+  } finally {
+    guest.disconnect();
+    host.endRoom();
+  }
 });

@@ -28,7 +28,8 @@ function savableSection(form, status, save) {
     try {
       status.textContent = await save();
       isEdited = status.textContent !== "Saved.";
-      return true;
+      // Something changed while it was saving is not saved, and a page saving every section stops here.
+      return !isEdited;
     } catch (error) {
       status.textContent = error.message;
       return false;

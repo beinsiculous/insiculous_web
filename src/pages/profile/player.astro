@@ -1,8 +1,8 @@
 ---
 // The player page's forms moved onto the Profile page: code and color behind Edit profile, and each
 // game's look in its row of Achievements. Keep the URL working: the games' pages and their own
-// screens named it.
+// screens named it, and it opens what Edit profile hides.
 import { withBase } from "../../lib/paths.js";
-const target = `${withBase("profile/")}#achievements`;
+const target = `${withBase("profile/")}#profileOptions`;
 ---
 <html lang="en"><head><meta charset="utf-8" /><meta http-equiv="refresh" content={`0; url=${target}`} /><title>Moved to Profile</title></head><body><h1>Moved to Profile</h1><p>Your player moved to your <a href={target}>Profile</a>.</p></body></html>

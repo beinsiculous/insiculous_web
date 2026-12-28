@@ -485,6 +485,15 @@ export function mountHostPartyRoom(root, options = {}) {
           bridge.set_remote_player_input(seat, legacyMaskFromAxes(actionMask, aimX, aimY), moveX, moveY);
         }
       },
+      onInputInterrupted(seat) {
+        // Waiting guests may already have controls, but the seat is still local.
+        if (broadcast !== activeBroadcast || !roster.isPlaying(seat)) return;
+        try {
+          resolveBridge()?.cancel_remote_grip?.(seat);
+        } catch {
+          showError('The game could not cancel the grip. Reload before hosting again.');
+        }
+      },
       onSeatCleared(seat) {
         if (broadcast !== activeBroadcast) return;
         try {
