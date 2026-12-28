@@ -482,13 +482,13 @@ test('sound works on a private screen before video and remains available through
   assert.equal(video.muted, false);
   assert.deepEqual(video.srcObject.getTracks(), [sound], 'only audio can start before the picture is laid out');
   for (const expire of timers) expire();
-  assert.match(note.textContent, /Players/);
+  assert.match(note.textContent, /Profile/);
   video.requestVideoFrameCallback = () => {};
   picture.dispatchEvent(new Event('unmute'));
   assert.deepEqual(video.srcObject.getTracks(), [picture, sound]);
   repeats[0]();
   repeats[0]();
-  assert.match(note.textContent, /Players/);
+  assert.match(note.textContent, /Profile/);
   assert.equal(video.muted, false);
   assert.equal(page.activeElement, elements['controller-sound']);
   view.setPictureHeld(false);
@@ -839,7 +839,7 @@ test('switching to touch protects the crop, a guest still on the whole canvas an
   assert.equal(frames.length, 2, 'the old listener and the crop have both been retired');
 });
 
-test('a sound track added to the same stream during Players works before the first picture', () => {
+test('a sound track added to the same stream during Profile works before the first picture', () => {
   const { view, elements, click, video } = mountFakeView();
   const stream = new FakeStream([fakeTrack('video', true)]);
   view.setTransport('webrtc');
@@ -853,7 +853,7 @@ test('a sound track added to the same stream during Players works before the fir
   click('controller-sound');
   view.setStream(stream);
   assert.equal(video.muted, false);
-  assert.match(elements['game-view-note'].textContent, /Players/);
+  assert.match(elements['game-view-note'].textContent, /Profile/);
 });
 
 test('a phone that draws while permission registration retries still sends its crop', async () => {

@@ -30,7 +30,7 @@ export const gearRow = (dialog) => dialog.getByRole('button', { name: /^(Gear|Co
 /** The first of the pictures not chosen yet, by name: which one that is changes once it is. */
 async function choosePicture(page, dialog) {
   const names = await dialog.locator('button[aria-pressed="false"]').allTextContents();
-  const tabs = new Set(['Player', 'Letters', 'Color', 'Look', 'Lid', 'Topping', 'Gear']);
+  const tabs = new Set(['Player', 'Letters', 'Color', 'Look', 'Gear', 'Lid', 'Topping', 'Hat', 'Neckwear', 'Clothes', 'Costume', 'Collar', 'Ears']);
   const choice = button(dialog, names.find((name) => !tabs.has(name)));
   await choice.click();
   await advance(page);

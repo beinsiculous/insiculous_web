@@ -74,6 +74,19 @@ test('gear in slots is worn together, laid over the look from the body out', () 
   assert.deepEqual(pictureOf(wardrobe, { base: 'plain', accessory: null }), { pictures: ['wardrobe/plain.png'], label: 'PLAIN' });
 });
 
+test('a place shows its usual piece until another is worn there', () => {
+  const document = slotted();
+  document.looks[0].usual = [{ slot: 'neck', layer: 'wardrobe/plain.usual.neck.png' }, { slot: 'head', layer: 'wardrobe/plain.usual.head.png' }];
+  const picturesOf = (worn) => pictureOf(parse(document), { base: 'plain', accessory: null, ...worn }).pictures;
+  assert.deepEqual(picturesOf({}), ['wardrobe/plain.png']);
+  assert.deepEqual(picturesOf({ neck: 'gold' }), ['wardrobe/plain.only.body.png', 'wardrobe/plain.gold.layer.png', 'wardrobe/plain.usual.head.png']);
+  assert.deepEqual(picturesOf({ head: 'crown' }), ['wardrobe/plain.only.body.png', 'wardrobe/plain.usual.neck.png', 'wardrobe/plain.crown.layer.png']);
+  for (const usual of [{}, [{ slot: 'feet', layer: 'wardrobe/a.png' }], [{ slot: 'accessory', layer: 'wardrobe/a.png' }], [{ slot: 'neck', layer: '../a.png' }], [document.looks[0].usual[0], document.looks[0].usual[0]]]) {
+    document.looks[0].usual = usual;
+    assert.throws(() => parse(document), /some-game/);
+  }
+});
+
 test('a piece saved before there were slots goes to its slot, and what clashes is not worn', () => {
   const wardrobe = parse(slotted());
   const fallback = { base: 'plain', accessory: null, isOffered: false };
@@ -106,6 +119,15 @@ test('only games whose bundle has a wardrobe are listed, and a missing picture f
     const bundle = join(directory, 'games/dressed/v2');
     mkdirSync(join(bundle, 'wardrobe'), { recursive: true });
     writeFileSync(join(bundle, 'wardrobe.json'), JSON.stringify(manifest()));
+    const slotted = join(directory, 'games/slotted/v2');
+    mkdirSync(join(slotted, 'wardrobe'), { recursive: true });
+    const bare = { ...item('bare'), gear: [], usual: [{ slot: 'head', layer: 'wardrobe/bare.usual.head.png' }] };
+    writeFileSync(join(slotted, 'wardrobe.json'), JSON.stringify({ version: 1, slots: [{ id: 'head', label: 'Hat' }], looks: [bare] }));
+    writeFileSync(join(slotted, 'wardrobe/bare.png'), '');
+    assert.throws(() => readGameWardrobes([game('slotted', 1)], directory), /slotted.*missing/);
+    writeFileSync(join(slotted, 'wardrobe/bare.usual.head.png'), '');
+    assert.deepEqual(readGameWardrobes([game('slotted', 1)], directory)[0].looks[0].usual, { head: '/games/slotted/v2/wardrobe/bare.usual.head.png' });
+
     const games = [game('undressed', 1), game('dressed', 2), game('unbuilt', 3, undefined)];
     assert.throws(() => readGameWardrobes(games, directory), /dressed.*missing/);
     for (const name of ['plain', 'plain.hat', 'grape', 'grape.hat', 'grape.crown']) writeFileSync(join(bundle, `wardrobe/${name}.png`), '');

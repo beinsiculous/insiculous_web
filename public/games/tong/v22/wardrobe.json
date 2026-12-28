@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "looks": [
+    {
+      "id": "candy",
+      "label": "Candy stripes",
+      "picture": "wardrobe/candy.png",
+      "gear": [
+        {
+          "id": "mustard",
+          "label": "Mustard bow",
+          "picture": "wardrobe/candy.mustard.png"
+        },
+        {
+          "id": "berry",
+          "label": "Berry bow",
+          "picture": "wardrobe/candy.berry.png"
+        },
+        {
+          "id": "bandana",
+          "label": "Bandana",
+          "picture": "wardrobe/candy.bandana.png"
+        },
+        {
+          "id": "key",
+          "label": "Wind-up key",
+          "picture": "wardrobe/candy.key.png"
+        },
+        {
+          "id": "bell",
+          "label": "Bell",
+          "picture": "wardrobe/candy.bell.png"
+        },
+        {
+          "id": "sweatbands",
+          "label": "Sweatbands",
+          "picture": "wardrobe/candy.sweatbands.png"
+        }
+      ]
+    },
+    {
+      "id": "ice",
+      "label": "Ice checks",
+      "picture": "wardrobe/ice.png",
+      "gear": [
+        {
+          "id": "mustard",
+          "label": "Mustard bow",
+          "picture": "wardrobe/ice.mustard.png"
+        },
+        {
+          "id": "berry",
+          "label": "Berry bow",
+          "picture": "wardrobe/ice.berry.png"
+        },
+        {
+          "id": "bandana",
+          "label": "Bandana",
+          "picture": "wardrobe/ice.bandana.png"
+        },
+        {
+          "id": "key",
+          "label": "Wind-up key",
+          "picture": "wardrobe/ice.key.png"
+        },
+        {
+          "id": "bell",
+          "label": "Bell",
+          "picture": "wardrobe/ice.bell.png"
+        },
+        {
+          "id": "sweatbands",
+          "label": "Sweatbands",
+          "picture": "wardrobe/ice.sweatbands.png"
+        }
+      ]
+    }
+  ]
+}

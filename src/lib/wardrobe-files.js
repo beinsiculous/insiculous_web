@@ -27,6 +27,7 @@ export function readGameWardrobes(games, publicDirectory = PUBLIC_DIRECTORY) {
         ...look,
         picture: onSite(look.picture),
         body: onSite(look.body),
+        usual: Object.fromEntries(Object.entries(look.usual).map(([place, layer]) => [place, onSite(layer)])),
         gear: look.gear.map((item) => ({ ...item, picture: onSite(item.picture), layer: item.layer && onSite(item.layer) })),
       }));
       return [{ slug: game.id, title: game.data.title, ...wardrobe, looks }];

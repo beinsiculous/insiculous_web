@@ -125,17 +125,14 @@ placeholder is gone.
 
 ## Arcade players
 
-Toast Busters makes a player with pictures, one question at a time, before
-a profile's first match: letters, color, look, then a screen for each place
-gear is worn. **Profile** at the title or in the pause menu opens the same
-screens. The rest of this section is about the other games' **Players**
-window, until each of them gets the pictures too.
-
-Choose **Players** on a game’s title screen to create a nickname, edit an
-outfit or swap seats. Each game saves its own roster in this browser. Start
-a match directly to play as a guest on a fresh device. On a device with
-saved players, choose **Guest** for a seat to play without changing a saved
-outfit. Pause and open **Players** to change gear during a match.
+Every game but The Food Pyramid makes a player with pictures, one question
+at a time, before a profile's first match: letters, color, look, then a
+screen for each place gear is worn. A profile that has all of it plays at
+once. **Profile** at the title or in the pause menu opens the same screens.
+A second player on the same screen picks a profile of their own. A change
+made during a match dresses the character right away, and new letters show
+from the next match. The Food Pyramid has the older **Players** window,
+which asks for a nickname, an outfit and a seat, until its next version.
 
 Everyone who plays in this browser shares scores and achievements. The
 site profile holds a code
@@ -149,20 +146,20 @@ Clearing site data removes saved players along with other local data.
 without loading a game. Its choices come from the `wardrobe.json` in each
 bundle. A game whose bundle has none is not listed.
 
-On the play page, Tab reaches the game. When Players is open, Tab moves
-between its controls. Close it with Cancel or Escape to return to the game,
+On the play page, Tab reaches the game. When Profile is open, Tab moves
+between its controls. Close it with Escape to return to the game,
 then Tab out. Test keyboard focus in both directions and make sure the
-site name prompt waits while Players is in use.
+site name prompt waits while Profile is in use.
 
-On a phone, tap the arrows above the preview to change pages or scroll
-below the game for the same controls. **Menu** pauses the match. In
-Players, **Menu** discards a draft. Choose **Apply** to keep it. The
+On a phone, tap the pictures, or scroll below the game for the same
+controls. **Menu** pauses the match. In The Food Pyramid’s Players window,
+**Menu** discards a draft and **Apply** keeps it. The
 on-screen pad controls P1. P2 needs a keyboard, a controller or another
 device in a Party Room. To pair touch with a single controller, press a
 button so the browser can detect it. In **Settings → Controls**, choose **P2** on the
 **Player** row and cycle **Gamepad** to **Pad 1**. This assigns the
-controller to P2 while P1 keeps the touch controls. Swapping names in
-Players leaves these controls with their seats.
+controller to P2 while P1 keeps the touch controls. Changing who plays
+leaves these controls with their seats.
 
 Before publishing changed game pages or bundles, run the local touch
 check in both orientations. It runs in `npm run verify`. The deployment

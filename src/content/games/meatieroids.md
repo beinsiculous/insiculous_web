@@ -9,7 +9,7 @@ controls:
 winConditions:
   - 'Survive as many waves as you can. The last pan lost ends the run.'
 status: 'playable'
-wasm: '/games/meatieroids/v18/game.js'
+wasm: '/games/meatieroids/v19/game.js'
 editor: '/playground/asteroids/v10/game.js'
 controller:
   maxPlayers: 2

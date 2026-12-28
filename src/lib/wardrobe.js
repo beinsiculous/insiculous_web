@@ -5,11 +5,12 @@ import { GEAR_SLOTS, parseLook } from "./shared/player-code.js";
 
 /**
  * A place is where gear is worn: a slot, or `accessory` in a game whose players wear one piece.
- * `layer` is the piece alone, to lay over `body`, the look with nothing on it.
+ * `layer` is the piece alone, to lay over `body`, the look with nothing on it. `usual` holds the layer
+ * a place shows until a piece is worn there.
  * @typedef {{ id: string, label: string }} Place
  * @typedef {{ id: string, label: string, picture: string }} Item
  * @typedef {Item & { place: string, layer: string | null }} Gear
- * @typedef {Item & { body: string, gear: Gear[] }} Look
+ * @typedef {Item & { body: string, usual: Record<string, string>, gear: Gear[] }} Look
  * @typedef {{ places: Place[], clashes: string[][], looks: Look[] }} Wardrobe
  */
 
@@ -34,6 +35,14 @@ function parseGear(item, places, slug) {
     throw new Error(`The wardrobe of ${slug} has gear without a place to wear it, or without its layer`);
   }
   return { ...parseItem(item, slug), place, layer };
+}
+
+function parseUsual(usual, places, slug) {
+  const isRead = Array.isArray(usual)
+    && usual.every((item) => GEAR_SLOTS.includes(item?.slot) && places.some(({ id }) => id === item.slot) && isPicture(item.layer))
+    && new Set(usual.map((item) => item.slot)).size === usual.length;
+  if (!isRead) throw new Error(`The wardrobe of ${slug} has a usual piece without a place of its own and a layer`);
+  return Object.fromEntries(usual.map((item) => [item.slot, item.layer]));
 }
 
 function refuseRepeats(items, slug) {
@@ -69,7 +78,7 @@ export function parseWardrobe(text, slug) {
     const item = parseItem(look, slug);
     const body = look.body ?? item.picture;
     if (!isPicture(body)) throw new Error(`The wardrobe of ${slug} has a look without a valid body`);
-    return { ...item, body, gear };
+    return { ...item, body, usual: parseUsual(look.usual ?? [], places, slug), gear };
   });
   refuseRepeats(looks, slug);
   return { places, clashes, looks };
@@ -90,7 +99,8 @@ function gearWorn(wardrobe, look) {
 export function pictureOf(wardrobe, look) {
   const base = wardrobe.looks.find(({ id }) => id === look.base);
   const gear = gearWorn(wardrobe, look);
-  const layers = gear.every((item) => item.layer !== null) ? [base.body, ...gear.map((item) => item.layer)] : [gear[0].picture];
+  const shown = GEAR_SLOTS.map((place) => gear.find((item) => item.place === place)?.layer ?? base.usual[place]).filter(Boolean);
+  const layers = gear.every((item) => item.layer !== null) ? [base.body, ...shown] : [gear[0].picture];
   return {
     pictures: gear.length === 0 ? [base.picture] : layers,
     label: gear.length === 0 ? base.label : `${base.label} with ${gear.map((item) => item.label).join(" and ")}`,

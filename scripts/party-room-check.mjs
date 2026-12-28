@@ -133,6 +133,10 @@ async function hostTong(browser, origin, errors) {
   await tap("ArrowDown"); // Two Player
   await tap("Enter");
   await tap("Enter"); // chaos mode: Normal
+  // The first match asks both players who they are. Enter takes what is filled in.
+  const creator = page.getByRole("dialog");
+  for (let step = 0; step < 30 && await creator.count() > 0; step += 1) await tap("Enter");
+  assert.equal(await creator.count(), 0, "the creator ends in a match");
   await readTongs(page, "local");
   return { page, roomCode, tap };
 }
@@ -228,8 +232,8 @@ async function checkPrivateEdit(host, guest) {
   await host.page.locator("#game-canvas").focus();
   for (const key of ["Escape", "ArrowDown", "Enter"]) await host.tap(key);
   const dialog = host.page.getByRole("dialog");
-  await dialog.waitFor({ timeout: WAIT_MILLISECONDS });
-  await guest.locator("#game-view-note", { hasText: "Players" }).waitFor({ timeout: WAIT_MILLISECONDS });
+  await dialog.waitFor({ state: "attached", timeout: WAIT_MILLISECONDS });
+  await guest.locator("#game-view-note", { hasText: "Profile" }).waitFor({ timeout: WAIT_MILLISECONDS });
   const before = await guest.locator("#game-view-video").evaluate((video) => ({
     opacity: getComputedStyle(video).opacity,
     frames: video.getVideoPlaybackQuality().totalVideoFrames,
@@ -244,7 +248,7 @@ async function checkPrivateEdit(host, guest) {
       && video.getVideoPlaybackQuality().totalVideoFrames > previous;
   }, before.frames, { timeout: WAIT_MILLISECONDS });
   await readTongs(host.page, "remote");
-  console.log("party-room-check: OK a direct guest gets a fresh picture after Players");
+  console.log("party-room-check: OK a direct guest gets a fresh picture after Profile");
 }
 
 async function checkGuestPlays(browser, origin, host, { direct, action }, errors) {
