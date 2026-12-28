@@ -407,7 +407,7 @@ test("a tab whose name is starred is read like any other, and nothing of it reac
   assert.equal(plan.todayKey, 5);
   assert.equal(plan.isOffScreen("Tasks"), true);
   assert.equal(plan.isOffScreen("Events"), false);
-  assert.equal(plan.shown("Tasks", plan.rowsOn("Tasks", 5)[0], "Task"), null);
+  assert.equal(plan.shown("Tasks", plan.rowsOn("Tasks", 5)[0], "Description"), null);
   assert.deepEqual(plan.blocksFromNow().blocks, []);
   assert.deepEqual(plan.seasonTabs.map((contract) => contract.tab), [SEASONS_TAB]);
   assert.deepEqual(plan.seasonPeriods("Meals", plan.today), []);

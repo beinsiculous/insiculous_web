@@ -19,6 +19,9 @@ import { writeTogether } from "./profile-keeps.js";
 import { readKeepText } from "./read-keep.js";
 import { SAVED_CHANGE, SAVED_OVER, SAVED_REMOVALS } from "./saved-marks.js";
 
+/** What the button that makes the saved keep the profile's keep says, wherever a page has one. */
+export const COMMIT_SAVED_KEEP_LABEL = "Commit saved changes to my profile";
+
 const NOT_AS_SHOWN = "The saved changes are not as this page shows them any more, so nothing was done. Reload the page to see them as they are.";
 
 /** A profile's two keeps as they are stored, for a page to hand back with what it does to them. */

@@ -77,10 +77,10 @@ class FortKnightKeepSchemaTest(unittest.TestCase):
         self.assertEqual(self.problems(champion), [])
         self.assertEqual(self.problems(knight), [])
         champions_stone = next(stone for stone in champion["stones"] if stone["meta"]["stone"] == "fort-knight")
-        self.assertEqual(champions_stone["shared"], {"Tasks": ["Task"]})
+        self.assertEqual(champions_stone["shared"], {"Tasks": ["Description"]})
         knights_tasks = next(stone for stone in knight["stones"] if stone["meta"]["stone"] == "fort-knight")["tabs"]["Tasks"]
         self.assertEqual(len(knights_tasks), len(champions_stone["tabs"]["Tasks"]))
-        self.assertTrue(any(list(row) == ["Task"] for row in knights_tasks))
+        self.assertTrue(any(list(row) == ["Description"] for row in knights_tasks))
 
     def test_keeps_made_from_a_slab_laid_out_another_way_conform(self):
         keeps = run_node(MAKE_EVERY_KEEP, {"emptyTabs": [], "moved": True})

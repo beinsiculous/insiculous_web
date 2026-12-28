@@ -25,6 +25,11 @@ export function showChangesNotTaken(lines) {
   });
 }
 
+/** A fort by its name with the word Fort before it, unless the name already starts or ends with it. */
+function fortInWords(fortName) {
+  return /^fort|fort$/i.test(fortName.trim()) ? fortName.trim() : `Fort ${fortName.trim()}`;
+}
+
 /** The questions asked when the keep of the knight `person` comes back to its Champion. */
 export function questionsAboutAReturnedKeep(person) {
   return {
@@ -40,11 +45,11 @@ export function questionsAboutAReturnedKeep(person) {
       ],
       cancelLabel: "Cancel",
     }),
-    askAboutChanges: (sorted) => askAboutChanges({
+    askAboutChanges: (sorted, fortName) => askAboutChanges({
       title: `Changes in ${person}’s keep`,
       lead: `This is what differs in ${person}’s keep from the rows as they were handed out. Tick each change to put into the slab. A change left unticked leaves the slab as it was, and Cancel leaves everything as it was.`,
       sorted,
-      confirmLabel: "Put the ticked changes into the slab",
+      confirmLabel: `Accept ${person}’s changes to ${fortInWords(fortName)}`,
       tickedAtFirst: false,
     }),
   };

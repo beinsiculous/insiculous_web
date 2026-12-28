@@ -327,7 +327,7 @@ export const INVENTED_HEADERS = Object.freeze({
     "Time Start", "Time Finished", "Category", "Link",
   ],
   Shopping: ["Points", "Requirements"],
-  Tasks: ["Day Key", "Category", "Subject", "Task"],
+  Tasks: ["Day Key", "Category", "Subject", "Description"],
 });
 
 /** An invented household's slab as `[{ tab, rows }]`, header rows included, in the contract's tab order.

@@ -90,7 +90,7 @@ test('a formula cell reads as its cached text, and an ampersand as itself', asyn
   const tabs = inventedTabs();
   rowsOf(tabs, 'Tasks')[1][3] = { formula: 'CONCAT("Shake"," & sweep")', text: 'Shake & sweep' };
   const result = await read(tabs);
-  assert.equal(result.tabs.Tasks[0].Task, 'Shake & sweep');
+  assert.equal(result.tabs.Tasks[0].Description, 'Shake & sweep');
 });
 
 test('a number format with an escaped quote in it is still a number', async () => {
@@ -261,9 +261,9 @@ const REFUSALS = [
   ['a missing tab', (tabs) => tabs.splice(2, 1), 'The slab has no `Health` tab; a Fort Knight slab has ten tabs, one for each category.'],
   ['an extra tab', (tabs) => tabs.push({ tab: 'FortKnight', rows: [['Category']] }), 'The slab has a tab named `FortKnight`; a Fort Knight slab has its ten category tabs and no other.'],
   ['a required header renamed', (tabs) => { rowsOf(tabs, 'Friends&Family')[0][3] = 'Keeps'; }, 'The `Friends&Family` tab has a `Code` column, which makes it the people tab, and no `Keep` column. It needs columns headed `Code`, `Keep` and `Responsibility`, in any order; every other column is yours.'],
-  ['a required header left blank', (tabs) => { rowsOf(tabs, 'Tasks')[0][3] = null; }, 'The `Tasks` tab has no `Task` column. It needs columns headed `Day Key`, `Category`, `Subject` and `Task`, in any order; every other column is yours.'],
+  ['a required header left blank', (tabs) => { rowsOf(tabs, 'Tasks')[0][3] = null; }, 'The `Tasks` tab has no `Description` column. It needs columns headed `Day Key`, `Category`, `Subject` and `Description`, in any order; every other column is yours.'],
   ['a required header in another letter case', (tabs) => { rowsOf(tabs, 'Meals')[0][0] = 'season'; }, 'Cell A1 of the `Meals` tab must say `Season` exactly: the site reads that column by its header.'],
-  ['a required header misspelled under a mark', (tabs) => { rowsOf(tabs, 'Tasks')[0][2] = 'Subjects!'; }, 'The `Tasks` tab has no `Subject` column. It needs columns headed `Day Key`, `Category`, `Subject` and `Task`, in any order; every other column is yours.'],
+  ['a required header misspelled under a mark', (tabs) => { rowsOf(tabs, 'Tasks')[0][2] = 'Subjects!'; }, 'The `Tasks` tab has no `Subject` column. It needs columns headed `Day Key`, `Category`, `Subject` and `Description`, in any order; every other column is yours.'],
   ['a cell in a column with no header', (tabs) => { rowsOf(tabs, 'Health')[2][2] = 'a stray note'; }, 'Cell C3 of the `Health` tab is in a column with no header; write a header in cell C1 or clear the cell.'],
   ['two columns under one header', (tabs) => { rowsOf(tabs, 'Health')[0][1] = ' conditions'; }, 'The `Health` tab has two columns headed `conditions`, in cells A1 and B1; give each column its own header.'],
   ['a mark with no header', (tabs) => { rowsOf(tabs, 'Health')[0][1] = '!'; }, 'Cell B1 of the `Health` tab is a mark with no header; write the column\'s name before the `!`.'],
@@ -346,7 +346,7 @@ test('a column that is not required is the fort\'s own: added, renamed, moved or
   assert.equal(season.Emoji, '🌱');
   assert.equal(season['Season Start On The Sunday...'], rowsOf(inventedTabs(), 'Spirituality&Development')[1][1]);
   assert.deepEqual(Object.keys(result.tabs.Cleaning[0]), ['Area', 'Feng Shui', 'Room']);
-  assert.deepEqual(Object.keys(result.tabs.Tasks[0]), ['Task', 'Subject', 'Category', 'Day Key']);
+  assert.deepEqual(Object.keys(result.tabs.Tasks[0]), ['Description', 'Subject', 'Category', 'Day Key']);
   assert.equal(result.tabs.Tasks[0]['Day Key'], 1);
   assert.deepEqual(Object.keys(result.tabs['Friends&Family'][0]), ['Code', 'Date Verified', 'Initials', 'Keep', 'Responsibility']);
   assert.deepEqual(result.tabs.Shopping, []);

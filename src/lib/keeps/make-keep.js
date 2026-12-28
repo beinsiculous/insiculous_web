@@ -22,12 +22,13 @@ import { TYPES_EVERY_KNIGHT_CARRIES_WHOLE, headersReadOnTab } from "../slab/tab-
 import { codesOf, headerThatSaysWhose, isOneOfTheirRows, knightsPeople } from "./knights-rows.js";
 
 export const KEEP_FORMAT = "fort-knight-keep";
-/** 9 since a keep's stones say what type each tab is, and a Knight's carries what the types say.
+/** 10 since the tasks tab's column for the task is headed `Description`, where it was `Task`.
+ *  9 since a keep's stones say what type each tab is, and a Knight's carries what the types say.
  *  8 since a keep names its fort and says which row of the slab each of its rows is, and a Knight's
  *  carries its own rows as they were handed out. 7 since a fort's people are told apart by their `Code`, as 6 was for the header `Name`; 5 since a tab's columns became the fort's own, as 4 was for the mark becoming an exclamation
  *  point, 3 for starred tabs and 2 for starred columns. An open page that knows only the version before refuses
  *  the keep and asks for a reload, where it would otherwise draw it wrongly. */
-export const KEEP_VERSION = 9;
+export const KEEP_VERSION = 10;
 /** The oldest version still read: only today's. Every change to the format bumps old keeps out, and
  *  they are made again from the slab, until M rules otherwise. */
 export const OLDEST_KEEP_VERSION_READ = KEEP_VERSION;

@@ -28,8 +28,8 @@ export const TAB_TYPES = Object.freeze({
   blocks: Object.freeze({ words: "the blocks tab", trigger: "Block", required: ["Block", "Timeframe"], readWhenPresent: ["Emoji"], cannotBeMarked: [], isOnOneTab: true }),
   rooms: Object.freeze({ words: "the rooms tab", trigger: "Room", required: ["Room"], readWhenPresent: [], cannotBeMarked: ["Room"], isOnOneTab: true }),
   "kept-by-season": Object.freeze({ words: "a tab kept by season", trigger: SEASON_HEADER, required: [SEASON_HEADER], readWhenPresent: [], cannotBeMarked: [], isOnOneTab: false }),
-  events: Object.freeze({ words: "the events tab", trigger: null, required: ["Day Key", "Category"], readWhenPresent: [], cannotBeMarked: ["Day Key", "Category"], isOnOneTab: true }),
-  tasks: Object.freeze({ words: "the tasks tab", trigger: null, required: ["Day Key", "Category", "Subject", "Task"], readWhenPresent: [], cannotBeMarked: ["Day Key", "Category"], isOnOneTab: true }),
+  events: Object.freeze({ words: "the events tab", trigger: null, required: ["Day Key", "Category"], readWhenPresent: ["Description"], cannotBeMarked: ["Day Key", "Category"], isOnOneTab: true }),
+  tasks: Object.freeze({ words: "the tasks tab", trigger: null, required: ["Day Key", "Category", "Subject", "Description"], readWhenPresent: [], cannotBeMarked: ["Day Key", "Category"], isOnOneTab: true }),
   plain: Object.freeze({ words: "a plain tab", trigger: null, required: [], readWhenPresent: [], cannotBeMarked: [], isOnOneTab: false }),
 });
 

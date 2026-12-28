@@ -69,9 +69,9 @@ function cellReferences(rowXml) {
 // ----- the three edits -----
 
 test('a cell set is the only cell that differs, and text keeps the characters XML escapes', async () => {
-  const { before, after } = await patched(inventedTabs(), [{ kind: 'set', tab: 'Tasks', rowNumber: 2, header: 'Task', value: '  Shake <the> mats & "rugs"  ' }]);
-  assert.deepEqual(differences(before, after), ['Tasks!2!Task']);
-  assert.equal(rowAt(after, 'Tasks', 2).Task, 'Shake <the> mats & "rugs"');
+  const { before, after } = await patched(inventedTabs(), [{ kind: 'set', tab: 'Tasks', rowNumber: 2, header: 'Description', value: '  Shake <the> mats & "rugs"  ' }]);
+  assert.deepEqual(differences(before, after), ['Tasks!2!Description']);
+  assert.equal(rowAt(after, 'Tasks', 2).Description, 'Shake <the> mats & "rugs"');
 });
 
 test('a removed row is emptied where it is, and the rows after it keep their numbers', async () => {
@@ -90,14 +90,14 @@ test('a removed row is emptied where it is, and the rows after it keep their num
 
 test('two and three rows added in one patch are given rows counting up, tab by tab', async () => {
   const { before, after, result } = await patched(inventedTabs(), [
-    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': 3, Category: 'Meals', Subject: 'Shopping', Task: 'Write the list' } },
+    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': 3, Category: 'Meals', Subject: 'Shopping', Description: 'Write the list' } },
     { kind: 'append', tab: 'Events', cells: { 'Day Key': 4, Description: 'Dentist', Category: 'Operations' } },
-    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': 4, Category: 'JV', Subject: 'School', Task: 'Reading log' } },
+    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': 4, Category: 'JV', Subject: 'School', Description: 'Reading log' } },
     { kind: 'append', tab: 'Events', cells: { 'Day Key': 5, Description: 'Vet', Category: 'Operations' } },
-    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': 5, Category: 'Cleaning', Subject: 'Hall', Task: 'Sweep' } },
+    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': 5, Category: 'Cleaning', Subject: 'Hall', Description: 'Sweep' } },
   ]);
   assert.deepEqual(result.appended, [9, 5, 10, 6, 11]);
-  assert.deepEqual(after.tabs.Tasks.slice(-3).map((row) => [row[ROW_NUMBER], row.Task]), [[9, 'Write the list'], [10, 'Reading log'], [11, 'Sweep']]);
+  assert.deepEqual(after.tabs.Tasks.slice(-3).map((row) => [row[ROW_NUMBER], row.Description]), [[9, 'Write the list'], [10, 'Reading log'], [11, 'Sweep']]);
   assert.deepEqual(after.tabs.Events.slice(-2).map((row) => [row[ROW_NUMBER], row.Description]), [[5, 'Dentist'], [6, 'Vet']]);
   assert.equal(differences(before, after).every((key) => /^(Tasks!(9|10|11)|Events!(5|6))!/.test(key)), true);
 });
@@ -128,13 +128,13 @@ test('a row written as one empty tag is opened before a cell goes into it', asyn
 
 test('a row added after a cell was set past the last row goes under that one', async () => {
   const { after, result } = await patched(inventedTabs(), [
-    { kind: 'set', tab: 'Tasks', rowNumber: 9, header: 'Task', value: 'First' },
+    { kind: 'set', tab: 'Tasks', rowNumber: 9, header: 'Description', value: 'First' },
     { kind: 'set', tab: 'Tasks', rowNumber: 9, header: 'Day Key', value: 3 },
     { kind: 'set', tab: 'Tasks', rowNumber: 9, header: 'Category', value: 'Meals' },
-    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': 3, Category: 'Meals', Subject: 'Shopping', Task: 'Second' } },
+    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': 3, Category: 'Meals', Subject: 'Shopping', Description: 'Second' } },
   ]);
   assert.deepEqual(result.appended, [10]);
-  assert.deepEqual(after.tabs.Tasks.slice(-2).map((row) => row.Task), ['First', 'Second']);
+  assert.deepEqual(after.tabs.Tasks.slice(-2).map((row) => row.Description), ['First', 'Second']);
 });
 
 test('a row is added under a rules row, and under a row with only a cell kept to the slab', async () => {
@@ -147,9 +147,9 @@ test('a row is added under a rules row, and under a row with only a cell kept to
   const tasks = rowsOf(underAPrivateCell, 'Tasks');
   tasks[0].push('000 Private');
   tasks.push([null, null, null, null, 'a note to self']);
-  const { after, result } = await patched(underAPrivateCell, [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': 1, Category: 'Meals', Subject: 'Lunch', Task: 'Soup' } }]);
+  const { after, result } = await patched(underAPrivateCell, [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': 1, Category: 'Meals', Subject: 'Lunch', Description: 'Soup' } }]);
   assert.deepEqual(result.appended, [10]);
-  assert.equal(rowAt(after, 'Tasks', 10).Task, 'Soup');
+  assert.equal(rowAt(after, 'Tasks', 10).Description, 'Soup');
 });
 
 // ----- formulas -----
@@ -161,8 +161,8 @@ test('a formula is never written over, and a row that holds one is not removed',
   tasks[1][3] = { formula: 'UPPER("mats")', text: 'MATS' };
   tasks[2].push({ formula: 'LEN(D3)', text: '19' });
   const overAFormula = await refusal(tabs, [
-    { kind: 'set', tab: 'Tasks', rowNumber: 3, header: 'Task', value: 'fine' },
-    { kind: 'set', tab: 'Tasks', rowNumber: 2, header: 'Task', value: 'not fine' },
+    { kind: 'set', tab: 'Tasks', rowNumber: 3, header: 'Description', value: 'fine' },
+    { kind: 'set', tab: 'Tasks', rowNumber: 2, header: 'Description', value: 'not fine' },
   ]);
   assert.equal(overAFormula.reason, 'Cell D2 of the `Tasks` tab holds a formula, which is changed in the spreadsheet and not here.');
   assert.equal(overAFormula.editIndex, 1);
@@ -232,7 +232,7 @@ test('in a row whose cells do not say their column, a cell emptied moves no othe
     { kind: 'set', tab: 'Tasks', rowNumber: 3, header: 'Subject', value: 'Batch' },
   ], { cellsWithoutReferences: true });
   assert.deepEqual(differences(before, after), ['Tasks!2!Subject', 'Tasks!3!Subject']);
-  assert.equal(rowAt(after, 'Tasks', 2).Task, 'Shake out the mats');
+  assert.equal(rowAt(after, 'Tasks', 2).Description, 'Shake out the mats');
   assert.deepEqual(cellReferences(rowElements(await sheetText(result.bytes, 'Tasks'), 2)[0]), ['A2', 'B2', 'D2']);
 });
 

@@ -218,7 +218,8 @@ six games under its “The games” heading as a row of capsule-art tiles, each 
 cannot work without are fixed (`required` in `src/lib/slab/contract.js`): each must be on its tab
 under its exact header, in any column. `readWhenPresent` lists the columns the site also reads when
 a tab has them and does without when it has not: the day marks and the inspection on `Operations`,
-and the two season columns of `Spirituality&Development`, without which the days have no dates. Every other column is the fort's own, to add, rename, move or remove, and
+the two season columns of `Spirituality&Development`, without which the days have no dates, and
+`Description` on `Events`, which names an event's row on an options page. Every other column is the fort's own, to add, rename, move or remove, and
 is displayed under whatever header it has, so no page may read a column that is in neither list, and a page
 that reads one from `readWhenPresent` must draw sensibly without it. `Emoji` (`EMOJI_HEADER`) is
 one of those: on `Spirituality&Development`
@@ -256,7 +257,10 @@ tried by hand on a real slab, outside every repository, in Google Sheets and Lib
 `/fortknight/options/` for the Fort Knight stone and `/fortknight/<stone>/options/` for the other
 seven (`stoneOptionsPath()`, `src/components/StoneOptions.astro`), reached by an **Options** button
 that a stone's page and the Overview show only once their script has read a Champion's fort. The page
-draws every row of the stone's tabs as a disclosure of labelled inputs, the off-screen tabs and
+draws every row of the stone's tabs as a disclosure of labelled inputs, called by its `Description`
+cell where the tab has that column on the screen and the row has it filled (M, 2026-12-28; the tasks
+tab must have the column and the events tab is read for it) and otherwise by its row number and its
+first cells, the off-screen tabs and
 columns included (`editable-tab.js` works out the model, `row-editor.js` draws it): an input's kind
 comes from the shape of the value, a cell that takes one of a few values is a dropdown (a day key, a
 weekday, a `Keep`, a `Category`, a `Responsibility`, the room a day inspects; the cell's own value

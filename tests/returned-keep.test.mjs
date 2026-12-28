@@ -87,7 +87,7 @@ function answering({ approve = (sorted) => sorted.filter((entry) => entry.status
 
 const take = (keep, questions, holder = JUNIPER) => takeReturnedKeep({ profileId: PROFILE, holder, text: JSON.stringify(keep) }, questions);
 const profilesSlab = async () => readSlab(slabOfText(storedSlabText(PROFILE)).bytes);
-const tasksOfSlab = async () => (await profilesSlab()).tabs.Tasks.map((row) => row.Task);
+const tasksOfSlab = async () => (await profilesSlab()).tabs.Tasks.map((row) => row.Description);
 const storedFort = () => readKeepText(localStorage.getItem(keepKey(PROFILE))).keep;
 const reasonOf = (sorted, pattern) => sorted.find((entry) => pattern.test(describeChange(entry.change)))?.reason;
 const everything = () => JSON.stringify([...localStorage.items].sort());
@@ -95,9 +95,9 @@ const everything = () => JSON.stringify([...localStorage.items].sort());
 /** JV's keep with a task changed, one removed and one added, as the options page writes them. */
 function withThreeChanges(keep) {
   return edited(keep, [
-    { kind: 'set', tab: 'Tasks', rowIndex: placeOf(keep, 'Tasks', 4), header: 'Task', value: 'Pack the swimming bag' },
+    { kind: 'set', tab: 'Tasks', rowIndex: placeOf(keep, 'Tasks', 4), header: 'Description', value: 'Pack the swimming bag' },
     { kind: 'remove', tab: 'Tasks', rowIndex: placeOf(keep, 'Tasks', 7) },
-    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': '11', Category: 'JV', Subject: 'School', Task: 'Return the library books' } },
+    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': '11', Category: 'JV', Subject: 'School', Description: 'Return the library books' } },
   ]);
 }
 
@@ -124,7 +124,7 @@ test('a file that is not a keep, a Champion\'s on a knight\'s row, another knigh
 
 test('a bad file is refused before any question about saved changes', async () => {
   const keeps = await championsProfile();
-  assert.equal((await saveEdits(slabTextsOf(PROFILE), [{ kind: 'set', tab: 'Tasks', rowNumber: 2, header: 'Task', value: 'Beat the mats' }])).ok, true);
+  assert.equal((await saveEdits(slabTextsOf(PROFILE), [{ kind: 'set', tab: 'Tasks', rowNumber: 2, header: 'Description', value: 'Beat the mats' }])).ok, true);
   const questions = answering({ savedChanges: 'make' });
   const outcome = await take(keeps.AV, questions);
   assert.equal(outcome.status, 'refused');
@@ -161,7 +161,7 @@ test('an approved change, added row and removal each reach the slab and the fort
   assert.equal(tasks.includes('Return the library books'), true);
   assert.equal((await profilesSlab()).tabs.Events[0].Description, 'Library story hour');
   // The Overview draws the profile's stored fort, which is made again from the slab.
-  const fortsTasks = stoneOf(storedFort(), 'Tasks').tabs.Tasks.map((row) => row.Task);
+  const fortsTasks = stoneOf(storedFort(), 'Tasks').tabs.Tasks.map((row) => row.Description);
   assert.equal(fortsTasks.includes('Pack the swimming bag') && fortsTasks.includes('Return the library books') && !fortsTasks.includes('Brush Biscuit'), true);
   assert.equal(storedSavedSlabText(PROFILE), null);
 });
@@ -180,9 +180,9 @@ test('Cancel stores nothing, and so does approving nothing', async () => {
 test('a keep edited in its file, with no site involved, shows its changes', async () => {
   const keeps = await championsProfile();
   const returned = inItsFile(keeps.JV);
-  rowOf(returned, 'Tasks', 4).Task = 'Pack the swimming bag';
+  rowOf(returned, 'Tasks', 4).Description = 'Pack the swimming bag';
   rowOf(returned, 'Friends&Family', 3).Shirt = 'L';
-  addInItsFile(returned, 'Tasks', { 'Day Key': 6, Category: 'JV', Subject: 'Pets', Task: 'Clip Biscuit’s claws' });
+  addInItsFile(returned, 'Tasks', { 'Day Key': 6, Category: 'JV', Subject: 'Pets', Description: 'Clip Biscuit’s claws' });
   const questions = answering();
   const outcome = await take(returned, questions);
   assert.equal(outcome.status, 'taken');
@@ -240,8 +240,8 @@ test('a change to Code, Keep, Responsibility or a formula, to a row not theirs, 
   assert.equal(only(changing((keep) => { rowOf(keep, 'Tasks', 7).Subject = 'Dogs'; })).reason, 'The Subject cell of row 7 of the slab’s Tasks tab holds a formula, which is changed in the spreadsheet.');
   // A row the file says it was handed, which the slab says is AV's.
   const notTheirs = only(changing((keep) => {
-    addInItsFile(keep, 'Tasks', { 'Day Key': 5, Category: 'AV', Subject: 'Garden', Task: 'Pull up the tomatoes' }, 5);
-    stoneOf(keep, 'Tasks').handedOut.Tasks.push({ rowNumber: 5, cells: { 'Day Key': 5, Category: 'AV', Subject: 'Garden', Task: 'Water the tomatoes' } });
+    addInItsFile(keep, 'Tasks', { 'Day Key': 5, Category: 'AV', Subject: 'Garden', Description: 'Pull up the tomatoes' }, 5);
+    stoneOf(keep, 'Tasks').handedOut.Tasks.push({ rowNumber: 5, cells: { 'Day Key': 5, Category: 'AV', Subject: 'Garden', Description: 'Water the tomatoes' } });
   }));
   assert.deepEqual([notTheirs.status, notTheirs.reason], ['rejected', 'Row 5 of the slab’s Tasks tab is not JV’s to change.']);
   assert.equal(only(changing((keep) => addInItsFile(keep, 'Work', { Block: 'Small hours', Timeframe: '1:00 AM - 3:00 AM' }))).reason, 'The Work tab is the fort’s, and only its Champion changes it.');
@@ -251,10 +251,10 @@ test('a change to Code, Keep, Responsibility or a formula, to a row not theirs, 
   const NAMES_SOMEONE_ELSE = 'Category has to name JV or someone JV is responsible for, and nobody else.';
   for (const written of ['AV', 'JV & AV', 'JV & RV', 'JV & ', 'JV & Cleaning', null]) {
     assert.equal(only(changing((keep) => { rowOf(keep, 'Tasks', 4).Category = written; })).reason, NAMES_SOMEONE_ELSE, String(written));
-    assert.equal(only(changing((keep) => addInItsFile(keep, 'Tasks', { 'Day Key': 3, Category: written, Subject: 'Letters', Task: 'Post the letters' }))).reason, NAMES_SOMEONE_ELSE, String(written));
+    assert.equal(only(changing((keep) => addInItsFile(keep, 'Tasks', { 'Day Key': 3, Category: written, Subject: 'Letters', Description: 'Post the letters' }))).reason, NAMES_SOMEONE_ELSE, String(written));
   }
   // A row of another person's that the keep was never handed is no request at all.
-  assert.deepEqual(sortedOf(changing((keep) => addInItsFile(keep, 'Tasks', { 'Day Key': 5, Category: 'AV', Subject: 'Garden', Task: 'Pull up the tomatoes' }, 5))), []);
+  assert.deepEqual(sortedOf(changing((keep) => addInItsFile(keep, 'Tasks', { 'Day Key': 5, Category: 'AV', Subject: 'Garden', Description: 'Pull up the tomatoes' }, 5))), []);
   // Every one of them together goes nowhere near the slab.
   const before = storedSlabText(PROFILE);
   const outcome = await take(changing((keep) => {
@@ -275,8 +275,8 @@ test('a task for a royal the knight is responsible for is taken in, and one for 
   rowsOf(tabs, 'Tasks').push([4, 'GF', 'Visits', 'Drive to the clinic']);
   const keeps = await championsProfile(tabs);
   const returned = edited(keeps.JV, [
-    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': '6', Category: 'GF', Subject: 'Visits', Task: 'Collect the prescription' } },
-    { kind: 'set', tab: 'Tasks', rowIndex: placeOf(keeps.JV, 'Tasks', 9), header: 'Task', value: 'Drive to the surgery' },
+    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': '6', Category: 'GF', Subject: 'Visits', Description: 'Collect the prescription' } },
+    { kind: 'set', tab: 'Tasks', rowIndex: placeOf(keeps.JV, 'Tasks', 9), header: 'Description', value: 'Drive to the surgery' },
   ]);
   const outcome = await take(returned, answering());
   assert.equal(outcome.taken.length, 2);
@@ -314,9 +314,9 @@ test('a cell under a column the fort keeps off the screen, and a time, go into t
 test('three changes of which one stops the slab reading keep the other two', async () => {
   const keeps = await championsProfile();
   const returned = inItsFile(keeps.JV);
-  rowOf(returned, 'Tasks', 4).Task = 'Pack the swimming bag';
+  rowOf(returned, 'Tasks', 4).Description = 'Pack the swimming bag';
   rowOf(returned, 'Tasks', 7)['Day Key'] = 99;
-  addInItsFile(returned, 'Tasks', { 'Day Key': 6, Category: 'JV', Subject: 'Pets', Task: 'Clip Biscuit’s claws' });
+  addInItsFile(returned, 'Tasks', { 'Day Key': 6, Category: 'JV', Subject: 'Pets', Description: 'Clip Biscuit’s claws' });
   const outcome = await take(returned, answering());
   assert.equal(outcome.taken.length, 2);
   assert.equal(outcome.notTaken.length, 1);
@@ -342,7 +342,7 @@ test('two changes that only read together pass together', async () => {
 test('a change that throws while it is sorted rejects itself only', async () => {
   const keeps = await championsProfile();
   const returned = inItsFile(keeps.JV);
-  rowOf(returned, 'Tasks', 4).Task = 'Pack the swimming bag';
+  rowOf(returned, 'Tasks', 4).Description = 'Pack the swimming bag';
   // No file holds such a cell. It stands for whatever the sorting of one change might trip on.
   rowOf(returned, 'Tasks', 7).Category = { toString() { throw new Error('a cell that cannot be read'); } };
   const sorted = sortKnightsChanges(await profilesSlab(), returned, 'JV', 'FortKnight');
@@ -366,19 +366,19 @@ async function sharedRowRemoved(rowNumber, approve) {
   const returned = edited(keeps.JV, [{ kind: 'remove', tab: 'Tasks', rowIndex: placeOf(keeps.JV, 'Tasks', rowNumber) }]);
   const questions = answering({ approve });
   const outcome = await take(returned, questions);
-  return { outcome, entry: questions.asked.sorted[0], row: (await profilesSlab()).tabs.Tasks.find((task) => task.Task === (rowNumber === 9 ? 'Turn the compost' : 'Sunday lunch')) };
+  return { outcome, entry: questions.asked.sorted[0], row: (await profilesSlab()).tabs.Tasks.find((task) => task.Description === (rowNumber === 9 ? 'Turn the compost' : 'Sunday lunch')) };
 }
 
 test('a removed row that names several people is kept for everyone, kept for the others only, or removed', async () => {
   const kept = await sharedRowRemoved(9, () => []);
   assert.deepEqual(kept.entry.shared.others, ['AV']);
   assert.equal(kept.row.Category, 'JV & AV');
-  assert.deepEqual(kept.outcome.notTaken, ['Tasks, row 9: removed. It had Day Key 3, Category “JV & AV”, Subject “Garden”, Task “Turn the compost”. Not taken: You left it.']);
+  assert.deepEqual(kept.outcome.notTaken, ['Tasks, row 9: removed. It had Day Key 3, Category “JV & AV”, Subject “Garden”, Description “Turn the compost”. Not taken: You left it.']);
 
   globalThis.localStorage = new FakeStorage();
   const forTheOthers = await sharedRowRemoved(9, ([entry]) => [entry.shared.withoutTheKnight]);
   assert.equal(forTheOthers.row.Category, 'AV');
-  assert.equal(forTheOthers.row.Task, 'Turn the compost');
+  assert.equal(forTheOthers.row.Description, 'Turn the compost');
   assert.deepEqual([forTheOthers.outcome.taken.length, forTheOthers.outcome.notTaken], [1, []]);
 
   globalThis.localStorage = new FakeStorage();
@@ -396,7 +396,7 @@ test('a shared row that was one of the knight\'s people\'s has no answer that ta
 test('a row handed out as shared keeps its Category through a change to another cell, and its knight may take the other person out of it', async () => {
   const keeps = await championsProfile(tabsWithSharedTasks());
   const slab = await profilesSlab();
-  const other = edited(keeps.JV, [{ kind: 'set', tab: 'Tasks', rowIndex: placeOf(keeps.JV, 'Tasks', 9), header: 'Task', value: 'Turn the compost heap' }]);
+  const other = edited(keeps.JV, [{ kind: 'set', tab: 'Tasks', rowIndex: placeOf(keeps.JV, 'Tasks', 9), header: 'Description', value: 'Turn the compost heap' }]);
   assert.deepEqual(sortKnightsChanges(slab, other, 'JV', 'FortKnight').map((entry) => entry.status), ['ready']);
   const alone = inItsFile(keeps.JV);
   rowOf(alone, 'Tasks', 9).Category = 'JV';
@@ -408,7 +408,7 @@ test('a row that names one person, and a changed row, are not asked about as sha
   const keeps = await championsProfile(tabsWithSharedTasks());
   const returned = edited(keeps.JV, [
     { kind: 'remove', tab: 'Tasks', rowIndex: placeOf(keeps.JV, 'Tasks', 4) },
-    { kind: 'set', tab: 'Tasks', rowIndex: placeOf(keeps.JV, 'Tasks', 9), header: 'Task', value: 'Turn the compost heap' },
+    { kind: 'set', tab: 'Tasks', rowIndex: placeOf(keeps.JV, 'Tasks', 9), header: 'Description', value: 'Turn the compost heap' },
   ]);
   const sorted = sortKnightsChanges(await profilesSlab(), returned, 'JV', 'FortKnight');
   assert.deepEqual(sorted.map((entry) => [entry.status, entry.shared]), [['ready', undefined], ['ready', undefined]]);
@@ -426,7 +426,7 @@ test('a day added to Operations in the file is shown and rejected', async () => 
 
 async function withASavedChange() {
   const keeps = await championsProfile();
-  assert.equal((await saveEdits(slabTextsOf(PROFILE), [{ kind: 'set', tab: 'Tasks', rowNumber: 2, header: 'Task', value: 'Beat the mats' }])).ok, true);
+  assert.equal((await saveEdits(slabTextsOf(PROFILE), [{ kind: 'set', tab: 'Tasks', rowNumber: 2, header: 'Description', value: 'Beat the mats' }])).ok, true);
   return withThreeChanges(keeps.JV);
 }
 
@@ -512,7 +512,7 @@ test('a Category that is somebody else’s whole code is not read as two of the 
   const slab = await profilesSlab();
   const sortedOf = (category) => {
     const returned = inItsFile(keeps.J);
-    addInItsFile(returned, 'Tasks', { 'Day Key': 3, Category: category, Subject: 'Visits', Task: 'Sunday lunch' });
+    addInItsFile(returned, 'Tasks', { 'Day Key': 3, Category: category, Subject: 'Visits', Description: 'Sunday lunch' });
     return sortKnightsChanges(slab, returned, 'J', 'FortKnight').map((entry) => entry.status);
   };
   assert.deepEqual(sortedOf('G'), ['ready']);
@@ -524,7 +524,7 @@ test('a formula with a new result on the row does not hide that the slab already
   const tabs = inventedTabs();
   rowsOf(tabs, 'Tasks')[6][2] = { formula: 'UPPER("pets")', text: 'PETS' };
   const keeps = await championsProfile(tabs);
-  const returned = edited(keeps.JV, [{ kind: 'set', tab: 'Tasks', rowIndex: placeOf(keeps.JV, 'Tasks', 7), header: 'Task', value: 'Walk Biscuit' }]);
+  const returned = edited(keeps.JV, [{ kind: 'set', tab: 'Tasks', rowIndex: placeOf(keeps.JV, 'Tasks', 7), header: 'Description', value: 'Walk Biscuit' }]);
   // The slab already holds the change, and the spreadsheet has worked the formula out again.
   rowsOf(tabs, 'Tasks')[6][2] = { formula: 'UPPER("dogs")', text: 'DOGS' };
   rowsOf(tabs, 'Tasks')[6][3] = 'Walk Biscuit';
@@ -561,7 +561,7 @@ test('on a fort that keeps its people on Operations, a keep comes back and its c
   assert.deepEqual([outcome.taken.length, outcome.stored, outcome.notTaken], [4, 'remade', []]);
   const slab = await profilesSlab();
   assert.equal(slab.tabs.Operations.find((row) => row.Code === 'JV').Shirt, 'M');
-  const tasks = slab.tabs.Tasks.map((row) => row.Task);
+  const tasks = slab.tabs.Tasks.map((row) => row.Description);
   assert.equal(tasks.includes('Pack the swimming bag') && tasks.includes('Return the library books') && !tasks.includes('Brush Biscuit'), true);
   assert.equal(slab.tabs.Health.length, 14);
 });
@@ -587,7 +587,7 @@ test('a keep handed out before the fort moved its tabs has each change to a move
   const keeps = await championsProfile();
   const returned = edited(keeps.JV, [
     { kind: 'set', tab: 'Friends&Family', rowIndex: placeOf(keeps.JV, 'Friends&Family', 3), rowNumber: 3, header: 'Shirt', value: 'M' },
-    { kind: 'set', tab: 'Tasks', rowIndex: placeOf(keeps.JV, 'Tasks', 4), header: 'Task', value: 'Pack the swimming bag' },
+    { kind: 'set', tab: 'Tasks', rowIndex: placeOf(keeps.JV, 'Tasks', 4), header: 'Description', value: 'Pack the swimming bag' },
   ]);
   localStorage.setItem(slabKey(PROFILE), slabText('FortKnight.xlsx', buildSlabFile(inventedTabsMoved())));
   const sorted = sortKnightsChanges(await profilesSlab(), returned, 'JV', 'FortKnight');
