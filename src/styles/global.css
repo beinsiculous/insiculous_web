@@ -367,6 +367,18 @@ header .nav-profile select {
   padding: 0;
   margin: 0.15rem 0 0;
 }
+.changes-dialog-shared {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.changes-dialog-shared legend {
+  padding: 0;
+  overflow-wrap: anywhere;
+}
 .changes-dialog-status:empty {
   display: none;
 }

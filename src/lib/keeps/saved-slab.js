@@ -104,15 +104,29 @@ export async function makeSavedSlabTheProfiles(profileId, shown = null) {
   if (texts.savedText === null) return { ok: false, reason: "No changes are saved, so the profile’s slab is as it was." };
   const saved = slabOfText(texts.savedText);
   if (saved === null) return { ok: false, reason: UNREADABLE_SAVED_CHANGES };
-  const made = await keepsOfSlab(saved.bytes, fortNameOfSlab(saved.name));
-  if (!made.ok) return { ok: false, reason: `The slab with the saved changes no longer reads, so it was not made the profile’s. ${made.reason}` };
+  const written = await storeSlabWithItsFile(texts, saved.name, saved.bytes);
+  return written.ok || !written.doesNotRead ? written : { ok: false, reason: `The slab with the saved changes no longer reads, so it was not made the profile’s. ${written.reason}` };
+}
+
+/** Store `bytes`, a slab under the file name `name`, as the profile's slab with no saved slab
+ *  beside it, and make the profile's stored file again from it, all together. `texts` is the two
+ *  slabs as the caller read them (slabTextsOf), and the write is refused when they have changed.
+ *  The stored file is made again when the slab makes a file of the same type for the same person,
+ *  and is otherwise left as it is.
+ *
+ *  Resolves `{ ok: true, stored }`, `stored` one of `"remade"`, `"left"` and `"none"`, or
+ *  `{ ok: false, reason }` with nothing changed, `doesNotRead` true when the slab made no keeps. */
+export async function storeSlabWithItsFile(texts, name, bytes) {
+  const { profileId } = texts;
+  const made = await keepsOfSlab(bytes, fortNameOfSlab(name));
+  if (!made.ok) return { ok: false, reason: made.reason, doesNotRead: true };
   const keepText = storedKeepText(profileId);
-  const write = { [slabKey(profileId)]: texts.savedText, [savedSlabKey(profileId)]: null };
+  const write = { [slabKey(profileId)]: slabText(name, bytes), [savedSlabKey(profileId)]: null };
   let stored = "none";
   if (keepText !== null) {
     const file = readKeepText(keepText);
     const holder = file.ok
-      ? made.holders.find((candidate) => candidate.made && candidate.type === file.keep.meta.type && (isTheFortsChampion(file.keep, candidate, saved.name) || normalizeName(candidate.person) === normalizeName(file.keep.meta.person)))
+      ? made.holders.find((candidate) => candidate.made && candidate.type === file.keep.meta.type && (isTheFortsChampion(file.keep, candidate, name) || normalizeName(candidate.person) === normalizeName(file.keep.meta.person)))
       : undefined;
     stored = holder === undefined ? "left" : "remade";
     if (holder !== undefined) write[keepKey(profileId)] = JSON.stringify(holder.keep);

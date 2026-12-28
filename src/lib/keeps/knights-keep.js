@@ -24,7 +24,7 @@ import { headersOfRows, readKeep, readKeepText } from "./read-keep.js";
 export const TABS_A_KNIGHT_ADDS_TO = Object.freeze(["Events", "Tasks"]);
 /** The headers of `Friends&Family` a knight never changes: they say who a person is, which keep
  *  they receive and whose rows a knight may change. */
-const HEADERS_ONLY_A_CHAMPION_CHANGES = Object.freeze(["Code", "Keep", "Responsibility"]);
+export const HEADERS_ONLY_A_CHAMPION_CHANGES = Object.freeze(["Code", "Keep", "Responsibility"]);
 const PEOPLE_TAB = "Friends&Family";
 const DAY_KEYS = Array.from({ length: DAYS_IN_A_FORTNIGHT }, (unused, index) => String(index + 1));
 const PLAIN_NUMBER = /^-?\d+(\.\d+)?$/;

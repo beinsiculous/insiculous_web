@@ -53,17 +53,41 @@ function opened(dialog, answer) {
 
 /** Ask which changes to take. `sorted` is take-changes.js's list: a ready change has a tick box,
  *  ticked when `tickedAtFirst`; an added row the slab already has has one too, never ticked at first;
- *  a rejected change is shown with its reason and no box. Resolves the changes ticked when
- *  `confirmLabel` is pressed, or null when the dialog is cancelled, by its button or by Escape. */
+ *  a rejected change is shown with its reason and no box. A removal of a row shared with other
+ *  people (`shared`, returned-keep.js) has three answers in place of the box: keep the row for
+ *  everyone, which is chosen at first, keep it for the others only, where that can be, or remove it.
+ *  Resolves the changes to make when `confirmLabel` is pressed, a row kept for the others as its
+ *  `shared.withoutTheKnight`, or null when the dialog is cancelled, by its button or by Escape. */
 export function askAboutChanges({ title, lead, sorted, confirmLabel, tickedAtFirst }) {
   const { dialog, form } = buildDialog(title);
   form.appendChild(element("p", null, lead));
   const list = element("ul", "changes-dialog-list");
   list.setAttribute("role", "list");
-  const boxes = [];
-  for (const entry of sorted) {
+  // One for each entry a person answers: the change to make for the answer given, or null.
+  const answers = [];
+  for (const [index, entry] of sorted.entries()) {
     const item = element("li");
-    if (entry.status === "rejected") {
+    if (entry.shared) {
+      const group = element("fieldset", "changes-dialog-shared");
+      group.append(element("legend", null, describeChange(entry.change)), element("p", "muted", `This row is shared with ${entry.shared.others.join(", ")}.`));
+      const choices = [
+        { label: "Keep it for everyone", change: null },
+        ...(entry.shared.withoutTheKnight === null ? [] : [{ label: `Keep it for ${entry.shared.others.join(" and ")} only`, change: entry.shared.withoutTheKnight }]),
+        { label: "Remove it for everyone", change: entry.change },
+      ];
+      const radios = choices.map((choice, place) => {
+        const label = element("label", "changes-dialog-choice");
+        const radio = element("input");
+        radio.type = "radio";
+        radio.name = `changesDialog${dialogCount}Row${index}`;
+        radio.checked = place === 0;
+        label.append(radio, element("span", null, choice.label));
+        group.appendChild(label);
+        return { radio, change: choice.change };
+      });
+      item.appendChild(group);
+      answers.push(() => radios.find(({ radio }) => radio.checked)?.change ?? null);
+    } else if (entry.status === "rejected") {
       item.append(element("p", null, describeChange(entry.change)), element("p", "muted", `Not taken: ${entry.reason}`));
     } else {
       const label = element("label", "changes-dialog-choice");
@@ -73,7 +97,7 @@ export function askAboutChanges({ title, lead, sorted, confirmLabel, tickedAtFir
       label.append(box, element("span", null, describeChange(entry.change)));
       item.appendChild(label);
       if (entry.status === "already-there") item.appendChild(element("p", "muted", "The slab already has a row like this one, so it is not ticked."));
-      boxes.push({ box, change: entry.change });
+      answers.push(() => (box.checked ? entry.change : null));
     }
     list.appendChild(item);
   }
@@ -82,7 +106,7 @@ export function askAboutChanges({ title, lead, sorted, confirmLabel, tickedAtFir
   const confirm = button(confirmLabel);
   cancel.addEventListener("click", () => dialog.close());
   confirm.addEventListener("click", () => {
-    approved = boxes.filter(({ box }) => box.checked).map(({ change }) => change);
+    approved = answers.map((answer) => answer()).filter((change) => change !== null);
     dialog.close();
   });
   const actions = element("div", "button-row");

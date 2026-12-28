@@ -6,7 +6,10 @@
 // is recorded. The whole loop runs inside that: upload an invented slab, save the Champion's fort,
 // download a Knight's keep, load that downloaded file back, and open the pages that draw the saved
 // keep. Then a Champion changes a cell of the slab on an options page, saves it, makes the saved slab
-// the profile's and downloads it, and the downloaded file is read back as a slab. A page is fetched
+// the profile's and downloads it, and the downloaded file is read back as a slab. Last, a keep goes
+// out and comes back: a knight changes two tasks of their keep and downloads it, the Champion
+// replaces that knight's keep with the file, approves one change and leaves the other, copies the
+// one not taken, and the slab downloaded after holds the one and not the other. A page is fetched
 // online, as any page is, and may fetch nothing but its own files; once it holds the household's
 // file, it may request nothing at all.
 //
@@ -162,6 +165,94 @@ await offline(async () => {
   await page.waitForTimeout(250);
 });
 
+// A keep goes out and comes back. The knight's keep is put on the profile, changed on an options
+// page and downloaded, as the knight would on their own device.
+await page.goto(`${origin}/profile/`, { waitUntil: "networkidle" });
+await offline(async () => {
+  await page.getByRole("button", { name: "Set as profile’s keep: JV" }).click();
+  await page.waitForFunction(() => /holds JV’s keep/.test(document.getElementById("keepStatus").textContent), null, { timeout: 5000 });
+});
+
+await page.goto(`${origin}/fortknight/options/`, { waitUntil: "networkidle" });
+await offline(async () => {
+  await page.waitForSelector("#optionsForm:not([hidden])", { timeout: 5000 });
+  const tasks = page.locator("#optionsBody > section", { has: page.locator("h2", { hasText: /^Tasks$/ }) });
+  const rows = tasks.locator("details.row-editor-row");
+  await rows.nth(0).locator("summary").click();
+  await rows.nth(0).getByLabel("Task", { exact: true }).fill("Pack the swimming bag");
+  await rows.nth(1).locator("summary").click();
+  await rows.nth(1).getByLabel("Task", { exact: true }).fill("Walk Biscuit");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await page.waitForFunction(() => document.getElementById("optionsSaveStatus").textContent.startsWith("Saved in the keep on this profile. 2 changes"), null, { timeout: 15000 });
+  await page.waitForTimeout(250);
+});
+
+let returnedKeepText = "";
+await page.goto(`${origin}/profile/`, { waitUntil: "networkidle" });
+await offline(async () => {
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Download: JV", exact: true }).click(),
+  ]);
+  check(download.suggestedFilename() === "JV_FortKnight.json", `unexpected name for the changed keep: ${download.suggestedFilename()}`);
+  returnedKeepText = readFileSync(await download.path(), "utf8");
+  // Back on the Champion's device: the fort is the profile's file again.
+  await page.getByRole("button", { name: "Set as profile’s fort: RV" }).click();
+  await page.waitForFunction(() => /holds RV’s fort/.test(document.getElementById("keepStatus").textContent), null, { timeout: 5000 });
+
+  const [chooser] = await Promise.all([
+    page.waitForEvent("filechooser"),
+    page.getByRole("button", { name: "Replace: JV", exact: true }).click(),
+  ]);
+  await chooser.setFiles({ name: "JV_FortKnight.json", mimeType: "application/json", buffer: Buffer.from(returnedKeepText) });
+  const asking = page.locator("dialog.changes-dialog[open]");
+  await asking.waitFor({ timeout: 15000 });
+  check((await asking.locator("input[type=checkbox]").count()) === 2, "the pop-up should offer the keep's two changes, each with a tick box");
+  check((await asking.locator("input[type=checkbox]:checked").count()) === 0, "no change of a keep is ticked before the Champion ticks it");
+  await asking.getByLabel(/Pack the swimming bag/).check();
+  await asking.getByRole("button", { name: "Put the ticked changes into the slab" }).click();
+  await page.waitForFunction(() => document.getElementById("savedSlabStatus").textContent.startsWith("1 change from JV’s keep is now in the slab of profile vale-fort. The profile’s fort was made again from it."), null, { timeout: 15000 });
+
+  // The change that was left is listed, and copied. The browser's clipboard is stood in for, first
+  // by one that takes the text and then by one that refuses, since a headless browser's own answer
+  // is not the same from one machine to the next.
+  const notTaken = page.locator("dialog.changes-dialog[open]");
+  await notTaken.locator(".changes-dialog-lines li").first().waitFor({ timeout: 5000 });
+  const line = "Tasks, row 7: Task changed from “Brush Biscuit” to “Walk Biscuit”. Not taken: You left it.";
+  check((await notTaken.locator(".changes-dialog-lines li").allTextContents()).join("|") === line, "the pop-up after should list the one change that was left, with its reason");
+  await page.evaluate(() => {
+    window.copiedByTheGate = [];
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async (text) => { window.copiedByTheGate.push(text); } } });
+  });
+  await notTaken.getByRole("button", { name: "Copy rejected changes" }).click();
+  await page.waitForFunction(() => document.querySelector("dialog.changes-dialog[open] .changes-dialog-status").textContent === "Copied the line.", null, { timeout: 5000 });
+  check((await page.evaluate(() => window.copiedByTheGate.join("|"))) === line, "the copied text should hold the change that was not taken and its reason");
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: async () => { throw new Error("refused"); } } });
+  });
+  await notTaken.getByRole("button", { name: "Copy rejected changes" }).click();
+  await page.waitForFunction(() => document.querySelector("dialog.changes-dialog[open] .changes-dialog-status").textContent.startsWith("This browser would not copy them."), null, { timeout: 5000 });
+  check((await page.evaluate(() => String(getSelection()))).includes("Walk Biscuit"), "with the clipboard refused, the lines should be selected where they stand");
+  await notTaken.getByRole("button", { name: "Close" }).click();
+
+  const [slabDownload] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Download: the slab" }).click(),
+  ]);
+  const slab = await readSlab(new Uint8Array(readFileSync(await slabDownload.path())));
+  check(slab.ok, `the slab downloaded after a keep was taken in does not read: ${slab.reason}`);
+  const tasks = slab.ok ? slab.tabs.Tasks.map((row) => row.Task) : [];
+  check(tasks.includes("Pack the swimming bag"), "the slab should carry the knight's change that was approved");
+  check(tasks.includes("Brush Biscuit") && !tasks.includes("Walk Biscuit"), "the slab should not carry the knight's change that was left");
+  check(tasks.includes("Beat the mats"), "the slab should still carry the cell the Champion changed before");
+});
+
+await page.goto(`${origin}/fortknight/days/2/`, { waitUntil: "networkidle" });
+await offline(async () => {
+  check((await page.locator("#fortnight").textContent()).includes("Pack the swimming bag"), "day 2 should show the fort made again with the knight's change in it");
+  await page.waitForTimeout(250);
+});
+
 check(forbiddenRequests.length === 0, `requests were made that a page holding a household's plan must not make:\n  ${forbiddenRequests.join("\n  ")}`);
 } finally {
   await browser.close();
@@ -173,4 +264,4 @@ if (failures.length) {
   for (const failure of failures) console.error(`  - ${failure}`);
   process.exit(1);
 }
-console.log("offline check: a slab became keeps, a keep was saved, downloaded and loaded back, the fortnight was drawn, and a cell of the slab was changed, saved, made the profile's and downloaded, with no request made");
+console.log("offline check: a slab became keeps, a keep was saved, downloaded and loaded back, the fortnight was drawn, a cell of the slab was changed, saved, made the profile's and downloaded, and a knight's keep was changed, sent back and taken in one change at a time, with no request made");

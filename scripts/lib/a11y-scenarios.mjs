@@ -97,6 +97,39 @@ const PROFILE_WITH_CHANGED_KNIGHTS_KEEP_SEED = {
   "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE),
   [SEEDED_KEEP_KEY]: JSON.stringify(knightsKeepChanged.keep),
 };
+// A keep that comes back to its Champion, against a slab in which the knight shares a task: a task
+// changed and one added, the shared task removed, which has three answers, and a `Keep` changed in
+// the file, which the site rejects. It rides in as the invented slab does.
+const RETURNED_KEEP_HANDOVER_KEY = "gate.returned-keep";
+const tabsWithASharedTask = inventedTabsWithStars();
+rowsOf(tabsWithASharedTask, "Tasks").push([3, "JV & AV", "Garden", "Turn the compost"]);
+const slabWithASharedTaskBytes = buildSlabFile(tabsWithASharedTask);
+const slabWithASharedTask = await readSlab(slabWithASharedTaskBytes);
+if (!slabWithASharedTask.ok) throw new Error(`the invented slab with a shared task was refused: ${slabWithASharedTask.reason}`);
+const stonesWithASharedTask = chisel(slabWithASharedTask);
+const [championOfTheSharedTask, knightOfTheSharedTask] = keepHolders(stonesWithASharedTask);
+const handedOutKeep = readKeepText(JSON.stringify(makeKeep(stonesWithASharedTask, knightOfTheSharedTask)));
+if (!handedOutKeep.ok) throw new Error(`the invented knight's keep was refused: ${handedOutKeep.reason}`);
+const returnedKeep = withKnightsEdits(handedOutKeep.keep, [
+  { kind: "set", tab: "Tasks", rowIndex: 1, rowNumber: 7, header: "Task", value: "Brush and feed Biscuit" },
+  { kind: "remove", tab: "Tasks", rowIndex: 2, rowNumber: 9 },
+  { kind: "append", tab: "Tasks", cells: { "Day Key": "11", Category: "JV", Subject: "School", Task: "Return the library books" } },
+]);
+if (!returnedKeep.ok) throw new Error(`the invented knight's keep could not be changed: ${returnedKeep.reason}`);
+const peopleOfTheReturnedKeep = returnedKeep.keep.stones.find((stone) => stone.meta.stone === "folk-knowledge").tabs["Friends&Family"];
+peopleOfTheReturnedKeep.find((row) => row.Code === "JV").Keep = "Champion";
+const PROFILE_WITH_A_KEEP_TO_TAKE_SEED = {
+  "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE),
+  [SEEDED_KEEP_KEY]: JSON.stringify(makeKeep(stonesWithASharedTask, championOfTheSharedTask)),
+  [slabKey(SEEDED_PROFILE.activeWeightsId)]: slabText("FortKnight.xlsx", slabWithASharedTaskBytes),
+  [RETURNED_KEEP_HANDOVER_KEY]: JSON.stringify(returnedKeep.keep),
+};
+const slabWithASharedTaskChanged = await patchSlab(slabWithASharedTaskBytes, [{ kind: "set", tab: "Tasks", rowNumber: 2, header: "Task", value: "Beat the mats" }]);
+if (!slabWithASharedTaskChanged.ok) throw new Error(`the invented slab with a shared task could not be changed: ${slabWithASharedTaskChanged.reason}`);
+const PROFILE_WITH_A_KEEP_TO_TAKE_AND_SAVED_CHANGES_SEED = {
+  ...PROFILE_WITH_A_KEEP_TO_TAKE_SEED,
+  [savedSlabKey(SEEDED_PROFILE.activeWeightsId)]: slabText("FortKnight.xlsx", slabWithASharedTaskChanged.bytes),
+};
 // A newer slab from the spreadsheet, in which one of the rows changed on the site has changed too:
 // offered the saved changes, it takes two and one is rejected.
 const newerTabs = inventedTabsWithStars();
@@ -332,6 +365,62 @@ const takeNewerSlab = async () => {
   return "the pop-up offering the saved changes did not open";
 };
 
+// A knight's keep sent back: Replace on its row of the Keep panel, and the pop-up that comes first,
+// which asks about each change, or about the changes saved on the site when there are any.
+const replaceAKeep = async () => {
+  const menu = document.querySelector("details.menu");
+  if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+  const text = localStorage.getItem("gate.returned-keep");
+  const input = document.getElementById("replaceKeepInput");
+  if (!(input instanceof HTMLInputElement) || !text) return "the Replace input or the returned keep is missing";
+  localStorage.removeItem("gate.returned-keep");
+  // The Keep panel lists the slab's keeps once it has made them.
+  let replace;
+  for (let attempt = 0; attempt < 50 && !replace; attempt += 1) {
+    replace = [...document.querySelectorAll("#keepRows button")].find((button) => button.getAttribute("aria-label") === "Replace: JV");
+    if (!replace) await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  if (!replace) return "the Keep panel has no Replace button for JV’s keep";
+  // The button opens the browser's file chooser, which a script cannot answer: the file is put
+  // into the input behind it, as choosing it would.
+  replace.click();
+  const transfer = new DataTransfer();
+  transfer.items.add(new File([text], "JV_FortKnight.json", { type: "application/json" }));
+  input.files = transfer.files;
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+  return true;
+};
+
+// The same, with nothing ticked put in: the pop-up that lists what was not taken.
+const leaveAKeepsChanges = async () => {
+  const menu = document.querySelector("details.menu");
+  if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+  const text = localStorage.getItem("gate.returned-keep");
+  const input = document.getElementById("replaceKeepInput");
+  if (!(input instanceof HTMLInputElement) || !text) return "the Replace input or the returned keep is missing";
+  localStorage.removeItem("gate.returned-keep");
+  let replace;
+  for (let attempt = 0; attempt < 50 && !replace; attempt += 1) {
+    replace = [...document.querySelectorAll("#keepRows button")].find((button) => button.getAttribute("aria-label") === "Replace: JV");
+    if (!replace) await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  if (!replace) return "the Keep panel has no Replace button for JV’s keep";
+  replace.click();
+  const transfer = new DataTransfer();
+  transfer.items.add(new File([text], "JV_FortKnight.json", { type: "application/json" }));
+  input.files = transfer.files;
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+  for (let attempt = 0; attempt < 50; attempt += 1) {
+    const confirm = [...document.querySelectorAll("dialog.changes-dialog[open] button")].find((button) => button.textContent === "Put the ticked changes into the slab");
+    if (confirm) {
+      confirm.click();
+      return true;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  return "the pop-up asking about the keep’s changes did not open";
+};
+
 const expectStackedGameChrome = () => {
   const chrome = document.querySelector(".game-chrome");
   if (!chrome) return "no game chrome";
@@ -521,6 +610,33 @@ export const OPENED_ELEMENT_ROUTES = [
     viewport,
     waitFor: "dialog.changes-dialog[open] .changes-dialog-lines li",
     open: takeNewerSlab,
+  })),
+  ...[["a returned keep’s changes", undefined], ["a returned keep’s changes, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+    route: "/profile/",
+    seed: PROFILE_WITH_A_KEEP_TO_TAKE_SEED,
+    label,
+    shots: true,
+    viewport,
+    waitFor: "dialog.changes-dialog[open] input[type=radio]",
+    open: replaceAKeep,
+  })),
+  ...[["a returned keep’s changes not taken", undefined], ["a returned keep’s changes not taken, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+    route: "/profile/",
+    seed: PROFILE_WITH_A_KEEP_TO_TAKE_SEED,
+    label,
+    shots: true,
+    viewport,
+    waitFor: "dialog.changes-dialog[open] .changes-dialog-lines li",
+    open: leaveAKeepsChanges,
+  })),
+  ...[["a returned keep meets saved changes", undefined], ["a returned keep meets saved changes, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+    route: "/profile/",
+    seed: PROFILE_WITH_A_KEEP_TO_TAKE_AND_SAVED_CHANGES_SEED,
+    label,
+    shots: true,
+    viewport,
+    waitFor: "dialog.changes-dialog[open] button",
+    open: replaceAKeep,
   })),
   {
     route: "/profile/",

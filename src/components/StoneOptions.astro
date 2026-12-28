@@ -17,7 +17,7 @@
 // keep (src/lib/keeps/knights-keep.js): the rows handed out as its holder's, with tasks and events
 // added and removed. Save writes straight into the keep on the profile, since a keep has no second
 // copy to settle, and the changes are whatever differs from the rows as they were handed out. The
-// Champion's side, taking them into the slab, is not built, and the page says so.
+// Champion takes them into the slab from the Profile page's Keep panel (returned-keep.js).
 import FaceLayout from "../layouts/FaceLayout.astro";
 import { facePath, stonePath } from "../lib/faces.js";
 
@@ -160,7 +160,7 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
     if (changes.length === 0) {
       changed.appendChild(element("p", "muted", "Nothing in this keep is changed since it was handed out."));
     } else {
-      changed.appendChild(element("p", "muted", "What differs in this keep from the rows as they were handed out, on every stone. A keep you download carries them. The site does not yet take a keep’s changes into the fort’s slab, so until it does, tell your fort’s Champion what you changed."));
+      changed.appendChild(element("p", "muted", "What differs in this keep from the rows as they were handed out, on every stone. A keep you download carries them. Send that file to your fort’s Champion, who takes each change into the fort’s slab or leaves it, from the Profile page, and then sends you a new keep."));
       const lines = element("ul");
       for (const change of changes) lines.appendChild(element("li", null, describeChange(change)));
       changed.appendChild(lines);
@@ -356,7 +356,7 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
       }
       knight = { profileId: stored.profileId, keep: stored.keep, keepText: storedKeepText(stored.profileId) };
       document.getElementById("optionsIntro").textContent = "You change your own rows here, and those of the people you are responsible for. The keep stays in your browser and is never uploaded.";
-      document.getElementById("optionsSaveNote").textContent = "What you type is lost if you leave this page before you save. Save writes your changes into the keep on this profile, and the site’s pages show them. The keep you download from the Profile page carries them. The site does not yet take them into the fort’s slab.";
+      document.getElementById("optionsSaveNote").textContent = "What you type is lost if you leave this page before you save. Save writes your changes into the keep on this profile, and the site’s pages show them. The keep you download from the Profile page carries them: send that file to your fort’s Champion, who takes each change into the fort’s slab or leaves it.";
       drawKnight();
       form.hidden = false;
       return;
