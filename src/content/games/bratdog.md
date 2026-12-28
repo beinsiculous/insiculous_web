@@ -11,7 +11,7 @@ winConditions:
   - 'Party takes two to eight dogs. The last one running wins, and if the last ones fall together it is a draw.'
 status: 'playable'
 wasm: '/games/bratdog/v21/game.js'
-editor: '/playground/snake/v10/game.js'
+editor: '/playground/snake/v11/game.js'
 controller:
   maxPlayers: 8
   hostPlaysLocally: true
@@ -24,9 +24,6 @@ screenshots:
     alt: 'P1 rounds a corner as a chili dog and P2 as a pig in a blanket, with a bacon bone and a pretzel on the floor.'
   - src: '/images/bratdog-players-outfits.png'
     alt: 'The guest in seat P2 looks up in the Turn pose, dressed as a pig in a blanket with a bow and pig ears.'
-editorScreenshot:
-  src: '/images/bratdog-play.png'
-  alt: 'Frank rounds a corner in a spiked collar. Beans turns the other way in a picnic bow.'
 capsule: '/images/capsules/ai_bratdog_capsule_256x256.png'
 namePlate: '/images/capsules/ai_bratdog_name_256x64.png'
 order: 4
