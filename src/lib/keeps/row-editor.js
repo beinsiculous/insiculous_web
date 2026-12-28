@@ -13,6 +13,7 @@
 //
 // Everything is built with createElement and textContent: a cell is a household's own text and is
 // never treated as markup.
+import { DESCRIPTION_HEADER } from "../slab/contract.js";
 import { element } from "./keep-view.js";
 import { hasSeveralLines, kindOfValue, typedText } from "./editable-tab.js";
 
@@ -29,15 +30,19 @@ function nameOf(row) {
   return row.name ?? `Row ${row.rowNumber}`;
 }
 
-/** A row in a few words, for its disclosure: its first filled cells that are not kept off the screen. */
-function summaryOf(model, row) {
+/** A row in a few words, for its disclosure: its description where the tab has one on the screen and
+ *  the row has it filled, and otherwise its name and its first filled cells that are not kept off the
+ *  screen. `note` follows either: what is becoming of the row. */
+function summaryOf(model, row, note = "") {
+  const description = model.offScreenHeaders.includes(DESCRIPTION_HEADER) ? "" : shown(row.cells[DESCRIPTION_HEADER]).trim();
+  if (description !== "") return `${description}${note}`;
   const values = model.headers
     .filter((header) => !model.offScreenHeaders.includes(header))
     .map((header) => row.cells[header])
     .filter((value) => kindOfValue(value) !== null && typeof value !== "boolean")
     .slice(0, MOST_VALUES_IN_A_SUMMARY)
     .map(shown);
-  return values.length === 0 ? nameOf(row) : `${nameOf(row)}: ${values.join(", ")}`;
+  return values.length === 0 ? `${nameOf(row)}${note}` : `${nameOf(row)}${note}: ${values.join(", ")}`;
 }
 
 /** Draw `model` (editable-tab.js). `idPrefix` starts every id the editor gives out, so two tabs on
@@ -227,7 +232,7 @@ export function drawTabEditor(model, idPrefix) {
   /** A row that was handed out and is in the keep no longer, with the choice to put it back. */
   function drawRemovedRow(row) {
     const name = `Row ${row.rowNumber}`;
-    const { item, details, fields, rowRefusal } = rowShell(summaryOf(model, { ...row, name: `${name}, removed` }), `${name} of ${model.tab}, removed`);
+    const { item, details, fields, rowRefusal } = rowShell(summaryOf(model, row, ", removed"), `${name} of ${model.tab}, removed`);
     const headers = model.headers.filter((header) => kindOfValue(row.cells[header]) !== null);
     fields.append(...headers.map((header) => field(header, row.cells[header], model.kinds[header], false, true).wrapper));
     const putBack = rowChoice(fields, `Put ${name.toLowerCase()} back when saving`);

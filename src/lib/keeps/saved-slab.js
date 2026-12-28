@@ -16,6 +16,7 @@ import { readSlab } from "../slab/read-slab.js";
 import { changesBetween, describeChange, rowsOfSlab } from "./changes.js";
 import { keepKey, savedKeepKey, storedKeepText, storedSavedKeepText } from "./keep-store.js";
 import { keepsOfSlab } from "./keeps-of-slab.js";
+import { COMMIT_SAVED_KEEP_LABEL } from "./saved-keep.js";
 import { ProfileChanged, StoreChanged, readActiveKeep, writeTogether } from "./profile-keeps.js";
 import { readKeepText } from "./read-keep.js";
 import { savedSlabKey, slabKey, slabOfText, slabText, storedSavedSlabText, storedSlabText } from "./slab-store.js";
@@ -132,7 +133,7 @@ export async function storeSlabWithItsFile(texts, name, bytes) {
     const holder = file.ok ? holderOfFile(made.holders, file.keep.meta, name) : undefined;
     stored = holder === undefined ? "left" : "remade";
     if (holder !== undefined && savedKeepText !== null) {
-      return { ok: false, reason: `Changes are saved on this site to the keep on profile ${profileId} and are not in it yet, and the slab would make that keep again without them. Make the saved keep the profile’s keep, or delete every change to the keep, on the Profile page first.` };
+      return { ok: false, reason: `Changes are saved on this site to the keep on profile ${profileId} and are not in it yet, and the slab would make that keep again without them. Press “${COMMIT_SAVED_KEEP_LABEL}”, or delete every change to the keep, on the Profile page first.` };
     }
     if (holder !== undefined) write[keepKey(profileId)] = JSON.stringify(holder.keep);
   }

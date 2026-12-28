@@ -35,8 +35,8 @@ test('each trigger makes a tab its type, on any tab but the two fixed ones', () 
 test('Events and Tasks are their types by name, and a trigger column on them claims nothing', () => {
   assert.deepEqual(FIXED_TYPE_OF_TAB, { Events: 'events', Tasks: 'tasks' });
   assert.deepEqual(typed('Events', ['Day Key', 'Category', 'Code', 'Weekday', 'Room', 'Block', 'Season', 'Season Start', 'code']), { type: 'events', roles: {}, claim: null });
-  assert.deepEqual(typed('Tasks', ['Day Key', 'Category', 'Subject', 'Task']), { type: 'tasks', roles: {}, claim: null });
-  assert.equal(refusal('Tasks', ['Day Key', 'Category', 'Task']), 'The `Tasks` tab has no `Subject` column. It needs columns headed `Day Key`, `Category`, `Subject` and `Task`, in any order; every other column is yours.');
+  assert.deepEqual(typed('Tasks', ['Day Key', 'Category', 'Subject', 'Description']), { type: 'tasks', roles: {}, claim: null });
+  assert.equal(refusal('Tasks', ['Day Key', 'Category', 'Description']), 'The `Tasks` tab has no `Subject` column. It needs columns headed `Day Key`, `Category`, `Subject` and `Description`, in any order; every other column is yours.');
   assert.deepEqual([typeOfEmptyTab('Events'), typeOfEmptyTab('Tasks'), typeOfEmptyTab('Work')], ['events', 'tasks', 'plain']);
 });
 
@@ -90,7 +90,7 @@ test('two claims are said before a spelling is, so no fort is told to respell a 
 });
 
 test('the type a tab’s columns point at is told without asking whether the tab would read', () => {
-  assert.equal(typeClaimedBy('Tasks', ['Day Key', 'Category', 'Task']), 'tasks');
+  assert.equal(typeClaimedBy('Tasks', ['Day Key', 'Category', 'Description']), 'tasks');
   assert.equal(typeClaimedBy('Health', ['code', 'Keep']), 'people');
   assert.equal(typeClaimedBy('Health', ['Weekday', 'day type']), 'days');
   assert.equal(typeClaimedBy('Health', ['season']), 'kept-by-season');

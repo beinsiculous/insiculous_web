@@ -131,7 +131,7 @@ const catalogs = readGameCatalogs(games);
   import { showNotTaken } from "../lib/keeps/changes-dialog.js";
   import { readKeepText } from "../lib/keeps/read-keep.js";
   import { QUESTIONS_ABOUT_SAVED_CHANGES, showChangesNotTaken } from "../lib/keeps/saved-changes-questions.js";
-  import { deleteSavedKeepChanges, keepTextsOf, makeSavedKeepTheProfiles, readKeepsOf } from "../lib/keeps/saved-keep.js";
+  import { COMMIT_SAVED_KEEP_LABEL, deleteSavedKeepChanges, keepTextsOf, makeSavedKeepTheProfiles, readKeepsOf } from "../lib/keeps/saved-keep.js";
   import {
     deleteSavedChanges, lineOfRejected, makeSavedSlabTheProfiles, offerSavedChangesTo, readActiveKeepRemade, readSlabsOf, slabTextsOf, writeOverSavedChanges,
   } from "../lib/keeps/saved-slab.js";
@@ -557,7 +557,7 @@ const catalogs = readGameCatalogs(games);
           ? `Changes saved to the keep on this site: ${count}, in this browser only and not yet in the profile’s keep.`
           : `Changes saved to the keep on this site, which cannot be listed. ${keeps.reason}`;
       rows.push(row(label, [
-        plainButton("Make the saved keep the profile’s keep", !hasSavedKeepChanges, async () => {
+        plainButton(COMMIT_SAVED_KEEP_LABEL, !hasSavedKeepChanges, async () => {
           if (savedKeepIsBeingSettled) return;
           savedKeepIsBeingSettled = true;
           try {

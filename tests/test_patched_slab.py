@@ -42,12 +42,12 @@ process.stdout.write(JSON.stringify({{ original: Buffer.from(original).toString(
 """
 
 EDITS = [
-    {"kind": "set", "tab": "Tasks", "rowNumber": 2, "header": "Task", "value": "Shake <the> mats & rugs"},
+    {"kind": "set", "tab": "Tasks", "rowNumber": 2, "header": "Description", "value": "Shake <the> mats & rugs"},
     {"kind": "remove", "tab": "Tasks", "rowNumber": 4},
     {"kind": "set", "tab": "Events", "rowNumber": 3, "header": "Travel/Prep Complete", "value": "13:30"},
     {"kind": "append", "tab": "Events", "cells": {"Day Key": 4, "Description": "Dentist", "Estimated Start": "09:15", "Category": "Operations"}},
     {"kind": "append", "tab": "Events", "cells": {"Day Key": 5, "Description": "Vet", "Category": "Operations", "Link": "https://example.org/vet"}},
-    {"kind": "append", "tab": "Tasks", "cells": {"Day Key": 6, "Category": "Meals", "Subject": "Lunch", "Task": "Soup"}},
+    {"kind": "append", "tab": "Tasks", "cells": {"Day Key": 6, "Category": "Meals", "Subject": "Lunch", "Description": "Soup"}},
 ]
 
 

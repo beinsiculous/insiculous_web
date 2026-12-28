@@ -140,7 +140,7 @@ await offline(async () => {
   await page.waitForSelector("#optionsForm:not([hidden])", { timeout: 5000 });
   const tasks = page.locator("#optionsBody > section", { has: page.locator("h2", { hasText: /^Tasks$/ }) });
   await tasks.locator("summary").first().click();
-  await tasks.locator("details[open]").getByLabel("Task", { exact: true }).fill("Beat the mats");
+  await tasks.locator("details[open]").getByLabel("Description", { exact: true }).fill("Beat the mats");
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await page.waitForFunction(() => document.getElementById("optionsSaveStatus").textContent.startsWith("Saved in this browser. 1 change is"), null, { timeout: 15000 });
   await page.waitForTimeout(250);
@@ -162,7 +162,7 @@ await offline(async () => {
   check(download.suggestedFilename() === "FortKnight.xlsx", `unexpected slab download name: ${download.suggestedFilename()}`);
   const slab = await readSlab(new Uint8Array(readFileSync(await download.path())));
   check(slab.ok, `the downloaded slab does not read: ${slab.reason}`);
-  check(slab.ok && slab.tabs.Tasks[0].Task === "Beat the mats", "the downloaded slab should carry the cell changed on the site");
+  check(slab.ok && slab.tabs.Tasks[0].Description === "Beat the mats", "the downloaded slab should carry the cell changed on the site");
 });
 
 await page.goto(`${origin}/fortknight/days/1/`, { waitUntil: "networkidle" });
@@ -185,9 +185,9 @@ await offline(async () => {
   const tasks = page.locator("#optionsBody > section", { has: page.locator("h2", { hasText: /^Tasks$/ }) });
   const rows = tasks.locator("details.row-editor-row");
   await rows.nth(0).locator("summary").click();
-  await rows.nth(0).getByLabel("Task", { exact: true }).fill("Pack the swimming bag");
+  await rows.nth(0).getByLabel("Description", { exact: true }).fill("Pack the swimming bag");
   await rows.nth(1).locator("summary").click();
-  await rows.nth(1).getByLabel("Task", { exact: true }).fill("Walk Biscuit");
+  await rows.nth(1).getByLabel("Description", { exact: true }).fill("Walk Biscuit");
   await page.getByRole("button", { name: "Save", exact: true }).click();
   await page.waitForFunction(() => document.getElementById("optionsSaveStatus").textContent.startsWith("Saved in this browser. 2 changes are not yet in the profile’s keep."), null, { timeout: 15000 });
   await page.waitForTimeout(250);
@@ -202,10 +202,10 @@ await offline(async () => {
     page.getByRole("button", { name: "Download: JV", exact: true }).click(),
   ]);
   check(!readFileSync(await early.path(), "utf8").includes("Pack the swimming bag"), "a keep downloaded before the saved keep is made the profile's should not carry the saved changes");
-  await page.getByRole("button", { name: "Make the saved keep the profile’s keep" }).click();
+  await page.getByRole("button", { name: "Commit saved changes to my profile" }).click();
   await page.waitForFunction(() => document.getElementById("savedSlabStatus").textContent.startsWith("The saved keep is now the keep of profile vale-fort."), null, { timeout: 5000 });
   // The panel is drawn again from what is stored now, and its Download button with it.
-  const isDarkened = await page.waitForFunction(() => [...document.querySelectorAll("#keepRows button")].some((button) => button.textContent.startsWith("Make the saved keep") && button.disabled), null, { timeout: 5000 }).then(() => true, () => false);
+  const isDarkened = await page.waitForFunction(() => [...document.querySelectorAll("#keepRows button")].some((button) => button.textContent.startsWith("Commit saved changes") && button.disabled), null, { timeout: 5000 }).then(() => true, () => false);
   check(isDarkened, "with the saved keep made the profile's, its button should be darkened");
   const [download] = await Promise.all([
     page.waitForEvent("download"),
@@ -228,7 +228,7 @@ await offline(async () => {
   check((await asking.locator("input[type=checkbox]").count()) === 2, "the pop-up should offer the keep's two changes, each with a tick box");
   check((await asking.locator("input[type=checkbox]:checked").count()) === 0, "no change of a keep is ticked before the Champion ticks it");
   await asking.getByLabel(/Pack the swimming bag/).check();
-  await asking.getByRole("button", { name: "Put the ticked changes into the slab" }).click();
+  await asking.getByRole("button", { name: /^Accept JV’s changes to / }).click();
   await page.waitForFunction(() => document.getElementById("savedSlabStatus").textContent.startsWith("1 change from JV’s keep is now in the slab of profile vale-fort. The profile’s fort was made again from it."), null, { timeout: 15000 });
 
   // The change that was left is listed, and copied. The browser's clipboard is stood in for, first
@@ -236,7 +236,7 @@ await offline(async () => {
   // is not the same from one machine to the next.
   const notTaken = page.locator("dialog.changes-dialog[open]");
   await notTaken.locator(".changes-dialog-lines li").first().waitFor({ timeout: 5000 });
-  const line = "Tasks, row 7: Task changed from “Brush Biscuit” to “Walk Biscuit”. Not taken: You left it.";
+  const line = "Tasks, row 7: Description changed from “Brush Biscuit” to “Walk Biscuit”. Not taken: You left it.";
   check((await notTaken.locator(".changes-dialog-lines li").allTextContents()).join("|") === line, "the pop-up after should list the one change that was left, with its reason");
   await page.evaluate(() => {
     window.copiedByTheGate = [];
@@ -259,7 +259,7 @@ await offline(async () => {
   ]);
   const slab = await readSlab(new Uint8Array(readFileSync(await slabDownload.path())));
   check(slab.ok, `the slab downloaded after a keep was taken in does not read: ${slab.reason}`);
-  const tasks = slab.ok ? slab.tabs.Tasks.map((row) => row.Task) : [];
+  const tasks = slab.ok ? slab.tabs.Tasks.map((row) => row.Description) : [];
   check(tasks.includes("Pack the swimming bag"), "the slab should carry the knight's change that was approved");
   check(tasks.includes("Brush Biscuit") && !tasks.includes("Walk Biscuit"), "the slab should not carry the knight's change that was left");
   check(tasks.includes("Beat the mats"), "the slab should still carry the cell the Champion changed before");

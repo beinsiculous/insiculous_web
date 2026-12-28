@@ -56,8 +56,8 @@ beforeEach(async () => {
 });
 
 const tasksOf = (keep) => keep.stones.find((stone) => stone.meta.stone === 'fort-knight').tabs.Tasks;
-const setTask = (rowIndex, value) => ({ kind: 'set', tab: 'Tasks', rowIndex, header: 'Task', value });
-const addTask = (task) => ({ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '3', Category: 'JV', Task: task } });
+const setTask = (rowIndex, value) => ({ kind: 'set', tab: 'Tasks', rowIndex, header: 'Description', value });
+const addTask = (task) => ({ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '3', Category: 'JV', Description: task } });
 
 function save(edits) {
   const result = saveKnightsEdits(keepTextsOf(PROFILE), edits);
@@ -66,11 +66,11 @@ function save(edits) {
 }
 
 test('a save is in the saved keep only, and a save that puts the rows back removes it', () => {
-  const was = tasksOf(JSON.parse(handedOutText))[0].Task;
+  const was = tasksOf(JSON.parse(handedOutText))[0].Description;
   const saved = save([setTask(0, 'Pack the swimming bag')]);
   assert.equal(storedKeepText(PROFILE), handedOutText);
   assert.equal(saved.changes.length, 1);
-  assert.equal(tasksOf(JSON.parse(storedSavedKeepText(PROFILE)))[0].Task, 'Pack the swimming bag');
+  assert.equal(tasksOf(JSON.parse(storedSavedKeepText(PROFILE)))[0].Description, 'Pack the swimming bag');
   // The next save starts from the saved keep, not the profile's.
   const more = save([addTask('Sweep')]);
   assert.deepEqual(more.changes.map((change) => change.kind), ['changed', 'added']);
@@ -107,12 +107,12 @@ test('a row added and then made the profile\'s is paired by what it holds', () =
   makeSavedKeepTheProfiles(PROFILE);
   assert.deepEqual(readKeepsOf(keepTextsOf(PROFILE)).changes, []);
   const profiles = readKeepText(storedKeepText(PROFILE)).keep;
-  const place = tasksOf(profiles).findIndex((row) => row.Task === 'Sweep');
+  const place = tasksOf(profiles).findIndex((row) => row.Description === 'Sweep');
   // Changed afterwards, it reads as that row removed and another added.
   const changed = save([setTask(place, 'Sweep the porch')]);
-  assert.deepEqual(changed.changes.map((change) => [change.kind, (change.row ?? change.before).Task]).sort(), [['added', 'Sweep the porch'], ['removed', 'Sweep']]);
-  const removed = save([setTask(place, 'Sweep'), { kind: 'remove', tab: 'Tasks', rowIndex: tasksOf(changed.keep).findIndex((row) => row.Task === 'Dust') }]);
-  assert.deepEqual(removed.changes.map((change) => [change.kind, change.before?.Task]), [['removed', 'Dust']]);
+  assert.deepEqual(changed.changes.map((change) => [change.kind, (change.row ?? change.before).Description]).sort(), [['added', 'Sweep the porch'], ['removed', 'Sweep']]);
+  const removed = save([setTask(place, 'Sweep'), { kind: 'remove', tab: 'Tasks', rowIndex: tasksOf(changed.keep).findIndex((row) => row.Description === 'Dust') }]);
+  assert.deepEqual(removed.changes.map((change) => [change.kind, change.before?.Description]), [['removed', 'Dust']]);
   assert.deepEqual(changesBetweenKeeps(profiles, profiles), []);
 });
 
@@ -120,14 +120,14 @@ test('a save that leaves the same rows in another order works on the profile\'s 
   save([addTask('Sweep'), addTask('Dust')]);
   makeSavedKeepTheProfiles(PROFILE);
   const profiles = readKeepText(storedKeepText(PROFILE)).keep;
-  const place = (keep, task) => tasksOf(keep).findIndex((row) => row.Task === task);
+  const place = (keep, task) => tasksOf(keep).findIndex((row) => row.Description === task);
   // Sweep removed and one like it added: the same rows, with Sweep now under Dust.
   const reordered = save([{ kind: 'remove', tab: 'Tasks', rowIndex: place(profiles, 'Sweep') }, addTask('Sweep')]);
   assert.deepEqual(reordered.changes, []);
   assert.equal(storedSavedKeepText(PROFILE), null);
   assert.equal(place(reordered.keep, 'Dust'), place(profiles, 'Dust'), 'the page is handed the rows in the places storage has them');
   const changed = save([setTask(place(reordered.keep, 'Dust'), 'Dust the shelves')]);
-  assert.deepEqual(changed.changes.map((change) => [change.kind, (change.row ?? change.before).Task]).sort(), [['added', 'Dust the shelves'], ['removed', 'Dust']]);
+  assert.deepEqual(changed.changes.map((change) => [change.kind, (change.row ?? change.before).Description]).sort(), [['added', 'Dust the shelves'], ['removed', 'Dust']]);
 });
 
 test('a slab does not make a keep again over changes saved to it', async () => {
@@ -139,7 +139,7 @@ test('a slab does not make a keep again over changes saved to it', async () => {
   const keepText = storedKeepText(PROFILE);
   const refused = await storeSlabWithItsFile(slabTextsOf(PROFILE), 'FortKnight.xlsx', bytes);
   assert.equal(refused.ok, false);
-  assert.match(refused.reason, /Make the saved keep the profile’s keep, or delete every change to the keep/);
+  assert.match(refused.reason, /Press “Commit saved changes to my profile”, or delete every change to the keep/);
   assert.equal(storedSavedKeepText(PROFILE), savedText);
   assert.equal(storedKeepText(PROFILE), keepText);
   deleteSavedKeepChanges(PROFILE);
@@ -156,12 +156,12 @@ test('the pages draw the saved keep with each change marked as saved over the ke
   assert.deepEqual(saved.texts, keepTextsOf(PROFILE));
   const rows = tasksOf(saved.keep);
   assert.equal(savedTagOf(rows[0]), 'Changed by a saved change.');
-  assert.equal(profilesCell(rows[0], 'Task', false), was[0].Task);
+  assert.equal(profilesCell(rows[0], 'Description', false), was[0].Description);
   assert.equal(profilesSays(rows[0]), 'Profile’s keep: ');
   assert.equal(savedTagOf(rows.at(-1)), 'Added by a saved change.');
   assert.equal(rows.filter((row) => savedTagOf(row) !== null).length, 2);
   const removals = savedRemovalsOf(saved.keep, 'Tasks');
-  assert.deepEqual(removals.map((row) => row.Task), [was[1].Task]);
+  assert.deepEqual(removals.map((row) => row.Description), [was[1].Description]);
   assert.equal(savedOver(removals[0]), 'keep');
   assert.equal(profilesSays({}), 'Profile’s slab: ');
   // The marks ride under symbols, so the keep still stores as it was saved.

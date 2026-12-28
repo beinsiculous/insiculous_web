@@ -69,7 +69,7 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
   import { hasRowsToChange, knightsChanges, knightsTab } from "../lib/keeps/knights-keep.js";
   import { headerThatSaysWhose } from "../lib/keeps/knights-rows.js";
   import { drawTabEditor } from "../lib/keeps/row-editor.js";
-  import { keepTextsOf, makeSavedKeepTheProfiles, readKeepsOf, saveKnightsEdits } from "../lib/keeps/saved-keep.js";
+  import { COMMIT_SAVED_KEEP_LABEL, keepTextsOf, makeSavedKeepTheProfiles, readKeepsOf, saveKnightsEdits } from "../lib/keeps/saved-keep.js";
   import { makeSavedSlabTheProfiles, readActiveKeepRemade, readSlabsOf, saveEdits, slabTextsOf } from "../lib/keeps/saved-slab.js";
   import { PROFILE_LEAVING_EVENT } from "../lib/shared/user-settings.js";
   import { STONES } from "../lib/slab/contract.js";
@@ -270,7 +270,7 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
         ...(typedToo ? ["What you typed since you last saved is lost either way."] : []),
       ],
       choices: [
-        { value: "make", label: `Make the saved ${word} the profile’s ${word}` },
+        { value: "make", label: knight === null ? "Make the saved slab the profile’s slab" : COMMIT_SAVED_KEEP_LABEL },
         { value: "leave", label: "Leave it saved" },
       ],
       cancelLabel: "Stay on this page",

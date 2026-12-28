@@ -205,7 +205,7 @@ export async function takeReturnedKeep({ profileId, holder, text }, { askAboutSa
 
   const sorted = sortKnightsChanges(slab, returned.keep, holder.person, slabs.fortName);
   if (sorted.length === 0) return { status: "same", settled };
-  const approved = await askAboutChanges(sorted);
+  const approved = await askAboutChanges(sorted, slabs.fortName);
   if (approved === null) return { status: "cancelled", settled };
   const result = await takeChanges(slabs.working.bytes, slabs.fortName, approved);
   const wasAnswered = (entry) => approved.includes(entry.change) || (entry.shared?.withoutTheKnight != null && approved.includes(entry.shared.withoutTheKnight));

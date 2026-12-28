@@ -73,8 +73,8 @@ const PROFILE_WITH_SLAB_SEED = { ...PROFILE_WITH_KEEP_SEED, [slabKey(SEEDED_PROF
 // The same with four changes saved on the site and not yet in the profile's slab: two rows changed,
 // one added and one removed.
 const slabWithSavedChanges = await patchSlab(inventedSlabBytes, [
-  { kind: "set", tab: "Tasks", rowNumber: 2, header: "Task", value: "Beat the mats" },
-  { kind: "set", tab: "Tasks", rowNumber: 5, header: "Task", value: "Water the beans" },
+  { kind: "set", tab: "Tasks", rowNumber: 2, header: "Description", value: "Beat the mats" },
+  { kind: "set", tab: "Tasks", rowNumber: 5, header: "Description", value: "Water the beans" },
   { kind: "append", tab: "Shopping", cells: { Points: "2", Requirements: "A present for Grandma Fern" } },
   { kind: "remove", tab: "Events", rowNumber: 3 },
 ]);
@@ -88,9 +88,9 @@ const PROFILE_WITH_SAVED_CHANGES_SEED = {
 const knightsKeepRead = readKeepText(knightKeepSeed);
 if (!knightsKeepRead.ok) throw new Error(`the invented knight's keep was refused: ${knightsKeepRead.reason}`);
 const knightsKeepChanged = withKnightsEdits(knightsKeepRead.keep, [
-  { kind: "set", tab: "Tasks", rowIndex: 1, rowNumber: 7, header: "Task", value: "Brush and feed Biscuit" },
+  { kind: "set", tab: "Tasks", rowIndex: 1, rowNumber: 7, header: "Description", value: "Brush and feed Biscuit" },
   { kind: "remove", tab: "Tasks", rowIndex: 0, rowNumber: 4 },
-  { kind: "append", tab: "Tasks", cells: { "Day Key": "11", Category: "JV", Subject: "School", Task: "Return the library books" } },
+  { kind: "append", tab: "Tasks", cells: { "Day Key": "11", Category: "JV", Subject: "School", Description: "Return the library books" } },
 ]);
 if (!knightsKeepChanged.ok) throw new Error(`the invented knight's keep could not be changed: ${knightsKeepChanged.reason}`);
 const PROFILE_WITH_CHANGED_KNIGHTS_KEEP_SEED = {
@@ -118,9 +118,9 @@ const [championOfTheSharedTask, knightOfTheSharedTask] = keepHolders(stonesWithA
 const handedOutKeep = readKeepText(JSON.stringify(makeKeep(stonesWithASharedTask, knightOfTheSharedTask)));
 if (!handedOutKeep.ok) throw new Error(`the invented knight's keep was refused: ${handedOutKeep.reason}`);
 const returnedKeep = withKnightsEdits(handedOutKeep.keep, [
-  { kind: "set", tab: "Tasks", rowIndex: 1, rowNumber: 7, header: "Task", value: "Brush and feed Biscuit" },
+  { kind: "set", tab: "Tasks", rowIndex: 1, rowNumber: 7, header: "Description", value: "Brush and feed Biscuit" },
   { kind: "remove", tab: "Tasks", rowIndex: 2, rowNumber: 9 },
-  { kind: "append", tab: "Tasks", cells: { "Day Key": "11", Category: "JV", Subject: "School", Task: "Return the library books" } },
+  { kind: "append", tab: "Tasks", cells: { "Day Key": "11", Category: "JV", Subject: "School", Description: "Return the library books" } },
 ]);
 if (!returnedKeep.ok) throw new Error(`the invented knight's keep could not be changed: ${returnedKeep.reason}`);
 rowsOfType(returnedKeep.keep, "people").find((row) => row.Code === "JV").Keep = "Champion";
@@ -130,7 +130,7 @@ const PROFILE_WITH_A_KEEP_TO_TAKE_SEED = {
   [slabKey(SEEDED_PROFILE.activeWeightsId)]: slabText("FortKnight.xlsx", slabWithASharedTaskBytes),
   [RETURNED_KEEP_HANDOVER_KEY]: JSON.stringify(returnedKeep.keep),
 };
-const slabWithASharedTaskChanged = await patchSlab(slabWithASharedTaskBytes, [{ kind: "set", tab: "Tasks", rowNumber: 2, header: "Task", value: "Beat the mats" }]);
+const slabWithASharedTaskChanged = await patchSlab(slabWithASharedTaskBytes, [{ kind: "set", tab: "Tasks", rowNumber: 2, header: "Description", value: "Beat the mats" }]);
 if (!slabWithASharedTaskChanged.ok) throw new Error(`the invented slab with a shared task could not be changed: ${slabWithASharedTaskChanged.reason}`);
 const PROFILE_WITH_A_KEEP_TO_TAKE_AND_SAVED_CHANGES_SEED = {
   ...PROFILE_WITH_A_KEEP_TO_TAKE_SEED,
@@ -460,7 +460,7 @@ const leaveAKeepsChanges = async () => {
   input.files = transfer.files;
   input.dispatchEvent(new Event("change", { bubbles: true }));
   for (let attempt = 0; attempt < 50; attempt += 1) {
-    const confirm = [...document.querySelectorAll("dialog.changes-dialog[open] button")].find((button) => button.textContent === "Put the ticked changes into the slab");
+    const confirm = [...document.querySelectorAll("dialog.changes-dialog[open] button")].find((button) => button.textContent.startsWith("Accept "));
     if (confirm) {
       confirm.click();
       return true;

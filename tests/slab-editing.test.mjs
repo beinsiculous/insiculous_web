@@ -69,8 +69,8 @@ async function profileWithSlab({ tabs = inventedTabs(), person = 'RV' } = {}) {
 }
 
 const everything = () => JSON.stringify([...localStorage.items].sort());
-const setTask = (rowNumber, value) => ({ kind: 'set', tab: 'Tasks', rowNumber, header: 'Task', value });
-const tasksOf = async (text) => (await readSlab(slabOfText(text).bytes)).tabs.Tasks.map((row) => row.Task);
+const setTask = (rowNumber, value) => ({ kind: 'set', tab: 'Tasks', rowNumber, header: 'Description', value });
+const tasksOf = async (text) => (await readSlab(slabOfText(text).bytes)).tabs.Tasks.map((row) => row.Description);
 
 async function saved(edits) {
   const result = await saveEdits(slabTextsOf(PROFILE), edits);
@@ -81,35 +81,35 @@ async function saved(edits) {
 // ----- the changes between two sets of rows -----
 
 test('a row is as it was when every header of the older one has the same value in both', () => {
-  assert.equal(rowsAreEqual({ Task: 'Sweep', Note: null }, { Task: 'Sweep' }), true);
-  assert.equal(rowsAreEqual({ Task: 'Sweep', Note: '' }, { Task: 'Sweep', Note: null, Extra: 'x' }), true);
-  assert.equal(rowsAreEqual({ Task: 'Sweep', Note: 'wet' }, { Task: 'Sweep' }), false);
+  assert.equal(rowsAreEqual({ Description: 'Sweep', Note: null }, { Description: 'Sweep' }), true);
+  assert.equal(rowsAreEqual({ Description: 'Sweep', Note: '' }, { Description: 'Sweep', Note: null, Extra: 'x' }), true);
+  assert.equal(rowsAreEqual({ Description: 'Sweep', Note: 'wet' }, { Description: 'Sweep' }), false);
   assert.equal(rowsAreEqual({ 'Day Key': 3 }, { 'Day Key': '3' }), false);
 });
 
 test('rows are paired by row number: changed, removed and added', () => {
-  const before = { Tasks: [{ rowNumber: 2, cells: { Task: 'Sweep' } }, { rowNumber: 3, cells: { Task: 'Mop' } }, { rowNumber: 4, cells: { Task: 'Dust' } }] };
-  const after = { Tasks: [{ rowNumber: 2, cells: { Task: 'Sweep the hall' } }, { rowNumber: 4, cells: { Task: 'Dust' } }, { rowNumber: null, cells: { Task: 'Polish' } }] };
+  const before = { Tasks: [{ rowNumber: 2, cells: { Description: 'Sweep' } }, { rowNumber: 3, cells: { Description: 'Mop' } }, { rowNumber: 4, cells: { Description: 'Dust' } }] };
+  const after = { Tasks: [{ rowNumber: 2, cells: { Description: 'Sweep the hall' } }, { rowNumber: 4, cells: { Description: 'Dust' } }, { rowNumber: null, cells: { Description: 'Polish' } }] };
   assert.deepEqual(changesBetween(before, after), [
-    { kind: 'changed', tab: 'Tasks', rowNumber: 2, before: { Task: 'Sweep' }, after: { Task: 'Sweep the hall' } },
-    { kind: 'removed', tab: 'Tasks', rowNumber: 3, before: { Task: 'Mop' } },
-    { kind: 'added', tab: 'Tasks', rowNumber: null, after: { Task: 'Polish' } },
+    { kind: 'changed', tab: 'Tasks', rowNumber: 2, before: { Description: 'Sweep' }, after: { Description: 'Sweep the hall' } },
+    { kind: 'removed', tab: 'Tasks', rowNumber: 3, before: { Description: 'Mop' } },
+    { kind: 'added', tab: 'Tasks', rowNumber: null, after: { Description: 'Polish' } },
   ]);
 });
 
 test('a row with a number the older rows lack is added between two slabs, and is no change otherwise', () => {
-  const before = { Tasks: [{ rowNumber: 2, cells: { Task: 'Sweep' } }] };
-  const after = { Tasks: [{ rowNumber: 2, cells: { Task: 'Sweep' } }, { rowNumber: 9, cells: { Task: 'Polish' } }] };
+  const before = { Tasks: [{ rowNumber: 2, cells: { Description: 'Sweep' } }] };
+  const after = { Tasks: [{ rowNumber: 2, cells: { Description: 'Sweep' } }, { rowNumber: 9, cells: { Description: 'Polish' } }] };
   assert.deepEqual(changesBetween(before, after), []);
-  assert.deepEqual(changesBetween(before, after, { rowsWithNewNumbersAreAdded: true }), [{ kind: 'added', tab: 'Tasks', rowNumber: 9, after: { Task: 'Polish' } }]);
+  assert.deepEqual(changesBetween(before, after, { rowsWithNewNumbersAreAdded: true }), [{ kind: 'added', tab: 'Tasks', rowNumber: 9, after: { Description: 'Polish' } }]);
 });
 
 test('each kind of change is one plain line', () => {
-  assert.equal(describeChange({ kind: 'changed', tab: 'Tasks', rowNumber: 2, before: { Task: 'Sweep', 'Day Key': 1, Note: null }, after: { Task: 'Mop', 'Day Key': 1, Note: 'wet' } }),
-    'Tasks, row 2: Task changed from “Sweep” to “Mop”; Note set to “wet”.');
-  assert.equal(describeChange({ kind: 'changed', tab: 'Tasks', rowNumber: 2, before: { Task: 'Sweep' }, after: { Task: null } }), 'Tasks, row 2: Task emptied, which was “Sweep”.');
-  assert.equal(describeChange({ kind: 'added', tab: 'Tasks', rowNumber: null, after: { 'Day Key': 3, Task: 'Mop', Note: null } }), 'Tasks: a row added, with Day Key 3, Task “Mop”.');
-  assert.equal(describeChange({ kind: 'removed', tab: 'Tasks', rowNumber: 4, before: { 'Day Key': 3, Task: 'Mop' } }), 'Tasks, row 4: removed. It had Day Key 3, Task “Mop”.');
+  assert.equal(describeChange({ kind: 'changed', tab: 'Tasks', rowNumber: 2, before: { Description: 'Sweep', 'Day Key': 1, Note: null }, after: { Description: 'Mop', 'Day Key': 1, Note: 'wet' } }),
+    'Tasks, row 2: Description changed from “Sweep” to “Mop”; Note set to “wet”.');
+  assert.equal(describeChange({ kind: 'changed', tab: 'Tasks', rowNumber: 2, before: { Description: 'Sweep' }, after: { Description: null } }), 'Tasks, row 2: Description emptied, which was “Sweep”.');
+  assert.equal(describeChange({ kind: 'added', tab: 'Tasks', rowNumber: null, after: { 'Day Key': 3, Description: 'Mop', Note: null } }), 'Tasks: a row added, with Day Key 3, Description “Mop”.');
+  assert.equal(describeChange({ kind: 'removed', tab: 'Tasks', rowNumber: 4, before: { 'Day Key': 3, Description: 'Mop' } }), 'Tasks, row 4: removed. It had Day Key 3, Description “Mop”.');
 });
 
 // ----- the saved slab -----
@@ -119,7 +119,7 @@ test('an edit, an added row and a removed row each reach the saved slab and leav
   const profilesText = storedSlabText(PROFILE);
   const result = await saved([
     setTask(2, 'Beat the mats'),
-    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': '4', Category: 'AV', Subject: 'Garden', Task: 'Prune the roses' } },
+    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': '4', Category: 'AV', Subject: 'Garden', Description: 'Prune the roses' } },
     { kind: 'remove', tab: 'Tasks', rowNumber: 6 },
   ]);
   assert.equal(storedSlabText(PROFILE), profilesText);
@@ -132,11 +132,11 @@ test('an edit, an added row and a removed row each reach the saved slab and leav
 
 test('an added row edited and then removed after a reload leaves no change, and no saved slab', async () => {
   await profileWithSlab();
-  const first = await saved([{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '4', Category: 'AV', Subject: 'Garden', Task: 'Prune the roses' } }]);
+  const first = await saved([{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '4', Category: 'AV', Subject: 'Garden', Description: 'Prune the roses' } }]);
   assert.deepEqual(first.changes.map((change) => change.kind), ['added']);
   // A reload: the page reads the texts again.
   const second = await saved([setTask(9, 'Prune the apple tree')]);
-  assert.equal(second.changes[0].after.Task, 'Prune the apple tree');
+  assert.equal(second.changes[0].after.Description, 'Prune the apple tree');
   const third = await saved([{ kind: 'remove', tab: 'Tasks', rowNumber: 9 }]);
   assert.deepEqual(third.changes, []);
   assert.equal(storedSavedSlabText(PROFILE), null);
@@ -162,7 +162,7 @@ test('a second tab changing either slab stops the save', async () => {
   const stale = await saveEdits(texts, [setTask(3, 'From this tab')]);
   assert.equal(stale.ok, false);
   assert.match(stale.reason, /Another tab changed what is saved on profile vale-fort/);
-  assert.deepEqual((await readSlabsOf(slabTextsOf(PROFILE))).changes.map((change) => change.after.Task), ['From the other tab']);
+  assert.deepEqual((await readSlabsOf(slabTextsOf(PROFILE))).changes.map((change) => change.after.Description), ['From the other tab']);
 
   const again = slabTextsOf(PROFILE);
   localStorage.setItem(slabKey(PROFILE), slabText(SLAB_NAME, buildSlabFile(inventedTabsWithStars())));
@@ -193,7 +193,7 @@ test('making the saved slab the profile’s stores the remade file, and no saved
   assert.equal(storedSavedSlabText(PROFILE), null);
   const keep = JSON.parse(localStorage.getItem(keepKey(PROFILE)));
   assert.equal(keep.meta.type, 'Champion');
-  assert.equal(keep.stones.find((stone) => stone.meta.stone === 'fort-knight').tabs.Tasks[0].Task, 'Beat the mats');
+  assert.equal(keep.stones.find((stone) => stone.meta.stone === 'fort-knight').tabs.Tasks[0].Description, 'Beat the mats');
   assert.deepEqual(await makeSavedSlabTheProfiles(PROFILE), { ok: false, reason: 'No changes are saved, so the profile’s slab is as it was.' });
 });
 
@@ -307,7 +307,7 @@ async function savedChangesAndANewSlab() {
     { kind: 'set', tab: 'Cleaning', rowNumber: 2, header: 'Area', value: 'Porch' },
     setTask(5, 'Water the beans'),
     { kind: 'set', tab: 'Shopping', rowNumber: 2, header: 'Requirements', value: 'Worn through' },
-    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': '4', Category: 'AV', Subject: 'Garden', Task: 'Prune the roses' } },
+    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': '4', Category: 'AV', Subject: 'Garden', Description: 'Prune the roses' } },
   ]);
   const tabs = inventedTabs();
   rowsOf(tabs, 'Tasks')[4][3] = 'Water the peas';
@@ -336,12 +336,12 @@ test('a new slab meets saved changes: one approved, one left, one whose row chan
   assert.equal(offered[1].reason, 'The slab’s Shopping tab has no Requirements column.');
   assert.equal(offered[3].reason, 'Row 5 of the slab’s Tasks tab is not as it was when this change was made.');
   assert.equal(offer.status, 'taken');
-  assert.deepEqual(offer.taken.map((change) => describeChange(change)), ['Tasks, row 2: Task changed from “Shake out the mats” to “Beat the mats”.']);
+  assert.deepEqual(offer.taken.map((change) => describeChange(change)), ['Tasks, row 2: Description changed from “Shake out the mats” to “Beat the mats”.']);
   assert.deepEqual(offer.notTaken, [
     'Shopping, row 2: Requirements changed from “Replaces something worn out” to “Worn through”. Not taken: The slab’s Shopping tab has no Requirements column.',
-    'Tasks, row 5: Task changed from “Water the tomatoes” to “Water the beans”. Not taken: Row 5 of the slab’s Tasks tab is not as it was when this change was made.',
+    'Tasks, row 5: Description changed from “Water the tomatoes” to “Water the beans”. Not taken: Row 5 of the slab’s Tasks tab is not as it was when this change was made.',
     'Cleaning, row 2: Area changed from “Entry” to “Porch”. Not taken: You left it.',
-    'Tasks: a row added, with Day Key 4, Category “AV”, Subject “Garden”, Task “Prune the roses”. Not taken: The slab already has a row like it.',
+    'Tasks: a row added, with Day Key 4, Category “AV”, Subject “Garden”, Description “Prune the roses”. Not taken: The slab already has a row like it.',
   ]);
 
   storeSlabOverSavedChanges(offer.texts, SLAB_NAME, offer.bytes);
@@ -417,9 +417,9 @@ test('three changes of which one stops the slab reading keep the other two', asy
   const slab = await readSlab(bytes);
   const [first] = rowsOfSlab(slab).Tasks;
   const changes = [
-    { kind: 'changed', tab: 'Tasks', rowNumber: 2, before: first.cells, after: { ...first.cells, Task: 'Beat the mats' } },
-    { kind: 'added', tab: 'Tasks', rowNumber: null, after: { 'Day Key': 40, Category: 'AV', Subject: 'Garden', Task: 'Never' } },
-    { kind: 'added', tab: 'Tasks', rowNumber: null, after: { 'Day Key': 4, Category: 'AV', Subject: 'Garden', Task: 'Prune the roses' } },
+    { kind: 'changed', tab: 'Tasks', rowNumber: 2, before: first.cells, after: { ...first.cells, Description: 'Beat the mats' } },
+    { kind: 'added', tab: 'Tasks', rowNumber: null, after: { 'Day Key': 40, Category: 'AV', Subject: 'Garden', Description: 'Never' } },
+    { kind: 'added', tab: 'Tasks', rowNumber: null, after: { 'Day Key': 4, Category: 'AV', Subject: 'Garden', Description: 'Prune the roses' } },
   ];
   const result = await takeChanges(bytes, 'FortKnight', changes);
   assert.deepEqual(result.taken, [changes[0], changes[2]]);
@@ -427,7 +427,7 @@ test('three changes of which one stops the slab reading keep the other two', asy
   assert.equal(result.rejected[0].change, changes[1]);
   assert.match(result.rejected[0].reason, /must be a day key/);
   const read = await readSlab(result.bytes);
-  assert.deepEqual(read.tabs.Tasks.map((row) => row.Task).filter((task) => ['Beat the mats', 'Never', 'Prune the roses'].includes(task)), ['Beat the mats', 'Prune the roses']);
+  assert.deepEqual(read.tabs.Tasks.map((row) => row.Description).filter((task) => ['Beat the mats', 'Never', 'Prune the roses'].includes(task)), ['Beat the mats', 'Prune the roses']);
 });
 
 test('a change the patcher refuses is rejected by itself, and when nothing can go in the slab is as it came', async () => {
@@ -553,7 +553,7 @@ test('two changes that each stop the slab reading are taken out, and the good on
   const changes = [
     badDay(first, 15),
     badDay(second, 16),
-    { kind: 'changed', tab: 'Tasks', rowNumber: third.rowNumber, before: third.cells, after: { ...third.cells, Task: 'Lay the table' } },
+    { kind: 'changed', tab: 'Tasks', rowNumber: third.rowNumber, before: third.cells, after: { ...third.cells, Description: 'Lay the table' } },
     { kind: 'added', tab: 'Shopping', rowNumber: null, after: { Points: 2, Requirements: 'A present for Grandma Fern' } },
   ];
   const result = await takeChanges(bytes, undefined, changes);
@@ -563,7 +563,7 @@ test('two changes that each stop the slab reading are taken out, and the good on
   assert.match(result.rejected[1].reason, /says `16`/);
   const read = await readSlab(result.bytes);
   assert.equal(read.ok, true, read.reason);
-  assert.equal(read.tabs.Tasks[2].Task, 'Lay the table');
+  assert.equal(read.tabs.Tasks[2].Description, 'Lay the table');
 });
 
 test('a row added after the tab’s last row was removed is an added row, not that row changed', async () => {
@@ -571,7 +571,7 @@ test('a row added after the tab’s last row was removed is an added row, not th
   const last = rowsOfSlab(await readSlab(buildSlabFile(inventedTabs()))).Tasks.at(-1);
   const removed = await saveEdits(slabTextsOf(PROFILE), [{ kind: 'remove', tab: 'Tasks', rowNumber: last.rowNumber }]);
   assert.equal(removed.ok, true, removed.reason);
-  const added = await saveEdits(removed.texts, [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': 4, Category: 'AV', Subject: 'Garden', Task: 'Prune the roses' } }]);
+  const added = await saveEdits(removed.texts, [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': 4, Category: 'AV', Subject: 'Garden', Description: 'Prune the roses' } }]);
   assert.equal(added.ok, true, added.reason);
   assert.deepEqual(added.changes.map((change) => [change.kind, change.rowNumber]), [['removed', last.rowNumber], ['added', last.rowNumber + 1]]);
 });
@@ -606,7 +606,7 @@ test('saved changes that no longer read are said to, and are not taken for none'
 
 test('a write over saved changes frees their room first, puts them back when refused, and refuses a stale read', async () => {
   await profileWithSlab();
-  const saved = await saveEdits(slabTextsOf(PROFILE), [{ kind: 'set', tab: 'Tasks', rowNumber: 2, header: 'Task', value: 'Beat the mats' }]);
+  const saved = await saveEdits(slabTextsOf(PROFILE), [{ kind: 'set', tab: 'Tasks', rowNumber: 2, header: 'Description', value: 'Beat the mats' }]);
   assert.equal(saved.ok, true, saved.reason);
   const texts = slabTextsOf(PROFILE);
 
@@ -620,7 +620,7 @@ test('a write over saved changes frees their room first, puts them back when ref
   assert.equal(storedSavedSlabText(PROFILE), texts.savedText);
 
   // Another tab saves a second change while the person is being asked.
-  const second = await saveEdits(texts, [{ kind: 'set', tab: 'Tasks', rowNumber: 3, header: 'Task', value: 'Something else' }]);
+  const second = await saveEdits(texts, [{ kind: 'set', tab: 'Tasks', rowNumber: 3, header: 'Description', value: 'Something else' }]);
   assert.equal(second.ok, true, second.reason);
   let ran = false;
   const stale = writeOverSavedChanges(texts, () => { ran = true; });
@@ -675,7 +675,7 @@ test('a dropdown offers the days, the categories and the fort’s people, and wh
   assert.ok(tasks.choices.Category.includes('JV'));
   assert.equal(new Set(tasks.choices.Category).size, tasks.choices.Category.length);
   assert.deepEqual(tasks.needed, ['Day Key', 'Category']);
-  assert.equal(Object.hasOwn(tasks.choices, 'Task'), false);
+  assert.equal(Object.hasOwn(tasks.choices, 'Description'), false);
   const people = editableTab(slab, 'Friends&Family', 'FortKnight');
   assert.deepEqual(people.choices.Keep, ['Champion', 'Knight', 'Royal', 'Guest']);
   assert.equal(people.choices.Responsibility[0], 'FortKnight');
@@ -735,10 +735,10 @@ test('the keep a saved slab makes has its changed and added rows marked, and its
   const [changed, untouched] = tabs.Tasks;
   assert.equal(changed[SAVED_CHANGE].kind, 'changed');
   assert.equal(savedTagOf(changed), 'Changed by a saved change.');
-  assert.equal(profilesCell(changed, 'Task', false), 'Shake out the mats');
+  assert.equal(profilesCell(changed, 'Description', false), 'Shake out the mats');
   assert.equal(profilesCell(changed, 'Subject', false), undefined);
   assert.equal(savedTagOf(untouched), null);
-  assert.equal(profilesCell(untouched, 'Task', false), undefined);
+  assert.equal(profilesCell(untouched, 'Description', false), undefined);
   assert.equal(savedTagOf(changed, false), 'Changed by a saved change, in a column not shown here.');
   // A cell that says "nothing" is not a blank one.
   assert.equal(profilesCell({ Note: 'nothing', [SAVED_CHANGE]: { kind: 'changed', before: { Note: null } } }, 'Note', false), 'nothing');
@@ -747,9 +747,9 @@ test('the keep a saved slab makes has its changed and added rows marked, and its
   assert.equal(savedTagOf(tabs.Shopping.at(-1)), 'Added by a saved change.');
   assert.equal(tabs.Shopping.filter((row) => savedTagOf(row) !== null).length, 1);
 
-  assert.deepEqual(savedRemovalsOf(keep, 'Tasks').map((row) => row.Task), ['Water the tomatoes']);
+  assert.deepEqual(savedRemovalsOf(keep, 'Tasks').map((row) => row.Description), ['Water the tomatoes']);
   assert.deepEqual(savedRemovalsOf(keep, 'Events'), []);
-  assert.equal(tabs.Tasks.some((row) => row.Task === 'Water the tomatoes'), false);
+  assert.equal(tabs.Tasks.some((row) => row.Description === 'Water the tomatoes'), false);
   // The marks are not part of the file: a keep written out carries none of them.
   assert.equal(JSON.stringify(keep).includes('Shake out the mats'), false);
 });
@@ -844,7 +844,7 @@ test('a saved change to a tab that is another type in the newer slab is rejected
   assert.deepEqual(byTab('Health'), Array.from({ length: 2 }, () => ['rejected', 'The slab’s Health tab was a plain tab when this change was made and is the days tab now.']));
   assert.deepEqual(byTab('Tasks'), [['ready', undefined]]);
   assert.equal(offer.status, 'taken');
-  assert.deepEqual(offer.taken.map((change) => describeChange(change)), ['Tasks, row 2: Task changed from “Shake out the mats” to “Beat the mats”.']);
+  assert.deepEqual(offer.taken.map((change) => describeChange(change)), ['Tasks, row 2: Description changed from “Shake out the mats” to “Beat the mats”.']);
   assert.equal(offer.notTaken.length, 3);
   const taken = await readSlab(offer.bytes, 'FortKnight');
   assert.equal(taken.ok, true, taken.reason);
