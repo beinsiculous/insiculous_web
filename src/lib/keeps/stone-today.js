@@ -1,16 +1,15 @@
-// A stone's tab as it stands today: the rows for today on a tab kept by day, the row of the season it is
-// on a tab kept by season, the row of the block the clock is in on `Work`. `Friends&Family` shows the
-// row of the person whose keep it is. Any other tab with no time in it is drawn whole. What "today" is comes worked out from fortnight-plan.js.
+// A stone's tab as it stands today, by the type of tab it is (tab-types.js): the rows for today on a
+// tab kept by day, the row of the season it is on a tab kept by season, the row of the block the
+// clock is in on the blocks tab. The people tab shows the row of the person whose keep it is. Any
+// other tab has no time in it and is drawn whole. What "today" is comes worked out from fortnight-plan.js.
 //
 // A tab kept by a stretch of time gets a wheel of those stretches, and names the other tabs kept by the
 // same ones.
 import { facePath, stonePath } from "../faces.js";
 import { fortKnightGroups, ownFortKnightRow } from "./fort-knights.js";
-import { SEASON_HEADER } from "./fortnight-calendar.js";
 import { dateInWords, drawTaskGroups, drawYearWheel, spanInWords } from "./fortnight-view.js";
 import { element, renderTabTable } from "./keep-view.js";
 import { drawPeriodTab } from "./period-view.js";
-import { headersTheSiteReadsOfTab } from "./read-keep.js";
 import { drawWheelPicture } from "./season-wheel.js";
 
 /** Where a period stands among periods listed from now on. `firstIsNow` is false when the first of
@@ -20,16 +19,17 @@ function standing(index, firstIsNow) {
   return afterNow === 0 ? "Now" : afterNow === 1 ? "Next" : "Later";
 }
 
-const PEOPLE_TAB = "Friends&Family";
+/** The types of tab whose rows each belong to one of the fourteen days. */
+const TYPES_KEPT_BY_DAY = Object.freeze(["days", "events", "tasks"]);
 
-/** Every row of the people's tab, under a heading for each type of keep. */
-function drawFortKnightGroups(plan, level, table) {
+/** Every row of the people tab, under a heading for each type of keep. */
+function drawFortKnightGroups(plan, tab, level, table) {
   const wrapper = element("div", "fort-knight-groups");
-  fortKnightGroups(plan.tabs[PEOPLE_TAB]).forEach((group, index) => {
+  fortKnightGroups(plan.tabs[tab]).forEach((group, index) => {
     const heading = element(`h${level}`, null, group.title);
     heading.id = `fortKnights-${index}`;
     // Rows that carry only some columns are drawn with those columns, not with a blank under every other.
-    const headers = group.sharedOnly ? plan.headers[PEOPLE_TAB].filter((header) => group.rows.some((row) => Object.hasOwn(row, header))) : plan.headers[PEOPLE_TAB];
+    const headers = group.sharedOnly ? plan.headers[tab].filter((header) => group.rows.some((row) => Object.hasOwn(row, header))) : plan.headers[tab];
     wrapper.append(heading, table(group.rows, { labelledBy: heading.id, headers }));
   });
   return wrapper;
@@ -44,17 +44,18 @@ function wheelSection(title, level, picture) {
 
 /** Draw one tab of a stone for today. `headingId` is the id of the tab's heading, `level` that
  *  heading's level. The tab has rows, and its fort shows it. `undatedIsSaid` is true on a page that
- *  has already said why the days have no dates. */
-export function drawStoneTab(plan, tab, { headingId, level, undatedIsSaid = false }) {
+ *  has already said why the days have no dates, and `yearIsDrawnBelow` on a page that draws the
+ *  wheel of the year itself, so a tab kept by season does not draw a second one. */
+export function drawStoneTab(plan, tab, { headingId, level, undatedIsSaid = false, yearIsDrawnBelow = false }) {
   const rows = plan.tabs[tab];
-  const headers = headersTheSiteReadsOfTab(tab);
+  const type = plan.types[tab];
   const table = (shownRows, options = {}) =>
     renderTabTable(shownRows, { labelledBy: headingId, headers: plan.headers[tab], starred: plan.starred[tab], ...options })
     ?? element("p", "stone-note", "Every column of this tab is marked with ! in the slab, so none of it is shown here.");
   const whole = () => table(rows);
   const wrapper = element("div", "stone-today");
 
-  if (headers.includes("Day Key")) {
+  if (TYPES_KEPT_BY_DAY.includes(type)) {
     if (plan.fortnight === null) {
       wrapper.append(element("p", "stone-note muted", undatedIsSaid ? "The days have no dates, so all fourteen are shown." : `${plan.undatedReason} All fourteen days are shown.`), whole());
       return wrapper;
@@ -71,17 +72,18 @@ export function drawStoneTab(plan, tab, { headingId, level, undatedIsSaid = fals
       drawPeriodRows: () => {
         const todaysRows = todayKey === null ? [] : plan.rowsOn(tab, todayKey);
         if (todaysRows.length === 0) return element("p", "stone-note muted", `No ${tab.toLowerCase()} today.`);
-        if (tab === "Tasks") return drawTaskGroups(plan, todaysRows, level + 1) ?? table(todaysRows);
+        if (type === "tasks") return drawTaskGroups(plan, todaysRows, level + 1) ?? table(todaysRows);
         return table(todaysRows, { omit: ["Day Key"], stacked: todaysRows.length === 1 });
       },
     }));
     return wrapper;
   }
 
-  if (headers.includes(SEASON_HEADER)) {
+  const seasonHeader = plan.seasonHeaderOf(tab);
+  if (seasonHeader !== null) {
     const seasons = plan.fortnight === null ? [] : plan.seasonPeriods(tab, plan.today);
     if (seasons.length === 0) {
-      const seasonIsStarred = (plan.starred[tab] ?? []).includes(SEASON_HEADER);
+      const seasonIsStarred = (plan.starred[tab] ?? []).includes(seasonHeader);
       const reason = plan.undatedReason
         ?? (seasonIsStarred ? "This tab’s Season column is marked with ! in the slab, so its rows are not shown by season." : "No row of this tab is for a season of the slab, so every row is shown.");
       wrapper.append(element("p", "stone-note muted", reason), whole());
@@ -96,7 +98,7 @@ export function drawStoneTab(plan, tab, { headingId, level, undatedIsSaid = fals
       drawAllRows: whole,
       drawPeriodRows: (period) => table(period.rows, { stacked: period.rows.length === 1 }),
     }));
-    const wheel = drawYearWheel(plan);
+    const wheel = yearIsDrawnBelow ? null : drawYearWheel(plan);
     if (wheel !== null) wrapper.appendChild(wheelSection("The year in seasons", level + 1, wheel));
     const others = plan.seasonTabs.filter((contract) => contract.tab !== tab);
     if (others.length > 0) {
@@ -112,7 +114,7 @@ export function drawStoneTab(plan, tab, { headingId, level, undatedIsSaid = fals
     return wrapper;
   }
 
-  if (tab === plan.blockTab.tab) {
+  if (type === "blocks") {
     const { blocks, makeOneDay } = plan.blocksFromNow();
     if (blocks.length === 0) {
       wrapper.appendChild(whole());
@@ -134,7 +136,7 @@ export function drawStoneTab(plan, tab, { headingId, level, undatedIsSaid = fals
     return wrapper;
   }
 
-  if (tab === PEOPLE_TAB) {
+  if (type === "people") {
     const own = ownFortKnightRow(rows, plan.person);
     // A Knight's keep holds no row but their own, so there is nobody else to offer.
     if (own !== null && rows.length === 1) {
@@ -145,7 +147,7 @@ export function drawStoneTab(plan, tab, { headingId, level, undatedIsSaid = fals
       subject: tab,
       periods: [{ when: "You", name: plan.person ?? "nobody this keep names", span: own?.Keep ? String(own.Keep) : null }],
       allLabel: "All fort knights",
-      drawAllRows: () => drawFortKnightGroups(plan, level + 1, table),
+      drawAllRows: () => drawFortKnightGroups(plan, tab, level + 1, table),
       drawPeriodRows: () => (own === null
         ? element("p", "stone-note muted", "No row of this tab is for the person this keep is for.")
         : table([own], { stacked: true })),

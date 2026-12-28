@@ -5,11 +5,11 @@ blurb: 'Nobody eats plain toast. Two jars of spread hold the kitchen counter and
 controls:
   - 'P1 moves with A and D and fires with Space or a click. P2 uses the left and right arrows and fires with Enter.'
   - 'Play solo with either set of keys or the mouse. On a controller, use the stick or D-pad and A.'
-  - 'Press Escape or Start to pause. In Players, use the arrows and Enter or the D-pad and A.'
+  - 'Press Escape or Start to pause. In Profile, use the arrows and Enter or the D-pad and A.'
 winConditions:
   - 'Save every Toasted on all seven levels to win. You lose if they reach your head height or every jar runs out of lives.'
 status: 'playable'
-wasm: '/games/toast-busters/v18/game.js'
+wasm: '/games/toast-busters/v21/game.js'
 editor: '/playground/invaders/v11/game.js'
 controller:
   maxPlayers: 2

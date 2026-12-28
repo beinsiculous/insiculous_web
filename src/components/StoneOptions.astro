@@ -1,6 +1,6 @@
 ---
 // A stone's options page: where a Champion changes the rows of the slab's tabs that stone is cut
-// from. One is prerendered for each of the eight stones, the Overview's included, at the address
+// from, and anyone else the rows of their keep that are theirs. One is prerendered for each of the eight stones, the Overview's included, at the address
 // stoneOptionsPath gives (src/lib/faces.js).
 //
 // It is a page and not a pop-up because a table of inputs does not fit a pop-up on a phone. Like a
@@ -13,7 +13,11 @@
 // site's pages are drawn from, and the saved slab becomes it from the pop-up this page opens when
 // it is left, or from the Profile page.
 //
-// Only a profile whose stored file is a Champion's edits a slab here.
+// Only a profile whose stored file is a Champion's edits a slab here. Any other profile edits its
+// keep (src/lib/keeps/knights-keep.js): the rows handed out as its holder's, with tasks and events
+// added and removed. Save writes straight into the keep on the profile, since a keep has no second
+// copy to settle, and the changes are whatever differs from the rows as they were handed out. The
+// Champion takes them into the slab from the Profile page's Keep panel (returned-keep.js).
 import FaceLayout from "../layouts/FaceLayout.astro";
 import { facePath, stonePath } from "../lib/faces.js";
 
@@ -25,7 +29,7 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
 <FaceLayout title={`${stone.name} options`} face="fortknight">
   <section class="panel" id="optionsPanel" data-stone={stone.key}>
     <h1>{stone.name} options</h1>
-    <p class="muted">
+    <p class="muted" id="optionsIntro">
       A Champion changes the rows of the slab’s {tabList} {stone.tabs.length === 1 ? "tab" : "tabs"} here.
       The slab stays in your browser and is never uploaded.
     </p>
@@ -36,15 +40,16 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
     </div>
     <noscript><p class="muted">This page needs JavaScript to read your slab.</p></noscript>
   </section>
-  <form id="optionsForm" class="options-form" hidden>
+  <form id="optionsForm" class="options-form" novalidate hidden>
+    <p class="options-needed muted">A box marked * cannot be left empty.</p>
     <div id="optionsBody" class="options-body"></div>
     <section class="panel" aria-labelledby="optionsSaveHeading">
       <h2 id="optionsSaveHeading">Save</h2>
-      <p class="muted">
+      <p class="muted" id="optionsSaveNote">
         What you type is lost if you leave this page before you save. Save keeps your changes in this
-        browser as the saved slab. The site’s pages go on showing the profile’s slab until you make
-        the saved slab the profile’s, which this page offers when you leave it and the Profile page
-        offers at any time.
+        browser as the saved slab. The site’s pages show them highlighted, with what the profile’s
+        slab says under each, until you make the saved slab the profile’s, which this page offers
+        when you leave it and the Profile page offers at any time.
       </p>
       <div class="button-row">
         <button type="submit" id="optionsSave">Save</button>
@@ -57,10 +62,13 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
 <script>
   import { askChoice } from "../lib/keeps/changes-dialog.js";
   import { editableTab } from "../lib/keeps/editable-tab.js";
+  import { describeChange } from "../lib/keeps/changes.js";
   import { describeKeep, element } from "../lib/keeps/keep-view.js";
-  import { readActiveKeep } from "../lib/keeps/profile-keeps.js";
+  import { hasRowsToChange, knightsChanges, knightsTab, saveKnightsEdits } from "../lib/keeps/knights-keep.js";
+  import { headerThatSaysWhose } from "../lib/keeps/knights-rows.js";
+  import { storedKeepText } from "../lib/keeps/keep-store.js";
   import { drawTabEditor } from "../lib/keeps/row-editor.js";
-  import { makeSavedSlabTheProfiles, readSlabsOf, saveEdits, slabTextsOf } from "../lib/keeps/saved-slab.js";
+  import { makeSavedSlabTheProfiles, readActiveKeepRemade, readSlabsOf, saveEdits, slabTextsOf } from "../lib/keeps/saved-slab.js";
   import { PROFILE_LEAVING_EVENT } from "../lib/shared/user-settings.js";
   import { STONES } from "../lib/slab/contract.js";
 
@@ -76,9 +84,15 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
   /** The profile's two slabs as this page read them. Every save hands them back, so a save made
    *  from what another tab has since replaced is refused. Null until a slab is drawn. */
   let texts = null;
+  /** On a profile that is not a Champion's: `{ profileId, keepText, keep }`, the keep this page
+   *  changes and its stored text as the page read it, handed back with every save for the same
+   *  reason. Null on a Champion's. */
+  let knight = null;
   /** What each tab's editor gives when asked what is typed, and where a refusal about the whole tab goes. */
   let editors = [];
   /** Set once the person has answered the question about leaving, so the browser does not ask again. */
+  /** The fort's name, which a Responsibility cell may say. */
+  let fortName = null;
   let leavingIsSettled = false;
   let madeTheSavedSlabTheProfiles = false;
 
@@ -90,28 +104,68 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
       : `Changing ${name}. ${countOf(changes)} saved in this browser and not yet in the profile’s slab.`;
   }
 
-  function draw(slab) {
+  /** A panel for one tab, with its heading. */
+  function tabSection(tab, index) {
+    const section = element("section", "panel");
+    const heading = element("h2", null, tab);
+    heading.id = `options-tab-${index}`;
+    section.setAttribute("aria-labelledby", heading.id);
+    section.appendChild(heading);
+    return section;
+  }
+
+  /** The panel of one tab's editor, drawn from `model` (editable-tab.js or knights-keep.js). */
+  function editorSection(tab, index, model) {
+    const section = tabSection(tab, index);
+    const refusal = element("p", "row-editor-refusal");
+    refusal.hidden = true;
+    section.appendChild(refusal);
+    if (model.isOffScreen) section.appendChild(element("p", "stone-note muted", `The ${tab} tab is marked with ! in the slab. It is on no page of the site, and it is changed here like any other.`));
+    if (model.rows.some((row) => row.formulas.length > 0)) {
+      section.appendChild(element("p", "stone-note muted", "A cell that holds a formula shows the result it had when the slab was last saved by a spreadsheet program, and is changed there. The result is worked out again when the slab is next opened in one."));
+    }
+    const editor = drawTabEditor(model, `options-${index}`);
+    section.appendChild(editor.node);
+    editors.push({ tab, refusal, edits: editor.edits, missing: editor.missing, clearRefusals: editor.clearRefusals });
+    return section;
+  }
+
+  /** Draw the editors of `slab`, the slab being worked on, with `changes`, what is saved in it and not yet the profile's. */
+  function draw(slab, changes) {
     editors = [];
-    const sections = stone.tabs.map((tab, index) => {
-      const model = editableTab(slab, tab);
-      const section = element("section", "panel");
-      const heading = element("h2", null, tab);
-      heading.id = `options-tab-${index}`;
-      section.setAttribute("aria-labelledby", heading.id);
-      section.appendChild(heading);
-      const refusal = element("p", "row-editor-refusal");
-      refusal.hidden = true;
-      section.appendChild(refusal);
-      if (model.isOffScreen) section.appendChild(element("p", "stone-note muted", `The ${tab} tab is marked with ! in the slab. It is on no page of the site, and it is changed here like any other.`));
-      if (model.rows.some((row) => row.formulas.length > 0)) {
-        section.appendChild(element("p", "stone-note muted", "A cell that holds a formula shows the result it had when the slab was last saved by a spreadsheet program, and is changed there. The result is worked out again when the slab is next opened in one."));
-      }
-      const editor = drawTabEditor(model, `options-${index}`);
-      section.appendChild(editor.node);
-      editors.push({ tab, refusal, edits: editor.edits, clearRefusals: editor.clearRefusals });
+    body.replaceChildren(...stone.tabs.map((tab, index) => editorSection(tab, index, editableTab(slab, tab, fortName, changes))));
+  }
+
+  const countSinceHandedOut = (changes) => (changes.length === 1 ? "1 change" : `${changes.length} changes`);
+
+  /** Draw a keep that is not a Champion's: an editor for each tab of this stone that holds rows of
+   *  its holder's own, a sentence for each tab that is the fort's, and what has been changed. */
+  function drawKnight() {
+    const { keep } = knight;
+    const carried = keep.stones.find((entry) => entry.meta.stone === stone.key);
+    editors = [];
+    const sections = stone.tabs.filter((tab) => Object.hasOwn(carried.tabs, tab)).map((tab, index) => {
+      if (headerThatSaysWhose(carried.types[tab]) !== null) return editorSection(tab, index, knightsTab(keep, tab));
+      const section = tabSection(tab, index);
+      section.appendChild(element("p", "stone-note", `The ${tab} tab is the fort’s. Your fort’s Champion changes it, and the ${stone.name} page shows it.`));
       return section;
     });
-    body.replaceChildren(...sections);
+    const changes = knightsChanges(keep);
+    const changed = element("section", "panel");
+    const heading = element("h2", null, "Your changes");
+    heading.id = "options-changes";
+    changed.setAttribute("aria-labelledby", heading.id);
+    changed.appendChild(heading);
+    if (changes.length === 0) {
+      changed.appendChild(element("p", "muted", "Nothing in this keep is changed since it was handed out."));
+    } else {
+      changed.appendChild(element("p", "muted", "What differs in this keep from the rows as they were handed out, on every stone. A keep you download carries them. Send that file to your fort’s Champion, who takes each change into the fort’s slab or leaves it, from the Profile page, and then sends you a new keep."));
+      const lines = element("ul");
+      for (const change of changes) lines.appendChild(element("li", null, describeChange(change)));
+      changed.appendChild(lines);
+    }
+    body.replaceChildren(...sections, changed);
+    status.textContent = `Changing ${describeKeep(keep)}. ${changes.length === 0 ? "Nothing is changed since it was handed out." : `${countSinceHandedOut(changes)} since it was handed out.`}`;
   }
 
   const typedEdits = () => editors.flatMap((editor) => editor.edits());
@@ -136,6 +190,15 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     clearRefusals();
+    const missing = editors.flatMap((editor) => editor.missing());
+    if (missing.length > 0) {
+      for (const cell of missing) cell.mark();
+      missing[0].focus();
+      saveStatus.textContent = missing.length === 1
+        ? "Not saved. A box marked * is empty, and it is highlighted."
+        : `Not saved. ${missing.length} boxes marked * are empty, and each is highlighted.`;
+      return;
+    }
     const typed = typedEdits();
     if (typed.length === 0) {
       saveStatus.textContent = "Nothing was changed, so nothing was saved.";
@@ -145,9 +208,11 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
     saveStatus.textContent = "Saving…";
     let result;
     try {
-      result = await saveEdits(texts, typed.map((entry) => entry.edit));
+      result = knight === null
+        ? await saveEdits(texts, typed.map((entry) => entry.edit))
+        : saveKnightsEdits(knight.profileId, knight.keepText, typed.map((entry) => entry.edit));
     } catch {
-      result = { ok: false, reason: "The slab could not be changed.", editIndex: null };
+      result = { ok: false, reason: knight === null ? "The slab could not be changed." : "The keep could not be changed.", editIndex: null };
     }
     saveButton.disabled = false;
     if (!result.ok) {
@@ -156,8 +221,17 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
       else refuseTheTab(result.reason);
       return;
     }
+    if (knight !== null) {
+      knight = { ...knight, keep: result.keep, keepText: result.keepText };
+      drawKnight();
+      const changes = knightsChanges(result.keep);
+      saveStatus.textContent = changes.length === 0
+        ? "Saved. The keep on this profile is as it was handed out again."
+        : `Saved in the keep on this profile. ${countSinceHandedOut(changes)} since it was handed out.`;
+      return;
+    }
     texts = result.texts;
-    draw(result.working.slab);
+    draw(result.working.slab, result.changes);
     describeSaved(result.name, result.changes);
     saveStatus.textContent = result.changes.length === 0
       ? "Saved. The saved slab now has the same rows as the profile’s slab, so no change is left to make the profile’s."
@@ -185,7 +259,7 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
     const answer = await askChoice({
       title: "Saved changes are not in the profile’s slab yet",
       sentences: [
-        "The changes saved on this site are in this browser only. Until the saved slab is made the profile’s slab, the site’s pages do not show them, a downloaded profile does not carry them, and they may be lost.",
+        "The changes saved on this site are in this browser only. Until the saved slab is made the profile’s slab, the site’s pages show them highlighted as saved, a downloaded profile and the keeps the slab makes do not carry them, and they may be lost.",
         ...(typedToo ? ["What you typed since you last saved is lost either way."] : []),
       ],
       choices: [
@@ -260,7 +334,14 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
   // ----- starting -----
 
   async function start() {
-    const stored = readActiveKeep();
+    // Started again after a profile switch that was called off, the page may hold another kind of
+    // file than it drew before: nothing of the earlier one is carried over.
+    texts = null;
+    knight = null;
+    editors = [];
+    form.hidden = true;
+    body.replaceChildren();
+    const stored = await readActiveKeepRemade();
     if (stored.status === "cleared" || stored.status === "kept") {
       status.textContent = stored.reason;
       return;
@@ -268,7 +349,15 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
     if (stored.status !== "keep") return;
     if (stored.keep.meta.type !== "Champion") {
       upload.hidden = true;
-      status.textContent = `This profile holds ${describeKeep(stored.keep)}. Only a Champion’s profile changes a slab here.`;
+      if (!hasRowsToChange(stored.keep, stone.key)) {
+        status.textContent = `This profile holds ${describeKeep(stored.keep)}. Nothing of the ${stone.name} stone in it is yours to change: its rows are the fort’s, and your fort’s Champion changes them.`;
+        return;
+      }
+      knight = { profileId: stored.profileId, keep: stored.keep, keepText: storedKeepText(stored.profileId) };
+      document.getElementById("optionsIntro").textContent = "You change your own rows here, and those of the people you are responsible for. The keep stays in your browser and is never uploaded.";
+      document.getElementById("optionsSaveNote").textContent = "What you type is lost if you leave this page before you save. Save writes your changes into the keep on this profile, and the site’s pages show them. The keep you download from the Profile page carries them: send that file to your fort’s Champion, who takes each change into the fort’s slab or leaves it.";
+      drawKnight();
+      form.hidden = false;
       return;
     }
     const read = slabTextsOf(stored.profileId);
@@ -288,8 +377,10 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
     }
     texts = read;
     upload.hidden = true;
-    draw(slabs.working.slab);
+    fortName = slabs.fortName;
+    draw(slabs.working.slab, slabs.changes);
     describeSaved(slabs.name, slabs.changes);
+    if (stored.remadeNote !== null) status.textContent = `${stored.remadeNote} ${status.textContent}`;
     form.hidden = false;
   }
 

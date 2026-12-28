@@ -45,7 +45,7 @@ const CONTROLLERS = [
   { layout: "vertical-paddle", actions: [["move-left", "Bite"], ["move-right", "Open"], ["action-1", "Serve"]] },
   { layout: "horizontal-paddle", actions: [["move-up", "Bite"], ["move-down", "Open"], ["action-1", "Launch"]] },
   { layout: "dpad-action", actions: [["action-1", "Start"]] },
-  { layout: "move-aim-action", actions: [["action-1", "Grip"]] },
+  { layout: "move-aim-action", analogAim: true, actions: [["action-1", "Grip"]] },
   { layout: "rotate-thrust-fire", actions: [["move-up", "Thrust"], ["action-1", "Fire"]] },
   { layout: "buttons-4", actions: [] },
 ];
@@ -133,13 +133,22 @@ async function hostTong(browser, origin, errors) {
   await tap("ArrowDown"); // Two Player
   await tap("Enter");
   await tap("Enter"); // chaos mode: Normal
+  // The first match asks both players who they are. Enter takes what is filled in.
+  const creator = page.getByRole("dialog");
+  for (let step = 0; step < 30 && await creator.count() > 0; step += 1) await tap("Enter");
+  assert.equal(await creator.count(), 0, "the creator ends in a match");
   await readTongs(page, "local");
   return { page, roomCode, tap };
 }
 
+/** Where both tongs stand in the next frame, null for one that cannot be seen. */
+function glimpseTongs(page, playerTwo) {
+  return within(FRAME_MILLISECONDS, "Tong's next frame", page.evaluate((seat) => window.tongRows(seat), playerTwo));
+}
+
 /** Where both tongs stand. A tong that cannot be seen fails here, never passes as one that moved. */
 async function readTongs(page, playerTwo) {
-  const rows = await within(FRAME_MILLISECONDS, "Tong's next frame", page.evaluate((seat) => window.tongRows(seat), playerTwo));
+  const rows = await glimpseTongs(page, playerTwo);
   assert.ok(rows.left !== null && rows.right !== null, `both tongs stand in view with ${playerTwo} P2 (rows ${rows.left} and ${rows.right})`);
   return rows;
 }
@@ -223,8 +232,8 @@ async function checkPrivateEdit(host, guest) {
   await host.page.locator("#game-canvas").focus();
   for (const key of ["Escape", "ArrowDown", "Enter"]) await host.tap(key);
   const dialog = host.page.getByRole("dialog");
-  await dialog.waitFor({ timeout: WAIT_MILLISECONDS });
-  await guest.locator("#game-view-note", { hasText: "Players" }).waitFor({ timeout: WAIT_MILLISECONDS });
+  await dialog.waitFor({ state: "attached", timeout: WAIT_MILLISECONDS });
+  await guest.locator("#game-view-note", { hasText: "Profile" }).waitFor({ timeout: WAIT_MILLISECONDS });
   const before = await guest.locator("#game-view-video").evaluate((video) => ({
     opacity: getComputedStyle(video).opacity,
     frames: video.getVideoPlaybackQuality().totalVideoFrames,
@@ -239,7 +248,7 @@ async function checkPrivateEdit(host, guest) {
       && video.getVideoPlaybackQuality().totalVideoFrames > previous;
   }, before.frames, { timeout: WAIT_MILLISECONDS });
   await readTongs(host.page, "remote");
-  console.log("party-room-check: OK a direct guest gets a fresh picture after Players");
+  console.log("party-room-check: OK a direct guest gets a fresh picture after Profile");
 }
 
 async function checkGuestPlays(browser, origin, host, { direct, action }, errors) {
@@ -260,10 +269,17 @@ async function checkGuestPlays(browser, origin, host, { direct, action }, errors
     const sent = () => Promise.all([page, host.page].map((peer) => peer.evaluate(() => ({ ...window.playMessages }))));
     const sentBefore = await sent();
     const before = await readTongs(host.page, "remote");
-    const button = page.locator(`#controller-pad [data-action="${action}"]`);
-    await button.hover();
-    await page.mouse.down();
+    const dragStick = async (role, deltaY) => {
+      const box = await page.locator(`#controller-pad .pad-stick[data-stick="${role}"]`).boundingBox();
+      assert.ok(box, `${role} stick is rendered`);
+      const centerX = box.x + box.width / 2;
+      const centerY = box.y + box.height / 2;
+      await page.mouse.move(centerX, centerY);
+      await page.mouse.down();
+      await page.mouse.move(centerX, centerY + deltaY, { steps: 3 });
+    };
     const direction = action === "move-up" ? -1 : 1;
+    await dragStick("move", direction * 45);
     const moved = (rows) => (rows.right - before.right) * direction >= MOVED_ROWS;
     let after = before;
     for (const deadline = Date.now() + WAIT_MILLISECONDS; Date.now() < deadline && !moved(after);) {
@@ -276,16 +292,28 @@ async function checkGuestPlays(browser, origin, host, { direct, action }, errors
     assert.ok(Math.abs(after.left - before.left) < FIDGET_ROWS, `${transport}: player 1's tong stays (row ${before.left} to ${after.left})`);
 
     // Aim turns the tong about its middle, so its grips stand below it aiming up and above it aiming down. The aim stays
-    // when its button is let go, which is what leaves a thumb free for the jaws.
-    const aimed = async (aim) => {
-      await page.locator(`#controller-pad [data-action="${aim}"]`).hover();
-      await page.mouse.down();
-      await delay(AIM_TURN_MILLISECONDS);
+    // when its stick is let go, which is what leaves a thumb free for the jaws.
+    const aimed = async (deltaY, isTurned, waitMilliseconds) => {
+      // Halfway round, the grips swing out of the columns they are read in, so a tong out of sight is still turning.
+      const hasTurned = async () => {
+        const { right } = await glimpseTongs(host.page, "remote");
+        return right !== null && isTurned(right);
+      };
+      await dragStick("aim", deltaY);
+      const deadline = Date.now() + waitMilliseconds;
+      while (!(await hasTurned()) && Date.now() < deadline) await delay(20);
       await page.mouse.up();
       await delay(AIM_TURN_MILLISECONDS);
       return (await readTongs(host.page, "remote")).right;
     };
-    const [up, down] = [await aimed("aim-up"), await aimed("aim-down")];
+    // The tong may already aim down, which nothing would show, so this first turn is only given time. Should it come
+    // late, the lowest row seen while aiming up still takes it in.
+    let lowest = await aimed(45, () => false, AIM_TURN_MILLISECONDS);
+    const up = await aimed(-45, (row) => {
+      lowest = Math.min(lowest, row);
+      return row - lowest >= AIMED_ROWS;
+    }, WAIT_MILLISECONDS);
+    const down = await aimed(45, (row) => up - row >= AIMED_ROWS, WAIT_MILLISECONDS);
     assert.ok(up - down >= AIMED_ROWS, `${transport}: aim turns player 2's tong (grips at row ${up} aiming up, ${down} aiming down)`);
 
     await host.page.evaluate((name) => window.dispatchEvent(new CustomEvent(name, {
@@ -370,9 +398,12 @@ function layoutFaults() {
   const faults = [];
   const root = document.documentElement;
   if (root.scrollWidth > root.clientWidth) faults.push(`scrolls sideways by ${root.scrollWidth - root.clientWidth} px`);
-  const controls = [...document.querySelectorAll("#controller-panel button")]
-    .filter((button) => button.offsetParent !== null)
-    .map((button) => ({ name: button.textContent.trim(), box: button.getBoundingClientRect() }));
+  const controls = [...document.querySelectorAll("#controller-panel button:not(.pad-stick-assist), #controller-pad .pad-stick")]
+    .filter((element) => element.offsetParent !== null)
+    .map((element) => ({
+      name: element.dataset?.stick ? `${element.dataset.stick} stick` : element.textContent.trim(),
+      box: element.getBoundingClientRect(),
+    }));
   controls.forEach(({ name, box }, index) => {
     if (box.left < 0 || box.right > root.clientWidth) faults.push(`'${name}' leaves the page`);
     for (const other of controls.slice(index + 1)) {
@@ -442,12 +473,12 @@ async function checkFingerSlides(page, layout) {
   }
 }
 
-async function checkPad(browser, origin, { layout, actions }) {
+async function checkPad(browser, origin, { layout, analogAim = false, actions }) {
   const session = createHostRoomSession({
     origin,
     game: layout,
     maxSeats: 2,
-    controller: { layout, title: layout, actions: actions.map(([action, label]) => ({ action, label })) },
+    controller: { layout, analogAim, title: layout, actions: actions.map(([action, label]) => ({ action, label })) },
     PeerConnectionCtor: null,
   });
   const { roomCode } = await session.open();
@@ -455,18 +486,31 @@ async function checkPad(browser, origin, { layout, actions }) {
   const { context, page } = await joinRoom(browser, origin, roomCode, { direct: false }, errors);
   try {
     assert.equal(await page.locator("#controller-pad").getAttribute("data-layout"), layout, "the pad is this layout's");
+    const checkSizesForCurrentMode = async (modeName) => {
+      for (const [width, textPixels] of [...PAD_WIDTHS.map((each) => [each, 16]), [320, 32]]) {
+        await page.setViewportSize({ width, height: 844 });
+        await page.evaluate((pixels) => { document.documentElement.style.fontSize = `${pixels}px`; }, textPixels);
+        const faults = await page.evaluate(layoutFaults);
+        const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
+        for (const violation of violations) {
+          faults.push(`[${violation.id}] ${violation.help}: ${violation.nodes.map((node) => node.target.join(" ")).join("; ")}`);
+        }
+        if (process.env.PARTY_ROOM_SHOTS) {
+          await page.screenshot({ path: join(process.env.PARTY_ROOM_SHOTS, `${layout}-${modeName}-${width}-${textPixels}.png`), fullPage: true });
+        }
+        assert.deepEqual(faults, [], `${layout} (${modeName}) at ${width} px, text at ${textPixels} px`);
+      }
+      await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
+    };
+    if (layout === "move-aim-action") {
+      await checkSizesForCurrentMode("sticks");
+      await page.click("#controller-sticks");
+      assert.equal(await page.locator("#controller-pad").getAttribute("data-style"), "dpads");
+    }
+    await checkSizesForCurrentMode("dpads");
     for (const [width, textPixels] of [...PAD_WIDTHS.map((each) => [each, 16]), [320, 32]]) {
       await page.setViewportSize({ width, height: 844 });
       await page.evaluate((pixels) => { document.documentElement.style.fontSize = `${pixels}px`; }, textPixels);
-      const faults = await page.evaluate(layoutFaults);
-      const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
-      for (const violation of violations) {
-        faults.push(`[${violation.id}] ${violation.help}: ${violation.nodes.map((node) => node.target.join(" ")).join("; ")}`);
-      }
-      if (process.env.PARTY_ROOM_SHOTS) {
-        await page.screenshot({ path: join(process.env.PARTY_ROOM_SHOTS, `${layout}-${width}-${textPixels}.png`), fullPage: true });
-      }
-      assert.deepEqual(faults, [], `${layout} at ${width} px, text at ${textPixels} px`);
       for (const button of await page.locator("#controller-pad .pad-directions button").all()) {
         await button.scrollIntoViewIfNeeded();
         const { x, y, width: across, height: down } = await button.boundingBox();

@@ -57,7 +57,7 @@ const optionsPage = facePath("fortknight", stoneOptionsPath(OVERVIEW_STONE));
 
     <div class="button-row">
       <a class="button" href={keepPage}>Slabs to keep →</a>
-      {/* Shown by the script on a Champion's profile, the one that changes a slab. */}
+      {/* Shown by the script once it has read a keep with rows its holder changes: a Champion's fort, or a keep with tasks and events of its holder's own. */}
       <a class="button" id="overviewOptions" href={optionsPage} hidden>Options<span class="visually-hidden"> for the Fort Knight stone</span></a>
       <button type="button" id="createProfileButton" hidden>Create a profile →</button>
     </div>
@@ -69,9 +69,12 @@ const optionsPage = facePath("fortknight", stoneOptionsPath(OVERVIEW_STONE));
 
 <script>
   import { describeKeep, element } from "../../lib/keeps/keep-view.js";
+  import { hasRowsToChange } from "../../lib/keeps/knights-keep.js";
   import { planFortnight } from "../../lib/keeps/fortnight-plan.js";
   import { drawFortnight, drawYearWheel, TABS_LISTED_BY_DAY } from "../../lib/keeps/fortnight-view.js";
-  import { readActiveKeep } from "../../lib/keeps/profile-keeps.js";
+  import { readActiveKeepRemade } from "../../lib/keeps/saved-slab.js";
+  import { keepWithSavedChanges } from "../../lib/keeps/saved-view.js";
+  import { reloadWhenRestored, savedChangesBar } from "../../lib/keeps/saved-changes-bar.js";
   import { drawStoneSections } from "../../lib/keeps/stone-sections.js";
   import { OVERVIEW_STONE } from "../../lib/faces.js";
   import { STONES } from "../../lib/slab/contract.js";
@@ -102,24 +105,46 @@ const optionsPage = facePath("fortknight", stoneOptionsPath(OVERVIEW_STONE));
     if (cut === undefined) {
       const missing = element("section", "panel");
       missing.appendChild(element("p", "stone-note", `This is ${describeKeep(keep)}, which does not carry the ${stone.name} stone.`));
-      return { idOfTab, sections: [missing] };
+      return { idOfTab, tabs: [], sections: [missing] };
     }
     const tabs = [...TABS_LISTED_BY_DAY, ...stone.tabs.filter((tab) => !TABS_LISTED_BY_DAY.includes(tab))];
     // The fortnight says why the days have no dates, above the tiles.
-    return { idOfTab, sections: drawStoneSections(keep, plan, cut, tabs, { level, idOfTab, undatedIsSaid: true }) };
+    // The wheel of the year is under the agenda, so a tab of it that is kept by season draws none.
+    return {
+      idOfTab,
+      tabs: tabs.filter((tab) => cut.tabs[tab] !== undefined),
+      sections: drawStoneSections(keep, plan, cut, tabs, { level, idOfTab, undatedIsSaid: true, yearIsDrawnBelow: true }),
+    };
   }
 
-  const stored = readActiveKeep();
+  /** Draw what is stored. `settled` is what was just done with the saved changes, in a sentence,
+   *  when a button above the fortnight has the page drawn again. */
+  async function show(settled = null) {
+  const stored = await readActiveKeepRemade();
+  // A file made again because the site was updated is said once, where what was settled is said.
+  const said = settled ?? stored.remadeNote;
+  container.replaceChildren();
   if (stored.status === "cleared" || stored.status === "kept") {
     status.textContent = stored.reason;
   } else if (stored.status === "keep") {
-    document.getElementById("overviewOptions").hidden = stored.keep.meta.type !== "Champion";
-    const plan = planFortnight(stored.keep);
+    document.getElementById("overviewOptions").hidden = !hasRowsToChange(stored.keep, OVERVIEW_STONE);
+    // While changes are saved on the site, the page draws the saved slab, with each change marked.
+    const saved = await keepWithSavedChanges(stored.profileId, stored.keep);
+    const keep = saved?.keep ?? stored.keep;
+    const plan = planFortnight(keep);
     // An h2: the prerendered h1 above is the document's one h1 in every state.
     const heading = element("h2", "fortnight-heading", "Your fortnight");
     heading.id = "fortnightHeading";
-    container.append(heading, element("p", "muted", `From ${describeKeep(stored.keep)}.`));
-    drawFortnight(container, plan, { shownKey: plan.todayKey ?? 1, level: 3, agenda: agendaOf(stored.keep, plan, 3) });
+    // The buttons that accept and delete the saved changes sit at the heading's right, above what it accepts.
+    const bar = savedChangesBar(stored.profileId, saved, { settled: said, redraw: show });
+    const top = element("div", "saved-changes-top");
+    const titles = element("div");
+    titles.append(heading, element("p", "muted", `From ${describeKeep(keep)}.`));
+    top.appendChild(titles);
+    if (bar.buttons) top.appendChild(bar.buttons);
+    container.appendChild(top);
+    if (bar.note) container.appendChild(bar.note);
+    drawFortnight(container, plan, { shownKey: plan.todayKey ?? 1, level: 3, agenda: agendaOf(keep, plan, 3) });
     drawYear(plan);
     // With a fortnight to show, it leads the page: the title steps out of the panel and out of sight,
     // still the document's first heading, and the panel is left holding the buttons under the fortnight.
@@ -129,17 +154,23 @@ const optionsPage = facePath("fortknight", stoneOptionsPath(OVERVIEW_STONE));
     panel.before(title, container);
     about.hidden = true;
     container.hidden = false;
+    bar.focus();
   }
+  }
+
+  reloadWhenRestored();
+  await show();
 </script>
 
 <script>
-  import { loadSettings, newProfileId, profileIds, saveSettings, setActiveWeights, takenProfileIds } from "../../lib/shared/user-settings.js";
+  import { createProfile, loadSettings, loadSettingsToChange, profileIds, saveSettings, takenPlayerCodes, takenProfileIds } from "../../lib/shared/user-settings.js";
+  import { askProfileName } from "../../lib/profile-name-dialog.js";
   import { unusedProfileName } from "../../lib/shared/profile-names.js";
   import { PROFILE_PATH } from "../../lib/faces.js";
   import { withBase } from "../../lib/paths.js";
 
-  // This button writes a real, saved profile without asking for a name: the name is rolled for you,
-  // and you can change it on the Profile page, which is where this lands.
+  // The name and code are rolled for you and can be changed in the pop-up, or on the Profile page, which
+  // is where this lands.
   //
   // The button starts hidden and is only revealed here: it is the one control on the page that does
   // nothing without JavaScript, and a dead button is worse than no button.
@@ -154,18 +185,26 @@ const optionsPage = facePath("fortknight", stoneOptionsPath(OVERVIEW_STONE));
       : "No profile on this device yet.";
   }
 
-  createButton.addEventListener("click", () => {
-    const settings = loadSettings(); // re-read: another tab may have saved since this page loaded
-    try {
-      const id = newProfileId(settings, unusedProfileName(takenProfileIds(settings)));
-      setActiveWeights(settings, { id, questionnaire: { answers: {} } });
-      saveSettings(settings);
-      // withBase, not the bare PROFILE_PATH: it is site-root relative, and from /fortknight/ the bare
-      // form would resolve to /fortknight/profile/. FaceLayout builds the nav's link the same way.
-      location.href = withBase(PROFILE_PATH);
-    } catch (error) {
-      status.textContent = error.message;
-    }
+  createButton.addEventListener("click", async () => {
+    const current = loadSettings();
+    const takenIds = takenProfileIds(current);
+    const created = await askProfileName({
+      title: "Create a profile",
+      name: unusedProfileName(takenIds),
+      takenIds,
+      takenCodes: takenPlayerCodes(current),
+      confirmLabel: "Create profile",
+      canCancel: true,
+      commit(typedName, code) {
+        const settings = loadSettingsToChange(); // re-read here: the dialog may have been open a while
+        createProfile(settings, typedName, { code });
+        saveSettings(settings);
+        return settings.activeWeightsId;
+      },
+    });
+    // withBase, not the bare PROFILE_PATH: it is site-root relative, and from /fortknight/ the bare
+    // form would resolve to /fortknight/profile/. FaceLayout builds the nav's link the same way.
+    if (created) location.href = withBase(PROFILE_PATH);
   });
 
   render();

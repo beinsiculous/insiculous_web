@@ -29,7 +29,9 @@ import { chromium } from "playwright";
 import { distRoutes, isRedirectStub, serveDist } from "./lib/serve-dist.mjs";
 import {
   addPopulatedStateInitScript,
+  MOVED_TABS_ROUTES,
   OPENED_ELEMENT_ROUTES,
+  PROFILE_WITH_MOVED_TABS_SEED,
   WIDE_FACE_VIEWPORT,
 } from "./lib/a11y-scenarios.mjs";
 import {
@@ -118,6 +120,25 @@ try {
     }
   }
   await mainContext.close();
+
+  // 1b. The same sweep over the pages that draw a keep, with the fort of a slab laid out another
+  // way: each must still announce the tab it draws, and what only the right drawing of it says.
+  const movedContext = await browser.newContext({ viewport: WIDE_FACE_VIEWPORT });
+  await movedContext.addInitScript((records) => {
+    for (const [key, value] of Object.entries(records)) localStorage.setItem(key, value);
+  }, PROFILE_WITH_MOVED_TABS_SEED);
+  const movedPage = await movedContext.newPage();
+  for (const route of filteredRoutes.filter((candidate) => MOVED_TABS_ROUTES.has(candidate))) {
+    await movedPage.goto(`http://localhost:${port}${route}`, { waitUntil: "networkidle" });
+    const { waitFor, sentinels } = MOVED_TABS_ROUTES.get(route);
+    const drew = await movedPage.waitForSelector(waitFor, { timeout: 5000 }).then(() => true, () => false);
+    if (!drew) failures.push(`${route} (slab: tabs moved): the page did not draw the keep`);
+    const nodes = parseAriaSnapshot(await movedPage.locator("body").ariaSnapshot());
+    const findings = [...announceFindings(nodes), ...missingSentinels(route, nodes, { [route]: sentinels }).map((item) => `missing sentinel: "${item}"`)];
+    analyzedPages += 1;
+    for (const finding of findings) failures.push(`${route} (slab: tabs moved): ${finding}`);
+  }
+  await movedContext.close();
 
   // 2. Scenarios sweep (each scenario runs in its own context seeded with its own records only)
   for (const { route, seed, label, viewport, fontScale, open, waitFor } of OPENED_ELEMENT_ROUTES) {

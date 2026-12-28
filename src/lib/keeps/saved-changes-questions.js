@@ -1,6 +1,7 @@
-// The questions a page asks when a profile's saved changes meet another slab, in the words every
-// page asks them in: the two saved-slab.js's offerSavedChangesTo takes, and the list shown after.
-import { askAboutChanges, showNotTaken } from "./changes-dialog.js";
+// The questions a page asks when changes meet a slab, in the words every page asks them in: the two
+// saved-slab.js's offerSavedChangesTo takes when a profile's saved changes meet another slab, the two
+// returned-keep.js's takeReturnedKeep takes when a knight's keep comes back, and the lists shown after.
+import { askAboutChanges, askChoice, showNotTaken } from "./changes-dialog.js";
 
 export const QUESTIONS_ABOUT_SAVED_CHANGES = Object.freeze({
   confirmOtherFort: (profilesFortName, newFortName) => Promise.resolve(confirm(
@@ -20,6 +21,40 @@ export function showChangesNotTaken(lines) {
   return showNotTaken({
     title: "Changes that were not taken",
     lead: "These saved changes are not in the new slab, and the site holds them no longer. Copy them if you want to make them again.",
+    lines,
+  });
+}
+
+/** The questions asked when the keep of the knight `person` comes back to its Champion. */
+export function questionsAboutAReturnedKeep(person) {
+  return {
+    askAboutSavedChanges: (count) => askChoice({
+      title: "Changes are saved on this site",
+      sentences: [
+        `A keep is taken into the slab only while the saved slab and the profile’s slab match, and ${count === 1 ? "1 change is" : `${count} changes are`} saved on this site and not in the profile’s slab.`,
+        `Make the saved slab the profile’s slab, or delete every saved change, and ${person}’s keep is looked at next. Cancel leaves everything as it was.`,
+      ],
+      choices: [
+        { value: "make", label: "Make the saved slab the profile’s slab" },
+        { value: "delete", label: "Delete every change" },
+      ],
+      cancelLabel: "Cancel",
+    }),
+    askAboutChanges: (sorted) => askAboutChanges({
+      title: `Changes in ${person}’s keep`,
+      lead: `This is what differs in ${person}’s keep from the rows as they were handed out. Tick each change to put into the slab. A change left unticked leaves the slab as it was, and Cancel leaves everything as it was.`,
+      sorted,
+      confirmLabel: "Put the ticked changes into the slab",
+      tickedAtFirst: false,
+    }),
+  };
+}
+
+/** List the changes of `person`'s keep that did not go into the slab, to read and to copy. */
+export function showKeepsChangesNotTaken(person, lines) {
+  return showNotTaken({
+    title: "Changes that were not taken",
+    lead: `These changes in ${person}’s keep were not put into the slab. Copy them if you want to tell ${person}.`,
     lines,
   });
 }

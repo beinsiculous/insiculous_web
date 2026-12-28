@@ -244,12 +244,12 @@ const INVENTED_ROWS = {
     ["Bath and basin", "Family", "Bathroom"],
   ],
   "Friends&Family": [
-    ["Rowan Vale", { date: "2026-11-02" }, "RV", "Champion", "M", "32", 9, "5 ft 6", "Leo", "Libra", "Warm autumn", 32, 30, null, "Classic", "Rectangle", "Prefers wool", "FortKnight"],
-    ["Juniper Vale", { date: "2026-11-02" }, "JV", "Knight", "S", null, 7, null, "Aries", null, "Cool summer", null, null, null, null, null, null],
-    ["Ash Vale", { date: "2026-10-12" }, "AV", "Knight", "L", "34", null, null, null, null, "Deep winter", 34, 32, null, "Sporty", null, null],
-    ["Grandma Fern", { date: "2026-09-01" }, "GF", "Royal", null, null, null, null, "Pisces", null, "Soft summer", null, null, null, null, null, "Reads large print"],
-    ["Cousin Reed", { date: "2026-08-20" }, "CR", "Guest", null, null, null, null, null, null, "Light spring", null, null, null, null, null, null],
-    ["Biscuit", { date: "2026-07-04" }, "BI", null, null, null, null, null, null, null, "Golden", null, null, null, null, null, "The dog"],
+    ["RV", { date: "2026-11-02" }, "RV", "Champion", "M", "32", 9, "5 ft 6", "Leo", "Libra", "Warm autumn", 32, 30, null, "Classic", "Rectangle", "Prefers wool", "FortKnight"],
+    ["JV", { date: "2026-11-02" }, "JV", "Knight", "S", null, 7, null, "Aries", null, "Cool summer", null, null, null, null, null, null],
+    ["AV", { date: "2026-10-12" }, "AV", "Knight", "L", "34", null, null, null, null, "Deep winter", 34, 32, null, "Sporty", null, null],
+    ["GF", { date: "2026-09-01" }, "GF", "Royal", null, null, null, null, "Pisces", null, "Soft summer", null, null, null, null, null, "Reads large print"],
+    ["CR", { date: "2026-08-20" }, "CR", "Guest", null, null, null, null, null, null, "Light spring", null, null, null, null, null, null],
+    ["BI", { date: "2026-07-04" }, "BI", null, null, null, null, null, null, null, "Golden", null, null, null, null, null, "The dog"],
   ],
   Health: [
     ["Heat above 30 degrees", "Water bottles before leaving"],
@@ -285,9 +285,9 @@ const INVENTED_ROWS = {
     ["Late", "5:00 PM - 10:00 PM"],
   ],
   Events: [
-    [3, "Library story hour", { time: "10:00" }, { time: "11:00" }, "Fixed", { time: "09:30" }, null, null, "Juniper Vale", "https://example.org/story-hour"],
+    [3, "Library story hour", { time: "10:00" }, { time: "11:00" }, "Fixed", { time: "09:30" }, null, null, "JV", "https://example.org/story-hour"],
     [9, "Boiler service", { time: "14:00" }, { time: "15:30" }, "Flexible", null, null, null, "Operations", null],
-    [12, "Choir practice", { time: "19:00" }, { time: "20:30" }, "Fixed", { time: "18:40" }, null, null, "Rowan Vale", null],
+    [12, "Choir practice", { time: "19:00" }, { time: "20:30" }, "Fixed", { time: "18:40" }, null, null, "RV", null],
   ],
   Shopping: [
     [3, "Replaces something worn out"],
@@ -297,11 +297,11 @@ const INVENTED_ROWS = {
   Tasks: [
     [1, "Cleaning", "Hall", "Shake out the mats"],
     [2, "Meals", "Batch cooking", "Cook the lentil base"],
-    [2, "Juniper Vale", "School", "Pack the library bag"],
-    [5, "Ash Vale", "Garden", "Water the tomatoes"],
+    [2, "JV", "School", "Pack the library bag"],
+    [5, "AV", "Garden", "Water the tomatoes"],
     [8, "Operations", "Bins", "Recycling to the kerb"],
-    [9, "Juniper Vale", "Pets", "Brush Biscuit"],
-    [13, "Rowan Vale", "Letters", "Write to Grandma Fern"],
+    [9, "JV", "Pets", "Brush Biscuit"],
+    [13, "RV", "Letters", "Write to Grandma Fern"],
   ],
 };
 
@@ -341,7 +341,7 @@ export function inventedTabs() {
 
 /** The headers of `Friends&Family` the invented household stars, and the one cell of them it shows anyway. */
 export const INVENTED_STARRED_HEADERS = Object.freeze(["Shirt", "Pants", "Shoe", "Height", "Sun-sign", "Venus-rising", "Physical Coloring", "Waist", "Inseam", "Bust", "Style", "Body Type"]);
-export const INVENTED_STARRED_CELL = Object.freeze({ person: "Rowan Vale", header: "Sun-sign", written: "Leo!", shown: "Leo" });
+export const INVENTED_STARRED_CELL = Object.freeze({ person: "RV", header: "Sun-sign", written: "Leo!", shown: "Leo" });
 
 /** inventedTabs with stars: the personal columns of `Friends&Family` are starred, to keep them off the
  *  screen, and one cell in them ends with a star, to show it anyway. */
@@ -363,6 +363,40 @@ export const INVENTED_SEASON_EMOJIS = Object.freeze(["❄️", "☀️"]);
 export function inventedTabsWithEmojis() {
   const tabs = inventedTabsWithStars();
   for (const [index, row] of rowsOf(tabs, "Spirituality&Development").entries()) row.push(index === 0 ? "Emoji" : INVENTED_SEASON_EMOJIS[index - 1]);
+  return tabs;
+}
+
+/** inventedTabs laid out another way, as a fort may: the people on `Operations`, the days on
+ *  `Health`, and the health reminders, which no type claims, on `Friends&Family`. */
+export function inventedTabsMoved() {
+  const tabs = inventedTabs();
+  const [people, days, reminders] = ["Friends&Family", "Operations", "Health"].map((tab) => rowsOf(tabs, tab));
+  tabs.find((entry) => entry.tab === "Operations").rows = people;
+  tabs.find((entry) => entry.tab === "Health").rows = days;
+  tabs.find((entry) => entry.tab === "Friends&Family").rows = reminders;
+  return tabs;
+}
+
+/** inventedTabsMoved with the rest moved too, so that nothing a type holds is where its name suggests:
+ *  the blocks on `Cleaning` and the rooms on `Work`, the season starts on `Shopping` and the
+ *  shopping notes, which no type claims, on `Spirituality&Development`. */
+export function inventedTabsAllMoved() {
+  const tabs = inventedTabsMoved();
+  const swap = (first, second) => {
+    const [firstEntry, secondEntry] = [first, second].map((tab) => tabs.find((entry) => entry.tab === tab));
+    [firstEntry.rows, secondEntry.rows] = [secondEntry.rows, firstEntry.rows];
+  };
+  swap("Cleaning", "Work");
+  swap("Shopping", "Spirituality&Development");
+  return tabs;
+}
+
+/** inventedTabs for a fort that names no blocks of the day and no rooms: both are a fort's to leave out. */
+export function inventedTabsWithoutBlocksOrRooms() {
+  const tabs = inventedTabs();
+  rowsOf(tabs, "Work")[0].splice(0, 2, "Shift", "Hours");
+  const [cleaningHeaders] = rowsOf(tabs, "Cleaning");
+  cleaningHeaders[cleaningHeaders.indexOf("Room")] = "Place";
   return tabs;
 }
 

@@ -42,6 +42,7 @@ const catalogs = readGameCatalogs(games);
       <button type="button" id="duplicateProfileButton">Duplicate as…</button>
       <button type="button" id="deleteProfileButton">Delete</button>
     </div>
+    <p><a href="/profile/player/">Edit your player</a>: your code, your color and what you wear in each game.</p>
     <fieldset class="profile-file-parts">
       <legend>A profile’s file, downloaded or imported</legend>
       <label><input type="checkbox" id="withSlabInput" checked /> With its slab</label>
@@ -64,6 +65,9 @@ const catalogs = readGameCatalogs(games);
     <p class="muted" id="savedSlabStatus" role="status" tabindex="-1"></p>
     {/* The profile's slab, then the keeps: the profile's own first, then each other keep its slab makes. */}
     <ul class="keep-rows" id="keepRows" role="list"></ul>
+    {/* The one file input behind every Replace button of the list. The buttons open it, so it is
+        out of the tab order and out of the accessibility tree itself. */}
+    <input type="file" id="replaceKeepInput" accept="application/json,.json" hidden />
     <div id="strandedKeeps" hidden>
       <h3>Keeps and slabs without a profile</h3>
       <p class="muted">These are stored on this device under a name no saved profile has. Nothing shows them, and they can be deleted here.</p>
@@ -102,29 +106,31 @@ const catalogs = readGameCatalogs(games);
     <p class="muted" id="deleteAchievementsStatus" role="status"></p>
     <p class="muted" id="gameProgressStatus" role="status"></p>
     <p class="muted">All players in this browser share scores and achievements, including guests.
-      To change a player’s name or outfit, open <strong>Players</strong> on that game’s title screen.
-      Each game keeps its own player list, separate from your site profile.
+      Games that wear your profile’s look are on <a href="/profile/player/">Your player</a>. Any other
+      game keeps its own list, under <strong>Players</strong> on its title screen.
       Game achievements and high scores travel in a profile’s file, with Download profile and Import profile above. Importing or deleting them leaves players and outfits in place. Close or reload old game tabs before importing or deleting.</p>
   </section>
 
 </BaseLayout>
 
 <script>
-  import { activeWeights, duplicateProfile, loadSettings, profileIds, saveSettings, takenProfileIds } from "../lib/shared/user-settings.js";
+  import { activeWeights, duplicateProfile, loadSettings, loadSettingsToChange, profileIds, saveSettings, takenPlayerCodes, takenProfileIds } from "../lib/shared/user-settings.js";
   import { unusedProfileName } from "../lib/shared/profile-names.js";
+  import { withProfilesLock } from "../lib/shared/profiles-lock.js";
   import { askProfileName } from "../lib/profile-name-dialog.js";
   import { forgetKeep, forgetOldKeep, hasOldKeep } from "../lib/keeps/keep-store.js";
   import { describeKeep } from "../lib/keeps/keep-view.js";
   import { wordForKeep } from "../lib/keeps/keep-words.js";
   import { keepsOfSlab } from "../lib/keeps/keeps-of-slab.js";
   import { fortNameOfSlab } from "../lib/slab/fort-name.js";
-  import { ProfileChanged, deleteProfileWithKeep, keepsWithoutAProfile, readActiveKeep, renameProfileWithKeep, saveKeepToActiveProfile, savedSlabsWithoutAProfile, slabsWithoutAProfile } from "../lib/keeps/profile-keeps.js";
+  import { ProfileChanged, deleteProfileWithKeep, keepsWithoutAProfile, renameProfileWithKeep, saveKeepToActiveProfile, savedSlabsWithoutAProfile, slabsWithoutAProfile } from "../lib/keeps/profile-keeps.js";
   import { forgetSavedSlab, forgetSlab, slabOfText, slabText, storedSlab } from "../lib/keeps/slab-store.js";
   import { showNotTaken } from "../lib/keeps/changes-dialog.js";
   import { readKeepText } from "../lib/keeps/read-keep.js";
-  import { QUESTIONS_ABOUT_SAVED_CHANGES, showChangesNotTaken } from "../lib/keeps/saved-changes-questions.js";
+  import { QUESTIONS_ABOUT_SAVED_CHANGES, questionsAboutAReturnedKeep, showChangesNotTaken, showKeepsChangesNotTaken } from "../lib/keeps/saved-changes-questions.js";
+  import { takeReturnedKeep } from "../lib/keeps/returned-keep.js";
   import {
-    deleteSavedChanges, lineOfRejected, makeSavedSlabTheProfiles, offerSavedChangesTo, readSlabsOf, slabTextsOf, writeOverSavedChanges,
+    deleteSavedChanges, lineOfRejected, makeSavedSlabTheProfiles, offerSavedChangesTo, readActiveKeepRemade, readSlabsOf, slabTextsOf, writeOverSavedChanges,
   } from "../lib/keeps/saved-slab.js";
   import { readSlab } from "../lib/slab/read-slab.js";
   import { normalizeName } from "../lib/slab/normalize.js";
@@ -145,6 +151,7 @@ const catalogs = readGameCatalogs(games);
     keepStatus: document.getElementById("keepStatus"),
     savedSlabStatus: document.getElementById("savedSlabStatus"),
     keepRows: document.getElementById("keepRows"),
+    replaceKeepInput: document.getElementById("replaceKeepInput"),
     importProfileInput: document.getElementById("importProfileInput"),
     strandedKeeps: document.getElementById("strandedKeeps"),
     strandedKeepsList: document.getElementById("strandedKeepsList"),
@@ -203,14 +210,14 @@ const catalogs = readGameCatalogs(games);
     elements.renameStatus.textContent = "";
   });
 
-  elements.profileNameForm.addEventListener("submit", (event) => {
+  elements.profileNameForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const name = elements.profileNameInput.value;
     elements.renameStatus.textContent = "";
     if (!name.trim() || name.trim() === shownProfileId) return;
     // The name is the id (weights.<id>.json): everything saved under the old id moves; the nav dropdown follows on reload.
     try {
-      renameProfileWithKeep(shownProfileId, name);
+      await withProfilesLock(() => renameProfileWithKeep(shownProfileId, name));
       location.reload();
     } catch (error) {
       elements.renameStatus.textContent = error.message;
@@ -289,9 +296,9 @@ const catalogs = readGameCatalogs(games);
         } else {
           try {
             // The saved changes go first, to make room, and come back if the import is refused.
-            const written = settled.removesSavedChanges
+            const written = await withProfilesLock(() => (settled.removesSavedChanges
               ? writeOverSavedChanges(settled.texts, () => importProfile(settled.file))
-              : (importProfile(settled.file), { ok: true });
+              : (importProfile(settled.file), { ok: true })));
             imported = written.ok;
             if (!written.ok) elements.downloadProfileStatus.textContent = `Nothing was imported. ${written.reason}`;
           } catch {
@@ -368,22 +375,23 @@ const catalogs = readGameCatalogs(games);
       title: `Name the copy of ${current.activeWeightsId}`,
       name: unusedProfileName(takenIds),
       takenIds,
+      takenCodes: takenPlayerCodes(current),
       confirmLabel: "Duplicate",
       canCancel: true,
-      commit(typed) {
-        const settings = loadSettings(); // re-read here: the dialog may have been open a while
-        duplicateProfile(settings, settings.activeWeightsId, typed);
+      commit(typed, code) {
+        const settings = loadSettingsToChange(); // re-read here: the dialog may have been open a while
+        duplicateProfile(settings, settings.activeWeightsId, typed, code);
         saveSettings(settings);
         return settings.activeWeightsId;
       },
     });
     if (copied) location.reload();
   });
-  elements.deleteProfileButton.addEventListener("click", () => {
-    if (!confirm(`Delete profile ${shownProfileId} from this device? Its saved answers, its slab, the changes saved to the slab on this site and its keep are removed.`)) return;
+  elements.deleteProfileButton.addEventListener("click", async () => {
+    if (!confirm(`Delete profile ${shownProfileId} from this device? Its player, its saved answers, its slab, the changes saved to the slab on this site and its keep are removed.`)) return;
     let deleted = false;
     try {
-      deleteProfileWithKeep(shownProfileId);
+      await withProfilesLock(() => deleteProfileWithKeep(shownProfileId));
       deleted = true;
     } catch (error) {
       elements.profileStatus.textContent = error.message;
@@ -446,10 +454,10 @@ const catalogs = readGameCatalogs(games);
     void renderKeep();
   }
 
-  function setAsTheKeep(profileId, keep, profileHoldsAKeep) {
+  async function setAsTheKeep(profileId, keep, profileHoldsAKeep) {
     if (profileHoldsAKeep && !confirm(`Profile ${profileId} already holds a keep. Replace it with ${describeKeep(keep)}?`)) return;
     try {
-      saveKeepToActiveProfile(keep, profileId);
+      await withProfilesLock(() => saveKeepToActiveProfile(keep, profileId));
     } catch (error) {
       elements.keepStatus.textContent = error instanceof ProfileChanged ? error.message : "This browser would not store the keep. Nothing was changed.";
       return;
@@ -459,19 +467,69 @@ const catalogs = readGameCatalogs(games);
     refreshProgress(true);
   }
 
+  /** The row Replace was pressed on, `{ profileId, holder }`, until its file is chosen. */
+  let keepBeingReplaced = null;
+  let keepIsBeingTaken = false;
+
+  /** Ask for the file a knight sent back, for the keep of `holder` (`{ type, person }`). */
+  function replaceTheKeep(profileId, holder) {
+    keepBeingReplaced = { profileId, holder };
+    // Cleared so that choosing the same file again is still a change.
+    elements.replaceKeepInput.value = "";
+    elements.replaceKeepInput.click();
+  }
+
+  elements.replaceKeepInput.addEventListener("change", async () => {
+    const [file] = elements.replaceKeepInput.files;
+    const asked = keepBeingReplaced;
+    keepBeingReplaced = null;
+    // A second file while the first is still being asked about would be answered against a slab
+    // the first is about to change.
+    if (!file || asked === null || keepIsBeingTaken) return;
+    keepIsBeingTaken = true;
+    try {
+      const { profileId, holder } = asked;
+      let outcome;
+      try {
+        outcome = await takeReturnedKeep({ profileId, holder, text: await file.text() }, questionsAboutAReturnedKeep(holder.person));
+      } catch {
+        outcome = { status: "refused", reason: "That file could not be read.", settled: null };
+      }
+      const becameOfTheSavedChanges = { made: "The saved slab was made the profile’s slab. ", deleted: "The saved changes were deleted. " }[outcome.settled] ?? "";
+      const becameOfTheFort = { remade: " The profile’s fort was made again from it.", left: " The profile’s file was left as it is, because the slab does not make it.", none: "" };
+      let sentence;
+      if (outcome.status === "refused") sentence = outcome.reason;
+      else if (outcome.status === "cancelled") sentence = `Nothing was taken from ${holder.person}’s keep.`;
+      else if (outcome.status === "same") sentence = `That keep asks for no change: ${holder.person}’s rows in it are as they were handed out.`;
+      else if (outcome.taken.length === 0) sentence = `No change from ${holder.person}’s keep was put into the slab, which is as it was.`;
+      else {
+        sentence = `${outcome.taken.length === 1 ? "1 change" : `${outcome.taken.length} changes`} from ${holder.person}’s keep ${outcome.taken.length === 1 ? "is" : "are"} now in the slab of profile ${profileId}.${becameOfTheFort[outcome.stored]} Send ${holder.person} a new keep: the one they hold was made before.`;
+      }
+      await sayOfTheSavedSlab(`${becameOfTheSavedChanges}${sentence}`);
+      if (outcome.status === "taken" && outcome.notTaken.length > 0) await showKeepsChangesNotTaken(holder.person, outcome.notTaken);
+    } finally {
+      keepIsBeingTaken = false;
+      elements.replaceKeepInput.value = "";
+    }
+  });
+
   /** A keep is named by the code of the person it is for. */
   const codeOf = (keep) => keep.meta.person ?? `${keep.meta.type}’s ${wordForKeep(keep.meta.type)}`;
 
   // Making the keeps of a saved slab takes a moment, and the panel can be asked to redraw meanwhile:
   // only the newest drawing is put on the page.
   let keepDrawings = 0;
+  // Held until a drawing says it: the drawing that made the file again may be overtaken by a newer one.
+  let remadeNote = null;
 
   /** What is on this device: the profile's slab, its keep, each other keep its slab makes, any keep
    *  no profile holds, and whether a keep from before the rebuild is still stored. */
   async function renderKeep() {
     keepDrawings += 1;
     const thisDrawing = keepDrawings;
-    const stored = readActiveKeep();
+    const stored = await readActiveKeepRemade();
+    remadeNote ??= stored.remadeNote;
+    if (thisDrawing !== keepDrawings) return;
     const profileId = stored.profileId;
     const slab = storedSlab(profileId);
     const slabTexts = slabTextsOf(profileId);
@@ -498,6 +556,7 @@ const catalogs = readGameCatalogs(games);
     if (made && !made.ok) sentences.push(`The saved slab no longer makes keeps: ${made.reason}`);
 
     const holdsAKeep = stored.status === "keep" || stored.status === "kept";
+    const isAChampions = stored.status === "keep" && stored.keep.meta.type === "Champion";
     const isForTheSamePerson = (keep) => stored.status === "keep" && keep.meta.type === stored.keep.meta.type
       && normalizeName(keep.meta.person) === normalizeName(stored.keep.meta.person);
     // The slab may have been uploaded again since the profile's keep was made from it: the same
@@ -508,6 +567,8 @@ const catalogs = readGameCatalogs(games);
     if (stored.status === "keep" && made?.ok && !made.holders.some((holder) => holder.made && isForTheSamePerson(holder.keep))) {
       sentences.push(`The slab does not make ${describeKeep(stored.keep)}, so that file stays as it is whatever becomes of the slab.`);
     }
+    if (remadeNote !== null) sentences.push(remadeNote);
+    remadeNote = null;
     elements.keepStatus.textContent = sentences.join(" ");
     const rows = [];
     if (slab) {
@@ -528,8 +589,12 @@ const catalogs = readGameCatalogs(games);
         ? "Changes saved on this site: none. The saved slab and the profile’s slab match, so there is nothing to make the profile’s and nothing to delete."
         : slabs?.ok
           ? `Changes saved on this site: ${count}, in this browser only and not yet in the profile’s slab.`
-          : "Changes saved on this site, which no longer read.";
+          : `Changes saved on this site, which cannot be listed. ${slabs?.reason ?? "The slab could not be read."}`;
+      // What was saved is still a spreadsheet file, whatever the site makes of it now. While it
+      // cannot be read here it can be had, so that deleting it is not the only way out.
+      const unreadSaved = hasSavedChanges && !slabs?.ok ? slabOfText(slabTexts.savedText) : null;
       rows.push(row(label, [
+        ...(unreadSaved === null ? [] : [rowButton("Download", "the slab with the saved changes", () => downloadFile(slabFileName(fortNameOfSlab(slab.name)), [unreadSaved.bytes], SPREADSHEET_TYPE))]),
         plainButton("Make the saved slab the profile’s slab", !hasSavedChanges, async () => {
           // A second press while the first is still making the keeps would find the store changed
           // by the first, and say nothing was changed over the first one's success.
@@ -566,6 +631,8 @@ const catalogs = readGameCatalogs(games);
       rows.push(row(label, [
         rowButton(`Set as profile’s ${wordForKeep(holder.keep.meta.type)}`, label, () => setAsTheKeep(profileId, holder.keep, holdsAKeep)),
         rowButton("Download", label, () => downloadKeep(holder.keep)),
+        // A keep comes back to the fort's Champion, so only a Champion's profile takes one in.
+        ...(isAChampions && holder.type === "Knight" ? [rowButton("Replace", label, () => replaceTheKeep(profileId, { type: holder.type, person: holder.person }))] : []),
       ]));
     }
     elements.keepRows.replaceChildren(...rows);

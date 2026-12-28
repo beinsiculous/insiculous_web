@@ -19,20 +19,24 @@ SUPPORTED_KEYWORDS = {
 }
 
 CUT_THE_INVENTED_SLAB = STDIN_PRELUDE + f"""
-import {{ buildSlabFile, inventedTabsWithStars, rowsOf }} from {json.dumps((REPOSITORY_ROOT / "tests" / "slab_fixture.mjs").as_uri())};
+import {{ buildSlabFile, inventedTabsMoved, inventedTabsWithStars, inventedTabsWithoutBlocksOrRooms, rowsOf }} from {json.dumps((REPOSITORY_ROOT / "tests" / "slab_fixture.mjs").as_uri())};
 import {{ readSlab }} from {json.dumps((REPOSITORY_ROOT / "src" / "lib" / "slab" / "read-slab.js").as_uri())};
 import {{ chisel }} from {json.dumps((REPOSITORY_ROOT / "src" / "lib" / "slab" / "chisel.js").as_uri())};
-const tabs = inventedTabsWithStars();
+const layouts = {{ usual: inventedTabsWithStars, moved: inventedTabsMoved, withoutBlocksOrRooms: inventedTabsWithoutBlocksOrRooms }};
+const tabs = layouts[inputs.layout ?? "usual"]();
 for (const emptied of inputs.emptyTabs) rowsOf(tabs, emptied).length = 1;
 const slab = await readSlab(buildSlabFile(tabs));
 if (!slab.ok) throw new Error(slab.reason);
 process.stdout.write(JSON.stringify(chisel(slab)));
 """
 
+LAYOUTS = ("usual", "moved", "withoutBlocksOrRooms")
+
 
 DUMP_THE_CONTRACT = f"""
 import {{ SLAB_TABS, STONES }} from {json.dumps((REPOSITORY_ROOT / "src" / "lib" / "slab" / "contract.js").as_uri())};
-process.stdout.write(JSON.stringify({{ tabs: SLAB_TABS, stones: STONES }}));
+import {{ FIXED_TYPE_OF_TAB, TAB_TYPES }} from {json.dumps((REPOSITORY_ROOT / "src" / "lib" / "slab" / "tab-types.js").as_uri())};
+process.stdout.write(JSON.stringify({{ tabs: SLAB_TABS, stones: STONES, types: TAB_TYPES, fixedTypeOfTab: FIXED_TYPE_OF_TAB }}));
 """
 
 
@@ -70,19 +74,51 @@ class StoneSchemaTest(unittest.TestCase):
             self.assertEqual(self.problems(stone), [], stone["meta"]["stone"])
 
     def test_stones_cut_from_empty_tabs_conform(self):
-        for stone in run_node(CUT_THE_INVENTED_SLAB, {"emptyTabs": ["Operations", "Health", "Shopping"]}):
+        for stone in run_node(CUT_THE_INVENTED_SLAB, {"emptyTabs": ["Health", "Shopping", "Events", "Tasks"]}):
             self.assertEqual(self.problems(stone), [], stone["meta"]["stone"])
 
+    def test_stones_cut_from_a_slab_laid_out_another_way_conform(self):
+        for layout in LAYOUTS:
+            for stone in run_node(CUT_THE_INVENTED_SLAB, {"emptyTabs": [], "layout": layout}):
+                self.assertEqual(self.problems(stone), [], f"{layout}: {stone['meta']['stone']}")
+
+    def test_every_row_has_the_headers_its_tabs_type_requires(self):
+        # The schema cannot say this: its checker has no way to make one field depend on another.
+        types = run_node(DUMP_THE_CONTRACT, {})["types"]
+        for layout in LAYOUTS:
+            stones = run_node(CUT_THE_INVENTED_SLAB, {"emptyTabs": [], "layout": layout})
+            self.assertEqual(sum("fortnight" in stone for stone in stones), 1, layout)
+            for stone in stones:
+                self.assertEqual(list(stone["types"]), list(stone["tabs"]), layout)
+                self.assertEqual("fortnight" in stone, "days" in stone["types"].values(), layout)
+                for tab, rows in stone["tabs"].items():
+                    tab_type = stone["types"][tab]
+                    needed = [*types[tab_type]["required"], *stone["roles"].get(tab, {}).values()]
+                    self.assertEqual(tab in stone["roles"], tab_type in ("season-starts", "kept-by-season"), f"{layout}: {tab}")
+                    for row in rows:
+                        self.assertEqual([header for header in needed if header not in row], [], f"{layout}: {tab}")
+
     def test_the_schema_names_the_tabs_and_required_headers_the_slab_contract_does(self):
-        # The schema is a static file and the contract is a module, so the tabs and the headers each
-        # must have are written twice. This is what makes that safe: change one alone and this fails.
+        # The schema is a static file and the contract is a module, so the tabs, the types and the
+        # headers a tab fixed to its type must have are written twice. This is what makes that safe:
+        # change one alone and this fails.
         contract = run_node(DUMP_THE_CONTRACT, {})
         tabs = self.schema["properties"]["tabs"]["properties"]
-        self.assertEqual(list(tabs), [tab["tab"] for tab in contract["tabs"]])
-        for tab in contract["tabs"]:
-            rows = tabs[tab["tab"]]["items"]
-            self.assertEqual(rows["required"], tab["required"], tab["tab"])
-            self.assertEqual(list(rows["properties"]), tab["required"], tab["tab"])
+        tab_names = [tab["tab"] for tab in contract["tabs"]]
+        fixed = contract["fixedTypeOfTab"]
+        self.assertEqual(list(tabs), tab_names)
+        for tab in tab_names:
+            rows = tabs[tab]["items"]
+            required = contract["types"][fixed[tab]]["required"] if tab in fixed else []
+            self.assertEqual(rows["required"], required, tab)
+            self.assertEqual(list(rows["properties"]), required, tab)
+        types = self.schema["properties"]["types"]["properties"]
+        self.assertEqual(list(types), tab_names)
+        types_a_column_gives = [name for name in contract["types"] if name not in fixed.values()]
+        for tab in tab_names:
+            self.assertEqual(types[tab], {"const": fixed[tab]} if tab in fixed else {"enum": types_a_column_gives}, tab)
+        self.assertEqual(list(self.schema["properties"]["roles"]["properties"]), [tab for tab in tab_names if tab not in fixed])
+        self.assertEqual(list(self.schema["properties"]["handedOut"]["properties"]), tab_names)
         starred = self.schema["properties"]["starred"]["properties"]
         self.assertEqual(list(starred), [tab["tab"] for tab in contract["tabs"]])
         self.assertEqual(self.schema["properties"]["starredTabs"]["items"]["enum"], [tab["tab"] for tab in contract["tabs"]])
@@ -118,7 +154,14 @@ class StoneSchemaTest(unittest.TestCase):
         self.assertTrue(self.problems({**stone, "rowNumbers": {**stone["rowNumbers"], "Tasks": ["2"]}}))
         self.assertTrue(self.problems({**stone, "rowNumbers": {**stone["rowNumbers"], "Tasks": [0]}}), "a row number counts from 1")
         self.assertTrue(self.problems({**stone, "rowNumbers": {**stone["rowNumbers"], "Chores": []}}))
-        self.assertTrue(self.problems({**stone, "handedOut": {"Shopping": []}}), "only a tab whose rows belong to people has rows handed out")
+        self.assertTrue(self.problems({**stone, "handedOut": {"Chores": []}}), "rows are handed out by tab")
+        self.assertTrue(self.problems({**stone, "types": {**stone["types"], "Tasks": "plain"}}), "Tasks is the tasks tab")
+        self.assertTrue(self.problems({**stone, "types": {**stone["types"], "Shopping": "events"}}), "only Events is the events tab")
+        self.assertTrue(self.problems({**stone, "types": {**stone["types"], "Shopping": "ledger"}}))
+        self.assertTrue(self.problems({key: value for key, value in stone.items() if key != "types"}), "a stone says what each tab is")
+        self.assertTrue(self.problems({**stone, "roles": {"Shopping": {"seasonStart": "Season Start"}}}), "a tab kept by season names its season column")
+        self.assertEqual(self.problems({**stone, "roles": {"Shopping": {"season": "Season"}}}), [])
+        self.assertTrue(self.problems({**stone, "fortnight": {"startWeekday": "Sunday", "operationsAreDefault": False}}), "no default days")
         self.assertTrue(self.problems({**stone, "formulas": {**stone["formulas"], "Tasks": ["Task"]}}), "one list of headers for each row")
         self.assertTrue(self.problems({**stone, "fixed": {**stone["fixed"], "Tasks": ["no"]}}))
         self.assertEqual(self.problems({**stone, "handedOut": {"Tasks": [{"rowNumber": 2, "cells": task}]}}), [])

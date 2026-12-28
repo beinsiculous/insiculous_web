@@ -6,12 +6,14 @@
 // identical populated states and opened disclosure scenarios.
 
 import { keepKey } from "../../src/lib/keeps/keep-store.js";
+import { withKnightsEdits } from "../../src/lib/keeps/knights-keep.js";
+import { readKeepText, rowsOfType } from "../../src/lib/keeps/read-keep.js";
 import { savedSlabKey, slabKey, slabText } from "../../src/lib/keeps/slab-store.js";
 import { keepHolders, makeKeep } from "../../src/lib/keeps/make-keep.js";
 import { chisel } from "../../src/lib/slab/chisel.js";
 import { patchSlab } from "../../src/lib/slab/patch-slab.js";
 import { readSlab } from "../../src/lib/slab/read-slab.js";
-import { inventedTabsWithEmojis, buildSlabFile, inventedTabsWithStars, rowsOf } from "../../tests/slab_fixture.mjs";
+import { inventedTabsWithEmojis, buildSlabFile, inventedTabsAllMoved, inventedTabsWithStars, rowsOf } from "../../tests/slab_fixture.mjs";
 
 export const WIDE_FACE_VIEWPORT = { width: 1920, height: 900 };
 
@@ -68,16 +70,64 @@ const inventedSlabBase64 = Buffer.from(inventedSlabBytes).toString("base64");
 
 // A Champion's profile with its slab saved beside the fort: what an options page edits.
 const PROFILE_WITH_SLAB_SEED = { ...PROFILE_WITH_KEEP_SEED, [slabKey(SEEDED_PROFILE.activeWeightsId)]: slabText("FortKnight.xlsx", inventedSlabBytes) };
-// The same with three changes saved on the site and not yet in the profile's slab.
+// The same with four changes saved on the site and not yet in the profile's slab: two rows changed,
+// one added and one removed.
 const slabWithSavedChanges = await patchSlab(inventedSlabBytes, [
   { kind: "set", tab: "Tasks", rowNumber: 2, header: "Task", value: "Beat the mats" },
   { kind: "set", tab: "Tasks", rowNumber: 5, header: "Task", value: "Water the beans" },
   { kind: "append", tab: "Shopping", cells: { Points: "2", Requirements: "A present for Grandma Fern" } },
+  { kind: "remove", tab: "Events", rowNumber: 3 },
 ]);
 if (!slabWithSavedChanges.ok) throw new Error(`the invented slab could not be changed: ${slabWithSavedChanges.reason}`);
 const PROFILE_WITH_SAVED_CHANGES_SEED = {
   ...PROFILE_WITH_SLAB_SEED,
   [savedSlabKey(SEEDED_PROFILE.activeWeightsId)]: slabText("FortKnight.xlsx", slabWithSavedChanges.bytes),
+};
+// A knight's profile, whose keep has a task changed, one removed and one added since it was handed
+// out: what an options page edits on any profile that is not a Champion's.
+const knightsKeepRead = readKeepText(knightKeepSeed);
+if (!knightsKeepRead.ok) throw new Error(`the invented knight's keep was refused: ${knightsKeepRead.reason}`);
+const knightsKeepChanged = withKnightsEdits(knightsKeepRead.keep, [
+  { kind: "set", tab: "Tasks", rowIndex: 1, rowNumber: 7, header: "Task", value: "Brush and feed Biscuit" },
+  { kind: "remove", tab: "Tasks", rowIndex: 0, rowNumber: 4 },
+  { kind: "append", tab: "Tasks", cells: { "Day Key": "11", Category: "JV", Subject: "School", Task: "Return the library books" } },
+]);
+if (!knightsKeepChanged.ok) throw new Error(`the invented knight's keep could not be changed: ${knightsKeepChanged.reason}`);
+const PROFILE_WITH_CHANGED_KNIGHTS_KEEP_SEED = {
+  "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE),
+  [SEEDED_KEEP_KEY]: JSON.stringify(knightsKeepChanged.keep),
+};
+// A keep that comes back to its Champion, against a slab in which the knight shares a task: a task
+// changed and one added, the shared task removed, which has three answers, and a `Keep` changed in
+// the file, which the site rejects. It rides in as the invented slab does.
+const RETURNED_KEEP_HANDOVER_KEY = "gate.returned-keep";
+const tabsWithASharedTask = inventedTabsWithStars();
+rowsOf(tabsWithASharedTask, "Tasks").push([3, "JV & AV", "Garden", "Turn the compost"]);
+const slabWithASharedTaskBytes = buildSlabFile(tabsWithASharedTask);
+const slabWithASharedTask = await readSlab(slabWithASharedTaskBytes);
+if (!slabWithASharedTask.ok) throw new Error(`the invented slab with a shared task was refused: ${slabWithASharedTask.reason}`);
+const stonesWithASharedTask = chisel(slabWithASharedTask);
+const [championOfTheSharedTask, knightOfTheSharedTask] = keepHolders(stonesWithASharedTask);
+const handedOutKeep = readKeepText(JSON.stringify(makeKeep(stonesWithASharedTask, knightOfTheSharedTask)));
+if (!handedOutKeep.ok) throw new Error(`the invented knight's keep was refused: ${handedOutKeep.reason}`);
+const returnedKeep = withKnightsEdits(handedOutKeep.keep, [
+  { kind: "set", tab: "Tasks", rowIndex: 1, rowNumber: 7, header: "Task", value: "Brush and feed Biscuit" },
+  { kind: "remove", tab: "Tasks", rowIndex: 2, rowNumber: 9 },
+  { kind: "append", tab: "Tasks", cells: { "Day Key": "11", Category: "JV", Subject: "School", Task: "Return the library books" } },
+]);
+if (!returnedKeep.ok) throw new Error(`the invented knight's keep could not be changed: ${returnedKeep.reason}`);
+rowsOfType(returnedKeep.keep, "people").find((row) => row.Code === "JV").Keep = "Champion";
+const PROFILE_WITH_A_KEEP_TO_TAKE_SEED = {
+  "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE),
+  [SEEDED_KEEP_KEY]: JSON.stringify(makeKeep(stonesWithASharedTask, championOfTheSharedTask)),
+  [slabKey(SEEDED_PROFILE.activeWeightsId)]: slabText("FortKnight.xlsx", slabWithASharedTaskBytes),
+  [RETURNED_KEEP_HANDOVER_KEY]: JSON.stringify(returnedKeep.keep),
+};
+const slabWithASharedTaskChanged = await patchSlab(slabWithASharedTaskBytes, [{ kind: "set", tab: "Tasks", rowNumber: 2, header: "Task", value: "Beat the mats" }]);
+if (!slabWithASharedTaskChanged.ok) throw new Error(`the invented slab with a shared task could not be changed: ${slabWithASharedTaskChanged.reason}`);
+const PROFILE_WITH_A_KEEP_TO_TAKE_AND_SAVED_CHANGES_SEED = {
+  ...PROFILE_WITH_A_KEEP_TO_TAKE_SEED,
+  [savedSlabKey(SEEDED_PROFILE.activeWeightsId)]: slabText("FortKnight.xlsx", slabWithASharedTaskChanged.bytes),
 };
 // A newer slab from the spreadsheet, in which one of the rows changed on the site has changed too:
 // offered the saved changes, it takes two and one is rejected.
@@ -164,6 +214,41 @@ export async function addPopulatedStateInitScript(target) {
   );
 }
 
+// The same household with its slab laid out another way, as a fort may: nothing a type holds is on
+// the tab whose name suggests it. The people are on `Operations`, the days on `Health`, the blocks
+// on `Cleaning`, the rooms on `Work`, the season starts on `Shopping`. A page that found a tab by
+// its name would draw the wrong thing here, so the pages below are audited again with this
+// Champion's fort and its slab saved.
+const movedSlabBytes = buildSlabFile(inventedTabsAllMoved());
+const movedSlab = await readSlab(movedSlabBytes);
+if (!movedSlab.ok) throw new Error(`the invented slab laid out another way was refused: ${movedSlab.reason}`);
+const movedStones = chisel(movedSlab);
+export const PROFILE_WITH_MOVED_TABS_SEED = {
+  "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE),
+  [SEEDED_KEEP_KEY]: JSON.stringify(makeKeep(movedStones, keepHolders(movedStones)[0])),
+  [slabKey(SEEDED_PROFILE.activeWeightsId)]: slabText("FortKnight.xlsx", movedSlabBytes),
+};
+const DRAWN_FORTNIGHT = "#fortnight .fortnight-cell";
+const DRAWN_STONE = '#stoneBody [id^="tab-"]';
+// A page reads the slab before it shows the form, after the network has gone quiet.
+const DRAWN_OPTIONS = "#optionsForm:not([hidden])";
+/** The routes audited with the moved layout: `waitFor` is the selector that proves the page drew the
+ *  keep, and `sentinels` are headings, and texts after `text:`, that only the right drawing has. */
+export const MOVED_TABS_ROUTES = new Map([
+  ["/fortknight/", { waitFor: DRAWN_FORTNIGHT, sentinels: ["Your fortnight", "Tasks", "Events", "Shopping", "The year in seasons"] }],
+  ["/fortknight/days/3/", { waitFor: DRAWN_FORTNIGHT, sentinels: ["Events", "text:7:30 AM inspection: Study"] }],
+  ["/fortknight/fixknit/", { waitFor: DRAWN_STONE, sentinels: ["Operations", "text:All fort knights"] }],
+  ["/fortknight/funknee/", { waitFor: DRAWN_STONE, sentinels: ["Health", "text:All 14 days"] }],
+  ["/fortknight/folkknowledge/", { waitFor: DRAWN_STONE, sentinels: ["Friends&Family", "text:Water bottles before leaving"] }],
+  ["/fortknight/freshkeep/", { waitFor: DRAWN_STONE, sentinels: ["Cleaning", "text:All blocks"] }],
+  ["/fortknight/fretknot/", { waitFor: DRAWN_STONE, sentinels: ["Work", "text:Kitchen"] }],
+  ["/fortknight/foekiss/", { waitFor: DRAWN_STONE, sentinels: ["Spirituality&Development", "text:Replaces something worn out"] }],
+  ["/fortknight/forkknife/", { waitFor: DRAWN_STONE, sentinels: ["Meals", "text:All seasons of Meals"] }],
+  ["/fortknight/options/", { waitFor: DRAWN_OPTIONS, sentinels: ["Shopping", "Events", "Tasks"] }],
+  ["/fortknight/fixknit/options/", { waitFor: DRAWN_OPTIONS, sentinels: ["Operations"] }],
+  ["/fortknight/funknee/options/", { waitFor: DRAWN_OPTIONS, sentinels: ["Health", "text:Health is always its fourteen days"] }],
+]);
+
 // Keep-fed routes audited a second time with a Knight's keep saved. A Knight's keep carries seven of
 // the eight stones, of Events, Tasks and Friends&Family only the knight's own rows, and of the fort's
 // own tabs only the columns the site reads, so these pages
@@ -243,6 +328,14 @@ const openProfileImport = async () => {
   return true;
 };
 
+// A page with nothing of its own to open: only the menu, where the screen is narrow enough to fold
+// it, so that the navigation inside it is audited with the page.
+const openFoldedMenu = () => {
+  const menu = document.querySelector("details.menu");
+  if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+  return true;
+};
+
 // An options page with a slab to change: a row of each tab opened onto its inputs, and a new row.
 const openOptionsRows = () => {
   const menu = document.querySelector("details.menu");
@@ -314,6 +407,62 @@ const takeNewerSlab = async () => {
   return "the pop-up offering the saved changes did not open";
 };
 
+// A knight's keep sent back: Replace on its row of the Keep panel, and the pop-up that comes first,
+// which asks about each change, or about the changes saved on the site when there are any.
+const replaceAKeep = async () => {
+  const menu = document.querySelector("details.menu");
+  if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+  const text = localStorage.getItem("gate.returned-keep");
+  const input = document.getElementById("replaceKeepInput");
+  if (!(input instanceof HTMLInputElement) || !text) return "the Replace input or the returned keep is missing";
+  localStorage.removeItem("gate.returned-keep");
+  // The Keep panel lists the slab's keeps once it has made them.
+  let replace;
+  for (let attempt = 0; attempt < 50 && !replace; attempt += 1) {
+    replace = [...document.querySelectorAll("#keepRows button")].find((button) => button.getAttribute("aria-label") === "Replace: JV");
+    if (!replace) await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  if (!replace) return "the Keep panel has no Replace button for JV’s keep";
+  // The button opens the browser's file chooser, which a script cannot answer: the file is put
+  // into the input behind it, as choosing it would.
+  replace.click();
+  const transfer = new DataTransfer();
+  transfer.items.add(new File([text], "JV_FortKnight.json", { type: "application/json" }));
+  input.files = transfer.files;
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+  return true;
+};
+
+// The same, with nothing ticked put in: the pop-up that lists what was not taken.
+const leaveAKeepsChanges = async () => {
+  const menu = document.querySelector("details.menu");
+  if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+  const text = localStorage.getItem("gate.returned-keep");
+  const input = document.getElementById("replaceKeepInput");
+  if (!(input instanceof HTMLInputElement) || !text) return "the Replace input or the returned keep is missing";
+  localStorage.removeItem("gate.returned-keep");
+  let replace;
+  for (let attempt = 0; attempt < 50 && !replace; attempt += 1) {
+    replace = [...document.querySelectorAll("#keepRows button")].find((button) => button.getAttribute("aria-label") === "Replace: JV");
+    if (!replace) await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  if (!replace) return "the Keep panel has no Replace button for JV’s keep";
+  replace.click();
+  const transfer = new DataTransfer();
+  transfer.items.add(new File([text], "JV_FortKnight.json", { type: "application/json" }));
+  input.files = transfer.files;
+  input.dispatchEvent(new Event("change", { bubbles: true }));
+  for (let attempt = 0; attempt < 50; attempt += 1) {
+    const confirm = [...document.querySelectorAll("dialog.changes-dialog[open] button")].find((button) => button.textContent === "Put the ticked changes into the slab");
+    if (confirm) {
+      confirm.click();
+      return true;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  return "the pop-up asking about the keep’s changes did not open";
+};
+
 const expectStackedGameChrome = () => {
   const chrome = document.querySelector(".game-chrome");
   if (!chrome) return "no game chrome";
@@ -369,6 +518,21 @@ export const OPENED_ELEMENT_ROUTES = [
     waitFor: ".game-chrome",
     open: expectGridGameChrome,
   },
+  // A face folds its navigation away on a phone, so its pop-up is opened on the wide page.
+  ...[["/", { width: 390, height: 844 }], ["/fortknight/", WIDE_FACE_VIEWPORT]].map(([route, viewport]) => ({
+    route,
+    seed: {},
+    label: "create a profile",
+    shots: true,
+    viewport,
+    waitFor: "dialog.name-dialog[open] #nameDialogCode",
+    open: () => {
+      const button = document.getElementById("createProfileButton");
+      if (!button || button.hidden) return "the Create a profile button is not shown";
+      button.click();
+      return true;
+    },
+  })),
   {
     route: "/profile/",
     seed: { "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE) },
@@ -412,6 +576,29 @@ export const OPENED_ELEMENT_ROUTES = [
       return true;
     },
   })),
+  // The pages a Champion reads, drawn from the saved slab: each saved change highlighted, with what
+  // the profile's slab says under it, and the removed row listed. Day 1 lists a changed task.
+  ...["/fortknight/", "/fortknight/days/1/"].flatMap((route) => (
+    [["saved changes shown", undefined], ["saved changes shown, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+      route,
+      seed: PROFILE_WITH_SAVED_CHANGES_SEED,
+      label,
+      shots: true,
+      viewport,
+      waitFor: ".saved-change .saved-change-was",
+      // The page makes the saved slab's file before it draws, which a quiet network does not wait for.
+      open: async () => {
+        const menu = document.querySelector("details.menu");
+        if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+        for (let attempt = 0; attempt < 50 && document.querySelector("#fortnight .saved-change-note") === null; attempt += 1) {
+          await new Promise((resolve) => setTimeout(resolve, 100));
+        }
+        if (document.querySelector("#fortnight .saved-change-note") === null) return "the page did not say it is showing saved changes";
+        for (const button of document.querySelectorAll("#fortnight button")) if (button.textContent.startsWith("All ")) button.click();
+        return true;
+      },
+    }))
+  )),
   // The options pages draw nothing but a sentence until a slab is saved beside a Champion's fort, so
   // the page sweep sees none of the editor. Three stones: the Overview's three tabs, the widest tab
   // the household has, with columns it keeps off the screen, and the one tab rows are not added to.
@@ -419,6 +606,33 @@ export const OPENED_ELEMENT_ROUTES = [
     [["rows open", undefined], ["rows open, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
       route,
       seed: PROFILE_WITH_SLAB_SEED,
+      label,
+      shots: true,
+      viewport,
+      waitFor: "#optionsBody details.row-editor-row[open] input",
+      open: openOptionsRows,
+    }))
+  )),
+  // A fort that lays its slab out its own way, at a desk and on the narrowest phone: the Overview,
+  // where the season starts are on `Shopping`, the people's page and the days' page as drawn, and
+  // the days' options page with its rows open.
+  ...["/fortknight/", "/fortknight/fixknit/", "/fortknight/funknee/", "/fortknight/funknee/options/"].flatMap((route) => (
+    [["tabs moved", undefined], ["tabs moved, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+      route,
+      seed: PROFILE_WITH_MOVED_TABS_SEED,
+      label,
+      shots: true,
+      viewport,
+      waitFor: route.endsWith("/options/") ? "#optionsBody details.row-editor-row[open] input" : MOVED_TABS_ROUTES.get(route).waitFor,
+      open: route.endsWith("/options/") ? openOptionsRows : openFoldedMenu,
+    }))
+  )),
+  // The same pages on a knight's profile: their own rows with a row to put back, a removed row and
+  // an added one, the fort's Shopping as a sentence, and the list of what they changed.
+  ...["/fortknight/options/", "/fortknight/folkknowledge/options/"].flatMap((route) => (
+    [["a knight’s rows open", undefined], ["a knight’s rows open, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+      route,
+      seed: PROFILE_WITH_CHANGED_KNIGHTS_KEEP_SEED,
       label,
       shots: true,
       viewport,
@@ -452,6 +666,33 @@ export const OPENED_ELEMENT_ROUTES = [
     viewport,
     waitFor: "dialog.changes-dialog[open] .changes-dialog-lines li",
     open: takeNewerSlab,
+  })),
+  ...[["a returned keep’s changes", undefined], ["a returned keep’s changes, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+    route: "/profile/",
+    seed: PROFILE_WITH_A_KEEP_TO_TAKE_SEED,
+    label,
+    shots: true,
+    viewport,
+    waitFor: "dialog.changes-dialog[open] input[type=radio]",
+    open: replaceAKeep,
+  })),
+  ...[["a returned keep’s changes not taken", undefined], ["a returned keep’s changes not taken, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+    route: "/profile/",
+    seed: PROFILE_WITH_A_KEEP_TO_TAKE_SEED,
+    label,
+    shots: true,
+    viewport,
+    waitFor: "dialog.changes-dialog[open] .changes-dialog-lines li",
+    open: leaveAKeepsChanges,
+  })),
+  ...[["a returned keep meets saved changes", undefined], ["a returned keep meets saved changes, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+    route: "/profile/",
+    seed: PROFILE_WITH_A_KEEP_TO_TAKE_AND_SAVED_CHANGES_SEED,
+    label,
+    shots: true,
+    viewport,
+    waitFor: "dialog.changes-dialog[open] button",
+    open: replaceAKeep,
   })),
   {
     route: "/profile/",

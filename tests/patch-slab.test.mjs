@@ -92,7 +92,7 @@ test('two and three rows added in one patch are given rows counting up, tab by t
   const { before, after, result } = await patched(inventedTabs(), [
     { kind: 'append', tab: 'Tasks', cells: { 'Day Key': 3, Category: 'Meals', Subject: 'Shopping', Task: 'Write the list' } },
     { kind: 'append', tab: 'Events', cells: { 'Day Key': 4, Description: 'Dentist', Category: 'Operations' } },
-    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': 4, Category: 'Juniper Vale', Subject: 'School', Task: 'Reading log' } },
+    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': 4, Category: 'JV', Subject: 'School', Task: 'Reading log' } },
     { kind: 'append', tab: 'Events', cells: { 'Day Key': 5, Description: 'Vet', Category: 'Operations' } },
     { kind: 'append', tab: 'Tasks', cells: { 'Day Key': 5, Category: 'Cleaning', Subject: 'Hall', Task: 'Sweep' } },
   ]);

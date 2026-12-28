@@ -229,7 +229,7 @@ entry for each row, `rowNumbers` (the row of the slab, or null for a row that is
 and cannot be removed on the site). A Knight's keep also carries `handedOut`, its own rows as they
 were when it was made: what differs from them is what the knight changed, on the site or in the file.
 `make-keep.js` cuts the rows and the lists in one pass, and `read-keep.js` checks each entry and never
-throws. A Champion edits the slab on the options pages (below); nothing edits a keep yet. The plan is
+throws. A Champion edits the slab on the options pages and a knight their keep (both below). The plan is
 the working set's `coordination/slab-editing/plan.md`.
 
 **A slab is changed in its own text** (2026-12-26). `src/lib/slab/patch-slab.js`
@@ -253,12 +253,32 @@ seven (`stoneOptionsPath()`, `src/components/StoneOptions.astro`), reached by an
 that a stone's page and the Overview show only once their script has read a Champion's fort. The page
 draws every row of the stone's tabs as a disclosure of labelled inputs, the off-screen tabs and
 columns included (`editable-tab.js` works out the model, `row-editor.js` draws it): an input's kind
-comes from the shape of the value, a formula cell is shown and not offered, a row can be marked for
+comes from the shape of the value, a cell that takes one of a few values is a dropdown (a day key, a
+weekday, a `Keep`, a `Category`, a `Responsibility`, the room a day inspects; the cell's own value
+is always among them, so several people joined by `&` are a choice once the column holds them, and
+a new joining is written in the spreadsheet), a dropdown whose choices come from columns a Champion
+can change waits while the saved slab differs from the profile's in those columns (M, 2026-12-27;
+`CHOICES_COME_FROM` in `editable-tab.js`: a `Responsibility` on `Code` and `Keep`, a `Category` on
+`Code`, an inspected room on `Room`), shown and not offered until the changes are accepted or
+deleted, and a tab whose new row would need one takes no new row meanwhile, a `Code` is one to three characters (M, 2026-12-27; `MOST_CHARACTERS_IN_A_CODE`): the reader refuses a longer
+one in a slab and in a Save alike, and the box itself takes whatever is typed so nothing is cut short unseen, a
+cell the reader refuses when blank is marked with an asterisk and Save highlights each one left
+empty and saves nothing (`choices` and `needed` in `editable-tab.js` say the reader's rules again,
+and a test holds every choice to reading and every needed cell to being refused when blank), a
+formula cell is shown and not offered, a row can be marked for
 removal or added, and `Operations` takes neither. **Save** patches the working slab with
 `patchSlab` and reads the result with `readSlab`; a refusal changes nothing, leaves what was typed
 and is said beside the tab. What is saved is the **saved slab**, stored as a file under
 `beinsiculous.fort-knight-saved-slab.<profileId>` only while its rows differ from the profile's
-slab's (`saved-slab.js`). The site's pages go on drawing the profile's slab. A change is the
+slab's (`saved-slab.js`). **A Champion's pages draw the saved slab while there is one** (M,
+2026-12-27): the Overview, the day pages and the stone pages make the keep again from it
+(`saved-view.js`) and mark each change (`saved-marks.js`, under symbols, never in a file): a changed
+or added row is tinted and tagged in words, what the profile's slab says goes under each changed
+cell, and a removed row is listed under its tab as the profile's slab still has it. Above them
+are **Accept changes**, which makes the saved slab the profile's, and **Delete all changes**
+(`saved-changes-bar.js`), the same two actions as the Keep panel's; each redraws the page in place
+and is refused when another tab has changed what the page shows. The stored fort,
+a downloaded profile and the keeps a slab makes are still the profile's slab's. A change is the
 difference between the two files' rows, paired by slab row number (`changes.js`); nothing keeps a
 list of edits. Leaving an options page with changes saved opens a pop-up (make the saved slab the
 profile's, leave it saved, or stay), and the Keep panel of `/profile/` carries the same two actions
@@ -271,6 +291,42 @@ than one key goes through `writeTogether`** in `profile-keeps.js`: it checks the
 there and that what it read is still what is stored, removes before it adds so a full store has room,
 and puts everything back if a write is refused. Rename and delete move and forget the saved slab with
 the profile, and no new profile takes a name one is stored under.
+
+**A knight edits their keep on the same options pages** (2026-12-27). Any profile whose stored file is
+not a Champion's changes that file, never a slab (`src/lib/keeps/knights-keep.js`). The rows a knight
+changes are the ones handed out as theirs (`handedOut`: their own and those of the royals and guests
+they are responsible for) on `Friends&Family`, `Events` and `Tasks`, every column the keep carries,
+the off-screen ones included, apart from a formula and `Code`, `Keep` and `Responsibility`, which are
+shown and not offered. Tasks and events are added, with a `Category` chosen among the knight's
+people, the knight first, and removed; a changed or removed row can be put back as it was handed
+out. A row the keep carries only because the fort gives it to every keep is shown and not changed,
+and a tab that is the fort's (`Shopping`, `Operations`, `Work`) is a sentence. The **Options** button
+shows to a knight on the Overview and Folk Knowledge, the two stones with rows of their own
+(`hasRowsToChange`). **Save** writes into the keep on the profile through `writeTogether`, after the
+changed keep has passed `readKeep` and each changed task or event has a day from 1 to 14 and a
+`Category` naming one of the knight's people; there is no second copy as a slab has, and the pages
+draw the keep as saved. Nothing lists the changes: they are what differs between `handedOut` and
+the keep's rows (`knightsChanges`), so the options page shows them, a downloaded keep carries them,
+and a change made in the file reads the same.
+
+**A keep comes back to its Champion** (2026-12-27). On a Champion's profile each Knight's keep in the
+Keep panel of `/profile/` has **Replace** beside Download, which takes the file a knight sent back
+(`src/lib/keeps/returned-keep.js`, `takeReturnedKeep`). The file is read and checked first: one that
+is not a keep, is another fort's (both names said) or is not that person's keep is refused in a
+sentence. A keep is taken in only while no changes are saved on the site, so with some saved a pop-up
+offers to make the saved slab the profile's or delete every change. Everything in the file is a
+request: who the knight is comes from the row Replace was pressed on, and which rows are theirs is
+worked out again from the slab (`knights-rows.js`), never from what the file says. Each change is
+sorted (`sortKnightsChanges`, on `take-changes.js`): rejected with its reason when the slab's row is
+not as it was handed out, is not the knight's, or the change writes `Code`, `Keep`,
+`Responsibility` or a formula, adds or removes a row anywhere but `Tasks` and `Events`, touches a
+tab that is the fort's, or leaves a row naming nobody of the knight's; and otherwise shown with a
+tick box, unticked, since each needs the Champion's approval. A removed row that names several
+people has three answers in place of the box: keep it for everyone, keep it for the others only
+(the `Category` cell loses the knight's code), or remove it. The approved changes are patched into
+the profile's slab and the stored fort is made again, in one `writeTogether`
+(`storeSlabWithItsFile` in `saved-slab.js`), and what was left or rejected is listed after with a
+button that copies it. The page then says to send the knight a new keep.
 
 **The stones** are what `chisel.js` cuts from those tabs: eight JSON documents
 (`meta.format: "stone"`), each holding the rows of its tabs keyed by header, uninterpreted, and
@@ -336,8 +392,10 @@ second pass of the accessibility gate only.
 deploy workflow) is "never an Insiculous database" as a check. With the network cut it uploads the
 invented slab, saves the Champion's fort, downloads a Knight's keep, loads that file back and opens
 the pages that draw the saved keep, then changes a cell on an options page, saves it, makes the saved
-slab the profile's, downloads that slab and reads it back, and it fails on any request made while a
-page holds a household's file.
+slab the profile's, downloads that slab and reads it back, then changes a Knight's keep on an options
+page, downloads it, replaces that knight's keep with the file on the Champion's profile, approves one
+change and leaves the other, and reads the slab downloaded after, and it fails on any request made
+while a page holds a household's file.
 
 ## Achievements
 
@@ -391,9 +449,26 @@ achievement exists with no profile saved, the naming dialog (`askProfileName` in
 
 ## Local arcade players
 
-The engine owns `beinsiculous.games.<slug>.players`. Keep that slot out of
-the site's profile, progress backups, reset controls and Party Room messages.
-The achievement prompt asks for a site name. Wait until focus has left the
+A site profile holds its player: a code, a color and a look for each game,
+under `player`. Save one with `savePlayer` (`src/lib/save-player.js`), which
+changes only the fields it is given on the profile it is given, whichever is
+active. Anything that changes the profiles reads them with
+`loadSettingsToChange` and saves them inside `withProfilesLock`
+(`src/lib/shared/profiles-lock.js`). `saveSettings` then rebuilds `beinsiculous.player`, the copy a game
+reads as it starts: **the site writes it and the engine only reads it**. A
+running game saves through the function `GameEmbed` hands to the bundle's
+`set_profile_saver`. A bundle without that export ignores all of this.
+`/profile/player/` (`src/lib/player-page.js`) edits the active profile's player
+without loading a game. Every look on it is read at build time from the
+`wardrobe.json` in a game's bundle, never listed on the site.
+The code rule in `src/lib/shared/player-code.js` is a twin of the engine's.
+`scripts/check-game-progress-fixtures.sh` in the working set compares the
+fixtures both are tested on.
+
+The engine owns `beinsiculous.games.<slug>.players`, the players saved in one
+game before profiles held them. The site never writes it. Keep it out of
+progress backups, reset controls and Party Room messages.
+The achievement prompt asks for a site name and a code. Wait until focus has left the
 game and the Players dialog is closed before offering it. Game achievements
 and high scores belong to everyone using this browser.
 
@@ -465,6 +540,8 @@ Hook behavior is covered by `tests/test_hooks.py`.
 | the slab reader: the contract, the spreadsheet reading, the refusals | `src/lib/slab/contract.js`, `src/lib/slab/read-slab.js`, `src/lib/slab/xlsx.js`, `tests/slab.test.mjs`, `tests/slab_fixture.mjs` |
 | changing a slab: the patcher, where a sheet's rows are, the kinds of cell, the archive writer | `src/lib/slab/patch-slab.js`, `src/lib/slab/sheet-spans.js`, `src/lib/slab/cell-kinds.js`, `src/lib/slab/write-zip.js`, `tests/patch-slab.test.mjs`, `tests/test_patched_slab.py` |
 | editing a slab on the site: the options page, the row editor, the saved slab, changes and the two pop-ups, writing several keys together | `src/components/StoneOptions.astro`, `src/lib/keeps/editable-tab.js`, `row-editor.js`, `saved-slab.js`, `changes.js`, `take-changes.js`, `changes-dialog.js`, `profile-keeps.js` (`writeTogether`), `tests/slab-editing.test.mjs` |
+| a knight editing their keep: whose rows, what a save writes, the changes since it was handed out | `src/lib/keeps/knights-keep.js`, `src/lib/keeps/knights-rows.js`, `src/components/StoneOptions.astro`, `tests/knights-keep.test.mjs` |
+| a keep coming back to its Champion: the file's check, the sorting of what it asks, the shared row's answers, the write | `src/lib/keeps/returned-keep.js`, `saved-changes-questions.js`, `changes-dialog.js`, `src/pages/profile.astro`, `tests/returned-keep.test.mjs` |
 | the stones: the chisel and the stone schema | `src/lib/slab/chisel.js`, `data/schema/stone.schema.json`, `tests/stones.test.mjs`, `tests/test_stones.py` |
 | the keeps: making, reading, storing, drawing, and the two formats' spec | `src/lib/keeps/`, `data/schema/fort-knight-keep.schema.json`, `docs/keep-format.md`, `tests/keeps.test.mjs`, `tests/test_fort_knight_keep.py` |
 | the offline gate: no request while a page holds a household's file | `scripts/offline-check.mjs` |

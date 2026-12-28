@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { chisel } from '../src/lib/slab/chisel.js';
 import { SLAB_TABS, STONES } from '../src/lib/slab/contract.js';
 import { readSlab } from '../src/lib/slab/read-slab.js';
-import { buildSlabFile, INVENTED_HEADERS, INVENTED_STARRED_CELL, INVENTED_STARRED_HEADERS, inventedTabs, inventedTabsWithStars, rowsOf } from './slab_fixture.mjs';
+import { buildSlabFile, INVENTED_HEADERS, INVENTED_STARRED_CELL, INVENTED_STARRED_HEADERS, inventedTabs, inventedTabsMoved, inventedTabsWithStars, rowsOf } from './slab_fixture.mjs';
 
 async function stonesOf(tabs) {
   const slab = await readSlab(buildSlabFile(tabs));
@@ -50,32 +50,43 @@ test('the Fort Knight stone takes Shopping, Events and Tasks, and a task stays a
   assert.deepEqual(Object.keys(freshKeep.tabs), ['Cleaning']);
 });
 
-test('the Fix Knit stone carries the weekday the fort starts its fortnight on', async () => {
+test('the stone that holds the days carries the weekday the fort starts its fortnight on', async () => {
   const tabs = inventedTabs();
   const weekdays = ['Thursday', 'Friday', 'Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday'];
   rowsOf(tabs, 'Operations').slice(1).forEach((row, index) => { row[1] = weekdays[index % 7]; });
   // Day 1 is found by its key, not by being the first row.
   rowsOf(tabs, 'Operations').push(rowsOf(tabs, 'Operations').splice(1, 1)[0]);
   const { stones } = await stonesOf(tabs);
-  assert.deepEqual(stones.find((stone) => stone.meta.stone === 'fix-knit').fortnight, { startWeekday: 'Thursday', operationsAreDefault: false });
+  assert.deepEqual(stones.find((stone) => stone.meta.stone === 'fix-knit').fortnight, { startWeekday: 'Thursday' });
   assert.equal(stones.filter((stone) => stone.fortnight).length, 1);
 });
 
-test('an empty Operations tab becomes fourteen unmarked days from Sunday, and says it is a default', async () => {
-  const tabs = inventedTabs();
-  rowsOf(tabs, 'Operations').length = 1;
-  const { stones } = await stonesOf(tabs);
-  const fixKnit = stones.find((stone) => stone.meta.stone === 'fix-knit');
-  assert.deepEqual(fixKnit.fortnight, { startWeekday: 'Sunday', operationsAreDefault: true });
-  assert.equal(fixKnit.tabs.Operations.length, 14);
-  assert.deepEqual(fixKnit.tabs.Operations[8], { 'Day Key': 9, Weekday: 'Monday', 'MEAL/TASK': null, 'Day Type': null, '7:30 AM Inspection': null });
-  assert.deepEqual(fixKnit.headers.Operations, INVENTED_HEADERS.Operations);
+test('a stone says what each of its tabs holds, and which header of a tab kept by season is which', async () => {
+  const { stones } = await stonesOf(inventedTabs());
+  const cut = (key) => stones.find((stone) => stone.meta.stone === key);
+  assert.deepEqual(cut('fort-knight').types, { Shopping: 'plain', Events: 'events', Tasks: 'tasks' });
+  assert.deepEqual(cut('fort-knight').roles, {});
+  assert.deepEqual(cut('folk-knowledge').types, { 'Friends&Family': 'people' });
+  assert.deepEqual([cut('fork-knife').types, cut('fork-knife').roles], [{ Meals: 'kept-by-season' }, { Meals: { season: 'Season' } }]);
+  assert.deepEqual([cut('foe-kiss').types, cut('foe-kiss').roles], [
+    { 'Spirituality&Development': 'season-starts' },
+    { 'Spirituality&Development': { seasonStart: 'Season Start On The Sunday...', season: 'Season' } },
+  ]);
+});
 
-  // With no header row either, the default days carry the required columns.
-  rowsOf(tabs, 'Operations').length = 0;
-  const bare = (await stonesOf(tabs)).stones.find((stone) => stone.meta.stone === 'fix-knit');
-  assert.deepEqual(bare.headers.Operations, ['Day Key', 'Weekday']);
-  assert.deepEqual(Object.keys(bare.tabs.Operations[0]), bare.headers.Operations);
+test('a fort that keeps its days on Health has its fortnight on the Fun Knee stone, and its people on Fix Knit', async () => {
+  const usual = (await stonesOf(inventedTabs())).stones;
+  const { stones } = await stonesOf(inventedTabsMoved());
+  const cut = (key, from = stones) => from.find((stone) => stone.meta.stone === key);
+  assert.deepEqual(cut('fun-knee').types, { Health: 'days' });
+  assert.deepEqual(cut('fun-knee').fortnight, { startWeekday: 'Sunday' });
+  assert.deepEqual(cut('fun-knee').tabs.Health, cut('fix-knit', usual).tabs.Operations);
+  assert.deepEqual(cut('fix-knit').types, { Operations: 'people' });
+  assert.equal(cut('fix-knit').fortnight, undefined);
+  assert.deepEqual(cut('fix-knit').tabs.Operations, cut('folk-knowledge', usual).tabs['Friends&Family']);
+  assert.equal(stones.filter((stone) => stone.fortnight).length, 1);
+  // A stone is still named for its tab's category, whatever the tab holds.
+  assert.deepEqual(cut('fun-knee').meta.categories, ['Health']);
 });
 
 test('any other empty tab is cut as an empty tab', async () => {
@@ -119,12 +130,3 @@ test('a stone lists, beside each tab\'s rows, where each is in the slab, its for
   }
 });
 
-test('the default days of an empty Operations tab are in no row of the slab', async () => {
-  const tabs = inventedTabs();
-  rowsOf(tabs, 'Operations').length = 1;
-  const { stones } = await stonesOf(tabs);
-  const fixKnit = stones.find((stone) => stone.meta.stone === 'fix-knit');
-  assert.deepEqual(fixKnit.rowNumbers.Operations, Array(14).fill(null));
-  assert.deepEqual(fixKnit.formulas.Operations, Array(14).fill([]));
-  assert.deepEqual(fixKnit.fixed.Operations, Array(14).fill(false));
-});

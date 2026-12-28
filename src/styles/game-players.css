@@ -51,7 +51,9 @@ body:has(.stage[role="application"]:focus-within) > header {
 @media (pointer: coarse), (max-width: 44rem), (max-height: 32rem) {
   /* At phone size the text in the game shrinks with the picture. Expose the very same
      controls that assistive technology operates. The engine clips them inline by default. */
-  .stage [role="dialog"] {
+  /* Bundles from before the picture-first creator have the controls straight in the dialog. The
+     creator draws finger-sized buttons on a touch screen, so there the engine's clipping stays. */
+  .stage [role="dialog"]:not(:has(.arcade-player-controls)) {
     position: static !important;
     clip-path: none !important;
     width: auto !important;
@@ -60,7 +62,28 @@ body:has(.stage[role="application"]:focus-within) > header {
     overflow-wrap: anywhere;
     color: var(--text-bright);
     font: 1rem/1.25 var(--font-body);
+  }
+
+  .stage [role="dialog"]:not(:has(.arcade-player-controls)) {
     margin-top: 0.75rem;
+  }
+
+  @media not (pointer: coarse) {
+    .stage [role="dialog"]:has(.arcade-player-controls),
+    .stage .arcade-player-controls {
+      position: static !important;
+      clip-path: none !important;
+      width: auto !important;
+      height: auto !important;
+      overflow: visible !important;
+      overflow-wrap: anywhere;
+      color: var(--text-bright);
+      font: 1rem/1.25 var(--font-body);
+    }
+
+    .stage [role="dialog"]:has(.arcade-player-controls) {
+      margin-top: 0.75rem;
+    }
   }
 
   .stage [role="dialog"] h2 {
@@ -72,7 +95,7 @@ body:has(.stage[role="application"]:focus-within) > header {
     content: none;
   }
 
-  .stage [role="dialog"] > div:has(> button) {
+  .stage [role="dialog"] div:has(> button) {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.55rem), 1fr));
     gap: 0.45rem;
@@ -135,7 +158,7 @@ body:has(.stage[role="application"]:focus-within) > header {
   }
 
   @media (pointer: coarse) {
-    .stage [role="dialog"] {
+    .stage [role="dialog"]:not(:has(.arcade-player-controls)) {
       padding-inline: 0.75rem;
     }
   }

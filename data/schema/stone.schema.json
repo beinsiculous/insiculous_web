@@ -1,7 +1,7 @@
 {
-  "$comment": "A stone: the rows of the slab tabs it is cut from, each row keyed by its header (src/lib/slab/chisel.js). The tabs here, and the headers each tab's rows must have, are the slab contract's (src/lib/slab/contract.js), and tests/test_stones.py holds the two together; a row's other headers are its fort's own. Uses only the keywords scripts/fk_core/validate.py's check_schema supports, which the same test checks. Never committed: a stone is a household's plan.",
+  "$comment": "A stone: the rows of the slab tabs it is cut from, each row keyed by its header (src/lib/slab/chisel.js). The tabs here are the slab contract's (src/lib/slab/contract.js) and the types a tab can be are src/lib/slab/tab-types.js's; tests/test_stones.py holds them together. What a tab's rows must have depends on its type, which this checker cannot say but for Events and Tasks, whose type is their name's: the same test checks the rest. A row's other headers are its fort's own. Uses only the keywords scripts/fk_core/validate.py's check_schema supports, which the same test checks. Never committed: a stone is a household's plan.",
   "type": "object",
-  "required": ["meta", "tabs", "headers", "rowNumbers", "formulas", "fixed"],
+  "required": ["meta", "tabs", "headers", "types", "roles", "rowNumbers", "formulas", "fixed"],
   "additionalProperties": false,
   "properties": {
     "meta": {
@@ -14,7 +14,7 @@
         },
         "version": {
           "type": "integer",
-          "const": 8
+          "const": 9
         },
         "stone": {
           "enum": ["fort-knight", "fix-knit", "fork-knife", "fresh-keep", "folk-knowledge", "foe-kiss", "fun-knee", "fret-knot"]
@@ -41,24 +41,18 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["Room"],
+            "required": [],
             "additionalProperties": { "type": ["string", "number", "boolean", "null"] },
-            "properties": {
-              "Room": { "type": ["string", "number", "boolean", "null"] }
-            }
+            "properties": {}
           }
         },
         "Friends&Family": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["Code", "Keep", "Responsibility"],
+            "required": [],
             "additionalProperties": { "type": ["string", "number", "boolean", "null"] },
-            "properties": {
-              "Code": { "type": ["string", "number", "boolean", "null"] },
-              "Keep": { "type": ["string", "number", "boolean", "null"] },
-              "Responsibility": { "type": ["string", "number", "boolean", "null"] }
-            }
+            "properties": {}
           }
         },
         "Health": {
@@ -74,23 +68,18 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["Season"],
+            "required": [],
             "additionalProperties": { "type": ["string", "number", "boolean", "null"] },
-            "properties": {
-              "Season": { "type": ["string", "number", "boolean", "null"] }
-            }
+            "properties": {}
           }
         },
         "Operations": {
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["Day Key", "Weekday"],
+            "required": [],
             "additionalProperties": { "type": ["string", "number", "boolean", "null"] },
-            "properties": {
-              "Day Key": { "type": ["string", "number", "boolean", "null"] },
-              "Weekday": { "type": ["string", "number", "boolean", "null"] }
-            }
+            "properties": {}
           }
         },
         "Spirituality&Development": {
@@ -106,12 +95,9 @@
           "type": "array",
           "items": {
             "type": "object",
-            "required": ["Block", "Timeframe"],
+            "required": [],
             "additionalProperties": { "type": ["string", "number", "boolean", "null"] },
-            "properties": {
-              "Block": { "type": ["string", "number", "boolean", "null"] },
-              "Timeframe": { "type": ["string", "number", "boolean", "null"] }
-            }
+            "properties": {}
           }
         },
         "Events": {
@@ -236,6 +222,38 @@
             "pattern": "^[^!]+$"
           }
         }
+      }
+    },
+    "types": {
+      "$comment": "What each tab holds (src/lib/slab/tab-types.js). Events and Tasks are their types by name; any other tab takes its type from its columns.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Cleaning": { "enum": ["people", "days", "season-starts", "blocks", "rooms", "kept-by-season", "plain"] },
+        "Friends&Family": { "enum": ["people", "days", "season-starts", "blocks", "rooms", "kept-by-season", "plain"] },
+        "Health": { "enum": ["people", "days", "season-starts", "blocks", "rooms", "kept-by-season", "plain"] },
+        "Meals": { "enum": ["people", "days", "season-starts", "blocks", "rooms", "kept-by-season", "plain"] },
+        "Operations": { "enum": ["people", "days", "season-starts", "blocks", "rooms", "kept-by-season", "plain"] },
+        "Spirituality&Development": { "enum": ["people", "days", "season-starts", "blocks", "rooms", "kept-by-season", "plain"] },
+        "Work": { "enum": ["people", "days", "season-starts", "blocks", "rooms", "kept-by-season", "plain"] },
+        "Events": { "const": "events" },
+        "Shopping": { "enum": ["people", "days", "season-starts", "blocks", "rooms", "kept-by-season", "plain"] },
+        "Tasks": { "const": "tasks" }
+      }
+    },
+    "roles": {
+      "$comment": "On a tab kept by season, the header of its season column; on the season-start tab, also the header of the column that says when each season starts, as the fort headed it. A tab of any other type has no entry.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "Cleaning": { "type": "object", "required": ["season"], "additionalProperties": false, "properties": { "season": { "const": "Season" }, "seasonStart": { "type": "string", "pattern": "\\S" } } },
+        "Friends&Family": { "type": "object", "required": ["season"], "additionalProperties": false, "properties": { "season": { "const": "Season" }, "seasonStart": { "type": "string", "pattern": "\\S" } } },
+        "Health": { "type": "object", "required": ["season"], "additionalProperties": false, "properties": { "season": { "const": "Season" }, "seasonStart": { "type": "string", "pattern": "\\S" } } },
+        "Meals": { "type": "object", "required": ["season"], "additionalProperties": false, "properties": { "season": { "const": "Season" }, "seasonStart": { "type": "string", "pattern": "\\S" } } },
+        "Operations": { "type": "object", "required": ["season"], "additionalProperties": false, "properties": { "season": { "const": "Season" }, "seasonStart": { "type": "string", "pattern": "\\S" } } },
+        "Spirituality&Development": { "type": "object", "required": ["season"], "additionalProperties": false, "properties": { "season": { "const": "Season" }, "seasonStart": { "type": "string", "pattern": "\\S" } } },
+        "Work": { "type": "object", "required": ["season"], "additionalProperties": false, "properties": { "season": { "const": "Season" }, "seasonStart": { "type": "string", "pattern": "\\S" } } },
+        "Shopping": { "type": "object", "required": ["season"], "additionalProperties": false, "properties": { "season": { "const": "Season" }, "seasonStart": { "type": "string", "pattern": "\\S" } } }
       }
     },
     "starred": {
@@ -451,7 +469,7 @@
       }
     },
     "rowNumbers": {
-      "$comment": "Beside each tab's rows, one entry for each row in the same order: the row's number in the slab, or null for a row that is in no row of it (a default Operations day, or a row added since).",
+      "$comment": "Beside each tab's rows, one entry for each row in the same order: the row's number in the slab, or null for a row that is in no row of it (a row added since).",
       "type": "object",
       "additionalProperties": false,
       "properties": {
@@ -502,25 +520,30 @@
       }
     },
     "handedOut": {
-      "$comment": "In a Knight's keep only: by tab, the rows that are the knight's to change, as they were when the keep was made, each with its row of the slab. Only the tabs whose rows belong to people have any.",
+      "$comment": "In a Knight's keep only: by tab, the rows that are the knight's to change, as they were when the keep was made, each with its row of the slab. Only a tab whose rows belong to people has any: the people tab, wherever the fort keeps it, Events and Tasks. tests/test_fort_knight_keep.py checks that.",
       "type": "object",
       "additionalProperties": false,
       "properties": {
+        "Cleaning": { "type": "array", "items": { "type": "object", "required": ["rowNumber", "cells"], "additionalProperties": false, "properties": { "rowNumber": { "type": "integer", "minimum": 1 }, "cells": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean", "null"] } } } } },
         "Friends&Family": { "type": "array", "items": { "type": "object", "required": ["rowNumber", "cells"], "additionalProperties": false, "properties": { "rowNumber": { "type": "integer", "minimum": 1 }, "cells": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean", "null"] } } } } },
+        "Health": { "type": "array", "items": { "type": "object", "required": ["rowNumber", "cells"], "additionalProperties": false, "properties": { "rowNumber": { "type": "integer", "minimum": 1 }, "cells": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean", "null"] } } } } },
+        "Meals": { "type": "array", "items": { "type": "object", "required": ["rowNumber", "cells"], "additionalProperties": false, "properties": { "rowNumber": { "type": "integer", "minimum": 1 }, "cells": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean", "null"] } } } } },
+        "Operations": { "type": "array", "items": { "type": "object", "required": ["rowNumber", "cells"], "additionalProperties": false, "properties": { "rowNumber": { "type": "integer", "minimum": 1 }, "cells": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean", "null"] } } } } },
+        "Spirituality&Development": { "type": "array", "items": { "type": "object", "required": ["rowNumber", "cells"], "additionalProperties": false, "properties": { "rowNumber": { "type": "integer", "minimum": 1 }, "cells": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean", "null"] } } } } },
+        "Work": { "type": "array", "items": { "type": "object", "required": ["rowNumber", "cells"], "additionalProperties": false, "properties": { "rowNumber": { "type": "integer", "minimum": 1 }, "cells": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean", "null"] } } } } },
         "Events": { "type": "array", "items": { "type": "object", "required": ["rowNumber", "cells"], "additionalProperties": false, "properties": { "rowNumber": { "type": "integer", "minimum": 1 }, "cells": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean", "null"] } } } } },
+        "Shopping": { "type": "array", "items": { "type": "object", "required": ["rowNumber", "cells"], "additionalProperties": false, "properties": { "rowNumber": { "type": "integer", "minimum": 1 }, "cells": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean", "null"] } } } } },
         "Tasks": { "type": "array", "items": { "type": "object", "required": ["rowNumber", "cells"], "additionalProperties": false, "properties": { "rowNumber": { "type": "integer", "minimum": 1 }, "cells": { "type": "object", "additionalProperties": { "type": ["string", "number", "boolean", "null"] } } } } }
       }
     },
     "fortnight": {
+      "$comment": "On the stone that holds the days tab, and on no other.",
       "type": "object",
-      "required": ["startWeekday", "operationsAreDefault"],
+      "required": ["startWeekday"],
       "additionalProperties": false,
       "properties": {
         "startWeekday": {
           "enum": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
-        },
-        "operationsAreDefault": {
-          "type": "boolean"
         }
       }
     }

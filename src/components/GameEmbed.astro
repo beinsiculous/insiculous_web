@@ -80,7 +80,7 @@ const {
 
 {
   src ? (
-    <div class={`game-embed playable${fill ? ' fill' : ''}`} style={fill ? undefined : `--game-aspect: ${width} / ${height}`} data-wasm-src={src} data-coordinate-progress={coordinateProgress ? "" : undefined}>
+    <div class={`game-embed playable${fill ? ' fill' : ''}`} style={fill ? undefined : `--game-aspect: ${width} / ${height}`} data-wasm-src={src} data-game-slug={gameSlug || undefined} data-coordinate-progress={coordinateProgress ? "" : undefined}>
       {windowHref && (
         <div class="window-row">
           <button
@@ -127,7 +127,7 @@ const {
           <slot name="controls">
             Click the game or press Tab to focus it. Use the arrows and Enter
             or the D-pad and A to choose. Press Esc or Start to pause.
-            Close Players before using Tab to leave the game.
+            Close Players or Profile before using Tab to leave the game.
             On a touch screen, tap a row to choose it and Menu to pause or go back.
             You can remap the keys in Settings.
           </slot>
@@ -164,6 +164,9 @@ const {
     gameStorageWritable,
   } from '../lib/game-progress-lock.js';
   import { mountHostPartyRoom } from '../lib/party-room/host-controller.js';
+  import { profileSaverFor } from '../lib/save-player.js';
+  import { writePlayerMirror } from '../lib/shared/player-mirror.js';
+  import { loadSettings } from '../lib/shared/user-settings.js';
 
   const windowButton = document.getElementById('game-window-button');
   const windowBlocked = document.getElementById('game-window-blocked');
@@ -179,6 +182,7 @@ const {
   const embed = document.querySelector('.game-embed.playable');
   const coordinateProgress = embed?.hasAttribute('data-coordinate-progress') ?? false;
   const src = embed?.getAttribute('data-wasm-src');
+  const gameSlug = embed?.getAttribute('data-game-slug') ?? '';
   const status = document.getElementById('game-loading');
   const panel = document.getElementById('compatibility-panel');
   const reason = document.getElementById('compatibility-reason');
@@ -192,6 +196,7 @@ const {
     set_room_guests?: (first: boolean, second: boolean) => void;
     clear_remote_player?: (seat: number) => void;
     set_room_picture_listener?: (listener?: (enabled: boolean) => void) => void;
+    set_profile_saver?: (saver: (request: string) => Promise<string>) => void;
   };
   let booting = false;
   let initResolved = false;
@@ -263,6 +268,8 @@ const {
         }
       }
 
+      // The game reads its players once, as it starts.
+      if (gameSlug) writePlayerMirror(loadSettings());
       if (status) status.textContent = 'Loading game…';
       if (reason && panel && !panel.hidden) reason.textContent = 'Loading game…';
       // The Function indirection keeps this import NATIVE in every mode.
@@ -284,6 +291,7 @@ const {
       await init();
       if (pageExited) throw new Error('The page was closed before the game started.');
       wasmBridge = wasmModule;
+      if (gameSlug) wasmModule.set_profile_saver?.(profileSaverFor(gameSlug));
       initResolved = true;
       partyRoomHost?.notifyGameBooted(wasmModule);
       if (retry) retry.disabled = true;

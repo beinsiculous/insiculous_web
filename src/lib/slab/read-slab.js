@@ -8,18 +8,20 @@
 // Champion with a spreadsheet open, not a developer. The reader refuses rather than repairs: a slab it
 // quietly corrected would produce a keep that disagrees with the spreadsheet the fort is looking at.
 //
-// A tab's columns are the fort's own, but for the ones the contract requires: those must be there under
-// their exact headers, in any column. What comes out is keyed by each header's name, trimmed and without
-// its mark, so a stray space after a header in the spreadsheet does not reach a stone.
-import { DAYS_IN_A_FORTNIGHT, FORMER_OFF_SCREEN_MARK, KEEP_TYPES, KEEP_TYPES_LOOKED_AFTER, MOST_BLOCKS_IN_A_DAY, OFF_SCREEN_MARK, RULES_ROW_WORDS, SHARED_MARK, SLAB_ONLY_PREFIX, SLAB_TABS, WEEKDAYS, HEADERS_THE_SITE_READS } from "./contract.js";
+// A tab's type comes from its columns (tab-types.js), and a tab's columns are the fort's own, but for
+// the ones its type needs: those must be there under their exact headers, in any column. So the checks
+// below are run on whichever tab holds the people, the days and the rest, and name that tab. What
+// comes out is keyed by each header's name, trimmed and without its mark, so a stray space after a
+// header in the spreadsheet does not reach a stone.
+import { DAYS_IN_A_FORTNIGHT, FORMER_OFF_SCREEN_MARK, INSPECTION_HEADER, KEEP_TYPES, KEEP_TYPES_LOOKED_AFTER, MOST_BLOCKS_IN_A_DAY, MOST_CHARACTERS_IN_A_CODE, OFF_SCREEN_MARK, RULES_ROW_WORDS, SHARED_MARK, SLAB_ONLY_PREFIX, SLAB_TABS, WEEKDAYS } from "./contract.js";
 import { cellName } from "./cell-names.js";
 import { DEFAULT_FORT_NAME } from "./fort-name.js";
 import { normalizeName, peopleNamed } from "./normalize.js";
 import { ROW_FORMULAS, ROW_IS_FIXED, ROW_NUMBER } from "./row-facts.js";
 import { SlabRefusal } from "./refusal.js";
+import { FIXED_TYPE_OF_TAB, REQUIRED_TYPES, TAB_TYPES, columnsNeededBy, typeClaimedBy, typeOfEmptyTab, typeOfTab } from "./tab-types.js";
 import { FormulaError, readWorkbook } from "./xlsx.js";
 
-const INSPECTION = "7:30 AM Inspection";
 export { ROW_NUMBER };
 
 function quoted(names) {
@@ -63,18 +65,21 @@ function listed(names) {
   return said.length < 2 ? said.join("") : `${said.slice(0, -1).join(", ")} and ${said.at(-1)}`;
 }
 
-/** Refuse a header that carries the mark the site read before this one. Left alone it would be a
- *  column of that very name, shown on the screen its fort meant to keep it off. */
-function refuseTheFormerMark(tab, cellAt, written) {
+/** What a header carrying the mark the site read before this one says without it, as
+ *  `{ name, sharedMark }`, or null for a header that does not carry it. */
+function formerMarkOf(written) {
   // The mark for every keep may follow it: `Shirt*@` still carries the former mark.
   const marked = withoutSharedMarks(written).name;
-  const isMarked = marked.endsWith(FORMER_OFF_SCREEN_MARK) || marked.startsWith(FORMER_OFF_SCREEN_MARK);
-  if (!isMarked) return;
-  const name = marked.replaceAll(FORMER_OFF_SCREEN_MARK, "").trim();
-  const sharedMark = marked === written.trimEnd() ? "" : SHARED_MARK;
-  const readByTheSite = (HEADERS_THE_SITE_READS[tab] ?? []).map(normalizeName);
+  if (!marked.endsWith(FORMER_OFF_SCREEN_MARK) && !marked.startsWith(FORMER_OFF_SCREEN_MARK)) return null;
+  return { name: withoutStars(marked.replaceAll(FORMER_OFF_SCREEN_MARK, "")), sharedMark: marked === written.trimEnd() ? "" : SHARED_MARK };
+}
+
+/** Refuse a header that carries the former mark. Left alone it would be a column of that very name,
+ *  shown on the screen its fort meant to keep it off. `cannotBeMarked` are the headers of the tab's
+ *  type that no mark may keep off the screen. */
+function refuseTheFormerMark(tab, { cellAt, written, name, sharedMark }, cannotBeMarked) {
   throw new SlabRefusal(
-    readByTheSite.includes(normalizeName(name))
+    cannotBeMarked.map(normalizeName).includes(normalizeName(name))
       ? `Cell ${cellAt} of the \`${tab}\` tab says \`${written}\`. Remove the \`${FORMER_OFF_SCREEN_MARK}\`: the site reads that column, so it cannot be kept off the screen.`
       : `Cell ${cellAt} of the \`${tab}\` tab says \`${written}\`. The mark that keeps a column off the screen is now \`${OFF_SCREEN_MARK}\`: write \`${name}${OFF_SCREEN_MARK}${sharedMark}\`.`,
   );
@@ -117,15 +122,22 @@ function rulesOfRow(tab, headerRow, row) {
   return ruleOf;
 }
 
-/** The columns of a tab from its header row, as a map from each header's name to its column, in the
- *  slab's order. A header is whatever the fort wrote, but for the required ones, which must be there
- *  exactly. Every header the fort starred is added to `starredHeaders`, by its name, and every header
- *  it marked for every keep to `sharedHeaders`. A column the fort keeps to the slab is left out, and added to `slabOnlyColumns`.
- *  `ruleOf` maps a column to what the tab's rules row says of it, which counts as a mark on its header does. */
-function readHeaders(contract, headerRow, starredHeaders, sharedHeaders, slabOnlyColumns, ruleOf) {
-  const { tab } = contract;
+/** The columns of a tab from its header row, as `{ columnOf, type, roles, claim }`: a map from each
+ *  header's name to its column, in the slab's order, and what typeOfTab makes of those names
+ *  (tab-types.js). A header is whatever the fort wrote, but for the ones its tab's type needs, which
+ *  must be there exactly. Every header the fort starred is added to `starredHeaders`, by its name, and
+ *  every header it marked for every keep to `sharedHeaders`. A column the fort keeps to the slab is
+ *  left out, and added to `slabOnlyColumns`. `ruleOf` maps a column to what the tab's rules row says
+ *  of it, which counts as a mark on its header does.
+ *
+ *  The names are read first and the type worked out from them, because what a mark may do depends on
+ *  the type: a column the site builds the fortnight from cannot be kept off the screen, and which
+ *  columns those are is the type's to say. */
+function readHeaders(tab, headerRow, starredHeaders, sharedHeaders, slabOnlyColumns, ruleOf) {
   const columnOf = new Map();
   const cellOfName = new Map();
+  const formerlyMarked = [];
+  const keptOffTheScreen = [];
   for (const [column, value] of [...headerRow.cells].sort(([first], [second]) => first - second)) {
     const rule = ruleOf.get(column) ?? {};
     if (rule.slabOnly || isSlabOnlyHeader(value)) {
@@ -135,10 +147,11 @@ function readHeaders(contract, headerRow, starredHeaders, sharedHeaders, slabOnl
     if (value instanceof FormulaError) throw value.refusal();
     const written = String(value);
     const cellAt = cellName(column, headerRow.number);
-    refuseTheFormerMark(tab, cellAt, written);
+    const formerMark = formerMarkOf(written);
     const unstarred = withoutStars(written);
     const marked = withoutSharedMarks(unstarred);
-    const { name } = marked;
+    const name = formerMark === null ? marked.name : formerMark.name;
+    if (formerMark !== null) formerlyMarked.push({ cellAt, written, ...formerMark });
     const isShared = marked.isShared || rule.everyKeep === true;
     if (name === "") {
       throw new SlabRefusal(`Cell ${cellAt} of the \`${tab}\` tab is a mark with no header; write the column's name before the \`${marked.isShared ? SHARED_MARK : OFF_SCREEN_MARK}\`.`);
@@ -149,38 +162,36 @@ function readHeaders(contract, headerRow, starredHeaders, sharedHeaders, slabOnl
       throw new SlabRefusal(`The \`${tab}\` tab has two columns headed \`${name}\`, in cells ${earlier} and ${cellAt}; give each column its own header.`);
     }
     cellOfName.set(normalizeName(name), cellAt);
-    if (unstarred !== written || rule.offScreen) {
-      if ((HEADERS_THE_SITE_READS[tab] ?? []).includes(name)) {
-        throw new SlabRefusal(unstarred === written
-          ? `The rules row of the \`${tab}\` tab keeps the \`${name}\` column off the screen, which it cannot be: the site reads that column to build the fortnight and the keeps. Clear the cell under ${cellAt}.`
-          : `Cell ${cellAt} of the \`${tab}\` tab marks the \`${name}\` column with \`${OFF_SCREEN_MARK}\`, which cannot be kept off the screen: the site reads that column to build the fortnight and the keeps. Remove the mark.`,
-        );
-      }
-      starredHeaders.push(name);
-    }
+    if (unstarred !== written || rule.offScreen) keptOffTheScreen.push({ name, cellAt, isByTheRulesRow: unstarred === written });
     columnOf.set(name, column);
   }
-  for (const header of [...contract.required, ...contract.readWhenPresent]) {
-    if (columnOf.has(header)) continue;
-    // A header that is the site's but for its letter case or spacing would be read as a column of the
-    // fort's own, and the page would quietly do without what it says.
-    const almost = cellOfName.get(normalizeName(header));
-    if (almost === undefined && !contract.required.includes(header)) continue;
-    throw new SlabRefusal(
-      almost !== undefined
-        ? `Cell ${almost} of the \`${tab}\` tab must say \`${header}\` exactly: the site reads that column by its header.`
-        : `The \`${tab}\` tab has no \`${header}\` column. It needs ${contract.required.length === 1 ? `a column headed ${listed(contract.required)}` : `columns headed ${listed(contract.required)}, in any order`}; every other column is yours.`,
-    );
+
+  const cellOf = (name) => cellOfName.get(normalizeName(name));
+  if (formerlyMarked.length > 0) {
+    // The former mark is said first, as it always was. What to write instead depends on the type the
+    // tab's columns point at, whether or not the tab would be refused for something else as well.
+    refuseTheFormerMark(tab, formerlyMarked[0], TAB_TYPES[typeClaimedBy(tab, [...columnOf.keys()])].cannotBeMarked);
   }
-  return columnOf;
+  const typed = typeOfTab(tab, [...columnOf.keys()], cellOf);
+  for (const { name, cellAt, isByTheRulesRow } of keptOffTheScreen) {
+    if (TAB_TYPES[typed.type].cannotBeMarked.includes(name)) {
+      throw new SlabRefusal(isByTheRulesRow
+        ? `The rules row of the \`${tab}\` tab keeps the \`${name}\` column off the screen, which it cannot be: the site reads that column to build the fortnight and the keeps. Clear the cell under ${cellAt}.`
+        : `Cell ${cellAt} of the \`${tab}\` tab marks the \`${name}\` column with \`${OFF_SCREEN_MARK}\`, which cannot be kept off the screen: the site reads that column to build the fortnight and the keeps. Remove the mark.`,
+      );
+    }
+    starredHeaders.push(name);
+  }
+  return { columnOf, ...typed };
 }
 
-/** One tab as `{ rows, columnOf }`. `rows` are its data rows, each an object keyed by the tab's headers
+/** One tab as `{ rows, columnOf, type, roles, claim }`. `rows` are its data rows, each an object keyed by the tab's headers
  *  in the slab's order, with null for a blank cell, and carrying its spreadsheet row number under
  *  ROW_NUMBER for the checks that follow. `columnOf` maps each header to its column. */
-function readTab(contract, sheet, starredHeaders, sharedHeaders) {
+function readTab(tab, sheet, starredHeaders, sharedHeaders) {
   const rows = trimmedRows(sheet);
-  if (rows.length === 0) return { rows: [], columnOf: new Map(), headerRowNumber: null, rulesRowNumber: null };
+  // A tab with no header row has no columns to take a type from.
+  if (rows.length === 0) return { rows: [], columnOf: new Map(), headerRowNumber: null, rulesRowNumber: null, type: typeOfEmptyTab(tab), roles: {}, claim: null };
   const [headerRow, ...dataRows] = rows;
 
   // A category that outgrew its tab leaves one cell behind: the file name of its own slab, in A1. That
@@ -189,14 +200,14 @@ function readTab(contract, sheet, starredHeaders, sharedHeaders) {
   const onlyCell = rows.length === 1 && headerRow.number === 1 && headerRow.cells.size === 1 ? headerRow.cells.get(1) : undefined;
   if (typeof onlyCell === "string" && /\.xlsx$/i.test(onlyCell)) {
     throw new SlabRefusal(
-      `The \`${contract.tab}\` tab points at a category slab (${onlyCell}), and category slabs are not accepted yet; put that category's rows on the tab itself.`,
+      `The \`${tab}\` tab points at a category slab (${onlyCell}), and category slabs are not accepted yet; put that category's rows on the tab itself.`,
     );
   }
 
-  const ruleOf = rulesOfRow(contract.tab, headerRow, dataRows[0]);
+  const ruleOf = rulesOfRow(tab, headerRow, dataRows[0]);
   if (ruleOf.size > 0) dataRows.shift();
   const slabOnlyColumns = new Set();
-  const columnOf = readHeaders(contract, headerRow, starredHeaders, sharedHeaders, slabOnlyColumns, ruleOf);
+  const { columnOf, type, roles, claim } = readHeaders(tab, headerRow, starredHeaders, sharedHeaders, slabOnlyColumns, ruleOf);
   const headedColumns = new Set(columnOf.values());
   // A row written only in the columns kept to the slab is no row of the tab.
   const readRows = dataRows.filter((row) => [...row.cells.keys()].some((column) => !slabOnlyColumns.has(column)));
@@ -206,7 +217,7 @@ function readTab(contract, sheet, starredHeaders, sharedHeaders) {
       if (value instanceof FormulaError) throw value.refusal();
       if (!headedColumns.has(column)) {
         throw new SlabRefusal(
-          `Cell ${cellName(column, row.number)} of the \`${contract.tab}\` tab is in a column with no header; write a header in cell ${cellName(column, headerRow.number)} or clear the cell.`,
+          `Cell ${cellName(column, row.number)} of the \`${tab}\` tab is in a column with no header; write a header in cell ${cellName(column, headerRow.number)} or clear the cell.`,
         );
       }
     }
@@ -214,6 +225,9 @@ function readTab(contract, sheet, starredHeaders, sharedHeaders) {
 
   return {
     columnOf,
+    type,
+    roles,
+    claim,
     headerRowNumber: headerRow.number,
     rulesRowNumber: ruleOf.size > 0 ? headerRow.number + 1 : null,
     rows: readRows.map((row) => {
@@ -228,42 +242,41 @@ function readTab(contract, sheet, starredHeaders, sharedHeaders) {
 }
 
 /** Turn every `Day Key` of a tab into a whole number from 1 to 14, or refuse the cell. */
-function checkDayKeys(contract, { rows, columnOf }) {
+function checkDayKeys(tab, { rows, columnOf }) {
   const column = columnOf.get("Day Key");
   for (const row of rows) {
     const written = row["Day Key"];
     const dayNumber = typeof written === "string" && /^\d+$/.test(written) ? Number(written) : written;
     if (!Number.isInteger(dayNumber) || dayNumber < 1 || dayNumber > DAYS_IN_A_FORTNIGHT) {
       throw new SlabRefusal(
-        `Cell ${cellName(column, row[ROW_NUMBER])} of the \`${contract.tab}\` tab must be a day key, a whole number from 1 to ${DAYS_IN_A_FORTNIGHT}${written === null ? ", and it is blank" : `, and it says \`${written}\``}.`,
+        `Cell ${cellName(column, row[ROW_NUMBER])} of the \`${tab}\` tab must be a day key, a whole number from 1 to ${DAYS_IN_A_FORTNIGHT}${written === null ? ", and it is blank" : `, and it says \`${written}\``}.`,
       );
     }
     row["Day Key"] = dayNumber;
   }
 }
 
-/** A tab with any rows must lay out the whole fortnight: days 1 to 14 once each, in any row order, with
- *  full weekday names that run on from day 1. Only a completely empty tab gets a default. */
-function checkOperations({ rows, columnOf }) {
-  if (rows.length === 0) return;
+/** The days tab lays out the whole fortnight: days 1 to 14 once each, in any row order, with full
+ *  weekday names that run on from day 1. */
+function checkDays(tab, { rows, columnOf }) {
   const weekdayColumn = columnOf.get("Weekday");
   const rowOfDay = new Map();
   for (const row of rows) {
     if (rowOfDay.has(row["Day Key"])) {
-      throw new SlabRefusal(`The \`Operations\` tab has day ${row["Day Key"]} twice, in rows ${rowOfDay.get(row["Day Key"])[ROW_NUMBER]} and ${row[ROW_NUMBER]}.`);
+      throw new SlabRefusal(`The \`${tab}\` tab has day ${row["Day Key"]} twice, in rows ${rowOfDay.get(row["Day Key"])[ROW_NUMBER]} and ${row[ROW_NUMBER]}.`);
     }
     rowOfDay.set(row["Day Key"], row);
     const weekday = WEEKDAYS.find((name) => normalizeName(name) === normalizeName(row.Weekday));
     if (!weekday) {
       throw new SlabRefusal(
-        `Cell ${cellName(weekdayColumn, row[ROW_NUMBER])} of the \`Operations\` tab must be a weekday written in full, such as Sunday${row.Weekday === null ? ", and it is blank" : `, and it says \`${row.Weekday}\``}.`,
+        `Cell ${cellName(weekdayColumn, row[ROW_NUMBER])} of the \`${tab}\` tab must be a weekday written in full, such as Sunday${row.Weekday === null ? ", and it is blank" : `, and it says \`${row.Weekday}\``}.`,
       );
     }
     row.Weekday = weekday;
   }
   for (let dayNumber = 1; dayNumber <= DAYS_IN_A_FORTNIGHT; dayNumber += 1) {
     if (!rowOfDay.has(dayNumber)) {
-      throw new SlabRefusal(`The \`Operations\` tab has no row for day ${dayNumber}; it needs days 1 to ${DAYS_IN_A_FORTNIGHT}, once each.`);
+      throw new SlabRefusal(`The \`${tab}\` tab has no row for day ${dayNumber}; it needs days 1 to ${DAYS_IN_A_FORTNIGHT}, once each.`);
     }
   }
   const startIndex = WEEKDAYS.indexOf(rowOfDay.get(1).Weekday);
@@ -272,26 +285,30 @@ function checkOperations({ rows, columnOf }) {
     const expected = WEEKDAYS[(startIndex + dayNumber - 1) % WEEKDAYS.length];
     if (row.Weekday !== expected) {
       throw new SlabRefusal(
-        `Cell ${cellName(weekdayColumn, row[ROW_NUMBER])} of the \`Operations\` tab says ${row.Weekday} for day ${dayNumber}; counting on from day 1, a ${rowOfDay.get(1).Weekday}, it must be ${expected}.`,
+        `Cell ${cellName(weekdayColumn, row[ROW_NUMBER])} of the \`${tab}\` tab says ${row.Weekday} for day ${dayNumber}; counting on from day 1, a ${rowOfDay.get(1).Weekday}, it must be ${expected}.`,
       );
     }
   }
 }
 
 /** The people of the fort by normalized `Code`, after checking the rows that name them. */
-function checkPeople({ rows, columnOf }) {
+function checkPeople(tab, { rows, columnOf }) {
   const codeColumn = columnOf.get("Code");
   const keepColumn = columnOf.get("Keep");
   const people = new Map();
   const champions = [];
   for (const row of rows) {
     if (row.Code === null) {
-      throw new SlabRefusal(`Cell ${cellName(codeColumn, row[ROW_NUMBER])} of the \`Friends&Family\` tab is blank; every row needs a \`Code\`.`);
+      throw new SlabRefusal(`Cell ${cellName(codeColumn, row[ROW_NUMBER])} of the \`${tab}\` tab is blank; every row needs a \`Code\`.`);
     }
     const code = String(row.Code);
+    // Counted in code points, so a letter with an accent typed as one is one, and so is a plain emoji.
+    if ([...code.trim()].length > MOST_CHARACTERS_IN_A_CODE) {
+      throw new SlabRefusal(`Cell ${cellName(codeColumn, row[ROW_NUMBER])} of the \`${tab}\` tab says \`${code}\`; a \`Code\` is one to ${MOST_CHARACTERS_IN_A_CODE} characters.`);
+    }
     const earlier = people.get(normalizeName(code));
     if (earlier) {
-      throw new SlabRefusal(`The \`Friends&Family\` tab names \`${code}\` twice, in rows ${earlier[ROW_NUMBER]} and ${row[ROW_NUMBER]}; each \`Code\` must be different.`);
+      throw new SlabRefusal(`The \`${tab}\` tab names \`${code}\` twice, in rows ${earlier[ROW_NUMBER]} and ${row[ROW_NUMBER]}; each \`Code\` must be different.`);
     }
     people.set(normalizeName(code), row);
 
@@ -299,20 +316,19 @@ function checkPeople({ rows, columnOf }) {
       const keepType = KEEP_TYPES.find((type) => normalizeName(type) === normalizeName(row.Keep));
       if (!keepType) {
         throw new SlabRefusal(
-          `Cell ${cellName(keepColumn, row[ROW_NUMBER])} of the \`Friends&Family\` tab says \`${row.Keep}\`; a \`Keep\` cell must be Champion, Knight, Royal or Guest, or blank.`,
+          `Cell ${cellName(keepColumn, row[ROW_NUMBER])} of the \`${tab}\` tab says \`${row.Keep}\`; a \`Keep\` cell must be Champion, Knight, Royal or Guest, or blank.`,
         );
       }
       row.Keep = keepType;
       if (keepType === "Champion") champions.push(row);
     }
   }
-  // An empty tab names nobody, and a fort with nobody named still has a slab worth reading: the
-  // Champion's fort is then simply nobody's by name. The rule is about a tab that does name people.
-  if (rows.length > 0 && champions.length !== 1) {
+  // A fort has a Champion, so its people tab has a row at least: the one that names them.
+  if (champions.length !== 1) {
     throw new SlabRefusal(
       champions.length === 0
-        ? "The `Friends&Family` tab names no Champion; exactly one row's `Keep` cell must say Champion."
-        : `The \`Friends&Family\` tab names ${champions.length} Champions, in rows ${champions.map((row) => row[ROW_NUMBER]).join(" and ")}; exactly one row's \`Keep\` cell must say Champion.`,
+        ? `The \`${tab}\` tab names no Champion; exactly one row's \`Keep\` cell must say Champion.`
+        : `The \`${tab}\` tab names ${champions.length} Champions, in rows ${champions.map((row) => row[ROW_NUMBER]).join(" and ")}; exactly one row's \`Keep\` cell must say Champion.`,
     );
   }
   return people;
@@ -320,21 +336,21 @@ function checkPeople({ rows, columnOf }) {
 
 /** A `Responsibility` cell says who that person looks after: the codes of royals and guests, or the
  *  fort's name for every one of them, or nothing. */
-function checkResponsibilities({ rows, columnOf }, fortName) {
+function checkResponsibilities(tab, { rows, columnOf }, fortName) {
   const column = columnOf.get("Responsibility");
   const lookedAfter = new Set(rows.filter((row) => KEEP_TYPES_LOOKED_AFTER.includes(row.Keep)).map((row) => normalizeName(row.Code)));
   for (const row of rows) {
     const written = row.Responsibility;
     if (written === null || peopleNamed(written, lookedAfter) !== null || normalizeName(written) === normalizeName(fortName)) continue;
     throw new SlabRefusal(
-      `Cell ${cellName(column, row[ROW_NUMBER])} of the \`Friends&Family\` tab says \`${written}\`; a \`Responsibility\` cell must be blank, or name the \`Code\` of a Royal or a Guest, or several joined by \`&\`, or say the fort's name, which is the slab's file name: \`${fortName}\`.`,
+      `Cell ${cellName(column, row[ROW_NUMBER])} of the \`${tab}\` tab says \`${written}\`; a \`Responsibility\` cell must be blank, or name the \`Code\` of a Royal or a Guest, or several joined by \`&\`, or say the fort's name, which is the slab's file name: \`${fortName}\`.`,
     );
   }
 }
 
 /** A `Category` cell names one of the ten categories, or one or more of the fort's people joined by
  *  `&`, and nothing else. */
-function checkCategoryCells(contract, { rows, columnOf }, people) {
+function checkCategoryCells(tab, { rows, columnOf }, people, peopleTab) {
   const column = columnOf.get("Category");
   const categories = new Set(SLAB_TABS.map((tab) => normalizeName(tab.category)));
   const codes = new Set(people.keys());
@@ -342,16 +358,18 @@ function checkCategoryCells(contract, { rows, columnOf }, people) {
     const written = row.Category;
     if (written === null || !(categories.has(normalizeName(written)) || peopleNamed(written, codes) !== null)) {
       throw new SlabRefusal(
-        `Cell ${cellName(column, row[ROW_NUMBER])} of the \`${contract.tab}\` tab must name one of the ten categories, or a \`Code\` from the \`Friends&Family\` tab, or several codes joined by \`&\`${written === null ? ", and it is blank" : `, and it says \`${written}\``}.`,
+        `Cell ${cellName(column, row[ROW_NUMBER])} of the \`${tab}\` tab must name one of the ten categories, or a \`Code\` from the \`${peopleTab}\` tab, or several codes joined by \`&\`${written === null ? ", and it is blank" : `, and it says \`${written}\``}.`,
       );
     }
   }
 }
 
-/** The same room may not go by two names. A room is named on the `Cleaning` tab and inspected on the
- *  `Operations` tab; two spellings that differ only in letter case or spacing are one room named twice,
- *  and an inspection of a room `Cleaning` does not list is a second name for some room it does. */
-function checkRooms(tabs) {
+/** The same room may not go by two names. A room is named on the rooms tab and inspected on the
+ *  days tab; two spellings that differ only in letter case or spacing are one room named twice, and
+ *  an inspection of a room the rooms tab does not list is a second name for some room it does.
+ *  `rooms` and `days` are each `{ tab, rows }`, and `rooms` is null for a fort with no rooms tab,
+ *  whose inspections are held only to each other's spelling. */
+function checkRooms(rooms, days) {
   const spellings = new Map();
   const noteRoom = (tab, row, written) => {
     const earlier = spellings.get(normalizeName(written));
@@ -363,24 +381,48 @@ function checkRooms(tabs) {
     if (!earlier) spellings.set(normalizeName(written), { tab, [ROW_NUMBER]: row[ROW_NUMBER], written });
   };
 
-  const cleaningRooms = new Set();
-  for (const row of tabs.Cleaning) {
+  const listedRooms = new Set();
+  for (const row of rooms?.rows ?? []) {
     if (row.Room === null) continue;
-    noteRoom("Cleaning", row, String(row.Room));
-    cleaningRooms.add(normalizeName(row.Room));
+    noteRoom(rooms.tab, row, String(row.Room));
+    listedRooms.add(normalizeName(row.Room));
   }
-  for (const row of tabs.Operations) {
+  for (const row of days.rows) {
     // A fort whose days have no inspection column inspects nothing.
-    const inspected = row[INSPECTION] ?? null;
+    const inspected = row[INSPECTION_HEADER] ?? null;
     if (inspected === null) continue;
     const room = String(inspected);
-    noteRoom("Operations", row, room);
-    if (tabs.Cleaning.length > 0 && !cleaningRooms.has(normalizeName(room))) {
+    noteRoom(days.tab, row, room);
+    // A rooms tab with no rows yet lists nothing to hold an inspection to.
+    if (rooms !== null && rooms.rows.length > 0 && !listedRooms.has(normalizeName(room))) {
       throw new SlabRefusal(
-        `Row ${row[ROW_NUMBER]} of the \`Operations\` tab inspects \`${room}\`, which is not a \`Room\` on the \`Cleaning\` tab; use the room's name from that tab.`,
+        `Row ${row[ROW_NUMBER]} of the \`${days.tab}\` tab inspects \`${room}\`, which is not a \`Room\` on the \`${rooms.tab}\` tab; use the room's name from that tab.`,
       );
     }
   }
+}
+
+/** Which tab holds each type that one tab at most may hold, as a map from type to tab. Refuses a
+ *  type on two tabs, and a slab that lacks a type it must have. `read` maps each tab to what readTab
+ *  made of it. */
+function tabsOfTypes(read) {
+  const tabOfType = new Map();
+  for (const [tab, { type, claim }] of Object.entries(read)) {
+    if (!TAB_TYPES[type].isOnOneTab) continue;
+    const earlier = tabOfType.get(type);
+    if (earlier !== undefined) {
+      throw new SlabRefusal(
+        `\`${read[earlier].claim}\` on the \`${earlier}\` tab and \`${claim}\` on the \`${tab}\` tab each make their tab ${TAB_TYPES[type].words}, and a slab has one. Keep those columns on one tab.`,
+      );
+    }
+    tabOfType.set(type, tab);
+  }
+  const missing = REQUIRED_TYPES.find((type) => !tabOfType.has(type));
+  if (missing !== undefined) {
+    const fixed = Object.keys(FIXED_TYPE_OF_TAB).map((tab) => `\`${tab}\``).join(" and ");
+    throw new SlabRefusal(`No tab of the slab is ${TAB_TYPES[missing].words}. One tab, any but ${fixed}, needs ${columnsNeededBy(missing)}.`);
+  }
+  return tabOfType;
 }
 
 /** The marks a sheet's name ends with, in whatever order the fort wrote them. */
@@ -446,12 +488,13 @@ export function sheetOfTab(sheets, tab) {
  *  tab has none. `sheet` is `{ name, rows }` as xlsx.js reads one. Throws a SlabRefusal as readSlab
  *  would refuse the tab. */
 export function layoutOfTab(tab, sheet) {
-  const contract = SLAB_TABS.find((candidate) => candidate.tab === tab);
-  const { columnOf, headerRowNumber, rulesRowNumber } = readTab(contract, sheet, [], []);
+  const { columnOf, headerRowNumber, rulesRowNumber } = readTab(tab, sheet, [], []);
   return { columnOf, headerRowNumber, rulesRowNumber };
 }
 
-/** Read a Fort Knight slab from the bytes of an .xlsx file. Resolves `{ ok: true, tabs, headers, starred, starredTabs }`, where
+/** Read a Fort Knight slab from the bytes of an .xlsx file. Resolves `{ ok: true, tabs, headers, starred, starredTabs, shared, sharedTabs, types, roles }`, where
+ *  `types` gives each tab its type and `roles` gives a tab kept by season the headers of its season
+ *  column and its start column (tab-types.js), and
  *  `headers` lists each tab's headers in the slab's order (a row's own keys cannot be trusted for that:
  *  a header that is a whole number sorts itself to the front of an object), and
  *  `tabs` has one array of rows for each of the ten tabs, in the contract's order, each row keyed by the
@@ -469,36 +512,51 @@ export async function readSlab(bytes, fortName = DEFAULT_FORT_NAME) {
     const tabs = {};
     const headers = {};
     const read = {};
-    const contracts = {};
     const starred = {};
     const starredTabs = [];
     const shared = {};
     const sharedTabs = [];
-    for (const contract of SLAB_TABS) {
-      contracts[contract.tab] = contract;
+    const types = {};
+    const roles = {};
+    for (const { tab } of SLAB_TABS) {
       const starredHeaders = [];
-      const sheet = sheetsRead(workbook).find((candidate) => tabOfSheet(candidate) === contract.tab);
+      const sheet = sheetsRead(workbook).find((candidate) => tabOfSheet(candidate) === tab);
       const { marks } = marksOfSheet(sheet);
-      if (marks.includes(OFF_SCREEN_MARK)) starredTabs.push(contract.tab);
-      if (marks.includes(SHARED_MARK)) sharedTabs.push(contract.tab);
       const sharedHeaders = [];
-      read[contract.tab] = readTab(contract, sheet, starredHeaders, sharedHeaders);
-      if (sharedHeaders.length > 0) shared[contract.tab] = sharedHeaders;
-      tabs[contract.tab] = read[contract.tab].rows;
-      headers[contract.tab] = [...read[contract.tab].columnOf.keys()];
-      if (starredHeaders.length > 0) starred[contract.tab] = starredHeaders;
+      read[tab] = readTab(tab, sheet, starredHeaders, sharedHeaders);
+      // Every keep carries a marked tab whole, and the people tab holds what each person keeps to
+      // themselves: a keep carries its own person's row and no other.
+      if (marks.includes(SHARED_MARK) && read[tab].type === "people") {
+        throw new SlabRefusal(`The \`${sheet.name}\` tab is marked with \`${SHARED_MARK}\`, which gives a whole tab to every keep, and it lists the fort's people. Remove the \`${SHARED_MARK}\` from the tab's name; a column of it may still be marked.`);
+      }
+      if (marks.includes(OFF_SCREEN_MARK)) starredTabs.push(tab);
+      if (marks.includes(SHARED_MARK)) sharedTabs.push(tab);
+      if (sharedHeaders.length > 0) shared[tab] = sharedHeaders;
+      tabs[tab] = read[tab].rows;
+      headers[tab] = [...read[tab].columnOf.keys()];
+      if (starredHeaders.length > 0) starred[tab] = starredHeaders;
+      types[tab] = read[tab].type;
+      if (Object.keys(read[tab].roles).length > 0) roles[tab] = read[tab].roles;
     }
 
-    for (const tab of ["Operations", "Events", "Tasks"]) checkDayKeys(contracts[tab], read[tab]);
-    checkOperations(read.Operations);
-    const people = checkPeople(read["Friends&Family"]);
-    checkResponsibilities(read["Friends&Family"], fortName);
-    for (const tab of ["Events", "Tasks"]) checkCategoryCells(contracts[tab], read[tab], people);
-    checkRooms(tabs);
-    if (tabs.Work.length > MOST_BLOCKS_IN_A_DAY) {
-      throw new SlabRefusal(`The \`Work\` tab has ${tabs.Work.length} blocks; a day has from 1 to ${MOST_BLOCKS_IN_A_DAY}.`);
+    const tabOfType = tabsOfTypes(read);
+    const [peopleTab, daysTab, seasonStartsTab] = REQUIRED_TYPES.map((type) => tabOfType.get(type));
+    // `Events` and `Tasks` too: this is what turns a day key typed as text into the number the pages compare with.
+    for (const tab of [daysTab, ...Object.keys(FIXED_TYPE_OF_TAB)]) checkDayKeys(tab, read[tab]);
+    checkDays(daysTab, read[daysTab]);
+    const people = checkPeople(peopleTab, read[peopleTab]);
+    checkResponsibilities(peopleTab, read[peopleTab], fortName);
+    for (const tab of Object.keys(FIXED_TYPE_OF_TAB)) checkCategoryCells(tab, read[tab], people, peopleTab);
+    const roomsTab = tabOfType.get("rooms");
+    checkRooms(roomsTab === undefined ? null : { tab: roomsTab, rows: tabs[roomsTab] }, { tab: daysTab, rows: tabs[daysTab] });
+    if (tabs[seasonStartsTab].length === 0) {
+      throw new SlabRefusal(`The \`${seasonStartsTab}\` tab is the season-start tab and has no rows; it needs one season at least, and where it starts.`);
     }
-    return { ok: true, tabs, headers, starred, starredTabs, shared, sharedTabs };
+    const blocksTab = tabOfType.get("blocks");
+    if (blocksTab !== undefined && tabs[blocksTab].length > MOST_BLOCKS_IN_A_DAY) {
+      throw new SlabRefusal(`The \`${blocksTab}\` tab has ${tabs[blocksTab].length} blocks; a day has from 1 to ${MOST_BLOCKS_IN_A_DAY}.`);
+    }
+    return { ok: true, tabs, headers, starred, starredTabs, shared, sharedTabs, types, roles };
   } catch (error) {
     if (error instanceof SlabRefusal) return { ok: false, reason: error.message };
     throw error;

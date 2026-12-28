@@ -6,7 +6,7 @@
 const PICTURE_WAIT_MILLISECONDS = 6000;
 const STILL_CHECK_MILLISECONDS = 2000;
 const RELAY_NOTE = 'Your network only lets the controller through, so there is no live picture here. Watch the host’s screen instead.';
-const PRIVATE_NOTE = 'Picture paused. The host may be using Players or another tab. The picture returns automatically.';
+const PRIVATE_NOTE = 'Picture paused. The host may be using Profile or another tab. The picture returns automatically.';
 const WAITING_NOTE = 'No live picture from the host yet. It appears here once their game is running and their browser can send it. Until then, watch the host’s screen.';
 const BLOCKED_NOTE = 'Your browser is holding the picture back. Press any control to start it.';
 const STILL_NOTE = 'The picture has stopped. The game pauses while the host’s tab is hidden, so ask the host to bring it to the front.';

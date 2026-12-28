@@ -1,6 +1,6 @@
 ---
 /**
- * MIDI Evil in the browser: the workstation's bundle, kept in public/midi-evil/vN/, in the site's
+ * MIDI Evil in the browser: the lair's bundle, kept in public/midi-evil/vN/, in the site's
  * application layout. The editor's markup is the bundle's own shell.html, cut from the
  * application's page when the bundle was synced, and shell.json says what the site needs outside
  * it: the heading's id, tabindex and text, which this layout renders, and the ids the loader reads.
@@ -32,7 +32,7 @@ const bundleBase = `/midi-evil/${described.version}/`;
 
 <AppLayout
   title="MIDI Evil in the browser — Be Insiculous"
-  description="MIDI Evil, the music workstation, running in the browser: compose with the keyboard and a screen reader, play the song, and save the project."
+  description="MIDI Evil, the music lair, running in the browser: compose with the keyboard and a screen reader, play the song, and save the project."
   headingId={described.heading.id}
   headingTabindex={described.heading.tabindex}
   underTheNotch
@@ -44,8 +44,8 @@ const bundleBase = `/midi-evil/${described.version}/`;
     <div class="midi-evil-shell">
       <Fragment set:html={shell} />
     </div>
-    <section class="midi-evil-desktop" aria-labelledby="desktop-workstation-heading" hidden>
-      <h2 id="desktop-workstation-heading">The desktop workstation</h2>
+    <section class="midi-evil-desktop" aria-labelledby="desktop-lair-heading" hidden>
+      <h2 id="desktop-lair-heading">The desktop lair</h2>
       <p>
         MIDI Evil is a desktop application first, and it needs nothing from a browser: <a href="https://github.com/beinsiculous/midi-evil">get it on GitHub →</a>
       </p>

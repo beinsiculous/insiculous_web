@@ -262,20 +262,54 @@ main > * { min-width: 0; }
 .row-editor-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0.75rem 1rem; padding: 0.25rem 0.25rem 1rem; }
 .row-editor-field { display: grid; gap: 0.25rem; align-content: start; min-width: 0; }
 .row-editor-label { font-size: 0.9rem; font-weight: 700; overflow-wrap: anywhere; }
-.row-editor-field input:not([type=checkbox]), .row-editor-field textarea { width: 100%; min-width: 0; padding: 0.35rem 0.5rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: var(--panel-soft); color: var(--ink); }
+.row-editor-field input:not([type=checkbox]), .row-editor-field textarea, .row-editor-field select { width: 100%; min-width: 0; padding: 0.35rem 0.5rem; border: 1px solid var(--line); border-radius: 6px; font: inherit; background: var(--panel-soft); color: var(--ink); }
 .row-editor-field input[type=checkbox] { justify-self: start; width: 1.25rem; height: 1.25rem; }
 .row-editor-formula { overflow-wrap: anywhere; }
+.row-editor-waiting { font-size: 0.9rem; overflow-wrap: anywhere; }
 .row-editor-remove, .row-editor-fixed { grid-column: 1 / -1; margin: 0; }
 .row-editor-fields > button { grid-column: 1 / -1; justify-self: start; }
 .row-editor-refusal { margin: 0 0 0.5rem; font-weight: 700; overflow-wrap: anywhere; }
 .row-editor-field .row-editor-refusal { margin: 0; }
-.row-editor-field input[aria-invalid=true], .row-editor-field textarea[aria-invalid=true] { border-width: 2px; border-color: var(--ink); }
+.row-editor-field input[aria-invalid=true], .row-editor-field textarea[aria-invalid=true], .row-editor-field select[aria-invalid=true] { border-width: 2px; border-color: var(--accent); }
+/* A cell that was refused: a bar down its side as well as the border, so it is found at a glance. */
+.row-editor-field:has([aria-invalid=true]) { padding-left: 0.5rem; border-left: 4px solid var(--accent); }
+.row-editor-needed { color: var(--accent); }
+/* A change saved on the site and not yet in the profile's slab (src/lib/keeps/saved-marks.js): a bar
+   and a tint, and always words as well, since colour alone says nothing to many. */
+.saved-change { background: color-mix(in srgb, var(--accent) 14%, transparent); box-shadow: inset 4px 0 0 var(--accent); }
+li.saved-change, p.saved-change, div.saved-change { padding: 0.35rem 0.5rem 0.35rem 0.75rem; border-radius: 4px; }
+li.saved-change { list-style-position: inside; }
+/* Clear of the bar: the first cell of a row laid out across, and every cell of one that is stacked. */
+tr.saved-change > td:first-child, .stone-table-stacked tr.saved-change > td { padding-left: 0.75rem; }
+@media (width < 48rem) { .stone-table tr.saved-change > td { padding-left: 0.75rem; } }
+.stone-cell-marked { min-width: 0; overflow-wrap: anywhere; }
+/* The row that says what a marked row is, above it: one cell across the table with no label of its
+   own, joined to the row under it. */
+.stone-table tr.saved-change-says, .stone-table tr.saved-change-says > td { padding-bottom: 0; border-bottom: 0; }
+.stone-table tr.saved-change-says > td { grid-template-columns: 1fr; }
+.stone-table tr.saved-change-says > td::before { content: none; }
+.stone-table tr.saved-change-says + tr.saved-change { padding-top: 0.2rem; }
+.saved-change-tag { font-size: 0.85rem; font-weight: 700; }
+p.saved-change-tag { margin: 0 0 0.5rem; }
+.saved-change-was { display: block; font-size: 0.9rem; }
+.saved-change-note { margin: 0 0 1rem; }
+.saved-change-note > p { margin: 0; }
+.saved-change-note > p[role="status"]:not(:empty) { margin-top: 0.5rem; }
+/* The buttons that accept and delete the saved changes, at the right, level with the heading where there is one beside it. */
+.saved-changes-top { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: flex-start; gap: 0.5rem 1rem; margin: 0 0 0.75rem; }
+.saved-changes-top > div:not(.saved-changes-buttons) { flex: 1 1 12rem; min-width: 0; }
+.saved-changes-top > div > :last-child { margin-bottom: 0; }
+.saved-changes-buttons { justify-content: flex-end; }
+.saved-removals { margin-top: 1rem; }
+.options-needed { margin: 0 0 1rem; }
 .changes-dialog { width: min(40rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; }
 .changes-dialog p { margin: 0; overflow-wrap: anywhere; }
 .changes-dialog-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.6rem; }
 .changes-dialog-list li { padding-top: 0.6rem; border-top: 1px solid var(--line); overflow-wrap: anywhere; display: grid; gap: 0.25rem; }
 .changes-dialog-choice { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: start; }
 .changes-dialog .changes-dialog-choice input { width: 1.25rem; height: 1.25rem; padding: 0; margin: 0.15rem 0 0; }
+.changes-dialog-shared { min-width: 0; margin: 0; padding: 0; border: 0; display: grid; gap: 0.35rem; }
+.changes-dialog-shared legend { padding: 0; overflow-wrap: anywhere; }
 .changes-dialog-status:empty { display: none; }
 
 /* ---------- mobile (phones) ---------- */

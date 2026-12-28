@@ -34,7 +34,9 @@ export const REMOTE_ACTION = Object.freeze({
   AIM_RIGHT: 1 << 12,
   AIM_DOWN: 1 << 13,
   AIM_UP: 1 << 14,
-  KNOWN_MASK: (1 << 15) - 1,
+  // Held while a right aim stick is engaged past its dead zone, distinct from ACTION_1.
+  AIM_HOLD: 1 << 15,
+  KNOWN_MASK: (1 << 16) - 1,
 });
 
 export const DEFAULT_REMOTE_INPUT_TIMEOUT_MS = 500;
@@ -58,6 +60,8 @@ const MAX_TITLE_LENGTH = 48;
 const MAX_LAYOUT_LENGTH = 32;
 const MAX_ACTION_LABEL_LENGTH = 24;
 const MAX_CONTROLLER_ACTIONS = 8;
+const MAX_AIM_RELEASE_HISTORY = 4;
+export const MAX_WIRE_AIM_RELEASES = 16;
 const MAX_CUE_PATTERN_LENGTH = 32;
 const MAX_CUE_LABEL_LENGTH = 64;
 const MAX_PEER_ID_LENGTH = 32;
@@ -179,28 +183,133 @@ export function sanitizeControllerDescriptor(rawController) {
   return {
     layout,
     ...(title ? { title } : {}),
+    ...(rawController.analogAim === true ? { analogAim: true } : {}),
     actions,
   };
 }
 
-export function createInputEnvelope({ seat, actionMask, moveX = 0, moveY = 0, sequence = 0 }) {
-  return {
+function sanitizeAimReleases(rawReleases) {
+  if (!Array.isArray(rawReleases) || rawReleases.length > MAX_WIRE_AIM_RELEASES) return [];
+  const entries = [];
+  for (const rawEntry of rawReleases) {
+    if (!isPlainObject(rawEntry)) continue;
+    if (!Number.isSafeInteger(rawEntry.seq) || rawEntry.seq <= 0) continue;
+    const entry = {
+      seq: rawEntry.seq,
+      aimX: sanitizeAxis(rawEntry.aimX),
+      aimY: sanitizeAxis(rawEntry.aimY),
+      mask: sanitizeActionMask(rawEntry.mask ?? 0) & ~REMOTE_ACTION.AIM_HOLD,
+    };
+    if (rawEntry.centered === true) {
+      entry.centered = true;
+    }
+    if (Number.isSafeInteger(rawEntry.ageMs) && rawEntry.ageMs >= 0) {
+      entry.ageMs = rawEntry.ageMs;
+    }
+    if (Number.isSafeInteger(rawEntry.holdSeq) && rawEntry.holdSeq > 0) {
+      entry.holdSeq = rawEntry.holdSeq;
+    }
+    if (Number.isSafeInteger(rawEntry.groupSeq) && rawEntry.groupSeq > 0) {
+      entry.groupSeq = rawEntry.groupSeq;
+    }
+    if (Number.isSafeInteger(rawEntry.atSeq) && rawEntry.atSeq > 0) {
+      entry.atSeq = rawEntry.atSeq;
+    }
+    entries.push(entry);
+  }
+  entries.sort((first, second) => first.seq - second.seq);
+  const unique = [];
+  for (const entry of entries) {
+    const previous = unique.at(-1);
+    if (previous && previous.seq === entry.seq) {
+      unique[unique.length - 1] = entry;
+    } else {
+      unique.push(entry);
+    }
+  }
+  return unique.length > MAX_AIM_RELEASE_HISTORY
+    ? unique.slice(unique.length - MAX_AIM_RELEASE_HISTORY)
+    : unique;
+}
+
+export function createInputEnvelope({
+  seat,
+  actionMask,
+  moveX = 0,
+  moveY = 0,
+  aimX = 0,
+  aimY = 0,
+  aimHoldSeq = 0,
+  holdGroupSeq = 0,
+  aimReleaseSeq = 0,
+  releaseAimX = 0,
+  releaseAimY = 0,
+  releaseCentered = false,
+  aimReleases,
+  sentAtMs,
+  releaseAgeMs,
+  sequence = 0,
+}) {
+  const sanitizedMask = sanitizeActionMask(actionMask);
+  const envelope = {
     v: ROOM_PROTOCOL_VERSION,
     t: 'input',
     seat: isValidSeat(seat) ? seat : 0,
-    mask: sanitizeActionMask(actionMask),
+    mask: sanitizedMask,
     moveX: sanitizeAxis(moveX),
     moveY: sanitizeAxis(moveY),
+    aimX: sanitizeAxis(aimX),
+    aimY: sanitizeAxis(aimY),
     seq: Number.isInteger(sequence) && sequence >= 0 ? sequence : 0,
   };
+  if (
+    (sanitizedMask & REMOTE_ACTION.AIM_HOLD) !== 0
+    && Number.isSafeInteger(aimHoldSeq)
+    && aimHoldSeq > 0
+  ) {
+    envelope.aimHoldSeq = aimHoldSeq;
+  }
+  if (
+    (sanitizedMask & (REMOTE_ACTION.ACTION_1 | REMOTE_ACTION.AIM_HOLD)) !== 0
+    && Number.isSafeInteger(holdGroupSeq)
+    && holdGroupSeq > 0
+  ) {
+    envelope.holdGroupSeq = holdGroupSeq;
+  }
+  if (Number.isSafeInteger(sentAtMs) && sentAtMs >= 0) {
+    envelope.sentAtMs = sentAtMs;
+  }
+  if (Number.isInteger(aimReleaseSeq) && aimReleaseSeq > 0) {
+    envelope.aimReleaseSeq = aimReleaseSeq;
+    envelope.releaseAimX = sanitizeAxis(releaseAimX);
+    envelope.releaseAimY = sanitizeAxis(releaseAimY);
+    if (releaseCentered === true) {
+      envelope.releaseCentered = true;
+    }
+    if (Number.isSafeInteger(releaseAgeMs) && releaseAgeMs >= 0) {
+      envelope.releaseAgeMs = releaseAgeMs;
+    }
+  }
+  const sanitizedReleases = sanitizeAimReleases(aimReleases);
+  if (sanitizedReleases.length > 0) {
+    envelope.aimReleases = sanitizedReleases;
+  }
+  return envelope;
 }
 
-export function createHeartbeatEnvelope(timestamp = Date.now()) {
-  return {
+export function createHeartbeatEnvelope(timestamp = Date.now(), options = {}) {
+  const envelope = {
     v: ROOM_PROTOCOL_VERSION,
     t: 'heartbeat',
     timestamp: Number.isFinite(timestamp) && timestamp >= 0 ? Math.floor(timestamp) : 0,
   };
+  if (Number.isSafeInteger(options?.probeId) && options.probeId > 0) {
+    envelope.probeId = options.probeId;
+  }
+  if (Number.isSafeInteger(options?.replyTo) && options.replyTo > 0) {
+    envelope.replyTo = options.replyTo;
+  }
+  return envelope;
 }
 
 export function createHostInitEnvelope({ maxSeats = MIN_ROOM_SEATS, hostPlaysLocally = true, game = '', controller = null }) {
@@ -338,18 +447,53 @@ function validateChannelEnvelopeObject(raw) {
       if (typeof raw.mask !== 'number' || !Number.isInteger(raw.mask) || raw.mask < 0) {
         return { ok: false, error: 'Input mask must be a non-negative integer.' };
       }
-      return {
-        ok: true,
-        message: {
-          v: ROOM_PROTOCOL_VERSION,
-          t: 'input',
-          seat: raw.seat,
-          mask: sanitizeActionMask(raw.mask),
-          moveX: sanitizeAxis(raw.moveX),
-          moveY: sanitizeAxis(raw.moveY),
-          seq: raw.seq,
-        },
+      const message = {
+        v: ROOM_PROTOCOL_VERSION,
+        t: 'input',
+        seat: raw.seat,
+        mask: sanitizeActionMask(raw.mask),
+        moveX: sanitizeAxis(raw.moveX),
+        moveY: sanitizeAxis(raw.moveY),
+        aimX: sanitizeAxis(raw.aimX),
+        aimY: sanitizeAxis(raw.aimY),
+        seq: raw.seq,
       };
+      if (
+        (message.mask & REMOTE_ACTION.AIM_HOLD) !== 0
+        && Number.isSafeInteger(raw.aimHoldSeq)
+        && raw.aimHoldSeq > 0
+      ) {
+        message.aimHoldSeq = raw.aimHoldSeq;
+      }
+      if (
+        (message.mask & (REMOTE_ACTION.ACTION_1 | REMOTE_ACTION.AIM_HOLD)) !== 0
+        && Number.isSafeInteger(raw.holdGroupSeq)
+        && raw.holdGroupSeq > 0
+      ) {
+        message.holdGroupSeq = raw.holdGroupSeq;
+      }
+      if (Number.isSafeInteger(raw.sentAtMs) && raw.sentAtMs >= 0) {
+        message.sentAtMs = raw.sentAtMs;
+      }
+      if (Number.isInteger(raw.aimReleaseSeq) && raw.aimReleaseSeq > 0) {
+        message.aimReleaseSeq = raw.aimReleaseSeq;
+        message.releaseAimX = sanitizeAxis(raw.releaseAimX);
+        message.releaseAimY = sanitizeAxis(raw.releaseAimY);
+        if (raw.releaseCentered === true) {
+          message.releaseCentered = true;
+        }
+        if (Number.isSafeInteger(raw.releaseAgeMs) && raw.releaseAgeMs >= 0) {
+          message.releaseAgeMs = raw.releaseAgeMs;
+        }
+      }
+      if (Array.isArray(raw.aimReleases) && raw.aimReleases.length > MAX_WIRE_AIM_RELEASES) {
+        return { ok: false, error: `Input aimReleases exceeds ${MAX_WIRE_AIM_RELEASES} entry limit.` };
+      }
+      const sanitizedReleases = sanitizeAimReleases(raw.aimReleases);
+      if (sanitizedReleases.length > 0) {
+        message.aimReleases = sanitizedReleases;
+      }
+      return { ok: true, message };
     }
 
     case 'cue':
@@ -359,13 +503,20 @@ function validateChannelEnvelopeObject(raw) {
       const timestamp = typeof raw.timestamp === 'number' && Number.isFinite(raw.timestamp) && raw.timestamp >= 0
         ? Math.floor(raw.timestamp)
         : 0;
+      const message = {
+        v: ROOM_PROTOCOL_VERSION,
+        t: 'heartbeat',
+        timestamp,
+      };
+      if (Number.isSafeInteger(raw.probeId) && raw.probeId > 0) {
+        message.probeId = raw.probeId;
+      }
+      if (Number.isSafeInteger(raw.replyTo) && raw.replyTo > 0) {
+        message.replyTo = raw.replyTo;
+      }
       return {
         ok: true,
-        message: {
-          v: ROOM_PROTOCOL_VERSION,
-          t: 'heartbeat',
-          timestamp,
-        },
+        message,
       };
     }
 

@@ -65,6 +65,7 @@ const shotNames = {
   "/midi-evil/": "studio-midi-evil",
   "/playground/": "studio-playground",
   "/profile/": "profile",
+  "/profile/player/": "profile-player",
   "/fortknight/": "fortknight-overview",
   "/fortknight/days/3/": "fortknight-day",
   "/fortknight/achievements/": "fortknight-achievements",

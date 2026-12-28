@@ -1,0 +1,95 @@
+---
+// The player page: who the active profile is in every game, changed without loading one. A game asks
+// for whatever is missing here the first time the profile plays it, and both save the same record
+// (src/lib/save-player.js).
+import { getCollection } from 'astro:content';
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { PLAYER_COLORS } from "../../lib/shared/player-code.js";
+import { readGameWardrobes } from "../../lib/wardrobe-files.js";
+import "../../styles/app-widgets.css";
+import "../../styles/player-page.css";
+
+const wardrobes = readGameWardrobes(await getCollection('games'));
+---
+<BaseLayout
+  title="Your player — Be Insiculous"
+  description="Choose your code, your color and what you wear in each Be Insiculous game."
+>
+  <section class="panel">
+    <h1>Your player</h1>
+    <p>This is who you are in the games: your code, your color, and a look for each one. It is saved
+      on your <a href="/profile/">profile</a>, on this device only.</p>
+    <form id="playerForm" class="player-form">
+      <div class="player-fields">
+        <label class="player-field">Name <input type="text" id="playerName" autocomplete="off" required /></label>
+        <label class="player-field player-code">Code <input type="text" id="playerCode" autocomplete="off" autocapitalize="characters" aria-describedby="playerCodeHint" required /></label>
+      </div>
+      <p class="muted" id="playerCodeHint">A code is 1 to 3 letters or numbers. It names you in every game, and anyone playing with you sees it.</p>
+      <fieldset class="player-choices player-colors">
+        <legend>Color</legend>
+        {PLAYER_COLORS.map((color) => (
+          <label>
+            <input type="radio" name="color" value={color.id} />
+            <span class="player-swatch" style={`background: ${color.hex}`} aria-hidden="true"></span>
+            {color.name}
+          </label>
+        ))}
+      </fieldset>
+      <div class="button-row">
+        <button type="submit">Save player</button>
+        <span class="muted" id="playerStatus" role="status"></span>
+      </div>
+    </form>
+  </section>
+
+  {wardrobes.map(({ slug, title, places, looks }) => (
+    <section class="panel">
+      <h2>{title}</h2>
+      <form class="player-form player-game" data-slug={slug}>
+        <div class="player-preview" data-preview role="img" aria-label={looks[0].label}><img src={looks[0].picture} alt="" width="192" height="192" /></div>
+        <div class="player-form">
+          <fieldset class="player-choices">
+            <legend>Look</legend>
+            {looks.map((look) => (
+              <label>
+                <input type="radio" name={`${slug}-look`} value={look.id} />
+                <img src={look.picture} alt="" width="64" height="64" loading="lazy" />
+                {look.label}
+              </label>
+            ))}
+          </fieldset>
+          {looks.map((look, index) => places.map((place) => (
+            <fieldset class="player-choices" data-gear-of={look.id} hidden={index > 0}>
+              <legend>{place.label}</legend>
+              {[{ id: "", label: "None", picture: look.picture }, ...look.gear.filter((item) => item.place === place.id)].map((item) => (
+                <label>
+                  <input type="radio" name={`${slug}-${place.id}-${look.id}`} value={item.id} data-place={place.id} />
+                  <img src={item.picture} alt="" width="64" height="64" loading="lazy" />
+                  {item.label}
+                </label>
+              ))}
+            </fieldset>
+          )))}
+          <div class="button-row">
+            <button type="submit">Save {title} look</button>
+            <span class="muted" data-status role="status"></span>
+          </div>
+        </div>
+      </form>
+    </section>
+  ))}
+
+  <section class="panel">
+    <h2>In the games</h2>
+    {wardrobes.length === 0
+      ? <p>No game has looks to choose here yet. Until one does, choose your outfit inside each game.</p>
+      : <p>A game that is not listed here keeps its own players. Choose an outfit for it inside the game.</p>}
+    <p class="muted">A game that is already open shows a change after you reload it.</p>
+  </section>
+  <script type="application/json" id="wardrobes" is:inline set:html={JSON.stringify(wardrobes).replaceAll("<", "\\u003c")} />
+</BaseLayout>
+
+<script>
+  import { startPlayerPage } from "../../lib/player-page.js";
+  startPlayerPage(JSON.parse(document.getElementById("wardrobes")?.textContent ?? "[]"));
+</script>
