@@ -1,5 +1,5 @@
-// The Fort Knight slab's contract: its ten tabs, and the headers each must have. The one place it lives
-// in code.
+// The Fort Knight slab's contract: its ten tabs and its eight stones. The one place they live in code.
+// What a tab holds is its type, which its columns decide: tab-types.js is the one place for that.
 //
 // Its twin is the `slab-contract` block of docs/fort-knight.md in the working set, which is what M rules
 // on; the working set's scripts/check-slab-contract.sh holds the two together. Change one, change the
@@ -8,23 +8,18 @@
 // The ten categories are closed: a fort does not add, drop or rename one, and each has exactly one tab,
 // named without spaces. `category` is the name as a person writes it in a `Category` cell.
 //
-// A tab's columns are the fort's own, but for the ones the site cannot work without. `required` lists
-// those: each must be on the tab under exactly that header, in any column. `readWhenPresent` lists the
-// columns the site also reads when a tab has them, and does without when it has not: a fort with no
-// season starts has days with no dates. Every other column is only displayed, so a fort adds, renames,
-// moves and removes them as it likes.
 
 export const SLAB_TABS = Object.freeze([
-  { tab: "Cleaning", category: "Cleaning", required: ["Room"], readWhenPresent: [] },
-  { tab: "Friends&Family", category: "Friends & Family", required: ["Code", "Keep", "Responsibility"], readWhenPresent: [] },
-  { tab: "Health", category: "Health", required: [], readWhenPresent: [] },
-  { tab: "Meals", category: "Meals", required: ["Season"], readWhenPresent: [] },
-  { tab: "Operations", category: "Operations", required: ["Day Key", "Weekday"], readWhenPresent: ["MEAL/TASK", "Day Type", "7:30 AM Inspection"] },
-  { tab: "Spirituality&Development", category: "Spirituality & Development", required: [], readWhenPresent: ["Season", "Season Start On The Sunday...", "Emoji"] },
-  { tab: "Work", category: "Work", required: ["Block", "Timeframe"], readWhenPresent: ["Emoji"] },
-  { tab: "Events", category: "Events", required: ["Day Key", "Category"], readWhenPresent: [] },
-  { tab: "Shopping", category: "Shopping", required: [], readWhenPresent: [] },
-  { tab: "Tasks", category: "Tasks", required: ["Day Key", "Category", "Subject", "Task"], readWhenPresent: [] },
+  { tab: "Cleaning", category: "Cleaning" },
+  { tab: "Friends&Family", category: "Friends & Family" },
+  { tab: "Health", category: "Health" },
+  { tab: "Meals", category: "Meals" },
+  { tab: "Operations", category: "Operations" },
+  { tab: "Spirituality&Development", category: "Spirituality & Development" },
+  { tab: "Work", category: "Work" },
+  { tab: "Events", category: "Events" },
+  { tab: "Shopping", category: "Shopping" },
+  { tab: "Tasks", category: "Tasks" },
 ]);
 
 /** The eight stones a slab is chiselled into, and the tabs each one is cut from. Ten categories make
@@ -78,9 +73,6 @@ export const EMOJI_HEADER = "Emoji";
 /** The keep types a `Responsibility` cell may name the holders of: a knight is responsible for royals
  *  and guests, never for another knight or the Champion. */
 export const KEEP_TYPES_LOOKED_AFTER = Object.freeze(["Royal", "Guest"]);
-
-/** The weekday a fortnight starts on when the slab's `Operations` tab is empty. */
-export const DEFAULT_START_WEEKDAY = "Sunday";
 
 /** The keep a `Friends&Family` row can name in its `Keep` cell, as the site writes each one. */
 export const KEEP_TYPES = Object.freeze(["Champion", "Knight", "Royal", "Guest"]);

@@ -65,11 +65,10 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
   import { describeChange } from "../lib/keeps/changes.js";
   import { describeKeep, element } from "../lib/keeps/keep-view.js";
   import { hasRowsToChange, knightsChanges, knightsTab, saveKnightsEdits } from "../lib/keeps/knights-keep.js";
-  import { HEADER_THAT_SAYS_WHOSE } from "../lib/keeps/knights-rows.js";
+  import { headerThatSaysWhose } from "../lib/keeps/knights-rows.js";
   import { storedKeepText } from "../lib/keeps/keep-store.js";
-  import { readActiveKeep } from "../lib/keeps/profile-keeps.js";
   import { drawTabEditor } from "../lib/keeps/row-editor.js";
-  import { makeSavedSlabTheProfiles, readSlabsOf, saveEdits, slabTextsOf } from "../lib/keeps/saved-slab.js";
+  import { makeSavedSlabTheProfiles, readActiveKeepRemade, readSlabsOf, saveEdits, slabTextsOf } from "../lib/keeps/saved-slab.js";
   import { PROFILE_LEAVING_EVENT } from "../lib/shared/user-settings.js";
   import { STONES } from "../lib/slab/contract.js";
 
@@ -146,7 +145,7 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
     const carried = keep.stones.find((entry) => entry.meta.stone === stone.key);
     editors = [];
     const sections = stone.tabs.filter((tab) => Object.hasOwn(carried.tabs, tab)).map((tab, index) => {
-      if (Object.hasOwn(HEADER_THAT_SAYS_WHOSE, tab)) return editorSection(tab, index, knightsTab(keep, tab));
+      if (headerThatSaysWhose(carried.types[tab]) !== null) return editorSection(tab, index, knightsTab(keep, tab));
       const section = tabSection(tab, index);
       section.appendChild(element("p", "stone-note", `The ${tab} tab is the fort’s. Your fort’s Champion changes it, and the ${stone.name} page shows it.`));
       return section;
@@ -342,7 +341,7 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
     editors = [];
     form.hidden = true;
     body.replaceChildren();
-    const stored = readActiveKeep();
+    const stored = await readActiveKeepRemade();
     if (stored.status === "cleared" || stored.status === "kept") {
       status.textContent = stored.reason;
       return;
@@ -381,6 +380,7 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
     fortName = slabs.fortName;
     draw(slabs.working.slab, slabs.changes);
     describeSaved(slabs.name, slabs.changes);
+    if (stored.remadeNote !== null) status.textContent = `${stored.remadeNote} ${status.textContent}`;
     form.hidden = false;
   }
 

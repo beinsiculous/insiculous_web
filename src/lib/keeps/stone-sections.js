@@ -30,9 +30,6 @@ export function drawStoneSections(keep, plan, cut, tabs, { level, idOfTab, undat
       section.appendChild(element("p", "stone-note muted", `The ${tab} tab is marked with ! in the slab, so none of it is shown here.`));
       continue;
     }
-    if (tab === "Operations" && cut.fortnight?.operationsAreDefault) {
-      section.appendChild(element("p", "stone-note muted", "The slab’s Operations tab is empty, so these are the default fourteen days: they start on Sunday and carry no marks."));
-    }
     const starredCount = (plan.starred[tab] ?? []).length;
     if (starredCount > 0) {
       section.appendChild(element("p", "stone-note muted", `${starredCount === 1 ? "One column of this tab is" : `${starredCount} columns of this tab are`} marked with ! in the slab and not shown here, except a cell that ends in one.`));

@@ -44,6 +44,23 @@ const CLAIMING_TYPES = Object.freeze(["people", "days", "season-starts", "blocks
  *  its ten tabs has those two. */
 export const REQUIRED_TYPES = Object.freeze(["people", "days", "season-starts"]);
 
+/** The types whose tab a Knight's keep carries whole: every knight plans by the fort's days and by
+ *  the blocks of its day. */
+export const TYPES_EVERY_KNIGHT_CARRIES_WHOLE = Object.freeze(["days", "blocks"]);
+
+/** The tab that is `type` among `types`, a map from each tab to its type as a slab, a stone or a keep
+ *  gives it, or null when none is. For a type a slab has on one tab. */
+export function tabOfType(types, type) {
+  return Object.keys(types).find((tab) => types[tab] === type) ?? null;
+}
+
+/** The headers the site reads on a tab of `type`, the ones it must have and the ones it may:
+ *  `roles` is the tab's own (typeOfTab), which names the season-start column as its fort headed it. */
+export function headersReadOnTab(type, roles = {}) {
+  const { required, readWhenPresent } = TAB_TYPES[type];
+  return [...required, ...readWhenPresent, ...(typeof roles.seasonStart === "string" ? [roles.seasonStart] : [])];
+}
+
 /** The type of a tab that has no header row: nothing claims it. */
 export function typeOfEmptyTab(tab) {
   return Object.hasOwn(FIXED_TYPE_OF_TAB, tab) ? FIXED_TYPE_OF_TAB[tab] : "plain";

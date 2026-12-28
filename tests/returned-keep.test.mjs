@@ -217,7 +217,7 @@ test('a row changed in the slab since the keep was handed out is rejected', asyn
   assert.equal((await tasksOfSlab()).includes('Pack the gym bag'), true);
 });
 
-test('a change to Code, Keep, Responsibility or a formula, to a row not theirs, an added Shopping row, a removed Friends&Family row and a task renamed to someone not theirs are each rejected with a reason', async () => {
+test('a change to Code, Keep, Responsibility or a formula, to a row not theirs, an added Work row, a removed Friends&Family row and a task renamed to someone not theirs are each rejected with a reason', async () => {
   const tabs = inventedTabs();
   rowsOf(tabs, 'Tasks')[6][2] = { formula: 'UPPER("pets")', text: 'PETS' };
   const keeps = await championsProfile(tabs);
@@ -244,7 +244,7 @@ test('a change to Code, Keep, Responsibility or a formula, to a row not theirs, 
     stoneOf(keep, 'Tasks').handedOut.Tasks.push({ rowNumber: 5, cells: { 'Day Key': 5, Category: 'AV', Subject: 'Garden', Task: 'Water the tomatoes' } });
   }));
   assert.deepEqual([notTheirs.status, notTheirs.reason], ['rejected', 'Row 5 of the slab’s Tasks tab is not JV’s to change.']);
-  assert.equal(only(changing((keep) => addInItsFile(keep, 'Shopping', { Points: 9, Requirements: 'Anything at all' }))).reason, 'The Shopping tab is the fort’s, and only its Champion changes it.');
+  assert.equal(only(changing((keep) => addInItsFile(keep, 'Work', { Block: 'Small hours', Timeframe: '1:00 AM - 3:00 AM' }))).reason, 'The Work tab is the fort’s, and only its Champion changes it.');
   assert.equal(only(changing((keep) => removeInItsFile(keep, 'Friends&Family', 3))).reason, 'A row is removed on the Friends&Family tab by the fort’s Champion only.');
   // A Category the knight wrote names only their people, as their own Save holds it: not another
   // knight, not another knight beside themselves, and nothing that is not a person.
@@ -259,12 +259,12 @@ test('a change to Code, Keep, Responsibility or a formula, to a row not theirs, 
   const before = storedSlabText(PROFILE);
   const outcome = await take(changing((keep) => {
     rowOf(keep, 'Friends&Family', 3).Code = 'RV';
-    addInItsFile(keep, 'Shopping', { Points: 9, Requirements: 'Anything at all' });
+    addInItsFile(keep, 'Work', { Block: 'Small hours', Timeframe: '1:00 AM - 3:00 AM' });
     rowOf(keep, 'Tasks', 4).Category = 'AV';
   }), answering());
   assert.deepEqual([outcome.status, outcome.taken, outcome.notTaken.length], ['taken', [], 3]);
   assert.match(outcome.notTaken.join('\n'), /Code is changed by the fort’s Champion only\./);
-  assert.match(outcome.notTaken.join('\n'), /The Shopping tab is the fort’s/);
+  assert.match(outcome.notTaken.join('\n'), /The Work tab is the fort’s/);
   assert.match(outcome.notTaken.join('\n'), /Category has to name JV or someone JV is responsible for/);
   assert.equal(storedSlabText(PROFILE), before);
 });
@@ -412,33 +412,6 @@ test('a row that names one person, and a changed row, are not asked about as sha
   ]);
   const sorted = sortKnightsChanges(await profilesSlab(), returned, 'JV', 'FortKnight');
   assert.deepEqual(sorted.map((entry) => [entry.status, entry.shared]), [['ready', undefined], ['ready', undefined]]);
-});
-
-// ----- the fortnight's default days -----
-
-test('a keep handed out with the default days asks for nothing once the slab has days of its own', async () => {
-  const empty = inventedTabs();
-  rowsOf(empty, 'Operations').splice(1);
-  const keeps = await championsProfile(empty);
-  assert.equal(keeps.JV.stones.find((stone) => stone.meta.stone === 'fix-knit').fortnight.operationsAreDefault, true);
-  assert.equal((await take(keeps.JV, answering())).status, 'same');
-  // The Champion fills the days in, in the spreadsheet, and the same keep comes back.
-  localStorage.setItem(slabKey(PROFILE), slabText('FortKnight.xlsx', buildSlabFile(inventedTabs())));
-  assert.equal((await take(keeps.JV, answering())).status, 'same');
-  const returned = withThreeChanges(keeps.JV);
-  const questions = answering();
-  assert.equal((await take(returned, questions)).taken.length, 3);
-  assert.deepEqual(questions.asked.sorted.map((entry) => entry.change.tab), ['Tasks', 'Tasks', 'Tasks']);
-});
-
-test('a day added beside the default days in the file is shown and rejected', async () => {
-  const empty = inventedTabs();
-  rowsOf(empty, 'Operations').splice(1);
-  const keeps = await championsProfile(empty);
-  const returned = inItsFile(keeps.JV);
-  addInItsFile(returned, 'Operations', { 'Day Key': 15, Weekday: 'Sunday' });
-  const sorted = sortKnightsChanges(await profilesSlab(), returned, 'JV', 'FortKnight');
-  assert.deepEqual(sorted.map((entry) => [describeChange(entry.change), entry.status]), [['Operations: a row added, with Day Key 15, Weekday “Sunday”.', 'rejected']]);
 });
 
 test('a day added to Operations in the file is shown and rejected', async () => {

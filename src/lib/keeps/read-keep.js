@@ -5,9 +5,14 @@
 // that draw a keep index straight into its stones and tabs, so every shape they rely on is checked here
 // and a file that fails gets one plain sentence, never a page that throws.
 //
+// What each tab holds is its type, which the stone lists (tab-types.js). The pages find the people, the
+// days and the seasons by it, so a keep whose types do not hold together is refused like any other
+// shape: a tab with no type, a type on two tabs that a slab has on one, days that are not fourteen.
+//
 // It is looser than the schema on purpose. The schema certifies what this site WRITES; this accepts what
 // a later version might write too, by ignoring any field, stone or tab it does not know.
-import { DAYS_IN_A_FORTNIGHT, KEEP_TYPES, SLAB_TABS, STONES, WEEKDAYS } from "../slab/contract.js";
+import { DAYS_IN_A_FORTNIGHT, KEEP_TYPES, STONES, WEEKDAYS } from "../slab/contract.js";
+import { FIXED_TYPE_OF_TAB, TAB_TYPES, tabOfType } from "../slab/tab-types.js";
 import { KEEP_FORMAT, KEEP_TYPES_MADE, KEEP_VERSION, OLDEST_KEEP_VERSION_READ } from "./make-keep.js";
 
 const NOT_A_KEEP = "That file is not a Fort Knight keep.";
@@ -38,17 +43,49 @@ function readStarred(starred, tabNames) {
   return known;
 }
 
-/** The headers a stone lists for the tabs given, in each tab's own order, or null when the list is not
- *  one. A stone from before tabs had columns of their fort's own lists none. */
+/** The headers a stone lists for the tabs given, in each tab's own order, or null when a tab has no
+ *  list: a tab's type is read off its headers, so every tab says them. */
 function readHeaders(headers, tabNames) {
-  if (headers === undefined) return {};
   if (!isPlainObject(headers)) return null;
   const known = {};
   for (const tab of tabNames) {
     const listed = headers[tab];
-    if (listed === undefined) continue;
     if (!Array.isArray(listed) || !listed.every((header) => typeof header === "string")) return null;
     known[tab] = listed;
+  }
+  return known;
+}
+
+/** The type a stone gives each of the tabs given, or null when one has none, one this site does not
+ *  know, or one its name rules out: `Events` and `Tasks` are their own types and no other tab is. */
+function readTypes(types, tabNames) {
+  if (!isPlainObject(types)) return null;
+  const known = {};
+  for (const tab of tabNames) {
+    const type = types[tab];
+    if (typeof type !== "string" || !Object.hasOwn(TAB_TYPES, type)) return null;
+    const isFixed = Object.hasOwn(FIXED_TYPE_OF_TAB, tab);
+    if (isFixed ? FIXED_TYPE_OF_TAB[tab] !== type : Object.values(FIXED_TYPE_OF_TAB).includes(type)) return null;
+    known[tab] = type;
+  }
+  return known;
+}
+
+/** Which header of each tab kept by season is its season column, and on the season-start tab which
+ *  says when a season starts, or null when a tab of those types does not say, or names a header it
+ *  does not list. Built from `types` and `headers` as read, so a role on any other tab is left behind. */
+function readRoles(roles, types, headers) {
+  if (!isPlainObject(roles)) return null;
+  const known = {};
+  for (const [tab, type] of Object.entries(types)) {
+    const needed = { "season-starts": ["season", "seasonStart"], "kept-by-season": ["season"] }[type];
+    if (needed === undefined) continue;
+    const written = roles[tab];
+    if (!isPlainObject(written)) return null;
+    if (!needed.every((role) => typeof written[role] === "string" && headers[tab].includes(written[role]))) return null;
+    if (new Set(needed.map((role) => written[role])).size !== needed.length) return null;
+    // In the file's own order, so a keep that reads is stored again as the text it was.
+    known[tab] = Object.fromEntries(Object.keys(written).filter((role) => needed.includes(role)).map((role) => [role, written[role]]));
   }
   return known;
 }
@@ -133,12 +170,18 @@ function readStones(stones) {
     const starred = readStarred(stone.starred, Object.keys(tabs));
     const starredTabs = readStarredTabs(stone.starredTabs, Object.keys(tabs));
     const headers = readHeaders(stone.headers, Object.keys(tabs));
+    const types = readTypes(stone.types, Object.keys(tabs));
+    const roles = headers === null || types === null ? null : readRoles(stone.roles, types, headers);
     const lists = readListsBesideTheRows(stone, tabs);
     const handedOut = readHandedOut(stone.handedOut, Object.keys(tabs));
-    if (starred === null || starredTabs === null || headers === null || lists === null || handedOut === null) return null;
+    if (starred === null || starredTabs === null || roles === null || lists === null || handedOut === null) return null;
+    // Rebuilt from the tabs kept, never spread from the file: a page that asks what a tab is gets an
+    // answer only for a tab the keep carries.
+    // Each is written over the file's own, where it stands: a keep that is read and stored again must
+    // be the same text, or a page takes it for another keep than the one its slab makes.
     const read = { ...stone, tabs, ...lists };
+    Object.assign(read, { headers, types, roles });
     if (stone.handedOut !== undefined) read.handedOut = handedOut;
-    if (stone.headers !== undefined) read.headers = headers;
     if (stone.starred !== undefined) read.starred = starred;
     if (stone.starredTabs !== undefined) read.starredTabs = starredTabs;
     known.push(read);
@@ -146,16 +189,29 @@ function readStones(stones) {
   return known;
 }
 
-/** Whether the Fix Knit stone lays out the fortnight every page draws from. */
-function laysOutTheFortnight(fixKnit) {
-  if (!fixKnit || !isPlainObject(fixKnit.fortnight) || !WEEKDAYS.includes(fixKnit.fortnight.startWeekday)) return false;
-  const operations = fixKnit.tabs.Operations;
-  return Array.isArray(operations) && operations.length > 0 && operations.every((row) => Number.isInteger(row["Day Key"]) && row["Day Key"] >= 1 && row["Day Key"] <= DAYS_IN_A_FORTNIGHT);
+/** Whether the stones, as read, hold together the way a slab's do: no type on two tabs that a slab has
+ *  on one, and the fortnight every page draws from laid out on the one stone that holds the days:
+ *  fourteen of them, numbered 1 to 14 once each, with the weekday they start on. */
+function holdTogether(stones) {
+  const typesOfTabs = stones.flatMap((stone) => Object.values(stone.types));
+  if (typesOfTabs.some((type, index) => TAB_TYPES[type].isOnOneTab && typesOfTabs.indexOf(type) !== index)) return false;
+  for (const stone of stones) {
+    const daysTab = tabOfType(stone.types, "days");
+    if (daysTab === null) {
+      if (stone.fortnight !== undefined) return false;
+      continue;
+    }
+    if (!isPlainObject(stone.fortnight) || !WEEKDAYS.includes(stone.fortnight.startWeekday)) return false;
+    const dayKeys = stone.tabs[daysTab].map((row) => (Object.hasOwn(row, "Day Key") ? row["Day Key"] : null));
+    if (dayKeys.length !== DAYS_IN_A_FORTNIGHT || !Array.from({ length: DAYS_IN_A_FORTNIGHT }, (unused, index) => index + 1).every((day) => dayKeys.includes(day))) return false;
+  }
+  return typesOfTabs.includes("days");
 }
 
 /** Decide whether parsed JSON is a keep this site can draw. Returns `{ ok: true, keep }`, the keep with
  *  only the stones and tabs this site knows, or `{ ok: false, reason }`, one sentence, with
- *  `bumped: true` when the keep is one an update to the site left behind. It never throws: the pages
+ *  `bumped: true` when the keep is one an update to the site left behind, which still says its
+ *  `type`, `person` and `fort` so that it can be made again for the same holder. It never throws: the pages
  *  call it while they start, on a file anyone may have edited. */
 export function readKeep(parsed) {
   try {
@@ -184,13 +240,18 @@ function readKeepOrThrow(parsed) {
         ? "That keep was made before this site was last updated; upload your slab to make a new one."
         : "That keep was made before this site was last updated; ask your fort’s Champion for a new one."),
       bumped: true,
+      type,
+      person,
+      fort: typeof fort === "string" ? fort : null,
     };
   }
   if (!KEEP_TYPES_MADE.includes(type)) return refuse(`That is a ${type}'s keep, which this site does not show yet.`);
   if (typeof fort !== "string" || fort.trim() === "") return refuse(NOT_A_KEEP);
+  // Every slab names its Champion, so every keep made from one is somebody's.
+  if (typeof person !== "string" || person.trim() === "") return refuse(NOT_A_KEEP);
 
   const stones = readStones(parsed.stones);
-  if (stones === null || !laysOutTheFortnight(stones.find((stone) => stone.meta.stone === "fix-knit"))) return refuse(NOT_A_KEEP);
+  if (stones === null || !holdTogether(stones)) return refuse(NOT_A_KEEP);
   return { ok: true, keep: { ...parsed, stones } };
 }
 
@@ -231,6 +292,28 @@ export function headersOfKeep(keep) {
   return headers;
 }
 
+/** The type of each tab a keep carries, by tab name (tab-types.js). */
+export function typesOfKeep(keep) {
+  const types = {};
+  for (const stone of keep.stones) Object.assign(types, stone.types);
+  return types;
+}
+
+/** Which header plays which part on the keep's tabs kept by season, by tab name: `{ season }`, and
+ *  on the season-start tab `{ season, seasonStart }`. */
+export function rolesOfKeep(keep) {
+  const roles = {};
+  for (const stone of keep.stones) Object.assign(roles, stone.roles);
+  return roles;
+}
+
+/** The rows of the keep's tab of `type`, a type a slab has on one tab, or an empty list when the
+ *  keep carries no such tab. */
+export function rowsOfType(keep, type) {
+  const tab = tabOfType(typesOfKeep(keep), type);
+  return tab === null ? [] : tabsOfKeep(keep)[tab];
+}
+
 /** The headers of some rows of a tab, for a page drawing them as a table: the ones the keep `listed`
  *  for the tab, in its order, then any other a row has, in the order first met. An older keep lists
  *  none, and a keep is a file someone may have edited, so the rows are always asked too. */
@@ -244,8 +327,3 @@ export function cellOf(row, header) {
   return Object.hasOwn(row, header) ? row[header] : null;
 }
 
-/** The headers of a tab the site reads: the ones every fort's tab has, and the ones it may have. */
-export function headersTheSiteReadsOfTab(tab) {
-  const contract = SLAB_TABS.find((candidate) => candidate.tab === tab);
-  return [...contract.required, ...contract.readWhenPresent];
-}

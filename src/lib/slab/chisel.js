@@ -16,17 +16,22 @@
 // A stone lists each tab's headers in the slab's order under `headers`, so an empty tab still says what
 // its columns are and a reader need not trust the order of a row's keys.
 //
-// The Fix Knit stone carries one thing its tab only implies: the weekday the fortnight starts on, which
-// is the weekday of day 1. A fort chooses it by what it writes there.
-import { DAYS_IN_A_FORTNIGHT, DEFAULT_START_WEEKDAY, SLAB_TABS, STONES, WEEKDAYS } from "./contract.js";
+// A stone says what each of its tabs holds under `types` (tab-types.js), since a fort keeps its people
+// or its days on whichever tab suits it, and under `roles` which header of a tab kept by season is the
+// season column and which says when a season starts.
+//
+// The stone that holds the days carries one thing their tab only implies: the weekday the fortnight
+// starts on, which is the weekday of day 1. A fort chooses it by what it writes there.
+import { SLAB_TABS, STONES } from "./contract.js";
 import { ROW_FORMULAS, ROW_IS_FIXED, ROW_NUMBER } from "./row-facts.js";
 
 export const STONE_FORMAT = "stone";
-/** 8 since a stone says which row of the slab each of its rows is, which of its cells hold a formula
+/** 9 since a stone says what type each of its tabs is, and the days are on whichever tab holds them.
+ *  8 since a stone says which row of the slab each of its rows is, which of its cells hold a formula
  *  and which rows cannot be removed, and a fort's people have a `Responsibility`. 7 since a fort's people are told apart by their `Code`, as 6 was for the header `Name`. 5 since a tab's columns became the fort's own, but for the required ones: a reader that knows only
  *  the version before draws the columns it expects and would leave a fort's own out. 4 was for the mark
  *  becoming an exclamation point, 3 for starred tabs and 2 for starred columns. */
-export const STONE_VERSION = 8;
+export const STONE_VERSION = 9;
 
 /** A tab's row as a stone holds it: its headers, in order, and nothing else. The reader's row number
  *  rides under a symbol, which this leaves behind. */
@@ -34,20 +39,10 @@ function stoneRow(row) {
   return Object.fromEntries(Object.entries(row));
 }
 
-/** The fourteen days an empty `Operations` tab stands for: numbered from the default start weekday,
- *  with no focus or prep marks and no inspections, under the tab's `headers`. */
-function defaultOperations(headers) {
-  const startIndex = WEEKDAYS.indexOf(DEFAULT_START_WEEKDAY);
-  return Array.from({ length: DAYS_IN_A_FORTNIGHT }, (unused, index) => ({
-    ...Object.fromEntries(headers.map((header) => [header, null])),
-    "Day Key": index + 1,
-    Weekday: WEEKDAYS[(startIndex + index) % WEEKDAYS.length],
-  }));
-}
-
 /** Cut what readSlab returned into the eight stones, in the order of STONES: its `tabs`, the `headers`
- *  of each in the slab's order, the headers the fort `starred`, by tab, and the `starredTabs`. */
-export function chisel({ tabs, headers, starred = {}, starredTabs = [], shared = {}, sharedTabs = [] }) {
+ *  of each in the slab's order, the `types` of the tabs and their `roles`, the headers the fort
+ *  `starred`, by tab, and the `starredTabs`. */
+export function chisel({ tabs, headers, types, roles = {}, starred = {}, starredTabs = [], shared = {}, sharedTabs = [] }) {
   const contracts = new Map(SLAB_TABS.map((contract) => [contract.tab, contract]));
   return STONES.map((stone) => {
     const cut = {
@@ -62,6 +57,8 @@ export function chisel({ tabs, headers, starred = {}, starredTabs = [], shared =
       // The order of a tab's columns. A row's keys cannot carry it: JSON keeps keys in the order an
       // object has them, and an object puts a header that is a whole number before every other.
       headers: Object.fromEntries(stone.tabs.map((tab) => [tab, [...headers[tab]]])),
+      types: Object.fromEntries(stone.tabs.map((tab) => [tab, types[tab]])),
+      roles: Object.fromEntries(stone.tabs.filter((tab) => roles[tab] !== undefined).map((tab) => [tab, { ...roles[tab] }])),
       // Three lists beside each tab's rows, one entry for each row in the same order: where the row is in
       // the slab, which of its cells hold a formula, and whether it can be removed. They are lists and
       // not keys of a row because a row is keyed by its fort's headers and by nothing else.
@@ -78,24 +75,8 @@ export function chisel({ tabs, headers, starred = {}, starredTabs = [], shared =
     if (sharedHere.length > 0) cut.shared = Object.fromEntries(sharedHere);
     const sharedTabsHere = stone.tabs.filter((tab) => sharedTabs.includes(tab));
     if (sharedTabsHere.length > 0) cut.sharedTabs = sharedTabsHere;
-    if (stone.key === "fix-knit") {
-      const operationsAreDefault = cut.tabs.Operations.length === 0;
-      if (operationsAreDefault) {
-        // A tab left empty but for its header row keeps the columns its fort gave it.
-        if (cut.headers.Operations.length === 0) cut.headers.Operations = [...contracts.get("Operations").required];
-        cut.tabs.Operations = defaultOperations(cut.headers.Operations);
-        // A default day is in no row of the slab.
-        cut.rowNumbers.Operations = cut.tabs.Operations.map(() => null);
-        cut.formulas.Operations = cut.tabs.Operations.map(() => []);
-        cut.fixed.Operations = cut.tabs.Operations.map(() => false);
-      }
-      // operationsAreDefault travels with the stone so a page can say the days are a starting point the
-      // fort has not filled in, rather than presenting them as the fort's own plan.
-      cut.fortnight = {
-        startWeekday: cut.tabs.Operations.find((row) => row["Day Key"] === 1).Weekday,
-        operationsAreDefault,
-      };
-    }
+    const daysTab = stone.tabs.find((tab) => types[tab] === "days");
+    if (daysTab !== undefined) cut.fortnight = { startWeekday: cut.tabs[daysTab].find((row) => row["Day Key"] === 1).Weekday };
     return cut;
   });
 }

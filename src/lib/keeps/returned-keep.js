@@ -9,22 +9,21 @@
 //
 // A keep is taken in only while no changes are saved on the site, so the slab it goes into is the
 // profile's and there is one answer to "what does the slab say now".
-import { DAYS_IN_A_FORTNIGHT } from "../slab/contract.js";
 import { BETWEEN_PEOPLE, normalizeName, peopleNamed } from "../slab/normalize.js";
 import { ROW_FORMULAS, ROW_NUMBER } from "../slab/row-facts.js";
+import { tabOfType } from "../slab/tab-types.js";
 import { changedHeaders, changesBetween, sameValue } from "./changes.js";
 import { wordForKeep } from "./keep-words.js";
 import { HEADERS_ONLY_A_CHAMPION_CHANGES, TABS_A_KNIGHT_ADDS_TO } from "./knights-keep.js";
-import { HEADER_THAT_SAYS_WHOSE, codesOf, isOneOfTheirRows, knightsPeople } from "./knights-rows.js";
+import { codesOf, headerThatSaysWhose, isOneOfTheirRows, knightsPeople } from "./knights-rows.js";
 import { readKeepText } from "./read-keep.js";
 import { deleteSavedChanges, lineOfRejected, makeSavedSlabTheProfiles, readSlabsOf, slabTextsOf, storeSlabWithItsFile } from "./saved-slab.js";
 import { sortChanges, takeChanges } from "./take-changes.js";
 
-const PEOPLE_TAB = "Friends&Family";
-const DAYS_TAB = "Operations";
-
 const cellsOf = (row) => Object.fromEntries(Object.entries(row));
 const rowsOfTab = (slab, tab) => (Object.hasOwn(slab.tabs, tab) ? slab.tabs[tab] : []);
+/** The rows of the slab's people tab, whichever tab that is. */
+const peopleRowsOf = (slab) => rowsOfTab(slab, tabOfType(slab.types, "people"));
 
 /** Read the text of a file as the keep of `holder`, the `{ type, person }` of the row Replace was
  *  pressed on, of the fort `fortName`. Returns `{ ok: true, keep }`, or `{ ok: false, reason }` in
@@ -48,26 +47,16 @@ export function readReturnedKeep(text, holder, fortName) {
  *  the rows it says it was handed and those rows now, with every row that has no row of the slab.
  *  A row added to a tab that is not a knight's is among them, so that it is shown and refused. A
  *  row of the slab the keep was not handed is no request at all, whatever the file did to it. */
-function requestsOf(keep, slab) {
+function requestsOf(keep) {
   const before = {};
   const after = {};
   for (const stone of keep.stones) {
-    // A default day is in no row of the slab, and nobody added it: the days of a keep made while
-    // the slab's `Operations` was empty, whatever the slab holds by now. Believing the file about
-    // this only passes over rows that would be refused.
-    const daysAreDefault = rowsOfTab(slab, DAYS_TAB).length === 0 || stone.fortnight?.operationsAreDefault === true;
     for (const tab of Object.keys(stone.tabs)) {
       before[tab] = stone.handedOut?.[tab] ?? [];
       const handedOut = new Set(before[tab].map((row) => row.rowNumber));
-      // Only as many as a fortnight has days: a row added beside them is a request like any other.
-      let defaultDaysLeft = tab === DAYS_TAB && daysAreDefault ? DAYS_IN_A_FORTNIGHT : 0;
       after[tab] = stone.tabs[tab]
         .map((row, index) => ({ rowNumber: stone.rowNumbers[tab][index], cells: row }))
-        .filter((row) => {
-          if (row.rowNumber !== null) return handedOut.has(row.rowNumber);
-          defaultDaysLeft -= 1;
-          return defaultDaysLeft < 0;
-        });
+        .filter((row) => row.rowNumber === null || handedOut.has(row.rowNumber));
     }
   }
   return changesBetween(before, after);
@@ -76,33 +65,34 @@ function requestsOf(keep, slab) {
 /** Why `change` is not one the knight `person` may ask for, in a sentence, or null when it is. */
 function whyNotTheirs(slab, change, person, people, everyCode) {
   const { tab } = change;
-  if (!Object.hasOwn(HEADER_THAT_SAYS_WHOSE, tab)) return `The ${tab} tab is the fort’s, and only its Champion changes it.`;
+  const type = slab.types[tab];
+  const whose = headerThatSaysWhose(type);
+  if (whose === null) return `The ${tab} tab is the fort’s, and only its Champion changes it.`;
   if (change.kind !== "changed" && !TABS_A_KNIGHT_ADDS_TO.includes(tab)) {
     return `A row is ${change.kind} on the ${tab} tab by the fort’s Champion only.`;
   }
   if (change.kind !== "added") {
     const row = rowsOfTab(slab, tab).find((candidate) => candidate[ROW_NUMBER] === change.rowNumber);
     // A row the slab no longer has is said by the sorting every change gets.
-    if (row !== undefined && !isOneOfTheirRows(tab, cellsOf(row), people, everyCode)) {
+    if (row !== undefined && !isOneOfTheirRows(type, cellsOf(row), people, everyCode)) {
       return `Row ${change.rowNumber} of the slab’s ${tab} tab is not ${person}’s to change.`;
     }
   }
   if (change.kind === "removed") return null;
-  if (change.kind === "changed" && tab === PEOPLE_TAB) {
+  if (change.kind === "changed" && type === "people") {
     const locked = changedHeaders(change).find((header) => HEADERS_ONLY_A_CHAMPION_CHANGES.includes(header));
     if (locked !== undefined) return `${locked} is changed by the fort’s Champion only.`;
   }
   // What a knight writes is held tighter than what they were handed, as their own Save holds it
   // (knights-keep.js): a cell they wrote names only their people, and a row handed out as shared
   // with someone else keeps the cell it came with.
-  const whose = HEADER_THAT_SAYS_WHOSE[tab];
-  const wroteWhose = tab !== PEOPLE_TAB && (change.kind === "added" || changedHeaders(change).includes(whose));
+  const wroteWhose = type !== "people" && (change.kind === "added" || changedHeaders(change).includes(whose));
   if (wroteWhose) {
     const written = Object.hasOwn(change.after, whose) ? change.after[whose] : null;
     // Both: a cell that is somebody else's whole code, with an `&` in it, would otherwise be read
     // as its parts.
-    if (peopleNamed(written, people) === null || !isOneOfTheirRows(tab, change.after, people, everyCode)) return `${whose} has to name ${person} or someone ${person} is responsible for, and nobody else.`;
-  } else if (!isOneOfTheirRows(tab, change.after, people, everyCode)) {
+    if (peopleNamed(written, people) === null || !isOneOfTheirRows(type, change.after, people, everyCode)) return `${whose} has to name ${person} or someone ${person} is responsible for, and nobody else.`;
+  } else if (!isOneOfTheirRows(type, change.after, people, everyCode)) {
     return `The row would name nobody ${person} changes rows for.`;
   }
   return null;
@@ -125,7 +115,7 @@ function isAlreadySo(slab, change) {
  *  which is null when the knight's code is not in it (the row was one of their people's). Null for
  *  a row that names one person. */
 function sharedWith(slab, change, person, everyCode) {
-  const whose = HEADER_THAT_SAYS_WHOSE[change.tab];
+  const whose = headerThatSaysWhose(slab.types[change.tab]);
   const cell = change.before[whose];
   const named = peopleNamed(cell, everyCode);
   if (named === null || named.length < 2) return null;
@@ -143,10 +133,10 @@ function sharedWith(slab, change, person, everyCode) {
  *  `reason` when rejected. A removal that is ready and whose row names several people also carries
  *  `shared` (sharedWith). A change that cannot even be sorted is rejected, and no other with it. */
 export function sortKnightsChanges(slab, keep, person, fortName) {
-  const peopleRows = rowsOfTab(slab, PEOPLE_TAB).map(cellsOf);
+  const peopleRows = peopleRowsOf(slab).map(cellsOf);
   const people = knightsPeople(peopleRows, person, fortName);
   const everyCode = codesOf(peopleRows);
-  return requestsOf(keep, slab).map((change) => {
+  return requestsOf(keep).map((change) => {
     try {
       const reason = whyNotTheirs(slab, change, person, people, everyCode);
       if (reason !== null) return { change, status: "rejected", reason };
@@ -207,7 +197,7 @@ export async function takeReturnedKeep({ profileId, holder, text }, { askAboutSa
   }
   const slab = slabs.profiles;
   // The saved changes may have taken the person out of the slab, or given them another keep.
-  const isStillNamed = rowsOfTab(slab, PEOPLE_TAB).some((row) => normalizeName(row.Code) === normalizeName(holder.person) && row.Keep === holder.type);
+  const isStillNamed = peopleRowsOf(slab).some((row) => normalizeName(row.Code) === normalizeName(holder.person) && row.Keep === holder.type);
   if (!isStillNamed) return refused(`The slab no longer names ${holder.person} a ${holder.type}’s ${wordForKeep(holder.type)}.`);
 
   const sorted = sortKnightsChanges(slab, returned.keep, holder.person, slabs.fortName);

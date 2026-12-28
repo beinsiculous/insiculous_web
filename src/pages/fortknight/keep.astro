@@ -56,7 +56,7 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
   import { fortNameOfSlab } from "../../lib/slab/fort-name.js";
   import { ProfileChanged, activeProfileKeep, readActiveKeep, saveKeepToActiveProfile, saveSlabToActiveProfile } from "../../lib/keeps/profile-keeps.js";
   import { QUESTIONS_ABOUT_SAVED_CHANGES, showChangesNotTaken } from "../../lib/keeps/saved-changes-questions.js";
-  import { offerSavedChangesTo, storeSlabOverSavedChanges } from "../../lib/keeps/saved-slab.js";
+  import { offerSavedChangesTo, readActiveKeepRemade, storeSlabOverSavedChanges } from "../../lib/keeps/saved-slab.js";
   import { storedSavedSlabText } from "../../lib/keeps/slab-store.js";
   import { readKeepText } from "../../lib/keeps/read-keep.js";
   import { downloadKeep } from "../../lib/download.js";
@@ -72,8 +72,8 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
   const keepsList = document.getElementById("keepsList");
   const savedStatus = document.getElementById("savedStatus");
 
-  function describeSaved() {
-    const stored = readActiveKeep();
+  /** Say what the active profile holds: `stored` when the page has just read it. */
+  function describeSaved(stored = readActiveKeep()) {
     savedStatus.replaceChildren();
     if (stored.status === "keep") {
       savedStatus.append(`Profile ${stored.profileId} holds ${describeKeep(stored.keep)}. Its fortnight is on the `);
@@ -270,6 +270,8 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
     fileInput.value = "";
   });
 
-  document.addEventListener(KEEP_CHANGED_EVENT, describeSaved);
-  describeSaved();
+  document.addEventListener(KEEP_CHANGED_EVENT, () => describeSaved());
+  const atStart = await readActiveKeepRemade();
+  describeSaved(atStart);
+  if (atStart.remadeNote !== null) savedStatus.append(` ${atStart.remadeNote}`);
 </script>

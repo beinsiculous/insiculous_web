@@ -4,11 +4,11 @@
 import { localTodayIsoDate } from "../shared/clock.js";
 import { savedRemovalsOf } from "./saved-marks.js";
 import { parseIsoDate } from "../shared/fortknight-rules.js";
-import { DEFAULT_START_WEEKDAY, EMOJI_HEADER, SLAB_TABS, STONES } from "../slab/contract.js";
+import { EMOJI_HEADER, SLAB_TABS, STONES } from "../slab/contract.js";
 import { emojiOfCell } from "./emoji.js";
 import { SEASONS_TAB, SEASON_HEADER, blockIndexAt, blockLengthMinutes, blocksMakeOneDay, fortnightAround, seasonSpans, seasonsOfTabs, timeframeMinutes, yearOfSpans } from "./fortnight-calendar.js";
 import { shownValue, writtenValue } from "./shown-value.js";
-import { cellOf, headersOfKeep, headersOfRows, starredOfKeep, starredTabsOfKeep, tabsOfKeep } from "./read-keep.js";
+import { cellOf, headersOfKeep, headersOfRows, rolesOfKeep, starredOfKeep, starredTabsOfKeep, tabsOfKeep, typesOfKeep } from "./read-keep.js";
 
 /** The tabs whose rows are periods of time, and what each calls one: a `Work` row is a block of the
  *  day, and a row of a tab with a `Season` column belongs to that season. */
@@ -34,7 +34,7 @@ export function planFortnight(keep, now = new Date()) {
   const days = [...tabs.Operations].sort((first, second) => first["Day Key"] - second["Day Key"]);
   // The weekday the keep reader has already checked, not the cell of day 1: a keep is a file someone was
   // handed, and that cell may hold anything.
-  const startWeekday = keep.stones.find((stone) => stone.meta.stone === "fix-knit")?.fortnight?.startWeekday ?? DEFAULT_START_WEEKDAY;
+  const startWeekday = keep.stones.find((stone) => stone.fortnight !== undefined).fortnight.startWeekday;
   const today = parseIsoDate(localTodayIsoDate(now));
   const seasons = seasonsOfTabs(tabs, startWeekday, starred[SEASONS_TAB] ?? [], isOffScreen(SEASONS_TAB), headers[SEASONS_TAB] ?? []);
   const spans = seasons.dated ? seasonSpans(seasons.seasons, today) : [];
@@ -106,7 +106,7 @@ export function planFortnight(keep, now = new Date()) {
   }
 
   return {
-    tabs, starred, headers, isOffScreen, shown, days, today, spans, fortnight, undatedReason, rowsOn, seasonPeriods, seasonsOfTheYear, seasonNameForThePage, blocksFromNow,
+    tabs, starred, headers, types: typesOfKeep(keep), roles: rolesOfKeep(keep), isOffScreen, shown, days, today, spans, fortnight, undatedReason, rowsOn, seasonPeriods, seasonsOfTheYear, seasonNameForThePage, blocksFromNow,
     /** The rows of a tab that changes saved on the site remove, as the profile's slab has them. */
     savedRemovals: (tab) => savedRemovalsOf(keep, tab),
     /** The emoji a row's fort gave it, as a screen may show it, or null. */
