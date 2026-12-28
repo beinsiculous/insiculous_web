@@ -145,9 +145,14 @@ into a profile on their own are a slab (`.xlsx`) and a home file (a keep or a fo
 as the file it was under `beinsiculous.fort-knight-slab.<profileId>` (`src/lib/keeps/slab-store.js`),
 replacing the one before it; `profile-keeps.js` moves it on rename and deletes it with the profile. With
 no profile saved, choosing a slab or a keep first opens the profile namer. The Keep panel of `/profile/`
-lists the slab (Delete, Download), the profile's keep (Remove from profile, Download) and each other
-keep the slab makes (Set as profile’s keep, or fort for a Champion's, Download), made again from the stored bytes by
-`src/lib/keeps/keeps-of-slab.js`, which the Slabs to keep page uses too. The Achievements panel holds
+lists the slab (Delete, Download) and the changes saved on the site, and then, as the **Saved on this
+profile** panel of `/fortknight/keep/` does, says which kind of home file the profile holds (a keep
+or a fort; a Castle is not built) and draws the fort the slab builds: the fort file, each knight's
+keep, the royals and the guest keep, the last two as sentences until those keeps are made. The
+profile's own file has Remove from profile and Download, and each other has Set as profile’s keep
+(or fort) and Download, with Replace on a Knight's for a Champion. One module draws both panels and
+holds what the buttons do (`src/lib/keeps/home-file-rows.js`); the keeps are made again from the
+stored bytes by `src/lib/keeps/keeps-of-slab.js`. The Achievements panel holds
 the board and each game's progress and high scores together.
 
 ## The site (Astro 7, Node 24)
@@ -321,7 +326,7 @@ lists what a keep asks of its Champion: that is what differs between `handedOut`
 rows (`knightsChanges`), so a change made in the file reads the same.
 
 **A keep comes back to its Champion** (2026-12-27). On a Champion's profile each Knight's keep in the
-Keep panel of `/profile/` has **Replace** beside Download, which takes the file a knight sent back
+Keep panel of `/profile/`, and in the Saved on this profile panel of `/fortknight/keep/`, has **Replace** beside Download, which takes the file a knight sent back
 (`src/lib/keeps/returned-keep.js`, `takeReturnedKeep`). The file is read and checked first: one that
 is not a keep, is another fort's (both names said) or is not that person's keep is refused in a
 sentence. A keep is taken in only while no changes are saved on the site, so with some saved a pop-up

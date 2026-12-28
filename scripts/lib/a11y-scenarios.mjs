@@ -426,7 +426,7 @@ const replaceAKeep = async () => {
   // The Keep panel lists the slab's keeps once it has made them.
   let replace;
   for (let attempt = 0; attempt < 50 && !replace; attempt += 1) {
-    replace = [...document.querySelectorAll("#keepRows button")].find((button) => button.getAttribute("aria-label") === "Replace: JV");
+    replace = [...document.querySelectorAll("#homeFiles button")].find((button) => button.getAttribute("aria-label") === "Replace: JV");
     if (!replace) await new Promise((resolve) => setTimeout(resolve, 100));
   }
   if (!replace) return "the Keep panel has no Replace button for JV’s keep";
@@ -450,7 +450,7 @@ const leaveAKeepsChanges = async () => {
   localStorage.removeItem("gate.returned-keep");
   let replace;
   for (let attempt = 0; attempt < 50 && !replace; attempt += 1) {
-    replace = [...document.querySelectorAll("#keepRows button")].find((button) => button.getAttribute("aria-label") === "Replace: JV");
+    replace = [...document.querySelectorAll("#homeFiles button")].find((button) => button.getAttribute("aria-label") === "Replace: JV");
     if (!replace) await new Promise((resolve) => setTimeout(resolve, 100));
   }
   if (!replace) return "the Keep panel has no Replace button for JV’s keep";
@@ -554,14 +554,14 @@ export const OPENED_ELEMENT_ROUTES = [
       return true;
     },
   },
-  // The Keep panel's list: the saved slab, the profile's keep, and each other keep the slab makes.
+  // The Keep panel's lists: the saved slab, then the fort it builds with the profile's file and each other keep.
   ...[["slab and keeps listed", undefined], ["slab and keeps listed, phone", { width: 390, height: 844 }]].map(([label, viewport]) => ({
     route: "/profile/",
     seed: { ...PROFILE_WITH_KEEP_SEED, [slabKey(SEEDED_PROFILE.activeWeightsId)]: slabText("FortKnight.xlsx", inventedSlabBytes) },
     label,
     shots: true,
     viewport,
-    waitFor: "#keepRows li:nth-child(3) button",
+    waitFor: "#homeFiles .saved-fort button",
     open: () => {
       const menu = document.querySelector("details.menu");
       if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
@@ -672,7 +672,8 @@ export const OPENED_ELEMENT_ROUTES = [
     label,
     shots: true,
     viewport,
-    waitFor: "#keepRows li:nth-child(2) button:not(:disabled)",
+    // The knight's own keep is drawn under the list, so the saved keep's row is the list's only one.
+    waitFor: "#keepRows li button:not(:disabled)",
     open: () => {
       const menu = document.querySelector("details.menu");
       if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
@@ -847,7 +848,8 @@ export const OPENED_ELEMENT_ROUTES = [
     label,
     shots: true,
     viewport,
-    waitFor: "#keepsList li button",
+    // The saved panel draws the fort a moment after the list: the slab is saved by then.
+    waitFor: "#savedFiles .saved-fort button",
     open: () => {
       const input = document.getElementById("fileInput");
       const encoded = localStorage.getItem("gate.invented-slab");

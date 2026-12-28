@@ -86,7 +86,11 @@ await offline(async () => {
 
   await page.getByRole("button", { name: "Save RV’s fort to this profile" }).click();
   await page.waitForFunction(() => document.getElementById("fileStatus").textContent.startsWith("Saved "), null, { timeout: 5000 });
-  check(/holds RV’s fort/.test(await page.locator("#savedStatus").textContent()), "the saved line should name the Champion's fort");
+  await page.waitForFunction(() => /^Home file: a fort\. Profile vale-fort holds RV’s fort/.test(document.getElementById("savedStatus").textContent), null, { timeout: 5000 }).catch(() => {});
+  check(/^Home file: a fort\. Profile vale-fort holds RV’s fort/.test(await page.locator("#savedStatus").textContent()), "the saved line should say the home file is a fort and name the Champion's");
+  // The panel lists the fort the slab builds: its file with two buttons, and each knight's keep with three.
+  await page.waitForFunction(() => document.querySelectorAll("#savedFiles button").length === 8, null, { timeout: 5000 }).catch(() => {});
+  check((await page.locator("#savedFiles button").count()) === 8, "the saved panel should carry the fort file's two buttons and three for each of the two keeps");
 
   const [download] = await Promise.all([
     page.waitForEvent("download"),
@@ -113,8 +117,8 @@ for (const [route, expectation] of [
   ["/fortknight/days/3/", async () => (await page.locator("#fortnight table").count()) === 1 && (await page.locator(".fortnight-cell").count()) === 14],
   ["/fortknight/fixknit/", async () => (await page.locator('#stoneBody [id^="tab-"]').count()) === 1],
   ["/fortknight/funknee/", async () => /does not carry the Fun Knee stone/.test(await page.locator("#stoneStatus").textContent())],
-  // The profile page makes the saved slab's keeps again to list them: the slab, the changes saved to it, the profile's keep, the changes saved to that and the two others.
-  ["/profile/", async () => page.waitForFunction(() => document.querySelectorAll("#keepRows li").length === 6, null, { timeout: 5000 }).then(() => true, () => false)],
+  // The profile page makes the saved slab's keeps again to list them: the slab, the changes saved to it and those saved to the keep, then the fort's file, its two keeps and its royal.
+  ["/profile/", async () => page.waitForFunction(() => document.querySelectorAll("#keepRows li").length === 3 && document.querySelectorAll("#homeFiles li").length === 4, null, { timeout: 5000 }).then(() => true, () => false)],
 ]) {
   await page.goto(`${origin}${route}`, { waitUntil: "networkidle" });
   await offline(async () => {
