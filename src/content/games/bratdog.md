@@ -10,7 +10,7 @@ winConditions:
   - 'Eat to grow and score. In versus play the last dog standing wins. A simultaneous crash is a draw.'
   - 'Party takes two to eight dogs. The last one running wins, and if the last ones fall together it is a draw.'
 status: 'playable'
-wasm: '/games/bratdog/v18/game.js'
+wasm: '/games/bratdog/v19/game.js'
 editor: '/playground/snake/v10/game.js'
 controller:
   maxPlayers: 8
