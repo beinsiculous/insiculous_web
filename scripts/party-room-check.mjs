@@ -45,7 +45,7 @@ const CONTROLLERS = [
   { layout: "vertical-paddle", actions: [["move-left", "Bite"], ["move-right", "Open"], ["action-1", "Serve"]] },
   { layout: "horizontal-paddle", actions: [["move-up", "Bite"], ["move-down", "Open"], ["action-1", "Launch"]] },
   { layout: "dpad-action", actions: [["action-1", "Start"]] },
-  { layout: "move-aim-action", actions: [["action-1", "Grip"]] },
+  { layout: "move-aim-action", analogAim: true, actions: [["action-1", "Grip"]] },
   { layout: "rotate-thrust-fire", actions: [["move-up", "Thrust"], ["action-1", "Fire"]] },
   { layout: "buttons-4", actions: [] },
 ];
@@ -260,10 +260,18 @@ async function checkGuestPlays(browser, origin, host, { direct, action }, errors
     const sent = () => Promise.all([page, host.page].map((peer) => peer.evaluate(() => ({ ...window.playMessages }))));
     const sentBefore = await sent();
     const before = await readTongs(host.page, "remote");
-    const button = page.locator(`#controller-pad [data-action="${action}"]`);
-    await button.hover();
-    await page.mouse.down();
+    const dragStick = async (role, deltaY, holdMs) => {
+      const box = await page.locator(`#controller-pad .pad-stick[data-stick="${role}"]`).boundingBox();
+      assert.ok(box, `${role} stick is rendered`);
+      const centerX = box.x + box.width / 2;
+      const centerY = box.y + box.height / 2;
+      await page.mouse.move(centerX, centerY);
+      await page.mouse.down();
+      await page.mouse.move(centerX, centerY + deltaY, { steps: 3 });
+      if (holdMs) await delay(holdMs);
+    };
     const direction = action === "move-up" ? -1 : 1;
+    await dragStick("move", direction * 45, 0);
     const moved = (rows) => (rows.right - before.right) * direction >= MOVED_ROWS;
     let after = before;
     for (const deadline = Date.now() + WAIT_MILLISECONDS; Date.now() < deadline && !moved(after);) {
@@ -276,16 +284,14 @@ async function checkGuestPlays(browser, origin, host, { direct, action }, errors
     assert.ok(Math.abs(after.left - before.left) < FIDGET_ROWS, `${transport}: player 1's tong stays (row ${before.left} to ${after.left})`);
 
     // Aim turns the tong about its middle, so its grips stand below it aiming up and above it aiming down. The aim stays
-    // when its button is let go, which is what leaves a thumb free for the jaws.
-    const aimed = async (aim) => {
-      await page.locator(`#controller-pad [data-action="${aim}"]`).hover();
-      await page.mouse.down();
-      await delay(AIM_TURN_MILLISECONDS);
+    // when its stick is let go, which is what leaves a thumb free for the jaws.
+    const aimed = async (deltaY) => {
+      await dragStick("aim", deltaY, AIM_TURN_MILLISECONDS);
       await page.mouse.up();
       await delay(AIM_TURN_MILLISECONDS);
       return (await readTongs(host.page, "remote")).right;
     };
-    const [up, down] = [await aimed("aim-up"), await aimed("aim-down")];
+    const [up, down] = [await aimed(-45), await aimed(45)];
     assert.ok(up - down >= AIMED_ROWS, `${transport}: aim turns player 2's tong (grips at row ${up} aiming up, ${down} aiming down)`);
 
     await host.page.evaluate((name) => window.dispatchEvent(new CustomEvent(name, {
@@ -370,9 +376,12 @@ function layoutFaults() {
   const faults = [];
   const root = document.documentElement;
   if (root.scrollWidth > root.clientWidth) faults.push(`scrolls sideways by ${root.scrollWidth - root.clientWidth} px`);
-  const controls = [...document.querySelectorAll("#controller-panel button")]
-    .filter((button) => button.offsetParent !== null)
-    .map((button) => ({ name: button.textContent.trim(), box: button.getBoundingClientRect() }));
+  const controls = [...document.querySelectorAll("#controller-panel button:not(.pad-stick-assist), #controller-pad .pad-stick")]
+    .filter((element) => element.offsetParent !== null)
+    .map((element) => ({
+      name: element.dataset?.stick ? `${element.dataset.stick} stick` : element.textContent.trim(),
+      box: element.getBoundingClientRect(),
+    }));
   controls.forEach(({ name, box }, index) => {
     if (box.left < 0 || box.right > root.clientWidth) faults.push(`'${name}' leaves the page`);
     for (const other of controls.slice(index + 1)) {
@@ -442,12 +451,12 @@ async function checkFingerSlides(page, layout) {
   }
 }
 
-async function checkPad(browser, origin, { layout, actions }) {
+async function checkPad(browser, origin, { layout, analogAim = false, actions }) {
   const session = createHostRoomSession({
     origin,
     game: layout,
     maxSeats: 2,
-    controller: { layout, title: layout, actions: actions.map(([action, label]) => ({ action, label })) },
+    controller: { layout, analogAim, title: layout, actions: actions.map(([action, label]) => ({ action, label })) },
     PeerConnectionCtor: null,
   });
   const { roomCode } = await session.open();
@@ -455,18 +464,31 @@ async function checkPad(browser, origin, { layout, actions }) {
   const { context, page } = await joinRoom(browser, origin, roomCode, { direct: false }, errors);
   try {
     assert.equal(await page.locator("#controller-pad").getAttribute("data-layout"), layout, "the pad is this layout's");
+    const checkSizesForCurrentMode = async (modeName) => {
+      for (const [width, textPixels] of [...PAD_WIDTHS.map((each) => [each, 16]), [320, 32]]) {
+        await page.setViewportSize({ width, height: 844 });
+        await page.evaluate((pixels) => { document.documentElement.style.fontSize = `${pixels}px`; }, textPixels);
+        const faults = await page.evaluate(layoutFaults);
+        const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
+        for (const violation of violations) {
+          faults.push(`[${violation.id}] ${violation.help}: ${violation.nodes.map((node) => node.target.join(" ")).join("; ")}`);
+        }
+        if (process.env.PARTY_ROOM_SHOTS) {
+          await page.screenshot({ path: join(process.env.PARTY_ROOM_SHOTS, `${layout}-${modeName}-${width}-${textPixels}.png`), fullPage: true });
+        }
+        assert.deepEqual(faults, [], `${layout} (${modeName}) at ${width} px, text at ${textPixels} px`);
+      }
+      await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
+    };
+    if (layout === "move-aim-action") {
+      await checkSizesForCurrentMode("sticks");
+      await page.click("#controller-sticks");
+      assert.equal(await page.locator("#controller-pad").getAttribute("data-style"), "dpads");
+    }
+    await checkSizesForCurrentMode("dpads");
     for (const [width, textPixels] of [...PAD_WIDTHS.map((each) => [each, 16]), [320, 32]]) {
       await page.setViewportSize({ width, height: 844 });
       await page.evaluate((pixels) => { document.documentElement.style.fontSize = `${pixels}px`; }, textPixels);
-      const faults = await page.evaluate(layoutFaults);
-      const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
-      for (const violation of violations) {
-        faults.push(`[${violation.id}] ${violation.help}: ${violation.nodes.map((node) => node.target.join(" ")).join("; ")}`);
-      }
-      if (process.env.PARTY_ROOM_SHOTS) {
-        await page.screenshot({ path: join(process.env.PARTY_ROOM_SHOTS, `${layout}-${width}-${textPixels}.png`), fullPage: true });
-      }
-      assert.deepEqual(faults, [], `${layout} at ${width} px, text at ${textPixels} px`);
       for (const button of await page.locator("#controller-pad .pad-directions button").all()) {
         await button.scrollIntoViewIfNeeded();
         const { x, y, width: across, height: down } = await button.boundingBox();

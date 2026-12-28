@@ -11,11 +11,39 @@ import {
   hapticPatternMs,
   keyboardCodeToBit,
   resolveControllerLayout,
+  statesEqual,
   transportModeLabel,
 } from './controller-layouts.js';
 import { mountGameView } from './game-view.js';
 import { createGuestRoomSession } from './guest-session.js';
 import { REMOTE_ACTION, normalizeRoomCode } from './protocol.js';
+import { bindFloatingStickElement } from './touch-stick.js';
+
+const TOUCH_STYLE_STORAGE_KEY = 'beinsiculous.party-room.touch-style';
+
+function resolveDefaultStorage() {
+  try {
+    return globalThis.localStorage ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function readPreferredTouchStyle(storage) {
+  try {
+    return storage?.getItem?.(TOUCH_STYLE_STORAGE_KEY) === 'dpads' ? 'dpads' : 'sticks';
+  } catch {
+    return 'sticks';
+  }
+}
+
+function writePreferredTouchStyle(storage, style) {
+  try {
+    storage?.setItem?.(TOUCH_STYLE_STORAGE_KEY, style);
+  } catch {
+    // Private browsing or blocked storage keeps the preference in memory.
+  }
+}
 
 function shouldIgnoreGlobalKey(target) {
   if (!target || typeof target.closest !== 'function') return false;
@@ -38,6 +66,7 @@ export function mountJoinController(root, options = {}) {
   const gameTitle = root.querySelector('#controller-game-title');
   const transportBadge = root.querySelector('#controller-transport');
   const menuButton = root.querySelector('#controller-menu');
+  const sticksButton = root.querySelector('#controller-sticks');
   const hapticsButton = root.querySelector('#controller-haptics');
   const leaveButton = root.querySelector('#controller-leave');
   const controllerPad = root.querySelector('#controller-pad');
@@ -57,6 +86,7 @@ export function mountJoinController(root, options = {}) {
   );
   const windowTarget = options.windowTarget ?? globalThis.window ?? null;
   const documentTarget = options.documentTarget ?? globalThis.document ?? null;
+  const storage = options.storage !== undefined ? options.storage : resolveDefaultStorage();
   const clickPulseMs = options.clickPulseMs ?? 120;
   const setTimer = options.setTimer ?? ((callback, delayMs) => setTimeout(callback, delayMs));
   const clearTimer = options.clearTimer ?? ((timerId) => clearTimeout(timerId));
@@ -65,20 +95,60 @@ export function mountJoinController(root, options = {}) {
 
   const combiner = createInputCombiner();
   const pulseTimersByBit = new Map();
+  const aimAssistTimers = new Map();
+  let aimAssistResets = [];
+  let aimAssistCleanups = [];
+  let aimAssistReleasePointers = [];
   let session = null;
   let connecting = false;
   let hapticsEnabled = typeof vibrate === 'function';
   let customIdentity = null;
   let activeButtonsByBit = new Map();
+  let stickBinders = [];
+  let activeControllerDescriptor = null;
+  let analogAimSupported = false;
+  let privateAnalogAim = null;
+  let preferredTouchStyle = readPreferredTouchStyle(storage);
 
   /** Pointers pressed on the directions, which steer until they lift or everything is let go. */
   const thumbs = new Set();
+  /** Pointers pressed on ordinary pad buttons, kept for fallback release when capture fails. */
+  const padButtonPointers = new Set();
+  /** Touch pointer IDs mapped to their platform Touch.identifier for per-finger reconciliation. */
+  const touchIdByPointerId = new Map();
+  /** Touch pointerdowns waiting for their matching touchstart identifier. */
+  const pendingTouchPointers = [];
 
-  /** Lets go of every input. Returns the mask that leaves. */
+  function disposeStickBinders() {
+    for (const binder of stickBinders) {
+      binder.destroy();
+    }
+    stickBinders = [];
+    for (const cleanup of aimAssistCleanups) {
+      cleanup();
+    }
+    aimAssistCleanups = [];
+    aimAssistResets = [];
+    aimAssistReleasePointers = [];
+    thumbs.clear();
+    padButtonPointers.clear();
+  }
+
+  /** Lets go of every input and stick binder. Returns the full neutral state. */
   function clearInputs() {
     clearAllPulseTimers();
+    for (const reset of aimAssistResets) {
+      reset();
+    }
     thumbs.clear();
-    return combiner.clearAll();
+    padButtonPointers.clear();
+    touchIdByPointerId.clear();
+    pendingTouchPointers.length = 0;
+    for (const binder of stickBinders) {
+      binder.reset();
+    }
+    combiner.clearAll();
+    return combiner.currentState();
   }
 
   function clearAllPulseTimers() {
@@ -86,6 +156,11 @@ export function mountJoinController(root, options = {}) {
       clearTimer(timerId);
     }
     pulseTimersByBit.clear();
+    for (const entry of aimAssistTimers.values()) {
+      clearTimer(entry.timerId);
+      entry.resetVisuals();
+    }
+    aimAssistTimers.clear();
   }
 
   function triggerClickPulse(bit) {
@@ -94,10 +169,12 @@ export function mountJoinController(root, options = {}) {
     if (existingTimer !== undefined) {
       clearTimer(existingTimer);
     }
-    pushInputMask(combiner.pressPulse(bit));
+    combiner.pressPulse(bit);
+    publishCurrentInput();
     const timerId = setTimer(() => {
       pulseTimersByBit.delete(bit);
-      pushInputMask(combiner.releasePulse(bit));
+      combiner.releasePulse(bit);
+      publishCurrentInput();
     }, clickPulseMs);
     pulseTimersByBit.set(bit, timerId);
   }
@@ -137,9 +214,20 @@ export function mountJoinController(root, options = {}) {
     }
   }
 
-  function pushInputMask(mask) {
-    syncPressedVisuals(mask);
-    session?.setInputState({ actionMask: mask, moveX: 0, moveY: 0 });
+  function publishCurrentInput() {
+    const state = combiner.currentState();
+    syncPressedVisuals(state.actionMask);
+    session?.setInputState(state);
+    return state;
+  }
+
+  function syncSticksButton(resolved) {
+    if (!sticksButton) return;
+    const available = Boolean(resolved.supportsTwinSticks && analogAimSupported);
+    sticksButton.hidden = !available;
+    const sticksOn = available && preferredTouchStyle === 'sticks';
+    sticksButton.setAttribute('aria-pressed', sticksOn ? 'true' : 'false');
+    sticksButton.textContent = sticksOn ? 'Twin Sticks: On' : 'Twin Sticks: Off';
   }
 
   function applySeatIdentity(seat) {
@@ -181,11 +269,15 @@ export function mountJoinController(root, options = {}) {
           // Synthetic pointer events in tests may have no active capture target.
         }
       }
-      pushInputMask(combiner.pressPointer(event.pointerId, bit));
+      padButtonPointers.add(event.pointerId);
+      combiner.pressPointer(event.pointerId, bit);
+      publishCurrentInput();
     });
 
     const releasePointer = (event) => {
-      pushInputMask(combiner.releasePointer(event.pointerId));
+      padButtonPointers.delete(event.pointerId);
+      combiner.releasePointer(event.pointerId);
+      publishCurrentInput();
     };
     button.addEventListener('pointerup', (event) => {
       // The click comes with the release, however long the button was held.
@@ -201,7 +293,8 @@ export function mountJoinController(root, options = {}) {
       event.stopPropagation();
       markDirectActivation();
       if (event.repeat) return;
-      pushInputMask(combiner.pressButtonKey(bit));
+      combiner.pressButtonKey(bit, event.code);
+      publishCurrentInput();
     });
 
     button.addEventListener('keyup', (event) => {
@@ -209,7 +302,8 @@ export function mountJoinController(root, options = {}) {
       event.preventDefault();
       // Clear both button-level and global key state so moving focus mid-hold never sticks a key.
       combiner.releaseKey(event.code);
-      pushInputMask(combiner.releaseButtonKey(bit));
+      combiner.releaseButtonKey(bit, event.code);
+      publishCurrentInput();
     });
 
     button.addEventListener('click', () => {
@@ -225,7 +319,8 @@ export function mountJoinController(root, options = {}) {
     });
 
     button.addEventListener('blur', () => {
-      pushInputMask(combiner.releaseButtonKey(bit));
+      combiner.releaseButtonKey(bit);
+      publishCurrentInput();
     });
   }
 
@@ -247,7 +342,9 @@ export function mountJoinController(root, options = {}) {
     };
     const hold = (event) => {
       const bits = directionsAt(event);
-      pushInputMask(bits ? combiner.pressPointer(event.pointerId, bits) : combiner.releasePointer(event.pointerId));
+      if (bits) combiner.pressPointer(event.pointerId, bits);
+      else combiner.releasePointer(event.pointerId);
+      publishCurrentInput();
     };
     group.addEventListener('pointerdown', (event) => {
       thumbs.add(event.pointerId);
@@ -262,7 +359,10 @@ export function mountJoinController(root, options = {}) {
     });
     for (const end of ['pointerup', 'pointercancel', 'lostpointercapture']) {
       group.addEventListener(end, (event) => {
-        if (thumbs.delete(event.pointerId)) pushInputMask(combiner.releasePointer(event.pointerId));
+        if (thumbs.delete(event.pointerId)) {
+          combiner.releasePointer(event.pointerId);
+          publishCurrentInput();
+        }
       });
     }
   }
@@ -290,39 +390,295 @@ export function mountJoinController(root, options = {}) {
     return button;
   }
 
+  function aimAxesForAction(action) {
+    if (action === 'aim-left') return [-1, 0];
+    if (action === 'aim-right') return [1, 0];
+    if (action === 'aim-down') return [0, -1];
+    if (action === 'aim-up') return [0, 1];
+    return [0, 0];
+  }
+
+  function registerAimAssistButton(button, stick, control) {
+    const assistKey = `assist:${control.action}`;
+    const [aimX, aimY] = aimAxesForAction(control.action);
+    const heldPointers = new Set();
+    const heldKeys = new Set();
+    let suppressNextClick = false;
+    let suppressClearTimer = null;
+
+    const isHeld = () => heldKeys.size > 0 || heldPointers.size > 0;
+
+    const setVisualPressed = (pressed) => {
+      button.dataset.pressed = pressed ? 'true' : 'false';
+      button.setAttribute('aria-pressed', pressed ? 'true' : 'false');
+      if (stick.dataset) {
+        const anyPressed = [...(stick.children ?? [])].some(
+          (child) => child.dataset?.pressed === 'true'
+        );
+        stick.dataset.active = anyPressed ? 'true' : 'false';
+      }
+    };
+
+    aimAssistResets.push(() => {
+      heldKeys.clear();
+      heldPointers.clear();
+      setVisualPressed(false);
+    });
+    aimAssistReleasePointers.push((pointerId) => {
+      if (!heldPointers.delete(pointerId) || isHeld()) return;
+      const pending = aimAssistTimers.get(assistKey);
+      if (pending) {
+        clearTimer(pending.timerId);
+        aimAssistTimers.delete(assistKey);
+      }
+      combiner.releasePointer(assistKey);
+      setVisualPressed(false);
+    });
+
+    const markDirectActivation = () => {
+      suppressNextClick = true;
+      if (suppressClearTimer !== null) clearTimer(suppressClearTimer);
+      suppressClearTimer = setTimer(() => {
+        suppressNextClick = false;
+        suppressClearTimer = null;
+      }, 400);
+    };
+
+    const engage = () => {
+      const pending = aimAssistTimers.get(assistKey);
+      if (pending) {
+        clearTimer(pending.timerId);
+        aimAssistTimers.delete(assistKey);
+      }
+      combiner.setAimStick(assistKey, aimX, aimY, REMOTE_ACTION.AIM_HOLD);
+      setVisualPressed(true);
+      publishCurrentInput();
+    };
+
+    const release = () => {
+      if (isHeld()) return;
+      const pending = aimAssistTimers.get(assistKey);
+      if (pending) {
+        clearTimer(pending.timerId);
+        aimAssistTimers.delete(assistKey);
+      }
+      combiner.releasePointer(assistKey);
+      setVisualPressed(false);
+      publishCurrentInput();
+    };
+
+    const finishPointer = (event, markClick = false) => {
+      if (!heldPointers.delete(event.pointerId)) return;
+      if (markClick) markDirectActivation();
+      release();
+    };
+
+    button.addEventListener('pointerdown', (event) => {
+      event.preventDefault?.();
+      event.stopPropagation?.();
+      markDirectActivation();
+      try {
+        button.setPointerCapture?.(event.pointerId);
+      } catch {
+        // Synthetic events or detached nodes may refuse capture; window listeners still finish.
+      }
+      heldPointers.add(event.pointerId);
+      engage();
+    });
+    for (const end of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      button.addEventListener(end, (event) => {
+        event.stopPropagation?.();
+        finishPointer(event, end === 'pointerup');
+      });
+    }
+    const handleWindowPointerEnd = (event) => {
+      finishPointer(event, event.type === 'pointerup');
+    };
+    windowTarget?.addEventListener?.('pointerup', handleWindowPointerEnd);
+    windowTarget?.addEventListener?.('pointercancel', handleWindowPointerEnd);
+    aimAssistCleanups.push(() => {
+      windowTarget?.removeEventListener?.('pointerup', handleWindowPointerEnd);
+      windowTarget?.removeEventListener?.('pointercancel', handleWindowPointerEnd);
+    });
+    button.addEventListener('keydown', (event) => {
+      if (event.code !== 'Space' && event.code !== 'Enter') return;
+      event.preventDefault?.();
+      event.stopPropagation?.();
+      markDirectActivation();
+      if (event.repeat) return;
+      heldKeys.add(event.code);
+      engage();
+    });
+    button.addEventListener('keyup', (event) => {
+      if (event.code !== 'Space' && event.code !== 'Enter') return;
+      event.preventDefault?.();
+      event.stopPropagation?.();
+      const before = combiner.currentState();
+      combiner.releaseKey(event.code);
+      const wasKeyHeld = heldKeys.delete(event.code);
+      if (wasKeyHeld && !isHeld()) {
+        release();
+        return;
+      }
+      if (!statesEqual(before, combiner.currentState())) {
+        publishCurrentInput();
+      }
+    });
+    button.addEventListener('blur', () => {
+      if (!isHeld() && !aimAssistTimers.has(assistKey)) return;
+      heldKeys.clear();
+      heldPointers.clear();
+      release();
+    });
+    button.addEventListener('click', (event) => {
+      event.stopPropagation?.();
+      if (suppressNextClick) {
+        suppressNextClick = false;
+        if (suppressClearTimer !== null) {
+          clearTimer(suppressClearTimer);
+          suppressClearTimer = null;
+        }
+        return;
+      }
+      if (!session || controllerPanel.hidden) return;
+      engage();
+      const timerId = setTimer(() => {
+        aimAssistTimers.delete(assistKey);
+        if (isHeld()) return;
+        combiner.releasePointer(assistKey);
+        setVisualPressed(false);
+        publishCurrentInput();
+      }, clickPulseMs);
+      aimAssistTimers.set(assistKey, {
+        timerId,
+        resetVisuals: () => {
+          heldKeys.clear();
+          heldPointers.clear();
+          setVisualPressed(false);
+        },
+      });
+    });
+  }
+
+  function createStickElement({ role, heading, ariaLabel, controls = [] }) {
+    const stick = documentTarget.createElement('div');
+    stick.className = `pad-stick pad-stick-${role}`;
+    stick.dataset.stick = role;
+    stick.dataset.active = 'false';
+    stick.setAttribute('role', 'group');
+    stick.setAttribute('aria-label', ariaLabel);
+
+    const label = documentTarget.createElement('span');
+    label.className = 'pad-stick-label';
+    label.setAttribute('aria-hidden', 'true');
+    label.textContent = heading;
+
+    const well = documentTarget.createElement('span');
+    well.className = 'pad-stick-well';
+    well.setAttribute('aria-hidden', 'true');
+
+    const puck = documentTarget.createElement('span');
+    puck.className = 'pad-stick-puck';
+    puck.setAttribute('aria-hidden', 'true');
+
+    stick.append(label, well, puck);
+    // Keep semantic directional buttons inside each stick (visually hidden until focused)
+    // so keyboard, switch, and screen-reader users can move and aim without toggling modes.
+    for (const control of controls) {
+      const button = documentTarget.createElement('button');
+      button.type = 'button';
+      button.className = 'pad-stick-assist';
+      button.dataset.action = control.action;
+      button.dataset.pressed = 'false';
+      button.setAttribute('aria-pressed', 'false');
+      button.textContent = control.label;
+      if (role === 'aim') {
+        registerAimAssistButton(button, stick, control);
+      } else {
+        for (const pointerEvent of ['pointerdown', 'pointerup', 'pointercancel']) {
+          button.addEventListener(pointerEvent, (event) => {
+            event.stopPropagation?.();
+          });
+        }
+        registerPadButton(button, control.bit);
+      }
+      stick.append(button);
+    }
+    const binder = bindFloatingStickElement(stick, {
+      windowTarget,
+      latchEngagement: role === 'aim',
+      onChange(pointerId, axisX, axisY, engaged) {
+        if (role === 'aim') {
+          combiner.setAimStick(pointerId, axisX, axisY, engaged ? REMOTE_ACTION.AIM_HOLD : 0);
+        } else {
+          combiner.setMoveStick(pointerId, axisX, axisY);
+        }
+        publishCurrentInput();
+      },
+      onRelease(pointerId) {
+        combiner.releasePointer(pointerId);
+        publishCurrentInput();
+      },
+    });
+    stickBinders.push(binder);
+    return stick;
+  }
+
   function renderControllerPad(controllerDescriptor) {
+    activeControllerDescriptor = controllerDescriptor;
+    disposeStickBinders();
     const resolved = resolveControllerLayout(controllerDescriptor);
+    const useSticks = Boolean(resolved.supportsTwinSticks && analogAimSupported && preferredTouchStyle === 'sticks');
     activeButtonsByBit = new Map();
     controllerPad.replaceChildren();
     controllerPad.dataset.layout = resolved.layout;
+    controllerPad.dataset.style = useSticks ? 'sticks' : 'dpads';
+    syncSticksButton(resolved);
 
-    const directionGroups = [[resolved.directions, 'Movement controls'], [resolved.aims ?? [], 'Aim controls']];
-    for (const [directions, name] of directionGroups) {
-      if (directions.length === 0) continue;
-      const directionGroup = documentTarget.createElement('div');
-      directionGroup.className = `pad-directions pad-directions-${resolved.directionalMode}`;
-      directionGroup.setAttribute('role', 'group');
-      directionGroup.setAttribute('aria-label', name);
+    if (useSticks) {
+      controllerPad.append(
+        createStickElement({
+          role: 'move',
+          heading: 'Move',
+          ariaLabel: 'Movement stick',
+          controls: resolved.directions,
+        }),
+        createStickElement({
+          role: 'aim',
+          heading: 'Aim & Grip',
+          ariaLabel: 'Aim and grip stick',
+          controls: resolved.aims ?? [],
+        })
+      );
+    } else {
+      const directionGroups = [[resolved.directions, 'Movement controls'], [resolved.aims ?? [], 'Aim controls']];
+      for (const [directions, name] of directionGroups) {
+        if (directions.length === 0) continue;
+        const directionGroup = documentTarget.createElement('div');
+        directionGroup.className = `pad-directions pad-directions-${resolved.directionalMode}`;
+        directionGroup.setAttribute('role', 'group');
+        directionGroup.setAttribute('aria-label', name);
 
-      if (resolved.aims) {
-        // The two sets look alike and their buttons show arrows alone, so each says which it is.
-        const heading = documentTarget.createElement('span');
-        heading.className = 'pad-heading';
-        heading.setAttribute('aria-hidden', 'true');
-        heading.textContent = directions === resolved.aims ? 'Aim' : 'Move';
-        directionGroup.append(heading);
+        if (resolved.aims) {
+          // The two sets look alike and their buttons show arrows alone, so each says which it is.
+          const heading = documentTarget.createElement('span');
+          heading.className = 'pad-heading';
+          heading.setAttribute('aria-hidden', 'true');
+          heading.textContent = directions === resolved.aims ? 'Aim' : 'Move';
+          directionGroup.append(heading);
+        }
+        for (const control of directions) {
+          directionGroup.append(createPadButton({
+            label: control.label,
+            symbol: control.symbol,
+            action: control.action,
+            bit: control.bit,
+            extraClass: `pad-dir-${control.action.split('-')[1]}`,
+          }));
+        }
+        letThumbSlide(directionGroup, directions, { mode: resolved.directionalMode, diagonals: resolved.diagonals });
+        controllerPad.append(directionGroup);
       }
-      for (const control of directions) {
-        directionGroup.append(createPadButton({
-          label: control.label,
-          symbol: control.symbol,
-          action: control.action,
-          bit: control.bit,
-          extraClass: `pad-dir-${control.action.split('-')[1]}`,
-        }));
-      }
-      letThumbSlide(directionGroup, directions, { mode: resolved.directionalMode, diagonals: resolved.diagonals });
-      controllerPad.append(directionGroup);
     }
 
     if (resolved.actions.length > 0) {
@@ -355,9 +711,14 @@ export function mountJoinController(root, options = {}) {
   }
 
   function showJoinView({ focusInput = true } = {}) {
+    disposeStickBinders();
+    activeControllerDescriptor = null;
+    analogAimSupported = false;
+    privateAnalogAim = null;
     gameView.reset();
     controllerPanel.hidden = true;
     joinPanel.hidden = false;
+    if (sticksButton) sticksButton.hidden = true;
     if (submitButton) {
       submitButton.disabled = false;
       submitButton.textContent = 'Join room';
@@ -369,6 +730,7 @@ export function mountJoinController(root, options = {}) {
   function showControllerView(state) {
     joinPanel.hidden = true;
     controllerPanel.hidden = false;
+    analogAimSupported = privateAnalogAim ?? (state.controller?.analogAim === true);
     applySeatIdentity(state.seat);
     if (gameTitle) {
       gameTitle.textContent = state.controller?.title || state.game || 'Party room';
@@ -392,6 +754,7 @@ export function mountJoinController(root, options = {}) {
 
     connecting = true;
     customIdentity = null;
+    privateAnalogAim = null;
     codeInput.value = normalized;
     codeInput.disabled = true;
     if (submitButton) {
@@ -428,7 +791,28 @@ export function mountJoinController(root, options = {}) {
         }
       },
       onPrivate(envelope) {
-        if (session !== activeSession || typeof envelope.data?.pictureHeld !== 'boolean') return;
+        if (session !== activeSession) return;
+        if (typeof envelope.data?.analogAim === 'boolean') {
+          privateAnalogAim = envelope.data.analogAim;
+          if (envelope.data.analogAim !== analogAimSupported) {
+            const previousStyle = controllerPad.dataset.style;
+            analogAimSupported = envelope.data.analogAim;
+            if (activeControllerDescriptor && !controllerPanel.hidden) {
+              const resolved = resolveControllerLayout(activeControllerDescriptor);
+              const nextStyle = resolved.supportsTwinSticks && analogAimSupported && preferredTouchStyle === 'sticks'
+                ? 'sticks'
+                : 'dpads';
+              syncSticksButton(resolved);
+              if (nextStyle !== previousStyle) {
+                clearInputs();
+                syncPressedVisuals(0);
+                session?.releaseAllInputs?.();
+                renderControllerPad(activeControllerDescriptor);
+              }
+            }
+          }
+        }
+        if (typeof envelope.data?.pictureHeld !== 'boolean') return;
         const { pictureHeld, pictureRevision } = envelope.data;
         if (!Number.isSafeInteger(pictureRevision) || pictureRevision <= latestPicture) return;
         latestPicture = pictureRevision;
@@ -505,6 +889,18 @@ export function mountJoinController(root, options = {}) {
     registerPadButton(menuButton, REMOTE_ACTION.MENU);
   }
 
+  sticksButton?.addEventListener('click', (event) => {
+    if (!activeControllerDescriptor || !analogAimSupported) return;
+    clearInputs();
+    syncPressedVisuals(0);
+    session?.releaseAllInputs?.();
+    preferredTouchStyle = preferredTouchStyle === 'sticks' ? 'dpads' : 'sticks';
+    writePreferredTouchStyle(storage, preferredTouchStyle);
+    renderControllerPad(activeControllerDescriptor);
+    announceStatus(preferredTouchStyle === 'sticks' ? 'Twin Sticks enabled.' : 'D-Pads enabled.');
+    if (event.detail > 0) controllerPad.focus({ preventScroll: true });
+  });
+
   hapticsButton?.addEventListener('click', (event) => {
     hapticsEnabled = !hapticsEnabled;
     hapticsButton.setAttribute('aria-pressed', hapticsEnabled ? 'true' : 'false');
@@ -522,53 +918,144 @@ export function mountJoinController(root, options = {}) {
     if (!session || controllerPanel.hidden) return;
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     if (shouldIgnoreGlobalKey(event.target)) return;
-    if (event.target?.classList?.contains('pad-button') && (event.code === 'Space' || event.code === 'Enter')) {
+    if (
+      (event.target?.classList?.contains('pad-button') || event.target?.classList?.contains('pad-stick-assist'))
+      && (event.code === 'Space' || event.code === 'Enter')
+    ) {
       return;
     }
     const bit = keyboardCodeToBit(event.code, controllerPad.dataset.layout);
     if (!bit) return;
     event.preventDefault();
     if (event.repeat) return;
-    pushInputMask(combiner.pressKey(event.code, bit));
+    combiner.pressKey(event.code, bit);
+    publishCurrentInput();
   };
 
   const handleKeyUp = (event) => {
     if (!session || controllerPanel.hidden) return;
+    const before = combiner.currentMask();
+    combiner.releaseButtonKeyCode(event.code);
     const bit = keyboardCodeToBit(event.code, controllerPad.dataset.layout);
-    if (!bit) return;
-    pushInputMask(combiner.releaseKey(event.code));
+    if (bit) {
+      combiner.releaseKey(event.code);
+    }
+    if (combiner.currentMask() !== before) {
+      publishCurrentInput();
+    }
   };
 
   const releaseAll = () => {
     if (!session) return;
-    pushInputMask(clearInputs());
+    clearInputs();
+    syncPressedVisuals(0);
     session.releaseAllInputs();
   };
 
   /** Finger presses not known to have ended, oldest first. A mouse or a pen is never among them. */
   const fingers = new Set();
-  const noteFinger = ({ pointerId, pointerType }) => {
+
+  function removePendingTouchPointer(pointerId) {
+    for (let index = pendingTouchPointers.length - 1; index >= 0; index -= 1) {
+      if (pendingTouchPointers[index].pointerId === pointerId) {
+        pendingTouchPointers.splice(index, 1);
+      }
+    }
+  }
+
+  function pairPendingTouches(changedTouches) {
+    const claimed = new Set(touchIdByPointerId.values());
+    for (const touch of changedTouches) {
+      if (claimed.has(touch.identifier) || pendingTouchPointers.length === 0) continue;
+      let bestIndex = 0;
+      let bestDistance = Number.POSITIVE_INFINITY;
+      for (let index = 0; index < pendingTouchPointers.length; index += 1) {
+        const candidate = pendingTouchPointers[index];
+        const distance = Math.hypot(touch.clientX - candidate.clientX, touch.clientY - candidate.clientY);
+        if (distance <= bestDistance) {
+          bestDistance = distance;
+          bestIndex = index;
+        }
+      }
+      const [matched] = pendingTouchPointers.splice(bestIndex, 1);
+      touchIdByPointerId.set(matched.pointerId, touch.identifier);
+      claimed.add(touch.identifier);
+    }
+  }
+
+  const noteFinger = ({ pointerId, pointerType, clientX = 0, clientY = 0 }) => {
     if (pointerType !== 'touch') return;
     fingers.delete(pointerId);
     fingers.add(pointerId);
+    removePendingTouchPointer(pointerId);
+    pendingTouchPointers.push({ pointerId, clientX, clientY });
   };
 
-  /** A phone that takes a touch for a gesture of its own may never say the finger lifted. Its list
-      of fingers still on the screen is right all the same, so a control nobody holds is let go. */
+  const forgetFinger = ({ pointerId, pointerType }) => {
+    if (pointerType !== 'touch') return;
+    if (thumbs.has(pointerId) || padButtonPointers.has(pointerId)) return;
+    fingers.delete(pointerId);
+    touchIdByPointerId.delete(pointerId);
+    removePendingTouchPointer(pointerId);
+  };
+
+  const handleWindowPointerEnd = (event) => {
+    const releasedThumb = thumbs.delete(event.pointerId);
+    const releasedButton = padButtonPointers.delete(event.pointerId);
+    if (releasedThumb || releasedButton) {
+      combiner.releasePointer(event.pointerId);
+      publishCurrentInput();
+    }
+    if (event.pointerType === 'touch') {
+      fingers.delete(event.pointerId);
+      touchIdByPointerId.delete(event.pointerId);
+      removePendingTouchPointer(event.pointerId);
+    }
+  };
+
+  /** Reconcile tracked touch pointers against the browser's active touch list on every touch
+      event so losing one thumb during two-thumb play releases that control right away. */
   const dropLostTouches = (event) => {
     const starting = event.type === 'touchstart';
-    if (event.touches.length > (starting ? 1 : 0)) return;
-    const keptId = starting ? [...fingers].at(-1) : null;
-    const before = combiner.currentMask();
-    for (const finger of fingers) {
-      if (finger === keptId) continue;
+    const activeTouches = [...(event.touches ?? [])];
+    if (starting && event.changedTouches) {
+      pairPendingTouches([...event.changedTouches]);
+    }
+    const activeTouchIds = new Set(activeTouches.map((touch) => touch.identifier));
+    const before = combiner.currentState();
+    const toDrop = new Set();
+
+    if (activeTouches.length === 0) {
+      pendingTouchPointers.length = 0;
+      for (const finger of fingers) toDrop.add(finger);
+    } else if (activeTouches.length === 1 && starting) {
+      const keptId = [...fingers].at(-1);
+      for (const finger of fingers) {
+        if (finger !== keptId) toDrop.add(finger);
+      }
+    } else {
+      for (const [pointerId, touchId] of touchIdByPointerId.entries()) {
+        if (!activeTouchIds.has(touchId)) toDrop.add(pointerId);
+      }
+    }
+
+    for (const finger of toDrop) {
       fingers.delete(finger);
+      touchIdByPointerId.delete(finger);
+      removePendingTouchPointer(finger);
       thumbs.delete(finger);
+      thumbs.delete(finger);
+      padButtonPointers.delete(finger);
+      for (const binder of stickBinders) binder.releasePointer(finger);
+      for (const releaseAimPointer of aimAssistReleasePointers) releaseAimPointer(finger);
       combiner.releasePointer(finger);
     }
-    if (combiner.currentMask() !== before) pushInputMask(combiner.currentMask());
+    if (!statesEqual(before, combiner.currentState())) {
+      publishCurrentInput();
+    }
   };
-  const touchListeners = [['pointerdown', noteFinger], ['touchstart', dropLostTouches],
+  const touchListeners = [['pointerdown', noteFinger], ['pointerup', forgetFinger],
+    ['pointercancel', forgetFinger], ['touchstart', dropLostTouches],
     ['touchend', dropLostTouches], ['touchcancel', dropLostTouches]];
   // On the way down, so the newest finger is known whatever a control does with the event.
   const touchListening = { capture: true, passive: true };
@@ -583,6 +1070,8 @@ export function mountJoinController(root, options = {}) {
 
   windowTarget?.addEventListener?.('keydown', handleKeyDown);
   windowTarget?.addEventListener?.('keyup', handleKeyUp);
+  windowTarget?.addEventListener?.('pointerup', handleWindowPointerEnd);
+  windowTarget?.addEventListener?.('pointercancel', handleWindowPointerEnd);
   windowTarget?.addEventListener?.('blur', releaseAll);
   windowTarget?.addEventListener?.('pagehide', handlePageHide);
   for (const [type, listener] of touchListeners) windowTarget?.addEventListener?.(type, listener, touchListening);
@@ -601,9 +1090,12 @@ export function mountJoinController(root, options = {}) {
   return {
     joinRoom,
     destroy() {
+      disposeStickBinders();
       clearAllPulseTimers();
       windowTarget?.removeEventListener?.('keydown', handleKeyDown);
       windowTarget?.removeEventListener?.('keyup', handleKeyUp);
+      windowTarget?.removeEventListener?.('pointerup', handleWindowPointerEnd);
+      windowTarget?.removeEventListener?.('pointercancel', handleWindowPointerEnd);
       windowTarget?.removeEventListener?.('blur', releaseAll);
       windowTarget?.removeEventListener?.('pagehide', handlePageHide);
       for (const [type, listener] of touchListeners) windowTarget?.removeEventListener?.(type, listener, touchListening);
