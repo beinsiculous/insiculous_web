@@ -442,7 +442,7 @@ page, with the game’s achievement count under it (this device’s progress onc
 there; `gameAchievementProgress` counts it the way the board’s heading does); the “edit on the playground” button is on the play page of a game whose rules are scripts on
 the playground (`playgroundProject` in its frontmatter; Tong today) — and carries a
 game-achievements board under it. A visitor with no profile is offered one where
-achievements happen: `/` and `/fortknight/` carry Create-a-profile buttons, and the first time an
+achievements happen: `/` carries a Create-a-profile button, and the first time an
 achievement exists with no profile saved, the naming dialog (`askProfileName` in
 `src/lib/profile-name-dialog.js`) opens — once ever, the settled flag riding beside the store under
 `beinsiculous.achievements.profile-prompt`.
