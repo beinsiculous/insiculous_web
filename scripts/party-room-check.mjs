@@ -137,9 +137,14 @@ async function hostTong(browser, origin, errors) {
   return { page, roomCode, tap };
 }
 
+/** Where both tongs stand in the next frame, null for one that cannot be seen. */
+function glimpseTongs(page, playerTwo) {
+  return within(FRAME_MILLISECONDS, "Tong's next frame", page.evaluate((seat) => window.tongRows(seat), playerTwo));
+}
+
 /** Where both tongs stand. A tong that cannot be seen fails here, never passes as one that moved. */
 async function readTongs(page, playerTwo) {
-  const rows = await within(FRAME_MILLISECONDS, "Tong's next frame", page.evaluate((seat) => window.tongRows(seat), playerTwo));
+  const rows = await glimpseTongs(page, playerTwo);
   assert.ok(rows.left !== null && rows.right !== null, `both tongs stand in view with ${playerTwo} P2 (rows ${rows.left} and ${rows.right})`);
   return rows;
 }
@@ -277,15 +282,28 @@ async function checkGuestPlays(browser, origin, host, { direct, action }, errors
 
     // Aim turns the tong about its middle, so its grips stand below it aiming up and above it aiming down. The aim stays
     // when its button is let go, which is what leaves a thumb free for the jaws.
-    const aimed = async (aim) => {
+    const aimed = async (aim, isTurned, waitMilliseconds) => {
+      // Halfway round, the grips swing out of the columns they are read in, so a tong out of sight is still turning.
+      const hasTurned = async () => {
+        const { right } = await glimpseTongs(host.page, "remote");
+        return right !== null && isTurned(right);
+      };
       await page.locator(`#controller-pad [data-action="${aim}"]`).hover();
       await page.mouse.down();
-      await delay(AIM_TURN_MILLISECONDS);
+      const deadline = Date.now() + waitMilliseconds;
+      while (!(await hasTurned()) && Date.now() < deadline) await delay(20);
       await page.mouse.up();
       await delay(AIM_TURN_MILLISECONDS);
       return (await readTongs(host.page, "remote")).right;
     };
-    const [up, down] = [await aimed("aim-up"), await aimed("aim-down")];
+    // The tong may already aim down, which nothing would show, so this first turn is only given time. Should it come
+    // late, the lowest row seen while aiming up still takes it in.
+    let lowest = await aimed("aim-down", () => false, AIM_TURN_MILLISECONDS);
+    const up = await aimed("aim-up", (row) => {
+      lowest = Math.min(lowest, row);
+      return row - lowest >= AIMED_ROWS;
+    }, WAIT_MILLISECONDS);
+    const down = await aimed("aim-down", (row) => up - row >= AIMED_ROWS, WAIT_MILLISECONDS);
     assert.ok(up - down >= AIMED_ROWS, `${transport}: aim turns player 2's tong (grips at row ${up} aiming up, ${down} aiming down)`);
 
     await host.page.evaluate((name) => window.dispatchEvent(new CustomEvent(name, {

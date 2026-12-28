@@ -20,10 +20,10 @@ controller:
     - action: 'action-1'
       label: 'Start'
 screenshots:
-  - src: '/images/bratdog-play-2026-12.png'
-    alt: 'P2 doubles back on a long tail while P1 trots across a kitchen with two pretzels on the floor.'
-  - src: '/images/bratdog-players-2026-12.png'
-    alt: 'The guest in seat P2 looks up in the Turn pose, with smoke spots and a spiked collar.'
+  - src: '/images/bratdog-play-outfits.png'
+    alt: 'P1 rounds a corner as a chili dog and P2 as a pig in a blanket, with a bacon bone and a pretzel on the floor.'
+  - src: '/images/bratdog-players-outfits.png'
+    alt: 'The guest in seat P2 looks up in the Turn pose, dressed as a pig in a blanket with a bow and pig ears.'
 editorScreenshot:
   src: '/images/bratdog-play.png'
   alt: 'Frank rounds a corner in a spiked collar. Beans turns the other way in a picnic bow.'

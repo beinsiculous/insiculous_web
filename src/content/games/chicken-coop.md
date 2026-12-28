@@ -22,10 +22,10 @@ controller:
 width: 720
 height: 768
 screenshots:
-  - src: '/images/chicken-coop-play-2026-12.png'
-    alt: 'A speckled chicken in a chef hat and a golden one in an eggshell hop between the sushi carts.'
-  - src: '/images/chicken-coop-players-2026-12.png'
-    alt: 'The guest in seat P2 is a golden barred chicken in an eggshell that spreads its wings in the Hop up pose.'
+  - src: '/images/chicken-coop-play-outfits.png'
+    alt: 'A speckled chicken with a pink mohawk flaps between two sushi carts while a golden one in a straw hat and overalls waits on the sidewalk.'
+  - src: '/images/chicken-coop-players-outfits.png'
+    alt: 'The guest in seat P2 is a golden barred chicken in a straw hat, a red bandana and blue overalls.'
 editorScreenshot:
   src: '/images/chicken-coop-play.png'
   alt: 'All five nests are full. One chick still wears its chef hat while both players now wear eggshells.'
