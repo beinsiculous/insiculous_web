@@ -366,6 +366,26 @@ export function inventedTabsWithEmojis() {
   return tabs;
 }
 
+/** inventedTabs laid out another way, as a fort may: the people on `Operations`, the days on
+ *  `Health`, and the health reminders, which no type claims, on `Friends&Family`. */
+export function inventedTabsMoved() {
+  const tabs = inventedTabs();
+  const [people, days, reminders] = ["Friends&Family", "Operations", "Health"].map((tab) => rowsOf(tabs, tab));
+  tabs.find((entry) => entry.tab === "Operations").rows = people;
+  tabs.find((entry) => entry.tab === "Health").rows = days;
+  tabs.find((entry) => entry.tab === "Friends&Family").rows = reminders;
+  return tabs;
+}
+
+/** inventedTabs for a fort that names no blocks of the day and no rooms: both are a fort's to leave out. */
+export function inventedTabsWithoutBlocksOrRooms() {
+  const tabs = inventedTabs();
+  rowsOf(tabs, "Work")[0].splice(0, 2, "Shift", "Hours");
+  const [cleaningHeaders] = rowsOf(tabs, "Cleaning");
+  cleaningHeaders[cleaningHeaders.indexOf("Room")] = "Place";
+  return tabs;
+}
+
 /** The rows of one tab of a slab built by inventedTabs, header row first. */
 export function rowsOf(tabs, tabName) {
   return tabs.find((entry) => entry.tab === tabName).rows;

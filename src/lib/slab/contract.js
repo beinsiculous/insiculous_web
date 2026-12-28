@@ -67,19 +67,7 @@ export const RULES_ROW_WORDS = Object.freeze({
 /** The mark before this one, named only to tell a fort that still writes it what to write instead. */
 export const FORMER_OFF_SCREEN_MARK = "*";
 
-/** Headers a fort cannot star, on a tab that has them. The site reads these columns to lay out the
- *  fortnight, to match a room to its inspection, to know who a row is for and to make each person's
- *  keep, so a cell of one is never only for display, and a star at its end would change what it says.
- *  The other columns the site reads are read and shown both, so a fort may still keep one off the screen. */
-export const HEADERS_THE_SITE_READS = Object.freeze({
-  Cleaning: ["Room"],
-  "Friends&Family": ["Code", "Keep", "Responsibility"],
-  Operations: ["Day Key", "Weekday", "7:30 AM Inspection"],
-  Events: ["Day Key", "Category"],
-  Tasks: ["Day Key", "Category"],
-});
-
-/** The column of the `Operations` tab that names the room a day inspects, a `Room` of the `Cleaning` tab. */
+/** The column of the days tab that names the room a day inspects, a `Room` of the rooms tab. */
 export const INSPECTION_HEADER = "7:30 AM Inspection";
 
 /** A column the site reads when a tab has it: an emoji for each row. On a tab whose rows are the slices
