@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { beforeEach, test } from 'node:test';
 import { deleteProfileWithKeep } from '../src/lib/keeps/profile-keeps.js';
 import { profileSaverFor, renamePlayer, savePlayer } from '../src/lib/save-player.js';
-import { parsePlayerCode, playerOf, suggestPlayerCode } from '../src/lib/shared/player-code.js';
+import { parsePlayerCode, playerOf, profilePictureOf, suggestPlayerCode } from '../src/lib/shared/player-code.js';
 import { PLAYER_MIRROR_KEY, playerMirror } from '../src/lib/shared/player-mirror.js';
 import {
   createProfile, deleteProfile, duplicateProfile, loadSettings, mergeImportedSettings, profileIds, renameProfile, saveSettings, switchProfile,
@@ -97,6 +97,18 @@ test('a save changes only what it was given', async () => {
   assert.deepEqual(mirror().profiles[0], {
     id: 'one', code: 'ON', color: 'sky', looks: { tong: { base: 'ice', accessory: null }, bratdog: { base: 'grill', accessory: 'bow' } },
   });
+});
+
+test('a profile picture is saved, kept out of what the games read, and taken off again', async () => {
+  saveProfiles(['one', { code: 'ON' }]);
+  await savePlayer({ profileId: 'one', picture: 'tong' });
+  assert.equal(profilePictureOf(loadSettings().weightsProfiles.one), 'tong');
+  assert.deepEqual(mirror().profiles[0], { id: 'one', code: 'ON', looks: {} });
+  await savePlayer({ profileId: 'one', color: 'sky' });
+  assert.equal(profilePictureOf(loadSettings().weightsProfiles.one), 'tong', 'another save leaves the picture');
+  await assert.rejects(savePlayer({ profileId: 'one', picture: 'Not A Game' }), /cannot be saved/);
+  await savePlayer({ profileId: 'one', picture: null });
+  assert.equal('picture' in loadSettings().weightsProfiles.one, false);
 });
 
 test('two tabs saving at once both keep their change', async () => {

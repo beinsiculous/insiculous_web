@@ -1,0 +1,38 @@
+---
+// One game's look and gear, with every choice its wardrobe offers. The Profile page's Achievements
+// carries one for each game, and src/lib/player-page.js fills it in and saves it.
+interface Props { wardrobe: { slug: string, title: string } & import("../lib/wardrobe.js").Wardrobe }
+const { slug, title, places, looks } = Astro.props.wardrobe;
+---
+<form class="player-form player-game" data-slug={slug}>
+  <div class="player-preview" data-preview role="img" aria-label={looks[0].label}><img src={looks[0].picture} alt="" width="192" height="192" /></div>
+  <div class="player-form">
+    <fieldset class="player-choices">
+      <legend>Look</legend>
+      {looks.map((look) => (
+        <label>
+          <input type="radio" name={`${slug}-look`} value={look.id} />
+          <img src={look.picture} alt="" width="64" height="64" loading="lazy" />
+          {look.label}
+        </label>
+      ))}
+    </fieldset>
+    {looks.map((look, index) => places.map((place) => (
+      <fieldset class="player-choices" data-gear-of={look.id} hidden={index > 0}>
+        <legend>{place.label}</legend>
+        {[{ id: "", label: "None", picture: look.picture }, ...look.gear.filter((item) => item.place === place.id)].map((item) => (
+          <label>
+            <input type="radio" name={`${slug}-${place.id}-${look.id}`} value={item.id} data-place={place.id} />
+            <img src={item.picture} alt="" width="64" height="64" loading="lazy" />
+            {item.label}
+          </label>
+        ))}
+      </fieldset>
+    )))}
+    <div class="button-row">
+      <button type="submit">Save {title} look</button>
+      <span class="muted" data-status role="status"></span>
+      <button type="button" class="save-mark" hidden><span aria-hidden="true">✓</span><span class="visually-hidden">Save every change on this page</span></button>
+    </div>
+  </div>
+</form>

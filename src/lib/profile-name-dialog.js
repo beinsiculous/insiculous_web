@@ -26,6 +26,12 @@ function buildDialog() {
       <label class="inline-field">Name <input type="text" id="nameDialogInput" autocomplete="off" required /></label>
       <label class="inline-field" id="nameDialogCodeField">Code <input type="text" id="nameDialogCode" autocomplete="off" autocapitalize="characters" aria-describedby="nameDialogCodeHint" /></label>
       <p class="muted" id="nameDialogCodeHint">1 to 3 letters or numbers. It names you in every game, and anyone playing with you sees it.</p>
+      <fieldset class="name-dialog-pictures" id="nameDialogPictures">
+        <legend>Profile picture</legend>
+        <div class="name-dialog-picture-choices"></div>
+        <button type="button" class="name-dialog-regenerate-picture">Regenerate picture</button>
+        <span class="muted" id="nameDialogPictureStatus" role="status"></span>
+      </fieldset>
       <p class="muted name-dialog-error" id="nameDialogError" role="status" aria-live="polite"></p>
       <div class="button-row">
         <button type="button" class="name-dialog-cancel">Cancel</button>
@@ -35,6 +41,32 @@ function buildDialog() {
     </form>`;
   document.body.appendChild(element);
   return element;
+}
+
+/** The pictures a new profile can be given, which the page's layout wrote for this dialog
+ *  (src/components/ProfilePictureChoices.astro), each with its image. A page without them offers none. */
+function readPictureChoices() {
+  try {
+    const choices = JSON.parse(document.getElementById("profilePictureChoices")?.textContent ?? "[]");
+    return choices.map((choice) => ({ ...choice, image: Object.assign(new Image(48, 48), { src: choice.picture, alt: "" }) }));
+  } catch {
+    return [];
+  }
+}
+
+// Read as the page opens, and the same images shown every time. The dialog also opens while a
+// household's file is being read on Slabs to keep, where the page asks the network for nothing
+// (scripts/offline-check.mjs), so it cannot be the dialog's opening that fetches them.
+const pictureChoices = typeof document === "undefined" ? [] : readPictureChoices();
+
+/** One radio of the picture choices, checked when it is `chosen`. */
+function pictureChoice({ slug, title, image }, chosen) {
+  const label = document.createElement("label");
+  const radio = Object.assign(document.createElement("input"), { type: "radio", name: "nameDialogPicture", value: slug, checked: slug === chosen });
+  label.append(radio);
+  if (image) label.append(image);
+  label.append(title);
+  return label;
 }
 
 /** Ask for a profile name, and commit it from inside the dialog. Resolves to the chosen name, or null
@@ -49,6 +81,8 @@ function buildDialog() {
  *  `takenIds` is what Regenerate avoids — every id the commit would reject, the active one included.
  *  `takenCodes`, when given, asks for the player's code too: `commit` gets it as its second argument.
  *  They are the codes a suggestion avoids. Two profiles may share one; two people in a match may not.
+ *  `withPicture` asks for a profile picture too, where the page has any to offer: `commit` gets the
+ *  slug of the game whose look it is, or null for none, as its third argument.
  *  `canCancel` false = the thing being named already exists, so there is nothing to cancel.
  *
  *  The typed lines below are what the TypeScript-checked callers (the studio pages) compile
@@ -62,9 +96,10 @@ function buildDialog() {
  *  @param {string} [options.confirmLabel]
  *  @param {boolean} [options.canCancel]
  *  @param {string[]} [options.takenCodes]
- *  @param {(typedName: string, code: string) => (string | null | undefined)} options.commit
+ *  @param {boolean} [options.withPicture]
+ *  @param {(typedName: string, code: string, picture: string | null) => (string | null | undefined)} options.commit
  */
-export function askProfileName({ title, name, takenIds = [], confirmLabel = "Save name", canCancel = false, takenCodes, commit }) {
+export function askProfileName({ title, name, takenIds = [], confirmLabel = "Save name", canCancel = false, takenCodes, withPicture = false, commit }) {
   if (pending) return pending; // a second ask while one is open joins it rather than throwing InvalidStateError
   dialog = dialog || buildDialog();
   const form = dialog.querySelector("form");
@@ -92,6 +127,16 @@ export function askProfileName({ title, name, takenIds = [], confirmLabel = "Sav
   codeInput.value = "";
   suggestCode();
 
+  const pictures = withPicture ? pictureChoices : [];
+  const pictureField = dialog.querySelector("#nameDialogPictures");
+  const pictureList = dialog.querySelector(".name-dialog-picture-choices");
+  const pictureStatus = dialog.querySelector("#nameDialogPictureStatus");
+  const regeneratePictureButton = dialog.querySelector(".name-dialog-regenerate-picture");
+  const chosenPicture = () => pictureList.querySelector("input:checked")?.value || null;
+  pictureField.hidden = pictures.length === 0;
+  pictureStatus.textContent = "";
+  pictureList.replaceChildren(...[{ slug: "", title: "None", image: null }, ...pictures].map((choice) => pictureChoice(choice, "")));
+
   pending = new Promise((resolve) => {
     let chosen = null; // set by a commit that went through; anything else is a dismissal
 
@@ -109,7 +154,7 @@ export function askProfileName({ title, name, takenIds = [], confirmLabel = "Sav
       }
       isSaving = true;
       try {
-        chosen = await withProfilesLock(() => commit(input.value, code) ?? input.value.trim());
+        chosen = await withProfilesLock(() => commit(input.value, code, chosenPicture()) ?? input.value.trim());
       } catch (problem) {
         error.textContent = problem.message; // stay open: without a Cancel button, closing here is a dead end
         input.focus();
@@ -131,7 +176,14 @@ export function askProfileName({ title, name, takenIds = [], confirmLabel = "Sav
       error.textContent = "";
       input.focus();
     };
+    const onRegeneratePicture = () => {
+      const others = pictures.filter(({ slug }) => slug !== chosenPicture());
+      const rolled = others[Math.floor(Math.random() * others.length)];
+      pictureList.querySelector(`input[value="${rolled.slug}"]`).checked = true;
+      pictureStatus.textContent = `${rolled.title}.`;
+    };
     const onClose = () => {
+      regeneratePictureButton.removeEventListener("click", onRegeneratePicture);
       form.removeEventListener("submit", onSubmit);
       input.removeEventListener("input", suggestCode);
       cancelButton.removeEventListener("click", onCancel);
@@ -142,6 +194,7 @@ export function askProfileName({ title, name, takenIds = [], confirmLabel = "Sav
       resolve(chosen);
     };
 
+    regeneratePictureButton.addEventListener("click", onRegeneratePicture);
     form.addEventListener("submit", onSubmit);
     input.addEventListener("input", suggestCode);
     cancelButton.addEventListener("click", onCancel);

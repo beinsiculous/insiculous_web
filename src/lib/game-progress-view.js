@@ -31,7 +31,9 @@ export function renderHighScores(container, slug) {
   container.append(list);
 }
 
-export function renderGameProgress(container, catalogs) {
+/** One row for each game. `addToRow(section, slug)` adds what a page has of its own to a game's
+ *  row, after the words. */
+export function renderGameProgress(container, catalogs, addToRow = () => {}) {
   container.textContent = "";
   const catalogsBySlug = new Map(catalogs.map((catalog) => [catalog.slug, catalog]));
   for (const { slug, title } of GAMES) {
@@ -54,7 +56,11 @@ export function renderGameProgress(container, catalogs) {
     const scores = document.createElement("div");
     scores.className = "game-progress-scores";
     renderHighScores(scores, slug);
-    section.append(heading, achievementLine, scores);
+    const words = document.createElement("div");
+    words.className = "game-progress-words";
+    words.append(heading, achievementLine, scores);
+    section.append(words);
+    addToRow(section, slug);
     container.append(section);
   }
 }

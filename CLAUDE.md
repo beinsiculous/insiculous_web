@@ -129,7 +129,7 @@ Named profiles per device still live at `settings.weightsProfiles` with one `act
 switched from the nav dropdown, whose last option, **New profile…**, asks for a name and creates one
 (`createProfile` saves it, so the dropdown lists it); that part is live and is
 `src/lib/shared/user-settings.js`. **A profile is whole and holds everything** (M, 2026-12-26):
-**Download profile** on `/profile/` saves one file with the profile and the achievements and high
+**Download profile** on `/profile/` (behind the **Edit profile** button beside the profile's name, with the name form, Import, Duplicate and Delete) saves one file with the profile and the achievements and high
 scores this browser recorded (`src/lib/profile-download.js`, `meta.format: "beinsiculous-profile"`),
 with or without its slab and its keep (two checkboxes; a part left out is absent from the file, which
 is not the `null` of a profile that has none), and **Import profile** reads that file back
@@ -481,8 +481,15 @@ active. Anything that changes the profiles reads them with
 reads as it starts: **the site writes it and the engine only reads it**. A
 running game saves through the function `GameEmbed` hands to the bundle's
 `set_profile_saver`. A bundle without that export ignores all of this.
-`/profile/player/` (`src/lib/player-page.js`) edits the active profile's player
-without loading a game. Every look on it is read at build time from the
+`/profile/` (`src/lib/player-page.js`) edits the active profile's player
+without loading a game (`/profile/player/`, its page until 2026-12-28, is a
+stub pointing at `/profile/#achievements`): code and color
+behind **Edit profile**, and each game's look behind the **Edit** button of its
+row in Achievements, which shows what is worn. A profile's `picture` names the
+game whose look is drawn beside its name; it is the profile's own, outside
+`player`, so the copy the games read never carries it. The profile-name dialog offers one
+wherever it creates a profile, from the choices `ProfilePictureChoices.astro`
+writes into both layouts. Every look on it is read at build time from the
 `wardrobe.json` in a game's bundle, never listed on the site.
 The code rule in `src/lib/shared/player-code.js` is a twin of the engine's.
 `scripts/check-game-progress-fixtures.sh` in the working set compares the

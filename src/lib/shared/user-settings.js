@@ -303,11 +303,16 @@ export function emptyProfile(id) {
   return { id, questionnaire: { answers: {} } };
 }
 
-/** A new profile with nothing in it but its player, saved and active at once. Saved, because only a
- *  saved profile is listed in the dropdown: one left unsaved would be lost the moment the person
- *  switched away from it. */
-export function createProfile(settings, typedName, player = {}) {
+/** A new profile with nothing in it but its player and its picture, saved and active at once. Saved,
+ *  because only a saved profile is listed in the dropdown: one left unsaved would be lost the moment
+ *  the person switched away from it.
+ *  @param {any} settings
+ *  @param {string} typedName
+ *  @param {object} [player]
+ *  @param {string | null} [picture] - the slug of the game whose look is the profile's picture */
+export function createProfile(settings, typedName, player = {}, picture = null) {
   const profile = emptyProfile(newProfileId(settings, typedName));
+  if (picture !== null) profile.picture = picture;
   return setActiveWeights(settings, Object.keys(player).length ? { ...profile, player } : profile);
 }
 
