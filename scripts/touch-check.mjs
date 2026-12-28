@@ -110,12 +110,21 @@ async function playByTouch(browser, origin, route, { orientation, viewport }) {
     };
     const touch = (type, points) => devtools.send('Input.dispatchTouchEvent', { type, touchPoints: points });
     const settle = (milliseconds = 350) => page.waitForTimeout(milliseconds);
+    const drag = async (start, end, wait = 120) => {
+      await touch('touchStart', [start]);
+      await settle(40);
+      await touch('touchMove', [end]);
+      await settle(80);
+      await touch('touchEnd', []);
+      await settle(wait);
+    };
     const tap = async (point, wait) => {
       await touch('touchStart', [point]);
       await settle(80);
       await touch('touchEnd', []);
       await settle(wait);
     };
+    const pressDirection = (point) => (controls.sticks ? drag(controls.moveCenter, point, 200) : tap(point));
     // The engine lights the selected row: which row is where is seen, not assumed.
     const expectSelected = async (expected, step) => {
       const plates = {};
@@ -255,7 +264,7 @@ async function playByTouch(browser, origin, route, { orientation, viewport }) {
     const choice = page.locator('#arcade-menu-choice');
     const isFirstRow = async () => /^(single|one|1)\b/i.test((await choice.textContent()).trim());
     if (controls.down) {
-      for (let press = 0; press < 10 && !await isFirstRow(); press += 1) await tap(controls.down);
+      for (let press = 0; press < 10 && !await isFirstRow(); press += 1) await pressDirection(controls.down);
     } else {
       // No Down on this pad: a finger sliding across a row highlights it and, unlike a tap, does not
       // choose it. Off the first row and back, so a slide that highlights nothing cannot pass.
@@ -313,7 +322,7 @@ async function playByTouch(browser, origin, route, { orientation, viewport }) {
     const back = await expectAnotherScreen(settings, 'back-from-settings', 'Menu leaves Settings');
     await expectSelected('settings', 'the tap opened Settings, so leaving it lands there');
     if (controls.down) {
-      await tap(controls.down);
+      await pressDirection(controls.down);
       await expectSelected('restart', 'the pad moves to Restart');
     }
     await tap(pauseRow(box, design, slug, 'restart'));
@@ -326,20 +335,38 @@ async function playByTouch(browser, origin, route, { orientation, viewport }) {
     // Two fingers at once: the engine lights each control for as long as its action is held.
     const left = { ...controls.left, id: 0 };
     const action = { ...controls.action, id: 1 };
-    const expectLit = async (expected, step) => {
-      const lit = [await brightness(page, left, 13), await brightness(page, action, 40)].map((value) => value > LIT);
-      assert.deepEqual(lit, expected, `${step}: [left, action] lit`);
-    };
-    await touch('touchStart', [left]);
-    await settle(100);
-    await touch('touchStart', [left, action]);
-    await settle(100);
-    await look('two-fingers');
-    await expectLit([true, true], 'two fingers hold two controls');
-    // DevTools lifts every finger at once; lifting one alone is the engine's own test.
-    await touch('touchEnd', []);
-    await settle(100);
-    await expectLit([false, false], 'lifting both lets go of both');
+    if (controls.sticks) {
+      const start = { ...controls.moveCenter, id: 0 };
+      const puck = { x: start.x - 27, y: start.y, id: 0 };
+      await touch('touchStart', [start]);
+      await settle(60);
+      await touch('touchMove', [puck]);
+      await settle(80);
+      await touch('touchStart', [puck, action]);
+      await settle(100);
+      await look('two-fingers');
+      const lit = [await brightness(page, puck, 2), await brightness(page, action, 40)].map((value) => value > LIT);
+      assert.deepEqual(lit, [true, true], 'two fingers hold stick and Grip');
+      await touch('touchEnd', []);
+      await settle(100);
+      const released = [await brightness(page, puck, 2), await brightness(page, action, 40)].map((value) => value > LIT);
+      assert.deepEqual(released, [false, false], 'lifting both lets go of both');
+    } else {
+      const expectLit = async (expected, step) => {
+        const lit = [await brightness(page, left, 13), await brightness(page, action, 40)].map((value) => value > LIT);
+        assert.deepEqual(lit, expected, `${step}: [left, action] lit`);
+      };
+      await touch('touchStart', [left]);
+      await settle(100);
+      await touch('touchStart', [left, action]);
+      await settle(100);
+      await look('two-fingers');
+      await expectLit([true, true], 'two fingers hold two controls');
+      // DevTools lifts every finger at once; lifting one alone is the engine's own test.
+      await touch('touchEnd', []);
+      await settle(100);
+      await expectLit([false, false], 'lifting both lets go of both');
+    }
 
     // The same fingers beside the game do move the page, or the check above would show nothing.
     await page.evaluate(() => window.scrollTo(0, 0));

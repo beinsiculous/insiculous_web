@@ -208,6 +208,7 @@ export function resolveControllerLayout(controller) {
       layout: 'move-aim-action',
       directionalMode: 'dpad',
       diagonals: true,
+      supportsTwinSticks: true,
       directions: [
         { action: 'move-up', bit: REMOTE_ACTION.MOVE_UP, label: 'Move up', symbol: '▲' },
         { action: 'move-left', bit: REMOTE_ACTION.MOVE_LEFT, label: 'Move left', symbol: '◀' },
@@ -257,21 +258,79 @@ export function directionBitsAt(directions, { mode, diagonals = false }, offset,
   return reachX > reachY ? across : along;
 }
 
-// Tracks multi-touch pointers, held keyboard codes, focused-button key presses,
-// and synthesized click pulses independently so releasing one source never clears another.
+/**
+ * Convert analog aim axes and `AIM_HOLD` into the legacy 15-bit mask accepted by older game
+ * bundles that lack `set_remote_player_axes`. `+aimY` is up.
+ */
+export function legacyMaskFromAxes(actionMask, aimX = 0, aimY = 0) {
+  let mask = actionMask & REMOTE_ACTION.KNOWN_MASK;
+  if ((mask & REMOTE_ACTION.AIM_HOLD) !== 0) {
+    mask = (mask & ~REMOTE_ACTION.AIM_HOLD) | REMOTE_ACTION.ACTION_1;
+  }
+  const reachX = Math.abs(aimX);
+  const reachY = Math.abs(aimY);
+  if (reachX > 0 || reachY > 0) {
+    const across = aimX < 0 ? REMOTE_ACTION.AIM_LEFT : REMOTE_ACTION.AIM_RIGHT;
+    const along = aimY < 0 ? REMOTE_ACTION.AIM_DOWN : REMOTE_ACTION.AIM_UP;
+    const diagonal = Math.min(reachX, reachY) > Math.max(reachX, reachY) * 0.414;
+    if (diagonal) mask |= across | along;
+    else mask |= reachX > reachY ? across : along;
+  }
+  return mask;
+}
+
+export function statesEqual(first, second) {
+  return first.actionMask === second.actionMask
+    && first.moveX === second.moveX
+    && first.moveY === second.moveY
+    && first.aimX === second.aimX
+    && first.aimY === second.aimY;
+}
+
+// Tracks multi-touch pointers, floating thumbsticks, held keyboard codes, focused-button key
+// presses, and synthesized click pulses independently so releasing one source never clears another.
 export function createInputCombiner() {
   const pointers = new Map();
+  const moveSticks = new Map();
+  const aimSticks = new Map();
   const keys = new Map();
-  const buttonKeys = new Set();
+  const buttonKeys = new Map();
   const pulses = new Set();
 
   function currentMask() {
     let mask = 0;
     for (const bit of pointers.values()) mask |= bit;
+    for (const stick of aimSticks.values()) mask |= stick.engageBit;
     for (const bit of keys.values()) mask |= bit;
     for (const bit of buttonKeys.values()) mask |= bit;
     for (const bit of pulses.values()) mask |= bit;
     return mask & REMOTE_ACTION.KNOWN_MASK;
+  }
+
+  function currentState() {
+    let moveX = 0;
+    let moveY = 0;
+    for (const stick of moveSticks.values()) {
+      moveX = stick.x;
+      moveY = stick.y;
+    }
+    let aimX = 0;
+    let aimY = 0;
+    for (const stick of aimSticks.values()) {
+      aimX = stick.x;
+      aimY = stick.y;
+    }
+    return { actionMask: currentMask(), moveX, moveY, aimX, aimY };
+  }
+
+  function setMoveStick(pointerId, moveX, moveY) {
+    moveSticks.set(pointerId, { x: moveX, y: moveY });
+    return currentState();
+  }
+
+  function setAimStick(pointerId, aimX, aimY, engageBit = 0) {
+    aimSticks.set(pointerId, { x: aimX, y: aimY, engageBit });
+    return currentState();
   }
 
   function pressPointer(pointerId, bit) {
@@ -282,6 +341,8 @@ export function createInputCombiner() {
 
   function releasePointer(pointerId) {
     pointers.delete(pointerId);
+    moveSticks.delete(pointerId);
+    aimSticks.delete(pointerId);
     return currentMask();
   }
 
@@ -296,14 +357,27 @@ export function createInputCombiner() {
     return currentMask();
   }
 
-  function pressButtonKey(bit) {
+  function pressButtonKey(bit, keyCode = '') {
     if (!bit) return currentMask();
-    buttonKeys.add(bit);
+    buttonKeys.set(`${bit}:${keyCode}`, bit);
     return currentMask();
   }
 
-  function releaseButtonKey(bit) {
-    buttonKeys.delete(bit);
+  function releaseButtonKey(bit, keyCode = null) {
+    if (keyCode === null) {
+      for (const [entryKey, entryBit] of buttonKeys.entries()) {
+        if (entryBit === bit) buttonKeys.delete(entryKey);
+      }
+    } else {
+      buttonKeys.delete(`${bit}:${keyCode}`);
+    }
+    return currentMask();
+  }
+
+  function releaseButtonKeyCode(keyCode) {
+    for (const entryKey of buttonKeys.keys()) {
+      if (entryKey.endsWith(`:${keyCode}`)) buttonKeys.delete(entryKey);
+    }
     return currentMask();
   }
 
@@ -320,6 +394,8 @@ export function createInputCombiner() {
 
   function clearAll() {
     pointers.clear();
+    moveSticks.clear();
+    aimSticks.clear();
     keys.clear();
     buttonKeys.clear();
     pulses.clear();
@@ -328,12 +404,16 @@ export function createInputCombiner() {
 
   return {
     currentMask,
+    currentState,
+    setMoveStick,
+    setAimStick,
     pressPointer,
     releasePointer,
     pressKey,
     releaseKey,
     pressButtonKey,
     releaseButtonKey,
+    releaseButtonKeyCode,
     pressPulse,
     releasePulse,
     clearAll,

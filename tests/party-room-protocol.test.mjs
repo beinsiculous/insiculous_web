@@ -5,11 +5,13 @@ import { test } from 'node:test';
 import {
   DEFAULT_REMOTE_INPUT_TIMEOUT_MS,
   MAX_PAYLOAD_BYTES,
+  MAX_WIRE_AIM_RELEASES,
   REMOTE_ACTION,
   ROOM_CODE_ALPHABET,
   ROOM_CODE_LENGTH,
   ROOM_CUE_EVENT,
   ROOM_PROTOCOL_VERSION,
+  createHeartbeatEnvelope,
   createHostControlEnvelope,
   createHostInitEnvelope,
   createInputEnvelope,
@@ -20,6 +22,7 @@ import {
   sanitizeActionMask,
   sanitizeAxis,
   sanitizeControllerDescriptor,
+  validateEnvelopeObject,
 } from '../src/lib/party-room/protocol.js';
 
 test('REMOTE_ACTION bitmask and constants stay pinned to the insiculous_2d Rust contract', () => {
@@ -41,7 +44,8 @@ test('REMOTE_ACTION bitmask and constants stay pinned to the insiculous_2d Rust 
   assert.equal(REMOTE_ACTION.AIM_RIGHT, 1 << 12);
   assert.equal(REMOTE_ACTION.AIM_DOWN, 1 << 13);
   assert.equal(REMOTE_ACTION.AIM_UP, 1 << 14);
-  assert.equal(REMOTE_ACTION.KNOWN_MASK, (1 << 15) - 1);
+  assert.equal(REMOTE_ACTION.AIM_HOLD, 1 << 15);
+  assert.equal(REMOTE_ACTION.KNOWN_MASK, (1 << 16) - 1);
 });
 
 test('room code alphabet has 32 unambiguous symbols and excludes 0, O, 1, and I', () => {
@@ -98,8 +102,122 @@ test('parseEnvelope validates Stage 1 and Stage 2 envelopes and rejects malforme
     mask: REMOTE_ACTION.MOVE_UP,
     moveX: 1,
     moveY: -0.5,
+    aimX: 0,
+    aimY: 0,
     seq: 4,
   });
+
+  const aimReleaseRaw = JSON.stringify(createInputEnvelope({
+    seat: 1,
+    actionMask: REMOTE_ACTION.AIM_HOLD,
+    moveX: 0.25,
+    moveY: -0.25,
+    aimX: 2.5,
+    aimY: Number.NaN,
+    aimReleaseSeq: 3,
+    releaseAimX: -0.6,
+    releaseAimY: 0.8,
+    sequence: 9,
+  }));
+  const parsedAim = parseChannelEnvelope(aimReleaseRaw);
+  assert.equal(parsedAim.ok, true);
+  assert.deepEqual(parsedAim.message, {
+    v: 1,
+    t: 'input',
+    seat: 1,
+    mask: REMOTE_ACTION.AIM_HOLD,
+    moveX: 0.25,
+    moveY: -0.25,
+    aimX: 1,
+    aimY: 0,
+    aimReleaseSeq: 3,
+    releaseAimX: -0.6,
+    releaseAimY: 0.8,
+    seq: 9,
+  });
+
+  const timedAimRaw = JSON.stringify(createInputEnvelope({
+    seat: 1,
+    actionMask: 0,
+    aimReleaseSeq: 4,
+    releaseAimX: 0,
+    releaseAimY: 1,
+    sentAtMs: 123456,
+    releaseAgeMs: 42,
+    sequence: 10,
+  }));
+  const parsedTimedAim = parseChannelEnvelope(timedAimRaw);
+  assert.equal(parsedTimedAim.ok, true);
+  assert.deepEqual(parsedTimedAim.message, {
+    v: 1,
+    t: 'input',
+    seat: 1,
+    mask: 0,
+    moveX: 0,
+    moveY: 0,
+    aimX: 0,
+    aimY: 0,
+    sentAtMs: 123456,
+    aimReleaseSeq: 4,
+    releaseAimX: 0,
+    releaseAimY: 1,
+    releaseAgeMs: 42,
+    seq: 10,
+  });
+
+  const badTimingRaw = JSON.stringify({
+    v: 1,
+    t: 'input',
+    seat: 1,
+    mask: 0,
+    sentAtMs: -5,
+    aimReleaseSeq: 1,
+    releaseAimX: 1,
+    releaseAimY: 0,
+    releaseAgeMs: 1.5,
+    seq: 11,
+  });
+  const parsedBadTiming = parseChannelEnvelope(badTimingRaw);
+  assert.equal(parsedBadTiming.ok, true);
+  assert.equal('sentAtMs' in parsedBadTiming.message, false);
+  assert.equal('releaseAgeMs' in parsedBadTiming.message, false);
+
+  const historyRaw = JSON.stringify(createInputEnvelope({
+    seat: 1,
+    actionMask: REMOTE_ACTION.ACTION_1 | REMOTE_ACTION.AIM_HOLD,
+    aimHoldSeq: 7,
+    aimReleases: [
+      { seq: 5, holdSeq: 6, aimX: 1, aimY: 0, mask: REMOTE_ACTION.AIM_HOLD | REMOTE_ACTION.ACTION_1, ageMs: 10 },
+      { seq: 1, aimX: 0, aimY: 1, mask: 0, ageMs: 50 },
+      { seq: 3, aimX: -1, aimY: 0, mask: 0, ageMs: 30 },
+      { seq: 2, aimX: 0, aimY: -1, mask: 0, ageMs: 40 },
+      { seq: 4, aimX: 0.5, aimY: 0.5, mask: 0, ageMs: 20 },
+      { seq: 3, holdSeq: 4, aimX: -0.5, aimY: 0, mask: 0, ageMs: 25 },
+      { seq: -1, aimX: 1, aimY: 1, mask: 0, ageMs: 5 },
+    ],
+    sequence: 12,
+  }));
+  const parsedHistory = parseChannelEnvelope(historyRaw);
+  assert.equal(parsedHistory.ok, true);
+  assert.equal(parsedHistory.message.aimHoldSeq, 7);
+  assert.deepEqual(parsedHistory.message.aimReleases, [
+    { seq: 2, aimX: 0, aimY: -1, mask: 0, ageMs: 40 },
+    { seq: 3, holdSeq: 4, aimX: -0.5, aimY: 0, mask: 0, ageMs: 25 },
+    { seq: 4, aimX: 0.5, aimY: 0.5, mask: 0, ageMs: 20 },
+    { seq: 5, holdSeq: 6, aimX: 1, aimY: 0, mask: REMOTE_ACTION.ACTION_1, ageMs: 10 },
+  ]);
+
+  const probeHeartbeat = parseChannelEnvelope(JSON.stringify(createHeartbeatEnvelope(4200, { probeId: 3 })));
+  assert.equal(probeHeartbeat.ok, true);
+  assert.deepEqual(probeHeartbeat.message, { v: 1, t: 'heartbeat', timestamp: 4200, probeId: 3 });
+
+  const replyHeartbeat = parseChannelEnvelope(JSON.stringify(createHeartbeatEnvelope(4500, { replyTo: 3 })));
+  assert.equal(replyHeartbeat.ok, true);
+  assert.deepEqual(replyHeartbeat.message, { v: 1, t: 'heartbeat', timestamp: 4500, replyTo: 3 });
+
+  const badHeartbeat = parseChannelEnvelope(JSON.stringify({ v: 1, t: 'heartbeat', timestamp: 500, probeId: -1, replyTo: 1.5 }));
+  assert.equal(badHeartbeat.ok, true);
+  assert.deepEqual(badHeartbeat.message, { v: 1, t: 'heartbeat', timestamp: 500 });
 
   const hapticCue = parseChannelEnvelope(JSON.stringify({
     v: 1,
@@ -183,4 +301,128 @@ test('sanitizeControllerDescriptor bounds layout, title, and action entries', ()
   assert.equal(sanitized.title.length, 48);
   assert.equal(sanitized.actions.length, 8);
   assert.equal(sanitized.actions[0].label.length, 24);
+});
+
+test('holdGroupSeq round-trips only when ACTION_1 or AIM_HOLD is set', () => {
+  const held = createInputEnvelope({
+    seat: 1,
+    actionMask: REMOTE_ACTION.ACTION_1,
+    holdGroupSeq: 4,
+    sequence: 1,
+  });
+  assert.equal(held.holdGroupSeq, 4);
+  const parsedHeld = parseChannelEnvelope(JSON.stringify(held));
+  assert.equal(parsedHeld.ok, true);
+  assert.equal(parsedHeld.message.holdGroupSeq, 4);
+
+  const relayHeld = parseEnvelope(JSON.stringify({
+    v: 1,
+    t: 'relay',
+    targetPeerId: 'host',
+    payload: held,
+  }));
+  assert.equal(relayHeld.ok, true);
+  assert.equal(relayHeld.message.payload.holdGroupSeq, 4);
+
+  const idle = createInputEnvelope({
+    seat: 1,
+    actionMask: REMOTE_ACTION.MOVE_LEFT,
+    holdGroupSeq: 4,
+    sequence: 2,
+  });
+  assert.equal(Object.hasOwn(idle, 'holdGroupSeq'), false);
+  const parsedIdle = parseChannelEnvelope(JSON.stringify({ ...idle, holdGroupSeq: 4 }));
+  assert.equal(parsedIdle.ok, true);
+  assert.equal(Object.hasOwn(parsedIdle.message, 'holdGroupSeq'), false);
+});
+
+test('aimReleases round-trips valid atSeq and groupSeq and strips invalid or non-positive values', () => {
+  const raw = JSON.stringify(createInputEnvelope({
+    seat: 1,
+    actionMask: 0,
+    aimReleases: [
+      { seq: 1, atSeq: 5, groupSeq: 3, aimX: 0, aimY: 1, mask: 0, ageMs: 10 },
+      { seq: 2, atSeq: 0, groupSeq: 0, aimX: 1, aimY: 0, mask: 0, ageMs: 10 },
+      { seq: 3, atSeq: -2, groupSeq: -1, aimX: -1, aimY: 0, mask: 0, ageMs: 10 },
+      { seq: 4, atSeq: 1.5, groupSeq: 2.5, aimX: 0, aimY: -1, mask: 0, ageMs: 10 },
+    ],
+    sequence: 6,
+  }));
+  const parsed = parseChannelEnvelope(raw);
+  assert.equal(parsed.ok, true);
+  assert.deepEqual(parsed.message.aimReleases, [
+    { seq: 1, atSeq: 5, groupSeq: 3, aimX: 0, aimY: 1, mask: 0, ageMs: 10 },
+    { seq: 2, aimX: 1, aimY: 0, mask: 0, ageMs: 10 },
+    { seq: 3, aimX: -1, aimY: 0, mask: 0, ageMs: 10 },
+    { seq: 4, aimX: 0, aimY: -1, mask: 0, ageMs: 10 },
+  ]);
+});
+
+test('oversized aimReleases arrays are rejected before sorting and centered flags round-trip', () => {
+  assert.equal(MAX_WIRE_AIM_RELEASES, 16);
+  const oversized = Array.from({ length: 100_000 }, (_, index) => ({
+    seq: index + 1,
+    aimX: 0,
+    aimY: 1,
+    mask: 0,
+    ageMs: 0,
+  }));
+  const rejected = validateEnvelopeObject({
+    v: ROOM_PROTOCOL_VERSION,
+    t: 'input',
+    seat: 1,
+    mask: 0,
+    moveX: 0,
+    moveY: 0,
+    aimX: 0,
+    aimY: 0,
+    seq: 1,
+    aimReleases: oversized,
+  });
+  assert.equal(rejected.ok, false);
+  assert.match(rejected.error, /aimReleases/);
+
+  const justOverLimit = parseChannelEnvelope(JSON.stringify({
+    v: ROOM_PROTOCOL_VERSION,
+    t: 'input',
+    seat: 1,
+    mask: 0,
+    moveX: 0,
+    moveY: 0,
+    aimX: 0,
+    aimY: 0,
+    seq: 2,
+    aimReleases: oversized.slice(0, MAX_WIRE_AIM_RELEASES + 1),
+  }));
+  assert.equal(justOverLimit.ok, false);
+
+  const sanitizedOversized = createInputEnvelope({
+    seat: 1,
+    actionMask: 0,
+    aimReleases: oversized,
+    sequence: 3,
+  });
+  assert.equal('aimReleases' in sanitizedOversized, false);
+
+  const centered = parseChannelEnvelope(JSON.stringify(createInputEnvelope({
+    seat: 1,
+    actionMask: REMOTE_ACTION.AIM_UP,
+    aimReleaseSeq: 9,
+    releaseAimX: 1,
+    releaseAimY: 0,
+    releaseCentered: true,
+    aimReleases: [{
+      seq: 9,
+      holdSeq: 4,
+      aimX: 1,
+      aimY: 0,
+      centered: true,
+      mask: REMOTE_ACTION.AIM_UP,
+      ageMs: 12,
+    }],
+    sequence: 10,
+  })));
+  assert.equal(centered.ok, true);
+  assert.equal(centered.message.releaseCentered, true);
+  assert.equal(centered.message.aimReleases[0].centered, true);
 });
