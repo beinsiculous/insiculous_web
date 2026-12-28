@@ -16,7 +16,7 @@ import { readSlab } from "../slab/read-slab.js";
 import { changesBetween, describeChange, rowsOfSlab } from "./changes.js";
 import { keepKey, storedKeepText } from "./keep-store.js";
 import { keepsOfSlab } from "./keeps-of-slab.js";
-import { writeTogether } from "./profile-keeps.js";
+import { ProfileChanged, StoreChanged, readActiveKeep, writeTogether } from "./profile-keeps.js";
 import { readKeepText } from "./read-keep.js";
 import { savedSlabKey, slabKey, slabOfText, slabText, storedSavedSlabText, storedSlabText } from "./slab-store.js";
 import { sortChanges, takeChanges } from "./take-changes.js";
@@ -125,9 +125,7 @@ export async function storeSlabWithItsFile(texts, name, bytes) {
   let stored = "none";
   if (keepText !== null) {
     const file = readKeepText(keepText);
-    const holder = file.ok
-      ? made.holders.find((candidate) => candidate.made && candidate.type === file.keep.meta.type && (isTheFortsChampion(file.keep, candidate, name) || normalizeName(candidate.person) === normalizeName(file.keep.meta.person)))
-      : undefined;
+    const holder = file.ok ? holderOfFile(made.holders, file.keep.meta, name) : undefined;
     stored = holder === undefined ? "left" : "remade";
     if (holder !== undefined) write[keepKey(profileId)] = JSON.stringify(holder.keep);
   }
@@ -143,11 +141,68 @@ export async function storeSlabWithItsFile(texts, name, bytes) {
   return { ok: true, stored };
 }
 
-/** Whether `candidate` is the Champion's file of the fort `keep` is the Champion's file of. A slab
- *  has one Champion, so a Champion who changed their own code still has their fort made again, as
- *  the pages that show the saved changes draw it (saved-view.js). */
-function isTheFortsChampion(keep, candidate, slabName) {
-  return keep.meta.type === "Champion" && candidate.type === "Champion" && normalizeName(keep.meta.fort ?? "") === normalizeName(fortNameOfSlab(slabName));
+/** The one of `holders` (keepsOfSlab) whose file a stored file is, or undefined when the slab under
+ *  the file name `slabName` makes no such file. `file` says the stored file's `type`, `person` and
+ *  `fort`, which a file an update to the site left behind still does. The same type for the same
+ *  person; and a slab has one Champion, so a Champion who changed their own code still has their
+ *  fort made again, as the pages that show the saved changes draw it (saved-view.js). */
+function holderOfFile(holders, file, slabName) {
+  const isTheFortsChampion = file.type === "Champion" && normalizeName(file.fort ?? "") === normalizeName(fortNameOfSlab(slabName));
+  return holders.find((candidate) => candidate.made && candidate.type === file.type
+    && (isTheFortsChampion || normalizeName(candidate.person) === normalizeName(file.person)));
+}
+
+/** What the pages say, once, when a file was made again because the site was updated. */
+const FILE_WAS_MADE_AGAIN = "This site was updated since the fort on this profile was made, so the fort was made again from the profile’s slab.";
+
+/** Make a Champion's stored file again when an update to the site left it behind and the profile
+ *  holds the slab it was made from: the Champion has what makes it, so is not sent to upload it.
+ *  Anyone else's file was made from a slab this browser does not hold, and stays as it is. So does
+ *  a fort of another name than the slab's: a profile may hold one fort's file beside another's slab,
+ *  and nobody asked for the one to replace the other.
+ *
+ *  Resolves `{ remade, reason }`: whether the file was made again, and why not, in a sentence,
+ *  when the slab no longer reads or the browser would not store the file; null otherwise. Another
+ *  tab that wrote first, or switched profiles, is no failure: storage holds what that tab made of it. */
+export async function remakeBumpedFile(profileId) {
+  const left = { remade: false, reason: null };
+  const keepText = storedKeepText(profileId);
+  const file = keepText === null ? null : readKeepText(keepText);
+  if (file === null || file.ok || file.bumped !== true || file.type !== "Champion") return left;
+  const itsSlabText = storedSlabText(profileId);
+  const stored = itsSlabText === null ? null : slabOfText(itsSlabText);
+  if (stored === null) return left;
+  // A file from before files named their fort says none, and is matched by its person alone.
+  if (typeof file.fort === "string" && normalizeName(file.fort) !== normalizeName(fortNameOfSlab(stored.name))) return left;
+  let made;
+  try {
+    made = await keepsOfSlab(stored.bytes, fortNameOfSlab(stored.name));
+  } catch {
+    // The pages start from this, so a slab whose bytes cannot be read at all must not stop them.
+    return { remade: false, reason: "The slab saved on this profile could not be read, so the fort was not made again from it." };
+  }
+  if (!made.ok) return { remade: false, reason: `The slab saved on this profile no longer reads, so the fort was not made again from it. ${made.reason}` };
+  const holder = holderOfFile(made.holders, file, stored.name);
+  if (holder === undefined) return left;
+  try {
+    writeTogether(profileId, { [slabKey(profileId)]: itsSlabText, [keepKey(profileId)]: keepText }, { [keepKey(profileId)]: JSON.stringify(holder.keep) });
+  } catch (error) {
+    return error instanceof StoreChanged || error instanceof ProfileChanged ? left : { remade: false, reason: error.message };
+  }
+  return { remade: true, reason: null };
+}
+
+/** What a page that draws the active profile's file starts from: readActiveKeep, once a file an
+ *  update left behind has been made again where it can be (remakeBumpedFile). `remadeNote` is the
+ *  sentence to say when it was, and null otherwise; a file that could not be made again says why
+ *  after its own reason. The listeners of a keep's change read storage and never call this, so
+ *  the write it makes cannot bring it round again. */
+export async function readActiveKeepRemade() {
+  const { profileId } = readActiveKeep();
+  const { remade, reason } = await remakeBumpedFile(profileId);
+  const stored = readActiveKeep();
+  if (reason !== null && typeof stored.reason === "string") stored.reason = `${stored.reason} ${reason}`;
+  return { ...stored, remadeNote: remade ? FILE_WAS_MADE_AGAIN : null };
 }
 
 /** Delete every change saved on the site, so the profile's slab is the only one again. `shown` is
@@ -190,7 +245,7 @@ export async function offerSavedChangesTo({ profileId, name, bytes }, { confirmO
   if (normalizeName(fortName) !== normalizeName(slabs.fortName) && !(await confirmOtherFort(slabs.fortName, fortName))) return { status: "cancelled" };
   const newSlab = await readSlab(bytes, fortName);
   if (!newSlab.ok) return { status: "refused", reason: newSlab.reason };
-  const sorted = sortChanges(newSlab, slabs.changes);
+  const sorted = sortChanges(newSlab, slabs.changes, slabs.working.slab.types);
   const approved = await askAboutChanges(sorted);
   if (approved === null) return { status: "cancelled" };
   const result = await takeChanges(bytes, fortName, approved);

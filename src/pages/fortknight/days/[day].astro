@@ -39,7 +39,7 @@ const dayPath = (number) => facePath("fortknight", `days/${number}/`);
   import { reloadWhenRestored, savedChangesBar } from "../../../lib/keeps/saved-changes-bar.js";
   import { planFortnight } from "../../../lib/keeps/fortnight-plan.js";
   import { drawFortnight } from "../../../lib/keeps/fortnight-view.js";
-  import { readActiveKeep } from "../../../lib/keeps/profile-keeps.js";
+  import { readActiveKeepRemade } from "../../../lib/keeps/saved-slab.js";
 
   const panel = document.getElementById("dayPanel");
   const status = document.getElementById("dayStatus");
@@ -70,12 +70,14 @@ const dayPath = (number) => facePath("fortknight", `days/${number}/`);
   /** Draw what is stored. `settled` is what was just done with the saved changes, in a sentence,
    *  when a button above the rows has the page drawn again. */
   async function show(settled = null) {
-    const stored = readActiveKeep();
+    const stored = await readActiveKeepRemade();
+    // A file made again because the site was updated is said once, where what was settled is said.
+    const said = settled ?? stored.remadeNote;
     if (stored.status === "cleared" || stored.status === "kept") status.textContent = stored.reason;
     else if (stored.status === "keep") {
       // While changes are saved on the site, the page draws the saved slab, with each change marked.
       const saved = await keepWithSavedChanges(stored.profileId, stored.keep);
-      draw(saved?.keep ?? stored.keep, stored.profileId, saved, settled);
+      draw(saved?.keep ?? stored.keep, stored.profileId, saved, said);
     }
   }
 

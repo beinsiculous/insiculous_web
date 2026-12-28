@@ -123,14 +123,14 @@ const catalogs = readGameCatalogs(games);
   import { wordForKeep } from "../lib/keeps/keep-words.js";
   import { keepsOfSlab } from "../lib/keeps/keeps-of-slab.js";
   import { fortNameOfSlab } from "../lib/slab/fort-name.js";
-  import { ProfileChanged, deleteProfileWithKeep, keepsWithoutAProfile, readActiveKeep, renameProfileWithKeep, saveKeepToActiveProfile, savedSlabsWithoutAProfile, slabsWithoutAProfile } from "../lib/keeps/profile-keeps.js";
+  import { ProfileChanged, deleteProfileWithKeep, keepsWithoutAProfile, renameProfileWithKeep, saveKeepToActiveProfile, savedSlabsWithoutAProfile, slabsWithoutAProfile } from "../lib/keeps/profile-keeps.js";
   import { forgetSavedSlab, forgetSlab, slabOfText, slabText, storedSlab } from "../lib/keeps/slab-store.js";
   import { showNotTaken } from "../lib/keeps/changes-dialog.js";
   import { readKeepText } from "../lib/keeps/read-keep.js";
   import { QUESTIONS_ABOUT_SAVED_CHANGES, questionsAboutAReturnedKeep, showChangesNotTaken, showKeepsChangesNotTaken } from "../lib/keeps/saved-changes-questions.js";
   import { takeReturnedKeep } from "../lib/keeps/returned-keep.js";
   import {
-    deleteSavedChanges, lineOfRejected, makeSavedSlabTheProfiles, offerSavedChangesTo, readSlabsOf, slabTextsOf, writeOverSavedChanges,
+    deleteSavedChanges, lineOfRejected, makeSavedSlabTheProfiles, offerSavedChangesTo, readActiveKeepRemade, readSlabsOf, slabTextsOf, writeOverSavedChanges,
   } from "../lib/keeps/saved-slab.js";
   import { readSlab } from "../lib/slab/read-slab.js";
   import { normalizeName } from "../lib/slab/normalize.js";
@@ -519,13 +519,17 @@ const catalogs = readGameCatalogs(games);
   // Making the keeps of a saved slab takes a moment, and the panel can be asked to redraw meanwhile:
   // only the newest drawing is put on the page.
   let keepDrawings = 0;
+  // Held until a drawing says it: the drawing that made the file again may be overtaken by a newer one.
+  let remadeNote = null;
 
   /** What is on this device: the profile's slab, its keep, each other keep its slab makes, any keep
    *  no profile holds, and whether a keep from before the rebuild is still stored. */
   async function renderKeep() {
     keepDrawings += 1;
     const thisDrawing = keepDrawings;
-    const stored = readActiveKeep();
+    const stored = await readActiveKeepRemade();
+    remadeNote ??= stored.remadeNote;
+    if (thisDrawing !== keepDrawings) return;
     const profileId = stored.profileId;
     const slab = storedSlab(profileId);
     const slabTexts = slabTextsOf(profileId);
@@ -563,6 +567,8 @@ const catalogs = readGameCatalogs(games);
     if (stored.status === "keep" && made?.ok && !made.holders.some((holder) => holder.made && isForTheSamePerson(holder.keep))) {
       sentences.push(`The slab does not make ${describeKeep(stored.keep)}, so that file stays as it is whatever becomes of the slab.`);
     }
+    if (remadeNote !== null) sentences.push(remadeNote);
+    remadeNote = null;
     elements.keepStatus.textContent = sentences.join(" ");
     const rows = [];
     if (slab) {
@@ -583,8 +589,12 @@ const catalogs = readGameCatalogs(games);
         ? "Changes saved on this site: none. The saved slab and the profile’s slab match, so there is nothing to make the profile’s and nothing to delete."
         : slabs?.ok
           ? `Changes saved on this site: ${count}, in this browser only and not yet in the profile’s slab.`
-          : "Changes saved on this site, which no longer read.";
+          : `Changes saved on this site, which cannot be listed. ${slabs?.reason ?? "The slab could not be read."}`;
+      // What was saved is still a spreadsheet file, whatever the site makes of it now. While it
+      // cannot be read here it can be had, so that deleting it is not the only way out.
+      const unreadSaved = hasSavedChanges && !slabs?.ok ? slabOfText(slabTexts.savedText) : null;
       rows.push(row(label, [
+        ...(unreadSaved === null ? [] : [rowButton("Download", "the slab with the saved changes", () => downloadFile(slabFileName(fortNameOfSlab(slab.name)), [unreadSaved.bytes], SPREADSHEET_TYPE))]),
         plainButton("Make the saved slab the profile’s slab", !hasSavedChanges, async () => {
           // A second press while the first is still making the keeps would find the store changed
           // by the first, and say nothing was changed over the first one's success.

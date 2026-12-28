@@ -1,8 +1,8 @@
 // The fortnight on a calendar: which season a date falls in, which of the fourteen days it is, and which
 // block of the day a clock time falls in. Pure functions, no DOM.
 //
-// A fort's seasons are the rows of its `Spirituality&Development` tab, and each one says when it starts
-// in words, under the header "Season Start On The Sunday...". A season restarts the fortnight on day 1,
+// A fort's seasons are the rows of its season-start tab, whichever of its tabs that is, and each one
+// says when it starts in words, under the header that starts "Season Start". A season restarts the fortnight on day 1,
 // so a date's day is counted from the start of its season. A season with an odd number of weeks spends
 // its last week as a transition week that belongs to no fortnight.
 //
@@ -14,17 +14,13 @@
 // them, without a cell's closing star, and a sentence made here for the page names a season or quotes
 // its words only when the fort lets a screen show them.
 //
-// The header says Sunday. A fort whose fortnight starts on another weekday has its seasons start on
+// A fort's header may say Sunday. A fort whose fortnight starts on another weekday has its seasons start on
 // that weekday instead, which is the recommendation of open question 13 in the working set's
 // docs/fort-knight.md and not yet a ruling.
 import { parseClockTime, timeStringToMinutes, MINUTES_PER_DAY } from "../shared/clock.js";
 import { startDateForRule } from "../shared/fortknight-rules.js";
 import { DAYS_IN_A_FORTNIGHT } from "../slab/contract.js";
 import { shownValue, writtenValue } from "./shown-value.js";
-
-export const SEASONS_TAB = "Spirituality&Development";
-export const SEASON_HEADER = "Season";
-export const SEASON_START_HEADER = "Season Start On The Sunday...";
 
 const MILLISECONDS_PER_DAY = 86400000;
 const DAYS_IN_A_WEEK = 7;
@@ -100,43 +96,30 @@ export function seasonStartRule(phrase, startWeekday) {
   return { ...baseDay, offsetDays: 0, snap: { weekday, direction: direction === "on or before" ? "on-or-before" : "on-or-after" } };
 }
 
-/** The twelve seasons of a fort that names none: one for each month, starting on the fort's start weekday
- *  on or after the 1st. */
-function defaultSeasons(startWeekday) {
-  return MONTH_NAMES.map((monthName, index) => ({
-    name: monthName[0].toUpperCase() + monthName.slice(1),
-    rule: { kind: "fixed-date", month: index + 1, day: 1, offsetDays: 0, snap: { weekday: startWeekday.toLowerCase(), direction: "on-or-after" } },
-  }));
-}
-
-/** A keep's seasons, from the tabs it carries: `{ dated: true, seasons: [{ name, rule }] }`, or
- *  `{ dated: false, reason }` with a sentence for the page when the dates cannot be worked out.
- *  `starredHeaders` lists the headers of the seasons tab the fort starred, and `tabIsStarred` says the
- *  fort starred the tab itself: the reason then quotes nothing of it. `listedHeaders` is the tab's
- *  headers as the keep lists them, which is how an empty tab says what its columns are. */
-export function seasonsOfTabs(tabs, startWeekday, starredHeaders = [], tabIsStarred = false, listedHeaders = []) {
-  const rows = tabs[SEASONS_TAB];
+/** A keep's seasons, from `rows`, the rows of its season-start tab, and `roles`, which say which of
+ *  that tab's headers names a season and which says when it starts (tab-types.js):
+ *  `{ dated: true, seasons: [{ name, rule }] }`, or `{ dated: false, reason }` with a sentence for the
+ *  page when the dates cannot be worked out. `rows` is undefined for a keep that carries no such tab.
+ *  `starredHeaders` lists the headers of the tab the fort starred, and `tabIsStarred` says the fort
+ *  starred the tab itself: the reason then quotes nothing of it. */
+export function seasonsOfTab(rows, roles, startWeekday, starredHeaders = [], tabIsStarred = false) {
   const isStarred = (header) => starredHeaders.includes(header);
-  if (rows === undefined) return { dated: false, reason: "This keep does not carry the fort’s seasons, so its days have no dates." };
-  // Neither column is required of a slab. A fort that keeps its seasons without them has no dates,
-  // whether or not it has filled a row in yet: only a tab with no columns at all gets the months.
-  const hasColumns = rows.length > 0 || listedHeaders.length > 0;
-  const missing = [SEASON_HEADER, SEASON_START_HEADER].filter((header) => !listedHeaders.includes(header) && rows.every((row) => !Object.hasOwn(row, header)));
-  if (hasColumns && missing.length > 0) {
-    return { dated: false, reason: `The slab’s ${SEASONS_TAB} tab has no ${missing.map((header) => `“${header}”`).join(" or ")} column, so the days have no dates.` };
+  if (rows === undefined || typeof roles?.season !== "string" || typeof roles?.seasonStart !== "string") {
+    return { dated: false, reason: "This keep does not carry the fort’s seasons, so its days have no dates." };
   }
-  if (rows.length === 0) return { dated: true, seasons: defaultSeasons(startWeekday) };
+  // A slab is refused without a season, so this is a keep whose file was changed by hand.
+  if (rows.length === 0) return { dated: false, reason: "This keep names no season, so its days have no dates." };
   const seasons = [];
   for (const row of rows) {
-    const name = writtenValue(row[SEASON_HEADER], isStarred(SEASON_HEADER));
-    const written = writtenValue(row[SEASON_START_HEADER], isStarred(SEASON_START_HEADER));
+    const name = writtenValue(row[roles.season], isStarred(roles.season));
+    const written = writtenValue(row[roles.seasonStart], isStarred(roles.seasonStart));
     if (name === null || name === undefined || written === null || written === undefined) {
       return { dated: false, reason: "A season in the slab has no name or no start, so the days have no dates." };
     }
     const rule = seasonStartRule(written, startWeekday);
     if (rule === null) {
-      const shownName = tabIsStarred ? null : shownValue(row[SEASON_HEADER], isStarred(SEASON_HEADER)) ?? null;
-      const shownWords = tabIsStarred ? null : shownValue(row[SEASON_START_HEADER], isStarred(SEASON_START_HEADER)) ?? null;
+      const shownName = tabIsStarred ? null : shownValue(row[roles.season], isStarred(roles.season)) ?? null;
+      const shownWords = tabIsStarred ? null : shownValue(row[roles.seasonStart], isStarred(roles.seasonStart)) ?? null;
       const season = shownName === null ? "a season" : `the season ${shownName}`;
       const words = shownWords === null ? "the words the slab gives for it" : `“${shownWords}”`;
       return { dated: false, reason: `The site cannot work out when ${season} starts from ${words}, so the days have no dates.` };

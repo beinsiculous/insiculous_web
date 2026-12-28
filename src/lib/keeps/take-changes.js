@@ -11,6 +11,7 @@
 import { patchSlab } from "../slab/patch-slab.js";
 import { readSlab } from "../slab/read-slab.js";
 import { ROW_FORMULAS, ROW_IS_FIXED, ROW_NUMBER } from "../slab/row-facts.js";
+import { TAB_TYPES } from "../slab/tab-types.js";
 import { changedHeaders, rowsAreEqual } from "./changes.js";
 
 const isBlank = (value) => value === null || value === undefined || value === "";
@@ -32,8 +33,23 @@ function headersWritten(change) {
   return [];
 }
 
-function sorted(slab, change) {
+/** Why a change to `tab` cannot go into `slab` whatever it changes, in a sentence, or null:
+ *  `typesWhenMade` gives each tab the type it was when the change was made (tab-types.js), and a
+ *  tab that held the fort's own notes then and holds its people now is not the tab the change was
+ *  made on, whatever its rows look like. */
+export function whyTabIsAnotherType(slab, tab, typesWhenMade) {
+  // hasOwn: a tab's name can come from a file, and `constructor` is a name too.
+  const typeWhenMade = Object.hasOwn(typesWhenMade, tab) ? typesWhenMade[tab] : undefined;
+  const typeNow = Object.hasOwn(slab.types, tab) ? slab.types[tab] : undefined;
+  if (typeWhenMade === undefined || typeNow === undefined || typeWhenMade === typeNow) return null;
+  if (!Object.hasOwn(TAB_TYPES, typeWhenMade)) return null;
+  return `The slab’s ${tab} tab was ${TAB_TYPES[typeWhenMade].words} when this change was made and is ${TAB_TYPES[typeNow].words} now.`;
+}
+
+function sorted(slab, change, typesWhenMade) {
   const { tab } = change;
+  const anotherType = whyTabIsAnotherType(slab, tab, typesWhenMade);
+  if (anotherType !== null) return { status: "rejected", reason: anotherType };
   // hasOwn: a tab's name can come from a file, and `constructor` is a name too.
   const headers = Object.hasOwn(slab.headers, tab) ? slab.headers[tab] : [];
   const missing = headersWritten(change).find((header) => !headers.includes(header));
@@ -61,14 +77,15 @@ function sorted(slab, change) {
   return { status: "ready" };
 }
 
-/** Sort each of `changes` (changes.js) against `slab`, a slab that read. Resolves a list in the
- *  same order of `{ change, status }`, `status` one of `"ready"`, `"already-there"` and
- *  `"rejected"`, the last with its `reason` in a sentence. A change that cannot even be sorted is
- *  rejected, and no other with it. */
-export function sortChanges(slab, changes) {
+/** Sort each of `changes` (changes.js) against `slab`, a slab that read. `typesWhenMade` gives each
+ *  tab the type it was when the changes were made (tab-types.js): a change to a tab that is another
+ *  type in `slab` is rejected for that. Resolves a list in the same order of `{ change, status }`,
+ *  `status` one of `"ready"`, `"already-there"` and `"rejected"`, the last with its `reason` in a
+ *  sentence. A change that cannot even be sorted is rejected, and no other with it. */
+export function sortChanges(slab, changes, typesWhenMade = slab.types) {
   return changes.map((change) => {
     try {
-      return { change, ...sorted(slab, change) };
+      return { change, ...sorted(slab, change, typesWhenMade) };
     } catch {
       return { change, status: "rejected", reason: "The site could not work out where this change goes." };
     }

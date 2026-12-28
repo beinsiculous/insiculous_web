@@ -7,13 +7,13 @@
 
 import { keepKey } from "../../src/lib/keeps/keep-store.js";
 import { withKnightsEdits } from "../../src/lib/keeps/knights-keep.js";
-import { readKeepText } from "../../src/lib/keeps/read-keep.js";
+import { readKeepText, rowsOfType } from "../../src/lib/keeps/read-keep.js";
 import { savedSlabKey, slabKey, slabText } from "../../src/lib/keeps/slab-store.js";
 import { keepHolders, makeKeep } from "../../src/lib/keeps/make-keep.js";
 import { chisel } from "../../src/lib/slab/chisel.js";
 import { patchSlab } from "../../src/lib/slab/patch-slab.js";
 import { readSlab } from "../../src/lib/slab/read-slab.js";
-import { inventedTabsWithEmojis, buildSlabFile, inventedTabsWithStars, rowsOf } from "../../tests/slab_fixture.mjs";
+import { inventedTabsWithEmojis, buildSlabFile, inventedTabsAllMoved, inventedTabsWithStars, rowsOf } from "../../tests/slab_fixture.mjs";
 
 export const WIDE_FACE_VIEWPORT = { width: 1920, height: 900 };
 
@@ -116,8 +116,7 @@ const returnedKeep = withKnightsEdits(handedOutKeep.keep, [
   { kind: "append", tab: "Tasks", cells: { "Day Key": "11", Category: "JV", Subject: "School", Task: "Return the library books" } },
 ]);
 if (!returnedKeep.ok) throw new Error(`the invented knight's keep could not be changed: ${returnedKeep.reason}`);
-const peopleOfTheReturnedKeep = returnedKeep.keep.stones.find((stone) => stone.meta.stone === "folk-knowledge").tabs["Friends&Family"];
-peopleOfTheReturnedKeep.find((row) => row.Code === "JV").Keep = "Champion";
+rowsOfType(returnedKeep.keep, "people").find((row) => row.Code === "JV").Keep = "Champion";
 const PROFILE_WITH_A_KEEP_TO_TAKE_SEED = {
   "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE),
   [SEEDED_KEEP_KEY]: JSON.stringify(makeKeep(stonesWithASharedTask, championOfTheSharedTask)),
@@ -215,6 +214,41 @@ export async function addPopulatedStateInitScript(target) {
   );
 }
 
+// The same household with its slab laid out another way, as a fort may: nothing a type holds is on
+// the tab whose name suggests it. The people are on `Operations`, the days on `Health`, the blocks
+// on `Cleaning`, the rooms on `Work`, the season starts on `Shopping`. A page that found a tab by
+// its name would draw the wrong thing here, so the pages below are audited again with this
+// Champion's fort and its slab saved.
+const movedSlabBytes = buildSlabFile(inventedTabsAllMoved());
+const movedSlab = await readSlab(movedSlabBytes);
+if (!movedSlab.ok) throw new Error(`the invented slab laid out another way was refused: ${movedSlab.reason}`);
+const movedStones = chisel(movedSlab);
+export const PROFILE_WITH_MOVED_TABS_SEED = {
+  "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE),
+  [SEEDED_KEEP_KEY]: JSON.stringify(makeKeep(movedStones, keepHolders(movedStones)[0])),
+  [slabKey(SEEDED_PROFILE.activeWeightsId)]: slabText("FortKnight.xlsx", movedSlabBytes),
+};
+const DRAWN_FORTNIGHT = "#fortnight .fortnight-cell";
+const DRAWN_STONE = '#stoneBody [id^="tab-"]';
+// A page reads the slab before it shows the form, after the network has gone quiet.
+const DRAWN_OPTIONS = "#optionsForm:not([hidden])";
+/** The routes audited with the moved layout: `waitFor` is the selector that proves the page drew the
+ *  keep, and `sentinels` are headings, and texts after `text:`, that only the right drawing has. */
+export const MOVED_TABS_ROUTES = new Map([
+  ["/fortknight/", { waitFor: DRAWN_FORTNIGHT, sentinels: ["Your fortnight", "Tasks", "Events", "Shopping", "The year in seasons"] }],
+  ["/fortknight/days/3/", { waitFor: DRAWN_FORTNIGHT, sentinels: ["Events", "text:7:30 AM inspection: Study"] }],
+  ["/fortknight/fixknit/", { waitFor: DRAWN_STONE, sentinels: ["Operations", "text:All fort knights"] }],
+  ["/fortknight/funknee/", { waitFor: DRAWN_STONE, sentinels: ["Health", "text:All 14 days"] }],
+  ["/fortknight/folkknowledge/", { waitFor: DRAWN_STONE, sentinels: ["Friends&Family", "text:Water bottles before leaving"] }],
+  ["/fortknight/freshkeep/", { waitFor: DRAWN_STONE, sentinels: ["Cleaning", "text:All blocks"] }],
+  ["/fortknight/fretknot/", { waitFor: DRAWN_STONE, sentinels: ["Work", "text:Kitchen"] }],
+  ["/fortknight/foekiss/", { waitFor: DRAWN_STONE, sentinels: ["Spirituality&Development", "text:Replaces something worn out"] }],
+  ["/fortknight/forkknife/", { waitFor: DRAWN_STONE, sentinels: ["Meals", "text:All seasons of Meals"] }],
+  ["/fortknight/options/", { waitFor: DRAWN_OPTIONS, sentinels: ["Shopping", "Events", "Tasks"] }],
+  ["/fortknight/fixknit/options/", { waitFor: DRAWN_OPTIONS, sentinels: ["Operations"] }],
+  ["/fortknight/funknee/options/", { waitFor: DRAWN_OPTIONS, sentinels: ["Health", "text:Health is always its fourteen days"] }],
+]);
+
 // Keep-fed routes audited a second time with a Knight's keep saved. A Knight's keep carries seven of
 // the eight stones, of Events, Tasks and Friends&Family only the knight's own rows, and of the fort's
 // own tabs only the columns the site reads, so these pages
@@ -291,6 +325,14 @@ const openProfileImport = async () => {
   transfer.items.add(file);
   input.files = transfer.files;
   input.dispatchEvent(new Event("change", { bubbles: true }));
+  return true;
+};
+
+// A page with nothing of its own to open: only the menu, where the screen is narrow enough to fold
+// it, so that the navigation inside it is audited with the page.
+const openFoldedMenu = () => {
+  const menu = document.querySelector("details.menu");
+  if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
   return true;
 };
 
@@ -569,6 +611,20 @@ export const OPENED_ELEMENT_ROUTES = [
       viewport,
       waitFor: "#optionsBody details.row-editor-row[open] input",
       open: openOptionsRows,
+    }))
+  )),
+  // A fort that lays its slab out its own way, at a desk and on the narrowest phone: the Overview,
+  // where the season starts are on `Shopping`, the people's page and the days' page as drawn, and
+  // the days' options page with its rows open.
+  ...["/fortknight/", "/fortknight/fixknit/", "/fortknight/funknee/", "/fortknight/funknee/options/"].flatMap((route) => (
+    [["tabs moved", undefined], ["tabs moved, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+      route,
+      seed: PROFILE_WITH_MOVED_TABS_SEED,
+      label,
+      shots: true,
+      viewport,
+      waitFor: route.endsWith("/options/") ? "#optionsBody details.row-editor-row[open] input" : MOVED_TABS_ROUTES.get(route).waitFor,
+      open: route.endsWith("/options/") ? openOptionsRows : openFoldedMenu,
     }))
   )),
   // The same pages on a knight's profile: their own rows with a row to put back, a removed row and

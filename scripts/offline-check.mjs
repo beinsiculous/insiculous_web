@@ -9,7 +9,9 @@
 // the profile's and downloads it, and the downloaded file is read back as a slab. Last, a keep goes
 // out and comes back: a knight changes two tasks of their keep and downloads it, the Champion
 // replaces that knight's keep with the file, approves one change and leaves the other, copies the
-// one not taken, and the slab downloaded after holds the one and not the other. A page is fetched
+// one not taken, and the slab downloaded after holds the one and not the other. Then the fort lays
+// its slab out another way, the people on `Operations` and the days on `Health`, and the pages
+// draw it by what each tab holds. A page is fetched
 // online, as any page is, and may fetch nothing but its own files; once it holds the household's
 // file, it may request nothing at all.
 //
@@ -19,7 +21,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { serveDist } from "./lib/serve-dist.mjs";
 import { readSlab } from "../src/lib/slab/read-slab.js";
-import { buildSlabFile, inventedTabs } from "../tests/slab_fixture.mjs";
+import { buildSlabFile, inventedTabs, inventedTabsMoved } from "../tests/slab_fixture.mjs";
 
 const DIST = resolve(import.meta.dirname, "..", "dist");
 const SPREADSHEET_TYPE = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
@@ -107,7 +109,7 @@ await offline(async () => {
 // The pages that draw the saved keep. Each is loaded, and then watched with the network cut while it
 // stands drawn: a page that fetched anything after reading the keep would be caught here.
 for (const [route, expectation] of [
-  ["/fortknight/", async () => (await page.locator(".fortnight-cell").count()) === 14 && (await page.locator('#fortnight [id^="tab-"]').count()) === 3],
+  ["/fortknight/", async () => (await page.locator(".fortnight-cell").count()) === 14 && (await page.locator('#fortnight [id^="tab-"]').count()) === 2],
   ["/fortknight/days/3/", async () => (await page.locator("#fortnight table").count()) === 1 && (await page.locator(".fortnight-cell").count()) === 14],
   ["/fortknight/fixknit/", async () => (await page.locator('#stoneBody [id^="tab-"]').count()) === 1],
   ["/fortknight/funknee/", async () => /does not carry the Fun Knee stone/.test(await page.locator("#stoneStatus").textContent())],
@@ -253,6 +255,34 @@ await offline(async () => {
   await page.waitForTimeout(250);
 });
 
+// The fort lays its slab out another way. The new slab replaces the profile's and the fort is made
+// again from it; a page that found a tab by its name would now draw the people for the days.
+await page.goto(`${origin}/fortknight/keep/`, { waitUntil: "networkidle" });
+await offline(async () => {
+  await page.setInputFiles("#fileInput", { name: "FortKnight.xlsx", mimeType: SPREADSHEET_TYPE, buffer: Buffer.from(buildSlabFile(inventedTabsMoved())) });
+  await page.waitForFunction(() => document.getElementById("fileStatus").textContent.startsWith("Read the slab."), null, { timeout: 15000 });
+  await page.getByRole("button", { name: "Save RV’s fort to this profile" }).click();
+  await page.waitForFunction(() => document.getElementById("fileStatus").textContent.startsWith("Saved "), null, { timeout: 5000 });
+});
+for (const [route, selector, words] of [
+  ["/fortknight/days/3/", "#fortnight", ["Tuesday", "7:30 AM inspection: Study", "Library story hour"]],
+  ["/fortknight/funknee/", "#stoneBody", ["Health", "All 14 days"]],
+  ["/fortknight/fixknit/", "#stoneBody", ["Operations", "All fort knights"]],
+  ["/fortknight/funknee/options/", "#optionsBody", ["Health is always its fourteen days"]],
+]) {
+  await page.goto(`${origin}${route}`, { waitUntil: "networkidle" });
+  // An options page reads the slab before it shows its form, after the network has gone quiet.
+  if (route.endsWith("/options/")) await page.waitForSelector("#optionsForm:not([hidden])", { timeout: 5000 });
+  await offline(async () => {
+    const drawn = await page.locator(selector).textContent();
+    for (const word of words) check(drawn.includes(word), `${route} with the tabs moved should say “${word}”`);
+    await page.waitForTimeout(250);
+  });
+}
+await offline(async () => {
+  check((await page.getByRole("button", { name: /^Add a row to/ }).count()) === 0, "the days take no new row on whichever tab holds them");
+});
+
 check(forbiddenRequests.length === 0, `requests were made that a page holding a household's plan must not make:\n  ${forbiddenRequests.join("\n  ")}`);
 } finally {
   await browser.close();
@@ -264,4 +294,4 @@ if (failures.length) {
   for (const failure of failures) console.error(`  - ${failure}`);
   process.exit(1);
 }
-console.log("offline check: a slab became keeps, a keep was saved, downloaded and loaded back, the fortnight was drawn, a cell of the slab was changed, saved, made the profile's and downloaded, and a knight's keep was changed, sent back and taken in one change at a time, with no request made");
+console.log("offline check: a slab became keeps, a keep was saved, downloaded and loaded back, the fortnight was drawn, a cell of the slab was changed, saved, made the profile's and downloaded, a knight's keep was changed, sent back and taken in one change at a time, and a slab laid out another way was drawn by what its tabs hold, with no request made");

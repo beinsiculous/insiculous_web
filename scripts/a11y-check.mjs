@@ -18,6 +18,7 @@ import {
   addPopulatedStateInitScript,
   knightKeepSeed, SEEDED_KEEP_KEY, SEEDED_PROFILE,
   KNIGHT_KEEP_ROUTES,
+  MOVED_TABS_ROUTES, PROFILE_WITH_MOVED_TABS_SEED,
   OPENED_ELEMENT_ROUTES,
 } from "./lib/a11y-scenarios.mjs";
 const DIST = resolve(import.meta.dirname, "..", "dist");
@@ -75,6 +76,28 @@ try {
     }
   }
   await knightContext.close();
+
+  // A third pass, with the fort of a slab laid out another way: the people and the days on other tabs.
+  const movedContext = await browser.newContext();
+  await movedContext.addInitScript((records) => {
+    for (const [key, value] of Object.entries(records)) localStorage.setItem(key, value);
+  }, PROFILE_WITH_MOVED_TABS_SEED);
+  const movedPage = await movedContext.newPage();
+  for (const route of chosen.filter((candidate) => MOVED_TABS_ROUTES.has(candidate))) {
+    await movedPage.goto(`http://localhost:${port}${route}`, { waitUntil: "networkidle" });
+    // A page that never drew the keep is a shell with nothing in it to fail an audit.
+    const drew = await movedPage.waitForSelector(MOVED_TABS_ROUTES.get(route).waitFor, { timeout: 5000 }).then(() => true, () => false);
+    if (!drew) failures.push(`${route} (slab: tabs moved)  the page did not draw the keep`);
+    const results = await new AxeBuilder({ page: movedPage })
+      .withTags(["wcag2a", "wcag2aa", "wcag22aa"])
+      .analyze();
+    analyzed++;
+    for (const violation of results.violations) {
+      const targets = violation.nodes.map((node) => node.target.join(" ")).join("; ");
+      failures.push(`${route} (slab: tabs moved)  [${violation.id}] ${violation.help}\n    ${targets}`);
+    }
+  }
+  await movedContext.close();
 
   // What the page sweep cannot see, opened first (OPENED_ELEMENT_ROUTES says what and why). Each entry
   // gets its own context, because the entries want different storage and, for the phone, a viewport.

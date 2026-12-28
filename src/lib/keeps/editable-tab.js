@@ -1,8 +1,10 @@
 // A tab of a slab as an options page edits it: its rows, what each cell takes, and what may be
 // added and removed. No DOM here; row-editor.js draws what this says.
 //
-// A Champion edits every cell but a formula, and adds and removes rows on every tab but
-// `Operations`, which must always be its fourteen days. Columns and tabs the fort keeps off the
+// A Champion edits every cell but a formula, and adds and removes rows on every tab but the one
+// that holds the days, which must always be its fourteen. What a tab holds is its type
+// (tab-types.js), so every rule here goes by type and finds the people and the rooms wherever the
+// fort keeps them. Columns and tabs the fort keeps off the
 // screen are edited here like any other: the mark says what a stone's page shows, not what a
 // Champion may change. A column the fort keeps to the slab is not read, so it is not here.
 //
@@ -14,24 +16,25 @@ import { DAYS_IN_A_FORTNIGHT, INSPECTION_HEADER, KEEP_TYPES, KEEP_TYPES_LOOKED_A
 import { changedHeaders } from "./changes.js";
 import { normalizeName } from "../slab/normalize.js";
 import { ROW_FORMULAS, ROW_IS_FIXED, ROW_NUMBER } from "../slab/row-facts.js";
+import { tabOfType } from "../slab/tab-types.js";
 
-/** The headers, by tab, whose cell the reader refuses when it is blank. */
+/** The headers, by type of tab, whose cell the reader refuses when it is blank. */
 const NEEDED_CELLS = Object.freeze({
-  "Friends&Family": ["Code"],
-  Operations: ["Day Key", "Weekday"],
-  Events: ["Day Key", "Category"],
-  Tasks: ["Day Key", "Category"],
+  people: ["Code"],
+  days: ["Day Key", "Weekday"],
+  events: ["Day Key", "Category"],
+  tasks: ["Day Key", "Category"],
 });
 
 /** Where a dropdown's choices come from, for each one whose choices a Champion can change on the
- *  site: the tab and the columns of it the reader holds the cell to. While the saved slab differs
+ *  site, by type of tab: the type of the tab and the columns of it the reader holds the cell to. While the saved slab differs
  *  from the profile's there, the dropdown waits: what it would offer is not settled until those
  *  changes are the profile's, or are deleted. */
 const CHOICES_COME_FROM = Object.freeze({
-  "Friends&Family": { Responsibility: { tab: "Friends&Family", headers: ["Code", "Keep"] } },
-  Operations: { [INSPECTION_HEADER]: { tab: "Cleaning", headers: ["Room"] } },
-  Events: { Category: { tab: "Friends&Family", headers: ["Code"] } },
-  Tasks: { Category: { tab: "Friends&Family", headers: ["Code"] } },
+  people: { Responsibility: { type: "people", headers: ["Code", "Keep"] } },
+  days: { [INSPECTION_HEADER]: { type: "rooms", headers: ["Room"] } },
+  events: { Category: { type: "people", headers: ["Code"] } },
+  tasks: { Category: { type: "people", headers: ["Code"] } },
 });
 
 const DAY_KEYS = Array.from({ length: DAYS_IN_A_FORTNIGHT }, (unused, index) => String(index + 1));
@@ -42,41 +45,45 @@ const filled = (value) => value !== null && value !== undefined && value !== "";
  *  `&`: a joining the column already holds is among the choices, and a new one is written in the
  *  spreadsheet. */
 function choicesOf(slab, tab, header, fortName) {
-  const people = slab.tabs["Friends&Family"] ?? [];
+  const type = slab.types[tab];
+  const people = slab.tabs[tabOfType(slab.types, "people")] ?? [];
   const written = (rows, column) => rows.map((row) => row[column]).filter(filled).map(String);
   const withoutRepeats = (values) => values.filter((value, index) => values.findIndex((other) => normalizeName(other) === normalizeName(value)) === index);
-  if (header === "Day Key" && Object.hasOwn(NEEDED_CELLS, tab) && NEEDED_CELLS[tab].includes(header)) return DAY_KEYS;
-  if (tab === "Operations" && header === "Weekday") return [...WEEKDAYS];
-  if (tab === "Operations" && header === INSPECTION_HEADER) {
-    // The reader lets a fort whose Cleaning tab has no rows inspect any room, and holds every other
-    // fort to the rooms that tab names: with rows and no room named, nothing but a blank reads.
-    const cleaning = slab.tabs.Cleaning ?? [];
-    return cleaning.length === 0 ? null : withoutRepeats(written(cleaning, "Room"));
+  if (header === "Day Key" && Object.hasOwn(NEEDED_CELLS, type) && NEEDED_CELLS[type].includes(header)) return DAY_KEYS;
+  if (type === "days" && header === "Weekday") return [...WEEKDAYS];
+  if (type === "days" && header === INSPECTION_HEADER) {
+    // The reader lets a fort with no rooms tab, or one with no rows, inspect any room, and holds every
+    // other fort to the rooms that tab names: with rows and no room named, nothing but a blank reads.
+    const rooms = slab.tabs[tabOfType(slab.types, "rooms")] ?? [];
+    return rooms.length === 0 ? null : withoutRepeats(written(rooms, "Room"));
   }
-  if (tab === "Friends&Family" && header === "Keep") return [...KEEP_TYPES];
-  if (tab === "Friends&Family" && header === "Responsibility") {
+  if (type === "people" && header === "Keep") return [...KEEP_TYPES];
+  if (type === "people" && header === "Responsibility") {
     const lookedAfter = written(people.filter((row) => KEEP_TYPES_LOOKED_AFTER.includes(row.Keep)), "Code");
     return withoutRepeats([...(filled(fortName) ? [fortName] : []), ...lookedAfter, ...written(slab.tabs[tab], header)]);
   }
-  if ((tab === "Events" || tab === "Tasks") && header === "Category") {
+  if ((type === "events" || type === "tasks") && header === "Category") {
     return withoutRepeats([...SLAB_TABS.map((contract) => contract.category), ...written(people, "Code"), ...written(slab.tabs[tab], header)]);
   }
   return null;
 }
 
-/** The headers of `tab` whose dropdown waits, each with what it waits on, in words that end a
- *  sentence: `changes` are the saved changes (changes.js), and a dropdown waits while one of them
- *  is to a column its choices come from. */
-function waitingOf(tab, headers, changes) {
-  const sources = Object.hasOwn(CHOICES_COME_FROM, tab) ? CHOICES_COME_FROM[tab] : {};
-  // A row added or removed counts whatever it holds: the reader asks whether Cleaning has any rows
-  // at all before it holds an inspection to them.
+/** The headers of `tab` of `slab` whose dropdown waits, each with what it waits on, in words that
+ *  end a sentence: `changes` are the saved changes (changes.js), and a dropdown waits while one of
+ *  them is to a column its choices come from. */
+function waitingOf(slab, tab, headers, changes) {
+  const type = slab.types[tab];
+  const sources = Object.hasOwn(CHOICES_COME_FROM, type) ? CHOICES_COME_FROM[type] : {};
+  // A row added or removed counts whatever it holds: the reader asks whether the rooms tab has any
+  // rows at all before it holds an inspection to them.
   const touches = (change, header) => change.kind !== "changed" || changedHeaders(change).includes(header);
   const waiting = {};
   for (const header of headers.filter((candidate) => Object.hasOwn(sources, candidate))) {
     const source = sources[header];
-    const changed = source.headers.filter((sourceHeader) => changes.some((change) => change.tab === source.tab && touches(change, sourceHeader)));
-    if (changed.length > 0) waiting[header] = `once the saved changes to ${changed.join(" and ")} on the ${source.tab} tab are accepted or deleted.`;
+    // A fort with no tab of that type has nothing a change could have been saved to.
+    const sourceTab = tabOfType(slab.types, source.type);
+    const changed = source.headers.filter((sourceHeader) => changes.some((change) => change.tab === sourceTab && touches(change, sourceHeader)));
+    if (changed.length > 0) waiting[header] = `once the saved changes to ${changed.join(" and ")} on the ${sourceTab} tab are accepted or deleted.`;
   }
   return waiting;
 }
@@ -146,15 +153,15 @@ export function kindOfColumn(rows, header) {
 export function editableTab(slab, tab, fortName, changes = []) {
   const headers = slab.headers[tab];
   const rows = slab.tabs[tab];
-  const isOperations = tab === "Operations";
-  const needed = (Object.hasOwn(NEEDED_CELLS, tab) ? NEEDED_CELLS[tab] : []).filter((header) => headers.includes(header));
-  const waitsOn = waitingOf(tab, headers, changes);
+  const type = slab.types[tab];
+  const holdsTheDays = type === "days";
+  const needed = (Object.hasOwn(NEEDED_CELLS, type) ? NEEDED_CELLS[type] : []).filter((header) => headers.includes(header));
+  const waitsOn = waitingOf(slab, tab, headers, changes);
   // A new row needs every needed cell, and a dropdown that waits cannot be given one.
   const neededAndWaiting = needed.find((header) => Object.hasOwn(waitsOn, header));
   let note = null;
   if (headers.length === 0) note = `The ${tab} tab has no headers in the slab yet. Set the tab up in the spreadsheet first, then upload the slab again.`;
-  else if (isOperations && rows.length === 0) note = "The slab’s Operations tab has no days, so the site shows fourteen default ones. Lay the fourteen days out in the spreadsheet first, then upload the slab again.";
-  else if (isOperations) note = "Operations is always its fourteen days, so rows are not added or removed here.";
+  else if (holdsTheDays) note = `${tab} is always its fourteen days, so rows are not added or removed here.`;
   else if (neededAndWaiting !== undefined) note = `A new row needs a ${neededAndWaiting}, so rows are added to ${tab} ${waitsOn[neededAndWaiting]}`;
   return {
     tab,
@@ -169,8 +176,8 @@ export function editableTab(slab, tab, fortName, changes = []) {
     choices: Object.fromEntries(headers.map((header) => [header, choicesOf(slab, tab, header, fortName)]).filter(([, choices]) => choices !== null)),
     waiting: Object.fromEntries(Object.entries(waitsOn).map(([header, what]) => [header, `Changed here ${what}`])),
     needed,
-    canBeAdded: headers.length > 0 && !isOperations && neededAndWaiting === undefined,
-    canBeRemoved: !isOperations,
+    canBeAdded: headers.length > 0 && !holdsTheDays && neededAndWaiting === undefined,
+    canBeRemoved: !holdsTheDays,
     isOffScreen: slab.starredTabs.includes(tab),
     offScreenHeaders: [...(slab.starred[tab] ?? [])],
     note,
