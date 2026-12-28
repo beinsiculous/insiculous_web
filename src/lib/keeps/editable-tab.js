@@ -129,7 +129,7 @@ export function typedText(asDrawn, now) {
 
 /** What a blank cell of a column is edited with: the kind every filled cell of the column has, when
  *  they all have one that needs an input of its own, and otherwise plain text. */
-function kindOfColumn(rows, header) {
+export function kindOfColumn(rows, header) {
   const kinds = new Set(rows.map((row) => kindOfValue(row[header])).filter((kind) => kind !== null));
   const [only] = kinds;
   return kinds.size === 1 && ["checkbox", "date", "time", "date-and-time"].includes(only) ? only : "text";

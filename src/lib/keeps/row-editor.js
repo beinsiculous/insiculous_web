@@ -3,10 +3,13 @@
 // Each row is a disclosure that opens onto one input for each of the tab's headers, the ones the
 // fort keeps off the screen included. A row is one stop for the Tab key until it is opened, so a
 // tab of sixty rows is not five hundred stops. A formula's cell is shown and is not an input, and
-// neither is a dropdown whose choices wait on saved changes.
+// neither is a dropdown whose choices wait on saved changes, a cell only a Champion changes, or any
+// cell of a row that is not its reader's to change.
 //
-// Nothing is changed here. The editor says what was typed as the patcher's edits (patch-slab.js),
-// and the page saves them or does not. A refusal is shown beside the cell it is about.
+// Nothing is changed here. The editor says what was typed as edits, and the page saves them or does
+// not: the patcher's for a slab (patch-slab.js), and for a keep the same with a row's place in the
+// keep beside them, and one more that puts a row back as it was handed out (knights-keep.js). A
+// refusal is shown beside the cell it is about.
 //
 // Everything is built with createElement and textContent: a cell is a household's own text and is
 // never treated as markup.
@@ -21,6 +24,11 @@ function shown(value) {
   return value === null || value === undefined ? "" : String(value);
 }
 
+/** What a row is called: the name its model gives it, or its row of the slab. */
+function nameOf(row) {
+  return row.name ?? `Row ${row.rowNumber}`;
+}
+
 /** A row in a few words, for its disclosure: its first filled cells that are not kept off the screen. */
 function summaryOf(model, row) {
   const values = model.headers
@@ -29,7 +37,7 @@ function summaryOf(model, row) {
     .filter((value) => kindOfValue(value) !== null && typeof value !== "boolean")
     .slice(0, MOST_VALUES_IN_A_SUMMARY)
     .map(shown);
-  return values.length === 0 ? `Row ${row.rowNumber}` : `Row ${row.rowNumber}: ${values.join(", ")}`;
+  return values.length === 0 ? nameOf(row) : `${nameOf(row)}: ${values.join(", ")}`;
 }
 
 /** Draw `model` (editable-tab.js). `idPrefix` starts every id the editor gives out, so two tabs on
@@ -40,6 +48,8 @@ function summaryOf(model, row) {
  *  function that takes every sentence shown away again. */
 export function drawTabEditor(model, idPrefix) {
   const node = element("div", "row-editor");
+  /** The headers that are shown and never offered, each with the sentence that says why. */
+  const locked = model.locked ?? {};
   if (model.note !== null) node.appendChild(element("p", "stone-note", model.note));
   if (model.headers.length === 0) return { node, edits: () => [], missing: () => [], clearRefusals: () => {} };
 
@@ -71,9 +81,16 @@ export function drawTabEditor(model, idPrefix) {
     return select;
   }
 
-  /** One cell: its label and its input, or its value alone when it holds a formula. `value` is what
-   *  the cell holds now and `kind` what a blank one takes. */
-  function field(header, value, kind, isAFormula) {
+  /** A cell that is shown and not offered: its header, what it holds, and why, when there is a why. */
+  function shownOnly(wrapper, header, value, why) {
+    wrapper.append(element("span", "row-editor-label", header), element("span", "row-editor-formula", shown(value) === "" ? "Nothing" : shown(value)));
+    if (why !== null) wrapper.appendChild(element("span", "row-editor-waiting muted", why));
+    return { wrapper, typed: () => undefined, isMissing: () => false };
+  }
+
+  /** One cell: its label and its input, or its value alone when it holds a formula or is not
+   *  offered. `value` is what the cell holds now and `kind` what a blank one takes. */
+  function field(header, value, kind, isAFormula, isReadOnly = false) {
     fieldCount += 1;
     const id = `${idPrefix}-field-${fieldCount}`;
     const wrapper = element("div", "row-editor-field");
@@ -84,15 +101,11 @@ export function drawTabEditor(model, idPrefix) {
       );
       return { wrapper, typed: () => undefined, isMissing: () => false };
     }
-    if (Object.hasOwn(model.waiting, header)) {
-      // Shown and not offered, as a formula is: what it may say is not settled yet.
-      wrapper.append(
-        element("span", "row-editor-label", header),
-        element("span", "row-editor-formula", shown(value) === "" ? "Nothing" : shown(value)),
-        element("span", "row-editor-waiting muted", model.waiting[header]),
-      );
-      return { wrapper, typed: () => undefined, isMissing: () => false };
-    }
+    // Shown and not offered, as a formula is: what a waiting dropdown may say is not settled yet,
+    // and a locked cell or another person's row is not this reader's to change.
+    if (isReadOnly) return shownOnly(wrapper, header, value, null);
+    if (Object.hasOwn(model.waiting, header)) return shownOnly(wrapper, header, value, model.waiting[header]);
+    if (Object.hasOwn(locked, header)) return shownOnly(wrapper, header, value, locked[header]);
     const isNeeded = model.needed.includes(header);
     const label = element("label", "row-editor-label", header);
     label.htmlFor = id;
@@ -190,36 +203,85 @@ export function drawTabEditor(model, idPrefix) {
     return { item, details, fields, rowRefusal };
   }
 
+  /** A tick box across a row's fields, with its words. */
+  function rowChoice(fields, words) {
+    const label = element("label", "row-editor-remove");
+    const box = element("input");
+    box.type = "checkbox";
+    label.append(box, ` ${words}`);
+    fields.appendChild(label);
+    return box;
+  }
+
+  /** A row that is shown and not changed: only the cells it has, since another person's row in a
+   *  keep carries a few columns of its tab. */
+  function drawReadOnlyRow(row) {
+    const { item, fields } = rowShell(summaryOf(model, row), `${nameOf(row)} of ${model.tab}`);
+    const headers = model.headers.filter((header) => Object.hasOwn(row.cells, header));
+    fields.append(...headers.map((header) => field(header, row.cells[header], model.kinds[header], false, true).wrapper));
+    fields.appendChild(element("p", "row-editor-fixed muted", model.readOnlyNote));
+    list.appendChild(item);
+    items.push(item);
+  }
+
+  /** A row that was handed out and is in the keep no longer, with the choice to put it back. */
+  function drawRemovedRow(row) {
+    const name = `Row ${row.rowNumber}`;
+    const { item, details, fields, rowRefusal } = rowShell(summaryOf(model, { ...row, name: `${name}, removed` }), `${name} of ${model.tab}, removed`);
+    const headers = model.headers.filter((header) => kindOfValue(row.cells[header]) !== null);
+    fields.append(...headers.map((header) => field(header, row.cells[header], model.kinds[header], false, true).wrapper));
+    const putBack = rowChoice(fields, `Put ${name.toLowerCase()} back when saving`);
+    list.appendChild(item);
+    items.push(item);
+    readers.push(() => (putBack.checked
+      ? [{ edit: { kind: "restore", tab: model.tab, rowNumber: row.rowNumber }, refuse: (reason) => refuseAt(details, putBack, rowRefusal, reason) }]
+      : []));
+  }
+
   function drawRow(row) {
-    const { item, details, fields, rowRefusal } = rowShell(summaryOf(model, row), `Row ${row.rowNumber} of ${model.tab}`);
+    if (row.readOnly) {
+      drawReadOnlyRow(row);
+      return;
+    }
+    const name = nameOf(row);
+    // A row of a keep is found by its place in the keep: one a knight added has no row of the slab.
+    const place = row.index === undefined ? {} : { rowIndex: row.index };
+    const { item, details, fields, rowRefusal } = rowShell(summaryOf(model, row), `${name} of ${model.tab}`);
     const cells = model.headers.map((header) => ({ header, ...field(header, row.cells[header], model.kinds[header], row.formulas.includes(header)) }));
     fields.append(...cells.map((cell) => cell.wrapper));
+    const putBack = row.canBePutBack ? rowChoice(fields, `Put ${name.toLowerCase()} back as it was handed out when saving`) : null;
     let remove = null;
     if (model.canBeRemoved && row.fixed) {
       fields.appendChild(element("p", "row-editor-fixed muted", "This row holds a formula, so it is removed in the spreadsheet and not here."));
     } else if (model.canBeRemoved) {
-      const label = element("label", "row-editor-remove");
-      remove = element("input");
-      remove.type = "checkbox";
-      label.append(remove, ` Remove row ${row.rowNumber} when saving`);
-      fields.appendChild(label);
+      remove = rowChoice(fields, `Remove ${name.toLowerCase()} when saving`);
     }
     list.appendChild(item);
     items.push(item);
-    // A row that is being removed needs nothing.
-    missers.push(() => (remove?.checked ? [] : missingOf(details, cells)));
+    // Removing a row and putting it back are one choice of two: ticking either unticks the other.
+    if (remove !== null && putBack !== null) {
+      remove.addEventListener("change", () => { if (remove.checked) putBack.checked = false; });
+      putBack.addEventListener("change", () => { if (putBack.checked) remove.checked = false; });
+    }
+    // A row that is being removed or put back needs nothing.
+    missers.push(() => (remove?.checked || putBack?.checked ? [] : missingOf(details, cells)));
     readers.push(() => {
       if (remove?.checked) {
-        return [{ edit: { kind: "remove", tab: model.tab, rowNumber: row.rowNumber }, refuse: (reason) => refuseAt(details, remove, rowRefusal, reason) }];
+        return [{ edit: { kind: "remove", tab: model.tab, rowNumber: row.rowNumber, ...place }, refuse: (reason) => refuseAt(details, remove, rowRefusal, reason) }];
+      }
+      // Putting a row back takes what was typed in it away with the rest.
+      if (putBack?.checked) {
+        return [{ edit: { kind: "restore", tab: model.tab, rowNumber: row.rowNumber }, refuse: (reason) => refuseAt(details, putBack, rowRefusal, reason) }];
       }
       return cells.filter((cell) => cell.typed() !== undefined).map((cell) => ({
-        edit: { kind: "set", tab: model.tab, rowNumber: row.rowNumber, header: cell.header, value: cell.typed() },
+        edit: { kind: "set", tab: model.tab, rowNumber: row.rowNumber, header: cell.header, value: cell.typed(), ...place },
         refuse: (reason) => refuseAt(details, cell.input, cell.refusal, reason),
       }));
     });
   }
 
   for (const row of model.rows) drawRow(row);
+  for (const row of model.removed ?? []) drawRemovedRow(row);
   if (model.rows.length === 0 && model.canBeAdded) node.insertBefore(element("p", "stone-note", `The ${model.tab} tab has no rows yet.`), list);
 
   if (model.canBeAdded) {

@@ -18,8 +18,9 @@ function isPlainObject(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+/** A cell is text, yes or no, or a number JSON can hold: an infinity is written to a file as nothing. */
 function isCell(value) {
-  return value === null || ["string", "number", "boolean"].includes(typeof value);
+  return value === null || ["string", "boolean"].includes(typeof value) || Number.isFinite(value);
 }
 
 /** The starred headers a stone lists, for the tabs given, or null when the list is not one. A list that

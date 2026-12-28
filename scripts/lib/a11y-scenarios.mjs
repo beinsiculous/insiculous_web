@@ -6,6 +6,8 @@
 // identical populated states and opened disclosure scenarios.
 
 import { keepKey } from "../../src/lib/keeps/keep-store.js";
+import { withKnightsEdits } from "../../src/lib/keeps/knights-keep.js";
+import { readKeepText } from "../../src/lib/keeps/read-keep.js";
 import { savedSlabKey, slabKey, slabText } from "../../src/lib/keeps/slab-store.js";
 import { keepHolders, makeKeep } from "../../src/lib/keeps/make-keep.js";
 import { chisel } from "../../src/lib/slab/chisel.js";
@@ -80,6 +82,20 @@ if (!slabWithSavedChanges.ok) throw new Error(`the invented slab could not be ch
 const PROFILE_WITH_SAVED_CHANGES_SEED = {
   ...PROFILE_WITH_SLAB_SEED,
   [savedSlabKey(SEEDED_PROFILE.activeWeightsId)]: slabText("FortKnight.xlsx", slabWithSavedChanges.bytes),
+};
+// A knight's profile, whose keep has a task changed, one removed and one added since it was handed
+// out: what an options page edits on any profile that is not a Champion's.
+const knightsKeepRead = readKeepText(knightKeepSeed);
+if (!knightsKeepRead.ok) throw new Error(`the invented knight's keep was refused: ${knightsKeepRead.reason}`);
+const knightsKeepChanged = withKnightsEdits(knightsKeepRead.keep, [
+  { kind: "set", tab: "Tasks", rowIndex: 1, rowNumber: 7, header: "Task", value: "Brush and feed Biscuit" },
+  { kind: "remove", tab: "Tasks", rowIndex: 0, rowNumber: 4 },
+  { kind: "append", tab: "Tasks", cells: { "Day Key": "11", Category: "JV", Subject: "School", Task: "Return the library books" } },
+]);
+if (!knightsKeepChanged.ok) throw new Error(`the invented knight's keep could not be changed: ${knightsKeepChanged.reason}`);
+const PROFILE_WITH_CHANGED_KNIGHTS_KEEP_SEED = {
+  "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE),
+  [SEEDED_KEEP_KEY]: JSON.stringify(knightsKeepChanged.keep),
 };
 // A newer slab from the spreadsheet, in which one of the rows changed on the site has changed too:
 // offered the saved changes, it takes two and one is rejected.
@@ -459,6 +475,19 @@ export const OPENED_ELEMENT_ROUTES = [
     [["rows open", undefined], ["rows open, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
       route,
       seed: PROFILE_WITH_SLAB_SEED,
+      label,
+      shots: true,
+      viewport,
+      waitFor: "#optionsBody details.row-editor-row[open] input",
+      open: openOptionsRows,
+    }))
+  )),
+  // The same pages on a knight's profile: their own rows with a row to put back, a removed row and
+  // an added one, the fort's Shopping as a sentence, and the list of what they changed.
+  ...["/fortknight/options/", "/fortknight/folkknowledge/options/"].flatMap((route) => (
+    [["a knight’s rows open", undefined], ["a knight’s rows open, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+      route,
+      seed: PROFILE_WITH_CHANGED_KNIGHTS_KEEP_SEED,
       label,
       shots: true,
       viewport,
