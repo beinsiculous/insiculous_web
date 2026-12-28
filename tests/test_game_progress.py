@@ -99,9 +99,9 @@ class ServedBundleContractTests(unittest.TestCase):
             "tong/v21": "b8b079c9170ff29283222b1416f4d76f33c729a96180e84b89910245ea9c50b8",
             "food-pyramid/v16": "ffe5d764f233590e7acf664521bb5277ad3c9a14853fc874079408e37999e04a",
             "toast-busters/v20": "8519753c042501bfd615439bc6a3ee931967870f33e327e7614478bbdfc20061",
-            "bratdog/v19": "f7dbec52e591ea11b16eb46bc179ff86d7d24b085083e84ba89f2e4c91ec6d38",
+            "bratdog/v20": "e48b3b0129f7d4bcb22df4527a8846625fadabbcad57fbd7fec526f509d75210",
             "meatieroids/v18": "a7439ebbca0d38005c684cce9bc214946889ec8974625af47682969f81916800",
-            "chicken-coop/v19": "a8e4676dd530f52a70f380985171f216c51fa9f62a59507378db95668c091059",
+            "chicken-coop/v20": "27bddd625d36cb29438498d1d12c71de8742060c6b588116f2f9f96969c77bcc",
         }
         script = (
             f'import {{ gameBundleRoutes }} from {json.dumps(BUNDLE_ROUTES_MODULE)};'

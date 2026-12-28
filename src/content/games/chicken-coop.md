@@ -10,7 +10,7 @@ winConditions:
   - 'Fill all five nests to start a faster round. Play until the last chicken runs out of lives.'
   - 'Rotten Egg takes three to eight players. Reach a basket before they run out. The last chicken left wins.'
 status: 'playable'
-wasm: '/games/chicken-coop/v19/game.js'
+wasm: '/games/chicken-coop/v20/game.js'
 editor: '/playground/frogger/v10/game.js'
 controller:
   maxPlayers: 8
@@ -34,9 +34,11 @@ namePlate: '/images/capsules/ai_chicken_coop_name_256x64.png'
 order: 6
 ---
 
-Choose speckled or barred feathers, then top them with a chef hat or a
-cracked eggshell. Try a new hat halfway through a round. Each chicken
-already in a nest keeps the outfit it wore on arrival.
+Choose speckled or barred feathers, then mix something for the head, the
+neck and the body. Send out a punk with a pink mohawk, a farmer in overalls,
+a chicken in a business suit, or a bit of each. Change halfway through a
+round if you like. Each chicken already in a nest keeps the outfit it wore
+on arrival.
 
 Cross five conveyor belts and catch your breath on the sidewalk.
 Ride celery sticks and baguettes across the soup. Crackers give you a

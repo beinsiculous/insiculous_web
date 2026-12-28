@@ -10,7 +10,7 @@ winConditions:
   - 'Eat to grow and score. In versus play the last dog standing wins. A simultaneous crash is a draw.'
   - 'Party takes two to eight dogs. The last one running wins, and if the last ones fall together it is a draw.'
 status: 'playable'
-wasm: '/games/bratdog/v19/game.js'
+wasm: '/games/bratdog/v20/game.js'
 editor: '/playground/snake/v10/game.js'
 controller:
   maxPlayers: 8
@@ -34,9 +34,10 @@ order: 4
 
 Frank is a bratwurst dachshund on the hunt for pretzels, cheese bites
 and bacon bones. Each snack adds ten points and one more piece of dog.
-Pick grill stripes or a dappled coat and fasten a bow or spiked collar
-at the neck. Your pattern runs all the way to the tip of your tail, and
-every snack goes down as a lump you can watch travel.
+Pick grill stripes or a dappled coat, then dress up as a chili dog, a corn
+dog or a pig in a blanket. Add a bow or a spiked collar, and pig ears if
+the mood takes you. Your costume runs all the way to your tail, and every
+snack goes down as a lump you can watch travel.
 
 Two dogs share one kitchen in **Versus**. Dodge the counter, your own
 tail and the other dog. A head-on crash takes you both out.
