@@ -1,12 +1,16 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from "../layouts/BaseLayout.astro";
+import PlayerFields from "../components/PlayerFields.astro";
+import PlayerLookForm from "../components/PlayerLookForm.astro";
 import { facePath } from "../lib/faces.js";
 import { readGameCatalogs } from "../lib/games-catalog-files.js";
+import { readGameWardrobes } from "../lib/wardrobe-files.js";
 // This page belongs to beinsiculous.com rather than to the app, so it is a studio page like any other: BaseLayout,
 // global.css, the six-link header with its icon row and the studio footer. Only the widgets it shares with the face come from
 // elsewhere (src/styles/app-widgets.css) — the panels and the buttons.
 import "../styles/app-widgets.css";
+import "../styles/player-page.css";
 
 // Profile (FortKnight's, held by the studio): the active profile (switch, name, Duplicate, Delete), the stored
 // keep and the achievements board — what was unlocked, of all three kinds — which was
@@ -20,6 +24,7 @@ import "../styles/app-widgets.css";
 
 const games = await getCollection('games');
 const catalogs = readGameCatalogs(games);
+const wardrobes = readGameWardrobes(games);
 ---
 <BaseLayout
   title="Profile — Be Insiculous"
@@ -27,30 +32,59 @@ const catalogs = readGameCatalogs(games);
 >
   <section class="panel">
     <h1>Profile</h1>
-    <h2 id="profileHeading"></h2>
-    <form class="button-row profile-name-form" id="profileNameForm">
-      <label class="inline-field">Name <input type="text" id="profileNameInput" autocomplete="off" required /></label>
-      <button type="button" id="regenerateNameButton">Regenerate</button>
-      <button type="submit" id="renameProfileButton">Rename</button>
-      <span class="muted" id="renameStatus"></span>
-    </form>
-    <p class="muted" id="profileStatus"></p>
-    <div class="button-row" id="profileActions">
-      <button type="button" id="downloadProfileButton">Download profile</button>
-      <label class="button secondary" for="importProfileInput">Import profile</label>
-      <input type="file" id="importProfileInput" accept="application/json,.json" />
-      <button type="button" id="duplicateProfileButton">Duplicate as…</button>
-      <button type="button" id="deleteProfileButton">Delete</button>
+    <div class="profile-name-row">
+      <span class="player-look" id="profilePicture" role="img" hidden></span>
+      <h2 id="profileHeading"></h2>
+      <button type="button" id="editProfileButton" aria-expanded="false" aria-controls="profileOptions">Edit profile</button>
     </div>
-    <p><a href="/profile/player/">Edit your player</a>: your code, your color and what you wear in each game.</p>
-    <fieldset class="profile-file-parts">
-      <legend>A profile’s file, downloaded or imported</legend>
-      <label><input type="checkbox" id="withSlabInput" checked /> With its slab</label>
-      <label><input type="checkbox" id="withKeepInput" checked /> With its keep or fort</label>
-    </fieldset>
-    <p class="muted" id="downloadProfileStatus" role="status"></p>
-    <p class="muted">Download profile saves one file holding this profile whole: its name, and the achievements and high scores recorded in this browser, with its slab and its keep or fort unless you untick them. Import profile reads such a file back, on this device or another, and makes that profile the active one; a part that is unticked, or that the file was downloaded without, leaves this device’s as it is. Import profile also restores a game progress backup this site exported on its own before. The file is made and read on this device and nothing is uploaded.</p>
-    <p class="muted">The name becomes the profile’s id — <code>family</code> gives the weights file <code>weights.family.json</code>. Renaming moves the saved answers under the new id. Profiles are switched from the dropdown in the header menu. A keep saved on a profile moves with it when it is renamed and is deleted with it. Your fortnight is on FortKnight’s <a href={facePath("fortknight")}>Overview</a>, shown from the keep saved on the active profile.</p>
+    <p class="muted" id="profileStatus"></p>
+    {/* Everything that changes the profile or moves it as a file waits behind the Edit button, so
+        the page opens on whose profile it is. */}
+    <div id="profileOptions" hidden>
+      <form class="button-row profile-name-form" id="profileNameForm">
+        <label class="inline-field">Name <input type="text" id="profileNameInput" autocomplete="off" required /></label>
+        <button type="button" id="regenerateNameButton">Regenerate</button>
+        <button type="submit" id="renameProfileButton">Rename</button>
+        <span class="muted" id="renameStatus"></span>
+        <button type="button" class="save-mark" hidden><span aria-hidden="true">✓</span><span class="visually-hidden">Save every change on this page</span></button>
+      </form>
+      <form id="playerForm" class="player-form">
+        <PlayerFields />
+        {wardrobes.length > 0 && (
+          <fieldset class="player-choices">
+            <legend>Profile picture</legend>
+            <label><input type="radio" name="picture" value="" /> None</label>
+            {wardrobes.map(({ slug, title, looks }) => (
+              <label>
+                <input type="radio" name="picture" value={slug} />
+                <span class="player-look" data-look-of={slug} role="img" aria-label={looks[0].label}><img src={looks[0].picture} alt="" width="192" height="192" loading="lazy" /></span>{" "}
+                {title}
+              </label>
+            ))}
+          </fieldset>
+        )}
+        <div class="button-row">
+          <button type="submit">Save player</button>
+          <span class="muted" id="playerStatus" role="status"></span>
+          <button type="button" class="save-mark" hidden><span aria-hidden="true">✓</span><span class="visually-hidden">Save every change on this page</span></button>
+        </div>
+      </form>
+      <div class="button-row" id="profileActions">
+        <button type="button" id="downloadProfileButton">Download profile</button>
+        <label class="button secondary" for="importProfileInput">Import profile</label>
+        <input type="file" id="importProfileInput" accept="application/json,.json" />
+        <button type="button" id="duplicateProfileButton">Duplicate as…</button>
+        <button type="button" id="deleteProfileButton">Delete profile</button>
+      </div>
+      <fieldset class="profile-file-parts">
+        <legend>A profile’s file, downloaded or imported</legend>
+        <label><input type="checkbox" id="withSlabInput" checked /> With its slab</label>
+        <label><input type="checkbox" id="withKeepInput" checked /> With its keep or fort</label>
+      </fieldset>
+      <p class="muted" id="downloadProfileStatus" role="status"></p>
+      <p class="muted">Download profile saves one file holding this profile whole: its name, and the achievements and high scores recorded in this browser, with its slab and its keep or fort unless you untick them. Import profile reads such a file back, on this device or another, and makes that profile the active one; a part that is unticked, or that the file was downloaded without, leaves this device’s as it is. Import profile also restores a game progress backup this site exported on its own before. The file is made and read on this device and nothing is uploaded.</p>
+      <p class="muted">The name becomes the profile’s id — <code>family</code> gives the weights file <code>weights.family.json</code>. Renaming moves the saved answers under the new id. Profiles are switched from the dropdown in the header menu. A keep saved on a profile moves with it when it is renamed and is deleted with it. Delete profile asks first, and deletes the achievements, the high scores, the games’ settings and the game-editor projects in this browser as well unless you tick Save game progress. Your fortnight is on FortKnight’s <a href={facePath("fortknight")}>Overview</a>, shown from the keep saved on the active profile.</p>
+    </div>
   </section>
 
   <section class="panel">
@@ -100,6 +134,19 @@ const catalogs = readGameCatalogs(games);
     <div id="gameProgress">
       <div id="gameProgressRollup"></div>
     </div>
+    {/* What the profile wears in each game, and the form that changes it. They wait here until the
+        script puts each into its game's row above, which it draws again whenever a score changes. */}
+    <div id="gameLooks" hidden>
+      {wardrobes.map((wardrobe) => (
+        <div class="game-look" data-game-look={wardrobe.slug}>
+          <span class="player-look" data-look-of={wardrobe.slug} role="img" aria-label={wardrobe.looks[0].label}><img src={wardrobe.looks[0].picture} alt="" width="192" height="192" loading="lazy" /></span>
+          <button type="button" aria-expanded="false" aria-controls={`lookEditor-${wardrobe.slug}`}>Edit<span class="visually-hidden"> your {wardrobe.title} look</span></button>
+        </div>
+        <div class="game-look-editor" id={`lookEditor-${wardrobe.slug}`} hidden>
+          <PlayerLookForm wardrobe={wardrobe} />
+        </div>
+      ))}
+    </div>
     <p class="muted" id="achievementsStatus" role="status"></p>
     <div class="button-row">
       <button type="button" id="deleteAchievementsButton" hidden>Delete achievements</button>
@@ -108,11 +155,12 @@ const catalogs = readGameCatalogs(games);
     <p class="muted" id="deleteAchievementsStatus" role="status"></p>
     <p class="muted" id="gameProgressStatus" role="status"></p>
     <p class="muted">All players in this browser share scores and achievements, including guests.
-      Games that wear your profile’s look are on <a href="/profile/player/">Your player</a>. Any other
+      A game that wears your profile’s look shows it in its row above, with an Edit button. Any other
       game keeps its own list, under <strong>Players</strong> on its title screen.
       Game achievements and high scores travel in a profile’s file, with Download profile and Import profile above. Importing or deleting them leaves players and outfits in place. Close or reload old game tabs before importing or deleting.</p>
   </section>
 
+  <script type="application/json" id="wardrobes" is:inline set:html={JSON.stringify(wardrobes).replaceAll("<", "\\u003c")} />
 </BaseLayout>
 
 <script>
@@ -126,7 +174,7 @@ const catalogs = readGameCatalogs(games);
   import { wordForKeep } from "../lib/keeps/keep-words.js";
   import { keepsOfSlab } from "../lib/keeps/keeps-of-slab.js";
   import { fortNameOfSlab } from "../lib/slab/fort-name.js";
-  import { deleteProfileWithKeep, keepsWithoutAProfile, renameProfileWithKeep, savedKeepsWithoutAProfile, savedSlabsWithoutAProfile, slabsWithoutAProfile } from "../lib/keeps/profile-keeps.js";
+  import { keepsWithoutAProfile, renameProfileWithKeep, savedKeepsWithoutAProfile, savedSlabsWithoutAProfile, slabsWithoutAProfile } from "../lib/keeps/profile-keeps.js";
   import { forgetSavedSlab, forgetSlab, slabOfText, slabText, storedSlab } from "../lib/keeps/slab-store.js";
   import { showNotTaken } from "../lib/keeps/changes-dialog.js";
   import { readKeepText } from "../lib/keeps/read-keep.js";
@@ -141,6 +189,9 @@ const catalogs = readGameCatalogs(games);
   import { importProfile, profileIsOnThisDevice, readProfileFile } from "../lib/profile-import.js";
   import { clearGameAchievements } from "../lib/games-achievements.js";
   import { profileDownload } from "../lib/profile-download.js";
+  import { deleteProfileFromThisDevice } from "../lib/delete-profile.js";
+  import { openPagesCanBeSeen } from "../lib/device-data.js";
+  import { askToDeleteProfile } from "../lib/delete-profile-dialog.js";
   import { slugifyId } from "../lib/shared/user-settings.js";
   import { clearSiteAchievements, renderAchievementsBoard } from "../lib/achievements.js";
   import { readEmbeddedCatalogs } from "../lib/games-catalog.js";
@@ -148,6 +199,10 @@ const catalogs = readGameCatalogs(games);
   import { allGameStorageKeys } from "../lib/games-saves.js";
   import { clearGameScores } from "../lib/games-scores.js";
   import { renderGameProgress } from "../lib/game-progress-view.js";
+  import { drawLook, startPlayerPage } from "../lib/player-page.js";
+  import { startSaveMarks } from "../lib/save-marks.js";
+  import { playerOf, profilePictureOf } from "../lib/shared/player-code.js";
+  import { wornLook } from "../lib/wardrobe.js";
   import { gameProgressLocksAvailable, withExclusiveGameProgressMutation } from "../lib/game-progress-lock.js";
 
   const elements = {
@@ -162,9 +217,13 @@ const catalogs = readGameCatalogs(games);
     oldKeep: document.getElementById("oldKeep"),
     deleteOldKeepButton: document.getElementById("deleteOldKeepButton"),
     profileHeading: document.getElementById("profileHeading"),
+    profilePicture: document.getElementById("profilePicture"),
+    editProfileButton: document.getElementById("editProfileButton"),
+    profileOptions: document.getElementById("profileOptions"),
     profileNameForm: document.getElementById("profileNameForm"),
     profileNameInput: document.getElementById("profileNameInput"),
     renameStatus: document.getElementById("renameStatus"),
+    renameProfileButton: document.getElementById("renameProfileButton"),
     profileStatus: document.getElementById("profileStatus"),
     profileActions: document.getElementById("profileActions"),
     regenerateNameButton: document.getElementById("regenerateNameButton"),
@@ -206,27 +265,82 @@ const catalogs = readGameCatalogs(games);
     }
   }
 
+  /** Make `button` show and hide `region`. */
+  function discloses(button, region) {
+    button.addEventListener("click", () => {
+      const wasOpen = button.getAttribute("aria-expanded") === "true";
+      button.setAttribute("aria-expanded", String(!wasOpen));
+      region.hidden = wasOpen;
+    });
+  }
+  discloses(elements.editProfileButton, elements.profileOptions);
+  // A link to #profileOptions is a link to what the button hides, and a hidden place cannot be gone to.
+  const openOptionsForTheAddress = () => {
+    if (location.hash !== "#profileOptions" || !elements.profileOptions.hidden) return;
+    elements.editProfileButton.click();
+    elements.profileOptions.scrollIntoView();
+  };
+  window.addEventListener("hashchange", openOptionsForTheAddress);
+  openOptionsForTheAddress();
+
+  const wardrobes = JSON.parse(document.getElementById("wardrobes")?.textContent ?? "[]");
+  const wardrobesBySlug = new Map(wardrobes.map((wardrobe) => [wardrobe.slug, wardrobe]));
+  // Held here by game, because the rows they sit in are emptied and drawn again.
+  const gameLooks = new Map(wardrobes.map(({ slug }) => [slug, {
+    summary: document.querySelector(`[data-game-look="${slug}"]`),
+    editor: document.getElementById(`lookEditor-${slug}`),
+  }]));
+  for (const { summary, editor } of gameLooks.values()) discloses(summary.querySelector("button"), editor);
+
+  /** Draw what the shown profile wears in each game wherever the page shows it, and its picture. */
+  function drawLooks() {
+    const profile = loadSettings().weightsProfiles?.[shownProfileId];
+    const { looks } = playerOf(profile);
+    const worn = (wardrobe) => wornLook(wardrobe, looks[wardrobe.slug]);
+    for (const element of document.querySelectorAll("[data-look-of]")) {
+      const wardrobe = wardrobesBySlug.get(element.dataset.lookOf);
+      drawLook(element, wardrobe, worn(wardrobe));
+    }
+    const pictured = wardrobesBySlug.get(profilePictureOf(profile));
+    elements.profilePicture.hidden = pictured === undefined;
+    if (pictured) drawLook(elements.profilePicture, pictured, worn(pictured));
+  }
+
   elements.regenerateNameButton.addEventListener("click", () => {
     const current = loadSettings();
     // Every id newProfileId would reject, the active one included even when it is not saved yet —
     // otherwise a roll can hand back the name already in force and Rename silently does nothing.
     elements.profileNameInput.value = unusedProfileName(takenProfileIds(current));
     elements.renameStatus.textContent = "";
+    saveMarks.refresh();
   });
 
-  elements.profileNameForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const name = elements.profileNameInput.value;
+  const isRenamed = () => {
+    const name = elements.profileNameInput.value.trim();
+    return name !== "" && name !== shownProfileId;
+  };
+
+  /** Give the shown profile the typed name, and resolve whether it took it. The page is as it was
+   *  before the name: its caller loads it again. */
+  async function renameShownProfile() {
     elements.renameStatus.textContent = "";
-    if (!name.trim() || name.trim() === shownProfileId) return;
     // The name is the id (weights.<id>.json): everything saved under the old id moves; the nav dropdown follows on reload.
     try {
-      await withProfilesLock(() => renameProfileWithKeep(shownProfileId, name));
-      location.reload();
+      await withProfilesLock(() => renameProfileWithKeep(shownProfileId, elements.profileNameInput.value));
+      return true;
     } catch (error) {
       elements.renameStatus.textContent = error.message;
+      return false;
     }
+  }
+
+  // Rename saves the page as a check mark does: a new name loads the page again, and whatever
+  // else was changed on it would be lost with the old one.
+  elements.profileNameForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    void saveMarks.saveFrom(sectionOfTheName);
   });
+  elements.profileNameInput.addEventListener("input", () => saveMarks.refresh());
   elements.downloadProfileButton.addEventListener("click", () => {
     const settings = loadSettings();
     // Another tab may have renamed or deleted the profile this page shows; its file would be empty.
@@ -323,6 +437,10 @@ const catalogs = readGameCatalogs(games);
           // whatever becomes of them.
           elements.downloadProfileStatus.textContent = `Profile ${file.profileId} imported, and it is now the active profile.`;
           renderProfile();
+          // The player's forms were filled from the profile shown before, and would save to it.
+          playerForms.fill();
+          drawLooks();
+          saveMarks.refresh();
           void renderKeep();
           refreshProgress(true);
           elements.downloadProfileStatus.textContent += await restoreTheGamesOf(file);
@@ -400,13 +518,32 @@ const catalogs = readGameCatalogs(games);
     if (copied) location.reload();
   });
   elements.deleteProfileButton.addEventListener("click", async () => {
-    if (!confirm(`Delete profile ${shownProfileId} from this device? Its player, its saved answers, its slab, its keep and the changes saved to either on this site are removed.`)) return;
+    const profileId = shownProfileId;
+    const settings = loadSettings();
+    if (!profileIds(settings).includes(profileId)) {
+      elements.downloadProfileStatus.textContent = `There is no profile called ${profileId} any more. Reload this page to see the profiles saved now.`;
+      return;
+    }
+    const answer = await askToDeleteProfile({
+      canSeeOpenPages: openPagesCanBeSeen(),
+      profileId,
+      otherProfileCount: profileIds(settings).filter((id) => id !== profileId).length,
+      hasPlayer: Object.keys(settings.weightsProfiles?.[profileId]?.player ?? {}).length > 0 || profilePictureOf(settings.weightsProfiles?.[profileId]) !== undefined,
+    });
+    if (answer === null) return;
     let deleted = false;
     try {
-      await withProfilesLock(() => deleteProfileWithKeep(shownProfileId));
-      deleted = true;
+      const outcome = await deleteProfileFromThisDevice(profileId, answer);
+      if (outcome.status === "busy") {
+        elements.downloadProfileStatus.textContent = "Nothing was deleted: a game or a game editor is open in this browser and would save its progress back. Close those pages and delete again.";
+      } else {
+        deleted = true;
+        // The page is about to be drawn again, so this one sentence cannot wait on it.
+        if (outcome.editorProjects === "blocked") alert("The profile is deleted. A game editor is still open in this browser, and its projects are deleted when that page is closed.");
+        if (outcome.editorProjects === "refused") alert("The profile is deleted. This browser would not delete the game-editor projects, and they are still on this device.");
+      }
     } catch (error) {
-      elements.profileStatus.textContent = error.message;
+      elements.downloadProfileStatus.textContent = error.message;
     }
     if (deleted) {
       // Reload either way: with no profile left, this page's own empty state is the honest answer and it
@@ -678,7 +815,10 @@ const catalogs = readGameCatalogs(games);
     const nextSignature = currentProgressSignature();
     if (!force && nextSignature === progressSignature) return;
     progressSignature = nextSignature;
-    renderGameProgress(elements.gameProgressRollup, catalogs);
+    renderGameProgress(elements.gameProgressRollup, catalogs, (section, slug) => {
+      const look = gameLooks.get(slug);
+      if (look) section.append(look.summary, look.editor);
+    });
     renderAchievements();
     elements.deleteScoresButton.hidden = !progressKeys.some((key) => key.endsWith(".scores") && (() => {
       try { return localStorage.getItem(key) !== null; } catch { return false; }
@@ -734,6 +874,23 @@ const catalogs = readGameCatalogs(games);
   renderProfile();
   void renderKeep();
   refreshProgress(true);
+  // Every check mark saves the whole page: the player and each game's look, and the name last,
+  // since the page is loaded again under a new one.
+  const playerForms = startPlayerPage(wardrobes, () => {
+    drawLooks();
+    saveMarks.refresh();
+  });
+  const sectionOfTheName = {
+    mark: elements.profileNameForm.querySelector(".save-mark"),
+    rest: elements.renameProfileButton,
+    isEdited: isRenamed,
+    save: renameShownProfile,
+    afterShown: () => location.reload(),
+  };
+  const saveMarks = startSaveMarks([...playerForms.sections, sectionOfTheName]);
+  document.addEventListener("input", () => saveMarks.refresh());
+  document.addEventListener("change", () => saveMarks.refresh());
+  drawLooks();
 </script>
 
 <style>
@@ -745,8 +902,36 @@ const catalogs = readGameCatalogs(games);
   }
 
   #gameProgress :global(.game-progress-row) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.5rem 1rem;
     border-top: 1px solid var(--border);
     padding: 1rem 0;
+  }
+
+  #gameProgress :global(.game-progress-words) {
+    flex: 1 1 12rem;
+    min-width: 0;
+  }
+
+  .game-look {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    max-width: 100%;
+  }
+
+  /* The rename form above it and the file buttons under it are rows of their own. */
+  #playerForm {
+    margin: 1rem 0;
+  }
+
+  .game-look-editor {
+    flex: 1 1 100%;
+    min-width: 0;
   }
 
   #gameProgress :global(.game-progress-row h3),
@@ -760,6 +945,20 @@ const catalogs = readGameCatalogs(games);
   }
 
   #gameProgress :global(.high-scores li) {
+    overflow-wrap: anywhere;
+  }
+
+  .profile-name-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .profile-name-row h2 {
+    margin: 0;
+    min-width: 0;
     overflow-wrap: anywhere;
   }
 

@@ -6,7 +6,7 @@ import { savedRemovalsOf } from "./saved-marks.js";
 import { parseIsoDate } from "../shared/fortknight-rules.js";
 import { EMOJI_HEADER, SLAB_TABS, STONES } from "../slab/contract.js";
 import { emojiOfCell } from "./emoji.js";
-import { tabOfType } from "../slab/tab-types.js";
+import { rhythmIn, tabOfType } from "../slab/tab-types.js";
 import { blockIndexAt, blockLengthMinutes, blocksMakeOneDay, fortnightAround, seasonSpans, seasonsOfTab, timeframeMinutes, yearOfSpans } from "./fortnight-calendar.js";
 import { shownValue, writtenValue } from "./shown-value.js";
 import { cellOf, headersOfKeep, rolesOfKeep, starredOfKeep, starredTabsOfKeep, tabsOfKeep, typesOfKeep } from "./read-keep.js";
@@ -40,6 +40,22 @@ export function planFortnight(keep, now = new Date()) {
   const shown = (tab, row, header) => (isOffScreen(tab) ? null : shownValue(cellOf(row, header), (starred[tab] ?? []).includes(header)) ?? null);
   /** A cell as the site reads it: what the fort wrote, without a starred column's closing star. */
   const written = (tab, row, header) => writtenValue(cellOf(row, header), (starred[tab] ?? []).includes(header)) ?? null;
+
+  /** What kind of day `day` is, in the words its card says, or null. A fort's rhythm column gives
+   *  the days two names in turn, and the day type says the rest; where a day has no day type on the
+   *  screen its weekday stands in, so a meal day is `MEAL Prep` or `MEAL Monday`. A rhythm column
+   *  kept off the screen is as good as none: the day type stands alone, as it does with no rhythm. */
+  const rhythm = rhythmIn(headers[daysTab] ?? []);
+  function dayKindOf(day) {
+    const said = (header) => {
+      const cell = shown(daysTab, day, header);
+      return cell === null || String(cell).trim() === "" ? null : String(cell);
+    };
+    const turn = rhythm === null ? null : said(rhythm.header);
+    const dayType = said("Day Type");
+    if (turn === null) return dayType;
+    return [turn, dayType ?? said("Weekday")].filter((part) => part !== null).join(" ");
+  }
 
   const days = [...tabs[daysTab]].sort((first, second) => first["Day Key"] - second["Day Key"]);
   // The weekday the keep reader has already checked, not the cell of day 1: a keep is a file someone was
@@ -118,7 +134,7 @@ export function planFortnight(keep, now = new Date()) {
   }
 
   return {
-    tabs, starred, headers, types, roles, isOffScreen, shown, days, today, spans, fortnight, undatedReason, rowsOn, seasonPeriods, seasonsOfTheYear, seasonNameForThePage, blocksFromNow,
+    tabs, starred, headers, types, roles, isOffScreen, shown, dayKindOf, days, today, spans, fortnight, undatedReason, rowsOn, seasonPeriods, seasonsOfTheYear, seasonNameForThePage, blocksFromNow,
     /** The rows of a tab that changes saved on the site remove, as the profile's slab has them. */
     savedRemovals: (tab) => savedRemovalsOf(keep, tab),
     /** The emoji a row's fort gave it, as a screen may show it, or null. */

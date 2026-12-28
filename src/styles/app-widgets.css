@@ -74,6 +74,24 @@ select {
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .button-row { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+/* The check mark that saves the page (src/lib/save-marks.js), shown in a section with a change that
+   is not saved. Saved, it fills and a ring of rays leaves it; with motion reduced it fills and that
+   is all. faces.css has the same mark as .row-editor-save, for the options pages. */
+.button-row .save-mark {
+  position: relative; flex: none; margin-left: auto; width: 2.75rem; height: 2.75rem; padding: 0;
+  border: 3px solid var(--accent); border-radius: 50%; background: transparent; color: var(--accent);
+  font-size: 1.5rem; font-weight: 700; line-height: 1;
+}
+.button-row .save-mark.is-saved { background: var(--accent); color: var(--bg); animation: save-mark-saved 0.7s ease-out; }
+.button-row .save-mark.is-saved::after {
+  content: ""; position: absolute; inset: -0.75rem; border: 3px dashed var(--accent); border-radius: 50%;
+  opacity: 0; animation: save-mark-rays 0.7s ease-out;
+}
+@keyframes save-mark-saved { 0% { transform: scale(0.8); } 45% { transform: scale(1.2); } 100% { transform: scale(1); } }
+@keyframes save-mark-rays { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(1.25); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .button-row .save-mark.is-saved, .button-row .save-mark.is-saved::after { animation: none; }
+}
 .inline-field { display: inline-flex; align-items: center; gap: 0.5rem; }
 .profile-name-form { margin: 0.4rem 0; }
 .profile-name-form .inline-field { min-width: 0; }   /* else the field pins the row at the input's width */

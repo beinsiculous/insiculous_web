@@ -1,10 +1,10 @@
-// The one way a code, a color or a game's look is saved onto a profile: from a running game, and from
-// the player page.
+// The one way a code, a color, a game's look or a profile's picture is saved onto a profile: from a
+// running game, from the player page and from the Profile page.
 //
 // Each save reads the settings again and changes only the fields it was given. It names its profile,
 // because another tab can switch the active one while a game is asking.
 import { renameProfileWithKeep } from "./keeps/profile-keeps.js";
-import { isPlayerColor, parseLook, parsePlayerCode, playerOf } from "./shared/player-code.js";
+import { isPlayerColor, parseLook, parsePlayerCode, playerOf, profilePictureOf } from "./shared/player-code.js";
 import { unusedProfileName } from "./shared/profile-names.js";
 import { withProfilesLock } from "./shared/profiles-lock.js";
 import {
@@ -12,7 +12,7 @@ import {
 } from "./shared/user-settings.js";
 
 /** The given fields, checked. Throws on one that is not what it says. */
-function checkedChanges({ code, color, look, gameSlug }) {
+function checkedChanges({ code, color, look, gameSlug, picture }) {
   const changes = {};
   if (code !== undefined) {
     changes.code = parsePlayerCode(code);
@@ -27,20 +27,30 @@ function checkedChanges({ code, color, look, gameSlug }) {
     if (parsed === null || !gameSlug) throw new Error("That look cannot be saved.");
     changes.looks = { [gameSlug]: parsed };
   }
+  if (picture !== undefined) {
+    if (picture !== null && profilePictureOf({ picture }) === null) throw new Error("That picture cannot be saved.");
+    changes.picture = picture;
+  }
   return changes;
 }
 
 /** Put the changes on the profile `id` of a settings record, which its caller saves. */
 function applyChanges(settings, id, changes) {
   const profile = settings.weightsProfiles[id] ?? emptyProfile(id);
-  const player = { ...profile.player, ...changes };
+  const { picture, ...ofThePlayer } = changes;
+  const player = { ...profile.player, ...ofThePlayer };
   if (changes.looks) player.looks = { ...profile.player?.looks, ...changes.looks };
-  settings.weightsProfiles = { ...settings.weightsProfiles, [id]: { ...profile, player } };
+  const changed = { ...profile, player };
+  if (picture === null) delete changed.picture;
+  else if (picture !== undefined) changed.picture = picture;
+  settings.weightsProfiles = { ...settings.weightsProfiles, [id]: changed };
 }
 
 function requireStored(id, changes) {
-  const stored = playerOf(loadSettings().weightsProfiles[id]);
-  const isStored = (changes.code === undefined || stored.code === changes.code)
+  const profile = loadSettings().weightsProfiles[id];
+  const stored = playerOf(profile);
+  const isStored = (changes.picture === undefined || profilePictureOf(profile) === changes.picture)
+    && (changes.code === undefined || stored.code === changes.code)
     && (changes.color === undefined || stored.color === changes.color)
     && Object.entries(changes.looks ?? {}).every(([slug, look]) => JSON.stringify(stored.looks[slug]) === JSON.stringify(look));
   if (!isStored) throw new Error("The browser did not keep the change.");
@@ -60,7 +70,8 @@ function writeChanges(profileId, changes) {
   return id;
 }
 
-/** Save `code`, `color` and `look` (for `gameSlug`), whichever are given, onto `profileId`. A null
+/** Save `code`, `color`, `look` (for `gameSlug`) and `picture` (a game's slug, or null for none),
+ *  whichever are given, onto `profileId`. A null
  *  or missing profileId makes a new profile, which does not become the active one. Resolves to the profile's id
  *  and rejects, having saved nothing, when the profile is gone or the browser refuses. */
 export async function savePlayer({ profileId, ...fields }) {

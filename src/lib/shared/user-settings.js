@@ -215,6 +215,17 @@ export function loadSettings() {
   }
 }
 
+/** Remove the copies kept of the record before each migration. They hold the profiles as they were,
+ *  so a device that is to hold nothing of a person's must not keep them. */
+export function forgetSettingsBackups() {
+  const backups = [];
+  for (let index = 0; index < localStorage.length; index += 1) {
+    const key = localStorage.key(index);
+    if (key !== null && key.startsWith(`${STORAGE_KEY}.`)) backups.push(key);
+  }
+  for (const key of backups) localStorage.removeItem(key);
+}
+
 export function saveSettings(settings) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
   writePlayerMirror(withDeviceDefaultName({ ...settings }));
@@ -303,11 +314,16 @@ export function emptyProfile(id) {
   return { id, questionnaire: { answers: {} } };
 }
 
-/** A new profile with nothing in it but its player, saved and active at once. Saved, because only a
- *  saved profile is listed in the dropdown: one left unsaved would be lost the moment the person
- *  switched away from it. */
-export function createProfile(settings, typedName, player = {}) {
+/** A new profile with nothing in it but its player and its picture, saved and active at once. Saved,
+ *  because only a saved profile is listed in the dropdown: one left unsaved would be lost the moment
+ *  the person switched away from it.
+ *  @param {any} settings
+ *  @param {string} typedName
+ *  @param {object} [player]
+ *  @param {string | null} [picture] - the slug of the game whose look is the profile's picture */
+export function createProfile(settings, typedName, player = {}, picture = null) {
   const profile = emptyProfile(newProfileId(settings, typedName));
+  if (picture !== null) profile.picture = picture;
   return setActiveWeights(settings, Object.keys(player).length ? { ...profile, player } : profile);
 }
 

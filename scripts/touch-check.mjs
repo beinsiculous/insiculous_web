@@ -70,6 +70,47 @@ async function turnWithGear(browser, url) {
   }
 }
 
+// A saved player skips the first letters screen. At 360 px its labels can
+// start below the usual minimum font size, even when wider phones fit them.
+async function firstBratdogMatch(browser, url) {
+  const page = await browser.newPage({
+    viewport: { width: 360, height: 740 }, hasTouch: true, isMobile: true, deviceScaleFactor: 3,
+  });
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  try {
+    await page.addInitScript(observeWebGpuSubmissions);
+    await page.goto(url);
+    await waitForWebGpuFrames(page, 2, BOOT_TIMEOUT_MILLISECONDS);
+    const canvas = page.locator('#game-canvas');
+    await canvas.evaluate((element) => element.scrollIntoView({ block: 'end' }));
+    await page.waitForTimeout(STARTUP_CARDS_MILLISECONDS);
+    const { controls: { action } } = await canvasControls(canvas, 'bratdog');
+    const start = () => page.touchscreen.tap(action.x, action.y);
+    await start();
+    await page.locator('#arcade-menu-choice', { hasText: 'Normal' }).waitFor({ state: 'attached', timeout: 5000 });
+    await start();
+    const creator = page.getByRole('dialog');
+    await creator.waitFor({ state: 'attached', timeout: 5000 });
+    const frames = await page.evaluate(() => window.renderSubmissions);
+    await waitForWebGpuFrames(page, frames + 3, 5000);
+    if (SCREENSHOTS) await page.screenshot({ path: join(SCREENSHOTS, 'bratdog-first-player.png') });
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+}
+
+async function canvasControls(canvas, slug) {
+  const box = await canvas.boundingBox();
+  assert.ok(box, 'the canvas has a box');
+  const design = await canvas.evaluate((element) => {
+    const [width, height] = getComputedStyle(element).getPropertyValue('--game-aspect').split('/').map(Number);
+    return { width, height };
+  });
+  return { box, design, controls: controlsOn(box, design, slug) };
+}
+
 async function playByTouch(browser, origin, route, { orientation, viewport }) {
   const slug = route.split('/')[2];
   const context = await browser.newContext({ viewport, hasTouch: true, isMobile: true, deviceScaleFactor: 2 });
@@ -90,13 +131,7 @@ async function playByTouch(browser, origin, route, { orientation, viewport }) {
     const canvas = page.locator('#game-canvas');
     await canvas.evaluate((element) => element.scrollIntoView({ block: 'end' }));
     const devtools = await context.newCDPSession(page);
-    const box = await canvas.boundingBox();
-    assert.ok(box, 'the canvas has a box');
-    const design = await canvas.evaluate((element) => {
-      const [width, height] = getComputedStyle(element).getPropertyValue('--game-aspect').split('/').map(Number);
-      return { width, height };
-    });
-    const controls = controlsOn(box, design, slug);
+    const { box, design, controls } = await canvasControls(canvas, slug);
 
     let shot = 0;
     const look = async (name) => {
@@ -171,7 +206,13 @@ async function playByTouch(browser, origin, route, { orientation, viewport }) {
         await gear.tap();
         // The page brings Gear into view once its label changes, so the reader scrolls away after that.
         await gearChangesFrom(heldGear, 'the page button changes Gear');
-        await settle();
+        await page.waitForFunction(button => {
+          const bounds = button.getBoundingClientRect();
+          return button === document.activeElement && bounds.top >= 0 && bounds.bottom <= innerHeight;
+        }, await gear.elementHandle(), { timeout: 5_000 });
+        // The label observer schedules scrollIntoView for the next frame. Even an
+        // already-visible button must finish that callback before the reader moves.
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
         await gear.evaluate(button => window.scrollBy({
           top: button.getBoundingClientRect().bottom + 120, behavior: 'instant',
         }));
@@ -297,7 +338,9 @@ async function playByTouch(browser, origin, route, { orientation, viewport }) {
     await tap(controls.action, 120);
     await tap(controls.menu);
     const paused = await expectAnotherScreen(screen, 'paused', 'the last menu starts a match, and Menu pauses it');
-    await tap(controls.menu, 60);
+    await tap(controls.menu, 0);
+    const resumedAt = await page.evaluate(() => window.renderSubmissions);
+    await waitForWebGpuFrames(page, resumedAt + 2, 5_000);
     const match = await canvas.screenshot();
     await tap(controls.menu);
     const pausedAgain = await expectAnotherScreen(match, 'paused-again', 'Menu resumes, and pauses again');
@@ -351,6 +394,32 @@ async function playByTouch(browser, origin, route, { orientation, viewport }) {
       await settle(100);
       const released = [await brightness(page, puck, 2), await brightness(page, action, 40)].map((value) => value > LIT);
       assert.deepEqual(released, [false, false], 'lifting both lets go of both');
+
+      const move = { ...controls.moveCenter, id: 1 };
+      const aim = { x: box.x + box.width - (move.x - box.x), y: move.y, id: 2 };
+      const right = { ...move, x: move.x + 27 };
+      const up = { ...aim, y: aim.y - 40 };
+      await touch('touchStart', [move, aim]);
+      await touch('touchMove', [right, up]);
+      await settle(200);
+      await look('move-right-aim-up');
+      const puckLit = async point => (await brightness(page, point, 2)) > LIT;
+      assert.ok(await puckLit(right) && await puckLit({ ...aim, y: aim.y - 27 }), 'both sticks engaged');
+      await touch('touchMove', [right, aim]);
+      await settle(150);
+      await look('center-aim');
+      assert.ok(await puckLit(right) && await puckLit(aim), 'move and grip stay engaged');
+      await touch('touchEnd', []);
+      await settle(200);
+      await look('released');
+      assert.ok(!await puckLit(right) && !await puckLit(aim), 'both released');
+      await touch('touchStart', [move, aim]);
+      await touch('touchMove', [right, up]);
+      await settle(150);
+      await touch('touchCancel', []);
+      await settle(200);
+      await look('cancelled');
+      assert.ok(!await puckLit(right) && !await puckLit({ ...aim, y: aim.y - 27 }), 'cancel releases both');
     } else {
       const expectLit = async (expected, step) => {
         const lit = [await brightness(page, left, 13), await brightness(page, action, 40)].map((value) => value > LIT);
@@ -467,6 +536,9 @@ try {
     await attempt(`${route} fits a tablet at every text size`, () => fitsATablet(browser, origin, route));
     await attempt(`${route} site menu on a phone`, () => menuOpensUnderTheBar(browser, origin, route));
     if (!layoutOnly) {
+      if (route === '/games/bratdog/') {
+        await attempt('Bratdog draws the first player at 360 px', () => firstBratdogMatch(browser, origin + route));
+      }
       await attempt(`${route} keeps Gear in view after rotation`, () => turnWithGear(browser, origin + route));
       for (const phone of PHONES) {
         await attempt(`${route} ${phone.orientation}`, () => playByTouch(browser, origin, route, phone));

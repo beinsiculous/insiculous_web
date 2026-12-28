@@ -420,3 +420,14 @@ export function createInputCombiner() {
     clearAll,
   };
 }
+
+/** Twin of Control::slide in engine_core/touch/placement.rs. AIM_UP is the
+ * fourth custom direction, reserved here for thrust without a menu step. */
+export function turnSlideBits(across, climb, previous, ordinary) {
+  const { MOVE_LEFT, MOVE_RIGHT, AIM_UP } = REMOTE_ACTION;
+  const thrusting = (previous & AIM_UP) !== 0;
+  if (climb < (thrusting ? 20 : 36)) return ordinary;
+  const direction = across < 0 ? MOVE_LEFT : MOVE_RIGHT;
+  const lane = thrusting && (previous & direction) ? 0.12 : 0.18;
+  return AIM_UP | (Math.abs(across) < lane ? 0 : direction);
+}

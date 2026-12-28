@@ -67,11 +67,11 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
       {wearsProfile && (
         <section>
           <h2>Your player</h2>
-          <p>Before your first match, type your letters, then tap the color, look and gear you want. Everything is filled in already, so keep pressing the big green button to start as you are. After that the game goes straight to the match.</p>
+          <p>Before your first match, type 1 to 3 letters, then tap the color, look and gear you want. Everything is filled in already, so keep pressing the big green button to start as you are. After that the game goes straight to the match.</p>
           <p>The pictures along the top go straight to any of the choices. With a keyboard, use the arrows and Enter. With a controller, use the D-pad and A, and press Start to go on.</p>
-          <p>Choose <strong>Profile</strong> at the title or in the pause menu to change any of it, or do it on <a href="/profile/player/">Your player</a> without opening the game. Both change the same profile.</p>
+          <p>Choose <strong>Profile</strong> at the title or in the pause menu to change any of it, or do it on your <a href="/profile/#profileOptions">Profile</a> without opening the game. Both change the same profile.</p>
           <p>A second player at the same screen picks another profile saved in this browser, or makes one.</p>
-          <p class="muted">Anyone playing with you sees your code. Everyone using this browser shares scores and achievements. If you see <strong>Session only</strong>, changes last until you leave the page.</p>
+          <p class="muted">Your letters show who you are in multiplayer, so anyone playing with you sees them. Everyone using this browser shares scores and achievements. If you see <strong>Session only</strong>, changes last until you leave the page.</p>
         </section>
       )}
       {game.data.wasm && !wearsProfile && (
@@ -218,7 +218,12 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
       // A canvas tap focuses its matching button. Keep the picture under
       // the finger until the player chooses a page control or uses a key.
       let touchingCanvas = false;
+      let readingPage = false;
       let mouseButton: HTMLButtonElement | null = null;
+      document.addEventListener('pointerdown', event => {
+        readingPage = !(event.target instanceof Node) || !gameStage?.contains(event.target);
+      }, true);
+      document.addEventListener('wheel', () => { readingPage = true; }, { passive: true });
       gameStage?.addEventListener('pointerdown', event => {
         touchingCanvas = event.target instanceof HTMLCanvasElement && event.pointerType === 'touch';
         mouseButton = event.pointerType === 'mouse' && event.target instanceof HTMLButtonElement ? event.target : null;
@@ -232,6 +237,11 @@ const relatedPosts = publishedPosts(await getCollection('devlog'), now).filter(
         const followPicture = touchingCanvas && dialog && !(control instanceof HTMLInputElement);
         if (followPicture && reason !== 'turn') return;
         const readable = dialog && dialog.clientWidth > 1;
+        if (reason === 'turn' && touchingCanvas && control instanceof HTMLCanvasElement) {
+          if (readingPage) return;
+          control.scrollIntoView({ block: 'end', inline: 'nearest', behavior: 'instant' });
+          return;
+        }
         if (!readable && reason !== 'keyboard' && !readingControls) return;
         readingControls = Boolean(readable);
         const target = readable && !followPicture ? control : gameStage.querySelector('canvas');

@@ -142,8 +142,9 @@ high scores and achievements, never the players a game saved on its own. If stor
 work for the session.
 Clearing site data removes saved players along with other local data.
 
-`/profile/player/` changes the active profile's name, code, color and looks
-without loading a game. Its choices come from the `wardrobe.json` in each
+`/profile/` changes the active profile's name, code, color and looks without
+loading a game, and lets one game's look be the profile's picture
+(`/profile/player/`, where the looks were chosen before, is a stub pointing at it). Its choices come from the `wardrobe.json` in each
 bundle. A game whose bundle has none is not listed.
 
 On the play page, Tab reaches the game. When Profile is open, Tab moves
@@ -184,7 +185,7 @@ Convention for shipping a playable game:
    The engine repo’s `insiculous_2d/scripts/build_wasm.sh` writes `achievements.json` from the
    game’s own binary (`--achievements-manifest`), which needs the host libraries `pkg-config`,
    `libasound2-dev` and `libudev-dev`. A game that lists what its players wear also gets
-   `wardrobe.json` and a `wardrobe/` folder of pictures, which `/profile/player/` offers. The manifest describes the wasm beside it: regenerate the
+   `wardrobe.json` and a `wardrobe/` folder of pictures, which `/profile/` offers. The manifest describes the wasm beside it: regenerate the
    two together, never one without the other.
 3. Stage the version directory and run `npm run bundles:record -- games/<slug>/v1`.
    Use `playground/<slug>/vN` for a game editor or `playground/vN` for the standalone

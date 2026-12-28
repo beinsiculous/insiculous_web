@@ -7,6 +7,10 @@
 // stone's page it says the same thing to everyone until the script runs: the slab lives only in the
 // visitor's own browser.
 //
+// A row with something typed in it shows a check mark (src/lib/keeps/row-editor.js) that saves the
+// whole page as the Save button does. A save that went through fills every check mark on the page
+// for a moment before the rows are drawn again, and the rows take no typing for that moment.
+//
 // Three states of a change, and the page says which is which. What is typed is in the inputs and
 // nowhere else, and leaving before Save loses it. Save writes it into the saved slab, which is this
 // browser's and not the profile's (src/lib/keeps/saved-slab.js). The profile's slab is what the
@@ -56,7 +60,7 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
       <div class="button-row">
         <button type="submit" id="optionsSave">Save</button>
       </div>
-      <p id="optionsSaveStatus" role="status" aria-live="polite"></p>
+      <p id="optionsSaveStatus" role="status" aria-live="polite" tabindex="-1"></p>
     </section>
   </form>
 </FaceLayout>
@@ -173,6 +177,39 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
 
   const typedEdits = () => editors.flatMap((editor) => editor.edits());
 
+  /** How long the check marks stay filled after a save, which is as long as their animation in faces.css. */
+  const SAVED_MARK_MILLISECONDS = 700;
+  let isSaving = false;
+
+  /** Where a row's check mark is on the page, as `{ section, row }` counted from the top, or null
+   *  when `button` is not one. */
+  function placeOfMark(button) {
+    if (!(button instanceof HTMLElement) || !button.classList.contains("row-editor-save")) return null;
+    const item = button.closest("li");
+    return { section: [...body.children].indexOf(button.closest("section")), row: [...item.parentElement.children].indexOf(item) };
+  }
+
+  /** Fill every check mark that is showing, and resolve once they have been seen. The rows take
+   *  nothing meanwhile: they are about to be drawn again, and what was typed in them would go. Its
+   *  caller lets them go once they are drawn. */
+  function showSaved() {
+    const marks = [...body.querySelectorAll(".row-editor-save:not([hidden])")];
+    body.inert = true;
+    for (const mark of marks) mark.classList.add("is-saved");
+    return new Promise((resolve) => { setTimeout(resolve, marks.length === 0 ? 0 : SAVED_MARK_MILLISECONDS); });
+  }
+
+  /** The rows were drawn again, and the check mark that was pressed went with them: the focus goes
+   *  to the row that is where its row was, or to the line that says what was saved. */
+  function focusAfterSaving(place) {
+    if (place === null) return;
+    const summary = body.children[place.section]?.querySelectorAll(".row-editor-rows > li > details > summary")[place.row];
+    const target = summary ?? saveStatus;
+    target.focus({ preventScroll: true });
+    // The rows are drawn closed again, so the page is shorter than it was a moment ago.
+    target.scrollIntoView({ block: "center" });
+  }
+
   /** Take away what the last save was refused for, before the next one is tried. */
   function clearRefusals() {
     for (const editor of editors) {
@@ -192,6 +229,7 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (isSaving) return;
     clearRefusals();
     const missing = editors.flatMap((editor) => editor.missing());
     if (missing.length > 0) {
@@ -207,6 +245,8 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
       saveStatus.textContent = "Nothing was changed, so nothing was saved.";
       return;
     }
+    const pressed = placeOfMark(event.submitter);
+    isSaving = true;
     saveButton.disabled = true;
     saveStatus.textContent = "Saving…";
     let result;
@@ -219,25 +259,32 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
     }
     saveButton.disabled = false;
     if (!result.ok) {
+      isSaving = false;
       saveStatus.textContent = `Not saved. ${result.reason}`;
       if (result.editIndex !== null) typed[result.editIndex].refuse(result.reason);
       else refuseTheTab(result.reason);
       return;
     }
+    // What was saved is stored already. The rows are only drawn again late, so the check marks are seen filled.
     if (knight !== null) {
       knight = { texts: result.texts, keep: result.keep, saved: result.changes };
-      drawKnight();
       saveStatus.textContent = result.changes.length === 0
         ? "Saved. The saved keep now has the same rows as the profile’s keep, so no change is left to make the profile’s."
         : `Saved in this browser. ${countOf(result.changes)} not yet in the profile’s keep.`;
-      return;
+      await showSaved();
+      drawKnight();
+    } else {
+      texts = result.texts;
+      saveStatus.textContent = result.changes.length === 0
+        ? "Saved. The saved slab now has the same rows as the profile’s slab, so no change is left to make the profile’s."
+        : `Saved in this browser. ${countOf(result.changes)} not yet in the profile’s slab.`;
+      await showSaved();
+      draw(result.working.slab, result.changes);
+      describeSaved(result.name, result.changes);
     }
-    texts = result.texts;
-    draw(result.working.slab, result.changes);
-    describeSaved(result.name, result.changes);
-    saveStatus.textContent = result.changes.length === 0
-      ? "Saved. The saved slab now has the same rows as the profile’s slab, so no change is left to make the profile’s."
-      : `Saved in this browser. ${countOf(result.changes)} not yet in the profile’s slab.`;
+    body.inert = false;
+    isSaving = false;
+    focusAfterSaving(pressed);
   });
 
   // ----- leaving -----

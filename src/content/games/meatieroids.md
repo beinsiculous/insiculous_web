@@ -3,14 +3,15 @@ title: 'Meatieroids'
 formerSlug: 'asteroids'
 blurb: 'Pilot the Frying Saucer through a belt of flexing meatballs. Season to taste with peppercorns.'
 controls:
+  - 'On a phone, slide up from either turn arrow to thrust while you fire. Slide toward the middle to fly straight. You can also tap Thrust.'
   - 'P1 turns with A and D, thrusts with W and fires with Space.'
   - 'P2 turns with the left and right arrows, thrusts with the up arrow and fires with Enter.'
   - 'In solo flight, use either set of keys. On a gamepad, turn and thrust with the stick or D-pad and fire with A.'
 winConditions:
   - 'Survive as many waves as you can. The last pan lost ends the run.'
 status: 'playable'
-wasm: '/games/meatieroids/v19/game.js'
-editor: '/playground/asteroids/v11/game.js'
+wasm: '/games/meatieroids/v21/game.js'
+editor: '/playground/asteroids/v12/game.js'
 controller:
   maxPlayers: 2
   hostPlaysLocally: true

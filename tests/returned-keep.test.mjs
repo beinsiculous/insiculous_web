@@ -330,8 +330,8 @@ test('two changes that only read together pass together', async () => {
   const slab = await readSlab(bytes);
   const [first, second] = slab.tabs.Operations;
   const swap = [
-    { kind: 'changed', tab: 'Operations', rowNumber: 2, before: { ...first }, after: { ...first, 'Day Key': 2, Weekday: 'Monday' } },
-    { kind: 'changed', tab: 'Operations', rowNumber: 3, before: { ...second }, after: { ...second, 'Day Key': 1, Weekday: 'Sunday' } },
+    { kind: 'changed', tab: 'Operations', rowNumber: 2, before: { ...first }, after: { ...first, 'Day Key': 2, Weekday: 'Monday', '/MEAL/TASK/': second['/MEAL/TASK/'] } },
+    { kind: 'changed', tab: 'Operations', rowNumber: 3, before: { ...second }, after: { ...second, 'Day Key': 1, Weekday: 'Sunday', '/MEAL/TASK/': first['/MEAL/TASK/'] } },
   ];
   assert.equal((await takeChanges(bytes, 'FortKnight', [swap[0]])).taken.length, 0);
   const together = await takeChanges(bytes, 'FortKnight', swap);

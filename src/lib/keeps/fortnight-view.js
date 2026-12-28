@@ -129,8 +129,7 @@ function drawDayCard(plan, day, level, lists, idOnThisPage) {
   card.appendChild(title);
 
   const marks = [weekday === null ? null : `Day ${dayKey}`, plan.todayKey === dayKey ? "Today" : null];
-  const dayType = [plan.shown(plan.daysTab, day, "MEAL/TASK"), plan.shown(plan.daysTab, day, "Day Type")].filter((part) => part !== null);
-  if (dayType.length > 0) marks.push(dayType.join(" "));
+  marks.push(plan.dayKindOf(day));
   const facts = element("div", "fortnight-card-facts");
   facts.appendChild(element("p", "fortnight-card-marks", marks.filter((mark) => mark !== null).join(" · ")));
 
