@@ -554,6 +554,21 @@ export const OPENED_ELEMENT_ROUTES = [
       return true;
     },
   },
+  // The pop-up that asks before a profile is deleted, where the page is widest and narrowest.
+  ...[["delete profile dialog", undefined], ["delete profile dialog, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+    route: "/profile/",
+    seed: { "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE) },
+    label,
+    shots: true,
+    viewport,
+    waitFor: "dialog.name-dialog[open] #deleteProfileKeepGameProgress",
+    open: () => {
+      const button = document.getElementById("deleteProfileButton");
+      if (!button || button.hidden) return "could not open the delete-profile dialog: its a11y pass did not run";
+      button.click();
+      return true;
+    },
+  })),
   // The Keep panel's lists: the saved slab, then the fort it builds with the profile's file and each other keep.
   ...[["slab and keeps listed", undefined], ["slab and keeps listed, phone", { width: 390, height: 844 }]].map(([label, viewport]) => ({
     route: "/profile/",

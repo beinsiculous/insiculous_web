@@ -145,6 +145,22 @@ own before that (`format: "beinsiculous.game-progress"`) is still restored by **
 which changes no profile for it. The only files that come out of or go
 into a profile on their own are a slab (`.xlsx`) and a home file (a keep or a fort, `.json`).
 
+**Delete profile deletes everything, after a pop-up** (M, 2026-12-28). The button on `/profile/`
+opens `askToDeleteProfile` (`src/lib/delete-profile-dialog.js`), which says what goes, that it cannot
+be undone and that a profile not downloaded before is gone forever, with Cancel holding the focus.
+`deleteProfileFromThisDevice` (`src/lib/delete-profile.js`) then removes the profile, its player, its
+slab, its keep and the changes saved to either, and with them what the browser holds for every
+profile (`src/lib/device-data.js`): the achievements, every key under `beinsiculous.games.`, the
+preferences and the game editors' database. That shared data goes by the `beinsiculous.` prefix, so a
+store added later is deleted too; a profile that stays keeps its own keys, and when none stays
+nothing of the site is left, the copies of the profiles from before a migration included. The pop-up's
+**Save game progress** tick box keeps the shared data instead, and carries the last profile's code,
+color and looks onto a new profile under a new name, since a player lives on a profile and nowhere
+else. With everything to go and a game or an editor page open, nothing is deleted and the page says
+to close it: that page would write its saves straight back. A browser that cannot tell which pages
+are open says so in the pop-up and deletes. A profile another tab renamed or deleted meanwhile is
+refused before anything is touched.
+
 **A slab is saved on the profile** (M, 2026-12-26). A slab that reads on `/fortknight/keep/` is stored
 as the file it was under `beinsiculous.fort-knight-slab.<profileId>` (`src/lib/keeps/slab-store.js`),
 replacing the one before it; `profile-keeps.js` moves it on rename and deletes it with the profile. With

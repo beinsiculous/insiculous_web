@@ -10,8 +10,9 @@
 // delete a profile call these instead. Call each one that saves inside withProfilesLock.
 import { unlockAchievement } from "../achievements.js";
 import { KEEP_VERSION } from "./make-keep.js";
+import { unusedProfileName } from "../shared/profile-names.js";
 import {
-  announceProfiles, activeWeights, deleteProfile, emptyProfile, forgetDeviceDefaultProfileId, loadSettings, loadSettingsToChange, newProfileId, profileIds, renameProfile, saveSettings, setActiveWeights,
+  announceProfiles, activeWeights, createProfile, deleteProfile, emptyProfile, forgetDeviceDefaultProfileId, loadSettings, loadSettingsToChange, newProfileId, profileIds, renameProfile, saveSettings, setActiveWeights, takenProfileIds,
 } from "../shared/user-settings.js";
 import { announceKeepChange, forgetSavedKeep, keepKey, keepProfileIds, readStoredKeep, savedKeepKey, savedKeepProfileIds, storedKeepText, storedSavedKeepText } from "./keep-store.js";
 import { forgetSavedSlab, forgetSlab, savedSlabKey, savedSlabProfileIds, setSlabText, slabProfileIds, slabText, storedSavedSlabText, storedSlabText } from "./slab-store.js";
@@ -240,11 +241,29 @@ export function renameProfileWithKeep(fromId, typedName, change) {
 }
 
 /** Delete a profile, its keep, its saved keep, its slab and its saved slab. The settings are saved first: if that is refused the keep is untouched,
- *  and once it succeeds the keep is removed, so deleting a profile never leaves its keep behind. */
-export function deleteProfileWithKeep(profileId) {
+ *  and once it succeeds the keep is removed, so deleting a profile never leaves its keep behind.
+ *
+ *  With `carryPlayer`, the last profile's code, color and looks are kept: a player lives on a profile
+ *  and nowhere else, so they go onto a new one under a name of its own, which becomes the active
+ *  profile. Returns that profile's id, or null when nothing was carried: other profiles are left,
+ *  each with its own player, or the deleted one had none. Throws, having changed nothing, when no
+ *  saved profile has that id. */
+export function deleteProfileWithKeep(profileId, { carryPlayer = false } = {}) {
   const settings = loadSettingsToChange();
+  // Another tab can rename or delete it while this one shows it. Going on would delete nothing
+  // of that profile and, for a caller that deletes more beside it, everything else.
+  if (!profileIds(settings).includes(profileId)) throw new Error(`There is no profile called ${profileId} any more. Reload this page to see the profiles saved now.`);
+  const player = settings.weightsProfiles[profileId].player;
   deleteProfile(settings, profileId);
-  if (profileIds(settings).length === 0) forgetDeviceDefaultProfileId();
+  let carriedTo = null;
+  if (profileIds(settings).length === 0) {
+    forgetDeviceDefaultProfileId();
+    if (carryPlayer && player !== null && typeof player === "object" && Object.keys(player).length > 0) {
+      // Never the deleted name: a game still open on it would save the profile back into being.
+      createProfile(settings, unusedProfileName([...takenProfileIds(settings), profileId]), player);
+      carriedTo = settings.activeWeightsId;
+    }
+  }
   saveSettings(settings);
   const hadKeep = storedKeepText(profileId) !== null;
   restoreKeepText(profileId, null);
@@ -252,6 +271,7 @@ export function deleteProfileWithKeep(profileId) {
   forgetSlab(profileId);
   forgetSavedSlab(profileId);
   if (hadKeep) announceKeepChange();
+  return carriedTo;
 }
 
 /** Profile ids that have a keep stored and no saved profile: what an interrupted operation, or another

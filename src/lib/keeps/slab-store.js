@@ -11,11 +11,11 @@
 // No key here shares a prefix with a keep's or with the other's, because each store finds its own by
 // prefix.
 
-const KEY_PREFIX = "beinsiculous.fort-knight-slab.";
-const SAVED_KEY_PREFIX = "beinsiculous.fort-knight-saved-slab.";
+export const SLAB_KEY_PREFIX = "beinsiculous.fort-knight-slab.";
+export const SAVED_SLAB_KEY_PREFIX = "beinsiculous.fort-knight-saved-slab.";
 
 export function slabKey(profileId) {
-  return `${KEY_PREFIX}${profileId}`;
+  return `${SLAB_KEY_PREFIX}${profileId}`;
 }
 
 // In pieces, because String.fromCharCode refuses an argument list as long as a spreadsheet.
@@ -87,11 +87,11 @@ function profileIdsUnder(prefix) {
 
 /** Every profile id a slab is stored under, saved profile or not. */
 export function slabProfileIds() {
-  return profileIdsUnder(KEY_PREFIX);
+  return profileIdsUnder(SLAB_KEY_PREFIX);
 }
 
 export function savedSlabKey(profileId) {
-  return `${SAVED_KEY_PREFIX}${profileId}`;
+  return `${SAVED_SLAB_KEY_PREFIX}${profileId}`;
 }
 
 /** The stored text of a profile's saved slab, or null when it has no saved changes or the browser
@@ -106,7 +106,7 @@ export function storedSavedSlabText(profileId) {
 
 /** Every profile id a saved slab is stored under, saved profile or not. */
 export function savedSlabProfileIds() {
-  return profileIdsUnder(SAVED_KEY_PREFIX);
+  return profileIdsUnder(SAVED_SLAB_KEY_PREFIX);
 }
 
 /** Forget a profile's saved slab, and with it every change saved on the site. Safe to call when

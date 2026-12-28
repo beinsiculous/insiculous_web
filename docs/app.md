@@ -389,7 +389,12 @@ Profile page renames (the name field first on the page: the id changes with it �
 saved answers under the new id, the active id follows), with *Regenerate* beside it dropping a fresh
 generated name into that field, which Rename then takes. It also copies (*Duplicate as…*) and deletes the
 active one (the last one included — the
-device is then back to a blank, unsaved default) — operations in `src/lib/shared/user-settings.js`; leaving the
+device is then back to a blank, unsaved default). **Delete profile** asks in a pop-up first, which says it
+cannot be undone and that a profile not downloaded before is gone forever, and it deletes everything: the
+profile, its player, its slab, its keep, the changes saved to either, and the achievements, high scores,
+games' settings, game-editor projects and display preferences this browser holds for every profile. Ticking
+**Save game progress** in the pop-up keeps those last ones, and carries the last profile's player onto a
+new profile (`src/lib/delete-profile.js`) — operations in `src/lib/shared/user-settings.js`; leaving the
 questionnaire with unsaved edits triggers the browser's leave-page prompt. Names are slugified into ids
 (`slugifyId`).
 
