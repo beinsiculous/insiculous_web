@@ -11,6 +11,8 @@ import { readKeepText } from "./read-keep.js";
 export const KEEP_CHANGED_EVENT = "beinsiculous:fort-knight-keep-changed";
 
 const KEY_PREFIX = "beinsiculous.fort-knight-keep.";
+// Shares no prefix with a keep's key, because each store finds its own by prefix.
+const SAVED_KEY_PREFIX = "beinsiculous.fort-knight-saved-keep.";
 
 /** The storage key of the keep saved the site read before it was rebuilt. Only ever removed. */
 export const OLD_KEEP_KEY = "beinsiculous.keep";
@@ -47,26 +49,64 @@ export function storedKeepText(profileId) {
 /** Store a profile's keep. Lets a storage refusal throw to the caller, who has something to tell the person. */
 export function storeKeepText(profileId, text) {
   localStorage.setItem(keepKey(profileId), text);
+  forgetSavedKeep(profileId);
   announceKeepChange();
 }
 
-/** Forget a profile's keep. Safe to call when there is none. */
+/** Forget a profile's keep, and with it the saved keep: changes saved on the site are changes to
+ *  that keep, and do not outlive it. Safe to call when there is none. */
 export function forgetKeep(profileId) {
+  forgetSavedKeep(profileId);
   if (removeKeep(profileId)) announceKeepChange();
 }
 
-/** Every profile id a keep is stored under, saved profile or not. */
-export function keepProfileIds() {
+function profileIdsUnder(prefix) {
   const ids = [];
   try {
     for (let index = 0; index < localStorage.length; index += 1) {
       const key = localStorage.key(index);
-      if (key?.startsWith(KEY_PREFIX)) ids.push(key.slice(KEY_PREFIX.length));
+      if (key?.startsWith(prefix)) ids.push(key.slice(prefix.length));
     }
   } catch {
     // A browser refusing storage holds no keeps.
   }
   return ids.sort();
+}
+
+/** Every profile id a keep is stored under, saved profile or not. */
+export function keepProfileIds() {
+  return profileIdsUnder(KEY_PREFIX);
+}
+
+/** The key of a profile's saved keep: its keep with the changes its holder saved on the site and
+ *  has not yet made the profile's (saved-keep.js). Stored only while the two differ. */
+export function savedKeepKey(profileId) {
+  return `${SAVED_KEY_PREFIX}${profileId}`;
+}
+
+/** The stored text of a profile's saved keep, or null when it has no saved changes or the browser
+ *  refuses storage. */
+export function storedSavedKeepText(profileId) {
+  try {
+    return localStorage.getItem(savedKeepKey(profileId));
+  } catch {
+    return null;
+  }
+}
+
+/** Every profile id a saved keep is stored under, saved profile or not. */
+export function savedKeepProfileIds() {
+  return profileIdsUnder(SAVED_KEY_PREFIX);
+}
+
+/** Forget a profile's saved keep, and with it every change saved to its keep on the site. Safe to
+ *  call when there is none. */
+export function forgetSavedKeep(profileId) {
+  try {
+    localStorage.removeItem(savedKeepKey(profileId));
+  } catch {
+    // A browser refusing storage has nothing to forget.
+  }
 }
 
 /** A profile's stored keep, made safe to act on. One of:
@@ -90,6 +130,7 @@ export function readStoredKeep(profileId) {
     // Not announced: the caller is already drawing from this result, and a listener that redraws by
     // calling back in here would otherwise be re-entered, without end if the browser refused the removal.
     removeKeep(profileId);
+    forgetSavedKeep(profileId);
     return { status: "cleared", reason: "The keep saved here could not be read, so it has been forgotten. Upload your slab or load your keep again." };
   }
   const result = readKeepText(text);

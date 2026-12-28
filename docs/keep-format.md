@@ -11,7 +11,7 @@ browser and neither is ever uploaded. A keep of type `Champion` is called a **fo
 | stone | `stone` | `src/lib/slab/chisel.js` | `data/schema/stone.schema.json` |
 | keep | `fort-knight-keep` | `src/lib/keeps/make-keep.js` | `data/schema/fort-knight-keep.schema.json` |
 
-Both are at version 9, in which a stone says what type each of its tabs is; before it, version 8 took a tab's type from its name, version 1 could not say which columns a fort keeps off the screen, version 2 could not say which tabs, versions 2 and 3 marked a cell with an asterisk where version 4 marks it with an exclamation point, and up to version 4 every tab had one fixed list of headers where version 5 has the fort's own beside the required ones, version 6 headed the people's column `Name` where it was `Recipient`, and version 7 told a fort's people apart by the `Code` column. A keep older than version 9 is refused. The schemas certify what this site writes; `tests/test_stones.py` and
+Both are at version 10, in which the tasks tab's column for the task is `Description`; before it, version 9 headed that column `Task`, version 8 took a tab's type from its name, version 1 could not say which columns a fort keeps off the screen, version 2 could not say which tabs, versions 2 and 3 marked a cell with an asterisk where version 4 marks it with an exclamation point, and up to version 4 every tab had one fixed list of headers where version 5 has the fort's own beside the required ones, version 6 headed the people's column `Name` where it was `Recipient`, and version 7 told a fort's people apart by the `Code` column. A keep older than version 10 is refused. The schemas certify what this site writes; `tests/test_stones.py` and
 `tests/test_fort_knight_keep.py` hold them to the code.
 
 **Neither is ever committed.** A stone or a keep is a household's plan, and this repository is
@@ -31,7 +31,7 @@ What a slab is, and the rulings behind these formats, are in the working set's
 {
   "meta": {
     "format": "stone",
-    "version": 9,
+    "version": 10,
     "stone": "fret-knot",
     "name": "Fret Knot",
     "categories": ["Work"]
@@ -147,14 +147,14 @@ whichever stone holds them otherwise; no other stone has one.
 {
   "meta": {
     "format": "fort-knight-keep",
-    "version": 9,
+    "version": 10,
     "type": "Knight",
     "person": "JV",
     "fort": "Vale House"
   },
   "stones": [
     {
-      "meta": { "format": "stone", "version": 9, "stone": "fort-knight", "name": "Fort Knight", "categories": ["Shopping", "Events", "Tasks"] },
+      "meta": { "format": "stone", "version": 10, "stone": "fort-knight", "name": "Fort Knight", "categories": ["Shopping", "Events", "Tasks"] },
       "types": { "Events": "events", "Tasks": "tasks" },
       "roles": {},
       "tabs": {
@@ -166,7 +166,7 @@ whichever stone holds them otherwise; no other stone has one.
           }
         ],
         "Tasks": [
-          { "Day Key": 2, "Category": "JV", "Subject": "School", "Task": "Pack the library bag" }
+          { "Day Key": 2, "Category": "JV", "Subject": "School", "Description": "Pack the library bag" }
         ]
       }
     }
@@ -222,7 +222,7 @@ fort that wants every knight to have it marks it `Shopping@`.
   with its row of the slab.
 
   ```json
-  "handedOut": { "Tasks": [{ "rowNumber": 4, "cells": { "Day Key": 2, "Category": "JV", "Subject": "School", "Task": "Pack the library bag" } }] }
+  "handedOut": { "Tasks": [{ "rowNumber": 4, "cells": { "Day Key": 2, "Category": "JV", "Subject": "School", "Description": "Pack the library bag" } }] }
   ```
 
   Those are the rows a knight may change. What differs between them and the tab's rows when the
@@ -295,7 +295,10 @@ A refusal is one plain sentence and changes nothing that was already saved.
 - **Saved on a profile.** `/fortknight/keep/` saves a keep onto the active profile, in
   `localStorage` under `beinsiculous.fort-knight-keep.<profileId>`, one keep per profile
   (`src/lib/keeps/keep-store.js`). It moves with the profile on rename, is deleted with it, and can
-  be deleted on its own from `/profile/`.
+  be deleted on its own from `/profile/`. A knight's changes saved on the site and not yet accepted
+  are a second keep beside it, under `beinsiculous.fort-knight-saved-keep.<profileId>`
+  (`src/lib/keeps/saved-keep.js`): the same format, never downloaded, and removed with the keep it
+  was saved over.
 - **Downloaded.** The same page downloads a keep made from a slab as
   `[CODE]_[Fort Name].json`, for example `JV_Vale House.json`; a slab downloads as `[Fort Name].xlsx`. A
   character a file system refuses becomes a hyphen in the file's name only (`src/lib/download.js`).

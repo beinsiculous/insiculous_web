@@ -10,7 +10,7 @@ winConditions:
   - 'Survive as many waves as you can. The last pan lost ends the run.'
 status: 'playable'
 wasm: '/games/meatieroids/v19/game.js'
-editor: '/playground/asteroids/v10/game.js'
+editor: '/playground/asteroids/v11/game.js'
 controller:
   maxPlayers: 2
   hostPlaysLocally: true
@@ -25,9 +25,6 @@ screenshots:
     alt: 'Two Frying Saucers fly between scowling meatballs with their fists up. One trails a striped mitt and the other a blue polka-dot mitt.'
   - src: '/images/meatieroids-players-2026-12.png'
     alt: 'The guest in seat P2 flies a sunny-side-up skillet in the Thrust pose, with a blue polka-dot mitt.'
-editorScreenshot:
-  src: '/images/meatieroids-play.png'
-  alt: 'Two Frying Saucers fly between meatballs. A striped mitt trails the skillet and a spotted mitt trails the wok.'
 capsule: '/images/capsules/ai_meatieroids_capsule_256x256.png'
 namePlate: '/images/capsules/ai_meatieroids_name_256x64.png'
 order: 5

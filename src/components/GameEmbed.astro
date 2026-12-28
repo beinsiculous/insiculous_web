@@ -166,7 +166,8 @@ const {
   import { mountHostPartyRoom } from '../lib/party-room/host-controller.js';
   import { profileSaverFor } from '../lib/save-player.js';
   import { writePlayerMirror } from '../lib/shared/player-mirror.js';
-  import { loadSettings } from '../lib/shared/user-settings.js';
+  import { playerOf } from '../lib/shared/player-code.js';
+  import { activeWeights, loadSettings } from '../lib/shared/user-settings.js';
 
   const windowButton = document.getElementById('game-window-button');
   const windowBlocked = document.getElementById('game-window-blocked');
@@ -207,6 +208,7 @@ const {
   const partyRoomHost = partyRoomHostRoot
     ? mountHostPartyRoom(partyRoomHostRoot, {
       getWasmBridge: () => (initResolved ? wasmBridge : null),
+      readHostPlayer: () => playerOf(activeWeights(loadSettings())),
       // The engine swaps its own canvas in a moment after its init resolves. Until then the
       // element under this id is the placeholder, which nothing ever draws on.
       findCanvas: () => {

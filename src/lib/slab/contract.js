@@ -70,6 +70,10 @@ export const INSPECTION_HEADER = "7:30 AM Inspection";
  *  otherwise do. It is never required. */
 export const EMOJI_HEADER = "Emoji";
 
+/** The column a row of tasks or events is called by wherever one row is told from another: what the
+ *  task or the event is. The tasks tab must have it, and the events tab is read for it. */
+export const DESCRIPTION_HEADER = "Description";
+
 /** The keep types a `Responsibility` cell may name the holders of: a knight is responsible for royals
  *  and guests, never for another knight or the Champion. */
 export const KEEP_TYPES_LOOKED_AFTER = Object.freeze(["Royal", "Guest"]);

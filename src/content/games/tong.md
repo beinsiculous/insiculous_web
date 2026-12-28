@@ -8,13 +8,13 @@ controls:
   - 'On a gamepad, move with the left stick, aim with the right and grip with A. On a phone or in a Party Room, floating twin sticks move on the left and aim and grip on the right, with a separate Grip button. Switch to D-pads in Settings or the controller toolbar.'
   - 'Hold to grab and release to throw. Choose Toggle in Settings to do both with separate presses. You can rebind movement, aim and grip.'
   - 'Run into a tong that carries the patty to knock it loose. It bounces around like a Pong ball until somebody grabs it.'
-  - 'The 4-Player Arena uses the same controls. Your grill is across the court, marked with your color and number.'
+  - 'The 4-Player Arena uses the same controls. Your grill is across the court, marked with your color and letters.'
 winConditions:
   - 'Put the patty on the right grill for P1 or the left grill for P2. A single point ahead wins once you reach seven. If both sides reach seven together, keep playing until someone leads.'
   - 'In the 4-Player Arena the first player or team to seven points wins. Play free-for-all with a grill each, or 2v2 with a grill for each team.'
 status: 'playable'
-wasm: '/games/tong/v23/game.js'
-editor: '/playground/pong/v11/game.js'
+wasm: '/games/tong/v24/game.js'
+editor: '/playground/pong/v12/game.js'
 playgroundProject: 'tong'
 controller:
   maxPlayers: 4
@@ -28,9 +28,6 @@ screenshots:
     alt: 'P1 in candy stripes and P2 in ice checks reach for the same patty, each with a bow tie under the hinge.'
   - src: '/images/tong-players-2026-12.png'
     alt: 'The guest in seat P1 closes its tips in the Snap pose, in candy stripes with a mustard bow.'
-editorScreenshot:
-  src: '/images/tong-play.png'
-  alt: 'Snip and Flip reach for the same patty. Their striped and checked grips have different bow ties.'
 capsule: '/images/capsules/ai_tong_capsule_256x256.png'
 namePlate: '/images/capsules/ai_tong_name_256x64.png'
 order: 1

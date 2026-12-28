@@ -16,6 +16,10 @@
 // read first, and each saved change is offered to it in a pop-up, to put into it or to leave. What
 // is not taken is listed to copy. Cancel leaves the profile's slab and the saved changes as they were.
 //
+// The Saved on this profile panel says which kind of home file the profile holds, a keep or a fort,
+// and lists what is saved the way the Keep panel of /profile/ does: the file itself, and the fort
+// its slab builds (src/lib/keeps/home-file-rows.js).
+//
 // A file that is refused changes nothing: whatever was listed stays listed and whatever was saved stays
 // saved. Only the status line says why.
 import FaceLayout from "../../layouts/FaceLayout.astro";
@@ -45,19 +49,27 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
   <section class="panel" aria-labelledby="savedHeading">
     <h2 id="savedHeading">Saved on this profile</h2>
     <p id="savedStatus">Checking…</p>
+    {/* What a button of the lists below did. It takes the focus then, since the lists are drawn
+        again and the button pressed is gone. */}
+    <p id="savedActionStatus" role="status" tabindex="-1"></p>
+    <div id="savedFiles"></div>
+    {/* The one file input behind every Replace button. The buttons open it, so it is out of the
+        tab order and out of the accessibility tree itself. */}
+    <input type="file" id="replaceKeepInput" accept="application/json,.json" hidden />
   </section>
 </FaceLayout>
 
 <script>
   import { unlockAchievement } from "../../lib/achievements.js";
-  import { KEEP_CHANGED_EVENT } from "../../lib/keeps/keep-store.js";
+  import { KEEP_CHANGED_EVENT, storedSavedKeepText } from "../../lib/keeps/keep-store.js";
   import { describeKeep, element } from "../../lib/keeps/keep-view.js";
+  import { homeFileActions, homeFileKindWords, savedFileBlocks } from "../../lib/keeps/home-file-rows.js";
   import { keepsOfSlab } from "../../lib/keeps/keeps-of-slab.js";
   import { fortNameOfSlab } from "../../lib/slab/fort-name.js";
   import { ProfileChanged, activeProfileKeep, readActiveKeep, saveKeepToActiveProfile, saveSlabToActiveProfile } from "../../lib/keeps/profile-keeps.js";
   import { QUESTIONS_ABOUT_SAVED_CHANGES, showChangesNotTaken } from "../../lib/keeps/saved-changes-questions.js";
   import { offerSavedChangesTo, readActiveKeepRemade, storeSlabOverSavedChanges } from "../../lib/keeps/saved-slab.js";
-  import { storedSavedSlabText } from "../../lib/keeps/slab-store.js";
+  import { storedSavedSlabText, storedSlab } from "../../lib/keeps/slab-store.js";
   import { readKeepText } from "../../lib/keeps/read-keep.js";
   import { downloadKeep } from "../../lib/download.js";
   import { askProfileName } from "../../lib/profile-name-dialog.js";
@@ -71,20 +83,56 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
   const keepsPanel = document.getElementById("keepsPanel");
   const keepsList = document.getElementById("keepsList");
   const savedStatus = document.getElementById("savedStatus");
+  const savedActionStatus = document.getElementById("savedActionStatus");
+  const savedFiles = document.getElementById("savedFiles");
 
-  /** Say what the active profile holds: `stored` when the page has just read it. */
-  function describeSaved(stored = readActiveKeep()) {
+  const savedActions = homeFileActions({
+    replaceInput: document.getElementById("replaceKeepInput"),
+    say: (sentence) => { savedActionStatus.textContent = sentence; },
+    async sayOutcome(sentence) {
+      savedActionStatus.textContent = sentence;
+      await describeSaved();
+      savedActionStatus.focus();
+    },
+  });
+
+  // Making the keeps of the saved slab takes a moment, and the panel can be asked to draw again
+  // meanwhile: only the newest drawing is put on the page.
+  let savedDrawings = 0;
+
+  /** Say which home file the active profile holds and list what is saved on it: `stored` when
+   *  the page has just read it. */
+  async function describeSaved(stored = readActiveKeep()) {
+    savedDrawings += 1;
+    const thisDrawing = savedDrawings;
+    // The sentence is said at once, as it always was. The fort under it waits for its keeps.
     savedStatus.replaceChildren();
+    const kindWords = homeFileKindWords(stored);
+    if (kindWords !== null) savedStatus.append(element("strong", null, kindWords), " ");
     if (stored.status === "keep") {
       savedStatus.append(`Profile ${stored.profileId} holds ${describeKeep(stored.keep)}. Its fortnight is on the `);
       const overview = element("a", null, "Overview");
       overview.href = facePath("fortknight");
       savedStatus.append(overview, ".");
     } else if (stored.status === "none") {
-      savedStatus.textContent = `No keep is saved on profile ${stored.profileId} yet.`;
+      savedStatus.append(`No keep is saved on profile ${stored.profileId} yet.`);
     } else {
-      savedStatus.textContent = stored.reason;
+      savedStatus.append(stored.reason);
     }
+    if (typeof stored.remadeNote === "string") savedStatus.append(` ${stored.remadeNote}`);
+
+    const slab = storedSlab(stored.profileId);
+    let made = null;
+    if (slab) {
+      const fortName = fortNameOfSlab(slab.name);
+      try {
+        made = { ...await keepsOfSlab(slab.bytes, fortName), fortName };
+      } catch {
+        made = { ok: false, reason: "The saved slab could not be read." };
+      }
+      if (thisDrawing !== savedDrawings) return;
+    }
+    savedFiles.replaceChildren(...savedFileBlocks(stored, made, savedActions));
   }
 
   /** The slab the list was made from, until it is saved: with no profile named when it was read, it
@@ -98,7 +146,8 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
       return;
     }
     const { profileId, hasKeep } = activeProfileKeep();
-    if (hasKeep && !confirm(`Profile ${profileId} already holds a keep. Replace it with ${describeKeep(keep)}?`)) return;
+    const savedGoToo = storedSavedKeepText(profileId) === null ? "" : " The changes saved to the keep on this site, which are not in it yet, are deleted with it.";
+    if (hasKeep && !confirm(`Profile ${profileId} already holds a keep. Replace it with ${describeKeep(keep)}?${savedGoToo}`)) return;
     try {
       // The profile named in the question above is passed along, so a profile switched in another tab
       // while the question was open is refused, not silently written to.
@@ -112,6 +161,8 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
     }
     unlockAchievement("moved-in");
     fileStatus.textContent = `Saved ${describeKeep(keep)} to profile ${profileId}.${slabNotYetSaved ? ` The slab: ${(await saveTheSlab(profileId)).toLowerCase()}` : ""}`;
+    // A slab saved only now, with its first keep, announces nothing, and the fort below is made from it.
+    void describeSaved();
   }
 
   function download(keep) {
@@ -266,12 +317,12 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
       fileStatus.textContent = "That file could not be read.";
     }
     fileInput.disabled = false;
+    // A slab that was saved changes what the fort below is made of, and announces nothing.
+    void describeSaved();
     // Cleared so that choosing the same file again, after fixing it, is still a change.
     fileInput.value = "";
   });
 
-  document.addEventListener(KEEP_CHANGED_EVENT, () => describeSaved());
-  const atStart = await readActiveKeepRemade();
-  describeSaved(atStart);
-  if (atStart.remadeNote !== null) savedStatus.append(` ${atStart.remadeNote}`);
+  document.addEventListener(KEEP_CHANGED_EVENT, () => { void describeSaved(); });
+  await describeSaved(await readActiveKeepRemade());
 </script>

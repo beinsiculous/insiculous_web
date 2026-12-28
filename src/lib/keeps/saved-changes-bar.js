@@ -1,6 +1,7 @@
-// What a page that draws the saved slab says above it, and the two buttons that settle the saved
-// changes as the Keep panel of the profile page does: one accepts them, so the saved slab becomes
-// the profile's slab, and one deletes them.
+// What a page that draws the saved slab, or a knight's saved keep, says above it, and the two
+// buttons that settle the saved changes as the Keep panel of the profile page does: one accepts
+// them, so the saved slab becomes the profile's slab or the saved keep its keep, and one deletes them.
+import { deleteSavedKeepChanges, makeSavedKeepTheProfiles } from "./saved-keep.js";
 import { deleteSavedChanges, makeSavedSlabTheProfiles } from "./saved-slab.js";
 import { savedChangesSentence } from "./saved-view.js";
 
@@ -33,6 +34,12 @@ const BECAME_OF_THE_FORT = {
   none: "",
 };
 
+/** The two actions by what the changes are saved over. */
+const SETTLING = {
+  slab: { make: makeSavedSlabTheProfiles, remove: deleteSavedChanges },
+  keep: { make: makeSavedKeepTheProfiles, remove: deleteSavedKeepChanges },
+};
+
 /** `{ buttons, note, focus }` for a page drawing the saved changes of `profileId`. `saved` is
  *  what keepWithSavedChanges resolved, or null with nothing saved. `buttons` is a row of **Accept
  *  changes** and **Delete all changes**, or null with nothing saved; `note` what the page says of
@@ -47,14 +54,14 @@ export function savedChangesBar(profileId, saved, { settled = null, redraw }) {
     const said = saidAloud("saved-change-note muted", settled);
     return { buttons: null, note: said, focus: () => said.focus() };
   }
-  const { count, texts } = saved;
+  const { count, texts, of } = saved;
   const note = element("div", "saved-change-note");
   // In the document while empty, so that a refusal written into it is a change a screen reader hears.
   const status = saidAloud("muted", settled ?? "");
-  note.append(element("p", "saved-change", savedChangesSentence(count)), status);
+  note.append(element("p", "saved-change", savedChangesSentence(count, of)), status);
 
-  const accept = button("Accept changes", ": make the saved slab the profile’s slab");
-  const remove = button("Delete all changes", " saved on this site, and keep the profile’s slab as it is");
+  const accept = button("Accept changes", `: make the saved ${of} the profile’s ${of}`);
+  const remove = button("Delete all changes", ` saved on this site, and keep the profile’s ${of} as it is`);
   // One press at a time, and none after one that worked: the page is about to be drawn again.
   let isBusy = false;
   const refuse = (reason) => {
@@ -67,19 +74,19 @@ export function savedChangesBar(profileId, saved, { settled = null, redraw }) {
     isBusy = true;
     let result;
     try {
-      result = await makeSavedSlabTheProfiles(profileId, texts);
+      result = await SETTLING[of].make(profileId, texts);
     } catch {
-      result = { ok: false, reason: "The saved slab could not be read, so it was not made the profile’s." };
+      result = { ok: false, reason: `The saved ${of} could not be read, so it was not made the profile’s.` };
     }
-    if (result.ok) redraw(`The changes were accepted: the saved slab is now the profile’s slab.${BECAME_OF_THE_FORT[result.stored]}`);
+    if (result.ok) redraw(`The changes were accepted: the saved ${of} is now the profile’s ${of}.${BECAME_OF_THE_FORT[result.stored] ?? ""}`);
     else refuse(result.reason);
   });
   remove.addEventListener("click", () => {
     if (isBusy) return;
-    if (!confirm(`Delete ${count === 1 ? "the change" : "every change"} saved on this site for profile ${profileId}? The profile’s slab stays as it is.`)) return;
+    if (!confirm(`Delete ${count === 1 ? "the change" : "every change"} saved on this site for profile ${profileId}? The profile’s ${of} stays as it is.`)) return;
     isBusy = true;
-    const result = deleteSavedChanges(profileId, texts);
-    if (result.ok) redraw("The saved changes were deleted. The profile’s slab is as it was.");
+    const result = SETTLING[of].remove(profileId, texts);
+    if (result.ok) redraw(`The saved changes were deleted. The profile’s ${of} is as it was.`);
     else refuse(result.reason);
   });
   const buttons = element("div", "button-row saved-changes-buttons");

@@ -65,7 +65,7 @@ seasons, and defaults for an empty tab other than `Operations`.
   its capsule art, the whole tile one link to the game’s play page; the “edit on the playground” button is on the play
   page of a game whose rules are scripts on the playground (`playgroundProject` in its frontmatter;
   Tong today) — and carries a game-achievements board under it. A visitor with achievements and no profile is offered one — the
-  naming dialog opens once ever, and `/` and `/fortknight/` carry Create-a-profile buttons.
+  naming dialog opens once ever, and `/` carries a Create-a-profile button.
 - **The season rules in `data/seasons.json`** and their evaluator (`fk_core/dates.py`,
   `src/lib/shared/fortknight-rules.js`) are the archived ones. The face shows no dates or seasons
   yet, so nothing a visitor sees depends on them. What a season start becomes for a fort that

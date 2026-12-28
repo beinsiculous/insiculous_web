@@ -15,9 +15,11 @@
 //
 // Only a profile whose stored file is a Champion's edits a slab here. Any other profile edits its
 // keep (src/lib/keeps/knights-keep.js): the rows handed out as its holder's, with tasks and events
-// added and removed. Save writes straight into the keep on the profile, since a keep has no second
-// copy to settle, and the changes are whatever differs from the rows as they were handed out. The
-// Champion takes them into the slab from the Profile page's Keep panel (returned-keep.js).
+// added and removed. Save writes into the saved keep (src/lib/keeps/saved-keep.js), which becomes
+// the profile's keep as the saved slab becomes the profile's slab: from the pop-up or the Profile
+// page. What the keep asks of its Champion is whatever differs from the rows as they were handed
+// out, and the Champion takes that into the slab from the Profile page's Keep panel
+// (returned-keep.js).
 import FaceLayout from "../layouts/FaceLayout.astro";
 import { facePath, stonePath } from "../lib/faces.js";
 
@@ -64,10 +66,10 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
   import { editableTab } from "../lib/keeps/editable-tab.js";
   import { describeChange } from "../lib/keeps/changes.js";
   import { describeKeep, element } from "../lib/keeps/keep-view.js";
-  import { hasRowsToChange, knightsChanges, knightsTab, saveKnightsEdits } from "../lib/keeps/knights-keep.js";
+  import { hasRowsToChange, knightsChanges, knightsTab } from "../lib/keeps/knights-keep.js";
   import { headerThatSaysWhose } from "../lib/keeps/knights-rows.js";
-  import { storedKeepText } from "../lib/keeps/keep-store.js";
   import { drawTabEditor } from "../lib/keeps/row-editor.js";
+  import { COMMIT_SAVED_KEEP_LABEL, keepTextsOf, makeSavedKeepTheProfiles, readKeepsOf, saveKnightsEdits } from "../lib/keeps/saved-keep.js";
   import { makeSavedSlabTheProfiles, readActiveKeepRemade, readSlabsOf, saveEdits, slabTextsOf } from "../lib/keeps/saved-slab.js";
   import { PROFILE_LEAVING_EVENT } from "../lib/shared/user-settings.js";
   import { STONES } from "../lib/slab/contract.js";
@@ -84,9 +86,10 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
   /** The profile's two slabs as this page read them. Every save hands them back, so a save made
    *  from what another tab has since replaced is refused. Null until a slab is drawn. */
   let texts = null;
-  /** On a profile that is not a Champion's: `{ profileId, keepText, keep }`, the keep this page
-   *  changes and its stored text as the page read it, handed back with every save for the same
-   *  reason. Null on a Champion's. */
+  /** On a profile that is not a Champion's: `{ texts, keep, saved }`, the profile's two keeps as
+   *  this page read them, handed back with every save for the same reason, the keep this page
+   *  changes, which is the saved one while there is one, and the changes that are saved and not
+   *  yet in the profile's keep. Null on a Champion's. */
   let knight = null;
   /** What each tab's editor gives when asked what is typed, and where a refusal about the whole tab goes. */
   let editors = [];
@@ -94,7 +97,7 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
   /** The fort's name, which a Responsibility cell may say. */
   let fortName = null;
   let leavingIsSettled = false;
-  let madeTheSavedSlabTheProfiles = false;
+  let madeTheSavedTheProfiles = false;
 
   const countOf = (changes) => (changes.length === 1 ? "1 change is" : `${changes.length} changes are`);
 
@@ -159,13 +162,13 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
     if (changes.length === 0) {
       changed.appendChild(element("p", "muted", "Nothing in this keep is changed since it was handed out."));
     } else {
-      changed.appendChild(element("p", "muted", "What differs in this keep from the rows as they were handed out, on every stone. A keep you download carries them. Send that file to your fort’s Champion, who takes each change into the fort’s slab or leaves it, from the Profile page, and then sends you a new keep."));
+      changed.appendChild(element("p", "muted", "What differs in this keep from the rows as they were handed out, on every stone. A keep you download carries those that are in the profile’s keep, and not one that is only saved. Send that file to your fort’s Champion, who takes each change into the fort’s slab or leaves it, from the Profile page, and then sends you a new keep."));
       const lines = element("ul");
       for (const change of changes) lines.appendChild(element("li", null, describeChange(change)));
       changed.appendChild(lines);
     }
     body.replaceChildren(...sections, changed);
-    status.textContent = `Changing ${describeKeep(keep)}. ${changes.length === 0 ? "Nothing is changed since it was handed out." : `${countSinceHandedOut(changes)} since it was handed out.`}`;
+    status.textContent = `Changing ${describeKeep(keep)}. ${changes.length === 0 ? "Nothing is changed since it was handed out." : `${countSinceHandedOut(changes)} since it was handed out.`} ${knight.saved.length === 0 ? "Nothing is saved on top of the profile’s keep." : `${countOf(knight.saved)} saved in this browser and not yet in the profile’s keep.`}`;
   }
 
   const typedEdits = () => editors.flatMap((editor) => editor.edits());
@@ -210,7 +213,7 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
     try {
       result = knight === null
         ? await saveEdits(texts, typed.map((entry) => entry.edit))
-        : saveKnightsEdits(knight.profileId, knight.keepText, typed.map((entry) => entry.edit));
+        : saveKnightsEdits(knight.texts, typed.map((entry) => entry.edit));
     } catch {
       result = { ok: false, reason: knight === null ? "The slab could not be changed." : "The keep could not be changed.", editIndex: null };
     }
@@ -222,12 +225,11 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
       return;
     }
     if (knight !== null) {
-      knight = { ...knight, keep: result.keep, keepText: result.keepText };
+      knight = { texts: result.texts, keep: result.keep, saved: result.changes };
       drawKnight();
-      const changes = knightsChanges(result.keep);
-      saveStatus.textContent = changes.length === 0
-        ? "Saved. The keep on this profile is as it was handed out again."
-        : `Saved in the keep on this profile. ${countSinceHandedOut(changes)} since it was handed out.`;
+      saveStatus.textContent = result.changes.length === 0
+        ? "Saved. The saved keep now has the same rows as the profile’s keep, so no change is left to make the profile’s."
+        : `Saved in this browser. ${countOf(result.changes)} not yet in the profile’s keep.`;
       return;
     }
     texts = result.texts;
@@ -240,7 +242,9 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
 
   // ----- leaving -----
 
-  const hasSavedChanges = () => texts !== null && texts.savedText !== null;
+  const hasSavedChanges = () => (texts ?? knight?.texts)?.savedText != null;
+  /** What this page changes, in a word. */
+  const whatIsChanged = () => (knight === null ? "slab" : "keep");
   const hasTypedChanges = () => editors.some((editor) => editor.edits().length > 0);
 
   /** Ask what becomes of the work on this page, and resolve whether to leave. With changes saved,
@@ -256,26 +260,29 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
       });
       return answer !== null;
     }
+    const word = whatIsChanged();
     const answer = await askChoice({
-      title: "Saved changes are not in the profile’s slab yet",
+      title: `Saved changes are not in the profile’s ${word} yet`,
       sentences: [
-        "The changes saved on this site are in this browser only. Until the saved slab is made the profile’s slab, the site’s pages show them highlighted as saved, a downloaded profile and the keeps the slab makes do not carry them, and they may be lost.",
+        knight === null
+          ? "The changes saved on this site are in this browser only. Until the saved slab is made the profile’s slab, the site’s pages show them highlighted as saved, a downloaded profile and the keeps the slab makes do not carry them, and they may be lost."
+          : "The changes saved on this site are in this browser only. Until the saved keep is made the profile’s keep, the site’s pages show them highlighted as saved, a downloaded keep and a downloaded profile do not carry them, so your fort’s Champion does not get them, and they may be lost.",
         ...(typedToo ? ["What you typed since you last saved is lost either way."] : []),
       ],
       choices: [
-        { value: "make", label: "Make the saved slab the profile’s slab" },
+        { value: "make", label: knight === null ? "Make the saved slab the profile’s slab" : COMMIT_SAVED_KEEP_LABEL },
         { value: "leave", label: "Leave it saved" },
       ],
       cancelLabel: "Stay on this page",
     });
     if (answer === null) return false;
     if (answer === "make") {
-      const made = await makeSavedSlabTheProfiles(texts.profileId);
+      const made = knight === null ? await makeSavedSlabTheProfiles(texts.profileId) : makeSavedKeepTheProfiles(knight.texts.profileId);
       if (!made.ok) {
         saveStatus.textContent = made.reason;
         return false;
       }
-      madeTheSavedSlabTheProfiles = true;
+      madeTheSavedTheProfiles = true;
     }
     return true;
   }
@@ -313,12 +320,12 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
     });
   });
 
-  /** The page was to be left and was not. It asks again the next time, and when the saved slab was
-   *  made the profile's on the way out it is drawn again from what is stored now. */
+  /** The page was to be left and was not. It asks again the next time, and when the saved slab or
+   *  keep was made the profile's on the way out it is drawn again from what is stored now. */
   async function stayAfterAll() {
     leavingIsSettled = false;
-    if (!madeTheSavedSlabTheProfiles) return;
-    madeTheSavedSlabTheProfiles = false;
+    if (!madeTheSavedTheProfiles) return;
+    madeTheSavedTheProfiles = false;
     await start();
   }
 
@@ -353,9 +360,15 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
         status.textContent = `This profile holds ${describeKeep(stored.keep)}. Nothing of the ${stone.name} stone in it is yours to change: its rows are the fort’s, and your fort’s Champion changes them.`;
         return;
       }
-      knight = { profileId: stored.profileId, keep: stored.keep, keepText: storedKeepText(stored.profileId) };
+      const keepTexts = keepTextsOf(stored.profileId);
+      const keeps = readKeepsOf(keepTexts);
+      if (!keeps.ok) {
+        status.textContent = keeps.reason;
+        return;
+      }
+      knight = { texts: keepTexts, keep: keeps.working, saved: keeps.changes };
       document.getElementById("optionsIntro").textContent = "You change your own rows here, and those of the people you are responsible for. The keep stays in your browser and is never uploaded.";
-      document.getElementById("optionsSaveNote").textContent = "What you type is lost if you leave this page before you save. Save writes your changes into the keep on this profile, and the site’s pages show them. The keep you download from the Profile page carries them: send that file to your fort’s Champion, who takes each change into the fort’s slab or leaves it.";
+      document.getElementById("optionsSaveNote").textContent = "What you type is lost if you leave this page before you save. Save keeps your changes in this browser as the saved keep. The site’s pages show them highlighted, with what the profile’s keep says under each, until you make the saved keep the profile’s, which this page offers when you leave it and the Profile page offers at any time. The keep you download from the Profile page carries them only then: send that file to your fort’s Champion, who takes each change into the fort’s slab or leaves it.";
       drawKnight();
       form.hidden = false;
       return;

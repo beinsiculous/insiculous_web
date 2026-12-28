@@ -14,8 +14,9 @@ import { normalizeName } from "../slab/normalize.js";
 import { patchSlab } from "../slab/patch-slab.js";
 import { readSlab } from "../slab/read-slab.js";
 import { changesBetween, describeChange, rowsOfSlab } from "./changes.js";
-import { keepKey, storedKeepText } from "./keep-store.js";
+import { keepKey, savedKeepKey, storedKeepText, storedSavedKeepText } from "./keep-store.js";
 import { keepsOfSlab } from "./keeps-of-slab.js";
+import { COMMIT_SAVED_KEEP_LABEL } from "./saved-keep.js";
 import { ProfileChanged, StoreChanged, readActiveKeep, writeTogether } from "./profile-keeps.js";
 import { readKeepText } from "./read-keep.js";
 import { savedSlabKey, slabKey, slabOfText, slabText, storedSavedSlabText, storedSlabText } from "./slab-store.js";
@@ -112,12 +113,16 @@ export async function makeSavedSlabTheProfiles(profileId, shown = null) {
  *  beside it, and make the profile's stored file again from it, all together. `texts` is the two
  *  slabs as the caller read them (slabTextsOf), and the write is refused when they have changed.
  *  The stored file is made again when the slab makes a file of the same type for the same person,
- *  and is otherwise left as it is.
+ *  and is otherwise left as it is. A keep with changes saved to it on the site (saved-keep.js) is
+ *  not made again over them: the write is refused, in a sentence that says where they are settled.
  *
  *  Resolves `{ ok: true, stored }`, `stored` one of `"remade"`, `"left"` and `"none"`, or
  *  `{ ok: false, reason }` with nothing changed, `doesNotRead` true when the slab made no keeps. */
 export async function storeSlabWithItsFile(texts, name, bytes) {
   const { profileId } = texts;
+  // Read before the slab's keeps are made, which takes a moment: a change another tab saves to
+  // the keep meanwhile then refuses the write.
+  const savedKeepText = storedSavedKeepText(profileId);
   const made = await keepsOfSlab(bytes, fortNameOfSlab(name));
   if (!made.ok) return { ok: false, reason: made.reason, doesNotRead: true };
   const keepText = storedKeepText(profileId);
@@ -127,12 +132,15 @@ export async function storeSlabWithItsFile(texts, name, bytes) {
     const file = readKeepText(keepText);
     const holder = file.ok ? holderOfFile(made.holders, file.keep.meta, name) : undefined;
     stored = holder === undefined ? "left" : "remade";
+    if (holder !== undefined && savedKeepText !== null) {
+      return { ok: false, reason: `Changes are saved on this site to the keep on profile ${profileId} and are not in it yet, and the slab would make that keep again without them. Press “${COMMIT_SAVED_KEEP_LABEL}”, or delete every change to the keep, on the Profile page first.` };
+    }
     if (holder !== undefined) write[keepKey(profileId)] = JSON.stringify(holder.keep);
   }
   try {
     writeTogether(
       profileId,
-      { [slabKey(profileId)]: texts.slabText, [savedSlabKey(profileId)]: texts.savedText, [keepKey(profileId)]: keepText },
+      { [slabKey(profileId)]: texts.slabText, [savedSlabKey(profileId)]: texts.savedText, [keepKey(profileId)]: keepText, [savedKeepKey(profileId)]: savedKeepText },
       write,
     );
   } catch (error) {

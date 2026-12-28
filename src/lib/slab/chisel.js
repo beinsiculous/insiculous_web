@@ -26,12 +26,13 @@ import { SLAB_TABS, STONES } from "./contract.js";
 import { ROW_FORMULAS, ROW_IS_FIXED, ROW_NUMBER } from "./row-facts.js";
 
 export const STONE_FORMAT = "stone";
-/** 9 since a stone says what type each of its tabs is, and the days are on whichever tab holds them.
+/** 10 since the tasks tab's column for the task is headed `Description`, where it was `Task`.
+ *  9 since a stone says what type each of its tabs is, and the days are on whichever tab holds them.
  *  8 since a stone says which row of the slab each of its rows is, which of its cells hold a formula
  *  and which rows cannot be removed, and a fort's people have a `Responsibility`. 7 since a fort's people are told apart by their `Code`, as 6 was for the header `Name`. 5 since a tab's columns became the fort's own, but for the required ones: a reader that knows only
  *  the version before draws the columns it expects and would leave a fort's own out. 4 was for the mark
  *  becoming an exclamation point, 3 for starred tabs and 2 for starred columns. */
-export const STONE_VERSION = 9;
+export const STONE_VERSION = 10;
 
 /** A tab's row as a stone holds it: its headers, in order, and nothing else. The reader's row number
  *  rides under a symbol, which this leaves behind. */

@@ -19,6 +19,7 @@ import {
 import { buildInviteUrl, mountHostPartyRoom } from '../src/lib/party-room/host-controller.js';
 import { mountJoinController } from '../src/lib/party-room/join-controller.js';
 import { REMOTE_ACTION } from '../src/lib/party-room/protocol.js';
+import { FakeElement } from './fake_element.mjs';
 import {
   STICK_DEAD_ZONE,
   STICK_PUCK_FRACTION,
@@ -198,103 +199,6 @@ test('action, keyboard, seat palette, haptic, and status helpers cover all defau
   assert.match(describeRoomCloseReason('host-ended'), /ended/i);
 });
 
-// Minimal DOM harness for testing mountHostPartyRoom and mountJoinController in Node.
-class FakeElement {
-  getBoundingClientRect() {
-    return { left: 0, top: 0, width: 200, height: 200 };
-  }
-
-  constructor(tagName = 'div', id = '') {
-    this.tagName = tagName.toUpperCase();
-    this.id = id;
-    this.className = '';
-    this.dataset = {};
-    this.attributes = new Map();
-    this.children = [];
-    this.listeners = new Map();
-    this.hidden = false;
-    this.disabled = false;
-    this.value = '';
-    this.textContent = '';
-    this.innerHTML = '';
-    this.focused = false;
-    this.style = {
-      props: new Map(),
-      setProperty(name, value) {
-        this.props.set(name, value);
-      },
-    };
-    this.classList = {
-      contains: (name) => this.className.split(/\s+/).includes(name),
-    };
-  }
-
-  setAttribute(name, value) {
-    this.attributes.set(name, String(value));
-  }
-
-  getAttribute(name) {
-    return this.attributes.get(name) ?? null;
-  }
-
-  append(...nodes) {
-    this.children.push(...nodes);
-  }
-
-  replaceChildren(...nodes) {
-    this.children = [...nodes];
-  }
-
-  addEventListener(type, listener) {
-    if (!this.listeners.has(type)) this.listeners.set(type, []);
-    this.listeners.get(type).push(listener);
-  }
-
-  removeEventListener(type, listener) {
-    const list = this.listeners.get(type);
-    if (!list) return;
-    const index = list.indexOf(listener);
-    if (index >= 0) list.splice(index, 1);
-  }
-
-  dispatch(type, event = {}) {
-    const payload = {
-      type,
-      target: this,
-      preventDefault() {},
-      stopPropagation() {
-        this.propagationStopped = true;
-      },
-      propagationStopped: false,
-      ...event,
-    };
-    for (const listener of [...(this.listeners.get(type) ?? [])]) {
-      listener(payload);
-    }
-    return payload;
-  }
-
-  closest() {
-    return null;
-  }
-
-  focus() {
-    this.focused = true;
-  }
-
-  querySelector(selector) {
-    if (selector.startsWith('#')) {
-      const targetId = selector.slice(1);
-      if (this.id === targetId) return this;
-      for (const child of this.children) {
-        const match = child.querySelector?.(selector);
-        if (match) return match;
-      }
-    }
-    return null;
-  }
-}
-
 function createFakeHostRoot(config) {
   const root = new FakeElement('section', 'party-room-host');
   root.dataset.partyRoomConfig = JSON.stringify(config);
@@ -428,6 +332,7 @@ test('mountHostPartyRoom tells the game who holds each seat, whatever they press
       return {
         open: async () => ({ roomCode: 'K9M4P', locked: false, maxSeats: 4, hostPlaysLocally: true, seats: [] }),
         getState: () => current,
+        sendToSeat() {},
         endRoom() {},
       };
     },
@@ -437,16 +342,22 @@ test('mountHostPartyRoom tells the game who holds each seat, whatever they press
     locked: false, maxSeats: 4, hostPlaysLocally: true, seats: seats.map(([seat, peerId]) => ({ seat, peerId, transport: 'relay' })),
   });
   const reported = [];
+  const sit = (...seats) => {
+    session.onRoomState(state(...seats));
+    for (const [, peerId] of seats) session.onGuestIdentity(peerId, { seq: 0, code: peerId.toUpperCase(), color: null, look: null });
+  };
   current = state([1, 'a']);
-  session.onRoomState(current);
+  sit([1, 'a']);
   hostUi.notifyGameBooted({ set_remote_player_input() {}, set_remote_seats: (seatMask) => reported.push(seatMask) });
-  assert.deepEqual(reported, [0b10], 'a guest who joined before the game loaded is told of when it has');
+  assert.deepEqual([...new Set(reported)], [0b10], 'a guest who joined before the game loaded is told of when it has');
 
-  session.onRoomState(state([1, 'a'], [3, 'b']));
+  reported.length = 0;
+  sit([1, 'a'], [3, 'b']);
   // The session clears a leaver's seat, then sends one state that already names who took it.
   session.onSeatCleared(1);
-  session.onRoomState(state([1, 'c'], [3, 'b']));
-  assert.deepEqual(reported.slice(1), [0b1010, 0b1000, 0b1010], 'the newcomer is seen to arrive');
+  sit([1, 'c'], [3, 'b']);
+  const changes = reported.filter((mask, index) => mask !== reported[index - 1]);
+  assert.deepEqual(changes, [0b10, 0b1010, 0b1000, 0b1010], 'the newcomer is seen to arrive');
   session.onClosed('host-ended');
   hostUi.destroy();
 });
@@ -686,6 +597,7 @@ function roomHarness({ pending, brokenRelease = false } = {}) {
         seat(...numbers) {
           room.seats = numbers.map((seat) => ({ seat, peerId: String(seat), transport: 'webrtc' }));
           events.onRoomState(room);
+          for (const seat of numbers) events.onGuestIdentity(String(seat), { seq: 0, code: `G${seat}`, color: null, look: null });
         },
       };
       sessions.push(session);
@@ -699,10 +611,10 @@ test('an idle guest keeps their assigned seat through boot, transport changes an
   const { host, elements, sessions, boot, occupied, input } = roomHarness();
   await host.startRoom();
   assert.deepEqual(occupied, []);
-  host.notifyGameBooted(boot);
-  assert.deepEqual(occupied.at(-1), [false, true]);
   const [first] = sessions;
   first.seat(1);
+  host.notifyGameBooted(boot);
+  assert.deepEqual(occupied.at(-1), [false, true]);
   first.events.onRemoteInput(1, 0, 0, 0);
   assert.deepEqual(input, [[1, 0, 0, 0]]);
   assert.deepEqual(occupied.at(-1), [false, true]);
@@ -713,6 +625,7 @@ test('an idle guest keeps their assigned seat through boot, transport changes an
   elements.endButton.dispatch('click');
   assert.deepEqual(occupied.at(-1), [false, false]);
   await host.startRoom();
+  sessions[1].seat(1);
   first.seat(0);
   assert.deepEqual(occupied.at(-1), [false, true]);
   first.events.onRemoteInput(0, 1, 0, 0);
@@ -726,6 +639,8 @@ test('a failed game boot clears membership and late room messages cannot reclaim
   const { host, elements, sessions, boot, occupied } = roomHarness();
   host.notifyGameBooted(boot);
   await host.startRoom();
+  assert.deepEqual(occupied.at(-1), [false, false], 'a guest who has not said who they are');
+  sessions[0].seat(1);
   assert.deepEqual(occupied.at(-1), [false, true]);
   host.notifyGameBootFailed();
   sessions[0].seat(1);
@@ -797,14 +712,14 @@ test('late direct guests get the current picture state and a former room cannot 
   sessions[0].seat(1);
   sessions[0].events.onTransportChange(1, 'webrtc');
   first.onPictureHeld(false);
-  const pictureMessages = (list) => list.filter((entry) => 'pictureHeld' in entry[1].data);
+  const pictureMessages = (list) => list.filter((entry) => entry[1].data?.pictureHeld !== undefined);
   const firstPictures = pictureMessages(messages);
   for (const [index, held] of [true, false].entries()) {
     assert.deepEqual(firstPictures[index], [
       1, { v: 1, t: 'private', seat: 1, data: { pictureHeld: held, pictureRevision: index + 1 } }, { reliable: true },
     ]);
   }
-  assert.deepEqual(messages.filter((entry) => 'analogAim' in entry[1].data), []);
+  assert.deepEqual(messages.filter((entry) => entry[1].data?.analogAim !== undefined), []);
   const beforeSecond = messages.length;
   sessions[0].endRoom();
   await host.startRoom();
@@ -1398,7 +1313,7 @@ test('host sends analogAim false immediately on seat admission after a legacy bu
         open: async () => ({ roomCode: 'K9M4P', locked: false, maxSeats: 2, hostPlaysLocally: true, seats: [] }),
         getState: () => ({ locked: false, maxSeats: 2, hostPlaysLocally: true, seats: [] }),
         sendToSeat: (seat, envelope) => sent.push({ seat, envelope }),
-        endRoom() {},
+        endRoom: () => options.onClosed('host-ended'),
       };
     },
   });

@@ -1,6 +1,12 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { PLAYER_COLORS } from '../../lib/shared/player-code.js';
+import { readGameWardrobes } from '../../lib/wardrobe-files.js';
+import '../../styles/player-page.css';
 import '../../styles/join-controller.css';
+
+const wardrobes = readGameWardrobes(await getCollection('games'));
 ---
 
 <BaseLayout
@@ -42,6 +48,45 @@ import '../../styles/join-controller.css';
       </form>
     </section>
 
+    <section id="player-panel" class="join-card" aria-labelledby="player-heading" hidden>
+      <h2 id="player-heading" tabindex="-1" aria-describedby="player-message">Who are you?</h2>
+      <p id="player-message"></p>
+      <form id="player-form" class="player-form" novalidate>
+        <div id="player-code-field" class="join-field player-code">
+          <label for="player-code">Your letters</label>
+          <input id="player-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="player-code-hint player-problem" />
+          <p id="player-code-hint" class="join-hint">1 to 3 letters or numbers. Everyone playing sees them.</p>
+        </div>
+        <p id="player-problem" class="player-problem" role="alert"></p>
+        <fieldset id="player-colors" class="player-choices player-colors">
+          <legend>Your color</legend>
+          {PLAYER_COLORS.map((color, index) => (
+            <label>
+              <input type="radio" name="color" value={color.id} checked={index === 0} />
+              <span class="player-swatch" style={`background: ${color.hex}`} aria-hidden="true"></span>
+              {color.name}
+            </label>
+          ))}
+        </fieldset>
+        {wardrobes.map(({ slug, title, looks }) => (
+          <fieldset class="player-choices" data-look-of={slug} hidden>
+            <legend>Your look in {title}</legend>
+            {looks.map((look, index) => (
+              <label>
+                <input type="radio" name={`look-${slug}`} value={look.id} checked={index === 0} />
+                <img src={look.picture} alt="" width="64" height="64" loading="lazy" />
+                {look.label}
+              </label>
+            ))}
+          </fieldset>
+        ))}
+        <div class="player-buttons">
+          <button type="submit" class="button">Play</button>
+          <button type="button" id="player-back" class="toolbar-btn">Back</button>
+        </div>
+      </form>
+    </section>
+
     <section id="controller-panel" class="controller-panel" aria-labelledby="controller-heading" hidden>
       <h2 id="controller-heading" class="visually-hidden">Controller</h2>
 
@@ -51,6 +96,7 @@ import '../../styles/join-controller.css';
           <div class="seat-text">
             <p id="seat-label" class="seat-label">Player 2</p>
             <p id="controller-game-title" class="seat-game">Party room</p>
+            <p id="seat-note" class="seat-note" role="status"></p>
           </div>
         </div>
         <span id="controller-transport" class="seat-transport">Connecting…</span>
@@ -92,9 +138,12 @@ import '../../styles/join-controller.css';
 
 <script>
   import { mountJoinController } from '../../lib/party-room/join-controller.js';
+  import { mountJoinPlayer } from '../../lib/party-room/join-player.js';
 
   const joinRoot = document.getElementById('join-root');
   if (joinRoot) {
-    mountJoinController(joinRoot);
+    const looks = [...joinRoot.querySelectorAll<HTMLElement>('[data-look-of]')];
+    const player = mountJoinPlayer(joinRoot, { gameSlugs: looks.map((group) => group.dataset.lookOf ?? '') });
+    mountJoinController(joinRoot, { player });
   }
 </script>

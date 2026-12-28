@@ -10,7 +10,7 @@ winConditions:
   - 'Save every Toasted on all seven levels to win. You lose if they reach your head height or every jar runs out of lives.'
 status: 'playable'
 wasm: '/games/toast-busters/v21/game.js'
-editor: '/playground/invaders/v11/game.js'
+editor: '/playground/invaders/v12/game.js'
 controller:
   maxPlayers: 2
   hostPlaysLocally: true
@@ -23,9 +23,6 @@ screenshots:
     alt: 'Toast wears strawberry and grape where the jars have hit. A butter stick and a butterknife guard the bunkers as Maxwell flies over.'
   - src: '/images/toast-busters-players-2026-12.png'
     alt: 'The guest in seat P2 is a grape jar in the Move pose, wearing a gold crown with purple jewels.'
-editorScreenshot:
-  src: '/images/toast-busters-play.png'
-  alt: 'Concord in a gingham lid and Berry in a gold lid cross paths as the haunted toast bursts into crumbs.'
 capsule: '/images/capsules/ai_toast_busters_capsule_256x256.png'
 namePlate: '/images/capsules/ai_toast_busters_name_256x64.png'
 order: 3

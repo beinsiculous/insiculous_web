@@ -7,6 +7,9 @@
 //             told there is none
 //   phone     a phone hosts with its controls on screen; its guest gets the picture without them,
 //             upright and turned, under a pad whose cross answers a sliding thumb
+//   identity  a guest nobody knows is asked who they are before taking a seat; letters and a color the
+//             host has are settled on the phone and on the host's list, directly and over the relay;
+//             a seat held too long is let go
 //   pads      the connected /join/ controller in every layout at 390, 320 and 160 px: axe, no
 //             sideways scroll, no control overlapping another, and no word split across lines
 //
@@ -16,10 +19,12 @@ import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { AxeBuilder } from "@axe-core/playwright";
+import { HOLD_MILLISECONDS } from "../src/lib/party-room/guest-roster.js";
 import { createHostRoomSession } from "../src/lib/party-room/host-session.js";
-import { ROOM_CUE_EVENT } from "../src/lib/party-room/protocol.js";
+import { ROOM_CUE_EVENT, ROOM_PROTOCOL_VERSION } from "../src/lib/party-room/protocol.js";
 import { watchFrames } from "./lib/frame-watch.mjs";
 import { within } from "./lib/within.mjs";
+import { seedProfile } from "./lib/seed-profile.mjs";
 import { watchTong } from "./lib/tong-watch.mjs";
 import { launchWebGpuChromium, observeWebGpuSubmissions, waitForWebGpuFrames } from "./lib/webgpu-browser.mjs";
 import { startWranglerDev } from "./lib/wrangler-dev.mjs";
@@ -153,7 +158,11 @@ async function readTongs(page, playerTwo) {
   return rows;
 }
 
-async function joinRoom(browser, origin, roomCode, { direct, viewport = { width: 390, height: 844 } }, errors) {
+const LOOKS = { tong: { base: "candy", accessory: null }, bratdog: { base: "smoked", accessory: null } };
+const GUEST = { code: "GG", color: "sky", looks: LOOKS };
+
+/** Open the join page as `player`, or as a browser that has never been here when it is null. */
+async function openGuest(browser, origin, roomCode, { direct, player = GUEST, viewport = { width: 390, height: 844 } }, errors) {
   const context = await browser.newContext({ viewport, hasTouch: true });
   await context.addInitScript(countPlayMessages);
   await context.addInitScript(() => {
@@ -161,11 +170,17 @@ async function joinRoom(browser, origin, roomCode, { direct, viewport = { width:
     navigator.vibrate = (pattern) => { window.vibrations.push(pattern); return true; };
   });
   if (!direct) await context.addInitScript(() => { delete window.RTCPeerConnection; });
+  if (player) await context.addInitScript(seedProfile, player);
   const page = await context.newPage();
   watchErrors(page, "guest", errors);
   await page.goto(`${origin}/join/?room=${roomCode}`);
-  await page.locator("#controller-panel").waitFor({ timeout: WAIT_MILLISECONDS });
   return { context, page };
+}
+
+async function joinRoom(browser, origin, roomCode, options, errors) {
+  const guest = await openGuest(browser, origin, roomCode, options, errors);
+  await guest.page.locator("#controller-panel").waitFor({ timeout: WAIT_MILLISECONDS });
+  return guest;
 }
 
 function watchErrors(page, name, errors) {
@@ -393,6 +408,83 @@ async function checkPhoneHost(browser, origin) {
   }
 }
 
+/** Everyone who joins is told apart, and whoever cannot be is kept waiting. */
+async function checkIdentity(browser, origin) {
+  const errors = [];
+  const context = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
+  await context.addInitScript(observeWebGpuSubmissions);
+  await context.addInitScript(seedProfile, { code: "HO", color: "green", looks: LOOKS });
+  const host = await context.newPage();
+  watchErrors(host, "identity host", errors);
+  const guests = [];
+  const open = async (options) => {
+    guests.push(await openGuest(browser, origin, roomCode, options, errors));
+    return guests.at(-1).page;
+  };
+  const sees = (page, selector, text) => page.locator(selector, { hasText: text }).waitFor({ timeout: WAIT_MILLISECONDS });
+  const shoot = async (page, name) => {
+    if (process.env.PARTY_ROOM_SHOTS) await page.screenshot({ path: join(process.env.PARTY_ROOM_SHOTS, `identity-${name}.png`), fullPage: true });
+  };
+  let roomCode;
+  try {
+    await host.goto(`${origin}/games/bratdog/`);
+    await waitForWebGpuFrames(host, 2, BOOT_TIMEOUT_MILLISECONDS);
+    await host.click("#party-room-open");
+    await host.locator("#party-room-panel").waitFor({ timeout: WAIT_MILLISECONDS });
+    roomCode = (await host.locator("#party-room-code").textContent()).trim();
+    await sees(host, "#party-room-seats", "HO — Host");
+
+    // This one never answers. Its minute runs beside everything below.
+    const idle = await open({ direct: false, player: { ...GUEST, code: "ho" } });
+    await sees(idle, "#player-message", "already HO");
+    await sees(host, "#party-room-status", "Two players have the letters HO");
+    await sees(host, "#party-room-seats", "Picking new ones");
+    await shoot(host, "host-told");
+    await shoot(idle, "taken");
+
+    const newcomer = await open({ direct: true, player: null });
+    await sees(newcomer, "#player-message", "how your friends will see you");
+    await sees(host, "#party-room-seats-heading", "(2 of 8)");
+    for (const [width, textPixels] of [[390, 16], [160, 16], [320, 32]]) {
+      await newcomer.setViewportSize({ width, height: 844 });
+      await newcomer.evaluate((pixels) => { document.documentElement.style.fontSize = `${pixels}px`; }, textPixels);
+      const faults = await newcomer.evaluate(layoutFaults);
+      const { violations } = await new AxeBuilder({ page: newcomer }).withTags(["wcag2a", "wcag2aa", "wcag22aa"]).analyze();
+      for (const violation of violations) faults.push(`[${violation.id}] ${violation.help}`);
+      assert.deepEqual(faults, [], `the question at ${width} px, text at ${textPixels} px`);
+      await shoot(newcomer, `question-${width}-${textPixels}`);
+    }
+    const letters = await newcomer.locator("#player-code").inputValue();
+    await newcomer.locator("#player-form button[type=submit]").click();
+    await sees(newcomer, "#seat-label", letters);
+    await sees(newcomer, "#seat-note", "Someone has your color, so you are");
+    await sees(host, "#party-room-seats", letters);
+    const saved = await newcomer.evaluate(() => Object.values(JSON.parse(localStorage.getItem("fortknight.user-settings")).weightsProfiles)[0].player);
+    assert.deepEqual([saved.code, saved.color, typeof saved.looks.bratdog.base], [letters, "green", "string"], "what they chose is saved, and the color they were given is not");
+
+    for (const direct of [true, false]) {
+      const twin = await open({ direct, player: { ...GUEST, code: "HO" } });
+      await sees(twin, "#player-message", "already HO");
+      await twin.locator("#player-code").fill("ho");
+      await twin.locator("#player-form button[type=submit]").click();
+      await sees(twin, "#player-problem", "Pick others");
+      const code = direct ? "D1" : "R1";
+      await twin.locator("#player-code").fill(code);
+      await twin.locator("#player-form button[type=submit]").click();
+      await sees(twin, "#seat-label", code);
+      await sees(host, "#party-room-seats", code);
+    }
+    await shoot(host, "host-list");
+    await idle.locator("#join-error", { hasText: "Your seat was let go" }).waitFor({ timeout: HOLD_MILLISECONDS + WAIT_MILLISECONDS });
+    await sees(host, "#party-room-seats-heading", "(4 of 8)");
+    assert.deepEqual(errors, [], "no page or console errors");
+    console.log("party-room-check: OK guests say who they are, and nobody shares letters or a color");
+  } finally {
+    for (const guest of guests) await guest.context.close();
+    await context.close();
+  }
+}
+
 /** What a sighted thumb would hit or read wrong: controls off the page or over one another, words split. */
 function layoutFaults() {
   const faults = [];
@@ -480,11 +572,16 @@ async function checkPad(browser, origin, { layout, analogAim = false, actions })
     maxSeats: 2,
     controller: { layout, analogAim, title: layout, actions: actions.map(([action, label]) => ({ action, label })) },
     PeerConnectionCtor: null,
+    onGuestIdentity: (_peerId, { seq, code, color }) => session.sendToSeat(1, {
+      v: ROOM_PROTOCOL_VERSION, t: "identity-reply", seq, revision: 1, result: "accepted", code, color,
+    }),
   });
   const { roomCode } = await session.open();
   const errors = [];
   const { context, page } = await joinRoom(browser, origin, roomCode, { direct: false }, errors);
   try {
+    // Unanswered, the page says so a few seconds later, and the pad moves under the mouse.
+    await page.locator("#seat-label", { hasText: GUEST.code }).waitFor({ timeout: WAIT_MILLISECONDS });
     assert.equal(await page.locator("#controller-pad").getAttribute("data-layout"), layout, "the pad is this layout's");
     const checkSizesForCurrentMode = async (modeName) => {
       for (const [width, textPixels] of [...PAD_WIDTHS.map((each) => [each, 16]), [320, 32]]) {
@@ -573,6 +670,7 @@ try {
     checkApi(origin),
     checkPlay(browser, origin),
     checkPhoneHost(browser, origin),
+    checkIdentity(browser, origin),
     ...CONTROLLERS.map((controller) => checkPad(browser, origin, controller)),
   ].map((check) => within(CHECK_MILLISECONDS, "a check", check)));
   const failures = outcomes.filter((outcome) => outcome.status === "rejected");

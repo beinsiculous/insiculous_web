@@ -4,8 +4,9 @@ import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 import { describeChange } from '../src/lib/keeps/changes.js';
 import { keepFileName } from '../src/lib/download.js';
-import { keepKey, readStoredKeep, storedKeepText } from '../src/lib/keeps/keep-store.js';
-import { hasRowsToChange, knightsChanges, knightsTab, saveKnightsEdits, withKnightsEdits } from '../src/lib/keeps/knights-keep.js';
+import { keepKey, storedKeepText, storedSavedKeepText } from '../src/lib/keeps/keep-store.js';
+import { hasRowsToChange, knightsChanges, knightsTab, withKnightsEdits } from '../src/lib/keeps/knights-keep.js';
+import { keepTextsOf, readKeepsOf, saveKnightsEdits } from '../src/lib/keeps/saved-keep.js';
 import { keepHolders, makeKeep } from '../src/lib/keeps/make-keep.js';
 import { readKeepText, starredOfKeep } from '../src/lib/keeps/read-keep.js';
 import { shownValue } from '../src/lib/keeps/shown-value.js';
@@ -52,7 +53,7 @@ function tabsWithARoyalOfJuniper() {
 
 const tasksOf = (keep) => keep.stones.find((stone) => stone.meta.stone === 'fort-knight').tabs.Tasks;
 const fortKnightOf = (keep) => keep.stones.find((stone) => stone.meta.stone === 'fort-knight');
-const placeOfTask = (keep, task) => tasksOf(keep).findIndex((row) => row.Task === task);
+const placeOfTask = (keep, task) => tasksOf(keep).findIndex((row) => row.Description === task);
 const lines = (keep) => knightsChanges(keep).map(describeChange);
 
 function edited(keep, edits) {
@@ -78,16 +79,16 @@ test('a keep as it was handed out has no changes, and a Champion\'s fort has non
 test('an edit, an added row and a removed row each show as a change, across a reload and a download', async () => {
   const keep = await keepFor('JV');
   const changed = edited(keep, [
-    { kind: 'set', tab: 'Tasks', rowIndex: placeOfTask(keep, 'Brush Biscuit'), rowNumber: 7, header: 'Task', value: 'Brush and feed Biscuit' },
+    { kind: 'set', tab: 'Tasks', rowIndex: placeOfTask(keep, 'Brush Biscuit'), rowNumber: 7, header: 'Description', value: 'Brush and feed Biscuit' },
     { kind: 'remove', tab: 'Tasks', rowIndex: placeOfTask(keep, 'Pack the library bag'), rowNumber: 4 },
-    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': '11', Category: 'JV', Subject: 'School', Task: 'Return the library books' } },
+    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': '11', Category: 'JV', Subject: 'School', Description: 'Return the library books' } },
     { kind: 'set', tab: 'Friends&Family', rowIndex: 0, rowNumber: 3, header: 'Shirt', value: 'L' },
   ]);
   const expected = [
     'Friends&Family, row 3: Shirt changed from “S” to “L”.',
-    'Tasks, row 4: removed. It had Day Key 2, Category “JV”, Subject “School”, Task “Pack the library bag”.',
-    'Tasks, row 7: Task changed from “Brush Biscuit” to “Brush and feed Biscuit”.',
-    'Tasks: a row added, with Day Key 11, Category “JV”, Subject “School”, Task “Return the library books”.',
+    'Tasks, row 4: removed. It had Day Key 2, Category “JV”, Subject “School”, Description “Pack the library bag”.',
+    'Tasks, row 7: Description changed from “Brush Biscuit” to “Brush and feed Biscuit”.',
+    'Tasks: a row added, with Day Key 11, Category “JV”, Subject “School”, Description “Return the library books”.',
   ];
   assert.deepEqual(lines(changed), expected);
   assert.deepEqual(lines(throughText(changed)), expected, 'the changes are in no list: they are read from the file again');
@@ -101,7 +102,7 @@ test('an edit, an added row and a removed row each show as a change, across a re
 test('a row put back as it was handed out shows no change, changed or removed', async () => {
   const keep = await keepFor('JV');
   const changed = edited(keep, [
-    { kind: 'set', tab: 'Tasks', rowIndex: placeOfTask(keep, 'Brush Biscuit'), rowNumber: 7, header: 'Task', value: 'Brush and feed Biscuit' },
+    { kind: 'set', tab: 'Tasks', rowIndex: placeOfTask(keep, 'Brush Biscuit'), rowNumber: 7, header: 'Description', value: 'Brush and feed Biscuit' },
     { kind: 'remove', tab: 'Tasks', rowIndex: placeOfTask(keep, 'Pack the library bag'), rowNumber: 4 },
   ]);
   const model = knightsTab(changed, 'Tasks');
@@ -115,11 +116,11 @@ test('a row put back as it was handed out shows no change, changed or removed', 
 
 test('an added row is changed and removed again by its place in the keep, and leaves no change', async () => {
   const keep = await keepFor('JV');
-  const added = edited(keep, [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '3', Category: 'JV', Task: 'Sweep' } }]);
+  const added = edited(keep, [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '3', Category: 'JV', Description: 'Sweep' } }]);
   const place = placeOfTask(added, 'Sweep');
   assert.equal(knightsTab(added, 'Tasks').rows[place].name, 'Added row 1');
-  const renamed = edited(throughText(added), [{ kind: 'set', tab: 'Tasks', rowIndex: place, rowNumber: null, header: 'Task', value: 'Sweep the yard' }]);
-  assert.deepEqual(lines(renamed), ['Tasks: a row added, with Day Key 3, Category “JV”, Task “Sweep the yard”.']);
+  const renamed = edited(throughText(added), [{ kind: 'set', tab: 'Tasks', rowIndex: place, rowNumber: null, header: 'Description', value: 'Sweep the yard' }]);
+  assert.deepEqual(lines(renamed), ['Tasks: a row added, with Day Key 3, Category “JV”, Description “Sweep the yard”.']);
   const gone = edited(renamed, [{ kind: 'remove', tab: 'Tasks', rowIndex: place, rowNumber: null }]);
   assert.deepEqual(knightsChanges(gone), []);
 });
@@ -132,8 +133,8 @@ test('a knight with no tasks adds one', async () => {
   const model = knightsTab(keep, 'Tasks');
   assert.equal(model.canBeAdded, true);
   assert.deepEqual(model.choices.Category, ['JV']);
-  const changed = edited(keep, [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '6', Category: 'JV', Subject: 'Pets', Task: 'Walk Biscuit' } }]);
-  assert.deepEqual(tasksOf(changed), [{ 'Day Key': 6, Category: 'JV', Subject: 'Pets', Task: 'Walk Biscuit' }]);
+  const changed = edited(keep, [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '6', Category: 'JV', Subject: 'Pets', Description: 'Walk Biscuit' } }]);
+  assert.deepEqual(tasksOf(changed), [{ 'Day Key': 6, Category: 'JV', Subject: 'Pets', Description: 'Walk Biscuit' }]);
 });
 
 test('a knight adds a task for a royal they are responsible for, and changes that royal\'s rows', async () => {
@@ -142,12 +143,12 @@ test('a knight adds a task for a royal they are responsible for, and changes tha
   assert.deepEqual(model.choices.Category, ['JV', 'GF'], 'the knight first');
   assert.equal(model.rows.every((row) => !row.readOnly), true);
   const changed = edited(keep, [
-    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': '7', Category: 'GF', Subject: 'Visits', Task: 'Collect the prescription' } },
-    { kind: 'set', tab: 'Tasks', rowIndex: placeOfTask(keep, 'Drive to the clinic'), rowNumber: 9, header: 'Task', value: 'Drive to the surgery' },
+    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': '7', Category: 'GF', Subject: 'Visits', Description: 'Collect the prescription' } },
+    { kind: 'set', tab: 'Tasks', rowIndex: placeOfTask(keep, 'Drive to the clinic'), rowNumber: 9, header: 'Description', value: 'Drive to the surgery' },
   ]);
   assert.deepEqual(lines(changed), [
-    'Tasks, row 9: Task changed from “Drive to the clinic” to “Drive to the surgery”.',
-    'Tasks: a row added, with Day Key 7, Category “GF”, Subject “Visits”, Task “Collect the prescription”.',
+    'Tasks, row 9: Description changed from “Drive to the clinic” to “Drive to the surgery”.',
+    'Tasks: a row added, with Day Key 7, Category “GF”, Subject “Visits”, Description “Collect the prescription”.',
   ]);
   const people = knightsTab(keep, 'Friends&Family');
   assert.deepEqual(people.rows.map((row) => [row.cells.Code, row.readOnly]), [['JV', false], ['GF', false]]);
@@ -164,16 +165,16 @@ test('a bad day, an empty Category and a Category that names nobody of the knigh
     return result;
   };
   // The editor gives a row's edits in the order of its columns, so the day comes before the task.
-  const day = refused([{ kind: 'set', tab: 'Tasks', rowIndex: place, rowNumber: 7, header: 'Day Key', value: '15' }, { kind: 'set', tab: 'Tasks', rowIndex: place, rowNumber: 7, header: 'Task', value: 'Fine' }]);
+  const day = refused([{ kind: 'set', tab: 'Tasks', rowIndex: place, rowNumber: 7, header: 'Day Key', value: '15' }, { kind: 'set', tab: 'Tasks', rowIndex: place, rowNumber: 7, header: 'Description', value: 'Fine' }]);
   assert.match(day.reason, /Day Key takes a day of the fortnight, from 1 to 14\./);
   assert.equal(day.editIndex, 0, 'the refusal goes beside the cell it is about, not the last one written');
-  const whose = refused([{ kind: 'set', tab: 'Tasks', rowIndex: place, rowNumber: 7, header: 'Category', value: 'AV' }, { kind: 'set', tab: 'Tasks', rowIndex: place, rowNumber: 7, header: 'Task', value: 'Fine' }]);
+  const whose = refused([{ kind: 'set', tab: 'Tasks', rowIndex: place, rowNumber: 7, header: 'Category', value: 'AV' }, { kind: 'set', tab: 'Tasks', rowIndex: place, rowNumber: 7, header: 'Description', value: 'Fine' }]);
   assert.equal(whose.editIndex, 0);
   assert.match(refused([{ kind: 'set', tab: 'Tasks', rowIndex: place, rowNumber: 7, header: 'Day Key', value: 'soon' }]).reason, /Day Key/);
   assert.match(refused([{ kind: 'set', tab: 'Tasks', rowIndex: place, rowNumber: 7, header: 'Category', value: null }]).reason, /Category cannot be left empty\./);
   assert.match(refused([{ kind: 'set', tab: 'Tasks', rowIndex: place, rowNumber: 7, header: 'Category', value: 'AV' }]).reason, /has to name you or someone you are responsible for: JV\./);
-  assert.match(refused([{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '2', Category: 'Cleaning', Task: 'Mop' } }]).reason, /has to name you/);
-  assert.match(refused([{ kind: 'append', tab: 'Tasks', cells: { Category: 'JV', Task: 'Mop' } }]).reason, /Day Key/);
+  assert.match(refused([{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '2', Category: 'Cleaning', Description: 'Mop' } }]).reason, /has to name you/);
+  assert.match(refused([{ kind: 'append', tab: 'Tasks', cells: { Category: 'JV', Description: 'Mop' } }]).reason, /Day Key/);
   // A Category a knight writes names nobody but their people, as the slab's reader would hold it.
   for (const written of ['JV & AV', 'JV & ', 'JV & Cleaning']) {
     assert.match(refused([{ kind: 'set', tab: 'Tasks', rowIndex: place, rowNumber: 7, header: 'Category', value: written }]).reason, /has to name you/, written);
@@ -185,7 +186,7 @@ test('a row handed out as shared with someone else keeps its Category through a 
   rowsOf(tabs, 'Tasks').push([6, 'JV & AV', 'Garden', 'Stake the beans']);
   const keep = await keepFor('JV', tabs);
   const place = placeOfTask(keep, 'Stake the beans');
-  const changed = edited(keep, [{ kind: 'set', tab: 'Tasks', rowIndex: place, rowNumber: 9, header: 'Task', value: 'Stake the peas' }]);
+  const changed = edited(keep, [{ kind: 'set', tab: 'Tasks', rowIndex: place, rowNumber: 9, header: 'Description', value: 'Stake the peas' }]);
   assert.equal(tasksOf(changed)[place].Category, 'JV & AV');
 });
 
@@ -194,7 +195,7 @@ test('a cell of a kind the page did not check is still held to what the keep was
   // A keep is a file anyone may edit: here a day is text, which the reader lets through and the dropdown shows as a day.
   const written = JSON.parse(JSON.stringify(keep));
   tasksOf(written)[1]['Day Key'] = '9';
-  const result = withKnightsEdits(throughText(written), [{ kind: 'set', tab: 'Tasks', rowIndex: 1, rowNumber: 7, header: 'Task', value: 'Fine' }]);
+  const result = withKnightsEdits(throughText(written), [{ kind: 'set', tab: 'Tasks', rowIndex: 1, rowNumber: 7, header: 'Description', value: 'Fine' }]);
   assert.equal(result.ok, false);
   assert.match(result.reason, /Day Key/);
   assert.equal(result.editIndex, 0, 'with no edit to the cell at fault, the refusal goes to the row\'s first');
@@ -208,8 +209,8 @@ test('a run of digits too long for a number is refused in a number cell and is t
   const refusal = withKnightsEdits(keep, [{ kind: 'set', tab: 'Friends&Family', rowIndex: 0, rowNumber: 3, header: numberHeader, value: digits }]);
   assert.equal(refusal.ok, false);
   assert.match(refusal.reason, /holds a number/);
-  const added = edited(keep, [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '3', Category: 'JV', Task: digits } }]);
-  assert.equal(tasksOf(added).at(-1).Task, digits);
+  const added = edited(keep, [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '3', Category: 'JV', Description: digits } }]);
+  assert.equal(tasksOf(added).at(-1).Description, digits);
   assert.deepEqual(throughText(added), added, 'what is stored is what the page holds');
   assert.equal(readKeepText(JSON.stringify(keep).replace('"Day Key":2', '"Day Key":1e999')).ok, false, 'a number JSON cannot hold is no cell');
 });
@@ -230,14 +231,15 @@ test('a refused save stores nothing', async () => {
   saveSettings(settings);
   const text = JSON.stringify(keep);
   localStorage.setItem(keepKey(PROFILE), text);
-  const result = saveKnightsEdits(PROFILE, text, [{ kind: 'set', tab: 'Tasks', rowIndex: 0, rowNumber: 4, header: 'Day Key', value: '0' }]);
+  const result = saveKnightsEdits(keepTextsOf(PROFILE), [{ kind: 'set', tab: 'Tasks', rowIndex: 0, rowNumber: 4, header: 'Day Key', value: '0' }]);
   assert.equal(result.ok, false);
   assert.equal(storedKeepText(PROFILE), text);
+  assert.equal(storedSavedKeepText(PROFILE), null);
 });
 
 test('Code, Keep and Responsibility are locked, and so are a formula, another tab and a row that is not theirs', async () => {
   const tabs = inventedTabs();
-  rowsOf(tabs, 'Tasks')[0][3] = 'Task@';
+  rowsOf(tabs, 'Tasks')[0][3] = 'Description@';
   const keep = await keepFor('JV', tabs);
   const model = knightsTab(keep, 'Friends&Family');
   assert.deepEqual(Object.keys(model.locked), ['Code', 'Keep', 'Responsibility']);
@@ -261,8 +263,8 @@ test('Code, Keep and Responsibility are locked, and so are a formula, another ta
   assert.deepEqual(tasks.rows.filter((row) => !row.readOnly).map((row) => row.rowNumber), [4, 7]);
   assert.equal(tasks.rows.length, 7);
   const others = tasks.rows.find((row) => row.readOnly);
-  assert.deepEqual(Object.keys(others.cells), ['Task'], 'another person\'s row carries only what the fort gave every keep');
-  assert.match(reason({ kind: 'set', tab: 'Tasks', rowIndex: others.index, rowNumber: others.rowNumber, header: 'Task', value: 'Mine now' }), /not yours to change/);
+  assert.deepEqual(Object.keys(others.cells), ['Description'], 'another person\'s row carries only what the fort gave every keep');
+  assert.match(reason({ kind: 'set', tab: 'Tasks', rowIndex: others.index, rowNumber: others.rowNumber, header: 'Description', value: 'Mine now' }), /not yours to change/);
   assert.match(reason({ kind: 'remove', tab: 'Tasks', rowIndex: others.index, rowNumber: others.rowNumber }), /not yours to change/);
   assert.match(reason({ kind: 'restore', tab: 'Tasks', rowNumber: others.rowNumber }), /was not handed out/);
 });
@@ -287,27 +289,31 @@ test('a cell keeps its kind: a number stays a number, text stays text, and a tim
 
 // ----- the store -----
 
-test('a save writes the keep on the profile, and a second tab that saved first stops it', async () => {
+test('a save writes the saved keep and leaves the profile\'s, and a second tab that saved first stops it', async () => {
   const keep = await keepFor('JV');
   const settings = loadSettings();
   createProfile(settings, 'Juniper');
   saveSettings(settings);
   const text = JSON.stringify(keep);
   localStorage.setItem(keepKey(PROFILE), text);
-  // Two tabs open on two stones of the one keep, each holding the text it read.
-  const first = saveKnightsEdits(PROFILE, text, [{ kind: 'set', tab: 'Friends&Family', rowIndex: 0, rowNumber: 3, header: 'Shirt', value: 'L' }]);
+  // Two tabs open on two stones of the one keep, each holding the texts it read.
+  const read = keepTextsOf(PROFILE);
+  const first = saveKnightsEdits(read, [{ kind: 'set', tab: 'Friends&Family', rowIndex: 0, rowNumber: 3, header: 'Shirt', value: 'L' }]);
   assert.equal(first.ok, true, first.reason);
-  assert.equal(storedKeepText(PROFILE), first.keepText);
-  const second = saveKnightsEdits(PROFILE, text, [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '3', Category: 'JV', Task: 'Sweep' } }]);
+  assert.equal(storedKeepText(PROFILE), text, 'the profile\'s keep is as it was');
+  assert.equal(storedSavedKeepText(PROFILE), first.texts.savedText);
+  const second = saveKnightsEdits(read, [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '3', Category: 'JV', Description: 'Sweep' } }]);
   assert.equal(second.ok, false);
   assert.match(second.reason, /Another tab changed what is saved/);
-  assert.equal(storedKeepText(PROFILE), first.keepText, 'the first tab\'s save is not written over');
+  assert.equal(storedSavedKeepText(PROFILE), first.texts.savedText, 'the first tab\'s save is not written over');
   // Reloaded, the second tab saves on top of the first.
-  const reloaded = saveKnightsEdits(PROFILE, storedKeepText(PROFILE), [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '3', Category: 'JV', Task: 'Sweep' } }]);
+  const reloaded = saveKnightsEdits(keepTextsOf(PROFILE), [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '3', Category: 'JV', Description: 'Sweep' } }]);
   assert.equal(reloaded.ok, true, reloaded.reason);
-  const stored = readStoredKeep(PROFILE);
-  assert.equal(stored.status, 'keep');
-  assert.equal(lines(stored.keep).length, 2);
+  assert.equal(reloaded.changes.length, 2);
+  const keeps = readKeepsOf(keepTextsOf(PROFILE));
+  assert.equal(keeps.ok, true, keeps.reason);
+  assert.equal(lines(keeps.working).length, 2);
+  assert.equal(lines(keeps.profiles).length, 0);
 });
 
 // ----- the pages -----
@@ -350,12 +356,12 @@ test('on a fort that keeps its people on Operations, a knight changes their own 
   assert.match(refused({ kind: 'set', tab: 'Health', rowIndex: 0, rowNumber: 2, header: 'Weekday', value: 'Monday' }), /The Health tab is the fort’s/);
   const changed = edited(keep, [
     { kind: 'set', tab: 'Operations', rowIndex: 0, rowNumber: 3, header: 'Shirt', value: 'M' },
-    { kind: 'set', tab: 'Tasks', rowIndex: placeOfTask(keep, 'Pack the library bag'), header: 'Task', value: 'Pack the swimming bag' },
-    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': '11', Category: 'JV', Subject: 'School', Task: 'Return the library books' } },
+    { kind: 'set', tab: 'Tasks', rowIndex: placeOfTask(keep, 'Pack the library bag'), header: 'Description', value: 'Pack the swimming bag' },
+    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': '11', Category: 'JV', Subject: 'School', Description: 'Return the library books' } },
   ]);
   assert.deepEqual(lines(throughText(changed)), [
     'Operations, row 3: Shirt changed from “S” to “M”.',
-    'Tasks, row 4: Task changed from “Pack the library bag” to “Pack the swimming bag”.',
-    'Tasks: a row added, with Day Key 11, Category “JV”, Subject “School”, Task “Return the library books”.',
+    'Tasks, row 4: Description changed from “Pack the library bag” to “Pack the swimming bag”.',
+    'Tasks: a row added, with Day Key 11, Category “JV”, Subject “School”, Description “Return the library books”.',
   ]);
 });

@@ -78,7 +78,7 @@ function said(value) {
   return typeof value === "string" ? `“${value}”` : String(value);
 }
 
-/** A row's filled cells in words: `Day Key 3, Task “Sweep”`. */
+/** A row's filled cells in words: `Day Key 3, Description “Sweep”`. */
 function cellsInWords(cells) {
   const filled = Object.keys(cells).filter((header) => !isBlank(cells[header]));
   return filled.length === 0 ? "nothing in it" : filled.map((header) => `${header} ${said(cells[header])}`).join(", ");

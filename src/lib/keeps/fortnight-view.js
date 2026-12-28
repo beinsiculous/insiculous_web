@@ -197,7 +197,7 @@ export function drawYearWheel(plan) {
 }
 
 /** The columns of `Tasks` a task's line is made of, and the one the page already says another way. */
-const TASK_COLUMNS_SAID = ["Day Key", "Subject", "Task", "Category"];
+const TASK_COLUMNS_SAID = ["Day Key", "Subject", "Description", "Category"];
 
 /** A day's tasks, gathered under their subjects side by side, the way a wall board lists them. A
  *  column of the fort's own follows its task under its header. */
@@ -206,7 +206,7 @@ export function drawTaskGroups(plan, rows, level) {
   const groups = new Map();
   for (const row of rows) {
     const subject = plan.shown("Tasks", row, "Subject");
-    const said = [plan.shown("Tasks", row, "Task"), plan.shown("Tasks", row, "Category")].filter((part) => part !== null);
+    const said = [plan.shown("Tasks", row, "Description"), plan.shown("Tasks", row, "Category")].filter((part) => part !== null);
     // A row may be all columns of the fort's own: another person's task, of which this keep was given
     // only those.
     for (const header of ownHeaders) {
@@ -238,7 +238,7 @@ export function drawTaskGroups(plan, rows, level) {
       if (tag !== null) {
         item.classList.add("saved-change");
         item.append(" ", tag);
-        if (was.length > 0) item.appendChild(profilesLine(was.join("; ")));
+        if (was.length > 0) item.appendChild(profilesLine(was.join("; "), row));
       }
       list.appendChild(item);
     }

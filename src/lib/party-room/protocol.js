@@ -3,6 +3,9 @@
 // Imported by both the Cloudflare Worker (worker/) and the browser transport modules
 // (src/lib/party-room/) so wire validation lives in one place.
 //
+// A guest says who they are with `identity`, again and again until the host answers with an
+// `identity-reply` to that `seq`. A reply's `revision` grows, so a late one cannot undo a newer one.
+//
 // DRY twin with the insiculous_2d Rust engine:
 //   - REMOTE_ACTION bitmasks and DEFAULT_REMOTE_INPUT_TIMEOUT_MS mirror
 //     insiculous_2d/crates/input/src/remote.rs (REMOTE_ACTION_*, REMOTE_ACTION_KNOWN_MASK,
@@ -11,6 +14,8 @@
 //     insiculous_2d/crates/engine_core/src/room_cue.rs (ROOM_PROTOCOL_VERSION,
 //     ROOM_CUE_EVENT, RoomCue, RoomCueKind).
 // Change one side, change the other.
+
+import { isPlayerColor, parseLook, parsePlayerCode } from '../shared/player-code.js';
 
 export const ROOM_PROTOCOL_VERSION = 1;
 export const ROOM_CUE_EVENT = 'insiculous-room-cue';
@@ -78,8 +83,9 @@ const PEER_ID_PATTERN = /^[a-zA-Z0-9_-]{1,32}$/;
 export const SIGNAL_TYPES = Object.freeze(['offer', 'answer', 'ice']);
 export const HOST_CONTROL_ACTIONS = Object.freeze(['lock', 'unlock', 'kick', 'end']);
 export const ROOM_CLOSE_REASONS = Object.freeze(['host-left', 'host-ended', 'kicked']);
-export const GUEST_TO_HOST_CHANNEL_TYPES = Object.freeze(['input', 'heartbeat']);
-export const HOST_TO_GUEST_CHANNEL_TYPES = Object.freeze(['cue', 'seat', 'heartbeat', 'frame', 'private']);
+export const GUEST_TO_HOST_CHANNEL_TYPES = Object.freeze(['input', 'heartbeat', 'identity']);
+export const HOST_TO_GUEST_CHANNEL_TYPES = Object.freeze(['cue', 'seat', 'heartbeat', 'frame', 'private', 'identity-reply']);
+export const IDENTITY_RESULTS = Object.freeze(['accepted', 'code-taken']);
 
 const TEXT_ENCODER = new TextEncoder();
 
@@ -312,6 +318,11 @@ export function createHeartbeatEnvelope(timestamp = Date.now(), options = {}) {
   return envelope;
 }
 
+/** Who a guest is: their code, and the color id and look they saved, or null for either. */
+export function createIdentityEnvelope({ seq, code, color, look }) {
+  return { v: ROOM_PROTOCOL_VERSION, t: 'identity', seq, code, color: color ?? null, look: look ?? null };
+}
+
 export function createHostInitEnvelope({ maxSeats = MIN_ROOM_SEATS, hostPlaysLocally = true, game = '', controller = null }) {
   return {
     v: ROOM_PROTOCOL_VERSION,
@@ -323,7 +334,8 @@ export function createHostInitEnvelope({ maxSeats = MIN_ROOM_SEATS, hostPlaysLoc
   };
 }
 
-export function createHostControlEnvelope(action, seat) {
+/** A kick names the guest too, so it cannot reach someone who has just taken the seat. */
+export function createHostControlEnvelope(action, seat, peerId) {
   const envelope = {
     v: ROOM_PROTOCOL_VERSION,
     t: 'host-control',
@@ -331,6 +343,7 @@ export function createHostControlEnvelope(action, seat) {
   };
   if (action === 'kick') {
     envelope.seat = seat;
+    if (peerId !== undefined) envelope.peerId = peerId;
   }
   return envelope;
 }
@@ -499,6 +512,35 @@ function validateChannelEnvelopeObject(raw) {
     case 'cue':
       return validateCueEnvelope(raw);
 
+    case 'identity': {
+      const code = parsePlayerCode(raw.code);
+      if (!Number.isSafeInteger(raw.seq) || raw.seq < 0 || code === null) {
+        return { ok: false, error: 'Identity requires a non-negative integer seq and a player code.' };
+      }
+      const color = isPlayerColor(raw.color) ? raw.color : null;
+      return { ok: true, message: createIdentityEnvelope({ seq: raw.seq, code, color, look: parseLook(raw.look) }) };
+    }
+
+    case 'identity-reply': {
+      const code = parsePlayerCode(raw.code);
+      const isCounted = [raw.seq, raw.revision].every((number) => Number.isSafeInteger(number) && number >= 0);
+      if (!isCounted || code === null || !IDENTITY_RESULTS.includes(raw.result)) {
+        return { ok: false, error: 'Identity reply requires a seq, a revision, a result and a player code.' };
+      }
+      return {
+        ok: true,
+        message: {
+          v: ROOM_PROTOCOL_VERSION,
+          t: 'identity-reply',
+          seq: raw.seq,
+          revision: raw.revision,
+          result: raw.result,
+          code,
+          color: isPlayerColor(raw.color) ? raw.color : null,
+        },
+      };
+    }
+
     case 'heartbeat': {
       const timestamp = typeof raw.timestamp === 'number' && Number.isFinite(raw.timestamp) && raw.timestamp >= 0
         ? Math.floor(raw.timestamp)
@@ -609,10 +651,10 @@ export function validateEnvelopeObject(raw) {
         if (!isValidSeat(raw.seat)) {
           return { ok: false, error: 'Kick requires a valid integer seat.' };
         }
-        return {
-          ok: true,
-          message: { v: ROOM_PROTOCOL_VERSION, t: 'host-control', action: 'kick', seat: raw.seat },
-        };
+        if (raw.peerId !== undefined && !(typeof raw.peerId === 'string' && PEER_ID_PATTERN.test(raw.peerId))) {
+          return { ok: false, error: 'Kick peerId is invalid.' };
+        }
+        return { ok: true, message: createHostControlEnvelope('kick', raw.seat, raw.peerId) };
       }
       return {
         ok: true,

@@ -185,7 +185,7 @@ export async function maybePromptForProfile(options = {}) {
       name: unusedProfileName(takenIds),
       takenIds,
       takenCodes: takenPlayerCodes(current),
-      confirmLabel: "Use site name",
+      confirmLabel: "Create profile",
       canCancel: true,
       commit(typedName, code) {
         const settings = loadSettingsToChange(); // re-read here: the dialog may have been open a while

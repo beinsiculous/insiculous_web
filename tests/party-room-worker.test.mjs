@@ -438,6 +438,12 @@ test('lingering CLOSING guest sockets do not block immediate seat reuse or conne
   const replacement = await harness.connect('guest', 'REUSE');
   assert.equal(replacement.response.status, 101);
   assert.equal(replacement.socket.sent.at(-1).seat, 1);
+
+  // A kick meant for whoever left does not reach whoever has the seat now.
+  harness.sendAs(hostSocket, createHostControlEnvelope('kick', 1, 'gone'));
+  assert.equal(replacement.socket.closed, false);
+  harness.sendAs(hostSocket, createHostControlEnvelope('kick', 1, replacement.socket.sent.at(-1).peerId));
+  assert.equal(replacement.socket.closed, true);
 });
 
 test('malformed percent-encoding in the room-code path returns 400 instead of throwing URIError', async () => {
