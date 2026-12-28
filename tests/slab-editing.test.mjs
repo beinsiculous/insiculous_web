@@ -21,7 +21,7 @@ import { createProfile, loadSettings, newProfileId, saveSettings, switchProfile,
 import { SLAB_TABS } from '../src/lib/slab/contract.js';
 import { patchSlab } from '../src/lib/slab/patch-slab.js';
 import { readSlab } from '../src/lib/slab/read-slab.js';
-import { buildSlabFile, inventedTabs, inventedTabsWithStars, rowsOf } from './slab_fixture.mjs';
+import { buildSlabFile, inventedTabs, inventedTabsAllMoved, inventedTabsMoved, inventedTabsWithStars, inventedTabsWithoutBlocksOrRooms, rowsOf } from './slab_fixture.mjs';
 
 const SLAB_NAME = 'FortKnight.xlsx';
 const PROFILE = 'vale-fort';
@@ -477,7 +477,6 @@ test('a tab with headers and no rows has Add, and one with no headers is set up 
   const tabs = inventedTabs();
   rowsOf(tabs, 'Shopping').length = 1;
   rowsOf(tabs, 'Health').length = 0;
-  rowsOf(tabs, 'Operations').length = 1;
   const slab = await slabOf(tabs);
   const shopping = editableTab(slab, 'Shopping');
   assert.deepEqual([shopping.rows.length, shopping.canBeAdded], [0, true]);
@@ -485,8 +484,8 @@ test('a tab with headers and no rows has Add, and one with no headers is set up 
   assert.equal(health.canBeAdded, false);
   assert.match(health.note, /no headers in the slab yet. Set the tab up in the spreadsheet first/);
   const operations = editableTab(slab, 'Operations');
-  assert.equal(operations.canBeAdded, false);
-  assert.match(operations.note, /fourteen default ones. Lay the fourteen days out in the spreadsheet first/);
+  assert.deepEqual([operations.canBeAdded, operations.canBeRemoved], [false, false]);
+  assert.match(operations.note, /Operations is always its fourteen days/);
 });
 
 test('a formula’s cell is named, so it is not an input, and its row cannot be removed', async () => {
@@ -782,4 +781,72 @@ test('a Champion who changed their own code has their fort made again when the s
   await saved([{ kind: 'set', tab: 'Friends&Family', rowNumber: row.rowNumber, header: 'Code', value: 'ROV' }, ...naming]);
   assert.deepEqual(await makeSavedSlabTheProfiles(PROFILE), { ok: true, stored: 'remade' });
   assert.equal(JSON.parse(localStorage.getItem(keepKey(PROFILE))).meta.person, 'ROV');
+});
+
+// ----- a fort that lays its slab out its own way -----
+
+test('the editor goes by what a tab holds: the days take no rows wherever they are, and the people give the choices', async () => {
+  const slab = await readSlab(buildSlabFile(inventedTabsMoved()), 'FortKnight');
+  const days = editableTab(slab, 'Health', 'FortKnight');
+  assert.deepEqual([days.canBeAdded, days.canBeRemoved, days.needed], [false, false, ['Day Key', 'Weekday']]);
+  assert.equal(days.note, 'Health is always its fourteen days, so rows are not added or removed here.');
+  assert.ok(days.choices['7:30 AM Inspection'].includes('Kitchen'));
+  assert.equal(days.choices.Weekday.length, 7);
+  const people = editableTab(slab, 'Operations', 'FortKnight');
+  assert.deepEqual([people.canBeAdded, people.canBeRemoved, people.needed, people.note], [true, true, ['Code'], null]);
+  assert.deepEqual(people.choices.Keep, ['Champion', 'Knight', 'Royal', 'Guest']);
+  const reminders = editableTab(slab, 'Friends&Family', 'FortKnight');
+  assert.deepEqual([reminders.canBeAdded, reminders.needed, reminders.choices], [true, [], {}]);
+  assert.ok(editableTab(slab, 'Tasks', 'FortKnight').choices.Category.includes('JV'));
+  // A dropdown waits on the tab its choices come from, which here is Operations.
+  const cells = Object.fromEntries(Object.entries(slab.tabs.Operations[0]));
+  const codeChanged = [{ kind: 'changed', tab: 'Operations', rowNumber: 2, before: cells, after: { ...cells, Code: 'Rowan V' } }];
+  assert.match(editableTab(slab, 'Tasks', 'FortKnight', codeChanged).waiting.Category, /saved changes to Code on the Operations tab/);
+  const unrelated = [{ kind: 'changed', tab: 'Friends&Family', rowNumber: 2, before: { Conditions: 'Heat above 30 degrees' }, after: { Conditions: 'Heat' } }];
+  assert.deepEqual(editableTab(slab, 'Tasks', 'FortKnight', unrelated).waiting, {});
+});
+
+test('a day inspects a room of the rooms tab wherever the fort keeps its rooms', async () => {
+  const slab = await readSlab(buildSlabFile(inventedTabsAllMoved()), 'FortKnight');
+  assert.ok(editableTab(slab, 'Health', 'FortKnight').choices['7:30 AM Inspection'].includes('Kitchen'));
+  const roomRemoved = [{ kind: 'removed', tab: 'Work', rowNumber: 2, before: { Area: 'Entry', Room: 'Hall' } }];
+  assert.match(editableTab(slab, 'Health', 'FortKnight', roomRemoved).waiting['7:30 AM Inspection'], /saved changes to Room on the Work tab/);
+  const onCleaning = [{ kind: 'removed', tab: 'Cleaning', rowNumber: 2, before: { Block: 'Early' } }];
+  assert.deepEqual(editableTab(slab, 'Health', 'FortKnight', onCleaning).waiting, {});
+});
+
+test('a fort with no rooms tab inspects any room, and nothing waits on rooms it does not list', async () => {
+  const slab = await readSlab(buildSlabFile(inventedTabsWithoutBlocksOrRooms()), 'FortKnight');
+  const cleaningChanged = [{ kind: 'removed', tab: 'Cleaning', rowNumber: 2, before: { Area: 'Entry', Place: 'Hall' } }];
+  const days = editableTab(slab, 'Operations', 'FortKnight', cleaningChanged);
+  assert.equal(Object.hasOwn(days.choices, '7:30 AM Inspection'), false);
+  assert.deepEqual(days.waiting, {});
+});
+
+test('a saved change to a tab that is another type in the newer slab is rejected for that, and the rest go in', async () => {
+  await profileWithSlab();
+  await saved([
+    setTask(2, 'Beat the mats'),
+    { kind: 'set', tab: 'Friends&Family', rowNumber: 3, header: 'Shirt', value: 'M' },
+    { kind: 'set', tab: 'Health', rowNumber: 2, header: 'Reminder', value: 'Hats on' },
+    { kind: 'append', tab: 'Health', cells: { Conditions: 'Frost', Reminder: 'Grit the path' } },
+  ]);
+  let offered;
+  const offer = await offerSavedChangesTo({ profileId: PROFILE, name: SLAB_NAME, bytes: buildSlabFile(inventedTabsMoved()) }, {
+    confirmOtherFort: () => assert.fail('the fort has the same name'),
+    askAboutChanges: async (sorted) => {
+      offered = sorted;
+      return sorted.filter((entry) => entry.status === 'ready').map((entry) => entry.change);
+    },
+  });
+  const byTab = (tab) => offered.filter((entry) => entry.change.tab === tab).map((entry) => [entry.status, entry.reason]);
+  assert.deepEqual(byTab('Friends&Family'), [['rejected', 'The slab’s Friends&Family tab was the people tab when this change was made and is a plain tab now.']]);
+  assert.deepEqual(byTab('Health'), Array.from({ length: 2 }, () => ['rejected', 'The slab’s Health tab was a plain tab when this change was made and is the days tab now.']));
+  assert.deepEqual(byTab('Tasks'), [['ready', undefined]]);
+  assert.equal(offer.status, 'taken');
+  assert.deepEqual(offer.taken.map((change) => describeChange(change)), ['Tasks, row 2: Task changed from “Shake out the mats” to “Beat the mats”.']);
+  assert.equal(offer.notTaken.length, 3);
+  const taken = await readSlab(offer.bytes, 'FortKnight');
+  assert.equal(taken.ok, true, taken.reason);
+  assert.equal(taken.tabs.Health.length, 14);
 });

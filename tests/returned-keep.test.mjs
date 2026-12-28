@@ -13,7 +13,7 @@ import { slabKey, slabOfText, slabText, storedSavedSlabText, storedSlabText } fr
 import { takeChanges } from '../src/lib/keeps/take-changes.js';
 import { createProfile, loadSettings, saveSettings } from '../src/lib/shared/user-settings.js';
 import { readSlab } from '../src/lib/slab/read-slab.js';
-import { buildSlabFile, inventedTabs, inventedTabsWithStars, rowsOf } from './slab_fixture.mjs';
+import { buildSlabFile, inventedTabs, inventedTabsMoved, inventedTabsWithStars, rowsOf } from './slab_fixture.mjs';
 
 const PROFILE = 'vale-fort';
 const JUNIPER = Object.freeze({ type: 'Knight', person: 'JV' });
@@ -545,4 +545,54 @@ test('another tab changing the slab while the Champion is asked stops the write'
   assert.equal(outcome.status, 'refused');
   assert.match(outcome.reason, /Another tab changed/);
   assert.equal((await tasksOfSlab()).includes('Pack the swimming bag'), false);
+});
+
+// ----- a fort that keeps its people and its days on other tabs -----
+
+test('on a fort that keeps its people on Operations, a keep comes back and its changes go into the slab', async () => {
+  const keeps = await championsProfile(inventedTabsMoved());
+  const returned = edited(withThreeChanges(keeps.JV), [
+    { kind: 'set', tab: 'Operations', rowIndex: placeOf(keeps.JV, 'Operations', 3), rowNumber: 3, header: 'Shirt', value: 'M' },
+  ]);
+  const questions = answering();
+  const outcome = await take(returned, questions);
+  assert.equal(outcome.status, 'taken');
+  assert.deepEqual(questions.asked.sorted.map((entry) => [entry.change.tab, entry.status]), [['Operations', 'ready'], ['Tasks', 'ready'], ['Tasks', 'ready'], ['Tasks', 'ready']]);
+  assert.deepEqual([outcome.taken.length, outcome.stored, outcome.notTaken], [4, 'remade', []]);
+  const slab = await profilesSlab();
+  assert.equal(slab.tabs.Operations.find((row) => row.Code === 'JV').Shirt, 'M');
+  const tasks = slab.tabs.Tasks.map((row) => row.Task);
+  assert.equal(tasks.includes('Pack the swimming bag') && tasks.includes('Return the library books') && !tasks.includes('Brush Biscuit'), true);
+  assert.equal(slab.tabs.Health.length, 14);
+});
+
+test('on a fort that keeps its people on Operations, Code, Keep and Responsibility are still the Champion’s, and so are the days', async () => {
+  const keeps = await championsProfile(inventedTabsMoved());
+  const slab = await profilesSlab();
+  const only = (change) => {
+    const keep = inItsFile(keeps.JV);
+    change(keep);
+    const sorted = sortKnightsChanges(slab, keep, 'JV', 'FortKnight');
+    assert.equal(sorted.length, 1, JSON.stringify(sorted));
+    return [sorted[0].status, sorted[0].reason];
+  };
+  for (const header of ['Code', 'Keep', 'Responsibility']) {
+    assert.deepEqual(only((keep) => { rowOf(keep, 'Operations', 3)[header] = header === 'Keep' ? 'Champion' : 'RV'; }), ['rejected', `${header} is changed by the fort’s Champion only.`]);
+  }
+  assert.deepEqual(only((keep) => removeInItsFile(keep, 'Operations', 3)), ['rejected', 'A row is removed on the Operations tab by the fort’s Champion only.']);
+  assert.deepEqual(only((keep) => addInItsFile(keep, 'Health', { 'Day Key': 15, Weekday: 'Sunday' })), ['rejected', 'The Health tab is the fort’s, and only its Champion changes it.']);
+});
+
+test('a keep handed out before the fort moved its tabs has each change to a moved tab rejected for that, and its tasks still sorted', async () => {
+  const keeps = await championsProfile();
+  const returned = edited(keeps.JV, [
+    { kind: 'set', tab: 'Friends&Family', rowIndex: placeOf(keeps.JV, 'Friends&Family', 3), rowNumber: 3, header: 'Shirt', value: 'M' },
+    { kind: 'set', tab: 'Tasks', rowIndex: placeOf(keeps.JV, 'Tasks', 4), header: 'Task', value: 'Pack the swimming bag' },
+  ]);
+  localStorage.setItem(slabKey(PROFILE), slabText('FortKnight.xlsx', buildSlabFile(inventedTabsMoved())));
+  const sorted = sortKnightsChanges(await profilesSlab(), returned, 'JV', 'FortKnight');
+  assert.deepEqual(sorted.map((entry) => [entry.change.tab, entry.status, entry.reason]), [
+    ['Friends&Family', 'rejected', 'The slab’s Friends&Family tab was the people tab when this change was made and is a plain tab now.'],
+    ['Tasks', 'ready', undefined],
+  ]);
 });

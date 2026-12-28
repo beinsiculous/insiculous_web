@@ -16,9 +16,9 @@ import { changedHeaders, changesBetween, sameValue } from "./changes.js";
 import { wordForKeep } from "./keep-words.js";
 import { HEADERS_ONLY_A_CHAMPION_CHANGES, TABS_A_KNIGHT_ADDS_TO } from "./knights-keep.js";
 import { codesOf, headerThatSaysWhose, isOneOfTheirRows, knightsPeople } from "./knights-rows.js";
-import { readKeepText } from "./read-keep.js";
+import { readKeepText, typesOfKeep } from "./read-keep.js";
 import { deleteSavedChanges, lineOfRejected, makeSavedSlabTheProfiles, readSlabsOf, slabTextsOf, storeSlabWithItsFile } from "./saved-slab.js";
-import { sortChanges, takeChanges } from "./take-changes.js";
+import { sortChanges, takeChanges, whyTabIsAnotherType } from "./take-changes.js";
 
 const cellsOf = (row) => Object.fromEntries(Object.entries(row));
 const rowsOfTab = (slab, tab) => (Object.hasOwn(slab.tabs, tab) ? slab.tabs[tab] : []);
@@ -136,9 +136,12 @@ export function sortKnightsChanges(slab, keep, person, fortName) {
   const peopleRows = peopleRowsOf(slab).map(cellsOf);
   const people = knightsPeople(peopleRows, person, fortName);
   const everyCode = codesOf(peopleRows);
+  const typesWhenMade = typesOfKeep(keep);
   return requestsOf(keep).map((change) => {
     try {
-      const reason = whyNotTheirs(slab, change, person, people, everyCode);
+      // First, so that its reason is the one shown: whose a row is means nothing on a tab that is
+      // no longer what the knight was handed.
+      const reason = whyTabIsAnotherType(slab, change.tab, typesWhenMade) ?? whyNotTheirs(slab, change, person, people, everyCode);
       if (reason !== null) return { change, status: "rejected", reason };
       if (isAlreadySo(slab, change)) return { change, status: "rejected", reason: "The slab already says this." };
       const [entry] = sortChanges(slab, [change]);

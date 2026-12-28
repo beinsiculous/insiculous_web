@@ -1,4 +1,4 @@
-// The people of a fort, as its `Friends&Family` tab lists them: which row is the keep's own person,
+// The people of a fort, as its people tab lists them: which row is the keep's own person,
 // and every row sorted by the keep it receives.
 import { normalizeName } from "../slab/normalize.js";
 

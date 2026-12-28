@@ -12,7 +12,7 @@ import { shownValue } from '../src/lib/keeps/shown-value.js';
 import { createProfile, loadSettings, saveSettings } from '../src/lib/shared/user-settings.js';
 import { chisel } from '../src/lib/slab/chisel.js';
 import { readSlab } from '../src/lib/slab/read-slab.js';
-import { INVENTED_STARRED_HEADERS, buildSlabFile, inventedTabs, inventedTabsWithStars, rowsOf } from './slab_fixture.mjs';
+import { INVENTED_STARRED_HEADERS, buildSlabFile, inventedTabs, inventedTabsMoved, inventedTabsWithStars, rowsOf } from './slab_fixture.mjs';
 
 const PROFILE = 'juniper';
 
@@ -326,4 +326,36 @@ test('a column the fort keeps off the screen is changed in the menu, and the pag
   const changed = edited(keep, [{ kind: 'set', tab: 'Friends&Family', rowIndex: 0, rowNumber: 3, header: 'Shirt', value: 'L' }]);
   assert.deepEqual(starredOfKeep(changed)['Friends&Family'], INVENTED_STARRED_HEADERS, 'the marks travel through a save');
   assert.equal(shownValue('L', true), null, 'a changed cell under a starred header is still off the pages');
+});
+
+// ----- a fort that keeps its people and its days on other tabs -----
+
+test('on a fort that keeps its people on Operations, a knight changes their own row there and their tasks, and Code stays locked', async () => {
+  const keep = await keepFor('JV', inventedTabsMoved());
+  assert.deepEqual(['fort-knight', 'fix-knit', 'folk-knowledge', 'fun-knee'].map((stone) => hasRowsToChange(keep, stone)), [true, true, false, false]);
+  const people = knightsTab(keep, 'Operations');
+  assert.deepEqual(Object.keys(people.locked), ['Code', 'Keep', 'Responsibility']);
+  assert.deepEqual([people.canBeAdded, people.canBeRemoved], [false, false]);
+  assert.deepEqual(people.rows.map((row) => row.cells.Code), ['JV']);
+  const refused = (edit) => {
+    const result = withKnightsEdits(keep, [edit]);
+    assert.equal(result.ok, false);
+    return result.reason;
+  };
+  for (const header of ['Code', 'Keep', 'Responsibility']) {
+    assert.match(refused({ kind: 'set', tab: 'Operations', rowIndex: 0, rowNumber: 3, header, value: 'RV' }), /changed by your fort’s Champion/);
+  }
+  assert.match(refused({ kind: 'append', tab: 'Operations', cells: { Code: 'ZZ' } }), /Rows are added to Operations by your fort’s Champion/);
+  // The days are the fort's wherever they are kept.
+  assert.match(refused({ kind: 'set', tab: 'Health', rowIndex: 0, rowNumber: 2, header: 'Weekday', value: 'Monday' }), /The Health tab is the fort’s/);
+  const changed = edited(keep, [
+    { kind: 'set', tab: 'Operations', rowIndex: 0, rowNumber: 3, header: 'Shirt', value: 'M' },
+    { kind: 'set', tab: 'Tasks', rowIndex: placeOfTask(keep, 'Pack the library bag'), header: 'Task', value: 'Pack the swimming bag' },
+    { kind: 'append', tab: 'Tasks', cells: { 'Day Key': '11', Category: 'JV', Subject: 'School', Task: 'Return the library books' } },
+  ]);
+  assert.deepEqual(lines(throughText(changed)), [
+    'Operations, row 3: Shirt changed from “S” to “M”.',
+    'Tasks, row 4: Task changed from “Pack the library bag” to “Pack the swimming bag”.',
+    'Tasks: a row added, with Day Key 11, Category “JV”, Subject “School”, Task “Return the library books”.',
+  ]);
 });

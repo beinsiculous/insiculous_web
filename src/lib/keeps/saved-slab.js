@@ -245,7 +245,7 @@ export async function offerSavedChangesTo({ profileId, name, bytes }, { confirmO
   if (normalizeName(fortName) !== normalizeName(slabs.fortName) && !(await confirmOtherFort(slabs.fortName, fortName))) return { status: "cancelled" };
   const newSlab = await readSlab(bytes, fortName);
   if (!newSlab.ok) return { status: "refused", reason: newSlab.reason };
-  const sorted = sortChanges(newSlab, slabs.changes);
+  const sorted = sortChanges(newSlab, slabs.changes, slabs.working.slab.types);
   const approved = await askAboutChanges(sorted);
   if (approved === null) return { status: "cancelled" };
   const result = await takeChanges(bytes, fortName, approved);

@@ -105,11 +105,16 @@ const optionsPage = facePath("fortknight", stoneOptionsPath(OVERVIEW_STONE));
     if (cut === undefined) {
       const missing = element("section", "panel");
       missing.appendChild(element("p", "stone-note", `This is ${describeKeep(keep)}, which does not carry the ${stone.name} stone.`));
-      return { idOfTab, sections: [missing] };
+      return { idOfTab, tabs: [], sections: [missing] };
     }
     const tabs = [...TABS_LISTED_BY_DAY, ...stone.tabs.filter((tab) => !TABS_LISTED_BY_DAY.includes(tab))];
     // The fortnight says why the days have no dates, above the tiles.
-    return { idOfTab, sections: drawStoneSections(keep, plan, cut, tabs, { level, idOfTab, undatedIsSaid: true }) };
+    // The wheel of the year is under the agenda, so a tab of it that is kept by season draws none.
+    return {
+      idOfTab,
+      tabs: tabs.filter((tab) => cut.tabs[tab] !== undefined),
+      sections: drawStoneSections(keep, plan, cut, tabs, { level, idOfTab, undatedIsSaid: true, yearIsDrawnBelow: true }),
+    };
   }
 
   /** Draw what is stored. `settled` is what was just done with the saved changes, in a sentence,

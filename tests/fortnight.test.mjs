@@ -2,7 +2,7 @@
 // transition week, the block of the day, and what a keep's pages are given to draw.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { blockIndexAt, blocksMakeOneDay, dayKeyOn, fortnightAround, seasonSpans, seasonStartRule, seasonsOfTabs, spanOn, timeframeMinutes, yearOfSpans } from "../src/lib/keeps/fortnight-calendar.js";
+import { blockIndexAt, blocksMakeOneDay, dayKeyOn, fortnightAround, seasonSpans, seasonStartRule, seasonsOfTab, spanOn, timeframeMinutes, yearOfSpans } from "../src/lib/keeps/fortnight-calendar.js";
 import { FORT_KNIGHT_GROUP_TYPES, fortKnightGroups, ownFortKnightRow } from "../src/lib/keeps/fort-knights.js";
 import { planFortnight } from "../src/lib/keeps/fortnight-plan.js";
 import { keepHolders, makeKeep } from "../src/lib/keeps/make-keep.js";
@@ -11,12 +11,14 @@ import { readKeep } from "../src/lib/keeps/read-keep.js";
 import { chisel } from "../src/lib/slab/chisel.js";
 import { KEEP_TYPES } from "../src/lib/slab/contract.js";
 import { readSlab } from "../src/lib/slab/read-slab.js";
-import { inventedTabsWithEmojis, buildSlabFile, inventedTabs, rowsOf } from "./slab_fixture.mjs";
+import { inventedTabsWithEmojis, buildSlabFile, inventedTabs, inventedTabsAllMoved, inventedTabsMoved, inventedTabsWithoutBlocksOrRooms, rowsOf } from "./slab_fixture.mjs";
 
 const SEASONS_TAB = "Spirituality&Development";
 const utc = (isoDate) => new Date(`${isoDate}T00:00:00Z`);
 const iso = (date) => date.toISOString().slice(0, 10);
 const startIn = (phrase, year, startWeekday = "Sunday") => iso(startDateForRule(seasonStartRule(phrase, startWeekday), year));
+/** The seasons of rows headed as the invented household heads them, for a fort that starts on a Sunday. */
+const seasonsOf = (rows, starredHeaders = []) => seasonsOfTab(rows, { season: "Season", seasonStart: "Season Start On The Sunday..." }, "Sunday", starredHeaders);
 const seasonRows = (rows) => rows.map(([name, start]) => ({ Season: name, "Season Start On The Sunday...": start }));
 
 /** Five seasons whose starts are written the ways a fort writes them. */
@@ -52,7 +54,7 @@ test("a fort that starts on another weekday has its seasons start on that weekda
 test("words that are not understood are never guessed at", () => {
   assert.equal(seasonStartRule("when the geese leave", "Sunday"), null);
   assert.equal(seasonStartRule("December 40ish", "Sunday"), null);
-  const seasons = seasonsOfTabs({ [SEASONS_TAB]: seasonRows([["Thaw", "when the geese leave"]]) }, "Sunday");
+  const seasons = seasonsOf(seasonRows([["Thaw", "when the geese leave"]]));
   assert.equal(seasons.dated, false);
   assert.match(seasons.reason, /Thaw.*when the geese leave/);
 });
@@ -73,33 +75,39 @@ test("a day its month does not have every year starts no season", () => {
 
 test("a starred season column is still read, and its words stay out of the page's sentence", () => {
   const rows = seasonRows([["Thaw!", "On or after March 1!"], ["Hearth", "On or after November 1"]]);
-  const read = seasonsOfTabs({ [SEASONS_TAB]: rows }, "Sunday", ["Season", "Season Start On The Sunday..."]);
+  const read = seasonsOf(rows, ["Season", "Season Start On The Sunday..."]);
   assert.deepEqual(read.seasons.map((season) => season.name), ["Thaw", "Hearth"]);
-  const unread = seasonsOfTabs({ [SEASONS_TAB]: seasonRows([["Thaw", "when the geese leave"]]) }, "Sunday", ["Season", "Season Start On The Sunday..."]);
+  const unread = seasonsOf(seasonRows([["Thaw", "when the geese leave"]]), ["Season", "Season Start On The Sunday..."]);
   assert.equal(unread.dated, false);
   assert.doesNotMatch(unread.reason, /Thaw|geese/);
 });
 
 test("a turn of the year ends before any season comes round twice", () => {
   // In 2027 the first two start on the same Sunday, so the first has no days that year.
-  const squeezed = seasonsOfTabs({ [SEASONS_TAB]: seasonRows([["Spring", "On or after March 22"], ["Long Light", "Easter"], ["Summer", "On or after June 1"], ["Winter", "On or after December 1"]]) }, "Sunday").seasons;
+  const squeezed = seasonsOf(seasonRows([["Spring", "On or after March 22"], ["Long Light", "Easter"], ["Summer", "On or after June 1"], ["Winter", "On or after December 1"]])).seasons;
   const inSpring = utc("2026-03-25");
   assert.deepEqual(yearOfSpans(seasonSpans(squeezed, inSpring), inSpring).map((span) => span.name), ["Spring", "Long Light", "Summer", "Winter"]);
-  const twiceNamed = seasonsOfTabs({ [SEASONS_TAB]: seasonRows([["Ordinary", "On or after January 1"], ["Feast", "On or after April 1"], ["Ordinary", "On or after July 1"], ["Fast", "On or after October 1"]]) }, "Sunday").seasons;
+  const twiceNamed = seasonsOf(seasonRows([["Ordinary", "On or after January 1"], ["Feast", "On or after April 1"], ["Ordinary", "On or after July 1"], ["Fast", "On or after October 1"]])).seasons;
   const inWinter = utc("2026-02-10");
   assert.deepEqual(yearOfSpans(seasonSpans(twiceNamed, inWinter), inWinter).map((span) => span.name), ["Ordinary", "Feast", "Ordinary", "Fast"]);
 });
 
-test("a keep without the seasons tab is undated, and an empty tab gets the twelve months", () => {
-  assert.equal(seasonsOfTabs({}, "Sunday").dated, false);
-  const months = seasonsOfTabs({ [SEASONS_TAB]: [] }, "Sunday");
-  assert.equal(months.seasons.length, 12);
-  const span = spanOn(seasonSpans(months.seasons, utc("2026-12-24")), utc("2026-12-24"));
-  assert.deepEqual([span.name, iso(span.startDate), iso(span.endDate)], ["December", "2026-12-06", "2027-01-03"]);
+test("a keep without the season-start tab is undated, and so is one whose tab names no season: no months stand in", () => {
+  assert.match(seasonsOf(undefined).reason, /does not carry the fort’s seasons/);
+  assert.match(seasonsOfTab(FIVE_SEASONS, undefined, "Sunday").reason, /does not carry the fort’s seasons/);
+  assert.deepEqual(seasonsOf([]), { dated: false, reason: "This keep names no season, so its days have no dates." });
+});
+
+test("the season-start column is read under whatever its fort headed it", () => {
+  const rows = [{ Season: "Thaw", "Season Start": "Easter" }];
+  const read = seasonsOfTab(rows, { season: "Season", seasonStart: "Season Start" }, "Sunday");
+  assert.deepEqual(read.seasons.map((season) => season.name), ["Thaw"]);
+  const span = spanOn(seasonSpans(read.seasons, utc("2027-04-01")), utc("2027-04-01"));
+  assert.equal(iso(span.startDate), "2027-03-28");
 });
 
 test("a date's day is counted from the start of its season", () => {
-  const { seasons } = seasonsOfTabs({ [SEASONS_TAB]: FIVE_SEASONS }, "Sunday");
+  const { seasons } = seasonsOf(FIVE_SEASONS);
   const today = utc("2026-12-24");
   const fortnight = fortnightAround(seasonSpans(seasons, today), today);
   assert.equal(fortnight.season.name, "Hearth");
@@ -110,13 +118,13 @@ test("a date's day is counted from the start of its season", () => {
 });
 
 test("a season restarts the fortnight on day 1", () => {
-  const { seasons } = seasonsOfTabs({ [SEASONS_TAB]: FIVE_SEASONS }, "Sunday");
+  const { seasons } = seasonsOf(FIVE_SEASONS);
   const firstDay = utc("2026-12-27");
   assert.equal(fortnightAround(seasonSpans(seasons, firstDay), firstDay).todayKey, 1);
 });
 
 test("a season with an odd number of weeks ends in a transition week that belongs to no fortnight", () => {
-  const { seasons } = seasonsOfTabs({ [SEASONS_TAB]: FIVE_SEASONS }, "Sunday");
+  const { seasons } = seasonsOf(FIVE_SEASONS);
   // Deep Winter runs eleven weeks, 2026-12-27 to 2027-03-14.
   const spans = seasonSpans(seasons, utc("2027-03-10"));
   const deepWinter = spanOn(spans, utc("2027-03-10"));
@@ -130,7 +138,7 @@ test("a season with an odd number of weeks ends in a transition week that belong
 });
 
 test("one turn of the year starts with the current season and names each once", () => {
-  const { seasons } = seasonsOfTabs({ [SEASONS_TAB]: FIVE_SEASONS }, "Sunday");
+  const { seasons } = seasonsOf(FIVE_SEASONS);
   const today = utc("2026-12-24");
   assert.deepEqual(yearOfSpans(seasonSpans(seasons, today), today).map((span) => span.name), ["Hearth", "Deep Winter", "Thaw", "Long Light", "Harvest"]);
 });
@@ -207,33 +215,16 @@ test("a wheel takes its emojis from the Emoji column, when every slice has one o
   assert.deepEqual(plain.seasonsOfTheYear().map((season) => plain.emojiOf(SEASONS_TAB, season.rows[0])), [null, null]);
 });
 
-test("a slab with no season columns and no day marks still makes a keep, with days that have no dates", async () => {
+test("a slab with no day marks still makes a keep, and its day card does without them", async () => {
   const tabs = inventedTabs();
   for (const row of rowsOf(tabs, "Operations")) row.length = 2;
-  for (const row of rowsOf(tabs, SEASONS_TAB)) row.splice(1, 1);
   const { champion } = await keepsOf(tabs);
   assert.equal(readKeep(JSON.parse(JSON.stringify(champion))).ok, true);
   const plan = planFortnight(champion, new Date(2026, 11, 24, 18, 30));
-  assert.equal(plan.undatedReason, "The slab’s Spirituality&Development tab has no “Season Start On The Sunday...” column, so the days have no dates.");
-  assert.equal(plan.todayKey, null);
+  assert.equal(plan.todayKey, 5);
   assert.equal(plan.days.length, 14);
-  assert.equal(plan.shown("Operations", plan.days[0], "7:30 AM Inspection"), null);
-  assert.equal(plan.shown("Operations", plan.days[0], "Day Type"), null);
-  assert.deepEqual(plan.seasonsOfTheYear(), []);
-  assert.deepEqual(plan.seasonTabs.map((contract) => contract.tab), ["Meals", SEASONS_TAB]);
-
-  // The same holds before the fort has filled a row in: the months stand in only for a tab with no
-  // columns at all.
-  const headersOnly = inventedTabs();
-  rowsOf(headersOnly, SEASONS_TAB).splice(0, Infinity, ["Topic", "Notes"]);
-  const waiting = planFortnight((await keepsOf(headersOnly)).champion, new Date(2026, 11, 24, 18, 30));
-  assert.match(waiting.undatedReason, /has no “Season” or “Season Start On The Sunday...” column/);
-  assert.deepEqual(waiting.seasonTabs.map((contract) => contract.tab), ["Meals"]);
-  const blank = inventedTabs();
-  rowsOf(blank, SEASONS_TAB).length = 0;
-  const months = planFortnight((await keepsOf(blank)).champion, new Date(2026, 11, 24, 18, 30));
-  assert.equal(months.undatedReason, null);
-  assert.equal(months.seasonsOfTheYear().length, 12);
+  assert.equal(plan.shown(plan.daysTab, plan.days[0], "7:30 AM Inspection"), null);
+  assert.equal(plan.shown(plan.daysTab, plan.days[0], "Day Type"), null);
 });
 
 test("a Knight's keep has the Champion's dates, today and seasons", async () => {
@@ -250,22 +241,76 @@ test("a Knight's keep has the Champion's dates, today and seasons", async () => 
   assert.deepEqual(knights.headers[SEASONS_TAB], ["Season", "Season Start On The Sunday...", "Emoji"]);
 });
 
-test("a Knight's keep has no dates where the Champion's has none", async () => {
+test("a fort that keeps its days and its people on other tabs has the same fortnight", async () => {
   const now = new Date(2026, 11, 24, 18, 30);
-  for (const seasonRows of [[["Topic", "Notes"]], [["Topic", "Notes"], ["Rest", "Letters"]], [["Topic", "Emoji"], ["Rest", "❄️"]]]) {
-    const tabs = inventedTabs();
-    rowsOf(tabs, SEASONS_TAB).splice(0, Infinity, ...seasonRows);
-    const { champion, knight } = await keepsOf(tabs);
-    assert.notEqual(planFortnight(champion, now).undatedReason, null);
-    assert.equal(knight.stones.some((stone) => stone.meta.stone === "foe-kiss"), false, "a seasons tab that dates nothing does not travel");
-    assert.match(planFortnight(knight, now).undatedReason, /does not carry the fort’s seasons/);
+  const usual = planFortnight((await keepsOf(inventedTabs())).champion, now);
+  for (const holder of ["champion", "knight"]) {
+    const plan = planFortnight((await keepsOf(inventedTabsMoved()))[holder], now);
+    assert.equal(plan.daysTab, "Health", holder);
+    assert.equal(plan.seasonStartsTab, SEASONS_TAB, holder);
+    assert.equal(plan.blockTab.tab, "Work", holder);
+    assert.deepEqual(plan.days.map((day) => [day["Day Key"], plan.shown(plan.daysTab, day, "Weekday")]), usual.days.map((day) => [day["Day Key"], usual.shown(usual.daysTab, day, "Weekday")]), holder);
+    assert.equal(plan.todayKey, usual.todayKey, holder);
+    assert.deepEqual(plan.days.map((day) => iso(plan.dateOf(day["Day Key"]))), usual.days.map((day) => iso(usual.dateOf(day["Day Key"]))), holder);
+    assert.deepEqual(plan.seasonTabs.map((contract) => contract.tab), ["Meals", SEASONS_TAB], holder);
+    assert.deepEqual(plan.blocksFromNow().blocks.map((block) => block.name), ["Late", "Early", "Midday"], holder);
   }
-  // A fort that names no seasons at all is given the twelve months, and so are its knights.
-  const blank = inventedTabs();
-  rowsOf(blank, SEASONS_TAB).length = 0;
-  const { champion, knight } = await keepsOf(blank);
-  assert.equal(planFortnight(knight, now).todayKey, planFortnight(champion, now).todayKey);
-  assert.equal(planFortnight(knight, now).seasonsOfTheYear().length, 12);
+});
+
+test("the seasons and the blocks are found wherever a fort keeps them", async () => {
+  const now = new Date(2026, 11, 24, 18, 30);
+  const usual = planFortnight((await keepsOf(inventedTabs())).champion, now);
+  for (const holder of ["champion", "knight"]) {
+    const plan = planFortnight((await keepsOf(inventedTabsAllMoved()))[holder], now);
+    assert.deepEqual([plan.daysTab, plan.seasonStartsTab, plan.blockTab.tab], ["Health", "Shopping", "Cleaning"], holder);
+    assert.equal(plan.undatedReason, null, holder);
+    assert.deepEqual(plan.days.map((day) => iso(plan.dateOf(day["Day Key"]))), usual.days.map((day) => iso(usual.dateOf(day["Day Key"]))), holder);
+    assert.deepEqual(plan.seasonTabs.map((contract) => contract.tab).sort(), ["Meals", "Shopping"], holder);
+    assert.deepEqual(plan.seasonsOfTheYear().map((season) => season.name), ["Winter", "Summer"], holder);
+    assert.deepEqual(plan.seasonPeriods("Shopping", plan.today).map((season) => season.rows[0]["Season Start On The Sunday..."]), ["On or after December 1", "On or after June 1"], holder);
+    assert.deepEqual(plan.blocksFromNow().blocks.map((block) => block.name), ["Late", "Early", "Midday"], holder);
+    assert.equal(plan.stoneOfTab(plan.blockTab.tab).key, "fresh-keep", holder);
+    // The tabs that now hold the fort's own notes are kept by nothing.
+    assert.equal(plan.seasonHeaderOf("Spirituality&Development"), null, holder);
+  }
+});
+
+test("a fort with no blocks and no rooms is planned without them", async () => {
+  const now = new Date(2026, 11, 24, 18, 30);
+  for (const holder of ["champion", "knight"]) {
+    const plan = planFortnight((await keepsOf(inventedTabsWithoutBlocksOrRooms()))[holder], now);
+    assert.equal(plan.blockTab, null, holder);
+    assert.deepEqual(plan.blocksFromNow(), { blocks: [], makeOneDay: false }, holder);
+    assert.equal(plan.daysTab, "Operations", holder);
+    assert.equal(plan.todayKey, 5, holder);
+    assert.deepEqual(plan.seasonTabs.map((contract) => contract.tab), ["Meals", SEASONS_TAB], holder);
+  }
+});
+
+test("the weekday a fortnight starts on is read from the days wherever they are kept", async () => {
+  const weekdays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+  for (const [layout, daysTab] of [[inventedTabs, "Operations"], [inventedTabsMoved, "Health"]]) {
+    const tabs = layout();
+    for (const [index, row] of rowsOf(tabs, daysTab).slice(1).entries()) row[1] = weekdays[index % 7];
+    const { champion, knight } = await keepsOf(tabs);
+    for (const keep of [champion, knight]) {
+      const plan = planFortnight(keep, new Date(2026, 11, 24, 18, 30));
+      // Winter starts on the Monday on or after December 1, 2026-12-07, so the fortnight in hand starts on the 21st.
+      assert.equal(iso(plan.dateOf(1)), "2026-12-21", daysTab);
+      assert.equal(plan.todayKey, 4, daysTab);
+    }
+  }
+});
+
+test("a Season column on a tab of another type is the fort’s own, and the tab is not kept by season", async () => {
+  const tabs = inventedTabs();
+  const [headers, ...rows] = rowsOf(tabs, "Events");
+  headers.push("Season");
+  for (const row of rows) row.push("Winter");
+  const plan = planFortnight((await keepsOf(tabs)).champion, new Date(2026, 11, 24, 18, 30));
+  assert.equal(plan.seasonHeaderOf("Events"), null);
+  assert.deepEqual(plan.seasonTabs.map((contract) => contract.tab), ["Meals", SEASONS_TAB]);
+  assert.deepEqual(plan.seasonPeriods("Events", plan.today), []);
 });
 
 test("a keep made before a Knight's keep carried the seasons has no dates and the page is told why", async () => {

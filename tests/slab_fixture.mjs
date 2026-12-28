@@ -377,6 +377,20 @@ export function inventedTabsMoved() {
   return tabs;
 }
 
+/** inventedTabsMoved with the rest moved too, so that nothing a type holds is where its name suggests:
+ *  the blocks on `Cleaning` and the rooms on `Work`, the season starts on `Shopping` and the
+ *  shopping notes, which no type claims, on `Spirituality&Development`. */
+export function inventedTabsAllMoved() {
+  const tabs = inventedTabsMoved();
+  const swap = (first, second) => {
+    const [firstEntry, secondEntry] = [first, second].map((tab) => tabs.find((entry) => entry.tab === tab));
+    [firstEntry.rows, secondEntry.rows] = [secondEntry.rows, firstEntry.rows];
+  };
+  swap("Cleaning", "Work");
+  swap("Shopping", "Spirituality&Development");
+  return tabs;
+}
+
 /** inventedTabs for a fort that names no blocks of the day and no rooms: both are a fort's to leave out. */
 export function inventedTabsWithoutBlocksOrRooms() {
   const tabs = inventedTabs();
