@@ -3,8 +3,9 @@
 // Each row is a disclosure that opens onto one input for each of the tab's headers, the ones the
 // fort keeps off the screen included. A row is one stop for the Tab key until it is opened, so a
 // tab of sixty rows is not five hundred stops. A formula's cell is shown and is not an input, and
-// neither is a dropdown whose choices wait on saved changes, a cell only a Champion changes, or any
-// cell of a row that is not its reader's to change.
+// neither is a dropdown whose choices wait on saved changes, a cell only a Champion changes, any
+// cell of a row that is not its reader's to change, or a cell of the days' rhythm column, whose
+// fourteen change together with one button.
 //
 // Nothing is changed here. The editor says what was typed as edits, and the page saves them or does
 // not: the patcher's for a slab (patch-slab.js), and for a keep the same with a row's place in the
@@ -63,11 +64,50 @@ export function drawTabEditor(model, idPrefix) {
   node.appendChild(list);
   /** What each drawn row gives when asked what was typed in it. Asking changes nothing on the page. */
   const readers = [];
+  /** Everything a refusal may be shown in. */
   const items = [];
   /** What each drawn row gives when asked which of its needed cells are empty. */
   const missers = [];
   let fieldCount = 0;
   let addedCount = 0;
+
+  const swap = model.swap ?? null;
+  /** Whether the rhythm column's two names have been swapped since the editor was drawn. */
+  let isSwapped = false;
+  /** Each drawn cell of the rhythm column: what shows its value, and the row it is in. */
+  const swapCells = [];
+  if (swap !== null) {
+    const [first, second] = swap.names;
+    const swapButton = element("button", null, `Swap ${first} and ${second}`);
+    swapButton.type = "button";
+    swapButton.setAttribute("aria-pressed", "false");
+    const swapStatus = element("p", "row-editor-waiting muted");
+    swapStatus.setAttribute("role", "status");
+    const swapRefusal = element("p", "row-editor-refusal");
+    swapRefusal.hidden = true;
+    swapButton.addEventListener("click", () => {
+      isSwapped = !isSwapped;
+      swapButton.setAttribute("aria-pressed", String(isSwapped));
+      for (const cell of swapCells) cell.value.textContent = shown(isSwapped ? swap.values[cell.row.rowNumber] : cell.row.cells[swap.header]);
+      swapStatus.textContent = isSwapped ? `${first} and ${second} have changed places on all fourteen days. Save keeps it.` : `${first} and ${second} are back as they were.`;
+    });
+    const actions = element("div", "row-editor-swap");
+    const buttons = element("div", "button-row");
+    buttons.appendChild(swapButton);
+    actions.append(buttons, swapStatus, swapRefusal);
+    node.insertBefore(actions, list);
+    const refuse = (reason) => {
+      swapRefusal.textContent = reason;
+      swapRefusal.hidden = false;
+      swapButton.focus();
+    };
+    // One edit for each row and not one for the column: the patcher sets cells, and the changes a
+    // Champion is shown are counted by row.
+    readers.push(() => (isSwapped
+      ? model.rows.map((row) => ({ edit: { kind: "set", tab: model.tab, rowNumber: row.rowNumber, header: swap.header, value: swap.values[row.rowNumber] }, refuse }))
+      : []));
+    items.push(actions);
+  }
 
   /** A dropdown of what a cell may say. The cell's own value is always among them, so a cell nobody
    *  touches stays as it is written, in whatever letter case; and nothing is chosen for a blank one. */
@@ -254,6 +294,8 @@ export function drawTabEditor(model, idPrefix) {
     const { item, details, fields, rowRefusal } = rowShell(summaryOf(model, row), `${name} of ${model.tab}`);
     const cells = model.headers.map((header) => ({ header, ...field(header, row.cells[header], model.kinds[header], row.formulas.includes(header)) }));
     fields.append(...cells.map((cell) => cell.wrapper));
+    const swapCell = swap === null ? undefined : cells.find((cell) => cell.header === swap.header);
+    if (swapCell !== undefined) swapCells.push({ row, value: swapCell.wrapper.querySelector(".row-editor-formula") });
     const putBack = row.canBePutBack ? rowChoice(fields, `Put ${name.toLowerCase()} back as it was handed out when saving`) : null;
     let remove = null;
     if (model.canBeRemoved && row.fixed) {

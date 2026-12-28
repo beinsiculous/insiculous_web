@@ -23,7 +23,7 @@ export const SEASON_HEADER = "Season";
  *  header that starts with SEASON_START_WORDS. */
 export const TAB_TYPES = Object.freeze({
   people: Object.freeze({ words: "the people tab", trigger: "Code", required: ["Code", "Keep", "Responsibility"], readWhenPresent: [], cannotBeMarked: ["Code", "Keep", "Responsibility"], isOnOneTab: true }),
-  days: Object.freeze({ words: "the days tab", trigger: "Weekday", required: ["Weekday", "Day Key"], readWhenPresent: ["MEAL/TASK", "Day Type", "7:30 AM Inspection"], cannotBeMarked: ["Day Key", "Weekday", "7:30 AM Inspection"], isOnOneTab: true }),
+  days: Object.freeze({ words: "the days tab", trigger: "Weekday", required: ["Weekday", "Day Key"], readWhenPresent: ["Day Type", "7:30 AM Inspection"], cannotBeMarked: ["Day Key", "Weekday", "7:30 AM Inspection"], isOnOneTab: true }),
   "season-starts": Object.freeze({ words: "the season-start tab", trigger: null, required: [SEASON_HEADER], readWhenPresent: ["Emoji"], cannotBeMarked: [], isOnOneTab: true }),
   blocks: Object.freeze({ words: "the blocks tab", trigger: "Block", required: ["Block", "Timeframe"], readWhenPresent: ["Emoji"], cannotBeMarked: [], isOnOneTab: true }),
   rooms: Object.freeze({ words: "the rooms tab", trigger: "Room", required: ["Room"], readWhenPresent: [], cannotBeMarked: ["Room"], isOnOneTab: true }),
@@ -79,6 +79,55 @@ export function isSeasonStartHeader(header) {
   return words === start || words.startsWith(`${start} `);
 }
 
+/** What a rhythm column's header starts with, ends with and puts between its two names: `/MEAL/TASK/`. */
+export const RHYTHM_MARK = "/";
+
+/** A rhythm name reduced to what a cell is compared by: trimmed, a run of spaces as one, lower case.
+ *  Not normalizeName, which drops every space and would take `MealPrep` for `Meal Prep`. */
+function rhythmKey(text) {
+  return String(text ?? "").trim().replace(/\s+/g, " ").toLowerCase();
+}
+
+/** The two names a header gives the days, or null when it is not two different names between three
+ *  slashes. */
+function rhythmNames(header) {
+  const parts = String(header).trim().split(RHYTHM_MARK);
+  if (parts.length !== 4 || parts[0] !== "" || parts[3] !== "") return null;
+  const names = [parts[1].trim().replace(/\s+/g, " "), parts[2].trim().replace(/\s+/g, " ")];
+  return names.includes("") || rhythmKey(names[0]) === rhythmKey(names[1]) ? null : names;
+}
+
+const startsARhythm = (header) => String(header).trim().startsWith(RHYTHM_MARK);
+
+/** The rhythm column among a days tab's `headers`, as `{ header, names }`, or null: the one column
+ *  whose header gives the days two names to take turns with. Never throws, for a page drawing a keep,
+ *  which may have been made before a slab was held to this or changed by hand: a header that is not
+ *  two names, or a second such column, is then no rhythm column at all. */
+export function rhythmIn(headers) {
+  const found = headers.filter(startsARhythm);
+  const names = found.length === 1 ? rhythmNames(found[0]) : null;
+  return names === null ? null : { header: found[0], names };
+}
+
+/** Which of a rhythm's two names a cell says, as the header spells it, or null when it says neither. */
+export function rhythmNameOf(rhythm, cell) {
+  return rhythm.names.find((name) => rhythmKey(name) === rhythmKey(cell)) ?? null;
+}
+
+/** rhythmIn for the slab reader, which refuses what a page does without: throws a SlabRefusal, one
+ *  sentence, for a header of the days tab `tab` that starts a rhythm and is not two different names,
+ *  and for two rhythm columns. */
+function rhythmOf(tab, headers, cellOf) {
+  const found = headers.filter(startsARhythm);
+  if (found.length > 1) {
+    throw new SlabRefusal(`The \`${tab}\` tab has two columns whose headers start with \`${RHYTHM_MARK}\`, in cells ${cellOf(found[0])} and ${cellOf(found[1])}; the days take turns one way, so keep one.`);
+  }
+  if (found.length === 1 && rhythmNames(found[0]) === null) {
+    throw new SlabRefusal(`Cell ${cellOf(found[0])} of the \`${tab}\` tab says \`${found[0]}\`; on the days tab a header that starts with \`${RHYTHM_MARK}\` names the two kinds of day between slashes, two different ones, as \`/MEAL/TASK/\` does.`);
+  }
+  return rhythmIn(headers);
+}
+
 /** The columns a tab of `type` needs, as a sentence's object: `columns headed ..., in any order`. */
 export function columnsNeededBy(type) {
   if (type === "season-starts") return `a column headed \`${SEASON_HEADER}\` and one whose header starts with \`${SEASON_START_WORDS}\``;
@@ -113,7 +162,8 @@ export function typeClaimedBy(tab, headers) {
  *  that made the tab its type, or null for a fixed or a plain one. `cellOf(header)` names a header's
  *  cell, for a refusal; without it a refusal names the header.
  *
- *  Throws a SlabRefusal, one sentence, when the columns claim two types, when one the site reads is
+ *  Throws a SlabRefusal, one sentence, when the columns claim two types, when a days tab's rhythm
+ *  column is not two names or is one of two, when one the site reads is
  *  spelled in another letter case or spacing, or when the type's own columns are not all there. Two
  *  claims are said before a spelling is, so a fort is not told to respell a column into a clash. */
 export function typeOfTab(tab, headers, cellOf = (header) => `headed \`${header}\``) {
@@ -155,5 +205,6 @@ export function typeOfTab(tab, headers, cellOf = (header) => `headed \`${header}
     );
   }
   if (required.includes(SEASON_HEADER)) roles.season = SEASON_HEADER;
+  if (type === "days") rhythmOf(tab, headers, cellOf);
   return { type, roles, claim };
 }

@@ -11,7 +11,7 @@
 import { patchSlab } from "../slab/patch-slab.js";
 import { readSlab } from "../slab/read-slab.js";
 import { ROW_FORMULAS, ROW_IS_FIXED, ROW_NUMBER } from "../slab/row-facts.js";
-import { TAB_TYPES } from "../slab/tab-types.js";
+import { TAB_TYPES, rhythmIn, tabOfType } from "../slab/tab-types.js";
 import { changedHeaders, rowsAreEqual } from "./changes.js";
 
 const isBlank = (value) => value === null || value === undefined || value === "";
@@ -75,6 +75,21 @@ function sorted(slab, change, typesWhenMade) {
     return { status: "rejected", reason: `The ${formula} cell of row ${change.rowNumber} of the slab’s ${tab} tab holds a formula, which is changed in the spreadsheet.` };
   }
   return { status: "ready" };
+}
+
+/** `changes`, made on `slab`, without what they say of the days' rhythm column: a swap saved on
+ *  the site is not carried to a newer slab, whose own rhythm stands. The fourteen cells only read
+ *  together, so they could not be approved or left one at a time, and a newer slab may already
+ *  say the days the other way round. A change to a day's row keeps its other cells, and one that
+ *  was the swap alone is no change. */
+export function withoutTheSwap(slab, changes) {
+  const daysTab = tabOfType(slab.types, "days");
+  const rhythm = daysTab === null ? null : rhythmIn(slab.headers[daysTab]);
+  if (rhythm === null) return changes;
+  const without = (cells) => Object.fromEntries(Object.entries(cells).filter(([header]) => header !== rhythm.header));
+  return changes
+    .map((change) => (change.tab === daysTab && change.kind === "changed" ? { ...change, before: without(change.before), after: without(change.after) } : change))
+    .filter((change) => change.kind !== "changed" || changedHeaders(change).length > 0);
 }
 
 /** Sort each of `changes` (changes.js) against `slab`, a slab that read. `typesWhenMade` gives each

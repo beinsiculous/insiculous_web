@@ -239,6 +239,8 @@ const DRAWN_FORTNIGHT = "#fortnight .fortnight-cell";
 const DRAWN_STONE = '#stoneBody [id^="tab-"]';
 // A page reads the slab before it shows the form, after the network has gone quiet.
 const DRAWN_OPTIONS = "#optionsForm:not([hidden])";
+// No sentinel may depend on the clock: the blocks tab draws a button for all its blocks only while
+// the clock is in one of them, and the invented day's blocks end at ten at night.
 /** The routes audited with the moved layout: `waitFor` is the selector that proves the page drew the
  *  keep, and `sentinels` are headings, and texts after `text:`, that only the right drawing has. */
 export const MOVED_TABS_ROUTES = new Map([
@@ -247,7 +249,7 @@ export const MOVED_TABS_ROUTES = new Map([
   ["/fortknight/fixknit/", { waitFor: DRAWN_STONE, sentinels: ["Operations", "text:All fort knights"] }],
   ["/fortknight/funknee/", { waitFor: DRAWN_STONE, sentinels: ["Health", "text:All 14 days"] }],
   ["/fortknight/folkknowledge/", { waitFor: DRAWN_STONE, sentinels: ["Friends&Family", "text:Water bottles before leaving"] }],
-  ["/fortknight/freshkeep/", { waitFor: DRAWN_STONE, sentinels: ["Cleaning", "text:All blocks"] }],
+  ["/fortknight/freshkeep/", { waitFor: DRAWN_STONE, sentinels: ["Cleaning", "text:Timeframe"] }],
   ["/fortknight/fretknot/", { waitFor: DRAWN_STONE, sentinels: ["Work", "text:Kitchen"] }],
   ["/fortknight/foekiss/", { waitFor: DRAWN_STONE, sentinels: ["Spirituality&Development", "text:Replaces something worn out"] }],
   ["/fortknight/forkknife/", { waitFor: DRAWN_STONE, sentinels: ["Meals", "text:All seasons of Meals"] }],
