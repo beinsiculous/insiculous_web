@@ -20,6 +20,7 @@ import { REMOTE_ACTION } from "../src/lib/party-room/protocol.js";
 import { parseLook, PLAYER_COLORS } from "../src/lib/shared/player-code.js";
 import { watchFrames } from "./lib/frame-watch.mjs";
 import { within } from "./lib/within.mjs";
+import { seedProfile } from "./lib/seed-profile.mjs";
 import { launchWebGpuChromium, observeWebGpuSubmissions, waitForWebGpuFrames } from "./lib/webgpu-browser.mjs";
 import { startWranglerDev } from "./lib/wrangler-dev.mjs";
 
@@ -144,10 +145,8 @@ async function openHost(browser, origin, slug, errors) {
     JSON.stringify({ version: 1, bloom_enabled: false, screen_shake: "off" })));
   // The host's profile has all a game asks for, so no creator opens. No picture may show its name:
   // nothing here reads text, so look at the pictures PARTY_MODES_SHOTS keeps.
-  await context.addInitScript(([slugPlayed, { code, color }, look]) => localStorage.setItem("fortknight.user-settings", JSON.stringify({
-    schemaVersion: 3, activeWeightsId: "Bramble",
-    weightsProfiles: { Bramble: { id: "Bramble", questionnaire: { answers: {} }, player: { code, color: color.id, looks: { [slugPlayed]: look } } } },
-  })), [slug, PLAYERS[0], parseLook(MODES[slug].looks[0])]);
+  const [{ code, color }] = PLAYERS;
+  await context.addInitScript(seedProfile, { code, color: color.id, looks: { [slug]: parseLook(MODES[slug].looks[0]) } });
   const page = await context.newPage();
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
@@ -168,15 +167,20 @@ async function openHost(browser, origin, slug, errors) {
 }
 
 /** One guest's phone: what it is told, and a thumb. */
-async function joinGuest(origin, roomCode) {
+async function joinGuest(origin, roomCode, { code, color }, look) {
   const guest = { labels: [], haptics: [] };
+  const answer = Promise.withResolvers();
   const session = createGuestRoomSession({
     origin,
     roomCode,
     PeerConnectionCtor: null,
+    onIdentityReply: answer.resolve,
     onCue: (cue) => (cue.cue === "identity" ? guest.labels.push(cue.label) : guest.haptics.push(cue.pattern)),
   });
   await within(WAIT_MILLISECONDS, "joining the room", session.connect(roomCode));
+  session.identify({ code, color: color.id, look: parseLook(look) });
+  const { result, color: given } = await within(WAIT_MILLISECONDS, `${code} being let in`, answer.promise);
+  assert.deepEqual([result, given], ["accepted", color.id], `${code} plays as they asked`);
   guest.steer = (direction, actionMask = 0) => session.setInputState({
     actionMask: actionMask | (direction ? DIRECTION_BITS.get(direction) : 0), moveX: 0, moveY: 0,
   });
@@ -185,16 +189,6 @@ async function joinGuest(origin, roomCode) {
 }
 
 const playerColors = PLAYERS.map(({ color }) => [1, 3, 5].map((start) => parseInt(color.hex.slice(start, start + 2), 16)));
-
-/** Tell the game who its guests are, through the module its page has already started. */
-async function introduceGuests(page, looks) {
-  const guests = looks.map((look, seat) => ({ seat, code: PLAYERS[seat].code, color: PLAYERS[seat].color.id, look: JSON.stringify(parseLook(look)) })).slice(1);
-  await page.evaluate(async (everyone) => {
-    const source = performance.getEntriesByType("resource").map(({ name }) => name).find((name) => name.endsWith("/game.js"));
-    const game = await import(source);
-    for (const { seat, code, color, look } of everyone) game.set_guest_identity(seat, code, color, look);
-  }, guests);
-}
 
 async function checkMode(browser, origin, slug, formatRow = null) {
   const mode = MODES[slug];
@@ -223,9 +217,8 @@ async function checkMode(browser, origin, slug, formatRow = null) {
       await host.tap("Enter");
     }
     // One by one, so seat and guest go in step.
-    for (let seat = 1; seat < mode.players; seat += 1) guests.push(await joinGuest(origin, host.roomCode));
+    for (let seat = 1; seat < mode.players; seat += 1) guests.push(await joinGuest(origin, host.roomCode, PLAYERS[seat], mode.looks[seat]));
     await host.page.locator("#party-room-seats-heading", { hasText: `(${mode.players} of ${mode.players})` }).waitFor({ timeout: WAIT_MILLISECONDS });
-    await introduceGuests(host.page, mode.looks);
     await delay(500);
     const inLobby = await badges(mode.lobby ?? LOBBY);
     await shoot("lobby");

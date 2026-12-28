@@ -162,6 +162,16 @@
   overflow-wrap: anywhere;
 }
 
+.seat-note {
+  margin: 0.1rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-bright);
+}
+
+.seat-note:empty {
+  display: none;
+}
+
 .seat-transport {
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -590,4 +600,18 @@ body:has(.controller-panel[data-picture='on']) > header {
 
 .controller-panel .controller-pad[data-layout='move-aim-action'] .pad-actions {
   grid-column: 1 / -1;
+}
+
+/* "Who are you?", asked before a seat is taken. The choices borrow their look from player-page.css,
+   so a change there shows here too. */
+#player-panel [hidden] { display: none; }
+.join-page:has(#player-panel:not([hidden])) .join-intro { display: none; }
+.player-problem { color: var(--accent); font-weight: 700; }
+.player-problem:empty { display: none; }
+.player-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.player-buttons .button { flex: 1 1 12rem; min-height: 56px; font-size: 1.1rem; }
+#player-panel .player-swatch { flex: none; }
+@media (max-width: 15rem) {
+  /* A color's name keeps to one line. */
+  #player-panel .player-colors label { flex-direction: column; }
 }

@@ -180,6 +180,9 @@ the host's touch controls and steers by sliding a thumb around the cross. The so
 the video blank, so the gate checks delivery and layout only on the receiving side. Check axe, sideways
 scroll and overlap on the connected `/join/` controller in all six layouts at 390, 320 and 160px and
 with the picture on phones, a tablet and a laptop.
+A Bratdog room checks who joins: a browser that has never been here is asked who it is before it takes a seat,
+letters the host has are changed directly and over the relay, a clashing color becomes a free one, and a seat
+held for a minute is let go. `src/lib/party-room/guest-roster.js` holds those rules.
 `PARTY_ROOM_SHOTS=<dir>` keeps the pictures; `npm run party-room:turn` is separate and runs against a deployed
 site, checking that the picture still arrives over Cloudflare TURN when no direct connection is allowed),
 `scripts/party-modes-check.mjs` (`npm run party-modes [-- tong bratdog chicken-coop]`: each game's party mode with a

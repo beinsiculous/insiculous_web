@@ -11,6 +11,7 @@ import { randomBytes } from "node:crypto";
 import { request as requestHttp } from "node:http";
 import { request as requestHttps } from "node:https";
 import { TURN_OUTCOME_HEADER } from "../worker/party-room-core.js";
+import { seedProfile } from "./lib/seed-profile.mjs";
 import { launchWebGpuChromium } from "./lib/webgpu-browser.mjs";
 
 const WAIT_MILLISECONDS = 30_000;
@@ -49,21 +50,23 @@ function readPassOutcome(origin, roomCode) {
   });
 }
 
-async function openPage(browser, scheme, url) {
+async function openPage(browser, scheme, url, code) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 1000 } });
   await context.addInitScript(allowOnlyRelay, scheme);
+  // Two browsers with letters each, so nobody is asked for any.
+  await context.addInitScript(seedProfile, { code, color: "sky", looks: { tong: { base: "candy", accessory: null } } });
   const page = await context.newPage();
   await page.goto(url);
   return page;
 }
 
 async function checkRoute(browser, origin, name, scheme) {
-  const host = await openPage(browser, scheme, `${origin}/games/tong/`);
+  const host = await openPage(browser, scheme, `${origin}/games/tong/`, "HO");
   await host.click("#party-room-open");
   await host.locator("#party-room-panel").waitFor({ timeout: WAIT_MILLISECONDS });
   const roomCode = (await host.locator("#party-room-code").textContent()).trim();
 
-  const guest = await openPage(browser, scheme, `${origin}/join/?room=${roomCode}`);
+  const guest = await openPage(browser, scheme, `${origin}/join/?room=${roomCode}`, "GG");
   await guest.waitForFunction(() => window.peerConnections.length > 0, null, { timeout: WAIT_MILLISECONDS });
   if (!await guest.evaluate(() => window.peerConnections[0].turnServerCount)) {
     // The guest gives its seat back first: Tong's room has one.
