@@ -361,10 +361,14 @@ async function checkGuestPlays(browser, origin, host, { direct, action }, errors
 async function checkPlay(browser, origin) {
   const errors = [];
   const host = await hostTong(browser, origin, errors);
-  // Down first: the top of the table is behind the score's own tongs, where a tong cannot be read.
-  await checkGuestPlays(browser, origin, host, { direct: true, action: "move-down" }, errors);
-  await checkGuestPlays(browser, origin, host, { direct: false, action: "move-up" }, errors);
-  assert.deepEqual(errors, [], "no page or console errors");
+  try {
+    // Down first: the top of the table is behind the score's own tongs, where a tong cannot be read.
+    await checkGuestPlays(browser, origin, host, { direct: true, action: "move-down" }, errors);
+    await checkGuestPlays(browser, origin, host, { direct: false, action: "move-up" }, errors);
+    assert.deepEqual(errors, [], "no page or console errors");
+  } finally {
+    await host.page.context().close();
+  }
 }
 
 /** A phone's canvas holds its own controls too, which are no use to a guest and take half the picture's room. */
@@ -670,16 +674,27 @@ for (const signal of ["SIGINT", "SIGTERM"]) {
 let browser;
 try {
   browser = await launchWebGpuChromium();
-  const outcomes = await Promise.allSettled([
-    checkApi(origin),
-    checkPlay(browser, origin),
-    checkPhoneHost(browser, origin),
-    checkIdentity(browser, origin),
-    ...CONTROLLERS.map((controller) => checkPad(browser, origin, controller)),
-  ].map((check) => within(CHECK_MILLISECONDS, "a check", check)));
-  const failures = outcomes.filter((outcome) => outcome.status === "rejected");
-  for (const { reason } of failures) console.error(`party-room-check: FAILED ${reason.message}`);
-  if (failures.length > 0) process.exitCode = 1;
+  // Software rendering on CI shares the CPU with the layout audits. Starting all
+  // the rooms together can starve the first two frames and the next pointer move.
+  const checks = [
+    ["identity", () => checkIdentity(browser, origin)],
+    ["play", () => checkPlay(browser, origin)],
+    ["phone host", () => checkPhoneHost(browser, origin)],
+    ["api", () => checkApi(origin)],
+    ...CONTROLLERS.map((controller) => [controller.layout, () => checkPad(browser, origin, controller)]),
+  ];
+  async function runChecks() {
+    while (checks.length) {
+      const [name, check] = checks.shift();
+      try {
+        await within(CHECK_MILLISECONDS, name, check());
+      } catch (error) {
+        console.error(`party-room-check: FAILED ${name}: ${error.stack ?? error}`);
+        process.exitCode = 1;
+      }
+    }
+  }
+  await Promise.all([runChecks(), runChecks()]);
 } finally {
   await browser?.close();
   await stop();
