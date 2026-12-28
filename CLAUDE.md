@@ -254,11 +254,15 @@ that a stone's page and the Overview show only once their script has read a Cham
 draws every row of the stone's tabs as a disclosure of labelled inputs, the off-screen tabs and
 columns included (`editable-tab.js` works out the model, `row-editor.js` draws it): an input's kind
 comes from the shape of the value, a cell that takes one of a few values is a dropdown (a day key, a
-weekday, a `Keep`; the cell's own value is always among them), a `Category` or a `Responsibility`
-is a box with a list to pick from that still takes anything typed, since either may name several
-people joined by `&`, a
+weekday, a `Keep`, a `Category`, a `Responsibility`, the room a day inspects; the cell's own value
+is always among them, so several people joined by `&` are a choice once the column holds them, and
+a new joining is written in the spreadsheet), a dropdown whose choices come from columns a Champion
+can change waits while the saved slab differs from the profile's in those columns (M, 2026-12-27;
+`CHOICES_COME_FROM` in `editable-tab.js`: a `Responsibility` on `Code` and `Keep`, a `Category` on
+`Code`, an inspected room on `Room`), shown and not offered until the changes are accepted or
+deleted, and a tab whose new row would need one takes no new row meanwhile, a
 cell the reader refuses when blank is marked with an asterisk and Save highlights each one left
-empty and saves nothing (`choices`, `suggestions` and `needed` in `editable-tab.js` say the reader's rules again,
+empty and saves nothing (`choices` and `needed` in `editable-tab.js` say the reader's rules again,
 and a test holds every choice to reading and every needed cell to being refused when blank), a
 formula cell is shown and not offered, a row can be marked for
 removal or added, and `Operations` takes neither. **Save** patches the working slab with

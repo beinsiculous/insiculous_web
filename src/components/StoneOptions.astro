@@ -93,10 +93,11 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
       : `Changing ${name}. ${countOf(changes)} saved in this browser and not yet in the profile’s slab.`;
   }
 
-  function draw(slab) {
+  /** Draw the editors of `slab`, the slab being worked on, with `changes`, what is saved in it and not yet the profile's. */
+  function draw(slab, changes) {
     editors = [];
     const sections = stone.tabs.map((tab, index) => {
-      const model = editableTab(slab, tab, fortName);
+      const model = editableTab(slab, tab, fortName, changes);
       const section = element("section", "panel");
       const heading = element("h2", null, tab);
       heading.id = `options-tab-${index}`;
@@ -169,7 +170,7 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
       return;
     }
     texts = result.texts;
-    draw(result.working.slab);
+    draw(result.working.slab, result.changes);
     describeSaved(result.name, result.changes);
     saveStatus.textContent = result.changes.length === 0
       ? "Saved. The saved slab now has the same rows as the profile’s slab, so no change is left to make the profile’s."
@@ -301,7 +302,7 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
     texts = read;
     upload.hidden = true;
     fortName = slabs.fortName;
-    draw(slabs.working.slab);
+    draw(slabs.working.slab, slabs.changes);
     describeSaved(slabs.name, slabs.changes);
     form.hidden = false;
   }

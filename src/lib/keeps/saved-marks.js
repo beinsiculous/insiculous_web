@@ -61,8 +61,8 @@ export function profilesCell(row, header, isStarred) {
 export function savedTagOf(row, changeIsShown = true) {
   const mark = row[SAVED_CHANGE];
   if (mark === undefined) return null;
-  if (mark.kind === "added") return "Saved, new row";
-  return changeIsShown ? "Saved change" : "Saved change, in a column not shown here";
+  if (mark.kind === "added") return "Added by a saved change.";
+  return changeIsShown ? "Changed by a saved change." : "Changed by a saved change, in a column not shown here.";
 }
 
 /** The words that go before what the profile's slab says. */

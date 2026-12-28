@@ -79,6 +79,9 @@ export const HEADERS_THE_SITE_READS = Object.freeze({
   Tasks: ["Day Key", "Category"],
 });
 
+/** The column of the `Operations` tab that names the room a day inspects, a `Room` of the `Cleaning` tab. */
+export const INSPECTION_HEADER = "7:30 AM Inspection";
+
 /** A column the site reads when a tab has it: an emoji for each row. On a tab whose rows are the slices
  *  of a wheel, the seasons and the blocks of the day, the emojis stand in the slices where numbers
  *  otherwise do. It is never required. */
