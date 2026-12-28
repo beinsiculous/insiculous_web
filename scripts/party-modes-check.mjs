@@ -1,11 +1,13 @@
 // Party modes gate: each game's party mode with a full room, on the built site behind the real Worker.
 //
-//   lobby     every guest who joined shows as a badge before the match starts
+//   lobby     everyone who is in shows as a badge before the match starts, in the color they chose
 //   seats     each seat is steered in turn, or all at once, and its own badge moves the way it was told
 //   winner    the match plays on until the phones are told how it ended
+//   names     every phone is told its player's own letters, and the winner's
 //
 // The guests are the site's own guest sessions, run here over the relay, so eight players cost one
-// browser page. A badge is found in the frame by its seat's color.
+// browser page. A badge is found in the frame by its player's color. Every player has letters, a
+// color and an outfit. Phones do not send theirs yet, so the check tells the game for them.
 //
 // Usage: npm run build, then `npm run party-modes [-- tong bratdog chicken-coop]`.
 // PARTY_MODES_SHOTS=<dir> keeps pictures of the lobby, the match, its pause menu and the result.
@@ -13,9 +15,9 @@ import assert from "node:assert/strict";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
-import { DEFAULT_SEAT_PALETTE } from "../src/lib/party-room/controller-layouts.js";
 import { createGuestRoomSession } from "../src/lib/party-room/guest-session.js";
 import { REMOTE_ACTION } from "../src/lib/party-room/protocol.js";
+import { parseLook, PLAYER_COLORS } from "../src/lib/shared/player-code.js";
 import { watchFrames } from "./lib/frame-watch.mjs";
 import { within } from "./lib/within.mjs";
 import { launchWebGpuChromium, observeWebGpuSubmissions, waitForWebGpuFrames } from "./lib/webgpu-browser.mjs";
@@ -29,7 +31,7 @@ const MATCH_MILLISECONDS = 420_000;
 const MOVED_PIXELS = 24;
 /** Long enough for a hop pressed on a phone to show in the picture. */
 const HOP_MILLISECONDS = 1500;
-/** The fewest pixels of a seat's color that make a badge rather than a spark. */
+/** The fewest pixels of a player's color that make a badge rather than a spark. */
 const BADGE_PIXELS = 40;
 const RESULT = /wins?$|You win!|Shared win|Draw$|wins? /;
 /** Where an 800x600 game shows who is in the lobby. */
@@ -41,9 +43,16 @@ const DIRECTION_BITS = new Map([
   [UP, REMOTE_ACTION.MOVE_UP], [DOWN, REMOTE_ACTION.MOVE_DOWN], [LEFT, REMOTE_ACTION.MOVE_LEFT], [RIGHT, REMOTE_ACTION.MOVE_RIGHT],
 ]);
 
+/** Seat by seat: nobody has the color their seat starts with, so a badge in the right color is a chosen one. */
+const PLAYERS = ["HO", "G2", "ABC", "WWW", "'5", "G6", "Z", "G8"].map((code, seat) => ({ code, color: PLAYER_COLORS[(seat + 3) % PLAYER_COLORS.length] }));
+
 const MODES = {
   tong: {
     players: 4,
+    looks: [
+      { base: "ice", accessory: "bell" }, { base: "candy", accessory: "berry" },
+      { base: "ice", accessory: "sweatbands" }, { base: "candy", accessory: "sweatbands" },
+    ],
     titleRow: 2,
     /** The screen between the title and the lobby has a row for each: free-for-all, then teams. */
     formats: ["free-for-all", "teams"],
@@ -60,6 +69,11 @@ const MODES = {
   },
   bratdog: {
     players: 8,
+    looks: [
+      { base: "smoked", body: "chili" }, { base: "grill", body: "corn", neck: "spikes" }, { base: "grill", body: "blanket", head: "pig" },
+      { base: "smoked", neck: "bow" }, { base: "smoked", body: "blanket" }, { base: "grill", neck: "bow", head: "pig" },
+      { base: "grill" }, { base: "smoked", body: "corn", neck: "bow", head: "pig" },
+    ],
     titleRow: 2,
     court: { left: 16, right: 784, top: 44, bottom: 556 },
     // The even seats start on the left and the odd on the right, one above another.
@@ -78,6 +92,11 @@ const MODES = {
   },
   "chicken-coop": {
     players: 8,
+    looks: [
+      { base: "barred", head: "mohawk" }, { base: "speckle", head: "straw", body: "overalls" }, { base: "barred", head: "chef", body: "apron" },
+      { base: "speckle", head: "bowler", body: "suit", neck: "tie" }, { base: "speckle", head: "shell" }, { base: "barred", neck: "chain" },
+      { base: "speckle" }, { base: "barred", body: "vest", neck: "bandana" },
+    ],
     titleRow: 2,
     court: { left: 0, right: 720, top: 72, bottom: 700 },
     lobby: { left: 0, right: 720, top: 590, bottom: 768 },
@@ -97,7 +116,7 @@ const MODES = {
 };
 
 function countBadges() {
-  /** The middle and size of every seat's color inside `court`. */
+  /** The middle and size of every player's color inside `court`. */
   window.seatBadges = async (colors, court) => {
     const { data, bytesPerRow, blueFirst } = await window.nextGameFrame();
     const found = colors.map(() => ({ xs: [], ys: [] }));
@@ -123,12 +142,12 @@ async function openHost(browser, origin, slug, errors) {
   await context.addInitScript(countBadges);
   await context.addInitScript(() => localStorage.setItem("beinsiculous.games.settings",
     JSON.stringify({ version: 1, bloom_enabled: false, screen_shake: "off" })));
-  // The host has named both local players. No picture may show a name or offer the Players menu:
+  // The host's profile has all a game asks for, so no creator opens. No picture may show its name:
   // nothing here reads text, so look at the pictures PARTY_MODES_SHOTS keeps.
-  await context.addInitScript(([key, players]) => localStorage.setItem(key, players), [`beinsiculous.games.${slug}.players`, JSON.stringify({
-    version: 1, next_id: 3, seats: [1, 2],
-    profiles: ["Bramble", "Clover"].map((name, index) => ({ id: index + 1, name, outfit: { base: "plain", accessory: null } })),
-  })]);
+  await context.addInitScript(([slugPlayed, { code, color }, look]) => localStorage.setItem("fortknight.user-settings", JSON.stringify({
+    schemaVersion: 3, activeWeightsId: "Bramble",
+    weightsProfiles: { Bramble: { id: "Bramble", questionnaire: { answers: {} }, player: { code, color: color.id, looks: { [slugPlayed]: look } } } },
+  })), [slug, PLAYERS[0], parseLook(MODES[slug].looks[0])]);
   const page = await context.newPage();
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
@@ -165,7 +184,17 @@ async function joinGuest(origin, roomCode) {
   return guest;
 }
 
-const paletteColors = DEFAULT_SEAT_PALETTE.map(({ colorHex }) => [1, 3, 5].map((start) => parseInt(colorHex.slice(start, start + 2), 16)));
+const playerColors = PLAYERS.map(({ color }) => [1, 3, 5].map((start) => parseInt(color.hex.slice(start, start + 2), 16)));
+
+/** Tell the game who its guests are, through the module its page has already started. */
+async function introduceGuests(page, looks) {
+  const guests = looks.map((look, seat) => ({ seat, code: PLAYERS[seat].code, color: PLAYERS[seat].color.id, look: JSON.stringify(parseLook(look)) })).slice(1);
+  await page.evaluate(async (everyone) => {
+    const source = performance.getEntriesByType("resource").map(({ name }) => name).find((name) => name.endsWith("/game.js"));
+    const game = await import(source);
+    for (const { seat, code, color, look } of everyone) game.set_guest_identity(seat, code, color, look);
+  }, guests);
+}
 
 async function checkMode(browser, origin, slug, formatRow = null) {
   const mode = MODES[slug];
@@ -179,7 +208,7 @@ async function checkMode(browser, origin, slug, formatRow = null) {
     writeFileSync(join(process.env.PARTY_MODES_SHOTS, `${shotName}-${name}.png`), Buffer.from(picture.split(",")[1], "base64"));
   };
   const badges = (court) => within(WAIT_MILLISECONDS, `${slug}'s next frame`, host.page.evaluate(
-    ([colors, area]) => window.seatBadges(colors, area), [paletteColors.slice(0, mode.players), court]));
+    ([colors, area]) => window.seatBadges(colors, area), [playerColors.slice(0, mode.players), court]));
   const steer = (seat, direction) => {
     if (seat > 0) return guests[seat - 1].steer(direction);
     return direction ? host.page.keyboard.down(HOST_KEYS.get(direction)) : Promise.all([...HOST_KEYS.values()].map((key) => host.page.keyboard.up(key)));
@@ -196,6 +225,7 @@ async function checkMode(browser, origin, slug, formatRow = null) {
     // One by one, so seat and guest go in step.
     for (let seat = 1; seat < mode.players; seat += 1) guests.push(await joinGuest(origin, host.roomCode));
     await host.page.locator("#party-room-seats-heading", { hasText: `(${mode.players} of ${mode.players})` }).waitFor({ timeout: WAIT_MILLISECONDS });
+    await introduceGuests(host.page, mode.looks);
     await delay(500);
     const inLobby = await badges(mode.lobby ?? LOBBY);
     await shoot("lobby");
@@ -221,6 +251,10 @@ async function checkMode(browser, origin, slug, formatRow = null) {
     }
     await delay(1500);
     await shoot("result");
+    for (const [index, { labels }] of guests.entries()) {
+      const { code } = PLAYERS[index + 1];
+      assert.ok(labels.every((label) => label.startsWith(`${code} — `)), `${slug}: ${code}'s phone calls them that (${labels.join(" | ")})`);
+    }
     const haptics = guests.map((guest) => [...new Set(guest.haptics)].join("+") || "none");
     console.log(`party-modes-check: OK ${shotName}: ended after ${Math.round((Date.now() - started) / 1000)} s: ${told().join(" | ")} (buzzes: ${haptics.join(", ")})`);
     assert.deepEqual(errors, [], `${slug}: no page or console errors`);

@@ -8,12 +8,12 @@ controls:
   - 'On a gamepad, move with the left stick, aim with the right and grip with A. On a phone or in a Party Room, floating twin sticks move on the left and aim and grip on the right, with a separate Grip button. Switch to D-pads in Settings or the controller toolbar.'
   - 'Hold to grab and release to throw. Choose Toggle in Settings to do both with separate presses. You can rebind movement, aim and grip.'
   - 'Run into a tong that carries the patty to knock it loose. It bounces around like a Pong ball until somebody grabs it.'
-  - 'The 4-Player Arena uses the same controls. Your grill is across the court, marked with your color and number.'
+  - 'The 4-Player Arena uses the same controls. Your grill is across the court, marked with your color and letters.'
 winConditions:
   - 'Put the patty on the right grill for P1 or the left grill for P2. A single point ahead wins once you reach seven. If both sides reach seven together, keep playing until someone leads.'
   - 'In the 4-Player Arena the first player or team to seven points wins. Play free-for-all with a grill each, or 2v2 with a grill for each team.'
 status: 'playable'
-wasm: '/games/tong/v23/game.js'
+wasm: '/games/tong/v24/game.js'
 editor: '/playground/pong/v12/game.js'
 playgroundProject: 'tong'
 controller:

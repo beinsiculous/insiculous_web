@@ -10,7 +10,7 @@ winConditions:
   - 'Eat to grow and score. In versus play the last dog standing wins. A simultaneous crash is a draw.'
   - 'Party takes two to eight dogs. The last one running wins, and if the last ones fall together it is a draw.'
 status: 'playable'
-wasm: '/games/bratdog/v21/game.js'
+wasm: '/games/bratdog/v22/game.js'
 editor: '/playground/snake/v11/game.js'
 controller:
   maxPlayers: 8
@@ -43,7 +43,7 @@ In **Ridiculous** and **Insiculous**, the sides of the kitchen open up.
 Run out of one side to come back on the other, with two snacks up for grabs.
 
 The **party mode** takes two to eight dogs on a finer 32×20 grid. Every player has
-a color and a number, on the ground under their dog and on a badge over its head. A dog
+a color and their letters, on the ground under their dog and on a badge over its head. A dog
 that goes down leaves the floor to the rest, and after a minute everyone starts to grow,
 so nobody can circle forever. Friends join from their phones through a Party Room.
 

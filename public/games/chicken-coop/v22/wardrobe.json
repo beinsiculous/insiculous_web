@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "slots": [
+    {
+      "id": "head",
+      "label": "Hat"
+    },
+    {
+      "id": "neck",
+      "label": "Neckwear"
+    },
+    {
+      "id": "body",
+      "label": "Clothes"
+    }
+  ],
+  "looks": [
+    {
+      "id": "speckle",
+      "label": "Speckled",
+      "picture": "wardrobe/speckle.png",
+      "body": "wardrobe/speckle.only.body.png",
+      "usual": [
+        {
+          "slot": "neck",
+          "layer": "wardrobe/speckle.usual.neck.png"
+        },
+        {
+          "slot": "head",
+          "layer": "wardrobe/speckle.usual.head.png"
+        }
+      ],
+      "gear": [
+        {
+          "id": "vest",
+          "label": "Studded vest",
+          "picture": "wardrobe/speckle.vest.png",
+          "slot": "body",
+          "layer": "wardrobe/speckle.vest.layer.png"
+        },
+        {
+          "id": "apron",
+          "label": "Apron",
+          "picture": "wardrobe/speckle.apron.png",
+          "slot": "body",
+          "layer": "wardrobe/speckle.apron.layer.png"
+        },
+        {
+          "id": "overalls",
+          "label": "Overalls",
+          "picture": "wardrobe/speckle.overalls.png",
+          "slot": "body",
+          "layer": "wardrobe/speckle.overalls.layer.png"
+        },
+        {
+          "id": "suit",
+          "label": "Suit",
+          "picture": "wardrobe/speckle.suit.png",
+          "slot": "body",
+          "layer": "wardrobe/speckle.suit.layer.png"
+        },
+        {
+          "id": "chain",
+          "label": "Chain",
+          "picture": "wardrobe/speckle.chain.png",
+          "slot": "neck",
+          "layer": "wardrobe/speckle.chain.layer.png"
+        },
+        {
+          "id": "bandana",
+          "label": "Bandana",
+          "picture": "wardrobe/speckle.bandana.png",
+          "slot": "neck",
+          "layer": "wardrobe/speckle.bandana.layer.png"
+        },
+        {
+          "id": "tie",
+          "label": "Tie",
+          "picture": "wardrobe/speckle.tie.png",
+          "slot": "neck",
+          "layer": "wardrobe/speckle.tie.layer.png"
+        },
+        {
+          "id": "chef",
+          "label": "Chef hat",
+          "picture": "wardrobe/speckle.chef.png",
+          "slot": "head",
+          "layer": "wardrobe/speckle.chef.layer.png"
+        },
+        {
+          "id": "shell",
+          "label": "Eggshell",
+          "picture": "wardrobe/speckle.shell.png",
+          "slot": "head",
+          "layer": "wardrobe/speckle.shell.layer.png"
+        },
+        {
+          "id": "mohawk",
+          "label": "Pink mohawk",
+          "picture": "wardrobe/speckle.mohawk.png",
+          "slot": "head",
+          "layer": "wardrobe/speckle.mohawk.layer.png"
+        },
+        {
+          "id": "straw",
+          "label": "Straw hat",
+          "picture": "wardrobe/speckle.straw.png",
+          "slot": "head",
+          "layer": "wardrobe/speckle.straw.layer.png"
+        },
+        {
+          "id": "bowler",
+          "label": "Bowler",
+          "picture": "wardrobe/speckle.bowler.png",
+          "slot": "head",
+          "layer": "wardrobe/speckle.bowler.layer.png"
+        }
+      ]
+    },
+    {
+      "id": "barred",
+      "label": "Barred",
+      "picture": "wardrobe/barred.png",
+      "body": "wardrobe/barred.only.body.png",
+      "usual": [
+        {
+          "slot": "neck",
+          "layer": "wardrobe/barred.usual.neck.png"
+        },
+        {
+          "slot": "head",
+          "layer": "wardrobe/barred.usual.head.png"
+        }
+      ],
+      "gear": [
+        {
+          "id": "vest",
+          "label": "Studded vest",
+          "picture": "wardrobe/barred.vest.png",
+          "slot": "body",
+          "layer": "wardrobe/barred.vest.layer.png"
+        },
+        {
+          "id": "apron",
+          "label": "Apron",
+          "picture": "wardrobe/barred.apron.png",
+          "slot": "body",
+          "layer": "wardrobe/barred.apron.layer.png"
+        },
+        {
+          "id": "overalls",
+          "label": "Overalls",
+          "picture": "wardrobe/barred.overalls.png",
+          "slot": "body",
+          "layer": "wardrobe/barred.overalls.layer.png"
+        },
+        {
+          "id": "suit",
+          "label": "Suit",
+          "picture": "wardrobe/barred.suit.png",
+          "slot": "body",
+          "layer": "wardrobe/barred.suit.layer.png"
+        },
+        {
+          "id": "chain",
+          "label": "Chain",
+          "picture": "wardrobe/barred.chain.png",
+          "slot": "neck",
+          "layer": "wardrobe/barred.chain.layer.png"
+        },
+        {
+          "id": "bandana",
+          "label": "Bandana",
+          "picture": "wardrobe/barred.bandana.png",
+          "slot": "neck",
+          "layer": "wardrobe/barred.bandana.layer.png"
+        },
+        {
+          "id": "tie",
+          "label": "Tie",
+          "picture": "wardrobe/barred.tie.png",
+          "slot": "neck",
+          "layer": "wardrobe/barred.tie.layer.png"
+        },
+        {
+          "id": "chef",
+          "label": "Chef hat",
+          "picture": "wardrobe/barred.chef.png",
+          "slot": "head",
+          "layer": "wardrobe/barred.chef.layer.png"
+        },
+        {
+          "id": "shell",
+          "label": "Eggshell",
+          "picture": "wardrobe/barred.shell.png",
+          "slot": "head",
+          "layer": "wardrobe/barred.shell.layer.png"
+        },
+        {
+          "id": "mohawk",
+          "label": "Pink mohawk",
+          "picture": "wardrobe/barred.mohawk.png",
+          "slot": "head",
+          "layer": "wardrobe/barred.mohawk.layer.png"
+        },
+        {
+          "id": "straw",
+          "label": "Straw hat",
+          "picture": "wardrobe/barred.straw.png",
+          "slot": "head",
+          "layer": "wardrobe/barred.straw.layer.png"
+        },
+        {
+          "id": "bowler",
+          "label": "Bowler",
+          "picture": "wardrobe/barred.bowler.png",
+          "slot": "head",
+          "layer": "wardrobe/barred.bowler.layer.png"
+        }
+      ]
+    }
+  ]
+}
