@@ -235,7 +235,7 @@ off it by tracked `hooks/pre-push`, installed by the working set's `scripts/setu
 
 The face's routes: the Overview (`/fortknight/`), Slabs to keep (`/fortknight/keep/`), the
 fourteen day pages (`/fortknight/days/1/` to `/fortknight/days/14/`), the seven stone pages, the
-eight options pages and `/fortknight/achievements/`; beside them `/profile/` and the studio pages. The landing page shows the
+eight options pages, the Hidden options page and `/fortknight/achievements/`; beside them `/profile/` and the studio pages. The landing page shows the
 six games under its “The games” heading as a row of capsule-art tiles, each a link to its play page. Fork Knife's
 `/forkknife/*` routes are removed.
 
@@ -295,9 +295,17 @@ seven (`stoneOptionsPath()`, `src/components/StoneOptions.astro`), reached by an
 that a stone's page and the Overview show only once their script has read a Champion's fort. The page
 draws every row of the stone's tabs as a disclosure of labelled inputs, called by its `Description`
 cell where the tab has that column on the screen and the row has it filled (M, 2026-12-28; the tasks
-tab must have the column and the events tab is read for it) and otherwise by its row number and its
-first cells, the off-screen tabs and
-columns included (`editable-tab.js` works out the model, `row-editor.js` draws it): an input's kind
+tab must have the column and the events tab is read for it) and otherwise by its first cells, and
+never by its row number (M, 2026-12-28), the off-screen columns included (`editable-tab.js` works
+out the model, `row-editor.js` draws it). **A tab marked with an exclamation point is on the
+Hidden options page and not on its stone's** (M, 2026-12-28): `/fortknight/hidden/options/`
+(`HIDDEN_OPTIONS` in `src/lib/faces.js`) is the same component given all ten tabs and
+`holdsHiddenTabs`, it draws every tab the slab marks, whichever stone it is cut into, and a stone's
+own page says in a sentence which of its tabs went there. Hidden is no stone: it has no page but
+this one and its way back is the Overview. Each tab's panel folds to its heading with the button at
+its top right and stays folded through a save, and a refusal unfolds every panel so its cell can
+take the focus. Under the Save panel every options page lists the others, Hidden last
+(`optionsMenus()`). An input's kind
 comes from the shape of the value, a cell that takes one of a few values is a dropdown (a day key,
 said with its weekday on the events and tasks tabs, as `1 Sunday`, and written as the key alone
 (M, 2026-12-28; `choiceWords`), a

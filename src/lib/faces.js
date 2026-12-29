@@ -28,6 +28,15 @@ export function stonePath(stoneKey) {
 export function stoneOptionsPath(stoneKey) {
   return `${stonePath(stoneKey)}options/`;
 }
+/** The options menu of the tabs a fort keeps off the screen with an exclamation point, whichever
+ *  stones they are cut into: such a tab is on no stone's page, so it is changed here and not on its
+ *  stone's options page. It is no stone, and has no page but this one. */
+export const HIDDEN_OPTIONS = Object.freeze({ key: "hidden", name: "Hidden", path: "hidden/options/" });
+/** Every options menu, as `{ key, name, path }`, in the order the stones are listed, with Hidden last. */
+export function optionsMenus() {
+  const stones = [STONES.find((stone) => stone.key === OVERVIEW_STONE), ...stonesWithAPage()];
+  return [...stones.map((stone) => ({ key: stone.key, name: stone.name, path: stoneOptionsPath(stone.key) })), HIDDEN_OPTIONS];
+}
 /** The face’s menu: the slabs-to-keep page, the eight stones, Achievements. The bar shows the stones
  *  behind one Stones dropdown. Fort Knight leads them and opens the Overview, which draws that stone,
  *  so the Overview has two links: this one and the brand at the left of the bar.

@@ -27,24 +27,31 @@ function shown(value) {
   return value === null || value === undefined ? "" : String(value);
 }
 
-/** What a row is called: the name its model gives it, or its row of the slab. */
-function nameOf(row) {
-  return row.name ?? `Row ${row.rowNumber}`;
-}
+/** What a row with nothing to call it by is called. No row is called by its row of the slab: that
+ *  number means something in the spreadsheet and nothing on this page. */
+const NAME_OF_A_ROW_WITH_NOTHING_SHOWN = "A row with nothing to show";
 
-/** A row in a few words, for its disclosure: its description where the tab has one on the screen and
- *  the row has it filled, and otherwise its name and its first filled cells that are not kept off the
- *  screen. `note` follows either: what is becoming of the row. */
-function summaryOf(model, row, note = "") {
+/** What a row is called: its description where the tab has one on the screen and the row has it
+ *  filled, and otherwise its first filled cells that are not kept off the screen, or the name its
+ *  model gives a row that has none. */
+function nameOf(model, row) {
   const description = model.offScreenHeaders.includes(DESCRIPTION_HEADER) ? "" : shown(row.cells[DESCRIPTION_HEADER]).trim();
-  if (description !== "") return `${description}${note}`;
+  if (description !== "") return description;
+  // Only a row's own cells: a header may be any text, `constructor` included, and another person's
+  // row in a keep has a few of its tab's columns.
   const values = model.headers
-    .filter((header) => !model.offScreenHeaders.includes(header))
+    .filter((header) => !model.offScreenHeaders.includes(header) && Object.hasOwn(row.cells, header))
     .map((header) => row.cells[header])
     .filter((value) => kindOfValue(value) !== null && typeof value !== "boolean")
-    .slice(0, MOST_VALUES_IN_A_SUMMARY)
-    .map(shown);
-  return values.length === 0 ? `${nameOf(row)}${note}` : `${nameOf(row)}${note}: ${values.join(", ")}`;
+    .map((value) => shown(value).trim())
+    .filter((text) => text !== "")
+    .slice(0, MOST_VALUES_IN_A_SUMMARY);
+  return values.length === 0 ? row.name ?? NAME_OF_A_ROW_WITH_NOTHING_SHOWN : values.join(", ");
+}
+
+/** A row in a few words, for its disclosure: its name, and `note`, what is becoming of the row. */
+function summaryOf(model, row, note = "") {
+  return `${nameOf(model, row)}${note}`;
 }
 
 /** Draw `model` (editable-tab.js). `idPrefix` starts every id the editor gives out, so two tabs on
@@ -283,7 +290,7 @@ export function drawTabEditor(model, idPrefix) {
   /** A row that is shown and not changed: only the cells it has, since another person's row in a
    *  keep carries a few columns of its tab. */
   function drawReadOnlyRow(row) {
-    const { item, fields } = rowShell(summaryOf(model, row), `${nameOf(row)} of ${model.tab}`);
+    const { item, fields } = rowShell(summaryOf(model, row), `${nameOf(model, row)} of ${model.tab}`);
     const headers = model.headers.filter((header) => Object.hasOwn(row.cells, header));
     fields.append(...headers.map((header) => field(header, row.cells[header], model.kinds[header], false, true).wrapper));
     fields.appendChild(element("p", "row-editor-fixed muted", model.readOnlyNote));
@@ -293,12 +300,11 @@ export function drawTabEditor(model, idPrefix) {
 
   /** A row that was handed out and is in the keep no longer, with the choice to put it back. */
   function drawRemovedRow(row) {
-    const name = `Row ${row.rowNumber}`;
-    const { item, details, fields, rowRefusal } = rowShell(summaryOf(model, row, ", removed"), `${name} of ${model.tab}, removed`);
+    const { item, details, fields, rowRefusal } = rowShell(summaryOf(model, row, ", removed"), `${nameOf(model, row)} of ${model.tab}, removed`);
     const headers = model.headers.filter((header) => kindOfValue(row.cells[header]) !== null);
     fields.append(...headers.map((header) => field(header, row.cells[header], model.kinds[header], false, true).wrapper));
     const foot = rowFoot(item, fields);
-    const putBack = rowChoice(foot.choices, `Put ${name.toLowerCase()} back when saving`);
+    const putBack = rowChoice(foot.choices, "Put this row back when saving");
     list.appendChild(item);
     items.push(item);
     foot.reader = () => (putBack.checked
@@ -312,7 +318,7 @@ export function drawTabEditor(model, idPrefix) {
       drawReadOnlyRow(row);
       return;
     }
-    const name = nameOf(row);
+    const name = nameOf(model, row);
     // A row of a keep is found by its place in the keep: one a knight added has no row of the slab.
     const place = row.index === undefined ? {} : { rowIndex: row.index };
     const { item, details, fields, rowRefusal } = rowShell(summaryOf(model, row), `${name} of ${model.tab}`);
@@ -324,8 +330,8 @@ export function drawTabEditor(model, idPrefix) {
       fields.appendChild(element("p", "row-editor-fixed muted", "This row holds a formula, so it is removed in the spreadsheet and not here."));
     }
     const foot = rowFoot(item, fields);
-    const putBack = row.canBePutBack ? rowChoice(foot.choices, `Put ${name.toLowerCase()} back as it was handed out when saving`) : null;
-    const remove = model.canBeRemoved && !row.fixed ? rowChoice(foot.choices, `Remove ${name.toLowerCase()} when saving`) : null;
+    const putBack = row.canBePutBack ? rowChoice(foot.choices, "Put this row back as it was handed out when saving") : null;
+    const remove = model.canBeRemoved && !row.fixed ? rowChoice(foot.choices, "Remove this row when saving") : null;
     list.appendChild(item);
     items.push(item);
     // Removing a row and putting it back are one choice of two: ticking either unticks the other.

@@ -260,7 +260,7 @@ if (existsSync(DIST)) {
   // read when withBase is CALLED — so the route is composed from the face's own `home` instead, which
   // is the same string facePath would prefix. dist/ is laid out from the site root regardless of any
   // configured base path, so composing without it is also the correct thing to look up here.
-  const { FACES, FACE_IDS, faceNav, stoneOptionsPath, stonePath } = await import(new URL('../src/lib/faces.js', import.meta.url));
+  const { FACES, FACE_IDS, HIDDEN_OPTIONS, faceNav, optionsMenus, stoneOptionsPath, stonePath } = await import(new URL('../src/lib/faces.js', import.meta.url));
   const { STONES } = await import(new URL('../src/lib/slab/contract.js', import.meta.url));
   // An Options button is written hidden and shown by the page's script, so no walk of the built
   // pages ever follows it.
@@ -273,6 +273,19 @@ if (existsSync(DIST)) {
     const stonePage = join(DIST, home, stonePath(stone.key), 'index.html');
     if (existsSync(stonePage) && !readFileSync(stonePage, 'utf8').includes(`href="/${optionsRoute}"`)) {
       errors.push(`the page that draws the ${stone.name} stone, /${home}${stonePath(stone.key)}, has no link to its options page /${optionsRoute}.`);
+    }
+  }
+  // Every options page lists the others, the Hidden menu among them, which is no stone and so is not
+  // looked for above: each listed page is there, and each lists every other.
+  for (const menu of optionsMenus()) {
+    const page = join(DIST, FACES.fortknight.home, menu.path, 'index.html');
+    if (!existsSync(page)) {
+      if (menu.key === HIDDEN_OPTIONS.key) errors.push(`the ${menu.name} options menu has no page in dist/ at /${FACES.fortknight.home}${menu.path}, and every options page links to it.`);
+      continue;
+    }
+    const html = readFileSync(page, 'utf8');
+    for (const other of optionsMenus().filter((candidate) => candidate.key !== menu.key)) {
+      if (!html.includes(`href="/${FACES.fortknight.home}${other.path}"`)) errors.push(`the ${menu.name} options page has no link to the ${other.name} options page.`);
     }
   }
   for (const faceId of FACE_IDS) {

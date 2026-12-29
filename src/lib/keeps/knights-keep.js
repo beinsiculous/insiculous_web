@@ -131,7 +131,8 @@ export function knightsTab(keep, tab) {
       return {
         rowNumber,
         index,
-        name: rowNumber === null ? `Added row ${addedCount}` : `Row ${rowNumber}`,
+        // Called by this only when it has nothing of its own to be called by (row-editor.js).
+        name: rowNumber === null ? `Added row ${addedCount}` : undefined,
         cells: { ...row },
         formulas: [...stone.formulas[tab][index]],
         fixed: stone.fixed[tab][index] === true,

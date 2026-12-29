@@ -348,6 +348,34 @@ const openFoldedMenu = () => {
   return true;
 };
 
+// The same household keeping two tabs off the screen, `Shopping!` and `Health!`: what the Hidden
+// options page draws, and what the two stones' own options pages send there.
+const hiddenTabs = inventedTabsWithStars();
+for (const entry of hiddenTabs) if (entry.tab === "Shopping" || entry.tab === "Health") entry.tab = `${entry.tab}!`;
+const hiddenTabsSlabBytes = buildSlabFile(hiddenTabs);
+const hiddenTabsSlab = await readSlab(hiddenTabsSlabBytes);
+if (!hiddenTabsSlab.ok) throw new Error(`the invented slab with hidden tabs was refused: ${hiddenTabsSlab.reason}`);
+const hiddenTabsStones = chisel(hiddenTabsSlab);
+const PROFILE_WITH_HIDDEN_TABS_SEED = {
+  "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE),
+  [SEEDED_KEEP_KEY]: JSON.stringify(makeKeep(hiddenTabsStones, keepHolders(hiddenTabsStones)[0])),
+  [slabKey(SEEDED_PROFILE.activeWeightsId)]: slabText("FortKnight.xlsx", hiddenTabsSlabBytes),
+};
+
+// An options page with one tab's panel folded to its heading and a row of each other tab open.
+const foldAnOptionsPanel = () => {
+  const menu = document.querySelector("details.menu");
+  if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+  const toggles = [...document.querySelectorAll("#optionsBody .options-tab-toggle")];
+  if (toggles.length === 0) return "the options page drew no panel to fold";
+  toggles[0].click();
+  const folded = document.getElementById(toggles[0].getAttribute("aria-controls"));
+  if (toggles[0].getAttribute("aria-expanded") !== "false" || folded.getBoundingClientRect().height !== 0) return "folding a panel left its rows on the page";
+  for (const row of document.querySelectorAll("#optionsBody section li:first-child > details.row-editor-row")) row.open = true;
+  if (document.getElementById("optionsMenus").hidden || document.querySelectorAll("#optionsMenus a").length !== 8) return "the page did not list the eight other options menus";
+  return true;
+};
+
 // An options page with a slab to change: a row of each tab opened onto its inputs, and a new row.
 const openOptionsRows = () => {
   const menu = document.querySelector("details.menu");
@@ -671,6 +699,19 @@ export const OPENED_ELEMENT_ROUTES = [
       viewport,
       waitFor: "#optionsBody details.row-editor-row[open] input",
       open: openOptionsRows,
+    }))
+  )),
+  // Tabs kept off the screen: the Hidden options page with a panel folded, and the Overview's
+  // options page, which says its Shopping tab is changed there.
+  ...["/fortknight/hidden/options/", "/fortknight/options/"].flatMap((route) => (
+    [["hidden tabs, a panel folded", undefined], ["hidden tabs, a panel folded, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+      route,
+      seed: PROFILE_WITH_HIDDEN_TABS_SEED,
+      label,
+      shots: true,
+      viewport,
+      waitFor: "#optionsBody .options-tab-toggle",
+      open: foldAnOptionsPanel,
     }))
   )),
   // A fort that lays its slab out its own way, at a desk and on the narrowest phone: the Overview,
