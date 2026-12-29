@@ -10,6 +10,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "verify": "npm run validate && npm run test:data && npm run test:scripts && npm run check && npm run build && npm run a11y && npm run announce && npm run keyboard && npm run offline && LARGE_TEXT=1 npm run shots && npm run boot && npm run touch && npm run party-room && npm run test:migrations && npm run test:windows",
+    "verify:face": "npm run validate && npm run test:data && npm run test:scripts && npm run check && npm run build && npm run a11y && npm run announce && npm run keyboard && npm run offline && LARGE_TEXT=1 npm run shots",
     "a11y": "node scripts/a11y-check.mjs",
     "announce": "node scripts/announce-check.mjs",
     "keyboard": "node scripts/keyboard-check.mjs",

@@ -74,6 +74,9 @@ npm run validate                                  # validate.py alone
 npm run offline                                   # the offline gate: a slab becomes keeps with the network cut (needs a build)
 npm run verify                                    # validate, test:data, test:scripts, check, build, a11y, announce, keyboard, offline,
                                                   # the layout gate, boot, touch, party-room, test:migrations, test:windows
+npm run verify:face                               # verify without the game and playground gates (boot, touch, party-room, test:migrations,
+                                                  # test:windows): for a change to the face alone. A change to a shared layout, the nav,
+                                                  # /profile/ or a shared style still takes the full verify
 ```
 **Six CLIs and `npm run data` are gone** (2026-08-30): `build.py`, `questionnaire_to_weights.py`,
 `generate_grid.py`, `analyze_allocations.py`, `xlsx_to_json.py` and `resolve_date.py`, along with the
