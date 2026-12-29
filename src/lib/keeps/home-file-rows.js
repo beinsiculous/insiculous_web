@@ -6,9 +6,9 @@
 // are here once. A page says where a sentence goes.
 //
 // A profile's home file is a keep or a fort. A fort is drawn as what its slab builds: the fort
-// file, each knight's keep, the royals and the guest keep. Royal's and Guest's keeps are not made
-// yet, so theirs are sentences. A Castle is not built: it would list several forts, each drawn as
-// fortBlock draws one.
+// file, each knight's keep, and how many royals and guests the slab names. A royal has no keep of
+// their own and the guests share one, which is not made yet, so they are counted and not listed.
+// A Castle is not built: it would list several forts, each drawn as fortBlock draws one.
 import { unlockAchievement } from "../achievements.js";
 import { downloadKeep } from "../download.js";
 import { withProfilesLock } from "../shared/profiles-lock.js";
@@ -185,8 +185,8 @@ function rowList(rows) {
   return list;
 }
 
-/** One fort: its fort file, its knights' keeps, its royals and its guest keep, under the fort's
- *  name. `holders` are everyone its slab names a keep for, and `itsOwnRow` the row of the file
+/** One fort: its fort file, its knights' keeps, and the count of its royals and guests, under the
+ *  fort's name. `holders` are everyone its slab names a keep for, and `itsOwnRow` the row of the file
  *  the profile holds when this fort's slab makes that file, or null. */
 function fortBlock(fortName, holders, stored, itsOwnRow, actions) {
   const block = element("div", "saved-fort");
@@ -196,7 +196,7 @@ function fortBlock(fortName, holders, stored, itsOwnRow, actions) {
     ...(ownType === type ? [itsOwnRow] : []),
     ...madeKeepRows(holders.filter((holder) => holder.type === type), stored, actions),
   ];
-  const namesOf = (type) => holders.filter((holder) => holder.type === type).map((holder) => holder.person);
+  const countOf = (type) => holders.filter((holder) => holder.type === type).length;
 
   block.appendChild(element("h4", null, "Fort file"));
   const fortRows = rowsOf("Champion");
@@ -206,15 +206,7 @@ function fortBlock(fortName, holders, stored, itsOwnRow, actions) {
   const keepRows = rowsOf("Knight");
   block.appendChild(keepRows.length > 0 ? rowList(keepRows) : element("p", "muted", "The slab names no knight to make a keep for."));
 
-  block.appendChild(element("h4", null, "Royals"));
-  const royals = namesOf("Royal");
-  block.appendChild(royals.length > 0
-    ? rowList(royals.map((person) => element("li", null, `${person}: a Royal’s keep is not made yet.`)))
-    : element("p", "muted", "The slab names no royal."));
-
-  block.appendChild(element("h4", null, "Guest"));
-  const guests = namesOf("Guest");
-  block.appendChild(element("p", "muted", `The guest keep is not made yet.${guests.length > 0 ? ` The slab names ${guests.length === 1 ? "one guest" : "these guests"}: ${guests.join(", ")}.` : ""}`));
+  block.appendChild(element("p", null, `Royals — ${countOf("Royal")} & Guests — ${countOf("Guest")}`));
   return block;
 }
 

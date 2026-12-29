@@ -176,9 +176,9 @@ whichever stone holds them otherwise; no other stone has one.
 
 The example shows one of the keep's stones, with one row of each tab.
 
-- `meta.type` is the type of keep. This site makes `Champion` and `Knight`. A Royal's and a
-  Guest's keep are named by a slab and listed on the page, and are not made yet; a Public keep is
-  not made either.
+- `meta.type` is the type of keep. This site makes `Champion` and `Knight`. A slab's royals and
+  guests are counted on the page: a royal has no keep of their own, and the one Guest's keep that
+  all of a fort's guests receive is not made yet (ruling 114); a Public keep is not made either.
 - `meta.person` is who the keep is for: the `Code` cell of their row on the people tab.
 - `meta.fort` is the fort's name: the name of its slab's file without `.xlsx`, or `FortKnight`
   when the file has no name to give (`fortNameOfSlab` in `src/lib/slab/fort-name.js`). The name

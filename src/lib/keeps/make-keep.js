@@ -16,7 +16,8 @@
 // A knight who looks after royals or guests, by the `Responsibility` cell of their own row, receives
 // those people's rows as they receive their own. knights-rows.js holds that rule.
 //
-// What a Royal's and a Guest's keep hold is not ruled yet, so they are listed and not made.
+// A royal has no keep of their own, and what the one Guest's keep holds is not ruled yet, so
+// neither is made.
 import { DEFAULT_FORT_NAME } from "../slab/fort-name.js";
 import { TYPES_EVERY_KNIGHT_CARRIES_WHOLE, headersReadOnTab } from "../slab/tab-types.js";
 import { codesOf, headerThatSaysWhose, isOneOfTheirRows, knightsPeople } from "./knights-rows.js";
