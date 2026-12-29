@@ -24,19 +24,17 @@ function buildDialog() {
     <form class="name-dialog-form" method="post">
       <h2 id="nameDialogTitle"></h2>
       <label class="inline-field">Name <input type="text" id="nameDialogInput" autocomplete="off" required /></label>
+      <button type="button" class="name-dialog-regenerate">Regenerate</button>
       <label class="inline-field" id="nameDialogCodeField">Code <input type="text" id="nameDialogCode" autocomplete="off" autocapitalize="characters" aria-describedby="nameDialogCodeHint" /></label>
       <p class="muted" id="nameDialogCodeHint">1 to 3 letters or numbers. It names you in every game, and anyone playing with you sees it.</p>
       <fieldset class="name-dialog-pictures" id="nameDialogPictures">
         <legend>Profile picture</legend>
         <div class="name-dialog-picture-choices"></div>
-        <button type="button" class="name-dialog-regenerate-picture">Regenerate picture</button>
-        <span class="muted" id="nameDialogPictureStatus" role="status"></span>
       </fieldset>
       <p class="muted name-dialog-error" id="nameDialogError" role="status" aria-live="polite"></p>
-      <div class="button-row">
-        <button type="button" class="name-dialog-cancel">Cancel</button>
-        <button type="button" class="name-dialog-regenerate">Regenerate</button>
+      <div class="button-row name-dialog-actions">
         <button type="submit" class="name-dialog-confirm"></button>
+        <button type="button" class="name-dialog-cancel">Cancel</button>
       </div>
     </form>`;
   document.body.appendChild(element);
@@ -130,11 +128,8 @@ export function askProfileName({ title, name, takenIds = [], confirmLabel = "Sav
   const pictures = withPicture ? pictureChoices : [];
   const pictureField = dialog.querySelector("#nameDialogPictures");
   const pictureList = dialog.querySelector(".name-dialog-picture-choices");
-  const pictureStatus = dialog.querySelector("#nameDialogPictureStatus");
-  const regeneratePictureButton = dialog.querySelector(".name-dialog-regenerate-picture");
   const chosenPicture = () => pictureList.querySelector("input:checked")?.value || null;
   pictureField.hidden = pictures.length === 0;
-  pictureStatus.textContent = "";
   pictureList.replaceChildren(...[{ slug: "", title: "None", image: null }, ...pictures].map((choice) => pictureChoice(choice, "")));
 
   pending = new Promise((resolve) => {
@@ -176,14 +171,7 @@ export function askProfileName({ title, name, takenIds = [], confirmLabel = "Sav
       error.textContent = "";
       input.focus();
     };
-    const onRegeneratePicture = () => {
-      const others = pictures.filter(({ slug }) => slug !== chosenPicture());
-      const rolled = others[Math.floor(Math.random() * others.length)];
-      pictureList.querySelector(`input[value="${rolled.slug}"]`).checked = true;
-      pictureStatus.textContent = `${rolled.title}.`;
-    };
     const onClose = () => {
-      regeneratePictureButton.removeEventListener("click", onRegeneratePicture);
       form.removeEventListener("submit", onSubmit);
       input.removeEventListener("input", suggestCode);
       cancelButton.removeEventListener("click", onCancel);
@@ -194,7 +182,6 @@ export function askProfileName({ title, name, takenIds = [], confirmLabel = "Sav
       resolve(chosen);
     };
 
-    regeneratePictureButton.addEventListener("click", onRegeneratePicture);
     form.addEventListener("submit", onSubmit);
     input.addEventListener("input", suggestCode);
     cancelButton.addEventListener("click", onCancel);

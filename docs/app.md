@@ -384,7 +384,7 @@ than closing and reporting it elsewhere. `showModal()` supplies the focus trap, 
 
 The nav's profile dropdown (shown once a profile is saved) switches profiles and creates new ones
 (*New…*, an unsaved slot showing typical defaults until the questionnaire is saved — the id survives page
-loads); the first Save of an unsaved profile (the generated default included) opens the naming dialog, which wherever it creates a profile also asks for the player's code and offers a profile picture: none, or one game's look, with **Regenerate picture** to roll one; the
+loads); the first Save of an unsaved profile (the generated default included) opens the naming dialog, which wherever it creates a profile also asks for the player's code and offers a profile picture: none, or one game's look; the
 Profile page shows the active profile's name with an **Edit profile** button beside it, which shows and hides the rest of what is said here, the player's code and color, the choice of a profile picture (what the profile wears in one game, drawn beside its name, or none) and the profile's file buttons; each game with a wardrobe shows what the profile wears in it in its row of Achievements, with an **Edit** button that opens the game's look and gear there; the name, the player and each game's look show a round check mark while they hold a change that is not saved, and pressing any of them saves them all (`src/lib/save-marks.js`), each filling for a moment as it is saved; it renames (the name field: the id changes with it — `renameProfile` moves the
 saved answers under the new id, the active id follows), with *Regenerate* beside it dropping a fresh
 generated name into that field, which Rename then takes. It also copies (*Duplicate as…*) and deletes the

@@ -250,6 +250,10 @@ main > * { min-width: 0; }
   border-radius: 6px; font: inherit; background: var(--panel-soft); color: var(--ink);
 }
 .name-dialog button { cursor: var(--cursor-pointer); }
+/* The confirm button, then Cancel as the last thing in the dialog, each on a row of its own. */
+.name-dialog .name-dialog-actions { display: flex; flex-direction: column; align-items: stretch; gap: 0.5rem; }
+/* Under the name it rerolls, and no wider than its word: the form's column would stretch it. */
+.name-dialog-regenerate { align-self: flex-start; }
 /* The pictures a new profile can be given. global.css carries the same rules for the studio pages. */
 .name-dialog-pictures { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; min-width: 0; margin: 0; padding: 0; border: 0; }
 .name-dialog-pictures legend { padding: 0; margin-bottom: 0.35rem; }

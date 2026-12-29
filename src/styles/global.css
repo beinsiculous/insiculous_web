@@ -325,6 +325,15 @@ header .nav-profile select {
 .name-dialog button:hover:not(:disabled) {
   filter: brightness(1.1);
 }
+/* The confirm button, then Cancel as the last thing in the dialog, each on a row of its own. */
+.name-dialog .name-dialog-actions {
+  flex-direction: column;
+  align-items: stretch;
+}
+/* Under the name it rerolls, and no wider than its word: the form's column would stretch it. */
+.name-dialog-regenerate {
+  align-self: flex-start;
+}
 /* The pictures a new profile can be given. The face pages carry the same rules in faces.css. */
 .name-dialog-pictures {
   display: flex;
