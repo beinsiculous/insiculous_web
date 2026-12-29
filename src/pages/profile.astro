@@ -79,7 +79,7 @@ const wardrobes = readGameWardrobes(games);
       <fieldset class="profile-file-parts">
         <legend>A profile’s file, downloaded or imported</legend>
         <label><input type="checkbox" id="withSlabInput" checked /> With its slab</label>
-        <label><input type="checkbox" id="withKeepInput" checked /> With its keep or fort</label>
+        <label><input type="checkbox" id="withKeepInput" checked /> With its keep</label>
       </fieldset>
       <p class="muted" id="downloadProfileStatus" role="status"></p>
       <p class="muted">The file is made and read on this device. Nothing is uploaded.</p>
@@ -87,16 +87,16 @@ const wardrobes = readGameWardrobes(games);
   </section>
 
   <section class="panel">
-    <h2>Keep</h2>
-    <p class="muted">Made from your fort’s slab on <a href={facePath("fortknight", "keep/")}>My Fort</a>. Stored on this device only.</p>
+    <h2>Slabs and Keeps</h2>
+    <p class="muted">Made from your fort’s slab on the <a href={facePath("fortknight", "keep/")}>Keep</a> page. Stored on this device only.</p>
     <p class="muted" id="keepStatus" role="status">Checking…</p>
     {/* What became of the saved slab, or the saved keep, when one of its two buttons was pressed. It takes the focus
         then, since the list under it is drawn again and the button pressed is gone. */}
     <p class="muted" id="savedSlabStatus" role="status" tabindex="-1"></p>
-    {/* The profile's slab and the changes saved on the site, then the home file and the fort the
-        slab builds, drawn by src/lib/keeps/home-file-rows.js as on FortKnight's My Fort page. */}
+    {/* The profile's slab and the changes saved on the site, then the profile's keep and the fort the
+        slab builds, drawn by src/lib/keeps/keep-rows.js as on FortKnight's Keep page. */}
     <ul class="keep-rows" id="keepRows" role="list"></ul>
-    <div id="homeFiles"></div>
+    <div id="profileKeeps"></div>
     {/* The one file input behind every Upload button of the list. The buttons open it, so it is
         out of the tab order and out of the accessibility tree itself. */}
     <input type="file" id="replaceKeepInput" accept="application/json,.json" hidden />
@@ -159,8 +159,7 @@ const wardrobes = readGameWardrobes(games);
   import { askProfileName } from "../lib/profile-name-dialog.js";
   import { forgetKeep, forgetOldKeep, forgetSavedKeep, hasOldKeep, storedSavedKeepText } from "../lib/keeps/keep-store.js";
   import { describeKeep } from "../lib/keeps/keep-view.js";
-  import { homeFileActions, homeFileKindWords, row, rowButton, savedFileBlocks, savedKeepGoesToo, slabMakesTheProfiles } from "../lib/keeps/home-file-rows.js";
-  import { wordForKeep } from "../lib/keeps/keep-words.js";
+  import { keepRowActions, keepKindWords, row, rowButton, savedFileBlocks, savedKeepGoesToo, slabMakesTheProfiles } from "../lib/keeps/keep-rows.js";
   import { keepsOfSlab } from "../lib/keeps/keeps-of-slab.js";
   import { fortNameOfSlab } from "../lib/slab/fort-name.js";
   import { keepsWithoutAProfile, renameProfileWithKeep, savedKeepsWithoutAProfile, savedSlabsWithoutAProfile, slabsWithoutAProfile } from "../lib/keeps/profile-keeps.js";
@@ -198,7 +197,7 @@ const wardrobes = readGameWardrobes(games);
     keepStatus: document.getElementById("keepStatus"),
     savedSlabStatus: document.getElementById("savedSlabStatus"),
     keepRows: document.getElementById("keepRows"),
-    homeFiles: document.getElementById("homeFiles"),
+    profileKeeps: document.getElementById("profileKeeps"),
     replaceKeepInput: document.getElementById("replaceKeepInput"),
     importProfileInput: document.getElementById("importProfileInput"),
     strandedKeeps: document.getElementById("strandedKeeps"),
@@ -567,7 +566,7 @@ const wardrobes = readGameWardrobes(games);
     elements.savedSlabStatus.focus();
   }
 
-  const keepActions = homeFileActions({
+  const keepActions = keepRowActions({
     replaceInput: elements.replaceKeepInput,
     say: (sentence) => { elements.keepStatus.textContent = sentence; },
     sayOutcome: (sentence) => sayOfTheSavedSlab(sentence),
@@ -606,7 +605,7 @@ const wardrobes = readGameWardrobes(games);
       if (thisDrawing !== keepDrawings) return;
     }
 
-    const kindWords = homeFileKindWords(stored);
+    const kindWords = keepKindWords(stored);
     const sentences = kindWords === null ? [] : [kindWords];
     if (stored.status === "keep") sentences.push(`Profile ${profileId} holds ${describeKeep(stored.keep)}.`);
     else if (stored.status === "none") sentences.push(`No keep is saved on profile ${profileId} yet.`);
@@ -657,8 +656,7 @@ const wardrobes = readGameWardrobes(games);
           } finally {
             savedSlabIsBeingMade = false;
           }
-          const word = stored.status === "keep" ? wordForKeep(stored.keep.meta.type) : "keep";
-          const becameOfTheFile = { remade: ` The profile’s ${word} was made again from it.`, left: ` The profile’s ${word} was left as it is, because the slab does not make it.`, none: "" };
+          const becameOfTheFile = { remade: " The profile’s keep was made again from it.", left: " The profile’s keep was left as it is, because the slab does not make it.", none: "" };
           await sayOfTheSavedSlab(result.ok ? `The saved slab is now the slab of profile ${profileId}.${becameOfTheFile[result.stored]}` : result.reason);
         }),
         plainButton("Delete every change", !hasSavedChanges, async () => {
@@ -707,7 +705,7 @@ const wardrobes = readGameWardrobes(games);
       ]));
     }
     elements.keepRows.replaceChildren(...rows);
-    elements.homeFiles.replaceChildren(...savedFileBlocks(stored, made, keepActions));
+    elements.profileKeeps.replaceChildren(...savedFileBlocks(stored, made, keepActions));
 
     const stranded = keepsWithoutAProfile().filter((strandedId) => strandedId !== profileId);
     elements.strandedKeeps.hidden = stranded.length === 0;
@@ -970,15 +968,15 @@ const wardrobes = readGameWardrobes(games);
     border-radius: 6px;
   }
 
-  /* The rows src/lib/keeps/home-file-rows.js draws. The face has the same rules in
+  /* The rows src/lib/keeps/keep-rows.js draws. The face has the same rules in
      src/styles/faces.css, for /fortknight/keep/: change one, change the other. */
-  .keep-rows, #homeFiles :global(.keep-rows) {
+  .keep-rows, #profileKeeps :global(.keep-rows) {
     margin: 0 0 1rem;
     padding: 0;
     list-style: none;
   }
 
-  .keep-rows :global(li), #homeFiles :global(.keep-rows li) {
+  .keep-rows :global(li), #profileKeeps :global(.keep-rows li) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -987,12 +985,12 @@ const wardrobes = readGameWardrobes(games);
     border-top: 1px solid var(--border);
   }
 
-  .keep-rows :global(.keep-row-name), #homeFiles :global(.keep-row-name) {
+  .keep-rows :global(.keep-row-name), #profileKeeps :global(.keep-row-name) {
     flex: 1 1 12rem;
     overflow-wrap: anywhere;
   }
 
-  #homeFiles :global(.keep-row-head), #homeFiles :global(.keep-row-buttons) {
+  #profileKeeps :global(.keep-row-head), #profileKeeps :global(.keep-row-buttons) {
     flex: 1 1 100%;
     display: flex;
     flex-wrap: wrap;
@@ -1000,11 +998,11 @@ const wardrobes = readGameWardrobes(games);
     gap: 0.5rem;
   }
 
-  #homeFiles :global(.keep-row-head .keep-row-name) {
+  #profileKeeps :global(.keep-row-head .keep-row-name) {
     flex: 0 1 auto;
   }
 
-  #homeFiles :global(.saved-fort > .keep-row-buttons) {
+  #profileKeeps :global(.saved-fort > .keep-row-buttons) {
     margin: 0 0 1rem;
   }
 </style>

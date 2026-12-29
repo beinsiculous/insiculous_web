@@ -57,7 +57,7 @@ const stonesWithEmojis = chisel(slabWithEmojis);
 const championKeepWithEmojisSeed = JSON.stringify(makeKeep(stonesWithEmojis, keepHolders(stonesWithEmojis)[0]));
 /** Where the seeded profile's keep is stored. */
 export const SEEDED_KEEP_KEY = keepKey(SEEDED_PROFILE.activeWeightsId);
-/** A saved profile holding the Champion's fort: the state every keep-fed page is audited in. */
+/** A saved profile holding the Champion's keep: the state every keep-fed page is audited in. */
 export const PROFILE_WITH_KEEP_SEED = {
   "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE),
   [SEEDED_KEEP_KEY]: championKeepSeed,
@@ -205,7 +205,7 @@ export const siteAchievements = JSON.stringify({
 });
 
 // Plant the standard localStorage stores before navigation so pages see returning user state: a saved
-// profile holding the Champion's fort, and the games' saves.
+// profile holding the Champion's keep, and the games' saves.
 export async function addPopulatedStateInitScript(target) {
   await target.addInitScript(
     ([settings, keepStorageKey, seed, gameUnlocks, formerKeyUnlocks, siteUnlocks, gameScores, formerGameScores]) => {
@@ -225,7 +225,7 @@ export async function addPopulatedStateInitScript(target) {
 // the tab whose name suggests it. The people are on `Operations`, the days on `Health`, the blocks
 // on `Cleaning`, the rooms on `Work`, the season starts on `Shopping`. A page that found a tab by
 // its name would draw the wrong thing here, so the pages below are audited again with this
-// Champion's fort and its slab saved.
+// Champion's keep and its slab saved.
 const movedSlabBytes = buildSlabFile(inventedTabsAllMoved());
 const movedSlab = await readSlab(movedSlabBytes);
 if (!movedSlab.ok) throw new Error(`the invented slab laid out another way was refused: ${movedSlab.reason}`);
@@ -454,7 +454,7 @@ const takeNewerSlab = async () => {
   return "the pop-up offering the saved changes did not open";
 };
 
-// A knight's keep sent back: Upload on its row of the Keep panel, and the pop-up that comes first,
+// A knight's keep sent back: Upload on its row of the Slabs and Keeps panel, and the pop-up that comes first,
 // which asks about each change, or about the changes saved on the site when there are any.
 const replaceAKeep = async () => {
   const menu = document.querySelector("details.menu");
@@ -463,13 +463,13 @@ const replaceAKeep = async () => {
   const input = document.getElementById("replaceKeepInput");
   if (!(input instanceof HTMLInputElement) || !text) return "the Upload input or the returned keep is missing";
   localStorage.removeItem("gate.returned-keep");
-  // The Keep panel lists the slab's keeps once it has made them.
+  // The Slabs and Keeps panel lists the slab's keeps once it has made them.
   let replace;
   for (let attempt = 0; attempt < 50 && !replace; attempt += 1) {
-    replace = [...document.querySelectorAll("#homeFiles button")].find((button) => button.getAttribute("aria-label") === "Upload: JV");
+    replace = [...document.querySelectorAll("#profileKeeps button")].find((button) => button.getAttribute("aria-label") === "Upload: JV");
     if (!replace) await new Promise((resolve) => setTimeout(resolve, 100));
   }
-  if (!replace) return "the Keep panel has no Upload button for JV’s keep";
+  if (!replace) return "the Slabs and Keeps panel has no Upload button for JV’s keep";
   // The button opens the browser's file chooser, which a script cannot answer: the file is put
   // into the input behind it, as choosing it would.
   replace.click();
@@ -490,10 +490,10 @@ const leaveAKeepsChanges = async () => {
   localStorage.removeItem("gate.returned-keep");
   let replace;
   for (let attempt = 0; attempt < 50 && !replace; attempt += 1) {
-    replace = [...document.querySelectorAll("#homeFiles button")].find((button) => button.getAttribute("aria-label") === "Upload: JV");
+    replace = [...document.querySelectorAll("#profileKeeps button")].find((button) => button.getAttribute("aria-label") === "Upload: JV");
     if (!replace) await new Promise((resolve) => setTimeout(resolve, 100));
   }
-  if (!replace) return "the Keep panel has no Upload button for JV’s keep";
+  if (!replace) return "the Slabs and Keeps panel has no Upload button for JV’s keep";
   replace.click();
   const transfer = new DataTransfer();
   transfer.items.add(new File([text], "JV_FortKnight.json", { type: "application/json" }));
@@ -636,21 +636,21 @@ export const OPENED_ELEMENT_ROUTES = [
       return true;
     },
   })),
-  // The Keep panel's lists: the saved slab, then the fort it builds with the profile's file and each other keep.
+  // The Slabs and Keeps panel's lists: the saved slab, then the fort it builds with the profile's file and each other keep.
   ...[["slab and keeps listed", undefined], ["slab and keeps listed, phone", { width: 390, height: 844 }]].map(([label, viewport]) => ({
     route: "/profile/",
     seed: { ...PROFILE_WITH_KEEP_SEED, [slabKey(SEEDED_PROFILE.activeWeightsId)]: slabText("FortKnight.xlsx", inventedSlabBytes) },
     label,
     shots: true,
     viewport,
-    waitFor: "#homeFiles .saved-fort button",
+    waitFor: "#profileKeeps .saved-fort button",
     open: () => {
       const menu = document.querySelector("details.menu");
       if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
       return true;
     },
   })),
-  // The Keep panel with changes saved on the site: the saved slab's two buttons, no longer darkened.
+  // The Slabs and Keeps panel with changes saved on the site: the saved slab's two buttons, no longer darkened.
   ...[["saved changes listed", undefined], ["saved changes listed, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
     route: "/profile/",
     seed: PROFILE_WITH_SAVED_CHANGES_SEED,
@@ -687,7 +687,7 @@ export const OPENED_ELEMENT_ROUTES = [
       },
     }))
   )),
-  // The options pages draw nothing but a sentence until a slab is saved beside a Champion's fort, so
+  // The options pages draw nothing but a sentence until a slab is saved beside a Champion's keep, so
   // the page sweep sees none of the editor. Three stones: the Overview's three tabs, the widest tab
   // the household has, with columns it keeps off the screen, and the one tab rows are not added to.
   ...["/fortknight/options/", "/fortknight/folkknowledge/options/", "/fortknight/fixknit/options/"].flatMap((route) => (
@@ -750,7 +750,7 @@ export const OPENED_ELEMENT_ROUTES = [
     waitFor: "dialog.changes-dialog[open] button",
     open: openLeavingDialog,
   })),
-  // A knight's saved keep: the pop-up on leaving an options page, the two buttons of the Keep panel,
+  // A knight's saved keep: the pop-up on leaving an options page, the two buttons of the Slabs and Keeps panel,
   // and the Overview drawn from the saved keep with each change highlighted.
   ...[["a knight leaving with saved changes", undefined], ["a knight leaving with saved changes, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
     route: "/fortknight/options/",

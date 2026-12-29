@@ -3,7 +3,7 @@
 // network cut, and the page makes no request of any kind while it does.
 //
 // The built site is loaded once, then the browser context goes offline and every request it attempts
-// is recorded. The whole loop runs inside that: upload an invented slab, save the Champion's fort,
+// is recorded. The whole loop runs inside that: upload an invented slab, save the Champion's keep,
 // download a Knight's keep, load that downloaded file back, and open the pages that draw the saved
 // keep. Then a Champion changes a cell of the slab on an options page, saves it, makes the saved slab
 // the profile's and downloads it, and the downloaded file is read back as a slab. Last, a keep goes
@@ -84,20 +84,20 @@ await offline(async () => {
   check((await status.textContent()) === "Read the slab. 3 keeps can be made from it. It is saved on profile vale-fort.", `unexpected status after the slab: ${await status.textContent()}`);
   // The saved slab is drawn as its fort, which heads the page, and the keeps are not listed a second time.
   await page.waitForFunction(() => document.querySelectorAll("#savedFiles li").length === 3, null, { timeout: 5000 }).catch(() => {});
-  check((await page.locator("#savedFiles li").count()) === 3, "the fort should list three files: the fort file and two keeps");
+  check((await page.locator("#savedFiles li").count()) === 3, "the fort should list three files: the Champion's keep and two keeps");
   check((await page.locator("h1").textContent()) === "Fort: FortKnight", `the page should be headed with the fort's name, not ${await page.locator("h1").textContent()}`);
   check(await page.locator("#keepsPanel").isHidden(), "a slab saved on the profile should not list its keeps apart from the fort");
   const fortText = await page.locator("#savedFiles").textContent();
   check(fortText.includes("Royals — 1") && fortText.includes("Guests — 1"), "the fort should count its royal and its guest");
 
-  await page.getByRole("button", { name: "Set as profile’s fort: RV" }).click();
-  await page.waitForFunction(() => document.getElementById("savedActionStatus").textContent.startsWith("Profile vale-fort now holds RV’s fort."), null, { timeout: 5000 });
+  await page.getByRole("button", { name: "Set as profile’s keep: RV" }).click();
+  await page.waitForFunction(() => document.getElementById("savedActionStatus").textContent.startsWith("Profile vale-fort now holds RV’s keep."), null, { timeout: 5000 });
   // The sentence is said before the fort is drawn again under it.
-  await page.waitForFunction(() => document.getElementById("savedFiles").textContent.includes("RV, this profile’s fort"), null, { timeout: 5000 }).catch(() => {});
-  check((await page.locator("#savedFiles").textContent()).includes("RV, this profile’s fort"), "the fort file's row should say it is the profile's");
-  // The fort file has two buttons, and each knight's keep three.
+  await page.waitForFunction(() => document.getElementById("savedFiles").textContent.includes("RV, this profile’s keep"), null, { timeout: 5000 }).catch(() => {});
+  check((await page.locator("#savedFiles").textContent()).includes("RV, this profile’s keep"), "the Champion's keep's row should say it is the profile's");
+  // The Champion's keep has two buttons, and each knight's keep three.
   await page.waitForFunction(() => document.querySelectorAll("#savedFiles button").length === 8, null, { timeout: 5000 }).catch(() => {});
-  check((await page.locator("#savedFiles button").count()) === 8, "the fort should carry the fort file's two buttons and three for each of the two keeps");
+  check((await page.locator("#savedFiles button").count()) === 8, "the fort should carry the Champion's keep's two buttons and three for each of the two keeps");
 
   const [download] = await Promise.all([
     page.waitForEvent("download"),
@@ -129,7 +129,7 @@ for (const [route, expectation] of [
   ["/fortknight/fixknit/", async () => (await page.locator('#stoneBody [id^="tab-"]').count()) === 1],
   ["/fortknight/funknee/", async () => /does not carry the Fun Knee stone/.test(await page.locator("#stoneStatus").textContent())],
   // The profile page makes the saved slab's keeps again to list them: the slab, the changes saved to it and those saved to the keep, then the fort's file and its two keeps, and the one line that counts its royal and its guest.
-  ["/profile/", async () => page.waitForFunction(() => document.querySelectorAll("#keepRows li").length === 3 && document.querySelectorAll("#homeFiles li").length === 3 && ["Royals — 1", "Guests — 1"].every((count) => document.querySelector("#homeFiles").textContent.includes(count)), null, { timeout: 5000 }).then(() => true, () => false)],
+  ["/profile/", async () => page.waitForFunction(() => document.querySelectorAll("#keepRows li").length === 3 && document.querySelectorAll("#profileKeeps li").length === 3 && ["Royals — 1", "Guests — 1"].every((count) => document.querySelector("#profileKeeps").textContent.includes(count)), null, { timeout: 5000 }).then(() => true, () => false)],
 ]) {
   await page.goto(`${origin}${route}`, { waitUntil: "networkidle" });
   await offline(async () => {
@@ -138,12 +138,12 @@ for (const [route, expectation] of [
   });
 }
 
-// A Champion changes the slab. The profile holds a Knight's keep by now, so the Champion's fort is
+// A Champion changes the slab. The profile holds a Knight's keep by now, so the Champion's keep is
 // set back first; only a Champion's profile edits a slab.
 await page.goto(`${origin}/profile/`, { waitUntil: "networkidle" });
 await offline(async () => {
-  await page.getByRole("button", { name: "Set as profile’s fort: RV" }).click();
-  await page.waitForFunction(() => /holds RV’s fort/.test(document.getElementById("keepStatus").textContent), null, { timeout: 5000 });
+  await page.getByRole("button", { name: "Set as profile’s keep: RV" }).click();
+  await page.waitForFunction(() => /holds RV’s keep/.test(document.getElementById("keepStatus").textContent), null, { timeout: 5000 });
 });
 
 await page.goto(`${origin}/fortknight/options/`, { waitUntil: "networkidle" });
@@ -175,7 +175,7 @@ await offline(async () => {
 await page.goto(`${origin}/profile/`, { waitUntil: "networkidle" });
 await offline(async () => {
   await page.getByRole("button", { name: "Make the saved slab the profile’s slab" }).click();
-  await page.waitForFunction(() => document.getElementById("savedSlabStatus").textContent.startsWith("The saved slab is now the slab of profile vale-fort. The profile’s fort was made again from it."), null, { timeout: 15000 });
+  await page.waitForFunction(() => document.getElementById("savedSlabStatus").textContent.startsWith("The saved slab is now the slab of profile vale-fort. The profile’s keep was made again from it."), null, { timeout: 15000 });
   // The panel is drawn again once the slab's keeps have been made again.
   const isDarkened = await page.waitForFunction(() => [...document.querySelectorAll("#keepRows button")].some((button) => button.textContent.startsWith("Make the saved slab") && button.disabled), null, { timeout: 5000 }).then(() => true, () => false);
   check(isDarkened, "with the saved slab made the profile's, its button should be darkened");
@@ -241,8 +241,8 @@ await offline(async () => {
   returnedKeepText = readFileSync(await download.path(), "utf8");
   check(returnedKeepText.includes("Pack the swimming bag"), "the keep downloaded after should carry the changes");
   // Back on the Champion's device: the fort is the profile's file again.
-  await page.getByRole("button", { name: "Set as profile’s fort: RV" }).click();
-  await page.waitForFunction(() => /holds RV’s fort/.test(document.getElementById("keepStatus").textContent), null, { timeout: 5000 });
+  await page.getByRole("button", { name: "Set as profile’s keep: RV" }).click();
+  await page.waitForFunction(() => /holds RV’s keep/.test(document.getElementById("keepStatus").textContent), null, { timeout: 5000 });
 
   const [chooser] = await Promise.all([
     page.waitForEvent("filechooser"),
@@ -255,7 +255,7 @@ await offline(async () => {
   check((await asking.locator("input[type=checkbox]:checked").count()) === 0, "no change of a keep is ticked before the Champion ticks it");
   await asking.getByLabel(/Pack the swimming bag/).check();
   await asking.getByRole("button", { name: /^Accept JV’s changes to / }).click();
-  await page.waitForFunction(() => document.getElementById("savedSlabStatus").textContent.startsWith("1 change from JV’s keep is now in the slab of profile vale-fort. The profile’s fort was made again from it."), null, { timeout: 15000 });
+  await page.waitForFunction(() => document.getElementById("savedSlabStatus").textContent.startsWith("1 change from JV’s keep is now in the slab of profile vale-fort. The profile’s keep was made again from it."), null, { timeout: 15000 });
 
   // The change that was left is listed, and copied. The browser's clipboard is stood in for, first
   // by one that takes the text and then by one that refuses, since a headless browser's own answer
@@ -297,15 +297,15 @@ await offline(async () => {
   await page.waitForTimeout(250);
 });
 
-// The fort lays its slab out another way. The new slab replaces the profile's and the fort is made
+// The fort lays its slab out another way. The new slab replaces the profile's and the Champion's keep is made
 // again from it; a page that found a tab by its name would now draw the people for the days.
 await page.goto(`${origin}/fortknight/keep/`, { waitUntil: "networkidle" });
 await offline(async () => {
   await page.setInputFiles("#fileInput", { name: "FortKnight.xlsx", mimeType: SPREADSHEET_TYPE, buffer: Buffer.from(buildSlabFile(inventedTabsMoved())) });
   await page.waitForFunction(() => document.getElementById("fileStatus").textContent.startsWith("Read the slab."), null, { timeout: 15000 });
-  // The profile's fort was made from the slab before, so the new slab's is offered beside it.
-  await page.getByRole("button", { name: "Set as profile’s fort: RV, as the slab has it now" }).click();
-  await page.waitForFunction(() => document.getElementById("savedActionStatus").textContent.startsWith("Profile vale-fort now holds RV’s fort."), null, { timeout: 5000 });
+  // The profile's keep was made from the slab before, so the new slab's is offered beside it.
+  await page.getByRole("button", { name: "Set as profile’s keep: RV, as the slab has it now" }).click();
+  await page.waitForFunction(() => document.getElementById("savedActionStatus").textContent.startsWith("Profile vale-fort now holds RV’s keep."), null, { timeout: 5000 });
 });
 for (const [route, selector, words] of [
   ["/fortknight/days/3/", "#fortnight", ["Tuesday", "7:30 AM inspection: Study", "Library story hour"]],

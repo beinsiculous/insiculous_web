@@ -28,7 +28,7 @@
 // added and removed. Save writes into the saved keep (src/lib/keeps/saved-keep.js), which becomes
 // the profile's keep as the saved slab becomes the profile's slab: from the pop-up or the Profile
 // page. What the keep asks of its Champion is whatever differs from the rows as they were handed
-// out, and the Champion takes that into the slab from the Profile page's Keep panel
+// out, and the Champion takes that into the slab from the Profile page's Slabs and Keeps panel
 // (returned-keep.js).
 import FaceLayout from "../layouts/FaceLayout.astro";
 import { HIDDEN_OPTIONS, OVERVIEW_STONE, facePath, optionsMenus, stonePath } from "../lib/faces.js";
@@ -241,7 +241,7 @@ const otherMenus = optionsMenus().filter((menu) => menu.key !== stone.key);
    *  the keep that carries it. The Hidden menu is given only the ones whose rows belong to people:
    *  a tab that is the fort's is said on its own stone's options page. */
   /** Whether the rows of `tab`, in the stone `carried` of `keep`, each belong to someone its
-   *  holder could change them for: in the Guest's keep only the people tab has such a row. */
+   *  holder could change them for: in the Guest keep only the people tab has such a row. */
   function hasSomeonesRows(keep, carried, tab) {
     return keep.meta.type === "Guest" ? carried.types[tab] === "people" : headerThatSaysWhose(carried.types[tab]) !== null;
   }
@@ -258,7 +258,7 @@ const otherMenus = optionsMenus().filter((menu) => menu.key !== stone.key);
 
   /** Whether a keep that is not a Champion's has rows its holder changes on the options menu
    *  `menuKey`: a stone's, or the Hidden menu's, which holds the tabs marked with ! whose rows belong
-   *  to people. Asked through hasRowsToChange either way, so a guest changes only the row of the Guest's keep. */
+   *  to people. Asked through hasRowsToChange either way, so a guest changes only the row of the Guest keep. */
   function hasRowsToChangeOn(keep, menuKey) {
     if (menuKey !== HIDDEN_MENU) return hasRowsToChange(keep, menuKey);
     return keep.stones.some((carried) => hasRowsToChange(keep, carried.meta.stone)

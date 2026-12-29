@@ -10,7 +10,7 @@
 // elements' display, and a browser drops the table semantics of an element whose display is no longer a
 // table's unless its role says so.
 import { cellOf, headersOfRows } from "./read-keep.js";
-import { whoseKeep, wordForKeep } from "./keep-words.js";
+import { keepOfType, whoseKeep } from "./keep-words.js";
 import { profilesCell, profilesSays, savedOver, savedTagOf } from "./saved-marks.js";
 import { shownValue } from "./shown-value.js";
 
@@ -164,11 +164,10 @@ export function renderTabTable(rows, { labelledBy, headers: listed = [], omit = 
   return table;
 }
 
-/** Whose keep this is, in words (whoseKeep), or "the Champion’s fort" with no name. The type of a
- *  named person's is said only by that word. */
+/** Whose keep this is, in words (whoseKeep), or "the Champion’s keep" with no name. */
 export function describeKeep(keep) {
   const { type, person } = keep.meta;
-  return person ? whoseKeep(type, person) : `the ${type}’s ${wordForKeep(type)}`;
+  return person ? whoseKeep(type, person) : `the ${keepOfType(type)}`;
 }
 
 /** The rows the saved changes remove from a tab, as the profile's slab has them, under a line saying

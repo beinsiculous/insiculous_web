@@ -30,14 +30,15 @@ function fortInWords(fortName) {
   return /^fort|fort$/i.test(fortName.trim()) ? fortName.trim() : `Fort ${fortName.trim()}`;
 }
 
-/** The questions asked when the keep of the knight `person` comes back to its Champion. */
-export function questionsAboutAReturnedKeep(person) {
+/** The questions asked when a keep comes back to its Champion: `person` is who holds it, and
+ *  `theirKeep` the keep in words, "JV’s keep" or "the Guest keep". */
+export function questionsAboutAReturnedKeep(person, theirKeep) {
   return {
     askAboutSavedChanges: (count) => askChoice({
       title: "Changes are saved on this site",
       sentences: [
         `A keep is taken into the slab only while the saved slab and the profile’s slab match, and ${count === 1 ? "1 change is" : `${count} changes are`} saved on this site and not in the profile’s slab.`,
-        `Make the saved slab the profile’s slab, or delete every saved change, and ${person}’s keep is looked at next. Cancel leaves everything as it was.`,
+        `Make the saved slab the profile’s slab, or delete every saved change, and ${theirKeep} is looked at next. Cancel leaves everything as it was.`,
       ],
       choices: [
         { value: "make", label: "Make the saved slab the profile’s slab" },
@@ -46,8 +47,8 @@ export function questionsAboutAReturnedKeep(person) {
       cancelLabel: "Cancel",
     }),
     askAboutChanges: (sorted, fortName) => askAboutChanges({
-      title: `Changes in ${person}’s keep`,
-      lead: `This is what differs in ${person}’s keep from the rows as they were handed out. Tick each change to put into the slab. A change left unticked leaves the slab as it was, and Cancel leaves everything as it was.`,
+      title: `Changes in ${theirKeep}`,
+      lead: `This is what differs in ${theirKeep} from the rows as they were handed out. Tick each change to put into the slab. A change left unticked leaves the slab as it was, and Cancel leaves everything as it was.`,
       sorted,
       confirmLabel: `Accept ${person}’s changes to ${fortInWords(fortName)}`,
       tickedAtFirst: false,
@@ -55,11 +56,12 @@ export function questionsAboutAReturnedKeep(person) {
   };
 }
 
-/** List the changes of `person`'s keep that did not go into the slab, to read and to copy. */
-export function showKeepsChangesNotTaken(person, lines) {
+/** List the changes of `theirKeep`, the keep of `person` in words, that did not go into the slab, to
+ *  read and to copy. */
+export function showKeepsChangesNotTaken(person, theirKeep, lines) {
   return showNotTaken({
     title: "Changes that were not taken",
-    lead: `These changes in ${person}’s keep were not put into the slab. Copy them if you want to tell ${person}.`,
+    lead: `These changes in ${theirKeep} were not put into the slab. Copy them if you want to tell ${person}.`,
     lines,
   });
 }

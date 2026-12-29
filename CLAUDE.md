@@ -99,9 +99,9 @@ migration and editor-window gates → `wrangler deploy` → a request to the liv
 ## Invariants (validate.py enforces most of these)
 - Exactly 14 day keys in canonical order in `data/`: `sun-a, mon-b, tue-a, wed-b, thu-a, fri-b, sat-a, sun-b, mon-a, tue-b, wed-a, thu-b, fri-a, sat-b`. This is the `data/` vocabulary only. The face does not use these keys: a slab numbers its days 1 to 14 in a `Day Key` column, and the face shows Day 1 to Day 14.
 - The neutral five-block day: `too-early, early, midday, late, too-late`; only early/midday/late carry a focus and activities. Questionnaire profiles carry their own 2–5 blocks (`weights.*.json` → `blocks`; rule in `docs/questionnaire.md`; a one-focus-block day's block is keyed `flexible` and shown without a header).
-- The site has one face (`docs/app.md`): FortKnight (`/fortknight/`), plus the shared `/profile/` (the studio's skin and chrome, not a face's) and a landing at `/`. The face's menu is `faceNav()` in `src/lib/faces.js`: **My Fort** (`/fortknight/keep/`), a **Stones** dropdown of the eight stones, and **Achievements**. **Fort Knight** leads the dropdown and opens the Overview, which draws that stone; the brand at the left of the bar is the Overview's other link. Every entry has a page, and `scripts/postbuild-check.mjs` check 7 fails the build if one does not, or if a stone has no options page.
+- The site has one face (`docs/app.md`): FortKnight (`/fortknight/`), plus the shared `/profile/` (the studio's skin and chrome, not a face's) and a landing at `/`. The face's menu is `faceNav()` in `src/lib/faces.js`: **Keep** (`/fortknight/keep/`), a **Stones** dropdown of the eight stones, and **Achievements**. **Fort Knight** leads the dropdown and opens the Overview, which draws that stone; the brand at the left of the bar is the Overview's other link. Every entry has a page, and `scripts/postbuild-check.mjs` check 7 fails the build if one does not, or if a stone has no options page.
 - Eight stones. Seven have a page each through `src/pages/fortknight/[stone].astro`: `fixknit`, `forkknife`, `freshkeep`, `folkknowledge`, `foekiss`, `funknee`, `fretknot` (a stone's key without its hyphen, `stonePath()`). The eighth, Fort Knight, is the agenda itself and is drawn on the Overview (`OVERVIEW_STONE` in `src/lib/faces.js`): its page moved there on 2026-12-25, `stonePath()` sends every link to it to the Overview, and `/fortknight/fortknight/` is a redirect stub. `src/lib/keeps/stone-sections.js` draws a stone's tabs for both. A stone's page draws each tab as it stands today (`src/lib/keeps/stone-today.js`): today's rows of a tab kept by day, the season's row of a tab kept by season, the row of the block the clock is in on the blocks tab, each with a button for the rest, a wheel where the tab is kept by a stretch of time, and links between tabs kept by the same seasons. The people tab shows the row of the person the keep is for, with a button for all the fort's knights by the keep each receives. Which tab is which goes by its type (`types` in the stone), never by its name, so a fort that keeps its days on `Health` sees them there. Any other tab with no time in it is a table of all its rows (wherever only one column is drawn, a list under that column's header, not a table), and a tab whose name the fort marked with an exclamation point (`Meals!`, `OFF_SCREEN_MARK`; the code says *starred*, from when the mark was an asterisk) shows nothing but a sentence saying so. Fix Knitt was respelled Fix Knit on 2026-12-24, and `/fortknight/fixknitt/` is a redirect stub.
-- The face writes only into the visitor's own browser. `/fortknight/keep/` (titled My Fort, M, 2026-12-28) takes a slab or a keep file through one input, saves a slab onto the active profile, and draws the fort it builds, each file of which is set as the profile's or downloaded. Once a slab builds a fort the page's heading is `Fort: <name>` and the file button says Upload Keep; it still takes either file. The Overview keeps its prose while no keep is saved and draws the fortnight in its place once one is: two weeks of day tiles round the card of today, which names the season and the block the clock is in with links to their stone pages, the Fort Knight stone's tabs as they stand today (today's tasks under their subjects and its events, each with a button for all fourteen days, and `Shopping` whole), and the wheel of the year's seasons. `/fortknight/days/1/` to `/fortknight/days/14/` draw the same with that day in the card; `src/lib/keeps/fortnight-view.js` draws both, from what `fortnight-plan.js` works out. A day's date comes from the fort's seasons (`src/lib/keeps/fortnight-calendar.js`): a season starts where its cell under the season-start column (a header that starts `Season Start`) says in words and restarts the fortnight on day 1. Words the reader does not know are never guessed at: the days are Day 1 to Day 14 with no dates and the page says why. A page with nothing to show says which of the cases it is: no keep saved, a keep that does not carry this stone, or an empty tab. A profile is created from the buttons on `/` and `/fortknight/`.
+- The face writes only into the visitor's own browser. `/fortknight/keep/` (titled Keep, M, 2026-12-29; it was My Fort for a day) takes a slab or a keep file through one input, saves a slab onto the active profile, and draws the fort it builds, each file of which is set as the profile's or downloaded. Once a slab builds a fort the page's heading is `Fort: <name>` and the file button says Upload Keep; it still takes either file. The Overview keeps its prose while no keep is saved and draws the fortnight in its place once one is: two weeks of day tiles round the card of today, which names the season and the block the clock is in with links to their stone pages, the Fort Knight stone's tabs as they stand today (today's tasks under their subjects and its events, each with a button for all fourteen days, and `Shopping` whole), and the wheel of the year's seasons. `/fortknight/days/1/` to `/fortknight/days/14/` draw the same with that day in the card; `src/lib/keeps/fortnight-view.js` draws both, from what `fortnight-plan.js` works out. A day's date comes from the fort's seasons (`src/lib/keeps/fortnight-calendar.js`): a season starts where its cell under the season-start column (a header that starts `Season Start`) says in words and restarts the fortnight on day 1. Words the reader does not know are never guessed at: the days are Day 1 to Day 14 with no dates and the page says why. A page with nothing to show says which of the cases it is: no keep saved, a keep that does not carry this stone, or an empty tab. A profile is created from the buttons on `/` and `/fortknight/`.
 - `/fortknight/{build,questionnaire,assistant,ask}/` hard-404 by ruling. Removals get no redirect stub, which is scoped to moves: `myfort`, `settings`, `allocations`, `fortnight`, `fortknight` and `fixknitt` keep theirs, because their targets are alive.
 - Ten categories: `meals, cleaning, work, spirituality-development, friends-family, health, operations, events, shopping, tasks` (+ `flexible` pseudo-focus). The set is closed. On a slab each category is one tab, and the ten tabs are cut into eight stones because the Fort Knight stone takes `Shopping`, `Events` and `Tasks` (`STONES` in `src/lib/slab/contract.js`; `data/schema/stone.schema.json` enumerates both). Subjects are a fort's own, and `data/categories.json` is the shipped default. The category is `work`, not `working`.
 - **Not built yet:** category slabs (a tab that points at one is refused), a Public keep (royals and guests are counted on the page; a royal has no keep of their own, ruling 114), a ruled season rule for a fort that does not start on a Sunday, and defaults for an empty tab. A slab is refused without its people, its fourteen days and a season, and nothing is filled in for them.
@@ -143,7 +143,7 @@ added to, and the games' saves go through `restoreGameProgress`. Game progress i
 exported no other way: the page has no button for it alone. A game progress backup exported on its
 own before that (`format: "beinsiculous.game-progress"`) is still restored by **Import profile**,
 which changes no profile for it. The only files that come out of or go
-into a profile on their own are a slab (`.xlsx`) and a home file (a keep or a fort, `.json`).
+into a profile on their own are a slab (`.xlsx`) and a keep (`.json`).
 
 **Delete profile deletes everything, after a pop-up** (M, 2026-12-28). The button on `/profile/`
 opens `askToDeleteProfile` (`src/lib/delete-profile-dialog.js`), which says what goes, that it cannot
@@ -164,17 +164,17 @@ refused before anything is touched.
 **A slab is saved on the profile** (M, 2026-12-26). A slab that reads on `/fortknight/keep/` is stored
 as the file it was under `beinsiculous.fort-knight-slab.<profileId>` (`src/lib/keeps/slab-store.js`),
 replacing the one before it; `profile-keeps.js` moves it on rename and deletes it with the profile. With
-no profile saved, choosing a slab or a keep first opens the profile namer. The Keep panel of `/profile/`
-lists the slab (Delete, Download) and the changes saved on the site, says which kind of home file
-the profile holds (a keep or a fort; a Castle is not built), and then, as My Fort
-(`/fortknight/keep/`) does, draws the fort the slab builds: the fort file, each knight's
+no profile saved, choosing a slab or a keep first opens the profile namer. The Slabs and Keeps panel of `/profile/`
+lists the slab (Delete, Download) and the changes saved on the site, says which kind of keep
+the profile holds (a Champion's keep, a Knight's keep or a Guest keep), and then, as the Keep page
+(`/fortknight/keep/`) does, draws the fort the slab builds: the Champion's keep, each knight's
 keep, and a line each counting the royals and the guests (`Royals — 5`, `Guests — 2`): a royal has
-no keep of their own and the guests share the one Guest's keep, whose own row is not counted as a
+no keep of their own and the guests share the one Guest keep, whose own row is not counted as a
 guest (rulings 114 and 115) and which is downloaded from the button under the guests' count. The
 profile's own file has Remove from profile and Download under its name, and each other has Set as
-profile’s keep (or fort) beside its name and Download under it, with Upload on a Knight's for a
+profile’s keep beside its name and Download under it, with Upload on a Knight's for a
 Champion (M, 2026-12-28; the button was Replace). One module draws both and
-holds what the buttons do (`src/lib/keeps/home-file-rows.js`); the keeps are made again from the
+holds what the buttons do (`src/lib/keeps/keep-rows.js`); the keeps are made again from the
 stored bytes by `src/lib/keeps/keeps-of-slab.js`. The Achievements panel holds
 the board and each game's progress and high scores together.
 
@@ -234,7 +234,7 @@ alone would reintroduce naming drift. The face branches `fortknightdev` and `for
 chain's playgrounds, never merge, and are local-only as of 2026-08-29 — deleted from origin and kept
 off it by tracked `hooks/pre-push`, installed by the working set's `scripts/setup.sh`.
 
-The face's routes: the Overview (`/fortknight/`), My Fort (`/fortknight/keep/`), the
+The face's routes: the Overview (`/fortknight/`), the Keep page (`/fortknight/keep/`), the
 fourteen day pages (`/fortknight/days/1/` to `/fortknight/days/14/`), the seven stone pages, the
 eight options pages, the Hidden options page and `/fortknight/achievements/`; beside them `/profile/` and the studio pages. The landing page shows the
 six games under its “The games” heading as a row of capsule-art tiles, each a link to its play page. Fork Knife's
@@ -293,7 +293,7 @@ tried by hand on a real slab, outside every repository, in Google Sheets and Lib
 **A Champion edits the slab on an options page** (2026-12-27). Each stone has one:
 `/fortknight/options/` for the Fort Knight stone and `/fortknight/<stone>/options/` for the other
 seven (`stoneOptionsPath()`, `src/components/StoneOptions.astro`), reached by an **Options** button
-that a stone's page and the Overview show only once their script has read a Champion's fort. The page
+that a stone's page and the Overview show only once their script has read a Champion's keep. The page
 draws every row of the stone's tabs as a disclosure of labelled inputs, called by its `Description`
 cell where the tab has that column on the screen and the row has it filled (M, 2026-12-28; the tasks
 tab must have the column and the events tab is read for it) and otherwise by its first cells, and
@@ -343,12 +343,12 @@ slab's (`saved-slab.js`). **A Champion's pages draw the saved slab while there i
 or added row is tinted and tagged in words, what the profile's slab says goes under each changed
 cell, and a removed row is listed under its tab as the profile's slab still has it. Above them
 are **Accept changes**, which makes the saved slab the profile's, and **Delete all changes**
-(`saved-changes-bar.js`), the same two actions as the Keep panel's; each redraws the page in place
-and is refused when another tab has changed what the page shows. The stored fort,
+(`saved-changes-bar.js`), the same two actions as the Slabs and Keeps panel's; each redraws the page in place
+and is refused when another tab has changed what the page shows. The stored keep,
 a downloaded profile and the keeps a slab makes are still the profile's slab's. A change is the
 difference between the two files' rows, paired by slab row number (`changes.js`); nothing keeps a
 list of edits. Leaving an options page with changes saved opens a pop-up (make the saved slab the
-profile's, leave it saved, or stay), and the Keep panel of `/profile/` carries the same two actions
+profile's, leave it saved, or stay), and the Slabs and Keeps panel of `/profile/` carries the same two actions
 as buttons, darkened while the two slabs match. Making the saved slab the profile's makes the stored
 fort or keep again when it is the same person's. A newer slab chosen on `/fortknight/keep/`, or a
 profile imported over this one, while changes are saved first offers each change to the new slab
@@ -377,7 +377,7 @@ changed task or event has a day from 1 to 14 and a `Category` naming one of the 
 differ from the profile's keep's. The knight's pages draw it with each change marked and the same
 **Accept changes** and **Delete all changes** above (`saved-view.js` hands either kind to
 `saved-changes-bar.js`, and a mark says which under `SAVED_OVER`), leaving an options page opens
-the same pop-up, and the Keep panel of `/profile/` has the same two buttons. A change between the
+the same pop-up, and the Slabs and Keeps panel of `/profile/` has the same two buttons. A change between the
 two keeps is paired by slab row number, and a row the knight added, which has none, by what it
 holds. A downloaded keep and a downloaded profile carry the profile's keep, so the Champion gets a
 change only once it is accepted. The saved keep does not outlive the keep it was saved over:
@@ -388,7 +388,7 @@ lists what a keep asks of its Champion: that is what differs between `handedOut`
 rows (`knightsChanges`), so a change made in the file reads the same.
 
 **A keep comes back to its Champion** (2026-12-27). On a Champion's profile each Knight's keep in the
-Keep panel of `/profile/`, and on My Fort (`/fortknight/keep/`), has **Upload** beside Download, which takes the file a knight sent back
+Slabs and Keeps panel of `/profile/`, and on the Keep page (`/fortknight/keep/`), has **Upload** beside Download, which takes the file a knight sent back
 (`src/lib/keeps/returned-keep.js`, `takeReturnedKeep`). The file is read and checked first: one that
 is not a keep, is another fort's (both names said) or is not that person's keep is refused in a
 sentence. A keep is taken in only while no changes are saved on the site, so with some saved a pop-up
@@ -402,7 +402,7 @@ tab that is the fort's, or leaves a row naming nobody of the knight's; and other
 tick box, unticked, since each needs the Champion's approval. A removed row that names several
 people has three answers in place of the box: keep it for everyone, keep it for the others only
 (the `Category` cell loses the knight's code), or remove it. The approved changes are patched into
-the profile's slab and the stored fort is made again, in one `writeTogether`
+the profile's slab and the stored keep is made again, in one `writeTogether`
 (`storeSlabWithItsFile` in `saved-slab.js`), and what was left or rejected is listed after with a
 button that copies it. The page then says to send the knight a new keep.
 
@@ -415,10 +415,13 @@ season-start column, as the fort headed it. The stone that holds the days tab al
 `fortnight.startWeekday`, the weekday of day 1: Fix Knit when the fort keeps its days on
 `Operations`, and whichever stone holds them otherwise.
 
-**A Champion has a fort and a knight has a keep** (M, 2026-12-26). A fort is what a slab builds: the
-keep files and the Champion's own fort file. The Champion's file is still a keep in the code and the
-format (`meta.format: "fort-knight-keep"`, `type: "Champion"`); only its name in words is a fort, and
-`wordForKeep()` in `src/lib/keeps/keep-words.js` is where a page gets the word.
+**Every such file is a keep: a Commander's keep, a Champion's keep, a Knight's keep or a Guest keep** (M, 2026-12-29,
+rulings 119 and 120; it was "home file", and a Champion's was called a fort, from 2026-12-26). A fort is the
+household and what its slab builds, never a file. The format is one
+(`meta.format: "fort-knight-keep"`), and `keepOfType()` and `whoseKeep()` in
+`src/lib/keeps/keep-words.js` are where a page gets the words: a person's keep is "[CODE]’s keep" whatever its type
+("RV’s keep"), the shared one "the Guest keep", and a type "a Champion’s keep". A Commander's keep
+and the castle a fort lives in (ruling 120) are not built.
 
 **The keep** is made from the stones for one person by `src/lib/keeps/make-keep.js`:
 `{ meta: { format: "fort-knight-keep", version, type, person, fort }, stones }`. `fort` is the fort's
@@ -435,7 +438,7 @@ names a person Guest is refused on Save and when the keep comes back. It
 holds that row as the screen shows it (no cell of a column the fort keeps off the screen, but for
 one that ends in the mark), and what every keep is given
 below; no task or event is anybody's in it, and its one row is handed out. It downloads as
-`Guest_[Fort Name].json`. **A Guest's keep comes back by its name** (M, 2026-12-28, ruling 117).
+`Guest_[Fort Name].json`. **A Guest keep comes back by its name** (M, 2026-12-28, ruling 117).
 A guest changes that one row on the options page of the stone that holds the people tab, `Code`
 included and `Keep` and `Responsibility` not, and adds no task or event (`knights-keep.js`): a
 name of their own needs a code of their own, and under the name Guest the row keeps its code. On a
@@ -446,10 +449,10 @@ saved as a guest on the slab once the Champion ticks it: the row whose `Name` an
 is brought up to the file, and a row is added when none does. A new guest whose code someone of
 the fort already has, or who sent none, has a **Code** box under the tick box, the one thing a
 Champion types in the pop-up, and the pop-up stays open until the code is one nobody has. With
-the name Guest the file is the Guest's keep itself, and what differs in its row from what was
+the name Guest the file is the Guest keep itself, and what differs in its row from what was
 handed out is asked about there too, each with a tick box; anything beyond that row,
 and `Code`, `Keep` and `Responsibility`, is rejected. Either way the saved changes are settled
-first and the stored fort is made again, as for a knight's keep. A **Champion's**
+first and the stored keep is made again, as for a knight's keep. A **Champion's**
 keep is every stone whole. A **Knight's** keep holds the people tab's row of each of their people, the `Events`
 and `Tasks` rows whose `Category` cell names one of them (a knight's people are the knight and the
 royals and guests their `Responsibility` cell names, by code or by the fort's name for all of them;
@@ -497,7 +500,7 @@ second pass of the accessibility gate only.
 
 **The offline gate** (`scripts/offline-check.mjs`, `npm run offline`, in `npm run verify` and the
 deploy workflow) is "never an Insiculous database" as a check. With the network cut it uploads the
-invented slab, saves the Champion's fort, downloads a Knight's keep, loads that file back and opens
+invented slab, saves the Champion's keep, downloads a Knight's keep, loads that file back and opens
 the pages that draw the saved keep, then changes a cell on an options page, saves it, makes the saved
 slab the profile's, downloads that slab and reads it back, then changes a Knight's keep on an options
 page, makes the saved keep the profile's, downloads it, replaces that knight's keep with the file on the Champion's profile, approves one

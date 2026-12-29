@@ -3,7 +3,7 @@
 //
 // A knight's people are the knight, and the royals and guests their `Responsibility` cell names: by
 // code, several joined by `&`, or every one of them when the cell says the fort's name. The row of
-// the Guest's keep is a file to hand out and nobody a knight looks after (guests-row.js). A row is the
+// the Guest keep is a file to hand out and nobody a knight looks after (guests-row.js). A row is the
 // knight's when it is the row of one of their people on the people tab, or an `Events` or `Tasks` row
 // whose `Category` cell names one of them, alone or among several. Which tab is which is its type
 // (tab-types.js): a fort keeps its people on whichever tab suits it.

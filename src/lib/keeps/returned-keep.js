@@ -3,7 +3,7 @@
 //
 // A knight changes their keep, on the site or in the file, and sends the file back. Everything in it
 // is a request. Nothing the file says about itself is trusted: who the knight is comes from the row
-// of the Keep panel Upload was pressed on, and which rows are theirs is worked out again from the
+// of the Slabs and Keeps panel Upload was pressed on, and which rows are theirs is worked out again from the
 // Champion's own slab (knights-rows.js). The file only says what its holder wants changed, as what
 // differs between the rows it was handed and the rows it has now (changes.js).
 //
@@ -16,7 +16,7 @@ import { ROW_FORMULAS, ROW_NUMBER } from "../slab/row-facts.js";
 import { tabOfType } from "../slab/tab-types.js";
 import { changedHeaders, changesBetween, sameValue } from "./changes.js";
 import { guestsOwnRow } from "./guests-own-row.js";
-import { whoseKeep, wordForKeep } from "./keep-words.js";
+import { keepOfType, whoseKeep } from "./keep-words.js";
 import { HEADERS_ONLY_A_CHAMPION_CHANGES, TABS_A_KNIGHT_ADDS_TO, WHY_NO_KNIGHT_NAMES_A_ROW_GUEST } from "./knights-keep.js";
 import { codesOf, headerThatSaysWhose, isOneOfTheirRows, knightsPeople } from "./knights-rows.js";
 import { readKeepText, typesOfKeep } from "./read-keep.js";
@@ -40,8 +40,8 @@ export function readReturnedKeep(text, holder, fortName) {
     return { ok: false, reason: `That file is of the fort ${fort}, and this profile’s slab is the fort ${fortName}’s.` };
   }
   if (type !== holder.type || normalizeName(person) !== normalizeName(holder.person)) {
-    const whose = person === null ? `a ${type}’s ${wordForKeep(type)}` : whoseKeep(type, person);
-    return { ok: false, reason: `That file is ${whose}, and Upload was pressed on ${holder.person}’s ${wordForKeep(holder.type)}.` };
+    const whose = person === null ? `a ${keepOfType(type)}` : whoseKeep(type, person);
+    return { ok: false, reason: `That file is ${whose}, and Upload was pressed on ${whoseKeep(holder.type, holder.person)}.` };
   }
   return { ok: true, keep: read.keep };
 }
@@ -239,20 +239,20 @@ export async function takeReturnedKeep({ profileId, holder, text }, { askAboutSa
   const slab = ready.slabs.profiles;
   // The saved changes may have taken the person out of the slab, or given them another keep.
   const isStillNamed = peopleRowsOf(slab).some((row) => normalizeName(row.Code) === normalizeName(holder.person) && row.Keep === holder.type);
-  if (!isStillNamed) return { status: "refused", reason: `The slab no longer names ${holder.person} a ${holder.type}’s ${wordForKeep(holder.type)}.`, settled: ready.settled };
+  if (!isStillNamed) return { status: "refused", reason: `The slab no longer names ${holder.person} a ${keepOfType(holder.type)}.`, settled: ready.settled };
   return takeSorted(ready, sortKnightsChanges(slab, ready.keep, holder.person, ready.slabs.fortName), askAboutChanges);
 }
 
-// ----- the Guest's keep -----
+// ----- the Guest keep -----
 //
-// Every guest of a fort is handed the same Guest's keep, so the file that comes back says who its
+// Every guest of a fort is handed the same Guest keep, so the file that comes back says who its
 // guest is: the name in its row. With a name of the guest's own the row is saved as that guest on
-// the slab, a row of its own beside the Guest's keep's, once the Champion ticks it in the pop-up a
+// the slab, a row of its own beside the Guest keep's, once the Champion ticks it in the pop-up a
 // knight's changes are asked about in; a code that cannot go in, because someone of the fort has
 // it, is typed again there, and nothing else is. With the name still Guest the file is the Guest's
 // keep itself, and what was changed in its row is asked about the same way.
 
-/** Read the text of a file as a Guest's keep of the fort `fortName`. Returns `{ ok: true, keep }`,
+/** Read the text of a file as a Guest keep of the fort `fortName`. Returns `{ ok: true, keep }`,
  *  or `{ ok: false, reason }` in one sentence. */
 export function readReturnedGuestsKeep(text, fortName) {
   const read = readKeepText(text);
@@ -262,15 +262,15 @@ export function readReturnedGuestsKeep(text, fortName) {
     return { ok: false, reason: `That file is of the fort ${fort}, and this profile’s slab is the fort ${fortName}’s.` };
   }
   if (type !== "Guest") {
-    const whose = person === null ? `a ${type}’s ${wordForKeep(type)}` : whoseKeep(type, person);
-    return { ok: false, reason: `That file is ${whose}, and Upload was pressed on the Guest’s keep.` };
+    const whose = person === null ? `a ${keepOfType(type)}` : whoseKeep(type, person);
+    return { ok: false, reason: `That file is ${whose}, and Upload was pressed on the Guest keep.` };
   }
   return { ok: true, keep: read.keep };
 }
 
 const saysGuest = (value) => normalizeName(value) === normalizeName("Guest");
 
-/** The row of a Guest's keep that is its guest's, as `{ cells, formulas }`, or null when the file
+/** The row of a Guest keep that is its guest's, as `{ cells, formulas }`, or null when the file
  *  has none (guests-own-row.js). */
 function guestsRowOf(keep) {
   const own = guestsOwnRow(keep);
@@ -328,15 +328,15 @@ function entryThatSavesAGuest(slab, guest) {
   };
 }
 
-/** Sort what `keep`, the Guest's keep still named Guest, asks to change against `slab`: only its
+/** Sort what `keep`, the Guest keep still named Guest, asks to change against `slab`: only its
  *  own row of the people tab is a guest's to change, and of that not what only a Champion says. */
 export function sortGuestsChanges(slab, keep) {
   const peopleTab = tabOfType(slab.types, "people");
   const guestsRow = rowsOfTab(slab, peopleTab).find((row) => isTheGuestsKeepRow(row));
   const typesWhenMade = typesOfKeep(keep);
   const whyNotTheGuests = (change) => {
-    if (change.tab !== peopleTab || change.kind !== "changed") return "A Guest’s keep changes only its own row of the people tab.";
-    if (change.rowNumber !== guestsRow[ROW_NUMBER]) return `Row ${change.rowNumber} of the slab’s ${change.tab} tab is not the row of the Guest’s keep.`;
+    if (change.tab !== peopleTab || change.kind !== "changed") return "A Guest keep changes only its own row of the people tab.";
+    if (change.rowNumber !== guestsRow[ROW_NUMBER]) return `Row ${change.rowNumber} of the slab’s ${change.tab} tab is not the row of the Guest keep.`;
     const locked = changedHeaders(change).find((header) => HEADERS_ONLY_A_CHAMPION_CHANGES.includes(header));
     return locked === undefined ? null : `${locked} is changed by the fort’s Champion only.`;
   };
@@ -352,7 +352,7 @@ export function sortGuestsChanges(slab, keep) {
   });
 }
 
-/** Take a Guest's keep that came back into the slab of the profile `profileId`. `text` is the
+/** Take a Guest keep that came back into the slab of the profile `profileId`. `text` is the
  *  file's text, and the questions are takeReturnedKeep's. Resolves what takeReturnedKeep does. A
  *  guest with a name of their own is one entry in `askAboutChanges`, the row to add or to bring up
  *  to the file, with the code to type when theirs cannot go in (entryThatSavesAGuest), and resolves:
@@ -367,7 +367,7 @@ export async function takeReturnedGuestsKeep({ profileId, text }, { askAboutSave
   const { texts, slabs, keep, settled } = ready;
   const refused = (reason) => ({ status: "refused", reason, settled });
   const slab = slabs.profiles;
-  if (!peopleRowsOf(slab).some((row) => isTheGuestsKeepRow(row))) return refused("The slab no longer has a row named Guest, so the fort hands out no Guest’s keep to take back.");
+  if (!peopleRowsOf(slab).some((row) => isTheGuestsKeepRow(row))) return refused("The slab no longer has a row named Guest, so the fort hands out no Guest keep to take back.");
   const guest = guestsRowOf(keep);
   if (guest === null) return refused("That keep has no guest’s row in it.");
   if (!Object.hasOwn(guest.cells, NAME_HEADER) || namesTheGuestsKeep(guest.cells[NAME_HEADER])) return takeSorted(ready, sortGuestsChanges(slab, keep), askAboutChanges);

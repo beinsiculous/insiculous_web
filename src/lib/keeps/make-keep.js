@@ -4,7 +4,7 @@
 // network, no login, nothing to revoke. Who receives which keep is the fort's own choice, written in the
 // `Keep` column of its people tab.
 //
-// A person receives only their own part. The Champion's fort is every stone whole. A Knight's keep is
+// A person receives only their own part. The Champion's keep is every stone whole. A Knight's keep is
 // their own row of the people tab and the events and tasks that name them, with what every knight
 // shares: the fortnight's days and the day's blocks whole, and of any other tab the columns the site
 // reads, which is the seasons and when each starts, what gives the days their dates. A row that names
@@ -16,7 +16,7 @@
 // A knight who looks after royals or guests, by the `Responsibility` cell of their own row, receives
 // those people's rows as they receive their own. knights-rows.js holds that rule.
 //
-// A royal has no keep of their own. Every guest of a fort is handed the same Guest's keep, made from
+// A royal has no keep of their own. Every guest of a fort is handed the same Guest keep, made from
 // the one row of the people tab that guests-row.js says is its row: that row as the screen shows it,
 // which is without the cells its fort keeps off the screen, and what every keep is given. It carries no task or event as anybody's. Its one
 // row is handed out, for a guest to put their own name and code in and send back (returned-keep.js).
@@ -122,7 +122,7 @@ function knightsStones(stones, person, fortName) {
   return stonesCutFor(stones, (type, row) => isOneOfTheirRows(type, row, people, everyCode), { ownRowsAsShown: false, handsOut: true });
 }
 
-/** The stones of the Guest's keep, whose row of the people tab has the code `person`: that row as
+/** The stones of the Guest keep, whose row of the people tab has the code `person`: that row as
  *  the screen shows it, and what every keep is given. A task or an event that names the row's code is
  *  not a guest's, and the row's `Responsibility` cell brings nobody else's row. The row is handed
  *  out, so what a guest changed in it can be told when the keep comes back. */
@@ -196,7 +196,7 @@ function stonesCutFor(stones, isTheirs, { ownRowsAsShown, handsOut }) {
 function stonesFor(stones, holder, fortName) {
   if (holder.type === "Champion") return stones;
   if (holder.type === "Knight") return knightsStones(stones, holder.person, fortName);
-  // Asked of the stones, never of the holder: only the row the fort hands out makes a Guest's keep.
+  // Asked of the stones, never of the holder: only the row the fort hands out makes a Guest keep.
   const isTheHandedOutRow = peopleRowsOf(stones).some((row) => normalizeName(row.Code) === normalizeName(holder.person) && isTheGuestsKeepRow(row));
   if (!isTheHandedOutRow) throw new Error(`${holder.person} is a guest the fort received, and no keep is made for one.`);
   return guestsStones(stones, holder.person);

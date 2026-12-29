@@ -510,7 +510,7 @@ main a.fortnight-cell.fortnight-cell-today[aria-current="page"] { border-color: 
 .keeps-list { margin: 0 0 1rem; padding: 0; list-style: none; }
 .keeps-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
 .keeps-list .keeps-who { flex: 1 1 14rem; overflow-wrap: anywhere; }
-/* The rows src/lib/keeps/home-file-rows.js draws. /profile/ wears the studio's skin and has the same
+/* The rows src/lib/keeps/keep-rows.js draws. /profile/ wears the studio's skin and has the same
    three rules in its own <style>: change one, change the other. */
 .keep-rows { margin: 0 0 1rem; padding: 0; list-style: none; }
 .keep-rows li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.6rem 0; border-top: 1px solid var(--line); }

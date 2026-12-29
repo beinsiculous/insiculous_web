@@ -367,7 +367,7 @@ function checkPeople(tab, { rows, columnOf }) {
   const guestsKeepRows = rows.filter(isTheGuestsKeepRow);
   if (guestsKeepRows.length > 1) {
     throw new SlabRefusal(
-      `The \`${tab}\` tab has ${guestsKeepRows.length} rows whose \`${NAME_HEADER}\` and \`Keep\` cells both say Guest, rows ${guestsKeepRows.map((row) => row[ROW_NUMBER]).join(" and ")}; a fort hands out one Guest's keep, so keep one of them. Every other guest goes by their own name.`,
+      `The \`${tab}\` tab has ${guestsKeepRows.length} rows whose \`${NAME_HEADER}\` and \`Keep\` cells both say Guest, rows ${guestsKeepRows.map((row) => row[ROW_NUMBER]).join(" and ")}; a fort hands out one Guest keep, so keep one of them. Every other guest goes by their own name.`,
     );
   }
   return people;

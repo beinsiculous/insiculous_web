@@ -358,7 +358,7 @@ export function inventedTabsWithStars() {
 /** The code of the row `withAGuestsKeep` adds, and what its `Notes` cell says. */
 export const INVENTED_GUESTS_KEEP = Object.freeze({ code: "GS", notes: "The spare key is with the neighbour" });
 
-/** `tabs` with a `Name` column on `Friends&Family` and a row for the Guest's keep the fort hands out:
+/** `tabs` with a `Name` column on `Friends&Family` and a row for the Guest keep the fort hands out:
  *  `Name` and `Keep` both say Guest. Every other row is named by its code, so `CR` stays a guest
  *  whose file the fort received. Returns `tabs`. */
 export function withAGuestsKeep(tabs) {

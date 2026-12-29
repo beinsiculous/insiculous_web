@@ -178,9 +178,9 @@ The example shows one of the keep's stones, with one row of each tab.
 
 - `meta.type` is the type of keep. This site makes `Champion`, `Knight` and `Guest`. A slab's royals and
   guests are counted on the page: a royal has no keep of their own, and all of a fort's guests
-  receive the one Guest's keep (rulings 114 and 115); a Public keep is not made.
+  receive the one Guest keep (rulings 114 and 115); a Public keep is not made.
 - `meta.person` is who the keep is for: the `Code` cell of their row on the people tab. In the
-  Guest's keep it is the code of the row the keep is made from, which is nobody's own.
+  Guest keep it is the code of the row the keep is made from, which is nobody's own.
 - `meta.fort` is the fort's name: the name of its slab's file without `.xlsx`, or `FortKnight`
   when the file has no name to give (`fortNameOfSlab` in `src/lib/slab/fort-name.js`). The name
   is not inside the spreadsheet, so whatever reads a slab or makes a keep is told it.
@@ -188,7 +188,7 @@ The example shows one of the keep's stones, with one row of each tab.
 
 Who receives which keep is the fort's choice, written in the `Keep` column of its people tab.
 
-### What a Champion's fort carries
+### What a Champion's keep carries
 
 Every stone, whole: all eight, in the order of the table above.
 
@@ -209,11 +209,11 @@ What travels goes by a tab's type, on whichever tab the fort keeps it:
 | any but `people` | a tab whose name ends in `@` in the slab: every row, whole |
 | any | a column whose header ends in `@` in the slab: every row of its tab, other people's included, with that column |
 
-### What the Guest's keep carries
+### What the Guest keep carries
 
 One row of the people tab makes it: the row whose `Name` cell says Guest, in any letter case, and
 whose `Keep` cell says Guest (`src/lib/slab/guests-row.js`). A slab with two such rows is refused,
-and one with none makes no Guest's keep. Every other row that says Guest is a guest file the fort
+and one with none makes no Guest keep. Every other row that says Guest is a guest file the fort
 received.
 
 It carries what the table above gives a Knight's keep, with three differences. Of the people tab it
@@ -233,7 +233,7 @@ A tab none of which travels is not in the keep, and `types` and `roles` say noth
 fort that wants every knight to have it marks it `Shopping@`.
 
 - **A knight's people** are the knight and the royals and guests the knight looks after (never
-  the row of the Guest's keep, which is nobody of the fort), which the
+  the row of the Guest keep, which is nobody of the fort), which the
   `Responsibility` cell of the knight's own row says: their codes, several joined
   by `&`, or the fort's name for every royal and every guest. It never reaches another knight, the
   Champion or a row given no keep, and a slab whose cell says otherwise is refused.
@@ -256,7 +256,7 @@ fort that wants every knight to have it marks it `Shopping@`.
   a row, removes its entry from `rowNumbers`, `formulas` and `fixed` too.
 - A knight is matched by name whatever the letter case and spacing of the cell that names them.
 - A row whose `Category` cell names a category, not a person, belongs to the fort and stays in the
-  Champion's fort.
+  Champion's keep.
 - A tab or a column whose name starts with `000` in the slab is not read: it is in no stone and no
   keep, the Champion's included.
 - A stone lists what its fort marked with `@` under `shared` (headers, by tab) and `sharedTabs`, as

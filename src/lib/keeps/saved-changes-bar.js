@@ -1,5 +1,5 @@
 // What a page that draws the saved slab, or a knight's saved keep, says above it, and the two
-// buttons that settle the saved changes as the Keep panel of the profile page does: one accepts
+// buttons that settle the saved changes as the Slabs and Keeps panel of the profile page does: one accepts
 // them, so the saved slab becomes the profile's slab or the saved keep its keep, and one deletes them.
 import { deleteSavedKeepChanges, makeSavedKeepTheProfiles } from "./saved-keep.js";
 import { deleteSavedChanges, makeSavedSlabTheProfiles } from "./saved-slab.js";
@@ -29,8 +29,8 @@ function saidAloud(className, text) {
 }
 
 const BECAME_OF_THE_FORT = {
-  remade: " The profile’s fort was made again from it.",
-  left: " The profile’s fort was left as it is, because the slab does not make it; the Profile page lists what the slab makes.",
+  remade: " The profile’s keep was made again from it.",
+  left: " The profile’s keep was left as it is, because the slab does not make it; the Profile page lists what the slab makes.",
   none: "",
 };
 

@@ -86,9 +86,9 @@ test('a keep of a type not made yet is refused, not guessed at', async () => {
   assert.throws(() => makeKeep(stones, { person: 'GF', type: 'Royal', made: false }), /Royal's keep is not made yet/);
 });
 
-// ----- the Guest's keep -----
+// ----- the Guest keep -----
 
-test('a Guest\'s keep is made for the one row named Guest, and for no other guest', async () => {
+test('a Guest keep is made for the one row named Guest, and for no other guest', async () => {
   const stones = await stonesOf(withAGuestsKeep(inventedTabs()));
   const holders = keepHolders(stones);
   assert.deepEqual(holders.filter((holder) => holder.type === 'Guest'), [
@@ -106,7 +106,7 @@ test('a row named Guest that is not a guest by its Keep cell hands out nothing',
   assert.deepEqual(keepHolders(await stonesOf(tabs)).filter((holder) => holder.made).map((holder) => holder.type), ['Champion', 'Knight', 'Knight']);
 });
 
-test('the Guest\'s keep holds its row as the screen shows it and what every keep is given, and hands out that row alone', async () => {
+test('the Guest keep holds its row as the screen shows it and what every keep is given, and hands out that row alone', async () => {
   const tabs = withAGuestsKeep(inventedTabsWithStars());
   // A task and an event that name the row's code, and a Responsibility that names a royal: none makes a row a guest's.
   rowsOf(tabs, 'Tasks')[1][1] = INVENTED_GUESTS_KEEP.code;
@@ -151,7 +151,7 @@ test('a cell of the Guest\'s row that the fort shows in a column kept off the sc
   assert.equal(readKeepText(JSON.stringify(keep)).ok, true);
 });
 
-test('a people tab kept off the screen whole still gives the Guest\'s keep its row', async () => {
+test('a people tab kept off the screen whole still gives the Guest keep its row', async () => {
   const tabs = withAGuestsKeep(inventedTabs());
   tabs.find((entry) => entry.tab === 'Friends&Family').tab = 'Friends&Family!';
   const stones = await stonesOf(tabs);
@@ -161,7 +161,7 @@ test('a people tab kept off the screen whole still gives the Guest\'s keep its r
   assert.equal(readKeepText(JSON.stringify(keep)).keep.stones.some((stone) => (stone.starredTabs ?? []).includes('Friends&Family')), true);
 });
 
-test('a column or a tab marked with @ reaches the Guest\'s keep as it reaches a Knight\'s', async () => {
+test('a column or a tab marked with @ reaches the Guest keep as it reaches a Knight\'s', async () => {
   const tabs = withAGuestsKeep(inventedTabs());
   rowsOf(tabs, 'Tasks')[0][3] += '@';
   tabs.find((entry) => entry.tab === 'Shopping').tab = 'Shopping@';
@@ -173,7 +173,7 @@ test('a column or a tab marked with @ reaches the Guest\'s keep as it reaches a 
   assert.deepEqual(tabsOfKeep(keep).Tasks, whole.Tasks.map((row) => ({ Description: row.Description })));
 });
 
-test('the row of the Guest\'s keep is nobody a knight looks after, by the fort\'s name or by its code', async () => {
+test('the row of the Guest keep is nobody a knight looks after, by the fort\'s name or by its code', async () => {
   const tabs = withAGuestsKeep(inventedTabs());
   rowsOf(tabs, 'Friends&Family')[2][17] = 'FortKnight';
   const stones = await stonesOf(tabs);
@@ -185,12 +185,12 @@ test('the row of the Guest\'s keep is nobody a knight looks after, by the fort\'
   assert.match(refused.reason, /^Cell R3 of the `Friends&Family` tab says `GS`; a `Responsibility` cell must be blank, or name the `Code` of a Royal or a Guest/);
 });
 
-test('the Guest\'s keep is called that, and its file says Guest where a code would be', async () => {
+test('the Guest keep is called that, and its file says Guest where a code would be', async () => {
   const stones = await stonesOf(withAGuestsKeep(inventedTabs()));
   const keep = makeKeep(stones, keepHolders(stones).find((holder) => holder.type === 'Guest' && holder.made), 'Vale House');
   assert.equal(keepFileName(keep), 'Guest_Vale House.json');
-  assert.equal(describeKeep(keep), 'the Guest’s keep');
-  // A guest changes the row of the Guest's keep, on the stone that holds it, and nothing else.
+  assert.equal(describeKeep(keep), 'the Guest keep');
+  // A guest changes the row of the Guest keep, on the stone that holds it, and nothing else.
   assert.deepEqual(['fort-knight', 'folk-knowledge', 'fix-knit'].map((stone) => hasRowsToChange(keep, stone)), [false, true, false]);
 });
 
@@ -373,7 +373,7 @@ test('in a fort named as one of its royals is coded, a knight who names that roy
 
 // ----- what each keep holds -----
 
-test('the Champion\'s fort is every stone whole', async () => {
+test('the Champion\'s keep is every stone whole', async () => {
   const stones = await stonesOf();
   const keep = makeKeep(stones, keepHolders(stones)[0]);
   assert.deepEqual(keep.meta, { format: 'fort-knight-keep', version: 10, type: 'Champion', person: 'RV', fort: 'FortKnight' });
@@ -972,7 +972,7 @@ test('a Champion\'s file an update left behind is made again from the profile\'s
   const stored = await readActiveKeepRemade();
   assert.equal(stored.status, 'keep');
   assert.deepEqual(stored.keep, readKeep(JSON.parse(JSON.stringify(fort))).keep);
-  assert.match(stored.remadeNote, /^This site was updated since the fort on this profile was made, so the fort was made again/);
+  assert.match(stored.remadeNote, /^This site was updated since the keep on this profile was made, so the keep was made again/);
   assert.notEqual(storedKeepText(profileId), text);
   assert.deepEqual(announced.map((event) => event.type), ['beinsiculous:fort-knight-keep-changed']);
   const again = await readActiveKeepRemade();
@@ -1021,7 +1021,7 @@ test('a file an update left behind stays as it is when it is a Knight\'s, when n
   const unreadable = profileLeftBehind(await keepFor('RV'), noDays);
   const left = await readActiveKeepRemade();
   assert.deepEqual([left.status, left.remadeNote], ['kept', null]);
-  assert.match(left.reason, /nothing was deleted\. The slab saved on this profile no longer reads, so the fort was not made again from it\. The `Operations` tab has no row for day 1/);
+  assert.match(left.reason, /nothing was deleted\. The slab saved on this profile no longer reads, so the keep was not made again from it\. The `Operations` tab has no row for day 1/);
   assert.equal(storedKeepText(unreadable.profileId), unreadable.text);
   assert.deepEqual(announced, []);
 });

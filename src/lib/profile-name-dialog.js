@@ -53,7 +53,7 @@ function readPictureChoices() {
 }
 
 // Read as the page opens, and the same images shown every time. The dialog also opens while a
-// household's file is being read on My Fort, where the page asks the network for nothing
+// household's file is being read on the Keep page, where the page asks the network for nothing
 // (scripts/offline-check.mjs), so it cannot be the dialog's opening that fetches them.
 const pictureChoices = typeof document === "undefined" ? [] : readPictureChoices();
 
