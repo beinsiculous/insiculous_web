@@ -91,6 +91,9 @@ const PROFILE_WITH_A_STALE_MOSS_SEED = {
   ...PROFILE_WITH_KEEP_SEED,
   [mossKey(SEEDED_PROFILE.activeWeightsId)]: JSON.stringify({ ...mossWithChecks, fortnightStart: formatIsoDate(new Date(planOfTheFort.dateOf(1).getTime() - 14 * 24 * 60 * 60 * 1000)) }),
 };
+// A moss under a name no profile has, beside the profile's own, and one the site cannot read.
+const PROFILE_WITH_A_STRANDED_MOSS_SEED = { ...PROFILE_WITH_TEMPORARY_ONES_SEED, [mossKey("quiet-harbor-weaver")]: JSON.stringify(mossWithChecks) };
+const PROFILE_WITH_AN_UNREADABLE_MOSS_SEED = { ...PROFILE_WITH_KEEP_SEED, [mossKey(SEEDED_PROFILE.activeWeightsId)]: "{ not a moss" };
 const PROFILE_WITH_EMOJI_KEEP_SEED = { ...PROFILE_WITH_KEEP_SEED, [SEEDED_KEEP_KEY]: championKeepWithEmojisSeed };
 // The scenario that uploads a slab runs inside the page, which cannot be handed bytes. They ride in on
 // a storage record the scenario reads and removes before it builds the file.
@@ -613,6 +616,27 @@ const showTemporaryOnes = async () => {
   return (onTheDay === 6 && outside === 2) || `expected six temporary ones with two outside the days, found ${onTheDay} with ${outside}`;
 };
 
+/** Opens the folded menu on a phone, and waits for the Profile page's Moss panel to be drawn. */
+const showProfilesMoss = async () => {
+  const menu = document.querySelector("details.menu");
+  if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+  for (let attempt = 0; attempt < 50 && document.getElementById("mossHolds") === null; attempt += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  return document.getElementById("mossHolds") !== null || "the Moss panel was not drawn";
+};
+
+/** Opens the pop-up that asks before the fortnight is reset from the Profile page. */
+const openProfilesReset = async () => {
+  for (let attempt = 0; attempt < 50 && document.querySelector("#mossActions .moss-reset") === null; attempt += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  const reset = document.querySelector("#mossActions .moss-reset");
+  if (reset === null) return "the Moss panel has no Reset fortnight button";
+  reset.click();
+  return true;
+};
+
 /** Opens the form of a temporary event and has it refuse an empty description. */
 const refuseATemporaryEvent = async () => {
   const addButton = () => [...document.querySelectorAll("#fortnight button")].find((button) => button.textContent === "Add a temporary event");
@@ -656,6 +680,14 @@ export const OPENED_ELEMENT_ROUTES = [
       open: showEveryBox,
     },
   ]),
+  // The Profile page's Moss panel: what it holds, a moss with no profile listed, one that cannot be
+  // read, and its reset, whose pop-up wears the studio's styles here.
+  ...[["", undefined], [", phone", { width: 320, height: 640 }]].flatMap(([suffix, viewport]) => [
+    { seed: PROFILE_WITH_TEMPORARY_ONES_SEED, label: "a moss in its panel", waitFor: '#mossPanel:has-text("6 checked · 6 temporary")', open: showProfilesMoss },
+    { seed: PROFILE_WITH_A_STRANDED_MOSS_SEED, label: "a moss without a profile", waitFor: '#strandedKeepsList button:has-text("Delete the moss saved as quiet-harbor-weaver")', open: showProfilesMoss },
+    { seed: PROFILE_WITH_AN_UNREADABLE_MOSS_SEED, label: "a moss that cannot be read", waitFor: '#mossPanel:has-text("cannot be read")', open: showProfilesMoss },
+    { seed: PROFILE_WITH_TEMPORARY_ONES_SEED, label: "reset fortnight from the profile", waitFor: "dialog.changes-dialog[open] .moss-not-done li", open: openProfilesReset },
+  ].map((scenario) => ({ ...scenario, route: "/profile/", label: `${scenario.label}${suffix}`, shots: true, viewport }))),
   // Tasks and events checked off, and the pop-up that asks before a reset.
   ...[["tasks and events checked off", undefined], ["tasks and events checked off, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
     route: "/fortknight/",

@@ -1,11 +1,11 @@
 // Where a profile's moss lives in the browser: beside its keep, under a key of its own, and nowhere
 // else. It is never uploaded.
 //
-// changeMoss is the one way a moss is written, so that two tabs checking tasks off at once do not
-// each write back what the other had not seen. Moving and deleting a moss with its profile is
-// keeps/profile-keeps.js's, and both hold the profiles' lock, which is why changeMoss holds that one
-// and not a lock of its own: a check written while its profile is renamed would otherwise be left
-// under a name no profile has.
+// changeMoss is the one way a moss is changed on the site, so that two tabs checking tasks off at once
+// do not each write back what the other had not seen. Moving and deleting a moss with its profile is
+// keeps/profile-keeps.js's, and putting one there from a profile's file is profile-import.js's. Both hold
+// the profiles' lock, which is why changeMoss and deleteMoss hold that one and not a lock of their own: a
+// check written while its profile is renamed would otherwise be left under a name no profile has.
 //
 // This module and user-settings.js import each other: a moss is written only onto a saved profile, and
 // a new profile may not take a name a moss is stored under. Neither may call the other while loading.
@@ -74,6 +74,31 @@ export function forgetMoss(profileId) {
   } catch {
     // A browser refusing storage has nothing to forget.
   }
+}
+
+/** What a pop-up is told when the moss it asked about is no longer the one stored. */
+export const CHANGED_SINCE_ASKED = "The moss has changed since this question was asked, so nothing was done. Cancel, and press the button again.";
+
+/** Delete the moss stored under `profileId`, readable or not, whether or not a profile has that name.
+ *  It holds the profiles' lock, so never call it from inside withProfilesLock. With `listedText`, the
+ *  stored text the person was asked about, a moss that has changed since is left: what another tab
+ *  wrote meanwhile is not what they agreed to lose. Resolves to `{ ok: true }`, or to
+ *  `{ ok: false, reason }` with the moss still there. It never rejects. */
+export async function deleteMoss(profileId, { listedText } = {}) {
+  try {
+    const outcome = await withProfilesLock(() => {
+      if (listedText !== undefined && storedMossText(profileId) !== listedText) return "changed";
+      forgetMoss(profileId);
+      return storedMossText(profileId) === null ? "gone" : "kept";
+    });
+    if (outcome === "changed") return { ok: false, reason: CHANGED_SINCE_ASKED };
+    if (outcome === "kept") return { ok: false, reason: "This browser would not delete the moss, and it is still here." };
+  } catch (error) {
+    // Only the lock throws here, and what it says is a sentence for the page: another tab is saving.
+    return { ok: false, reason: error.message };
+  }
+  announceMossChange();
+  return { ok: true };
 }
 
 /** Read, change and store in one go. It must not wait for anything in between. */

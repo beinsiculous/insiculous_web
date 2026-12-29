@@ -36,7 +36,8 @@ const RESETS = Object.freeze({
   },
 });
 
-const UNREADABLE = "The moss saved on this profile cannot be read, so nothing can be checked off. Download it to keep what it holds, then delete it to start a new one.";
+/** What every page that meets a stored moss it cannot read says of it. */
+export const UNREADABLE = "The moss saved on this profile cannot be read, so nothing can be checked off. Download it to keep what it holds, then delete it to start a new one.";
 const ASK_TO_DELETE_UNREADABLE = "Delete the moss saved on this profile? What it holds is gone unless you downloaded it first.";
 /** The header of the column of boxes, and the one it takes on a tab whose fort has a column of that name. */
 const DONE_HEADER = "Done";

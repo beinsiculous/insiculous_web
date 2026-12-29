@@ -3,11 +3,11 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 import { keepKey } from '../src/lib/keeps/keep-store.js';
-import { deleteProfileWithKeep, renameProfileWithKeep } from '../src/lib/keeps/profile-keeps.js';
+import { deleteProfileWithKeep, mossesWithoutAProfile, renameProfileWithKeep } from '../src/lib/keeps/profile-keeps.js';
 import {
   checkedIndexes, countsOf, emptyMoss, isChecked, isStale, listOf, movedUpTo, notDone, notDoneAsText, outsideTheseDays, readMossText, resetEvents, resetFortnight, resetTasks, rowMark, withCheck, withTemporary, withTemporaryDone, withoutTemporary,
 } from '../src/lib/moss/moss.js';
-import { MOSS_CHANGED_EVENT, changeMoss, mossKey, mossProfileIds, storedMoss, storedMossText } from '../src/lib/moss/moss-store.js';
+import { MOSS_CHANGED_EVENT, changeMoss, deleteMoss, mossKey, mossProfileIds, storedMoss, storedMossText } from '../src/lib/moss/moss-store.js';
 import { formatIsoDate } from '../src/lib/shared/fortknight-rules.js';
 import { createProfile, loadSettings, newProfileId, profileIds, saveSettings, takenProfileIds } from '../src/lib/shared/user-settings.js';
 
@@ -423,7 +423,32 @@ test('no new profile takes a name a moss is stored under', () => {
   localStorage.setItem(mossKey('rowan'), 'anything');
   const settings = loadSettings();
   assert.deepEqual(profileIds(settings), [PROFILE]);
-  assert.throws(() => newProfileId(settings, 'Rowan'), /A moss is already saved on this device under the name rowan/);
+  assert.throws(() => newProfileId(settings, 'Rowan'), /A moss is already saved on this device under the name rowan\. Choose another name, or delete that moss on the Profile page\.$/);
   assert.equal(takenProfileIds(settings).includes('rowan'), true);
   assert.throws(() => renameProfileWithKeep(PROFILE, 'Rowan'), /A moss is already saved/);
+});
+
+test('a moss under a name no profile has is listed, and deleting it frees the name', async () => {
+  await changeMoss(PROFILE, adding('Sweep'));
+  localStorage.setItem(mossKey('rowan'), 'anything');
+  assert.deepEqual(mossesWithoutAProfile(), ['rowan']);
+  const asked = [];
+  theBrowsersLocks({ request: async (name, options, operation) => { asked.push(name); return operation({ name }); } });
+  announced = [];
+  assert.deepEqual(await deleteMoss('rowan'), { ok: true });
+  assert.deepEqual([asked, announced], [['beinsiculous.profiles'], [MOSS_CHANGED_EVENT]]);
+  assert.deepEqual([mossesWithoutAProfile(), mossProfileIds()], [[], [PROFILE]]);
+  assert.equal(newProfileId(loadSettings(), 'Rowan'), 'rowan');
+});
+
+test('a moss that could not be deleted is said to be still here', async () => {
+  await changeMoss(PROFILE, adding('Sweep'));
+  announced = [];
+  theBrowsersLocks({ request: async () => { throw Object.assign(new Error('waited'), { name: 'TimeoutError' }); } });
+  assert.deepEqual(await deleteMoss(PROFILE), { ok: false, reason: 'Another tab is saving. Try again.' });
+  theBrowsersLocks(undefined);
+  localStorage.removeItem = () => { throw new Error('blocked'); };
+  assert.match((await deleteMoss(PROFILE)).reason, /it is still here/);
+  assert.equal(storedMoss(PROFILE).moss.temporary.length, 1);
+  assert.deepEqual(announced, []);
 });

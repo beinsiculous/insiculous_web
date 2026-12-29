@@ -15,7 +15,7 @@ import { profilePictureOf } from "../shared/player-code.js";
 import {
   announceProfiles, activeWeights, createProfile, deleteProfile, emptyProfile, forgetDeviceDefaultProfileId, loadSettings, loadSettingsToChange, newProfileId, profileIds, renameProfile, saveSettings, setActiveWeights, takenProfileIds,
 } from "../shared/user-settings.js";
-import { announceMossChange, forgetMoss, mossKey, storedMossText } from "../moss/moss-store.js";
+import { announceMossChange, forgetMoss, mossKey, mossProfileIds, storedMossText } from "../moss/moss-store.js";
 import { announceKeepChange, forgetSavedKeep, keepKey, keepProfileIds, readStoredKeep, savedKeepKey, savedKeepProfileIds, storedKeepText, storedSavedKeepText } from "./keep-store.js";
 import { forgetSavedSlab, forgetSlab, savedSlabKey, savedSlabProfileIds, setSlabText, slabProfileIds, slabText, storedSavedSlabText, storedSlabText } from "./slab-store.js";
 
@@ -313,4 +313,10 @@ export function savedSlabsWithoutAProfile() {
 export function savedKeepsWithoutAProfile() {
   const saved = new Set(profileIds(loadSettings()));
   return savedKeepProfileIds().filter((profileId) => !saved.has(profileId));
+}
+
+/** And for mosses: profile ids that have one stored and no saved profile. */
+export function mossesWithoutAProfile() {
+  const saved = new Set(profileIds(loadSettings()));
+  return mossProfileIds().filter((profileId) => !saved.has(profileId));
 }

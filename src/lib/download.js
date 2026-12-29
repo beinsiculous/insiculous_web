@@ -18,13 +18,24 @@ export function downloadFile(name, parts, type) {
   setTimeout(() => URL.revokeObjectURL(address), 60_000);
 }
 
-/** A keep's file name: its person's code, an underscore, its fort's name. A keep for nobody by name,
- *  the Champion's of a fort that lists no people, says Champion where the code would be, and the
- *  Guest keep, which is every guest's, says Guest. */
-export function keepFileName(keep) {
+/** What a keep's files are named by: its person's code, an underscore, its fort's name. A keep for
+ *  nobody by name, the Champion's of a fort that lists no people, says Champion where the code would
+ *  be, and the Guest keep, which is every guest's, says Guest. */
+function personAndFort(keep) {
   const named = typeof keep.meta.person === "string" && keep.meta.person.trim() !== "" ? keep.meta.person : "Champion";
   const person = keep.meta.type === "Guest" ? "Guest" : named;
-  return `${inAFileName(person)}_${inAFileName(keep.meta.fort)}.json`;
+  return `${inAFileName(person)}_${inAFileName(keep.meta.fort)}`;
+}
+
+/** A keep's file name. */
+export function keepFileName(keep) {
+  return `${personAndFort(keep)}.json`;
+}
+
+/** The file name of the moss of `profileId`: named as the profile's keep is, or by the profile when
+ *  it holds none and `keep` is null. */
+export function mossFileName(keep, profileId) {
+  return `${keep === null ? inAFileName(profileId) : personAndFort(keep)}_moss.json`;
 }
 
 /** A slab's file name: its fort's name. */

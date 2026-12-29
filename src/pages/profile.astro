@@ -80,6 +80,7 @@ const wardrobes = readGameWardrobes(games);
         <legend>A profile’s file, downloaded or imported</legend>
         <label><input type="checkbox" id="withSlabInput" checked /> With its slab</label>
         <label><input type="checkbox" id="withKeepInput" checked /> With its keep</label>
+        <label><input type="checkbox" id="withMossInput" checked /> With its moss</label>
       </fieldset>
       <p class="muted" id="downloadProfileStatus" role="status"></p>
       <p class="muted">The file is made and read on this device. Nothing is uploaded.</p>
@@ -112,6 +113,14 @@ const wardrobes = readGameWardrobes(games);
         <button type="button" id="deleteOldKeepButton">Delete the old keep from this device</button>
       </div>
     </div>
+  </section>
+
+  <section class="panel">
+    <h2 id="mossHeading" tabindex="-1">Moss</h2>
+    <p class="muted">What is checked off, and the temporary tasks and events. Stored on this device only.</p>
+    {/* Drawn by src/lib/moss/moss-panel.js once the profile's keep is read. */}
+    <div id="mossPanel"><p>Checking…</p></div>
+    <p class="muted" id="mossStatus" role="status"></p>
   </section>
 
   <!-- One panel for everything earned: the board of what was unlocked, then each game's progress and
@@ -162,7 +171,7 @@ const wardrobes = readGameWardrobes(games);
   import { keepRowActions, keepKindWords, row, rowButton, savedFileBlocks, savedKeepGoesToo, slabMakesTheProfiles } from "../lib/keeps/keep-rows.js";
   import { keepsOfSlab } from "../lib/keeps/keeps-of-slab.js";
   import { fortNameOfSlab } from "../lib/slab/fort-name.js";
-  import { keepsWithoutAProfile, renameProfileWithKeep, savedKeepsWithoutAProfile, savedSlabsWithoutAProfile, slabsWithoutAProfile } from "../lib/keeps/profile-keeps.js";
+  import { keepsWithoutAProfile, mossesWithoutAProfile, renameProfileWithKeep, savedKeepsWithoutAProfile, savedSlabsWithoutAProfile, slabsWithoutAProfile } from "../lib/keeps/profile-keeps.js";
   import { forgetSavedSlab, forgetSlab, slabOfText, slabText, storedSlab } from "../lib/keeps/slab-store.js";
   import { showNotTaken } from "../lib/keeps/changes-dialog.js";
   import { readKeepText } from "../lib/keeps/read-keep.js";
@@ -171,6 +180,9 @@ const wardrobes = readGameWardrobes(games);
   import {
     deleteSavedChanges, lineOfRejected, makeSavedSlabTheProfiles, offerSavedChangesTo, readActiveKeepRemade, readSlabsOf, slabTextsOf, writeOverSavedChanges,
   } from "../lib/keeps/saved-slab.js";
+  import { keepWithSavedChanges } from "../lib/keeps/saved-view.js";
+  import { mossPanel } from "../lib/moss/moss-panel.js";
+  import { deleteMoss } from "../lib/moss/moss-store.js";
   import { readSlab } from "../lib/slab/read-slab.js";
   import { normalizeName } from "../lib/slab/normalize.js";
   import { downloadFile, slabFileName } from "../lib/download.js";
@@ -226,6 +238,7 @@ const wardrobes = readGameWardrobes(games);
     gameProgressRollup: document.getElementById("gameProgressRollup"),
     withSlabInput: document.getElementById("withSlabInput"),
     withKeepInput: document.getElementById("withKeepInput"),
+    withMossInput: document.getElementById("withMossInput"),
     deleteScoresButton: document.getElementById("deleteScoresButton"),
     gameProgressStatus: document.getElementById("gameProgressStatus"),
   };
@@ -349,12 +362,21 @@ const wardrobes = readGameWardrobes(games);
       : games.reason === "empty" && !games.skipped.length
         ? ""
         : ` Game achievements and high scores are not in the file${games.reason === "too-large" ? ": they are over the 1 MiB backup limit" : games.reason === "unsupported" ? ": this browser cannot back them up" : ""}.${skippedText(games.skipped)}`;
-    const parts = { withSlab: elements.withSlabInput.checked, withKeep: elements.withKeepInput.checked };
-    const text = JSON.stringify(profileDownload(settings, shownProfileId, storage, games.text, parts), null, 2) + "\n";
+    const parts = partsTicked();
+    const download = profileDownload(settings, shownProfileId, storage, games.text, parts);
+    const mossSentence = parts.withMoss && !Object.hasOwn(download, "moss")
+      ? " Its moss is not in the file, because the one saved here cannot be read. The Moss panel downloads it on its own."
+      : "";
+    const text = JSON.stringify(download, null, 2) + "\n";
     downloadFile(`beinsiculous-profile-${slugifyId(shownProfileId) || "profile"}.json`, [text], "application/json");
-    elements.downloadProfileStatus.textContent = `Profile ${shownProfileId} downloaded.${gamesSentence}`;
+    elements.downloadProfileStatus.textContent = `Profile ${shownProfileId} downloaded.${mossSentence}${gamesSentence}`;
   });
-  /** In words, what an import does to the slab or the keep this device holds for the profile. */
+  /** Which parts of a profile's file the tick boxes ask for, on download and on import alike. */
+  function partsTicked() {
+    return { withSlab: elements.withSlabInput.checked, withKeep: elements.withKeepInput.checked, withMoss: elements.withMossInput.checked };
+  }
+
+  /** In words, what an import does to the slab, the keep or the moss this device holds for the profile. */
   function whatBecomesOf(part, text) {
     if (text === undefined) return `Its ${part} here stays as it is.`;
     return text === null ? `The file has no ${part}, so the one here is removed.` : `Its ${part} here is replaced.`;
@@ -387,7 +409,7 @@ const wardrobes = readGameWardrobes(games);
     if (!chosen) return;
     elements.importProfileInput.disabled = true;
     try {
-      const file = readProfileFile(await chosen.text(), { withSlab: elements.withSlabInput.checked, withKeep: elements.withKeepInput.checked });
+      const file = readProfileFile(await chosen.text(), partsTicked());
       // What is saved to the keep when the person is asked: the questions after can stay open a
       // while, and a change another tab saves meanwhile is not one they agreed to lose.
       const savedKeepWhenAsked = file.ok && !file.onlyGameProgress ? storedSavedKeepText(file.profileId) : null;
@@ -397,7 +419,7 @@ const wardrobes = readGameWardrobes(games);
         elements.downloadProfileStatus.textContent = "That file is a game progress backup from before game progress moved into the profile’s file. It holds no profile, so no profile was changed.";
         elements.downloadProfileStatus.textContent += await restoreTheGamesOf(file);
         refreshProgress(true);
-      } else if (!profileIsOnThisDevice(file.profileId) || confirm(`Profile ${file.profileId} is already on this device. Replace it with the file’s? ${whatBecomesOf("slab", file.slabText)} ${whatBecomesOf("keep", file.keepText)}${file.keepText === undefined ? "" : savedKeepGoesToo(file.profileId)}`)) {
+      } else if (!profileIsOnThisDevice(file.profileId) || confirm(`Profile ${file.profileId} is already on this device. Replace it with the file’s? ${whatBecomesOf("slab", file.slabText)} ${whatBecomesOf("keep", file.keepText)} ${whatBecomesOf("moss", file.mossText)}${file.keepText === undefined ? "" : savedKeepGoesToo(file.profileId)}`)) {
         const settled = await settleSavedChangesBeforeImport(file);
         let imported = false;
         if (settled === null) {
@@ -570,6 +592,12 @@ const wardrobes = readGameWardrobes(games);
     replaceInput: elements.replaceKeepInput,
     say: (sentence) => { elements.keepStatus.textContent = sentence; },
     sayOutcome: (sentence) => sayOfTheSavedSlab(sentence),
+  });
+
+  const moss = mossPanel({
+    heading: document.getElementById("mossHeading"),
+    container: document.getElementById("mossPanel"),
+    status: document.getElementById("mossStatus"),
   });
 
   // Making the keeps of a saved slab takes a moment, and the panel can be asked to redraw meanwhile:
@@ -764,7 +792,21 @@ const wardrobes = readGameWardrobes(games);
       elements.strandedKeepsList.appendChild(item);
       elements.strandedKeeps.hidden = false;
     }
+    for (const strandedId of mossesWithoutAProfile().filter((mossId) => mossId !== profileId)) {
+      const item = document.createElement("li");
+      item.appendChild(plainButton(`Delete the moss saved as ${strandedId}`, false, async () => {
+        if (!confirm(`Delete the moss saved as ${strandedId} from this device?`)) return;
+        const outcome = await deleteMoss(strandedId);
+        await sayOfTheSavedSlab(outcome.ok ? `The moss saved as ${strandedId} was deleted.` : outcome.reason);
+      }));
+      elements.strandedKeepsList.appendChild(item);
+      elements.strandedKeeps.hidden = false;
+    }
     elements.oldKeep.hidden = !hasOldKeep();
+
+    const keep = stored.status === "keep" ? stored.keep : null;
+    const drawnKeep = keep === null ? null : (await keepWithSavedChanges(profileId, keep))?.keep ?? keep;
+    if (thisDrawing === keepDrawings) moss.show({ profileId, keep, drawnKeep });
   }
 
   elements.deleteOldKeepButton.addEventListener("click", () => {
@@ -949,7 +991,7 @@ const wardrobes = readGameWardrobes(games);
     overflow-wrap: anywhere;
   }
 
-  #importProfileInput {
+  #importProfileInput, #mossPanel :global(input[type="file"]) {
     max-width: 100%;
   }
 

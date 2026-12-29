@@ -1,4 +1,4 @@
-// The profile file: one download with the profile, its slab, its keep and what this browser
+// The profile file: one download with the profile, its slab, its keep, its moss and what this browser
 // recorded, and the import that reads it back.
 import assert from 'node:assert/strict';
 import test from 'node:test';
@@ -19,25 +19,31 @@ const { profileDownload } = await import('../src/lib/profile-download.js');
 const { importProfile, profileIsOnThisDevice, readProfileFile } = await import('../src/lib/profile-import.js');
 const { keepKey } = await import('../src/lib/keeps/keep-store.js');
 const { slabKey, slabOfText, slabText, storedSlab } = await import('../src/lib/keeps/slab-store.js');
-const { mossKey } = await import('../src/lib/moss/moss-store.js');
+const { MOSS_CHANGED_EVENT, mossKey, storedMoss } = await import('../src/lib/moss/moss-store.js');
+const { emptyMoss, withTemporary } = await import('../src/lib/moss/moss.js');
 const { loadSettings, profileIds } = await import('../src/lib/shared/user-settings.js');
 
 const SLAB_BYTES = Uint8Array.from({ length: 70000 }, (unused, index) => index % 251);
 
-function aDownload(parts = {}) {
+const mossSaying = (description) => withTemporary(emptyMoss(), { kind: 'task', date: '2026-12-30', description }).moss;
+const MOSS = mossSaying('Post the parcel');
+
+function aDownload(parts = {}, mossText = JSON.stringify(MOSS)) {
   stored.clear();
   stored.set(keepKey('rowan'), JSON.stringify({ meta: { format: 'fort-knight-keep' }, stones: {} }));
   stored.set(keepKey('juniper'), JSON.stringify({ meta: { person: 'someone else' } }));
   stored.set(slabKey('rowan'), slabText('FortKnight.xlsx', SLAB_BYTES));
+  if (mossText !== null) stored.set(mossKey('rowan'), mossText);
   stored.set('beinsiculous.achievements', JSON.stringify({ unlocks: { 'moved-in': { unlocked_at: 100 } } }));
   return profileDownload({ weightsProfiles: { rowan: { id: 'rowan', questionnaire: { answers: {} } } } }, 'rowan', storage, '{"format":"beinsiculous.game-progress"}\n', { downloadedAt: new Date('2026-12-26T00:00:00Z'), ...parts });
 }
 
-test('the download carries the profile, its slab, its keep, the achievements and the games\' backup', () => {
+test('the download carries the profile, its slab, its keep, its moss, the achievements and the games\' backup', () => {
   const download = aDownload();
-  assert.deepEqual(download.meta, { format: 'beinsiculous-profile', version: 2, downloadedAt: '2026-12-26T00:00:00.000Z' });
+  assert.deepEqual(download.meta, { format: 'beinsiculous-profile', version: 3, downloadedAt: '2026-12-26T00:00:00.000Z' });
   assert.deepEqual(download.profile, { name: 'rowan', saved: { id: 'rowan', questionnaire: { answers: {} } } });
   assert.deepEqual(download.keep, { meta: { format: 'fort-knight-keep' }, stones: {} });
+  assert.deepEqual(download.moss, MOSS);
   assert.equal(download.slab.name, 'FortKnight.xlsx');
   assert.deepEqual(slabOfText(JSON.stringify(download.slab)).bytes, SLAB_BYTES);
   assert.deepEqual(download.achievements, { unlocks: { 'moved-in': { unlocked_at: 100 } } });
@@ -46,7 +52,7 @@ test('the download carries the profile, its slab, its keep, the achievements and
 
 test('a browser that refuses storage, or a profile with nothing stored, still gets a file', () => {
   const refused = profileDownload({ weightsProfiles: { rowan: { id: 'rowan' } } }, 'rowan', null);
-  assert.deepEqual([refused.profile.saved, refused.slab, refused.keep, refused.achievements, refused.gameProgress], [{ id: 'rowan' }, null, null, null, null]);
+  assert.deepEqual([refused.profile.saved, refused.slab, refused.keep, refused.moss, refused.achievements, refused.gameProgress], [{ id: 'rowan' }, null, null, null, null, null]);
   stored.clear();
   assert.deepEqual(profileDownload({}, 'ash', storage).profile, { name: 'ash', saved: null });
 });
@@ -72,7 +78,7 @@ test('a downloaded profile is imported whole and becomes the active profile', ()
 test('a profile is downloaded with or without its slab and its keep', () => {
   assert.deepEqual([Object.hasOwn(aDownload({ withSlab: false }), 'slab'), Object.hasOwn(aDownload({ withSlab: false }), 'keep')], [false, true]);
   assert.deepEqual([Object.hasOwn(aDownload({ withKeep: false }), 'slab'), Object.hasOwn(aDownload({ withKeep: false }), 'keep')], [true, false]);
-  const bare = aDownload({ withSlab: false, withKeep: false });
+  const bare = aDownload({ withSlab: false, withKeep: false, withMoss: false });
   assert.deepEqual(Object.keys(bare), ['meta', 'profile', 'achievements', 'gameProgress']);
 });
 
@@ -111,6 +117,74 @@ test('a moss alone under a name counts as something on this device', () => {
   assert.equal(profileIsOnThisDevice('ash'), true);
 });
 
+test('a file’s moss replaces, removes or leaves the one here, as the file and the tick box say', () => {
+  const before = JSON.stringify(mossSaying('What is here'));
+  const mossAfter = (document, options) => {
+    device.clear();
+    device.set(mossKey('rowan'), before);
+    const file = readProfileFile(JSON.stringify(document), options);
+    assert.equal(file.ok, true, file.reason);
+    assert.equal(importProfile(file), 'rowan');
+    return storedMoss('rowan').moss?.temporary[0].description ?? null;
+  };
+  assert.equal(mossAfter(aDownload()), 'Post the parcel');
+  assert.equal(aDownload({}, null).moss, null);
+  assert.equal(mossAfter(aDownload({}, null)), null, 'null says the profile has none');
+  assert.equal(Object.hasOwn(aDownload({ withMoss: false }), 'moss'), false);
+  assert.equal(mossAfter(aDownload({ withMoss: false })), 'What is here');
+  assert.equal(mossAfter(aDownload(), { withMoss: false }), 'What is here');
+  assert.equal(mossAfter({ ...aDownload(), moss: 'damp' }, { withMoss: false }), 'What is here', 'one turned away is not read');
+  // A file from before the moss says nothing of one, whatever it holds under that name.
+  const meta = { format: 'beinsiculous-profile', version: 2 };
+  assert.equal(mossAfter({ ...aDownload({ withMoss: false }), meta }), 'What is here');
+  assert.equal(mossAfter({ ...aDownload(), meta, moss: null }), 'What is here');
+  assert.deepEqual(JSON.parse(device.get(keepKey('rowan'))), { meta: { format: 'fort-knight-keep' }, stones: {} }, 'and the rest of it is read as before');
+});
+
+test('a file with a moss that cannot be read is refused whole', () => {
+  device.clear();
+  device.set(mossKey('rowan'), JSON.stringify(MOSS));
+  device.set(keepKey('rowan'), 'the keep here');
+  const before = new Map(device);
+  for (const moss of ['damp', 7, false, [], {}, { ...MOSS, temporary: null }, { ...MOSS, meta: { ...MOSS.meta, version: 99 } }]) {
+    const file = readProfileFile(JSON.stringify({ ...aDownload(), moss }));
+    assert.equal(file.ok, false, JSON.stringify(moss));
+    assert.match(file.reason, /^Nothing was imported, because of the moss in that file\. .+\.$/);
+  }
+  assert.deepEqual(device, before);
+});
+
+test('a stored moss that cannot be read is left out of the download, not called none', () => {
+  assert.equal(Object.hasOwn(aDownload({}, 'damp'), 'moss'), false);
+  assert.equal(readProfileFile(JSON.stringify(aDownload({}, 'damp'))).mossText, undefined);
+});
+
+test('a refused import puts the moss back, or takes away the one it brought, and announces neither', () => {
+  const file = readProfileFile(JSON.stringify(aDownload()));
+  const { setItem } = globalThis.localStorage;
+  const announced = [];
+  globalThis.document = { dispatchEvent: (event) => { announced.push(event.type); } };
+  globalThis.localStorage.setItem = (key, value) => {
+    if (key === 'fortknight.user-settings') throw new Error('QuotaExceededError');
+    setItem(key, value);
+  };
+  try {
+    for (const before of ['the moss here, readable or not', null]) {
+      device.clear();
+      if (before !== null) device.set(mossKey('rowan'), before);
+      assert.throws(() => importProfile(file), /QuotaExceededError/);
+      assert.equal(device.get(mossKey('rowan')) ?? null, before);
+    }
+    assert.deepEqual(announced, []);
+    globalThis.localStorage.setItem = setItem;
+    importProfile(file);
+    assert.equal(announced.includes(MOSS_CHANGED_EVENT), true);
+  } finally {
+    globalThis.localStorage.setItem = setItem;
+    delete globalThis.document;
+  }
+});
+
 test('a refused write puts back the keep and the slab that were there', () => {
   device.clear();
   device.set(keepKey('rowan'), 'the keep before');
@@ -134,7 +208,7 @@ test('a refused write leaves alone the parts the import was not taking', () => {
   device.clear();
   device.set(keepKey('rowan'), 'the keep here');
   device.set(slabKey('rowan'), slabText('here.xlsx', SLAB_BYTES));
-  const file = readProfileFile(JSON.stringify(aDownload()), { withSlab: false, withKeep: false });
+  const file = readProfileFile(JSON.stringify(aDownload()), { withSlab: false, withKeep: false, withMoss: false });
   const { setItem, removeItem } = globalThis.localStorage;
   const removed = [];
   globalThis.localStorage.setItem = (key, value) => {
@@ -178,7 +252,7 @@ test('a file that is not a profile is refused in one sentence', () => {
   // A game progress backup from before is not a profile, and is handed back as the text it was.
   const backupText = '{"format":"beinsiculous.game-progress","version":1,"saves":{"a":{"score":1.0}}}';
   assert.deepEqual(readProfileFile(backupText), { ok: true, onlyGameProgress: true, gameProgressText: backupText, hasUnreadGameSaves: false });
-  assert.match(refusal({ meta: { format: 'beinsiculous-profile', version: 3 }, profile: { name: 'a' } }), /newer version of this site/);
+  assert.match(refusal({ meta: { format: 'beinsiculous-profile', version: 4 }, profile: { name: 'a' } }), /newer version of this site/);
   for (const version of [null, undefined, 0, -1, 1.5, '1', false]) {
     assert.equal(refusal({ meta: { format: 'beinsiculous-profile', version }, profile: { name: 'a' } }), 'That file is not a profile downloaded from this site.', String(version));
   }

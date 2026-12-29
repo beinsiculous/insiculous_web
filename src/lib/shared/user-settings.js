@@ -290,7 +290,7 @@ export function newProfileId(settings, typedName) {
   if (savedKeepProfileIds().includes(id)) throw new Error(`Changes to a keep are already saved on this device under the name ${id}. Choose another name, or delete those changes on the Profile page.`);
   if (slabProfileIds().includes(id)) throw new Error(`A slab is already saved on this device under the name ${id}. Choose another name, or delete that slab on the Profile page.`);
   if (savedSlabProfileIds().includes(id)) throw new Error(`Changes to a slab are already saved on this device under the name ${id}. Choose another name, or delete those changes on the Profile page.`);
-  if (mossProfileIds().includes(id)) throw new Error(`A moss is already saved on this device under the name ${id}. Choose another name.`);
+  if (mossProfileIds().includes(id)) throw new Error(`A moss is already saved on this device under the name ${id}. Choose another name, or delete that moss on the Profile page.`);
   return id;
 }
 

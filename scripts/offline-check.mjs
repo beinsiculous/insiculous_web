@@ -11,7 +11,8 @@
 // replaces that knight's keep with the file, approves one change and leaves the other, copies the
 // one not taken, and the slab downloaded after holds the one and not the other. Then the fort lays
 // its slab out another way, the people on `Operations` and the days on `Health`, and the pages
-// draw it by what each tab holds. A page is fetched
+// draw it by what each tab holds. Before that a task is checked off and the moss that holds the check is
+// downloaded from the Profile page, deleted and loaded back. A page is fetched
 // online, as any page is, and may fetch nothing but its own files; once it holds the household's
 // file, it may request nothing at all.
 //
@@ -55,7 +56,10 @@ page.on("request", (request) => {
   else if (!address.startsWith(`${origin}/`) || request.method() !== "GET") forbiddenRequests.push(`while loading a page: ${request.method()} ${address}`);
 });
 page.on("websocket", (socket) => forbiddenRequests.push(`a socket: ${socket.url()}`));
-page.on("dialog", (dialog) => dialog.accept());
+// Every question the browser asks is answered yes, but where a step says otherwise for a while.
+const answerYes = (dialog) => dialog.accept();
+let answerTheBrowser = answerYes;
+page.on("dialog", (dialog) => answerTheBrowser(dialog));
 
 async function offline(work) {
   await context.setOffline(true);
@@ -344,6 +348,80 @@ await offline(async () => {
   await page.waitForTimeout(250);
 });
 
+// The moss goes out as a file, is deleted, and comes back from the file.
+await offline(async () => {
+  await lentils.check();
+  await page.waitForFunction(() => document.getElementById("dayStatus").textContent.startsWith("Checked off: Cook the lentil base"), null, { timeout: 5000 });
+});
+await page.goto(`${origin}/profile/`, { waitUntil: "networkidle" });
+await offline(async () => {
+  const waitForTheLine = (words) => page.waitForFunction((expected) => document.getElementById("mossHolds")?.textContent.includes(expected), words, { timeout: 15000 });
+  await waitForTheLine("1 checked · 0 temporary");
+  const [download] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "Download: the moss" }).click(),
+  ]);
+  check(download.suggestedFilename() === "RV_FortKnight_moss.json", `unexpected moss download name: ${download.suggestedFilename()}`);
+  const mossText = readFileSync(await download.path(), "utf8");
+  check(mossText.includes("Cook the lentil base"), "the downloaded moss should hold the check of the task");
+  await page.getByRole("button", { name: "Delete: the moss" }).click();
+  await page.locator("dialog.changes-dialog[open]").getByRole("button", { name: "Delete", exact: true }).click();
+  await waitForTheLine("has no moss");
+  await page.setInputFiles("#loadMossInput", { name: "RV_FortKnight_moss.json", mimeType: "application/json", buffer: Buffer.from(mossText) });
+  await page.locator("dialog.changes-dialog[open]").getByRole("button", { name: "Replace", exact: true }).click();
+  await waitForTheLine("1 checked · 0 temporary");
+  await page.waitForTimeout(250);
+});
+await page.goto(`${origin}/fortknight/days/2/`, { waitUntil: "networkidle" });
+await offline(async () => {
+  await lentils.waitFor({ timeout: 5000 });
+  check(await lentils.isChecked(), "a moss loaded back should have its task checked off");
+});
+
+// The profile's file carries the moss or not as its tick box says, an import says what becomes of the
+// moss here before anything is replaced, and a moss that cannot be read is left out and said.
+await page.goto(`${origin}/profile/`, { waitUntil: "networkidle" });
+await offline(async () => {
+  await page.waitForFunction(() => document.getElementById("mossHolds")?.textContent.includes("1 checked"), null, { timeout: 15000 });
+  // The profile's file and its tick boxes wait behind Edit profile.
+  await page.locator("#editProfileButton").click();
+  const downloadTheProfile = async () => {
+    const [download] = await Promise.all([page.waitForEvent("download"), page.locator("#downloadProfileButton").click()]);
+    return JSON.parse(readFileSync(await download.path(), "utf8"));
+  };
+  const withTheMoss = await downloadTheProfile();
+  check(withTheMoss.meta.version === 3 && withTheMoss.moss?.checked?.Tasks?.length === 1, "a profile's file should carry its moss with the check in it");
+  await page.locator("#withMossInput").uncheck();
+  check(!Object.hasOwn(await downloadTheProfile(), "moss"), "a profile's file downloaded with the moss box off should have no moss part");
+
+  // Each question is read and answered no: what an import does is the unit tests', what it asks is the page's.
+  const questions = [];
+  answerTheBrowser = (dialog) => { questions.push(dialog.message()); return dialog.dismiss(); };
+  const importTheFile = async () => {
+    const asked = questions.length;
+    await page.setInputFiles("#importProfileInput", { name: "profile.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify({ ...withTheMoss, moss: null })) });
+    await page.waitForFunction(() => !document.getElementById("importProfileInput").disabled && document.getElementById("importProfileInput").value === "", null, { timeout: 5000 }).catch(() => {});
+    return questions[asked] ?? "";
+  };
+  check((await importTheFile()).includes("Its moss here stays as it is."), "an import with the moss box off should say the moss here stays");
+  await page.locator("#withMossInput").check();
+  check((await importTheFile()).includes("The file has no moss, so the one here is removed."), "an import of a file with no moss should say the one here is removed");
+  answerTheBrowser = answerYes;
+  check((await page.locator("#mossHolds").textContent()).includes("1 checked"), "an import answered no should leave the moss as it was");
+
+  const mossKeyAndText = await page.evaluate(() => {
+    const key = Object.keys(localStorage).find((candidate) => candidate.startsWith("beinsiculous.fort-knight-moss."));
+    const text = localStorage.getItem(key);
+    localStorage.setItem(key, "{ not a moss");
+    return [key, text];
+  });
+  const withoutIt = await downloadTheProfile();
+  check(!Object.hasOwn(withoutIt, "moss"), "a moss that cannot be read should be left out of the profile's file");
+  check((await page.locator("#downloadProfileStatus").textContent()).includes("Its moss is not in the file, because the one saved here cannot be read."), "the page should say why the moss is not in the file");
+  await page.evaluate(([key, text]) => localStorage.setItem(key, text), mossKeyAndText);
+  await page.waitForTimeout(250);
+});
+
 // The fort lays its slab out another way. The new slab replaces the profile's and the Champion's keep is made
 // again from it; a page that found a tab by its name would now draw the people for the days.
 await page.goto(`${origin}/fortknight/keep/`, { waitUntil: "networkidle" });
@@ -384,4 +462,4 @@ if (failures.length) {
   for (const failure of failures) console.error(`  - ${failure}`);
   process.exit(1);
 }
-console.log("offline check: a slab became keeps, a keep was saved, downloaded and loaded back, the fortnight was drawn, a cell of the slab was changed, saved, made the profile's and downloaded, a knight's keep was changed, sent back and taken in one change at a time, a task was checked off and reset, a temporary task was added, checked off and erased, and a slab laid out another way was drawn by what its tabs hold, with no request made");
+console.log("offline check: a slab became keeps, a keep was saved, downloaded and loaded back, the fortnight was drawn, a cell of the slab was changed, saved, made the profile's and downloaded, a knight's keep was changed, sent back and taken in one change at a time, a task was checked off and reset, a temporary task was added, checked off and erased, a moss was downloaded, deleted and loaded back, a profile's file was downloaded with its moss and without, and a slab laid out another way was drawn by what its tabs hold, with no request made");

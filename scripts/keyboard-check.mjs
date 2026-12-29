@@ -12,7 +12,8 @@
 //    Full description open the editor keeps its bars and some of what is under them. The same clear
 //    of a notch and a home bar, and at twice the text the header's links never meet.
 // 6. A task checked off with Space keeps the focus on its box and its tab on all fourteen days, and a
-//    reset's pop-up opens on Cancel and closes by Escape back to its button.
+//    reset's pop-up opens on Cancel and closes by Escape back to its button. The Profile page's Delete
+//    of a moss does the same, and leaves the focus on the panel's heading once the moss is gone.
 //
 // Focus-ring contrast against custom backgrounds cannot be verified mechanically here and stays
 // a human visual check.
@@ -28,6 +29,7 @@ import { distRoutes, isRedirectStub, serveDist } from "./lib/serve-dist.mjs";
 import {
   addPopulatedStateInitScript,
   OPENED_ELEMENT_ROUTES,
+  SEEDED_PROFILE,
 } from "./lib/a11y-scenarios.mjs";
 import {
   editorHeightFindings,
@@ -37,6 +39,8 @@ import {
   FOCUSABLE_SELECTOR,
   keyboardWalkFindings,
 } from "./lib/keyboard-walk.mjs";
+import { mossKey } from "../src/lib/moss/moss-store.js";
+import { emptyMoss } from "../src/lib/moss/moss.js";
 
 const DIST = resolve(import.meta.dirname, "..", "dist");
 
@@ -55,6 +59,7 @@ if (only && filteredRoutes.length === 0) {
 }
 
 const OVERVIEW_ROUTE = "/fortknight/";
+const PROFILE_ROUTE = "/profile/";
 const DAY_ROUTE = "/fortknight/days/3/";
 const MIDI_EVIL_ROUTE = "/midi-evil/play/";
 // The smallest phones the buttons under its canvas stay in view on, upright and on its side.
@@ -431,6 +436,31 @@ async function temporaryFindings(page) {
   return findings;
 }
 
+// The Profile page's Delete of the profile's moss, worked by keys alone.
+async function mossDeleteFindings(page) {
+  const findings = [];
+  const remove = page.getByRole("button", { name: "Delete: the moss" });
+  const focusedName = () => page.evaluate(() => (document.activeElement?.getAttribute("aria-label") ?? document.activeElement?.textContent ?? "").trim());
+  const openPopUps = () => page.locator("dialog[open]").count();
+  await remove.focus();
+  await page.keyboard.press("Enter");
+  if ((await openPopUps()) !== 1) return ["Enter on the moss's Delete opened no pop-up"];
+  if ((await focusedName()) !== "Cancel") findings.push(`the pop-up opens with the focus on '${await focusedName()}', not on Cancel`);
+  await page.keyboard.press("Escape");
+  if ((await openPopUps()) !== 0) return [...findings, "Escape did not close the pop-up"];
+  if ((await focusedName()) !== "Delete: the moss") findings.push(`the pop-up closed to '${await focusedName()}', not to its button`);
+  if (!(await remove.isVisible())) return [...findings, "Escape from the pop-up deleted the moss"];
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  if ((await focusedName()) !== "Delete") return [...findings, `Tab from Cancel went to '${await focusedName()}', not to Delete`];
+  await page.keyboard.press("Enter");
+  const isSaid = await page.waitForFunction(() => /was deleted\.$/.test(document.getElementById("mossStatus").textContent), null, { timeout: 5000 }).then(() => true, () => false);
+  if (!isSaid) return [...findings, "deleting the moss was not said in the panel's status"];
+  if ((await focusedName()) !== "Moss") findings.push(`after the delete the focus is on '${await focusedName()}', not on the panel's heading`);
+  if (await remove.isVisible()) findings.push("Delete is still offered with no moss to delete");
+  return findings;
+}
+
 const SEGMENTED_INPUT_SELECTOR = 'input[type="date"], input[type="time"], input[type="datetime-local"]';
 
 async function walkPageByTab(page, expectedCount, isModal, editorCanvasId, editorLeave) {
@@ -552,6 +582,14 @@ try {
     await mainPage.waitForSelector("#fortnight .moss-list-actions", { timeout: 5000 });
     analyzedPages += 1;
     for (const finding of await temporaryFindings(mainPage)) failures.push(`${DAY_ROUTE} (a temporary event): ${finding}`);
+  }
+  if (filteredRoutes.includes(PROFILE_ROUTE)) {
+    await mainPage.goto(`http://localhost:${port}${PROFILE_ROUTE}`, { waitUntil: "networkidle" });
+    await mainPage.evaluate(([key, text]) => localStorage.setItem(key, text), [mossKey(SEEDED_PROFILE.activeWeightsId), JSON.stringify(emptyMoss())]);
+    await mainPage.reload({ waitUntil: "networkidle" });
+    await mainPage.waitForSelector("#mossActions", { timeout: 5000 });
+    analyzedPages += 1;
+    for (const finding of await mossDeleteFindings(mainPage)) failures.push(`${PROFILE_ROUTE} (deleting the moss): ${finding}`);
   }
   await mainContext.close();
 

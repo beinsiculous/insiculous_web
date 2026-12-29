@@ -467,6 +467,26 @@ header .nav-profile select {
 .changes-dialog-refusal {
   font-weight: 700;
 }
+/* What was not checked off, in the pop-up that asks before a reset (src/lib/moss/moss-view.js). */
+.changes-dialog :is(h3, h4) {
+  margin: 0;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.moss-not-done {
+  max-height: 40dvh;
+  overflow: auto;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.moss-not-done ul {
+  margin: 0.25rem 0 0.75rem;
+  padding-left: 1.25rem;
+}
+.moss-not-done li {
+  overflow-wrap: anywhere;
+}
 
 /* Keyboard focus must be obvious everywhere. The browser default outline was the only indicator
    before, and it vanished against this palette. */
