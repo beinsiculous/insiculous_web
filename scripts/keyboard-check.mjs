@@ -55,6 +55,7 @@ if (only && filteredRoutes.length === 0) {
 }
 
 const OVERVIEW_ROUTE = "/fortknight/";
+const DAY_ROUTE = "/fortknight/days/3/";
 const MIDI_EVIL_ROUTE = "/midi-evil/play/";
 // The smallest phones the buttons under its canvas stay in view on, upright and on its side.
 const MIDI_EVIL_SMALL_PHONES = [[320, 568], [640, 360], [390, 664], [664, 390], [568, 320]];
@@ -403,6 +404,33 @@ async function mossFindings(page) {
   return findings;
 }
 
+// A temporary event typed on a day's page by keys alone: a refusal lands on its field, and what is saved
+// leaves the focus on the heading of the list it is in.
+async function temporaryFindings(page) {
+  const findings = [];
+  const focusedId = () => page.evaluate(() => document.activeElement?.id ?? "");
+  await page.getByRole("button", { name: "Add a temporary event" }).focus();
+  await page.keyboard.press("Enter");
+  if ((await page.locator("dialog[open]").count()) !== 1) return ["Enter on Add a temporary event opened no form"];
+  if ((await focusedId()) !== "mossTemporary-date") findings.push(`the form opens with the focus on '${await focusedId()}', not on its date`);
+  await page.locator("#mossTemporary-start").focus();
+  await page.keyboard.press("Enter");
+  const isRefused = await page.waitForFunction(() => document.activeElement?.id === "mossTemporary-description", null, { timeout: 5000 }).then(() => true, () => false);
+  if (!isRefused) return [...findings, `with no description the focus is on '${await focusedId()}', not on Description`];
+  const said = await page.evaluate(() => {
+    const field = document.activeElement;
+    return field.getAttribute("aria-invalid") === "true" ? document.getElementById(field.getAttribute("aria-describedby"))?.textContent ?? "" : "";
+  });
+  if (!said.includes("needs a description")) findings.push(`the refused Description is described by '${said}'`);
+  await page.keyboard.type("Dentist");
+  await page.keyboard.press("Enter");
+  const isSaved = await page.waitForFunction(() => document.querySelector("dialog[open]") === null && document.getElementById("dayStatus").textContent.startsWith("Added the temporary event Dentist"), null, { timeout: 5000 }).then(() => true, () => false);
+  if (!isSaved) return [...findings, "Enter in the form did not save the event and say so"];
+  if ((await focusedId()) !== "day-events") findings.push(`after an add the focus is on '${await focusedId()}', not on the heading of the events`);
+  if ((await page.getByRole("checkbox", { name: "Dentist temporary" }).count()) !== 1) findings.push("the event that was added has no box on its day");
+  return findings;
+}
+
 const SEGMENTED_INPUT_SELECTOR = 'input[type="date"], input[type="time"], input[type="datetime-local"]';
 
 async function walkPageByTab(page, expectedCount, isModal, editorCanvasId, editorLeave) {
@@ -518,6 +546,12 @@ try {
     await mainPage.waitForSelector("#fortnight .moss-reset", { timeout: 5000 });
     analyzedPages += 1;
     for (const finding of await mossFindings(mainPage)) failures.push(`${OVERVIEW_ROUTE} (checking off): ${finding}`);
+  }
+  if (filteredRoutes.includes(DAY_ROUTE)) {
+    await mainPage.goto(`http://localhost:${port}${DAY_ROUTE}`, { waitUntil: "networkidle" });
+    await mainPage.waitForSelector("#fortnight .moss-list-actions", { timeout: 5000 });
+    analyzedPages += 1;
+    for (const finding of await temporaryFindings(mainPage)) failures.push(`${DAY_ROUTE} (a temporary event): ${finding}`);
   }
   await mainContext.close();
 

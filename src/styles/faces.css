@@ -427,6 +427,7 @@ p.saved-change-tag { margin: 0 0 0.5rem; }
 .fortnight-overview { display: grid; gap: 0.75rem; }
 .fortnight-overview > * { min-width: 0; margin-top: 0; margin-bottom: 0; }
 .fortnight-board { display: grid; gap: 0.75rem; margin: 0 0 1.25rem; }
+.fortnight-overview .fortnight-board { margin-bottom: 0; }
 .fortnight-board > *, .fortnight-day-parts > * { min-width: 0; }
 .fortnight-board > .stone-note { margin: 0; }
 .fortnight-weeks { display: grid; gap: 0.35rem; }
@@ -500,6 +501,22 @@ main a.fortnight-cell.fortnight-cell-today[aria-current="page"] { border-color: 
 .fortnight-count .moss-count { white-space: nowrap; }
 .moss-reset { min-height: 24px; margin-top: 0.75rem; justify-self: start; }
 .fortnight-reset > .moss-reset { margin-top: 0; }
+.moss-list-actions { margin-top: 0.75rem; }
+.moss-list-actions > button { min-height: 24px; }
+.moss-list-actions > .moss-reset { margin-top: 0; }
+.fortnight-day-parts > .stone-note { margin: 0; }
+.moss-stale p { margin: 0 0 0.5rem; overflow-wrap: anywhere; }
+.moss-stale .moss-reset { margin-top: 0; }
+/* Temporary tasks and events (src/lib/moss/temporary-view.js): on their day, and dated outside the days. */
+.moss-temporary-list { margin: 0; padding: 0; list-style: none; }
+.moss-temporary-list > li { padding: 0.35rem 0; overflow-wrap: anywhere; }
+.moss-events { display: grid; gap: 0.5rem; }
+.moss-events > * { min-width: 0; }
+.moss-temporary-tag { padding: 0 0.35rem; border: 1px solid currentColor; border-radius: 4px; font-size: 0.85rem; }
+.moss-temporary-actions { display: inline-flex; flex-wrap: wrap; gap: 0.5rem; vertical-align: middle; }
+.moss-temporary-actions button { min-width: 24px; min-height: 24px; padding: 0.15rem 0.6rem; }
+.moss-outside { margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+.moss-outside :is(h3, h4) { margin: 0 0 0.4rem; font-size: 1rem; overflow-wrap: anywhere; }
 .moss-not-done { max-height: 40dvh; overflow: auto; padding: 0.5rem 0.75rem; border: 1px solid var(--line); border-radius: 6px; }
 .changes-dialog :is(h3, h4) { margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
 .moss-not-done ul { margin: 0.25rem 0 0.75rem; padding-left: 1.25rem; }

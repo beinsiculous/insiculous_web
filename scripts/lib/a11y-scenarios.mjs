@@ -12,7 +12,8 @@ import { readKeepText, rowsOfType } from "../../src/lib/keeps/read-keep.js";
 import { savedSlabKey, slabKey, slabText } from "../../src/lib/keeps/slab-store.js";
 import { keepHolders, makeKeep } from "../../src/lib/keeps/make-keep.js";
 import { mossKey } from "../../src/lib/moss/moss-store.js";
-import { emptyMoss, movedUpTo, withCheck } from "../../src/lib/moss/moss.js";
+import { emptyMoss, movedUpTo, withCheck, withTemporary } from "../../src/lib/moss/moss.js";
+import { formatIsoDate } from "../../src/lib/shared/fortknight-rules.js";
 import { chisel } from "../../src/lib/slab/chisel.js";
 import { patchSlab } from "../../src/lib/slab/patch-slab.js";
 import { readSlab } from "../../src/lib/slab/read-slab.js";
@@ -71,6 +72,25 @@ const planOfTheFort = planFortnight(JSON.parse(championKeepSeed));
 const mossWithChecks = [["Tasks", 0], ["Tasks", 2], ["Tasks", 4], ["Tasks", 6], ["Events", 0]]
   .reduce((moss, [tab, index]) => withCheck(moss, tab, planOfTheFort.markedRows(tab), index, true), movedUpTo(emptyMoss(), planOfTheFort.currentStart));
 const PROFILE_WITH_A_MOSS_SEED = { ...PROFILE_WITH_KEEP_SEED, [mossKey(SEEDED_PROFILE.activeWeightsId)]: JSON.stringify(mossWithChecks) };
+// The same with temporary tasks and events on day 3, one of them done and one named by a word too long for
+// a phone, and one of each dated outside the fourteen days.
+const DAY_WITH_TEMPORARY_ONES = 3;
+const thatDay = planOfTheFort.dateOf(DAY_WITH_TEMPORARY_ONES);
+const anotherFortnight = formatIsoDate(new Date(thatDay.getTime() + 40 * 24 * 60 * 60 * 1000));
+const mossWithTemporaryOnes = [
+  { kind: "task", date: formatIsoDate(thatDay), description: "Post the parcel", subject: "Errands", done: true },
+  { kind: "task", date: formatIsoDate(thatDay), description: "Return the ladder" },
+  { kind: "event", date: formatIsoDate(thatDay), description: "Dentist", start: "14:30", end: "15:00" },
+  { kind: "event", date: formatIsoDate(thatDay), description: "Donaudampfschifffahrtselektrizitätenhauptbetriebswerkbauunterbeamtengesellschaft" },
+  { kind: "task", date: anotherFortnight, description: "Book the van", subject: "Errands" },
+  { kind: "event", date: anotherFortnight, description: "Eye test", start: "09:15" },
+].reduce((moss, item) => withTemporary(moss, item).moss, mossWithChecks);
+const PROFILE_WITH_TEMPORARY_ONES_SEED = { ...PROFILE_WITH_KEEP_SEED, [mossKey(SEEDED_PROFILE.activeWeightsId)]: JSON.stringify(mossWithTemporaryOnes) };
+// The checks of the fortnight before the one showing, still there.
+const PROFILE_WITH_A_STALE_MOSS_SEED = {
+  ...PROFILE_WITH_KEEP_SEED,
+  [mossKey(SEEDED_PROFILE.activeWeightsId)]: JSON.stringify({ ...mossWithChecks, fortnightStart: formatIsoDate(new Date(planOfTheFort.dateOf(1).getTime() - 14 * 24 * 60 * 60 * 1000)) }),
+};
 const PROFILE_WITH_EMOJI_KEEP_SEED = { ...PROFILE_WITH_KEEP_SEED, [SEEDED_KEEP_KEY]: championKeepWithEmojisSeed };
 // The scenario that uploads a slab runs inside the page, which cannot be handed bytes. They ride in on
 // a storage record the scenario reads and removes before it builds the file.
@@ -371,6 +391,28 @@ const PROFILE_WITH_HIDDEN_TABS_SEED = {
   [slabKey(SEEDED_PROFILE.activeWeightsId)]: slabText("FortKnight.xlsx", hiddenTabsSlabBytes),
 };
 
+// The same household keeping `Tasks!` off the screen, with two temporary tasks in the profile's moss:
+// the Hidden options page lists them in its moss panel, the only place they are.
+const hiddenTasksTabs = inventedTabsWithStars();
+for (const entry of hiddenTasksTabs) if (entry.tab === "Tasks") entry.tab = "Tasks!";
+const hiddenTasksSlabBytes = buildSlabFile(hiddenTasksTabs);
+const hiddenTasksSlab = await readSlab(hiddenTasksSlabBytes);
+if (!hiddenTasksSlab.ok) throw new Error(`the invented slab with a hidden Tasks tab was refused: ${hiddenTasksSlab.reason}`);
+const hiddenTasksStones = chisel(hiddenTasksSlab);
+const PROFILE_WITH_HIDDEN_TASKS_SEED = {
+  "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE),
+  [SEEDED_KEEP_KEY]: JSON.stringify(makeKeep(hiddenTasksStones, keepHolders(hiddenTasksStones)[0])),
+  [slabKey(SEEDED_PROFILE.activeWeightsId)]: slabText("FortKnight.xlsx", hiddenTasksSlabBytes),
+  [mossKey(SEEDED_PROFILE.activeWeightsId)]: JSON.stringify(mossWithTemporaryOnes),
+};
+
+const showTheMossPanel = () => {
+  const menu = document.querySelector("details.menu");
+  if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+  const listed = document.querySelectorAll("#optionsMoss:not([hidden]) .moss-temporary").length;
+  return listed === 3 || `the Hidden options page listed ${listed} temporary tasks of the hidden tab, not 3`;
+};
+
 // An options page with one tab's panel folded to its heading and a row of each other tab open.
 const foldAnOptionsPanel = () => {
   const menu = document.querySelector("details.menu");
@@ -559,7 +601,61 @@ const openResetFortnight = async () => {
   return true;
 };
 
+/** Opens the folded menu on a phone, and waits for the temporary ones of the day and those outside it. */
+const showTemporaryOnes = async () => {
+  const menu = document.querySelector("details.menu");
+  if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+  for (let attempt = 0; attempt < 50 && document.querySelector("#fortnight .moss-outside") === null; attempt += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  const onTheDay = document.querySelectorAll("#fortnight .moss-temporary").length;
+  const outside = document.querySelectorAll("#fortnight .moss-outside .moss-temporary").length;
+  return (onTheDay === 6 && outside === 2) || `expected six temporary ones with two outside the days, found ${onTheDay} with ${outside}`;
+};
+
+/** Opens the form of a temporary event and has it refuse an empty description. */
+const refuseATemporaryEvent = async () => {
+  const addButton = () => [...document.querySelectorAll("#fortnight button")].find((button) => button.textContent === "Add a temporary event");
+  for (let attempt = 0; attempt < 50 && addButton() === undefined; attempt += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  if (addButton() === undefined) return "the Add a temporary event button is not shown";
+  addButton().click();
+  [...document.querySelectorAll("dialog.changes-dialog[open] button")].find((button) => button.textContent === "Save").click();
+  return true;
+};
+
 export const OPENED_ELEMENT_ROUTES = [
+  // Temporary tasks and events on a day and outside the days, their form refusing, and a stale moss.
+  ...[["", undefined], [", phone", { width: 320, height: 640 }]].flatMap(([suffix, viewport]) => [
+    {
+      route: `/fortknight/days/${DAY_WITH_TEMPORARY_ONES}/`,
+      seed: PROFILE_WITH_TEMPORARY_ONES_SEED,
+      label: `temporary tasks and events${suffix}`,
+      shots: true,
+      viewport,
+      waitFor: "#fortnight .moss-outside .moss-temporary",
+      open: showTemporaryOnes,
+    },
+    {
+      route: `/fortknight/days/${DAY_WITH_TEMPORARY_ONES}/`,
+      seed: PROFILE_WITH_TEMPORARY_ONES_SEED,
+      label: `a temporary event refused${suffix}`,
+      shots: true,
+      viewport,
+      waitFor: "dialog.changes-dialog[open] input[aria-invalid=true]",
+      open: refuseATemporaryEvent,
+    },
+    {
+      route: "/fortknight/",
+      seed: PROFILE_WITH_A_STALE_MOSS_SEED,
+      label: `a stale moss${suffix}`,
+      shots: true,
+      viewport,
+      waitFor: "#fortnight .moss-stale:not([hidden]) button",
+      open: showEveryBox,
+    },
+  ]),
   // Tasks and events checked off, and the pop-up that asks before a reset.
   ...[["tasks and events checked off", undefined], ["tasks and events checked off, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
     route: "/fortknight/",
@@ -766,6 +862,15 @@ export const OPENED_ELEMENT_ROUTES = [
       open: foldAnOptionsPanel,
     }))
   )),
+  ...[["a hidden tab's temporary tasks", undefined], ["a hidden tab's temporary tasks, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+    route: "/fortknight/hidden/options/",
+    seed: PROFILE_WITH_HIDDEN_TASKS_SEED,
+    label,
+    shots: true,
+    viewport,
+    waitFor: "#optionsMoss:not([hidden]) .moss-temporary",
+    open: showTheMossPanel,
+  })),
   // A fort that lays its slab out its own way, at a desk and on the narrowest phone: the Overview,
   // where the season starts are on `Shopping`, the people's page and the days' page as drawn, and
   // the days' options page with its rows open.

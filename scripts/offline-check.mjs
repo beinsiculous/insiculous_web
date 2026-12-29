@@ -114,6 +114,8 @@ await offline(async () => {
 
   await page.setInputFiles("#fileInput", { name: "notes.json", mimeType: "application/json", buffer: Buffer.from('{"meta": {"format": "keep"}}') });
   await page.waitForFunction(() => document.getElementById("fileStatus").textContent.includes("before Fort Knight was rebuilt"), null, { timeout: 5000 });
+  // The refusal is said before the files are drawn again under it.
+  await page.waitForFunction(() => document.getElementById("savedFiles").textContent.includes("JV, this profile’s keep"), null, { timeout: 5000 }).catch(() => {});
   check((await page.locator("#savedFiles").textContent()).includes("JV, this profile’s keep"), "a refused file must leave the saved keep alone");
 });
 
@@ -321,6 +323,25 @@ await offline(async () => {
   check(!(await lentils.isChecked()), "a reset should still hold when the page is loaded again");
 });
 
+// A temporary task is typed in, checked off and erased, all with the network cut.
+await offline(async () => {
+  await page.getByRole("button", { name: "Add a temporary task" }).click();
+  const form = page.locator("dialog.changes-dialog[open]");
+  await form.getByLabel("Description", { exact: true }).fill("Post the parcel");
+  await form.getByLabel("Subject", { exact: true }).fill("Errands");
+  await form.getByRole("button", { name: "Save", exact: true }).click();
+  await page.waitForFunction(() => document.getElementById("dayStatus").textContent.startsWith("Added the temporary task Post the parcel (Errands)"), null, { timeout: 5000 });
+  const parcel = page.getByRole("checkbox", { name: "Post the parcel temporary" });
+  await parcel.check();
+  await page.waitForFunction(() => document.getElementById("dayStatus").textContent === "Checked off: Post the parcel", null, { timeout: 5000 });
+  check(await parcel.isChecked(), "a temporary task should be checked off");
+  await page.getByRole("button", { name: /^Erase the temporary task Post the parcel/ }).click();
+  await page.locator("dialog.changes-dialog[open]").getByRole("button", { name: "Erase", exact: true }).click();
+  await page.waitForFunction(() => document.getElementById("dayStatus").textContent.startsWith("Erased the temporary task Post the parcel"), null, { timeout: 5000 });
+  check((await parcel.count()) === 0, "an erased temporary task should be gone from its day");
+  await page.waitForTimeout(250);
+});
+
 // The fort lays its slab out another way. The new slab replaces the profile's and the fort is made
 // again from it; a page that found a tab by its name would now draw the people for the days.
 await page.goto(`${origin}/fortknight/keep/`, { waitUntil: "networkidle" });
@@ -361,4 +382,4 @@ if (failures.length) {
   for (const failure of failures) console.error(`  - ${failure}`);
   process.exit(1);
 }
-console.log("offline check: a slab became keeps, a keep was saved, downloaded and loaded back, the fortnight was drawn, a cell of the slab was changed, saved, made the profile's and downloaded, a knight's keep was changed, sent back and taken in one change at a time, a task was checked off and reset, and a slab laid out another way was drawn by what its tabs hold, with no request made");
+console.log("offline check: a slab became keeps, a keep was saved, downloaded and loaded back, the fortnight was drawn, a cell of the slab was changed, saved, made the profile's and downloaded, a knight's keep was changed, sent back and taken in one change at a time, a task was checked off and reset, a temporary task was added, checked off and erased, and a slab laid out another way was drawn by what its tabs hold, with no request made");

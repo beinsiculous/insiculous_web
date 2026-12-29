@@ -111,6 +111,34 @@ export class FakePageElement extends FakeElement {
     };
   }
 
+  get parentElement() {
+    return this.parent;
+  }
+
+  contains(node) {
+    return node === this || (node instanceof FakePageElement && node.parent !== null && this.contains(node.parent));
+  }
+
+  removeAttribute(name) {
+    this.attributes.delete(name);
+  }
+
+  /** Understands `[hidden]` and no other selector. */
+  closest(selector) {
+    if (selector !== '[hidden]') throw new Error(`the fake page has no closest(${selector})`);
+    return this.hidden ? this : this.parent?.closest(selector) ?? null;
+  }
+
+  /** Understands `button[aria-pressed]` and no other selector. */
+  querySelector(selector) {
+    if (selector !== 'button[aria-pressed]') return super.querySelector(selector);
+    return this.descendants().find((node) => node.tagName === 'BUTTON' && node.getAttribute('aria-pressed') !== null) ?? null;
+  }
+
+  click() {
+    this.dispatch('click');
+  }
+
   get textContent() {
     return this.children.map((child) => (typeof child === 'string' ? child : child.textContent)).join('');
   }
@@ -181,8 +209,9 @@ export function openFakePage() {
   page.dispatchEvent = (event) => page.dispatch(event.type);
   page.body = page.createElement('body');
   page.activeElement = page.body;
+  page.querySelectorAll = (tag) => page.body.descendants().filter((node) => node.tagName === tag.toUpperCase());
   const windowTarget = new FakeElement('window');
-  windowTarget.matchMedia = () => ({ matches: false, addEventListener() {} });
+  windowTarget.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   globalThis.document = page;
   globalThis.window = windowTarget;
   return page;

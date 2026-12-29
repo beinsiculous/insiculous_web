@@ -51,8 +51,7 @@ const dayPath = (number) => facePath("fortknight", `days/${number}/`);
 
   function draw(keep, profileId, saved, settled) {
     prompt.hidden = true;
-    const plan = planFortnight(keep, new Date(), storedMoss(profileId).moss);
-    if (!plan.days.some((row) => row["Day Key"] === day)) {
+    if (!planFortnight(keep).days.some((row) => row["Day Key"] === day)) {
       status.textContent = `${describeKeep(keep)} has no day ${day}.`;
       return;
     }
@@ -66,9 +65,15 @@ const dayPath = (number) => facePath("fortknight", `days/${number}/`);
       fortnight.appendChild(top);
     }
     if (bar.note) fortnight.appendChild(bar.note);
-    moss?.stop();
-    moss = mossOnPage({ profileId, plan, status });
-    drawFortnight(fortnight, plan, { shownKey: day, level: 2, moss });
+    const lists = element("div");
+    fortnight.appendChild(lists);
+    const drawLists = () => {
+      const plan = planFortnight(keep, new Date(), storedMoss(profileId).moss);
+      moss = mossOnPage({ profileId, plan, status, redraw: drawLists, previous: moss });
+      lists.replaceChildren();
+      drawFortnight(lists, plan, { shownKey: day, level: 2, moss });
+    };
+    drawLists();
     bar.focus();
   }
 

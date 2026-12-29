@@ -10,6 +10,7 @@
 // beside the first week on a wide one. It is moved in the document, not only on the screen, so the
 // order a keyboard walks is the order the eye reads at every width.
 import { facePath, stonePath } from "../faces.js";
+import { formatIsoDate } from "../shared/fortknight-rules.js";
 import { INSPECTION_HEADER } from "../slab/contract.js";
 import { element, profilesLine, renderSavedRemovals, renderTabTable, savedTag, singularOf } from "./keep-view.js";
 import { profilesCell } from "./saved-marks.js";
@@ -32,6 +33,11 @@ const DAY_OF_MONTH = formatter({ day: "numeric" });
 /** A date as "Thursday, December 24". */
 export function dateInWords(date) {
   return `${WEEKDAY_NAME.format(date)}, ${LONG_DATE.format(date)}`;
+}
+
+/** A date as "Tuesday, January 5, 2027", for one that may be in any year. */
+export function dateWithItsYear(date) {
+  return `${dateInWords(date)}, ${date.getUTCFullYear()}`;
 }
 
 /** A date as "December 24". */
@@ -228,11 +234,12 @@ export function drawYearWheel(plan) {
 
 /** A day's tasks, entries of listOn (fortnight-plan.js), gathered under their subjects side by side, the way a wall
  *  board lists them. With a moss each has its box at the head of its line, and with `saysDay`, for a
- *  page that lists more than one day, each box's name ends with its day. */
+ *  page that lists more than one day, each box's name ends with its day. Temporary ones are listed
+ *  only for a page with a moss, whose controller draws them. */
 export function drawTaskGroups(plan, entries, level, moss = null, { saysDay = false } = {}) {
   const groups = new Map();
   for (const entry of entries) {
-    const subject = plan.shown("Tasks", entry.row, "Subject");
+    const subject = entry.kind === "temporary" ? entry.item.subject : plan.shown("Tasks", entry.row, "Subject");
     const key = subject === null ? "" : String(subject);
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(entry);
@@ -247,6 +254,10 @@ export function drawTaskGroups(plan, entries, level, moss = null, { saysDay = fa
     // A list drawn without its bullets is no list to some screen readers unless its role says so.
     if (moss !== null) list.setAttribute("role", "list");
     for (const entry of tasks) {
+      if (entry.kind === "temporary") {
+        list.appendChild(moss.temporaryItem(entry, { day: saysDay ? "unseen" : null }));
+        continue;
+      }
       const { row } = entry;
       const [first, ...rest] = plan.taskLine(row);
       const item = element("li");
@@ -280,19 +291,28 @@ export function drawTaskGroups(plan, entries, level, moss = null, { saysDay = fa
 }
 
 /** Some of what `Tasks` or `Events` lists, entries of listOn or listOfAll: tasks under their subjects, whose
- *  headings take `level`, and events as a table named by `labelledBy`. Null when there is no column to
- *  draw, which there always is with a moss. */
-export function drawListed(plan, tab, entries, { labelledBy, level, moss = null, omit = ["Day Key"], stacked = false }) {
-  if (tab === "Tasks") return drawTaskGroups(plan, entries, level, moss);
-  return renderTabTable(entries.map((entry) => entry.row), {
-    labelledBy, headers: plan.headers[tab], omit, starred: plan.starred[tab], stacked, leading: moss?.doneColumn(tab, entries) ?? null,
+ *  headings take `level`, and events as a table named by `labelledBy` with the temporary ones in a list
+ *  under it, since the table's columns are the fort's own. With `saysDay` the entries are of more than one
+ *  day, and with `stacksOneRow` a table of one row is drawn as a list of header and value. Null when
+ *  there is no column to draw, which there always is with a moss. */
+export function drawListed(plan, tab, entries, { labelledBy, level, moss = null, saysDay = false, stacksOneRow = false }) {
+  if (tab === "Tasks") return drawTaskGroups(plan, entries, level, moss, { saysDay });
+  const rows = entries.filter((entry) => entry.kind === "row");
+  const temporary = entries.filter((entry) => entry.kind === "temporary");
+  const table = rows.length === 0 ? null : renderTabTable(rows.map((entry) => entry.row), {
+    labelledBy, headers: plan.headers[tab], omit: saysDay ? [] : ["Day Key"], starred: plan.starred[tab], stacked: stacksOneRow && rows.length === 1, leading: moss?.doneColumn(tab, rows) ?? null,
   });
+  if (temporary.length === 0) return table;
+  const wrapper = element("div", "moss-events");
+  if (table !== null) wrapper.appendChild(table);
+  wrapper.appendChild(moss.temporaryList(tab, temporary, { day: saysDay ? "seen" : null }));
+  return wrapper;
 }
 
 /** Everything `Tasks` or `Events` lists, with the boxes of `moss`. Each day's tasks are under a heading for
  *  the day, which takes `level`; a row of the events table says its day itself. */
 export function drawListedOnAllDays(plan, tab, { labelledBy, level, moss }) {
-  if (tab !== "Tasks") return drawListed(plan, tab, plan.listOfAll(tab), { labelledBy, level, moss, omit: [] });
+  if (tab !== "Tasks") return drawListed(plan, tab, plan.listOfAll(tab), { labelledBy, level, moss, saysDay: true });
   const wrapper = element("div", "fortnight-task-days");
   for (const { dayKey, entries } of plan.listByDay(tab)) {
     const date = dayKey === null ? null : plan.dateOf(dayKey);
@@ -304,13 +324,23 @@ export function drawListedOnAllDays(plan, tab, { labelledBy, level, moss }) {
 
 /** Whether a tab has rows and the fort keeps the whole of every one off the screen. */
 export function showsNoRow(plan, tab) {
-  return plan.listOfAll(tab).length === 0 && plan.markedRows(tab).length > 0;
+  return plan.markedRows(tab).length > 0 && !plan.listOfAll(tab).some((entry) => entry.kind === "row");
 }
 
-/** The button that resets `Tasks` or `Events`, for under that tab's list, or nothing where there is
- *  nothing to check off. */
-export function resetUnderList(plan, tab, moss) {
-  return moss === null || plan.listOfAll(tab).length === 0 ? [] : [moss.resetButton(tab === "Tasks" ? "tasks" : "events")];
+/** Whether a tab has anything with a box: on one of the days, or dated outside them. */
+function hasSomethingToCheck(plan, tab) {
+  return plan.listOfAll(tab).length + plan.outsideTheseDays(tab).length > 0;
+}
+
+/** What goes under the list of `Tasks` or `Events`: the button that adds a temporary one, dated
+ *  `date` until the person says otherwise, the one that resets the tab where there is anything to check
+ *  off, and the temporary ones dated outside the days, under a heading of `level`. */
+export function underList(plan, tab, moss, { date, level }) {
+  if (moss === null) return [];
+  const actions = element("div", "button-row moss-list-actions");
+  actions.appendChild(moss.addButton(tab, date));
+  if (hasSomethingToCheck(plan, tab)) actions.appendChild(moss.resetButton(tab === "Tasks" ? "tasks" : "events"));
+  return [actions, ...moss.outsideSection(tab, level)];
 }
 
 function listSection(plan, list, dayKey, level, moss) {
@@ -320,11 +350,13 @@ function listSection(plan, list, dayKey, level, moss) {
   // The count in the day's card links here, and a heading takes no focus of its own accord.
   title.tabIndex = -1;
   section.appendChild(title);
-  const everyColumnStarred = `Every column of the ${list.tab} tab is marked with ! in the slab, so none of it is shown here.`;
-  if (showsNoRow(plan, list.tab)) section.appendChild(element("p", "stone-note muted", everyColumnStarred));
+  moss?.isTheHeadingOf(list.tab, title);
+  const everyColumnStarred = () => element("p", "stone-note muted", `Every column of the ${list.tab} tab is marked with ! in the slab, so none of it is shown here.`);
+  if (showsNoRow(plan, list.tab)) section.appendChild(everyColumnStarred());
   else if (list.entries.length === 0) section.appendChild(element("p", "stone-note muted", `No ${list.tab.toLowerCase()} on day ${dayKey}.`));
-  else section.appendChild(drawListed(plan, list.tab, list.entries, { labelledBy: title.id, level: level + 1, moss }) ?? element("p", "stone-note muted", everyColumnStarred));
-  section.append(...resetUnderList(plan, list.tab, moss));
+  if (list.entries.length > 0) section.appendChild(drawListed(plan, list.tab, list.entries, { labelledBy: title.id, level: level + 1, moss }) ?? everyColumnStarred());
+  const date = plan.dateOf(dayKey);
+  section.append(...underList(plan, list.tab, moss, { date: date === null ? plan.todayText : formatIsoDate(date), level: level + 1 }));
   const removals = renderSavedRemovals(plan.savedRemovals(list.tab).filter((row) => row["Day Key"] === dayKey), { headers: plan.headers[list.tab], omit: ["Day Key"], starred: plan.starred[list.tab] });
   if (removals !== null) section.appendChild(removals);
   return section;
@@ -337,6 +369,9 @@ function listSection(plan, list, dayKey, level, moss) {
  *  the tabs it draws, so a link in the card to one of them goes down to it and not to this same
  *  page. An agenda stands as it is today, so the card counts into it only when the day shown is today.
  *  `moss` is the page's controller (mossOnPage), which gives what is listed its boxes and its counts. */
+/** What places week two of the fortnight drawn in each container, as the screen's width changes. */
+const weekTwoPlacers = new WeakMap();
+
 export function drawFortnight(container, plan, { shownKey: askedKey, level, agenda = null, moss = null }) {
   // A keep someone edited by hand may lack the day asked for. The first day it has is shown instead:
   // a page that draws a keep never throws over one.
@@ -363,10 +398,10 @@ export function drawFortnight(container, plan, { shownKey: askedKey, level, agen
   const listParts = element("div", "fortnight-day-parts");
   if (agenda !== null) listParts.append(...agenda.sections);
   else {
-    if (moss !== null && lists.length > 0) listParts.appendChild(moss.unreadableNote());
+    if (moss !== null && lists.length > 0) listParts.append(...moss.notesAboveLists());
     listParts.append(...lists.map((list) => listSection(plan, list, shownKey, level, moss)));
   }
-  if (moss !== null && agenda !== null && lists.some((list) => agenda.tabs.includes(list.tab) && plan.listOfAll(list.tab).length > 0)) {
+  if (moss !== null && agenda !== null && lists.some((list) => agenda.tabs.includes(list.tab) && hasSomethingToCheck(plan, list.tab))) {
     // In a panel, as the agenda's tabs are: a button's own colours are read against one.
     const foot = element("div", "panel fortnight-reset");
     foot.appendChild(moss.resetButton("fortnight"));
@@ -383,5 +418,9 @@ export function drawFortnight(container, plan, { shownKey: askedKey, level, agen
     else board.insertBefore(weekTwo, listParts);
   };
   placeWeekTwo();
+  // A page draws its lists again after every temporary one added or erased: the drawing before this
+  // one stops listening, or each would keep its whole board alive.
+  fourteenAcross.removeEventListener("change", weekTwoPlacers.get(container));
+  weekTwoPlacers.set(container, placeWeekTwo);
   fourteenAcross.addEventListener("change", placeWeekTwo);
 }

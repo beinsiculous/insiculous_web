@@ -43,7 +43,8 @@ function wheelSection(title, level, picture) {
 }
 
 /** Draw one tab of a stone for today. `headingId` is the id of the tab's heading, `level` that
- *  heading's level. The tab has rows, and its fort shows it. `undatedIsSaid` is true on a page that
+ *  heading's level. The tab has rows, or temporary ones on one of the days, and its fort shows it.
+ *  `undatedIsSaid` is true on a page that
  *  has already said why the days have no dates, and `yearIsDrawnBelow` on a page that draws the
  *  wheel of the year itself, so a tab kept by season does not draw a second one. `moss` is the page's
  *  controller (mossOnPage), which gives each task and event its box. */
@@ -56,7 +57,16 @@ export function drawStoneTab(plan, tab, { headingId, level, undatedIsSaid = fals
   const isListedByDay = TABS_LISTED_BY_DAY.includes(tab);
   const whole = () => {
     if (!isListedByDay || moss === null) return table(rows);
-    return showsNoRow(plan, tab) ? nothingShown() : drawListedOnAllDays(plan, tab, { labelledBy: headingId, level: level + 1, moss });
+    return listedOr(nothingShown, plan.listOfAll(tab), () => drawListedOnAllDays(plan, tab, { labelledBy: headingId, level: level + 1, moss }));
+  };
+  /** What `draw` makes of `entries`, under the sentence saying the fort shows no row of the tab where that
+   *  is so: temporary ones are listed all the same. With no entries, that sentence or `nothing`'s. */
+  const listedOr = (nothing, entries, draw) => {
+    if (entries.length === 0) return showsNoRow(plan, tab) ? nothingShown() : nothing();
+    if (!showsNoRow(plan, tab)) return draw();
+    const both = element("div");
+    both.append(nothingShown(), draw());
+    return both;
   };
   const wrapper = element("div", "stone-today");
 
@@ -69,24 +79,31 @@ export function drawStoneTab(plan, tab, { headingId, level, undatedIsSaid = fals
     const today = todayKey === null
       ? { when: "Today", name: "a transition week", span: "no day of the fortnight" }
       : { when: "Today", name: dateInWords(plan.dateOf(todayKey)), span: `Day ${todayKey}` };
-    wrapper.appendChild(drawPeriodTab({
+    const wasOnAllDays = moss?.isOnAllDays(tab) ?? false;
+    const periodTab = drawPeriodTab({
       subject: tab,
       periods: [today],
       allLabel: "All 14 days",
-      drawAllRows: whole,
+      drawAllRows: () => {
+        moss?.setOnAllDays(tab, true);
+        return whole();
+      },
       drawPeriodRows: () => {
+        moss?.setOnAllDays(tab, false);
         const nothingToday = () => element("p", "stone-note muted", `No ${tab.toLowerCase()} today.`);
         if (isListedByDay) {
-          if (showsNoRow(plan, tab)) return nothingShown();
           const entries = todayKey === null ? [] : plan.listOn(tab, todayKey);
-          if (entries.length === 0) return nothingToday();
-          return drawListed(plan, tab, entries, { labelledBy: headingId, level: level + 1, moss, stacked: entries.length === 1 }) ?? nothingShown();
+          return listedOr(nothingToday, entries, () => drawListed(plan, tab, entries, { labelledBy: headingId, level: level + 1, moss, stacksOneRow: true }) ?? nothingShown());
         }
         const todaysRows = todayKey === null ? [] : plan.rowsOn(tab, todayKey);
         if (todaysRows.length === 0) return nothingToday();
         return table(todaysRows, { omit: ["Day Key"], stacked: todaysRows.length === 1 });
       },
-    }));
+    });
+    // Lists drawn again stay on all fourteen days when they were: the button itself is pressed, so that
+    // the tab and what it says of itself agree.
+    if (wasOnAllDays) periodTab.querySelector("button[aria-pressed]").click();
+    wrapper.appendChild(periodTab);
     return wrapper;
   }
 

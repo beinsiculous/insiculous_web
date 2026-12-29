@@ -82,10 +82,15 @@ const optionsPage = facePath("fortknight", stoneOptionsPath(stone.key));
       body.appendChild(top);
     }
     if (bar.note) body.appendChild(bar.note);
-    const plan = planFortnight(keep, new Date(), storedMoss(profileId).moss);
-    moss?.stop();
-    moss = mossOnPage({ profileId, plan, status });
-    body.append(...drawStoneSections(keep, plan, cut, stone.tabs, { level: 2, idOfTab: (tab) => `tab-${stone.tabs.indexOf(tab)}`, moss }));
+    let sections = [];
+    const drawLists = () => {
+      const plan = planFortnight(keep, new Date(), storedMoss(profileId).moss);
+      moss = mossOnPage({ profileId, plan, status, redraw: drawLists, previous: moss });
+      for (const section of sections) section.remove();
+      sections = drawStoneSections(keep, plan, cut, stone.tabs, { level: 2, idOfTab: (tab) => `tab-${stone.tabs.indexOf(tab)}`, moss });
+      body.append(...sections);
+    };
+    drawLists();
     bar.focus();
   }
 

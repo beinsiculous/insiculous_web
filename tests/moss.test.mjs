@@ -5,7 +5,7 @@ import { beforeEach, test } from 'node:test';
 import { keepKey } from '../src/lib/keeps/keep-store.js';
 import { deleteProfileWithKeep, renameProfileWithKeep } from '../src/lib/keeps/profile-keeps.js';
 import {
-  checkedIndexes, countsOf, emptyMoss, isChecked, isStale, listOf, movedUpTo, notDone, notDoneAsText, outsideTheseDays, readMossText, resetEvents, resetFortnight, resetTasks, rowMark, withCheck, withTemporary, withoutTemporary,
+  checkedIndexes, countsOf, emptyMoss, isChecked, isStale, listOf, movedUpTo, notDone, notDoneAsText, outsideTheseDays, readMossText, resetEvents, resetFortnight, resetTasks, rowMark, withCheck, withTemporary, withTemporaryDone, withoutTemporary,
 } from '../src/lib/moss/moss.js';
 import { MOSS_CHANGED_EVENT, changeMoss, mossKey, mossProfileIds, storedMoss, storedMossText } from '../src/lib/moss/moss-store.js';
 import { formatIsoDate } from '../src/lib/shared/fortknight-rules.js';
@@ -138,7 +138,13 @@ test('a check whose row is gone never checks another box, nor stops one being un
 test('a day holds a temporary task once, and an event as often as it is typed', () => {
   const task = { kind: 'task', date: '2026-12-30', description: 'Sweep the porch', subject: 'Yard' };
   const one = withTemporary(emptyMoss(), task).moss;
-  assert.match(withTemporary(one, { ...task, description: ' Sweep the porch ' }).refusal, /already a temporary task that says that/);
+  const twice = withTemporary(one, { ...task, description: ' Sweep the porch ' });
+  assert.match(twice.refusal, /already a temporary task that says that/);
+  const inTheSlab = withTemporary(emptyMoss(), { kind: "task", date: "2026-12-24", description: " Water the tomatoes", subject: null }, [{ description: "Water the tomatoes ", subject: null }]);
+  assert.deepEqual([inTheSlab.refusal, inTheSlab.field], ["The slab already has a task that says that on that day.", "description"]);
+  assert.ok(withTemporary(emptyMoss(), { kind: "task", date: "2026-12-24", description: "Water the tomatoes", subject: "Garden" }, [{ description: "Water the tomatoes", subject: null }]).moss, "another subject is another task");
+  assert.ok(withTemporary(emptyMoss(), { kind: "event", date: "2026-12-24", description: "Water the tomatoes" }, [{ description: "Water the tomatoes", subject: null }]).moss, "an event is not held to it");
+  assert.equal(twice.field, 'description');
   assert.equal(withTemporary(one, { ...task, date: '2026-12-31' }).moss.temporary.length, 2);
   assert.equal(withTemporary(one, { ...task, subject: null }).moss.temporary.length, 2);
   assert.equal(withTemporary(one, { ...task, id: 1, subject: 'Porch' }).moss.temporary[0].subject, 'Porch', 'one being changed is not held against itself');
@@ -156,32 +162,39 @@ test('a temporary one is added, changed, and erased', () => {
   const renamed = withTemporary(done, { id: 1, kind: 'task', date: '2026-12-31', description: 'Post the parcel', subject: 'Errands' }).moss;
   assert.deepEqual(renamed.temporary[0], { id: 1, kind: 'task', date: '2026-12-31', description: 'Post the parcel', subject: 'Errands', done: true }, 'a change of words leaves it done');
   assert.deepEqual(withoutTemporary(renamed, 1).temporary, [moss.temporary[1]]);
-  assert.match(withTemporary(withoutTemporary(moss, 1), moss.temporary[0]).refusal, /not here any more/);
+  const gone = withTemporary(withoutTemporary(moss, 1), moss.temporary[0]);
+  assert.match(gone.refusal, /not here any more/);
+  assert.equal(gone.field, null);
+  assert.deepEqual(withTemporaryDone(moss, 1, true), done);
+  assert.match(withTemporaryDone(withoutTemporary(moss, 1), 1, true).refusal, /not here any more/);
   assert.deepEqual(countsOf(checking(done, [taskRow('Sweep', 2)], 0)), { checked: 2, temporary: 2 });
 });
 
 const REFUSED_FIELDS = [
-  [{ kind: 'meal' }, /either a task or an event/],
-  [{ kind: ['task'] }, /either a task or an event/],
-  [{ date: null }, /task needs a real date/],
-  [{ date: '2026-02-30' }, /task needs a real date/],
-  [{ date: '2026-1-5' }, /task needs a real date/],
-  [{ date: 20260105 }, /task needs a real date/],
-  [{ description: '  ' }, /task needs a description/],
-  [{ description: 7 }, /task needs a description/],
-  [{ done: 'yes' }, /done or not done/],
-  [{ subject: ' ' }, /subject/],
-  [{ kind: 'event', start: '24:00' }, /written like 14:30/],
-  [{ kind: 'event', start: '9:00' }, /written like 14:30/],
-  [{ kind: 'event', end: '09:00' }, /end time needs a start time/],
-  [{ kind: 'event', start: '10:00', end: '09:59' }, /cannot be before its start time/],
+  [{ kind: 'meal' }, /either a task or an event/, null],
+  [{ kind: ['task'] }, /either a task or an event/, null],
+  [{ date: null }, /task needs a real date/, 'date'],
+  [{ date: '2026-02-30' }, /task needs a real date/, 'date'],
+  [{ date: '2026-1-5' }, /task needs a real date/, 'date'],
+  [{ date: 20260105 }, /task needs a real date/, 'date'],
+  [{ description: '  ' }, /task needs a description/, 'description'],
+  [{ description: 7 }, /task needs a description/, 'description'],
+  [{ done: 'yes' }, /done or not done/, null],
+  [{ subject: ' ' }, /subject/, 'subject'],
+  [{ kind: 'event', start: '24:00' }, /written like 14:30/, 'start'],
+  [{ kind: 'event', start: '9:00' }, /written like 14:30/, 'start'],
+  [{ kind: 'event', start: '09:00', end: '9:30' }, /written like 14:30/, 'end'],
+  [{ kind: 'event', end: '09:00' }, /end time needs a start time/, 'start'],
+  [{ kind: 'event', start: '10:00', end: '09:59' }, /cannot be before its start time/, 'end'],
 ];
 
 test('a form and a file are held to the same rules', () => {
   const whole = { kind: 'task', date: '2026-12-30', description: 'Something', done: false };
-  for (const [wrong, says] of REFUSED_FIELDS) {
+  for (const [wrong, says, field] of REFUSED_FIELDS) {
     const item = { ...whole, ...wrong };
-    assert.match(withTemporary(emptyMoss(), item).refusal, says, JSON.stringify(wrong));
+    const refused = withTemporary(emptyMoss(), item);
+    assert.match(refused.refusal, says, JSON.stringify(wrong));
+    assert.equal(refused.field, field, JSON.stringify(wrong));
     const read = readMossText(JSON.stringify({ ...emptyMoss(), temporary: [{ id: 1, ...item }] }));
     assert.equal(read.ok, false, JSON.stringify(wrong));
     assert.match(read.reason, says);

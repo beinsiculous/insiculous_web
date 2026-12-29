@@ -7,7 +7,7 @@ import { blockIndexAt, blocksMakeOneDay, dayKeyOn, fortnightAround, seasonSpans,
 import { FORT_KNIGHT_GROUP_TYPES, fortKnightGroups, ownFortKnightRow } from "../src/lib/keeps/fort-knights.js";
 import { planFortnight } from "../src/lib/keeps/fortnight-plan.js";
 import { mossKey, storedMoss } from "../src/lib/moss/moss-store.js";
-import { emptyMoss, withCheck } from "../src/lib/moss/moss.js";
+import { emptyMoss, withCheck, withTemporary } from "../src/lib/moss/moss.js";
 import { createProfile, loadSettings, saveSettings } from "../src/lib/shared/user-settings.js";
 import { keepHolders, makeKeep } from "../src/lib/keeps/make-keep.js";
 import { startDateForRule } from "../src/lib/shared/fortknight-rules.js";
@@ -601,16 +601,22 @@ async function press(box, isChecked) {
 
 /** Draw a keep as a page does: a day's page, or the Overview with its agenda. */
 function drawPage(keep, { now = THURSDAY, shownKey = null, tabs = LISTED_TABS } = {}) {
-  const plan = planFortnight(keep, now, storedMoss(PROFILE).moss);
   const status = document.createElement("p");
   const container = document.createElement("div");
   document.body.replaceChildren(status, container);
-  const moss = mossOnPage({ profileId: PROFILE, plan, status });
   const idOfTab = (tab) => `tab-${tab}`;
   const cut = keep.stones.find((stone) => stone.meta.stone === "fort-knight");
-  const agenda = shownKey === null ? { idOfTab, tabs, sections: drawStoneSections(keep, plan, cut, tabs, { level: 3, idOfTab, undatedIsSaid: true, moss }) } : null;
-  drawFortnight(container, plan, { shownKey: shownKey ?? plan.todayKey ?? 1, level: 3, agenda, moss });
-  return { plan, status, container, moss };
+  const page = { status, container, moss: null, plan: null, timesDrawn: 0 };
+  const redraw = () => {
+    page.timesDrawn += 1;
+    page.plan = planFortnight(keep, now, storedMoss(PROFILE).moss);
+    page.moss = mossOnPage({ profileId: PROFILE, plan: page.plan, status, redraw, previous: page.moss });
+    container.replaceChildren();
+    const agenda = shownKey === null ? { idOfTab, tabs, sections: drawStoneSections(keep, page.plan, cut, tabs, { level: 3, idOfTab, undatedIsSaid: true, moss: page.moss }) } : null;
+    drawFortnight(container, page.plan, { shownKey: shownKey ?? page.plan.todayKey ?? 1, level: 3, agenda, moss: page.moss });
+  };
+  redraw();
+  return page;
 }
 
 const mossWith = (plan, checks) => checks.reduce((moss, [tab, index]) => withCheck(moss, tab, plan.markedRows(tab), index, true), { ...emptyMoss(), fortnightStart: plan.currentStart });
@@ -929,7 +935,7 @@ test("each reset asks first, lists what its own button is about, and copies it",
     buttonNamed(dialog, "Copy the list").dispatch("click");
     await settled();
     assert.deepEqual(copied, [text]);
-    assert.equal(withClass(dialog, "moss-reset-status")[0].textContent, "Copied.");
+    assert.equal(withClass(dialog, "moss-dialog-status")[0].textContent, "Copied.");
     assert.equal(openDialog(), dialog, "copying leaves the pop-up open");
 
     buttonNamed(dialog, "Cancel").dispatch("click");
@@ -962,7 +968,7 @@ test("a reset sets the boxes and counts on the page, and a browser that will not
   buttonNamed(openDialog(), "Copy the list").dispatch("click");
   await settled();
   assert.equal(selected[0], withClass(openDialog(), "moss-not-done")[0]);
-  assert.match(withClass(openDialog(), "moss-reset-status")[0].textContent, /would not copy/);
+  assert.match(withClass(openDialog(), "moss-dialog-status")[0].textContent, /would not copy/);
   buttonNamed(openDialog(), "Reset").dispatch("click");
   await settled();
   assert.equal(box.checked, false);
@@ -979,7 +985,7 @@ test("a reset is refused when the moss is no longer the one its pop-up listed", 
   localStorage.setItem(mossKey(PROFILE), checkedElsewhere);
   buttonNamed(openDialog(), "Reset").dispatch("click");
   await settled();
-  assert.match(withClass(openDialog(), "moss-reset-status")[0].textContent, /has changed since this list was made, so nothing was reset/);
+  assert.match(withClass(openDialog(), "moss-dialog-status")[0].textContent, /has changed since this list was made, so nothing was reset/);
   assert.equal(localStorage.getItem(mossKey(PROFILE)), checkedElsewhere);
 });
 
@@ -1018,4 +1024,428 @@ test("a fort that lays its slab out another way has its boxes too", async () => 
     assert.equal(boxesIn(container).length, 7 + 3);
     assert.equal(boxesIn(drawPage(champion, { shownKey: 3 }).container).length, 1);
   }
+});
+
+// ----- temporary tasks and events -----
+
+/** A moss of the fortnight that starts on `fortnightStart`, holding `items`, numbered from 1. */
+const mossHolding = (fortnightStart, ...items) => items.reduce((moss, item) => withTemporary(moss, item).moss, { ...emptyMoss(), fortnightStart });
+const parcel = { kind: "task", date: "2026-12-24", description: "Post the parcel", subject: "Garden" };
+const dentist = { kind: "event", date: "2026-12-24", description: "Dentist", start: "14:30", end: "15:00" };
+const temporaryNow = () => storedMoss(PROFILE).moss.temporary;
+const buttonStarting = (root, words) => withTag(root, "button").find((node) => node.textContent.startsWith(words));
+const outsideOf = (root) => withClass(root, "moss-outside").map((section) => withTag(section, "li").map((item) => withTag(item, "label")[0].textContent.trim()));
+const field = (name) => withTag(openDialog(), "input").find((input) => input.id === `mossTemporary-${name}`);
+
+/** Type into the open form's fields and press Save. */
+async function save(values) {
+  for (const [name, value] of Object.entries(values)) field(name).value = value;
+  withTag(openDialog(), "form")[0].dispatch("submit");
+  await settled();
+}
+
+async function answer(name) {
+  buttonNamed(openDialog(), name).dispatch("click");
+  await settled();
+}
+
+/** The invented household with thirteen weeks of winter: 2027-03-21 to 2027-03-27 is a transition week,
+ *  after the fortnight of 2027-03-07 and before that of 2027-03-28. */
+function tabsWithATransitionWeek() {
+  const tabs = inventedTabs();
+  const seasons = rowsOf(tabs, SEASONS_TAB);
+  seasons[1][1] = "After Christmas";
+  seasons[2][1] = "Easter";
+  return tabs;
+}
+
+test("a temporary one is listed and counted on its day, whichever side of Greenwich the visitor is", async () => {
+  const { champion } = await keepsOf(inventedTabs());
+  const zone = process.env.TZ;
+  try {
+    for (const timeZone of ["America/Phoenix", "UTC", "Pacific/Auckland"]) {
+      process.env.TZ = timeZone;
+      const moss = mossHolding("2026-12-20", { ...parcel, date: "2026-12-20" }, { ...parcel, date: "2027-01-02" }, { ...parcel, date: "2026-12-19" }, { ...parcel, date: "2027-01-03" });
+      const plan = planFortnight(champion, new Date(2026, 11, 24, 18, 30), moss);
+      const idsOn = (dayKey) => plan.listOn("Tasks", dayKey).filter((entry) => entry.kind === "temporary").map((entry) => entry.item.id);
+      assert.deepEqual([idsOn(1), idsOn(14)], [[1], [2]], timeZone);
+      assert.deepEqual(plan.outsideTheseDays("Tasks").map((entry) => entry.item.id), [3, 4], timeZone);
+      assert.deepEqual(plan.leftOn("Tasks", 1), { left: 2, all: 2 });
+      assert.deepEqual([plan.mossFortnight, plan.mossIsStale], ["2026-12-20", false], "a moss of the fortnight showing is not stale, whatever it holds");
+      assert.equal(planFortnight(champion, new Date(2026, 11, 24, 18, 30), { ...moss, fortnightStart: "2026-12-06" }).mossIsStale, true);
+    }
+  } finally {
+    if (zone === undefined) delete process.env.TZ;
+    else process.env.TZ = zone;
+  }
+});
+
+test("a temporary one is drawn on its day on every path, says it is temporary, and is checked off where it stands", async () => {
+  const { champion } = await keepsOf(inventedTabs());
+  openPage(mossHolding("2026-12-20", parcel, dentist, { ...dentist, end: null }, { ...dentist, start: null, end: null }));
+  const events = ["14:30 to 15:00 Dentist temporary", "14:30 Dentist temporary", "Dentist temporary"];
+
+  const day = drawPage(champion, { shownKey: 5 });
+  assert.deepEqual(boxesIn(day.container).map(boxName), ["Water the tomatoes (AV)", "Post the parcel temporary", ...events]);
+  assert.equal(withTag(day.container, "table").length, 0, "a day with only temporary events has no table");
+  assert.deepEqual(withClass(day.container, "fortnight-task-group").map((group) => withTag(group, "h4")[0].textContent), ["Garden"], "both tasks stand under Garden, the one subject");
+  assert.deepEqual(withClass(day.container, "fortnight-count-number").map((node) => node.textContent), ["2 of 2", "3 of 3"]);
+  assert.equal(withClass(day.container, "fortnight-tally")[4].textContent, "3 of 3 events, 2 of 2 tasks");
+
+  const agenda = drawPage(champion);
+  assert.deepEqual(boxesIn(agenda.container).map(boxName), boxesIn(day.container).map(boxName));
+  for (const tab of LISTED_TABS) buttonNamed(agenda.container, `All 14 days of ${tab}`).dispatch("click");
+  assert.equal(boxesIn(agenda.container).length, 7 + 3 + 4);
+  assert.equal(withTag(agenda.container, "table").length, 1);
+  assert.ok(boxesIn(agenda.container).map(boxName).includes("14:30 Dentist, Thursday, December 24 temporary"));
+  assert.ok(boxesIn(agenda.container).map(boxName).includes("Post the parcel, Thursday, December 24 temporary"));
+  const names = withTag(agenda.container, "button").map((node) => node.textContent).filter((name) => /^(Change|Erase)/.test(name));
+  assert.equal(names.length, 8);
+  assert.equal(new Set(names).size, 8);
+
+  const box = boxesIn(agenda.container).find((candidate) => boxName(candidate).startsWith("Post the parcel"));
+  await press(box, true);
+  assert.equal(agenda.timesDrawn, 1, "a check draws nothing again");
+  assert.equal(document.activeElement, box);
+  assert.equal(agenda.status.textContent, "Checked off: Post the parcel");
+  assert.equal(temporaryNow()[0].done, true);
+  assert.deepEqual(markedNames(agenda.container), ["LI"]);
+  assert.equal(withClass(agenda.container, "fortnight-count-number")[0].textContent, "1 of 2");
+  await press(box, false);
+  assert.equal(temporaryNow()[0].done, false);
+  localStorage.refuses = true;
+  await press(box, true);
+  assert.equal(box.checked, false);
+  assert.match(agenda.status.textContent, /would not store that/);
+});
+
+test("the same event twice on a day has two boxes and four buttons, no two of one name", async () => {
+  const { champion } = await keepsOf(inventedTabs());
+  openPage(mossHolding("2026-12-20", dentist, dentist));
+  const { container } = drawPage(champion, { shownKey: 5 });
+  assert.deepEqual(boxesIn(container).slice(1).map(boxName), ["14:30 to 15:00 Dentist, 1 of 2 temporary", "14:30 to 15:00 Dentist, 2 of 2 temporary"]);
+  const names = withTag(container, "button").map((node) => node.textContent);
+  assert.equal(new Set(names).size, names.length);
+});
+
+test("a day whose slab rows are none, or are all off the screen, still lists its temporary ones", async () => {
+  const empty = inventedTabs();
+  for (const tab of LISTED_TABS) rowsOf(empty, tab).length = 1;
+  openPage(mossHolding("2026-12-20", parcel, dentist));
+  const { champion } = await keepsOf(empty);
+  for (const shownKey of [null, 5]) {
+    const { container } = drawPage(champion, { shownKey });
+    assert.equal(boxesIn(container).length, 2);
+    for (const name of ["Reset tasks", "Reset events"]) assert.ok(buttonNamed(container, name) !== undefined, name);
+  }
+  const { champion: starred } = await keepsOf(inventedTabs());
+  const stone = starred.stones.find((candidate) => candidate.meta.stone === "fort-knight");
+  stone.starred = { ...stone.starred, Tasks: [...stone.headers.Tasks] };
+  for (const shownKey of [null, 5]) {
+    const { container } = drawPage(starred, { shownKey });
+    assert.match(container.textContent, /marked with ! in the slab, so none of it is shown here/);
+    assert.ok(boxesIn(container).map(boxName).includes("Post the parcel temporary"));
+  }
+});
+
+test("the temporary ones of a tab marked with ! are the Hidden options page's to list, and the tab's panel says so", async () => {
+  const tabs = inventedTabs();
+  tabs.find((entry) => entry.tab === "Tasks").tab = "Tasks!";
+  const { champion } = await keepsOf(tabs);
+  const later = { ...parcel, date: "2027-01-05" };
+  openPage(mossHolding("2026-12-20", later, parcel, dentist));
+  const { plan, container } = drawPage(champion);
+  assert.deepEqual(plan.temporaryOffScreen("Tasks").map((entry) => [entry.kind, entry.tab, entry.item.date]), [["temporary", "Tasks", parcel.date], ["temporary", "Tasks", "2027-01-05"]]);
+  assert.deepEqual(plan.temporaryOffScreen("Events"), [], "a tab on the screen lists its own");
+  assert.deepEqual([plan.listOfAll("Tasks"), plan.outsideTheseDays("Tasks")], [[], []]);
+  const [link] = withTag(container, "a").filter((node) => node.textContent === "Hidden options page");
+  assert.match(link.href, /fortknight\/hidden\/options\/$/);
+  assert.match(link.parent.textContent, /^Your temporary tasks are listed on the Hidden options page\.$/);
+
+  openPage();
+  assert.equal(withTag(drawPage(champion).container, "a").filter((node) => node.textContent === "Hidden options page").length, 0, "with none, nothing is said of them");
+});
+
+test("a tab with no rows of the slab's does not call itself empty above its temporary ones", async () => {
+  const empty = inventedTabs();
+  for (const tab of LISTED_TABS) rowsOf(empty, tab).length = 1;
+  const { champion } = await keepsOf(empty);
+  openPage();
+  assert.match(drawPage(champion).container.textContent, /The Tasks tab is empty/);
+  openPage(mossHolding("2026-12-20", { ...parcel, date: "2027-01-05" }));
+  const { container } = drawPage(champion);
+  assert.doesNotMatch(container.textContent, /The Tasks tab is empty/);
+  assert.match(container.textContent, /The Events tab is empty/);
+});
+
+test("drawing a page's lists again leaves one listener for the screen's width, not one a drawing", async () => {
+  const { champion } = await keepsOf(inventedTabs());
+  openPage();
+  const plan = planFortnight(champion, THURSDAY);
+  const listening = new Set();
+  const media = { matches: false, addEventListener: (type, listener) => listening.add(listener), removeEventListener: (type, listener) => listening.delete(listener) };
+  const matchMedia = window.matchMedia;
+  window.matchMedia = () => media;
+  try {
+    const container = document.createElement("div");
+    for (let drawing = 0; drawing < 3; drawing += 1) drawFortnight(container, plan, { shownKey: 3, level: 2 });
+    assert.equal(listening.size, 1);
+  } finally {
+    window.matchMedia = matchMedia;
+  }
+});
+
+test("one dated in a later fortnight, or with a mistyped year, is under Dated outside, and moves onto its day", async () => {
+  const { champion } = await keepsOf(inventedTabs());
+  const later = { ...parcel, date: "2027-01-05" };
+  const mistyped = { ...dentist, date: "2206-12-24" };
+  openPage(mossHolding("2026-12-20", later, mistyped));
+  for (const shownKey of [null, 5]) {
+    const { container } = drawPage(champion, { shownKey });
+    assert.deepEqual(withClass(container, "moss-outside").map((section) => section.children[0].textContent), ["Dated outside these fourteen days", "Dated outside these fourteen days"]);
+    assert.deepEqual(outsideOf(container), [["Post the parcel (Garden), Tuesday, January 5, 2027 temporary"], ["14:30 to 15:00 Dentist, Wednesday, December 24, 2206 temporary"]]);
+    assert.equal(withClass(container, "fortnight-count-number")[0].textContent, "1 of 1", "it is in no day's count");
+    assert.ok(buttonStarting(container, "Change the temporary event 14:30 to 15:00 Dentist, Wednesday, December 24, 2206") !== undefined);
+  }
+  const { container, plan } = drawPage(champion, { now: new Date(2027, 0, 5, 9), shownKey: 3 });
+  assert.equal(plan.currentStart, "2027-01-03");
+  assert.equal(plan.mossIsStale, false);
+  assert.ok(boxesIn(container).map(boxName).includes("Post the parcel temporary"));
+  assert.deepEqual(outsideOf(container).length, 1, "a section with nothing in it is not drawn");
+});
+
+test("a transition week: one typed in it is dated outside, and once left over Reset fortnight erases it", async () => {
+  const { champion } = await keepsOf(tabsWithATransitionWeek());
+  const inTheWeek = new Date(2027, 2, 24, 9);
+  openPage();
+  const during = drawPage(champion, { now: inTheWeek });
+  assert.deepEqual([during.plan.todayKey, during.plan.currentStart], [null, "2027-03-28"]);
+  buttonNamed(during.container, "Add a temporary task").dispatch("click");
+  assert.equal(field("date").value, "2027-03-24", "no day is shown, so the form opens on today");
+  await save({ description: "Return the ladder" });
+  assert.deepEqual(outsideOf(during.container), [["Return the ladder, Wednesday, March 24, 2027 temporary"]]);
+  assert.equal(during.plan.mossIsStale, false);
+
+  // The moss of the fortnight before that week, once the next one shows.
+  openPage(mossHolding("2027-03-07", { ...parcel, date: "2027-03-24", subject: null }, { ...parcel, date: "2027-03-30" }));
+  const after = drawPage(champion, { now: new Date(2027, 2, 29, 9) });
+  assert.equal(after.plan.mossIsStale, true);
+  const [note] = withClass(after.container, "moss-stale");
+  assert.equal(note.hidden, false);
+  assert.match(note.textContent, /^This moss is from the fortnight of March 7\. Temporary tasks and events dated before this fortnight are still listed\./);
+  buttonNamed(note, "Reset fortnight").dispatch("click");
+  const items = withTag(withClass(openDialog(), "moss-not-done")[0], "li").map((item) => item.textContent);
+  assert.ok(items.includes("Post the parcel, temporary"));
+  assert.ok(!items.includes("Post the parcel (Garden), temporary"), "one it does not erase is left out");
+  assert.ok(withTag(openDialog(), "h4").some((node) => node.textContent === "Wednesday, March 24, 2027"));
+  assert.match(openDialog().textContent, /Reset takes off no checks and erases 1 temporary task or event\./);
+  await answer("Reset");
+  assert.deepEqual(temporaryNow().map((item) => item.date), ["2027-03-30"]);
+  assert.equal(storedMoss(PROFILE).moss.fortnightStart, "2027-03-28");
+  assert.equal(withClass(after.container, "moss-stale")[0].hidden, true);
+  assert.ok(document.activeElement.isConnected);
+  assert.equal(document.activeElement.textContent, "Reset fortnight", "the one that is still on the page");
+  assert.match(after.status.textContent, /The fortnight was reset/);
+});
+
+test("with no dates every temporary one is dated outside, and Reset fortnight erases up to today", async () => {
+  const { champion } = await keepsOf(inventedTabs());
+  const undated = { ...champion, stones: champion.stones.filter((stone) => stone.meta.stone !== "foe-kiss") };
+  openPage(mossHolding(null, parcel, { ...parcel, date: "2026-12-25" }));
+  const { plan, container } = drawPage(undated);
+  assert.deepEqual([plan.outsideTheseDays("Tasks").length, plan.listOfAll("Tasks").length, plan.mossIsStale], [2, 7, false]);
+  assert.equal(outsideOf(container)[0].length, 2);
+  buttonNamed(container, "Reset fortnight").dispatch("click");
+  const days = withTag(openDialog(), "h4").map((node) => node.textContent);
+  assert.equal(days[0], "Day 1");
+  assert.equal(days.at(-1), "Thursday, December 24, 2026");
+  await answer("Reset");
+  assert.deepEqual(temporaryNow().map((item) => item.date), ["2026-12-25"]);
+});
+
+test("the form opens on the day shown, says each refusal beside its field, and saves what was left empty as null", async () => {
+  const { champion } = await keepsOf(inventedTabs());
+  openPage();
+  const page = drawPage(champion, { shownKey: 3 });
+  buttonNamed(page.container, "Add a temporary event").dispatch("click");
+  assert.equal(withTag(openDialog(), "h2")[0].textContent, "Add a temporary event");
+  assert.deepEqual(withTag(openDialog(), "label").map((node) => node.textContent), ["Date", "Description", "Start", "End"]);
+  assert.deepEqual(withTag(openDialog(), "button").map((node) => node.textContent), ["Cancel", "Save"]);
+  assert.deepEqual([field("date").value, field("date").required, field("description").required, field("start").required], ["2026-12-22", true, true, false]);
+  for (const [values, name, says] of [
+    [{ date: "" }, "date", /needs a real date/],
+    [{ date: "2026-12-22", description: "  " }, "description", /needs a description/],
+    [{ description: "Dentist", end: "15:00" }, "start", /needs a start time/],
+    [{ start: "15:30" }, "end", /cannot be before its start time/],
+  ]) {
+    await save(values);
+    const input = field(name);
+    const refusal = withClass(openDialog(), "row-editor-refusal").find((node) => node.id === input.getAttribute("aria-describedby"));
+    assert.match(refusal.textContent, says);
+    assert.equal(refusal.hidden, false);
+    assert.equal(input.getAttribute("aria-invalid"), "true");
+    assert.ok(document.activeElement === input, name);
+    assert.equal(withTag(openDialog(), "input").filter((other) => other.getAttribute("aria-invalid") !== null).length, 1);
+    assert.equal(localStorage.getItem(mossKey(PROFILE)), null, "nothing is saved");
+  }
+  field("end").validity = { badInput: true };
+  await save({ end: "" });
+  assert.ok(document.activeElement === field("end"), "a half-typed time is not saved as no time");
+  field("end").validity = { badInput: false };
+  await save({ end: "" });
+  assert.equal(openDialog(), undefined);
+  assert.deepEqual(temporaryNow(), [{ id: 1, kind: "event", date: "2026-12-22", description: "Dentist", start: "15:30", end: null, done: false }]);
+});
+
+test("after an add, a change and an erase the list is drawn again with focus on its heading", async () => {
+  const { champion } = await keepsOf(inventedTabs());
+  openPage();
+  const page = drawPage(champion);
+  buttonNamed(page.container, "All 14 days of Tasks").dispatch("click");
+  const isOnTheHeading = () => document.activeElement.id === "tab-Tasks" && document.activeElement.isConnected;
+  buttonNamed(page.container, "Add a temporary task").dispatch("click");
+  await save({ date: "2026-12-26", description: " Post the parcel ", subject: "" });
+  assert.ok(isOnTheHeading());
+  assert.equal(page.status.textContent, "Added the temporary task Post the parcel, Saturday, December 26.");
+  assert.equal(storedMoss(PROFILE).moss.fortnightStart, "2026-12-20");
+  assert.equal(buttonNamed(page.container, "All 14 days of Tasks").getAttribute("aria-pressed"), "true");
+  assert.equal(boxesIn(page.container).filter((box) => boxName(box) === "Post the parcel, Saturday, December 26 temporary").length, 1);
+  assert.equal(withClass(page.container, "fortnight-tally")[6].textContent, "0 events, 1 of 1 task");
+
+  buttonNamed(page.container, "Add a temporary task").dispatch("click");
+  await save({ date: "2026-12-26", description: "Post the parcel" });
+  assert.match(withClass(openDialog(), "row-editor-refusal").find((node) => !node.hidden).textContent, /already a temporary task that says that/);
+  await answer("Cancel");
+  assert.equal(temporaryNow().length, 1);
+
+  // The slab's own task of a day is refused too, and the same words on another day are not.
+  buttonNamed(page.container, "Add a temporary task").dispatch("click");
+  await save({ date: "2026-12-24", description: "Water the tomatoes", subject: "Garden" });
+  assert.match(withClass(openDialog(), "row-editor-refusal").find((node) => !node.hidden).textContent, /The slab already has a task that says that on that day/);
+  assert.equal(document.activeElement, field("description"));
+  await save({ date: "2026-12-25", description: "Water the tomatoes", subject: "Garden" });
+  assert.equal(temporaryNow().length, 2);
+  buttonStarting(page.container, "Erase the temporary task Water the tomatoes").dispatch("click");
+  await answer("Erase");
+  assert.equal(temporaryNow().length, 1);
+
+  await press(boxesIn(page.container).find((box) => boxName(box).startsWith("Post the parcel")), true);
+  buttonStarting(page.container, "Change the temporary task Post the parcel").dispatch("click");
+  assert.deepEqual([field("date").value, field("description").value, field("subject").value], ["2026-12-26", "Post the parcel", ""]);
+  await save({ date: "2027-01-09", subject: "Errands" });
+  assert.ok(isOnTheHeading());
+  assert.match(page.status.textContent, /^Changed the temporary task Post the parcel \(Errands\), Saturday, January 9, 2027/);
+  assert.deepEqual(temporaryNow(), [{ id: 1, kind: "task", date: "2027-01-09", description: "Post the parcel", subject: "Errands", done: true }]);
+
+  buttonStarting(page.container, "Erase the temporary task Post the parcel").dispatch("click");
+  assert.equal(document.activeElement.textContent, "Cancel");
+  await answer("Cancel");
+  assert.equal(temporaryNow().length, 1);
+  buttonStarting(page.container, "Erase the temporary task Post the parcel").dispatch("click");
+  await answer("Erase");
+  assert.deepEqual(temporaryNow(), []);
+  assert.ok(isOnTheHeading());
+  assert.match(page.status.textContent, /^Erased the temporary task/);
+  assert.equal(outsideOf(page.container).length, 0);
+});
+
+test("a write the browser refuses leaves the form open with what was typed, and says why", async () => {
+  const { champion } = await keepsOf(inventedTabs());
+  openPage();
+  const page = drawPage(champion);
+  buttonNamed(page.container, "Add a temporary task").dispatch("click");
+  localStorage.refuses = true;
+  await save({ description: "Post the parcel" });
+  assert.match(withClass(openDialog(), "moss-dialog-status")[0].textContent, /would not store that/);
+  assert.equal(field("description").value, "Post the parcel");
+  assert.equal(page.timesDrawn, 1);
+});
+
+test("a stale moss is said above the lists on every page that draws them, with its reset", async () => {
+  const { champion } = await keepsOf(inventedTabs());
+  const stale = { ...mossWith(planFortnight(champion, THURSDAY), [["Tasks", 0]]), fortnightStart: "2026-12-06" };
+  for (const shownKey of [null, 5]) {
+    openPage(stale);
+    const { container } = drawPage(champion, { shownKey });
+    const [note] = withClass(container, "moss-stale");
+    assert.equal(note.hidden, false);
+    assert.match(note.textContent, /^This moss is from the fortnight of December 6\. What was checked off then is still showing\./);
+    buttonNamed(note, "Reset fortnight").dispatch("click");
+    await answer("Reset");
+    assert.equal(note.hidden, true);
+    assert.equal(document.activeElement.isConnected && document.activeElement.closest("[hidden]") === null, true);
+    assert.equal(document.activeElement.textContent, shownKey === null ? "Reset fortnight" : "Tasks");
+  }
+  openPage(mossWith(planFortnight(champion, THURSDAY), [["Tasks", 0]]));
+  assert.equal(withClass(drawPage(champion).container, "moss-stale")[0].hidden, true);
+});
+
+test("a reset lists the temporary ones it reaches: up to the last day while the moss is of the fortnight showing, and before the first once it is stale", async () => {
+  const { champion } = await keepsOf(inventedTabs());
+  const items = [{ ...dentist, date: "2026-12-10" }, parcel, { ...parcel, description: "Done already" }, { ...parcel, date: "2027-01-05" }];
+  const holding = (fortnightStart) => {
+    const moss = mossHolding(fortnightStart, ...items);
+    moss.temporary[2].done = true;
+    return moss;
+  };
+  const listed = () => withTag(withClass(openDialog(), "moss-not-done")[0], "li").map((node) => node.textContent).filter((name) => name.endsWith(", temporary"));
+  const dayOf = (name) => {
+    const nodes = withClass(openDialog(), "moss-not-done")[0].children;
+    return nodes[nodes.findIndex((node) => node.textContent.includes(name)) - 1].textContent;
+  };
+
+  openPage(holding("2026-12-20"));
+  let page = drawPage(champion);
+  buttonNamed(page.container, "Reset fortnight").dispatch("click");
+  assert.deepEqual(listed(), ["14:30 to 15:00 Dentist, temporary", "Post the parcel (Garden), temporary"]);
+  assert.equal(dayOf("Dentist"), "Thursday, December 10, 2026");
+  assert.equal(dayOf("Post the parcel"), "Thursday, December 24");
+  assert.match(openDialog().textContent, /Reset takes off 1 check and erases 3 temporary tasks and events\./);
+  await answer("Reset");
+  assert.deepEqual(temporaryNow().map((item) => item.date), ["2027-01-05"]);
+
+  openPage(holding("2026-12-06"));
+  page = drawPage(champion);
+  buttonNamed(page.container, "Reset fortnight").dispatch("click");
+  assert.deepEqual(listed(), ["14:30 to 15:00 Dentist, temporary"]);
+  assert.equal(dayOf("Dentist"), "Thursday, December 10", "a day of the fortnight the moss is from");
+  await answer("Reset");
+  assert.deepEqual(temporaryNow().map((item) => item.date), ["2026-12-24", "2026-12-24", "2027-01-05"]);
+
+  openPage(holding("2026-12-20"));
+  page = drawPage(champion);
+  buttonNamed(page.container, "Reset tasks").dispatch("click");
+  assert.deepEqual(listed(), ["Post the parcel (Garden), temporary"]);
+  await answer("Reset");
+  assert.deepEqual(temporaryNow().map((item) => item.done), [false, false, false, false], "Reset tasks erases none");
+  assert.equal(page.timesDrawn, 1);
+});
+
+test("one added in another tab waits for the form open here, and is then drawn with nothing typed lost", async () => {
+  const { champion } = await keepsOf(inventedTabs());
+  openPage();
+  const page = drawPage(champion);
+  buttonNamed(page.container, "Add a temporary task").dispatch("click");
+  field("description").value = "Half typed";
+  const typedIn = field("description");
+  localStorage.setItem(mossKey(PROFILE), JSON.stringify(mossHolding("2026-12-20", dentist)));
+  window.dispatch("storage", { key: mossKey(PROFILE) });
+  assert.equal(page.timesDrawn, 1);
+  assert.ok(field("description") === typedIn);
+  assert.equal(typedIn.value, "Half typed");
+  await answer("Cancel");
+  assert.equal(page.timesDrawn, 2);
+  assert.ok(boxesIn(page.container).map(boxName).includes("14:30 to 15:00 Dentist temporary"));
+
+  // With no pop-up open it is drawn at once, and focus stays on the control that had it.
+  const box = boxesIn(page.container)[0];
+  box.focus();
+  localStorage.setItem(mossKey(PROFILE), JSON.stringify(mossHolding("2026-12-20", dentist, parcel)));
+  window.dispatch("storage", { key: mossKey(PROFILE) });
+  assert.equal(page.timesDrawn, 3);
+  assert.ok(document.activeElement === boxesIn(page.container)[0] && document.activeElement !== box);
+  buttonStarting(page.container, "Erase the temporary task").focus();
+  localStorage.setItem(mossKey(PROFILE), JSON.stringify(mossHolding("2026-12-20", dentist)));
+  window.dispatch("storage", { key: mossKey(PROFILE) });
+  assert.equal(document.activeElement.id, "tab-Tasks", "the button is gone, so the heading of its list takes focus");
 });

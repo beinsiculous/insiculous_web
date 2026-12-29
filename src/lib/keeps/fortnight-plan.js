@@ -1,7 +1,7 @@
 // A keep's fortnight, worked out for one moment: the fourteen days with their dates, which one is today,
 // the seasons, and the block of the day the clock is in. No DOM here; fortnight-view.js draws what this
 // returns.
-import { checkedIndexes, emptyMoss, rowMark } from "../moss/moss.js";
+import { KIND_OF_TAB, checkedIndexes, emptyMoss, isStale, listOf, outsideTheseDays as datedOutside, rowMark } from "../moss/moss.js";
 import { localTodayIsoDate } from "../shared/clock.js";
 import { savedRemovalsOf } from "./saved-marks.js";
 import { formatIsoDate, parseIsoDate } from "../shared/fortknight-rules.js";
@@ -33,7 +33,7 @@ function sameName(first, second) {
 }
 
 /** Everything the fortnight's pages draw from a keep at the moment `now`, with what `moss`, the
- *  profile's own, says is checked off. */
+ *  profile's own, says is checked off and the temporary tasks and events it holds. */
 export function planFortnight(keep, now = new Date(), moss = emptyMoss()) {
   const tabs = tabsOfKeep(keep);
   const starred = starredOfKeep(keep);
@@ -113,19 +113,42 @@ export function planFortnight(keep, now = new Date(), moss = emptyMoss()) {
     return marked.get(tab);
   }
 
+  /** The date of each of `days` as the text a moss compares, in their order, or null for a day of a keep
+   *  changed by hand that no date falls on. Empty when the days have no dates. */
+  const shownDates = fortnight === null ? [] : days.map((day) => fortnight.dates[day["Day Key"] - 1]).map((date) => (date === undefined ? null : formatIsoDate(date)));
+  const temporaryEntry = (tab, item) => ({ kind: "temporary", tab, item, isChecked: item.done });
+  /** The temporary ones of a tab dated on none of the days showing, as entries of a list. */
+  const outsideTheseDays = (tab) => (isOffScreen(tab) ? [] : datedOutside(moss, KIND_OF_TAB[tab], shownDates).map((item) => temporaryEntry(tab, item)));
+
+  /** Every temporary one of a tab the fort keeps off the screen, by date: no list of that tab is drawn,
+   *  so they are listed on the Hidden options page. Empty for a tab that is on the screen. */
+  const temporaryOffScreen = (tab) => (isOffScreen(tab) ? datedOutside(moss, KIND_OF_TAB[tab], []).map((item) => temporaryEntry(tab, item)) : []);
+
+  /** What each of the slab's tasks on the day of `date` says, as far as a screen shows it, for the rule
+   *  that a day holds a task once (withTemporary). Empty for a date that is none of the days showing. */
+  function slabTasksOn(date) {
+    const day = days[shownDates.indexOf(date)];
+    if (day === undefined) return [];
+    return (tabs.Tasks ?? []).filter((row) => cellOf(row, "Day Key") === day["Day Key"])
+      .map((row) => ({ description: shown("Tasks", row, "Description"), subject: shown("Tasks", row, "Subject") }))
+      .filter((task) => task.description !== null);
+  }
+
   const listed = new Map();
-  /** What the pages list of `Tasks` or `Events`, over all the days: `{ kind: "row", tab, row, index,
-   *  isChecked }`, `index` the row's place in markedRows. Every count and every list is made from this,
-   *  so it leaves out what is not drawn: a tab off the screen, and a task with no line. */
+  /** What the pages list of `Tasks` or `Events`, over all the days: the slab's rows, `{ kind: "row", tab,
+   *  row, index, isChecked }`, `index` the row's place in markedRows, then the temporary ones dated on
+   *  one of the days, `{ kind: "temporary", tab, item, isChecked }`. Every count and every list is made
+   *  from this, so it leaves out what is not drawn: a tab off the screen, and a task with no line. */
   function listOfAll(tab) {
     if (!listed.has(tab)) {
       const checked = new Set(checkedIndexes(moss, tab, markedRows(tab)));
       const entries = markedRows(tab).map(({ row }, index) => ({ kind: "row", tab, row, index, isChecked: checked.has(index) }));
-      listed.set(tab, isOffScreen(tab) ? [] : entries.filter(({ row }) => tab !== "Tasks" || taskLine(row).length > 0));
+      const temporary = shownDates.flatMap((date) => listOf(moss, KIND_OF_TAB[tab], date)).map((item) => temporaryEntry(tab, item));
+      listed.set(tab, isOffScreen(tab) ? [] : [...entries.filter(({ row }) => tab !== "Tasks" || taskLine(row).length > 0), ...temporary]);
     }
     return listed.get(tab);
   }
-  const dayKeyOf = (entry) => cellOf(entry.row, "Day Key");
+  const dayKeyOf = (entry) => (entry.kind === "temporary" ? days[shownDates.indexOf(entry.item.date)]["Day Key"] : cellOf(entry.row, "Day Key"));
   const listOn = (tab, dayKey) => listOfAll(tab).filter((entry) => dayKeyOf(entry) === dayKey);
   /** What a tab lists by day, `[{ dayKey, entries }]`, without the days that have nothing. A keep
    *  changed by hand may have a row on no day of its own; those come last, under a null day. */
@@ -206,13 +229,17 @@ export function planFortnight(keep, now = new Date(), moss = emptyMoss()) {
 
   return {
     tabs, starred, headers, types, roles, isOffScreen, shown, dayKindOf, days, today, spans, fortnight, undatedReason, rowsOn, seasonPeriods, seasonsOfTheYear, seasonNameForThePage, blocksFromNow,
-    shownCells, taskLine, markedRows, listOn, listOfAll, listByDay, leftOn,
+    shownCells, taskLine, markedRows, listOn, listOfAll, listByDay, leftOn, outsideTheseDays, temporaryOffScreen, slabTasksOn,
     /** The first and last of the fourteen dates, null when the days have none, and today, as the
      *  YYYY-MM-DD text a moss compares. A date of the fortnight is midnight in UTC, so it is read in
      *  UTC; today is the visitor's own. */
     currentStart: fortnight === null ? null : formatIsoDate(fortnight.dates[0]),
     lastDate: fortnight === null ? null : formatIsoDate(fortnight.dates.at(-1)),
     todayText,
+    /** The first day of the fortnight the moss is from, or null when it is not known, and whether it still
+     *  holds something of a fortnight before the one showing. */
+    mossFortnight: moss.fortnightStart,
+    mossIsStale: isStale(moss, fortnight === null ? null : formatIsoDate(fortnight.dates[0])),
     /** The rows of a tab that changes saved on the site remove, as the profile's slab has them. */
     savedRemovals: (tab) => savedRemovalsOf(keep, tab),
     /** The emoji a row's fort gave it, as a screen may show it, or null. */

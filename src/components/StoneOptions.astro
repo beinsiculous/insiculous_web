@@ -58,6 +58,15 @@ const otherMenus = optionsMenus().filter((menu) => menu.key !== stone.key);
     </div>
     <noscript><p class="muted">This page needs JavaScript to read your slab.</p></noscript>
   </section>
+  {/* Shown by the script on a profile whose Tasks or Events tab is marked with !. */}
+  {holdsHiddenTabs && (
+    <section class="panel" id="optionsMoss" aria-labelledby="optionsMossHeading" hidden>
+      <h2 id="optionsMossHeading">Moss</h2>
+      <p class="muted">Your temporary tasks and events for a tab the slab marks with ! are listed here, and on no other page of the site. They are in your moss, not in the slab, so nothing here waits for Save.</p>
+      <div id="optionsMossBody"></div>
+      <p id="optionsMossStatus" role="status" aria-live="polite"></p>
+    </section>
+  )}
   <form id="optionsForm" class="options-form" novalidate hidden>
     <p class="options-needed muted" id="optionsNeeded">A box marked * cannot be left empty.</p>
     <div id="optionsBody" class="options-body"></div>
@@ -94,6 +103,10 @@ const otherMenus = optionsMenus().filter((menu) => menu.key !== stone.key);
   import { COMMIT_SAVED_KEEP_LABEL, keepTextsOf, makeSavedKeepTheProfiles, readKeepsOf, saveKnightsEdits } from "../lib/keeps/saved-keep.js";
   import { makeSavedSlabTheProfiles, readActiveKeepRemade, readSlabsOf, saveEdits, slabTextsOf } from "../lib/keeps/saved-slab.js";
   import { PROFILE_LEAVING_EVENT } from "../lib/shared/user-settings.js";
+  import { planFortnight } from "../lib/keeps/fortnight-plan.js";
+  import { storedMoss } from "../lib/moss/moss-store.js";
+  import { mossOnPage } from "../lib/moss/moss-view.js";
+  import { KIND_OF_TAB } from "../lib/moss/moss.js";
 
   const panel = document.getElementById("optionsPanel");
   const status = document.getElementById("optionsStatus");
@@ -130,6 +143,32 @@ const otherMenus = optionsMenus().filter((menu) => menu.key !== stone.key);
   let fortName = null;
   let leavingIsSettled = false;
   let madeTheSavedTheProfiles = false;
+
+  /** The Hidden menu's panel of temporary tasks and events, which no other options page has. */
+  const mossPanel = document.getElementById("optionsMoss");
+  /** The controller of what that panel lists now (mossOnPage), or null. */
+  let moss = null;
+
+  /** Draw the moss panel for `keep`: under each of Tasks and Events that the slab marks with !, the
+   *  profile's temporary ones for it, each with its box and the buttons that change and erase it. No
+   *  list of such a tab is drawn anywhere else, and they are the profile's own, whatever its keep. */
+  function drawMoss(keep, profileId) {
+    if (mossPanel === null) return;
+    const plan = planFortnight(keep, new Date(), storedMoss(profileId).moss);
+    const hiddenTabs = Object.keys(KIND_OF_TAB).filter((tab) => plan.isOffScreen(tab));
+    moss = mossOnPage({ profileId, plan, status: document.getElementById("optionsMossStatus"), redraw: () => drawMoss(keep, profileId), previous: moss });
+    mossPanel.hidden = hiddenTabs.length === 0;
+    document.getElementById("optionsMossBody").replaceChildren(...hiddenTabs.flatMap((tab) => {
+      const heading = element("h3", null, `Temporary ${tab.toLowerCase()}`);
+      // Focus comes here after one is changed or erased, and a heading takes none of its own accord.
+      heading.tabIndex = -1;
+      moss.isTheHeadingOf(tab, heading);
+      const entries = plan.temporaryOffScreen(tab);
+      return [heading, entries.length === 0
+        ? element("p", "stone-note muted", `No temporary ${tab.toLowerCase()} are saved on this profile.`)
+        : moss.temporaryList(tab, entries, { day: "seen", saysSubject: true })];
+    }));
+  }
 
   const countOf = (changes) => (changes.length === 1 ? "1 change is" : `${changes.length} changes are`);
 
@@ -538,6 +577,7 @@ const otherMenus = optionsMenus().filter((menu) => menu.key !== stone.key);
     panels = [];
     form.hidden = true;
     menus.hidden = true;
+    if (mossPanel !== null) mossPanel.hidden = true;
     body.replaceChildren();
     const stored = await readActiveKeepRemade();
     if (stored.status === "cleared" || stored.status === "kept") {
@@ -545,6 +585,7 @@ const otherMenus = optionsMenus().filter((menu) => menu.key !== stone.key);
       return;
     }
     if (stored.status !== "keep") return;
+    drawMoss(stored.keep, stored.profileId);
     if (stored.keep.meta.type !== "Champion") {
       upload.hidden = true;
       showTheOtherMenus(stored.keep);

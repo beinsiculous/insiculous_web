@@ -15,6 +15,8 @@ export const MOSS_VERSION = 1;
 /** The slab tab each kind of temporary item is listed with, and whose checks are reset with it. */
 const TAB_OF_KIND = Object.freeze({ task: "Tasks", event: "Events" });
 const CHECKED_TABS = Object.freeze(Object.values(TAB_OF_KIND));
+/** The same the other way round: the kind of temporary item a slab tab is listed with. */
+export const KIND_OF_TAB = Object.freeze(Object.fromEntries(Object.entries(TAB_OF_KIND).map(([kind, tab]) => [tab, kind])));
 
 const NOT_A_MOSS = "That is not a Fort Knight moss this site can read.";
 
@@ -47,27 +49,31 @@ function isTimeText(value) {
   return typeof value === "string" && /^([01]\d|2[0-3]):[0-5]\d$/.test(value);
 }
 
-/** A temporary task or event with its own fields and no others, as `{ item }`, or `{ refusal }`, one
- *  sentence. The one place its rules are written: a file and a form are both held to them. */
+/** A temporary task or event with its own fields and no others, as `{ item }`, or `{ refusal, field }`:
+ *  one sentence, and the name of the field it is about, or null for one that is about no single field.
+ *  The one place its rules are written: a file and a form are both held to them. */
 function readTemporary(written) {
+  const refuse = (field, refusal) => ({ refusal, field });
   if (!isPlainObject(written) || typeof written.kind !== "string" || !Object.hasOwn(TAB_OF_KIND, written.kind)) {
-    return { refusal: "A temporary item is either a task or an event." };
+    return refuse(null, "A temporary item is either a task or an event.");
   }
   const { id, kind, date, description, done } = written;
-  if (!Number.isSafeInteger(id) || id < 1) return { refusal: `A temporary ${kind} needs a number of its own.` };
-  if (!isDateText(date)) return { refusal: `A temporary ${kind} needs a real date.` };
-  if (!isFilledText(description)) return { refusal: `A temporary ${kind} needs a description.` };
-  if (typeof done !== "boolean") return { refusal: `A temporary ${kind} is either done or not done.` };
+  if (!Number.isSafeInteger(id) || id < 1) return refuse(null, `A temporary ${kind} needs a number of its own.`);
+  if (!isDateText(date)) return refuse("date", `A temporary ${kind} needs a real date.`);
+  if (!isFilledText(description)) return refuse("description", `A temporary ${kind} needs a description.`);
+  if (typeof done !== "boolean") return refuse(null, `A temporary ${kind} is either done or not done.`);
   if (kind === "task") {
     const subject = written.subject ?? null;
-    if (subject !== null && !isFilledText(subject)) return { refusal: "A temporary task's subject is words, or is left out." };
+    if (subject !== null && !isFilledText(subject)) return refuse("subject", "A temporary task's subject is words, or is left out.");
     return { item: { id, kind, date, description, subject, done } };
   }
   const start = written.start ?? null;
   const end = written.end ?? null;
-  if (![start, end].every((time) => time === null || isTimeText(time))) return { refusal: "A temporary event's times are written like 14:30." };
-  if (end !== null && start === null) return { refusal: "An end time needs a start time." };
-  if (end !== null && end < start) return { refusal: "An end time cannot be before its start time." };
+  for (const [field, time] of [["start", start], ["end", end]]) {
+    if (time !== null && !isTimeText(time)) return refuse(field, "A temporary event's times are written like 14:30.");
+  }
+  if (end !== null && start === null) return refuse("start", "An end time needs a start time.");
+  if (end !== null && end < start) return refuse("end", "An end time cannot be before its start time.");
   return { item: { id, kind, date, description, start, end, done } };
 }
 
@@ -194,20 +200,31 @@ export function withCheck(moss, tab, rows, index, shouldBeChecked) {
 
 // ----- temporary tasks and events -----
 
+const NOT_HERE_ANY_MORE = "That temporary task or event is not here any more, so it was not changed.";
+
 /** The moss with a temporary task or event added, or changed when `item` carries the `id` of one:
- *  `{ moss }`, or `{ refusal }`, one sentence. One being changed stays done, or not, unless `item` says. */
-export function withTemporary(moss, item) {
+ *  `{ moss }`, or `{ refusal, field }` as readTemporary gives it. One being changed stays done, or not,
+ *  unless `item` says. `tasksOfTheSlab` is what the slab's own tasks say on the day of the item's date,
+ *  `[{ description, subject }]`: a day does not hold the same task twice, whichever file it is in. */
+export function withTemporary(moss, item, tasksOfTheSlab = []) {
   const isNew = item.id === undefined || item.id === null;
   const earlier = moss.temporary.find((other) => other.id === item.id);
-  if (!isNew && !earlier) return { refusal: "That temporary task or event is not here any more, so it was not changed." };
+  if (!isNew && !earlier) return { refusal: NOT_HERE_ANY_MORE, field: null };
   const id = isNew ? Math.max(0, ...moss.temporary.map((other) => other.id)) + 1 : item.id;
   const read = readTemporary({ done: earlier?.done ?? false, ...item, id });
   if (read.refusal) return read;
-  const saysTheSame = (other) => other.id !== id && other.kind === "task" && other.date === read.item.date
-    && other.description.trim() === read.item.description.trim() && (other.subject ?? "").trim() === (read.item.subject ?? "").trim();
-  if (read.item.kind === "task" && moss.temporary.some(saysTheSame)) return { refusal: "There is already a temporary task that says that on that day." };
+  const saysWhatThisDoes = (other) => String(other.description ?? "").trim() === read.item.description.trim() && String(other.subject ?? "").trim() === (read.item.subject ?? "").trim();
+  const isAnotherOnItsDay = (other) => other.id !== id && other.kind === "task" && other.date === read.item.date;
+  if (read.item.kind === "task" && moss.temporary.some((other) => isAnotherOnItsDay(other) && saysWhatThisDoes(other))) return { refusal: "There is already a temporary task that says that on that day.", field: "description" };
+  if (read.item.kind === "task" && tasksOfTheSlab.some(saysWhatThisDoes)) return { refusal: "The slab already has a task that says that on that day.", field: "description" };
   const temporary = isNew ? [...moss.temporary, read.item] : moss.temporary.map((other) => (other.id === id ? read.item : other));
   return { moss: { ...moss, temporary } };
+}
+
+/** The moss with the temporary task or event of that `id` done or not, or `{ refusal }` when it is gone. */
+export function withTemporaryDone(moss, id, done) {
+  if (!moss.temporary.some((item) => item.id === id)) return { refusal: NOT_HERE_ANY_MORE };
+  return { ...moss, temporary: moss.temporary.map((item) => (item.id === id ? { ...item, done } : item)) };
 }
 
 /** The moss without the temporary task or event of that `id`. */
