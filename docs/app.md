@@ -65,8 +65,10 @@ their own device. **Nothing is uploaded, and there is no backend to upload to.**
 ### The menu
 
 `faceNav()` in `src/lib/faces.js` is the menu, and `src/components/FaceNav.astro` draws it:
-**Keep**, a **Stones** dropdown holding the seven stones that have a page, and **Achievements**. The
-Overview has no entry, and neither has the Fort Knight stone it draws: the brand at the left of the bar is its link. The dropdown is a `<details>`
+**Keep**, a **Stones** dropdown of the eight stones, and **Achievements**. **Fort Knight** leads the
+dropdown and opens the Overview, which draws that stone. Each of the other seven is listed by its
+category (M, 2026-12-29), so Fix Knit's entry says **Operations**; the address it opens
+(`/fortknight/fixknit/`) and that page's heading keep the stone's name, with the category under it. The dropdown is a `<details>`
 that closes on Escape, on a click outside it and when focus leaves it.
 
 **Every entry has a page, and that is checked.** `scripts/postbuild-check.mjs` fails the build

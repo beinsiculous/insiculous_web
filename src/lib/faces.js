@@ -50,14 +50,16 @@ export function optionsMenus() {
 }
 /** The face’s menu: the Keep page, the eight stones, Achievements. The bar shows the stones
  *  behind one Stones dropdown. Fort Knight leads them and opens the Overview, which draws that stone,
- *  so the Overview has two links: this one and the brand at the left of the bar.
+ *  so the Overview has two links: this one and the brand at the left of the bar. Every other stone's
+ *  entry says its category, as `Operations`, and opens the stone's page, whose address and heading
+ *  keep the stone's name.
  *
  *  Every entry has a page, and postbuild check 7 fails the build if one does not. */
 export function faceNav() {
   return [
     { path: "keep/", label: "Keep" },
     // The Fort Knight stone leads the stones, and its entry opens the Overview, which draws it.
-    ...[STONES.find((stone) => stone.key === OVERVIEW_STONE), ...stonesWithAPage()].map((stone) => ({ path: stonePath(stone.key), label: stone.name, stone: stone.key })),
+    ...[STONES.find((stone) => stone.key === OVERVIEW_STONE), ...stonesWithAPage()].map((stone) => ({ path: stonePath(stone.key), label: stone.key === OVERVIEW_STONE ? stone.name : categoriesOf(stone), stone: stone.key })),
     { path: "achievements/", label: "Achievements" },
   ];
 }

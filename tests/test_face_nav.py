@@ -72,13 +72,14 @@ class FaceNavMenuTests(unittest.TestCase):
     def test_the_labels_are_what_m_ruled(self):
         self.assertEqual(self.nav[0]["label"], "Keep")
         self.assertEqual(self.nav[-1]["label"], "Achievements")
-        self.assertIn("Fix Knit", [item["label"] for item in self.nav])
-        self.assertNotIn("Fix Knitt", [item["label"] for item in self.nav])
+        self.assertEqual([item["label"] for item in self.nav[1:-1]], [
+            "Fort Knight",
+            "Operations", "Meals", "Cleaning", "Friends & Family", "Spirituality & Development", "Health", "Work",
+        ])
 
-    def test_the_stone_entries_are_the_contract_s_under_their_own_names_with_fort_knight_first(self):
+    def test_the_stone_entries_are_the_contract_s_in_its_order_with_fort_knight_first(self):
         stone_entries = [item for item in self.nav if "stone" in item]
-        self.assertEqual([(item["stone"], item["label"]) for item in stone_entries],
-                         [(stone["key"], stone["name"]) for stone in self.stones])
+        self.assertEqual([item["stone"] for item in stone_entries], [stone["key"] for stone in self.stones])
         self.assertEqual(len(stone_entries), 8)
         self.assertEqual((stone_entries[0]["label"], stone_entries[0]["path"]), ("Fort Knight", ""))
 
