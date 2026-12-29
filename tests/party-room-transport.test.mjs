@@ -5258,3 +5258,79 @@ test('a centered guest can supersede a missing analog turn, then cancel another 
     host.endRoom();
   }
 });
+
+test('Bratdog preserves corners across loss, delayed delivery and both relay handoffs', async () => {
+  const network = createSimulatedNetwork();
+  const rtc = createFakeRtcNetwork({ mode: 'succeed' });
+  const peers = [];
+  class TrackingPeer extends rtc.PeerConnectionCtor {
+    constructor() {
+      super();
+      peers.push(this);
+    }
+  }
+  let clock = 1000;
+  const options = {
+    now: () => clock,
+    origin: 'https://beinsiculous.com', fetch: network.fetch,
+    WebSocketCtor: network.WebSocketCtor, PeerConnectionCtor: TrackingPeer,
+  };
+  const received = [];
+  const host = createHostRoomSession({
+    ...options, game: 'bratdog', maxSeats: 2,
+    onRemoteInput(_seat, mask) { received.push(mask); },
+  });
+  const guest = createGuestRoomSession({ ...options, heartbeatIntervalMs: 0 });
+  try {
+    await guest.connect((await host.open()).roomCode);
+    await flushMicrotasks();
+    await flushMicrotasks();
+    assert.equal(guest.getState().transport, 'webrtc');
+    const channel = peers[0].localChannels.find(channel => channel.label === 'party-room-input').partner;
+    const reliable = peers[0].localChannels.find(channel => channel.label === 'party-room-reliable').partner;
+    const deliver = channel.send.bind(channel);
+    const delayed = [];
+    reliable.send = text => delayed.push(text);
+    const corner = [REMOTE_ACTION.MOVE_UP, REMOTE_ACTION.MOVE_LEFT, 0];
+    const turn = actionMask => guest.setInputState({ actionMask, moveX: 0, moveY: 0 });
+    const relay = () => { throw new Error('switch to relay'); };
+    const hold = text => delayed.push(text);
+    // Delay the direct turn and force its successor through the actual relay.
+    for (const [first, second] of [[hold, relay], [relay, deliver], [hold, hold]]) {
+      received.length = 0;
+      channel.send = first;
+      turn(corner[0]);
+      channel.send = second;
+      turn(corner[1]);
+      channel.send = deliver;
+      turn(0);
+      await flushMicrotasks();
+      assert.deepEqual(received, corner);
+      for (const text of delayed.splice(0).reverse()) deliver(text);
+      await flushMicrotasks();
+      assert.deepEqual(received, corner, 'late originals cannot repeat a turn');
+    }
+    received.length = 0;
+    channel.send = hold;
+    turn(REMOTE_ACTION.MOVE_DOWN);
+    clock += 501;
+    channel.send = deliver;
+    turn(0);
+    await flushMicrotasks();
+    assert.deepEqual(received, [0], 'a stale turn stays expired');
+    received.length = 0;
+    channel.send = hold;
+    for (const mask of corner) turn(mask);
+    await new Promise(resolve => setTimeout(resolve, 140));
+    assert.deepEqual(received, []);
+    const echo = JSON.parse(delayed.at(-1));
+    assert.equal(echo.mask, 0);
+    assert.ok(echo.turns.length <= 4);
+    deliver(JSON.stringify(echo));
+    await flushMicrotasks();
+    assert.deepEqual(received, corner, 'the final echo can recover the entire lost gesture');
+  } finally {
+    guest.disconnect();
+    host.endRoom();
+  }
+});

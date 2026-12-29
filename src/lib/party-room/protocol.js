@@ -67,6 +67,9 @@ const MAX_ACTION_LABEL_LENGTH = 24;
 const MAX_CONTROLLER_ACTIONS = 8;
 const MAX_AIM_RELEASE_HISTORY = 4;
 export const MAX_WIRE_AIM_RELEASES = 16;
+// Two quick turns may each have a separate lift between snapshots.
+export const MAX_RECENT_TURNS = 4;
+export const TURN_HISTORY_MS = 350;
 const MAX_CUE_PATTERN_LENGTH = 32;
 const MAX_CUE_LABEL_LENGTH = 64;
 const MAX_PEER_ID_LENGTH = 32;
@@ -236,6 +239,22 @@ function sanitizeAimReleases(rawReleases) {
   return unique.length > MAX_AIM_RELEASE_HISTORY
     ? unique.slice(unique.length - MAX_AIM_RELEASE_HISTORY)
     : unique;
+}
+
+export const TURN_MASK = REMOTE_ACTION.MOVE_UP | REMOTE_ACTION.MOVE_DOWN
+  | REMOTE_ACTION.MOVE_LEFT | REMOTE_ACTION.MOVE_RIGHT;
+
+function recentTurns(raw) {
+  if (!Array.isArray(raw.turns) || raw.turns.length > MAX_RECENT_TURNS) return [];
+  const turns = [];
+  for (const entry of raw.turns) {
+    if (!Number.isSafeInteger(entry?.seq) || entry.seq <= (turns.at(-1)?.seq ?? 0) || entry.seq >= raw.seq
+      || !Number.isSafeInteger(entry.mask) || (entry.mask & TURN_MASK) !== entry.mask
+      || !Number.isSafeInteger(entry.ageMs) || entry.ageMs < 0 || entry.ageMs >= TURN_HISTORY_MS
+      || entry.ageMs > (turns.at(-1)?.ageMs ?? TURN_HISTORY_MS)) return [];
+    turns.push({ seq: entry.seq, mask: entry.mask, ageMs: entry.ageMs });
+  }
+  return turns;
 }
 
 export function createInputEnvelope({
@@ -494,6 +513,8 @@ function validateChannelEnvelopeObject(raw) {
       }
       if (Number.isSafeInteger(raw.sentAtMs) && raw.sentAtMs >= 0) {
         message.sentAtMs = raw.sentAtMs;
+        const turns = recentTurns(raw);
+        if (turns.length) message.turns = turns;
       }
       if (Number.isInteger(raw.aimReleaseSeq) && raw.aimReleaseSeq > 0) {
         message.aimReleaseSeq = raw.aimReleaseSeq;

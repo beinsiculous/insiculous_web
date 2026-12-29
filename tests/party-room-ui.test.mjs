@@ -20,6 +20,7 @@ import {
 import { buildInviteUrl, mountHostPartyRoom } from '../src/lib/party-room/host-controller.js';
 import { mountJoinController } from '../src/lib/party-room/join-controller.js';
 import { REMOTE_ACTION } from '../src/lib/party-room/protocol.js';
+import { sampleSwipe } from '../src/lib/party-room/swipe.js';
 import { FakeElement } from './fake_element.mjs';
 import {
   STICK_DEAD_ZONE,
@@ -884,7 +885,7 @@ test('floating stick matches shared touch-stick-v1 fixtures and FNV-1a-64 digest
       digest = (digest * 1099511628211n) & ((1n << 64n) - 1n);
     }
   }
-  assert.equal(digest.toString(16).padStart(16, '0'), '02f9dded1f71b93b');
+  assert.equal(digest.toString(16).padStart(16, '0'), 'e3f3862085fcd23a');
 
   const fixture = JSON.parse(readFileSync(new URL('gestures.json', fixtureDir), 'utf8'));
   const close = (actual, expected, label) => {
@@ -968,56 +969,58 @@ test('floating stick binder enforces single owner and releases on mouse up outsi
   aimBinder.destroy();
 });
 
-test('join controller enables twin sticks only with analogAim, keeps stick axes across Grip, reconciles lost thumbs, and resets on toggle', async () => {
-  const makeHarness = async (analogAim) => {
-    const root = new FakeElement('div', 'join-root');
-    for (const id of [
-      'join-panel', 'join-form', 'room-code-input', 'join-submit', 'join-status', 'join-error',
-      'controller-panel', 'seat-banner', 'seat-label', 'controller-game-title', 'controller-transport',
-      'controller-menu', 'controller-sticks', 'controller-haptics', 'controller-leave', 'controller-pad', 'controller-keyboard-hint',
-      'game-view', 'game-view-video', 'game-view-note', 'controller-sound', 'controller-picture',
-    ]) root.append(new FakeElement('div', id));
-    const windowTarget = new FakeElement('window');
-    const published = [];
-    const controller = {
-      layout: 'move-aim-action',
-      title: 'Tong',
-      actions: [{ action: 'action-1', label: 'Grip' }],
-      ...(analogAim ? { analogAim: true } : {}),
-    };
-    const memoryStorage = new Map();
-    const guest = mountJoinController(root, {
-      origin: 'https://beinsiculous.com',
-      storage: {
-        getItem: (key) => memoryStorage.get(key) ?? null,
-        setItem: (key, value) => memoryStorage.set(key, value),
-      },
-      windowTarget,
-      documentTarget: Object.assign(new FakeElement('document'), { createElement: (tag) => new FakeElement(tag) }),
-      search: '',
-      createGuestRoomSession() {
-        return {
-          async connect() {
-            return { roomCode: 'K9M4P', seat: 1, game: 'tong', transport: 'webrtc', controller };
-          },
-          setInputState(state) { published.push(state); },
-          releaseAllInputs() { published.push({ actionMask: 0, moveX: 0, moveY: 0, aimX: 0, aimY: 0 }); },
-          disconnect() {},
-        };
-      },
-    });
-    await guest.joinRoom('K9M4P');
-    return { root, windowTarget, published, guest };
+async function makeGestureHarness(analogAim, game = 'tong') {
+  const root = new FakeElement('div', 'join-root');
+  for (const id of [
+    'join-panel', 'join-form', 'room-code-input', 'join-submit', 'join-status', 'join-error',
+    'controller-panel', 'seat-banner', 'seat-label', 'controller-game-title', 'controller-transport',
+    'controller-menu', 'controller-sticks', 'controller-haptics', 'controller-leave', 'controller-pad', 'controller-keyboard-hint',
+    'game-view', 'game-view-video', 'game-view-note', 'controller-sound', 'controller-picture',
+  ]) root.append(new FakeElement('div', id));
+  const windowTarget = new FakeElement('window');
+  const published = [];
+  const controller = game === 'bratdog' ? {
+    layout: 'dpad-action', title: 'Bratdog', actions: [{ action: 'action-1', label: 'Start' }],
+  } : {
+    layout: 'move-aim-action',
+    title: 'Tong',
+    actions: [{ action: 'action-1', label: 'Grip' }],
+    ...(analogAim ? { analogAim: true } : {}),
   };
+  const memoryStorage = new Map();
+  const guest = mountJoinController(root, {
+    origin: 'https://beinsiculous.com',
+    storage: {
+      getItem: (key) => memoryStorage.get(key) ?? null,
+      setItem: (key, value) => memoryStorage.set(key, value),
+    },
+    windowTarget,
+    documentTarget: Object.assign(new FakeElement('document'), { createElement: (tag) => new FakeElement(tag) }),
+    search: '',
+    createGuestRoomSession() {
+      return {
+        async connect() {
+          return { roomCode: 'K9M4P', seat: 1, game, transport: 'webrtc', controller };
+        },
+        setInputState(state) { published.push(state); },
+        releaseAllInputs() { published.push({ actionMask: 0, moveX: 0, moveY: 0, aimX: 0, aimY: 0 }); },
+        disconnect() {},
+      };
+    },
+  });
+  await guest.joinRoom('K9M4P');
+  return { root, windowTarget, published, guest };
+}
 
+test('join controller enables twin sticks only with analogAim, keeps stick axes across Grip, reconciles lost thumbs, and resets on toggle', async () => {
   // Pre-deploy host omitting analogAim stays on D-pads with toggle hidden.
-  const oldHost = await makeHarness(false);
+  const oldHost = await makeGestureHarness(false);
   assert.equal(oldHost.root.querySelector('#controller-pad').dataset.style, 'dpads');
   assert.equal(oldHost.root.querySelector('#controller-sticks').hidden, true);
   oldHost.guest.destroy();
 
   // Modern host gets Twin Sticks by default.
-  const modern = await makeHarness(true);
+  const modern = await makeGestureHarness(true);
   const pad = modern.root.querySelector('#controller-pad');
   const toggle = modern.root.querySelector('#controller-sticks');
   assert.equal(pad.dataset.style, 'sticks');
@@ -1903,4 +1906,56 @@ test('turn slides use the engine thresholds and leave menu Up alone', () => {
     held = turnSlideBits(sample.across, sample.climb, held, sample.ordinary);
     assert.equal(held, sample.expected);
   }
+});
+
+test('swipe threshold, corners and recoil match native paths', () => {
+  const file = new URL('./fixtures/touch-stick-v1/swipe.json', import.meta.url);
+  for (const path of JSON.parse(readFileSync(file, 'utf8'))) {
+    const contact = { x: path[0][0], y: path[0][1], mask: 0 };
+    for (const [x, y, expected] of path) {
+      sampleSwipe(contact, x, y);
+      assert.equal(contact.mask, expected);
+    }
+  }
+});
+
+test('Bratdog shares the first moving finger across video and pad, retires holds and switches exclusively', async () => {
+  const { root, windowTarget, published, guest } = await makeGestureHarness(false, 'bratdog');
+  const pad = root.querySelector('#controller-pad');
+  const video = root.querySelector('#game-view-video');
+  const surface = pad.children[0];
+  assert.equal(pad.dataset.style, 'swipes');
+  assert.equal(surface.children.filter(child => child.dataset.action).length, 4);
+  const point = (pointerId, clientY) => ({ pointerId, clientX: 60, clientY, button: 0, pointerType: 'touch' });
+  const masks = () => published.map(state => state.actionMask);
+  surface.dispatch('pointerdown', point(1, 50));
+  video.dispatch('pointerdown', point(2, 60));
+  windowTarget.dispatch('pointermove', point(2, 30));
+  windowTarget.dispatch('pointermove', point(1, 90));
+  assert.equal(masks().at(-1), REMOTE_ACTION.MOVE_UP);
+  video.dispatch('lostpointercapture', point(2, 10));
+  assert.equal(masks().at(-1), 0);
+  windowTarget.dispatch('pointerup', point(1, 115));
+  assert.deepEqual(masks().slice(-2), [REMOTE_ACTION.MOVE_DOWN, 0]);
+  surface.dispatch('pointerdown', point(3, 50));
+  windowTarget.dispatch('pointermove', point(3, 100));
+  windowTarget.dispatch('pointercancel', point(3, 0));
+  assert.equal(masks().at(-1), 0);
+  surface.dispatch('pointerdown', point(4, 50));
+  windowTarget.dispatch('pointermove', point(4, 100));
+  windowTarget.dispatch('orientationchange');
+  assert.equal(surface.dataset.active, 'false');
+  assert.equal(masks().at(-1), 0);
+  surface.dispatch('pointerdown', { ...point(7, 50), pointerType: 'mouse' });
+  windowTarget.dispatch('pointermove', { ...point(7, 80), pointerType: 'mouse', buttons: 1 });
+  assert.equal(masks().at(-1), REMOTE_ACTION.MOVE_DOWN);
+  windowTarget.dispatch('pointermove', { ...point(7, 20), pointerType: 'mouse', buttons: 0 });
+  assert.equal(masks().at(-1), 0);
+  root.querySelector('#controller-sticks').dispatch('click', { detail: 1 });
+  assert.equal(pad.dataset.style, 'dpads');
+  const count = published.length;
+  video.dispatch('pointerdown', point(5, 50));
+  windowTarget.dispatch('pointerup', point(5, 100));
+  assert.equal(published.length, count);
+  guest.destroy();
 });

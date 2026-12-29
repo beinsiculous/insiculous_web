@@ -159,7 +159,7 @@ async function playByTouch(browser, origin, route, { orientation, viewport }) {
       await touch('touchEnd', []);
       await settle(wait);
     };
-    const pressDirection = (point) => (controls.sticks ? drag(controls.moveCenter, point, 200) : tap(point));
+    const pressDirection = (point) => ((controls.sticks || slug === 'bratdog') ? drag(controls.moveCenter, point, 200) : tap(point));
     // The engine lights the selected row: which row is where is seen, not assumed.
     const expectSelected = async (expected, step) => {
       const plates = {};
@@ -421,16 +421,29 @@ async function playByTouch(browser, origin, route, { orientation, viewport }) {
       await look('cancelled');
       assert.ok(!await puckLit(right) && !await puckLit({ ...aim, y: aim.y - 27 }), 'cancel releases both');
     } else {
+      let steeringContact = left;
       const expectLit = async (expected, step) => {
         const lit = [await brightness(page, left, 13), await brightness(page, action, 40)].map((value) => value > LIT);
         assert.deepEqual(lit, expected, `${step}: [left, action] lit`);
       };
-      await touch('touchStart', [left]);
+      if (slug === 'bratdog') {
+        const { x, y, width, height } = controls.picture;
+        const board = { x: x + width / 2, y: y + height / 2, id: 0 };
+        await touch('touchStart', [board]);
+        steeringContact = { ...board, y: board.y - 40 };
+        await touch('touchMove', [steeringContact]);
+        // Turn back across the board before taking screenshots so the dog has room to run.
+        await settle(80);
+        steeringContact = { ...steeringContact, x: board.x - 40 };
+        await touch('touchMove', [steeringContact]);
+      } else {
+        await touch('touchStart', [steeringContact]);
+      }
       await settle(100);
-      await touch('touchStart', [left, action]);
+      await touch('touchStart', [steeringContact, action]);
       await settle(100);
-      await look('two-fingers');
       await expectLit([true, true], 'two fingers hold two controls');
+      await look('two-fingers');
       // DevTools lifts every finger at once; lifting one alone is the engine's own test.
       await touch('touchEnd', []);
       await settle(100);
