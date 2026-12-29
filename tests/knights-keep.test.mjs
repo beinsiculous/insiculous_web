@@ -377,3 +377,42 @@ test('on a fort that keeps its people on Operations, a knight changes their own 
     'Tasks: a row added, with Day Key 11, Category “JV”, Subject “School”, Description “Return the library books”.',
   ]);
 });
+
+// ----- a guest's keep -----
+
+test('a guest puts a name and a code of their own in the row of the Guest\'s keep, and changes nothing else', async () => {
+  const keep = await keepFor('GS', withAGuestsKeep(inventedTabs()));
+  const model = knightsTab(keep, 'Friends&Family');
+  assert.deepEqual(Object.keys(model.locked), ['Keep', 'Responsibility']);
+  assert.deepEqual([model.canBeAdded, model.canBeRemoved, model.needed], [false, false, ['Code', 'Name']]);
+  assert.deepEqual(model.rows.map((row) => row.readOnly), [false]);
+  const setting = (cells) => withKnightsEdits(keep, Object.entries(cells).map(([header, value]) => ({ kind: 'set', tab: 'Friends&Family', rowIndex: 0, header, value })));
+
+  const named = setting({ Name: 'Cousin Rae', Code: 'RAE' });
+  assert.equal(named.ok, true, named.reason);
+  assert.deepEqual(lines(throughText(named.keep)).length, 1);
+  // A name of their own needs a code of their own, and the Guest's keep keeps its code.
+  assert.match(setting({ Name: 'Cousin Rae' }).reason, /^The code GS is the Guest’s keep’s\. Choose a code of your own/);
+  assert.match(setting({ Code: 'RAE' }).reason, /^The code GS is the Guest’s keep’s\. Put your own name under Name/);
+  assert.equal(setting({ Name: 'Cousin Rae', Code: 'RAEX' }).reason, 'A Code is one to 3 characters.');
+  assert.equal(setting({ Name: 'Cousin Rae', Code: '' }).reason, 'Code cannot be left empty.');
+  assert.equal(setting({ Name: '' }).reason, 'Name cannot be left empty.');
+  assert.equal(setting({ Keep: 'Knight' }).reason, 'Keep is changed by your fort’s Champion.');
+  // The name Guest back, with the code it came with, is the row as it was handed out.
+  const back = withKnightsEdits(named.keep, [{ kind: 'set', tab: 'Friends&Family', rowIndex: 0, header: 'Name', value: 'GUEST' }, { kind: 'set', tab: 'Friends&Family', rowIndex: 0, header: 'Code', value: 'GS' }]);
+  assert.equal(back.ok, true, back.reason);
+  assert.deepEqual(lines(back.keep), []);
+  // Another cell of the row is theirs to change under the name Guest too.
+  assert.equal(setting({ Notes: 'Allergic to wool' }).ok, true);
+  assert.match(withKnightsEdits(keep, [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '3', Category: 'GS', Description: 'Water the plants' } }]).reason, /^Rows are added to Tasks by your fort’s Champion/);
+});
+
+test('a Guest\'s keep whose fort keeps Name off the screen says why a code of the guest\'s own is not taken', async () => {
+  const keep = await keepFor('GS', withAGuestsKeep(inventedTabs()));
+  const stone = keep.stones.find((candidate) => candidate.meta.stone === 'folk-knowledge');
+  delete stone.tabs['Friends&Family'][0].Name;
+  delete stone.handedOut['Friends&Family'][0].cells.Name;
+  stone.headers['Friends&Family'] = stone.headers['Friends&Family'].filter((header) => header !== 'Name');
+  const result = withKnightsEdits(throughText(keep), [{ kind: 'set', tab: 'Friends&Family', rowIndex: 0, header: 'Code', value: 'RAE' }]);
+  assert.deepEqual([result.ok, result.reason], [false, 'This keep’s row has no Name to put yours under, so its code stays GS. Ask the fort’s Champion to show the Name column.']);
+});

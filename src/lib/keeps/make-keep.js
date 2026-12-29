@@ -18,9 +18,10 @@
 //
 // A royal has no keep of their own. Every guest of a fort is handed the same Guest's keep, made from
 // the one row of the people tab that guests-row.js says is its row: that row as the screen shows it,
-// which is without the cells its fort keeps off the screen, and what every keep is given. It carries no task or event as anybody's, and nothing is handed out
-// in it as a guest's to change. A row that says Guest under any other name is a guest whose file the
-// fort received, and no keep is made for it.
+// which is without the cells its fort keeps off the screen, and what every keep is given. It carries no task or event as anybody's. Its one
+// row is handed out, for a guest to put their own name and code in and send back (returned-keep.js).
+// A row that says Guest under any other name is a guest whose file the fort received, and no keep
+// is made for it.
 import { DEFAULT_FORT_NAME } from "../slab/fort-name.js";
 import { isTheGuestsKeepRow } from "../slab/guests-row.js";
 import { normalizeName } from "../slab/normalize.js";
@@ -123,10 +124,11 @@ function knightsStones(stones, person, fortName) {
 
 /** The stones of the Guest's keep, whose row of the people tab has the code `person`: that row as
  *  the screen shows it, and what every keep is given. A task or an event that names the row's code is
- *  not a guest's, and the row's `Responsibility` cell brings nobody else's row. */
+ *  not a guest's, and the row's `Responsibility` cell brings nobody else's row. The row is handed
+ *  out, so what a guest changed in it can be told when the keep comes back. */
 function guestsStones(stones, person) {
   const isTheGuestsRow = (type, row) => type === "people" && normalizeName(row.Code) === normalizeName(person);
-  return stonesCutFor(stones, isTheGuestsRow, { ownRowsAsShown: true, handsOut: false });
+  return stonesCutFor(stones, isTheGuestsRow, { ownRowsAsShown: true, handsOut: true });
 }
 
 /** A fort's stones cut down to what one keep carries. `isTheirs(type, row)` says whether a row of a

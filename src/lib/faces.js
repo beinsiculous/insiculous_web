@@ -37,14 +37,14 @@ export function optionsMenus() {
   const stones = [STONES.find((stone) => stone.key === OVERVIEW_STONE), ...stonesWithAPage()];
   return [...stones.map((stone) => ({ key: stone.key, name: stone.name, path: stoneOptionsPath(stone.key) })), HIDDEN_OPTIONS];
 }
-/** The face’s menu: the slabs-to-keep page, the eight stones, Achievements. The bar shows the stones
+/** The face’s menu: the My Fort page, the eight stones, Achievements. The bar shows the stones
  *  behind one Stones dropdown. Fort Knight leads them and opens the Overview, which draws that stone,
  *  so the Overview has two links: this one and the brand at the left of the bar.
  *
  *  Every entry has a page, and postbuild check 7 fails the build if one does not. */
 export function faceNav() {
   return [
-    { path: "keep/", label: "Slabs to keep" },
+    { path: "keep/", label: "My Fort" },
     // The Fort Knight stone leads the stones, and its entry opens the Overview, which draws it.
     ...[STONES.find((stone) => stone.key === OVERVIEW_STONE), ...stonesWithAPage()].map((stone) => ({ path: stonePath(stone.key), label: stone.name, stone: stone.key })),
     { path: "achievements/", label: "Achievements" },

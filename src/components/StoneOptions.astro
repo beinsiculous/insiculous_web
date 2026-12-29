@@ -240,11 +240,17 @@ const otherMenus = optionsMenus().filter((menu) => menu.key !== stone.key);
   /** The tabs of a keep that is not a Champion's which this page is given, each with the stone of
    *  the keep that carries it. The Hidden menu is given only the ones whose rows belong to people:
    *  a tab that is the fort's is said on its own stone's options page. */
+  /** Whether the rows of `tab`, in the stone `carried` of `keep`, each belong to someone its
+   *  holder could change them for: in the Guest's keep only the people tab has such a row. */
+  function hasSomeonesRows(keep, carried, tab) {
+    return keep.meta.type === "Guest" ? carried.types[tab] === "people" : headerThatSaysWhose(carried.types[tab]) !== null;
+  }
+
   function knightsTabs(keep) {
     return stone.tabs.flatMap((tab) => {
       const carried = keep.stones.find((entry) => Object.hasOwn(entry.tabs, tab));
       if (carried === undefined) return [];
-      const isSomeones = headerThatSaysWhose(carried.types[tab]) !== null;
+      const isSomeones = hasSomeonesRows(keep, carried, tab);
       const isHidden = (carried.starredTabs ?? []).includes(tab);
       return holdsHiddenTabs && !isSomeones ? [] : [{ tab, isSomeones, isHidden }];
     });
@@ -252,11 +258,11 @@ const otherMenus = optionsMenus().filter((menu) => menu.key !== stone.key);
 
   /** Whether a keep that is not a Champion's has rows its holder changes on the options menu
    *  `menuKey`: a stone's, or the Hidden menu's, which holds the tabs marked with ! whose rows belong
-   *  to people. Asked through hasRowsToChange either way, so a guest changes none on any. */
+   *  to people. Asked through hasRowsToChange either way, so a guest changes only the row of the Guest's keep. */
   function hasRowsToChangeOn(keep, menuKey) {
     if (menuKey !== HIDDEN_MENU) return hasRowsToChange(keep, menuKey);
     return keep.stones.some((carried) => hasRowsToChange(keep, carried.meta.stone)
-      && Object.keys(carried.tabs).some((tab) => headerThatSaysWhose(carried.types[tab]) !== null && (carried.starredTabs ?? []).includes(tab)));
+      && Object.keys(carried.tabs).some((tab) => hasSomeonesRows(keep, carried, tab) && (carried.starredTabs ?? []).includes(tab)));
   }
 
   /** List the other options menus: all of them for a Champion, who changes every tab, and for
@@ -555,7 +561,9 @@ const otherMenus = optionsMenus().filter((menu) => menu.key !== stone.key);
         return;
       }
       knight = { texts: keepTexts, keep: keeps.working, saved: keeps.changes };
-      document.getElementById("optionsIntro").textContent = "You change your own rows here, and those of the people you are responsible for. The keep stays in your browser and is never uploaded.";
+      document.getElementById("optionsIntro").textContent = stored.keep.meta.type === "Guest"
+        ? "Put your own name and a code of your own here, of one to three characters, and the fort’s Champion saves you as a guest of the fort. Under the name Guest, what you change is asked of the Champion. The keep stays in your browser and is never uploaded."
+        : "You change your own rows here, and those of the people you are responsible for. The keep stays in your browser and is never uploaded.";
       document.getElementById("optionsSaveNote").textContent = "What you type is lost if you leave this page before you save. Save keeps your changes in this browser as the saved keep. The site’s pages show them highlighted, with what the profile’s keep says under each, until you make the saved keep the profile’s, which this page offers when you leave it and the Profile page offers at any time. The keep you download from the Profile page carries them only then: send that file to your fort’s Champion, who takes each change into the fort’s slab or leaves it.";
       drawKnight();
       showTheForm();

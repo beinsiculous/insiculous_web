@@ -454,22 +454,22 @@ const takeNewerSlab = async () => {
   return "the pop-up offering the saved changes did not open";
 };
 
-// A knight's keep sent back: Replace on its row of the Keep panel, and the pop-up that comes first,
+// A knight's keep sent back: Upload on its row of the Keep panel, and the pop-up that comes first,
 // which asks about each change, or about the changes saved on the site when there are any.
 const replaceAKeep = async () => {
   const menu = document.querySelector("details.menu");
   if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
   const text = localStorage.getItem("gate.returned-keep");
   const input = document.getElementById("replaceKeepInput");
-  if (!(input instanceof HTMLInputElement) || !text) return "the Replace input or the returned keep is missing";
+  if (!(input instanceof HTMLInputElement) || !text) return "the Upload input or the returned keep is missing";
   localStorage.removeItem("gate.returned-keep");
   // The Keep panel lists the slab's keeps once it has made them.
   let replace;
   for (let attempt = 0; attempt < 50 && !replace; attempt += 1) {
-    replace = [...document.querySelectorAll("#homeFiles button")].find((button) => button.getAttribute("aria-label") === "Replace: JV");
+    replace = [...document.querySelectorAll("#homeFiles button")].find((button) => button.getAttribute("aria-label") === "Upload: JV");
     if (!replace) await new Promise((resolve) => setTimeout(resolve, 100));
   }
-  if (!replace) return "the Keep panel has no Replace button for JV’s keep";
+  if (!replace) return "the Keep panel has no Upload button for JV’s keep";
   // The button opens the browser's file chooser, which a script cannot answer: the file is put
   // into the input behind it, as choosing it would.
   replace.click();
@@ -486,14 +486,14 @@ const leaveAKeepsChanges = async () => {
   if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
   const text = localStorage.getItem("gate.returned-keep");
   const input = document.getElementById("replaceKeepInput");
-  if (!(input instanceof HTMLInputElement) || !text) return "the Replace input or the returned keep is missing";
+  if (!(input instanceof HTMLInputElement) || !text) return "the Upload input or the returned keep is missing";
   localStorage.removeItem("gate.returned-keep");
   let replace;
   for (let attempt = 0; attempt < 50 && !replace; attempt += 1) {
-    replace = [...document.querySelectorAll("#homeFiles button")].find((button) => button.getAttribute("aria-label") === "Replace: JV");
+    replace = [...document.querySelectorAll("#homeFiles button")].find((button) => button.getAttribute("aria-label") === "Upload: JV");
     if (!replace) await new Promise((resolve) => setTimeout(resolve, 100));
   }
-  if (!replace) return "the Keep panel has no Replace button for JV’s keep";
+  if (!replace) return "the Keep panel has no Upload button for JV’s keep";
   replace.click();
   const transfer = new DataTransfer();
   transfer.items.add(new File([text], "JV_FortKnight.json", { type: "application/json" }));

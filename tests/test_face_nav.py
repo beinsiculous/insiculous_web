@@ -70,7 +70,7 @@ class FaceNavMenuTests(unittest.TestCase):
         ])
 
     def test_the_labels_are_what_m_ruled(self):
-        self.assertEqual(self.nav[0]["label"], "Slabs to keep")
+        self.assertEqual(self.nav[0]["label"], "My Fort")
         self.assertEqual(self.nav[-1]["label"], "Achievements")
         self.assertIn("Fix Knit", [item["label"] for item in self.nav])
         self.assertNotIn("Fix Knitt", [item["label"] for item in self.nav])

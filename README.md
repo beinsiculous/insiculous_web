@@ -14,7 +14,7 @@ deliberately read as two different websites:
   iOS rather than here (`insiculous/docs/thesis.md` is the source of that policy’s wording).
 - **FortKnight** (`/fortknight/`): the household planner's web face. A fort plans its fortnight,
   fourteen days, in one spreadsheet with ten tabs, the **slab**. Its Champion chooses that file on
-  **Slabs to keep** (`/fortknight/keep/`); the browser reads it, chisels it into eight **stones**
+  **My Fort** (`/fortknight/keep/`); the browser reads it, chisels it into eight **stones**
   and makes a **keep**, a JSON file, for each person the slab names one for. A keep is saved onto
   the profile in that browser or downloaded and handed to someone. With a keep saved, the Overview
   (`/fortknight/`) shows the fortnight on real dates with today in the middle, each day has a page
@@ -405,7 +405,7 @@ keep the site read before that, its day pages keyed `sun-a` to `sat-b`, its writ
 are gone from the code and preserved at the git tag `web-keep-parked`; a keep in that format still
 stored in a browser is never read, and `/profile/` offers to delete it.
 
-The face's menu is Slabs to keep, a Stones dropdown of the seven stones that have a page, and Achievements
+The face's menu is My Fort, a Stones dropdown of the seven stones that have a page, and Achievements
 (`faceNav()` in `src/lib/faces.js`). Every entry has a page, and `scripts/postbuild-check.mjs`
 fails the build if that stops being true.
 

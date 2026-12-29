@@ -82,19 +82,26 @@ await offline(async () => {
   await page.getByRole("button", { name: "Create profile" }).click();
   await page.waitForFunction(() => document.getElementById("fileStatus").textContent.startsWith("Read the slab."), null, { timeout: 15000 });
   check((await status.textContent()) === "Read the slab. 3 keeps can be made from it. It is saved on profile vale-fort.", `unexpected status after the slab: ${await status.textContent()}`);
-  check((await page.locator("#keepsList li").count()) === 5, "the list should name five people: three keeps made and two not made yet");
+  // The saved slab is drawn as its fort, which heads the page, and the keeps are not listed a second time.
+  await page.waitForFunction(() => document.querySelectorAll("#savedFiles li").length === 3, null, { timeout: 5000 }).catch(() => {});
+  check((await page.locator("#savedFiles li").count()) === 3, "the fort should list three files: the fort file and two keeps");
+  check((await page.locator("h1").textContent()) === "Fort: FortKnight", `the page should be headed with the fort's name, not ${await page.locator("h1").textContent()}`);
+  check(await page.locator("#keepsPanel").isHidden(), "a slab saved on the profile should not list its keeps apart from the fort");
+  const fortText = await page.locator("#savedFiles").textContent();
+  check(fortText.includes("Royals — 1") && fortText.includes("Guests — 1"), "the fort should count its royal and its guest");
 
-  await page.getByRole("button", { name: "Save RV’s fort to this profile" }).click();
-  await page.waitForFunction(() => document.getElementById("fileStatus").textContent.startsWith("Saved "), null, { timeout: 5000 });
-  await page.waitForFunction(() => /^Home file: a fort\. Profile vale-fort holds RV’s fort/.test(document.getElementById("savedStatus").textContent), null, { timeout: 5000 }).catch(() => {});
-  check(/^Home file: a fort\. Profile vale-fort holds RV’s fort/.test(await page.locator("#savedStatus").textContent()), "the saved line should say the home file is a fort and name the Champion's");
-  // The panel lists the fort the slab builds: its file with two buttons, and each knight's keep with three.
+  await page.getByRole("button", { name: "Set as profile’s fort: RV" }).click();
+  await page.waitForFunction(() => document.getElementById("savedActionStatus").textContent.startsWith("Profile vale-fort now holds RV’s fort."), null, { timeout: 5000 });
+  // The sentence is said before the fort is drawn again under it.
+  await page.waitForFunction(() => document.getElementById("savedFiles").textContent.includes("RV, this profile’s fort"), null, { timeout: 5000 }).catch(() => {});
+  check((await page.locator("#savedFiles").textContent()).includes("RV, this profile’s fort"), "the fort file's row should say it is the profile's");
+  // The fort file has two buttons, and each knight's keep three.
   await page.waitForFunction(() => document.querySelectorAll("#savedFiles button").length === 8, null, { timeout: 5000 }).catch(() => {});
-  check((await page.locator("#savedFiles button").count()) === 8, "the saved panel should carry the fort file's two buttons and three for each of the two keeps");
+  check((await page.locator("#savedFiles button").count()) === 8, "the fort should carry the fort file's two buttons and three for each of the two keeps");
 
   const [download] = await Promise.all([
     page.waitForEvent("download"),
-    page.getByRole("button", { name: "Download JV’s keep" }).click(),
+    page.getByRole("button", { name: "Download: JV", exact: true }).click(),
   ]);
   check(download.suggestedFilename() === "JV_FortKnight.json", `unexpected download name: ${download.suggestedFilename()}`);
   downloadedKeepText = readFileSync(await download.path(), "utf8");
@@ -107,7 +114,7 @@ await offline(async () => {
 
   await page.setInputFiles("#fileInput", { name: "notes.json", mimeType: "application/json", buffer: Buffer.from('{"meta": {"format": "keep"}}') });
   await page.waitForFunction(() => document.getElementById("fileStatus").textContent.includes("before Fort Knight was rebuilt"), null, { timeout: 5000 });
-  check(/holds JV’s keep/.test(await page.locator("#savedStatus").textContent()), "a refused file must leave the saved keep alone");
+  check((await page.locator("#savedFiles").textContent()).includes("JV, this profile’s keep"), "a refused file must leave the saved keep alone");
 });
 
 // The pages that draw the saved keep. Each is loaded, and then watched with the network cut while it
@@ -118,7 +125,7 @@ for (const [route, expectation] of [
   ["/fortknight/fixknit/", async () => (await page.locator('#stoneBody [id^="tab-"]').count()) === 1],
   ["/fortknight/funknee/", async () => /does not carry the Fun Knee stone/.test(await page.locator("#stoneStatus").textContent())],
   // The profile page makes the saved slab's keeps again to list them: the slab, the changes saved to it and those saved to the keep, then the fort's file and its two keeps, and the one line that counts its royal and its guest.
-  ["/profile/", async () => page.waitForFunction(() => document.querySelectorAll("#keepRows li").length === 3 && document.querySelectorAll("#homeFiles li").length === 3 && document.querySelector("#homeFiles").textContent.includes("Royals — 1 & Guests — 1"), null, { timeout: 5000 }).then(() => true, () => false)],
+  ["/profile/", async () => page.waitForFunction(() => document.querySelectorAll("#keepRows li").length === 3 && document.querySelectorAll("#homeFiles li").length === 3 && ["Royals — 1", "Guests — 1"].every((count) => document.querySelector("#homeFiles").textContent.includes(count)), null, { timeout: 5000 }).then(() => true, () => false)],
 ]) {
   await page.goto(`${origin}${route}`, { waitUntil: "networkidle" });
   await offline(async () => {
@@ -235,7 +242,7 @@ await offline(async () => {
 
   const [chooser] = await Promise.all([
     page.waitForEvent("filechooser"),
-    page.getByRole("button", { name: "Replace: JV", exact: true }).click(),
+    page.getByRole("button", { name: "Upload: JV", exact: true }).click(),
   ]);
   await chooser.setFiles({ name: "JV_FortKnight.json", mimeType: "application/json", buffer: Buffer.from(returnedKeepText) });
   const asking = page.locator("dialog.changes-dialog[open]");
@@ -292,8 +299,9 @@ await page.goto(`${origin}/fortknight/keep/`, { waitUntil: "networkidle" });
 await offline(async () => {
   await page.setInputFiles("#fileInput", { name: "FortKnight.xlsx", mimeType: SPREADSHEET_TYPE, buffer: Buffer.from(buildSlabFile(inventedTabsMoved())) });
   await page.waitForFunction(() => document.getElementById("fileStatus").textContent.startsWith("Read the slab."), null, { timeout: 15000 });
-  await page.getByRole("button", { name: "Save RV’s fort to this profile" }).click();
-  await page.waitForFunction(() => document.getElementById("fileStatus").textContent.startsWith("Saved "), null, { timeout: 5000 });
+  // The profile's fort was made from the slab before, so the new slab's is offered beside it.
+  await page.getByRole("button", { name: "Set as profile’s fort: RV, as the slab has it now" }).click();
+  await page.waitForFunction(() => document.getElementById("savedActionStatus").textContent.startsWith("Profile vale-fort now holds RV’s fort."), null, { timeout: 5000 });
 });
 for (const [route, selector, words] of [
   ["/fortknight/days/3/", "#fortnight", ["Tuesday", "7:30 AM inspection: Study", "Library story hour"]],

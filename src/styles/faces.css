@@ -511,7 +511,10 @@ main a.fortnight-cell.fortnight-cell-today[aria-current="page"] { border-color: 
 .keep-rows { margin: 0 0 1rem; padding: 0; list-style: none; }
 .keep-rows li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.6rem 0; border-top: 1px solid var(--line); }
 .keep-rows .keep-row-name { flex: 1 1 12rem; overflow-wrap: anywhere; }
-.saved-fort h4 { margin: 1rem 0 0.25rem; }
+.keep-rows .keep-row-head, .keep-row-buttons { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.keep-rows .keep-row-head .keep-row-name { flex: 0 1 auto; }
+.saved-fort > .keep-row-buttons { margin: 0 0 1rem; }
+.saved-fort h2, .saved-fort h4 { margin: 1rem 0 0.25rem; }
 
 /* ---------- touch ---------- */
 /* Keyed to the pointer, not the viewport: a touchscreen laptop needs these and a narrow desktop window does not.
