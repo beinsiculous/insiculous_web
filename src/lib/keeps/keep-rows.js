@@ -1,14 +1,14 @@
-// The rows of a profile's home file and of the keeps its slab makes, with the buttons that act on
-// them: Remove from profile, Download, Set as profile’s keep (or fort) and Upload.
+// The rows of a profile's keep and of the keeps its slab makes, with the buttons that act on
+// them: Remove from profile, Download, Set as profile’s keep and Upload.
 //
-// The Keep panel of /profile/ and the My Fort page, /fortknight/keep/, both list
+// The Slabs and Keeps panel of /profile/ and the Keep page, /fortknight/keep/, both list
 // these the same way, so the rows, their layout, the questions they ask and the sentences they say
 // are here once. A page says where a sentence goes.
 //
-// A profile's home file is a keep or a fort. A fort is drawn as what its slab builds: the fort
-// file, each knight's keep, the Guest's keep when the slab has its row, and how many royals and
-// guests the slab names. A royal has no keep of their own and the guests share the one Guest's keep,
-// so they are counted and not listed, and the Guest's keep is downloaded from under the guests' count.
+// A profile holds one keep: a Champion's, a Knight's or the Guest keep. A fort is drawn as what its
+// slab builds: the Champion's keep, each knight's keep, the Guest keep when the slab has its row, and how many royals and
+// guests the slab names. A royal has no keep of their own and the guests share the one Guest keep,
+// so they are counted and not listed, and the Guest keep is downloaded from under the guests' count.
 // A Castle is not built: it would list several forts, each drawn as fortBlock draws one.
 import { unlockAchievement } from "../achievements.js";
 import { downloadKeep } from "../download.js";
@@ -16,7 +16,7 @@ import { withProfilesLock } from "../shared/profiles-lock.js";
 import { normalizeName } from "../slab/normalize.js";
 import { forgetKeep, storedSavedKeepText } from "./keep-store.js";
 import { describeKeep, element } from "./keep-view.js";
-import { wordForKeep } from "./keep-words.js";
+import { keepOfType } from "./keep-words.js";
 import { ProfileChanged, saveKeepToActiveProfile } from "./profile-keeps.js";
 import { takeReturnedGuestsKeep, takeReturnedKeep } from "./returned-keep.js";
 import { questionsAboutAReturnedKeep, showKeepsChangesNotTaken } from "./saved-changes-questions.js";
@@ -59,19 +59,18 @@ function buttonLine(buttons) {
   return line;
 }
 
-/** A keep is named by the code of the person it is for, and the Guest's keep, which is every
+/** A keep is named by the code of the person it is for, and the Guest keep, which is every
  *  guest's, by its type. */
-export const codeOf = (keep) => (keep.meta.type === "Guest" ? null : keep.meta.person) ?? `${keep.meta.type}’s ${wordForKeep(keep.meta.type)}`;
+export const codeOf = (keep) => (keep.meta.type === "Guest" ? null : keep.meta.person) ?? keepOfType(keep.meta.type);
 
 /** A sentence for a question about replacing or removing the keep of `profileId`, saying that
  *  the changes saved to it on the site go with it, or nothing when none are saved. */
 export const savedKeepGoesToo = (profileId) => (storedSavedKeepText(profileId) === null ? "" : " The changes saved to the keep on this site, which are not in it yet, are deleted with it.");
 
-/** Which kind of home file a stored keep is, in words: "fort" for a Champion's and "keep" for any
- *  other, or null when the profile holds none that reads. A Castle is not built, so no profile
- *  holds one. */
-function homeFileKind(stored) {
-  return stored.status === "keep" ? wordForKeep(stored.keep.meta.type) : null;
+/** Which kind of keep a stored one is, in words (keepOfType), or null when the profile holds none
+ *  that reads. */
+function keepKind(stored) {
+  return stored.status === "keep" ? keepOfType(stored.keep.meta.type) : null;
 }
 
 const isForTheSamePerson = (stored, keep) => stored.status === "keep" && keep.meta.type === stored.keep.meta.type
@@ -90,12 +89,12 @@ export function slabMakesTheProfiles(stored, holders) {
  *
  *  Each action names the profile its row was drawn for, never "whichever is active now": a list is
  *  redrawn after a moment's work, and a row of the profile before can still be on the page. */
-export function homeFileActions({ replaceInput, say, sayOutcome }) {
+export function keepRowActions({ replaceInput, say, sayOutcome }) {
   /** The row Upload was pressed on, `{ profileId, holder }`, until its file is chosen. */
   let keepBeingReplaced = null;
   let keepIsBeingTaken = false;
 
-  /** `whose` names the file in the sentence said after: "RV’s fort", "the saved keep". */
+  /** `whose` names the file in the sentence said after: "RV’s keep", "the saved keep". */
   async function removeTheKeep(profileId, whose) {
     if (!confirm(`Remove the keep from profile ${profileId}? It is deleted from this device.${savedKeepGoesToo(profileId)}`)) return;
     forgetKeep(profileId);
@@ -132,33 +131,34 @@ export function homeFileActions({ replaceInput, say, sayOutcome }) {
     keepIsBeingTaken = true;
     try {
       const { profileId, holder } = asked;
-      // The Guest's keep is every guest's, so it is called by its type and never by its row's code.
+      // The Guest keep is every guest's, so it is called by its type and never by its row's code.
       const who = holder.type === "Guest" ? "the Guest" : holder.person;
+      const theirKeep = holder.type === "Guest" ? "the Guest keep" : `${holder.person}’s keep`;
       let outcome;
       try {
         const text = await file.text();
         outcome = holder.type === "Guest"
-          ? await takeReturnedGuestsKeep({ profileId, text }, questionsAboutAReturnedKeep(who))
-          : await takeReturnedKeep({ profileId, holder, text }, questionsAboutAReturnedKeep(who));
+          ? await takeReturnedGuestsKeep({ profileId, text }, questionsAboutAReturnedKeep(who, theirKeep))
+          : await takeReturnedKeep({ profileId, holder, text }, questionsAboutAReturnedKeep(who, theirKeep));
       } catch {
         outcome = { status: "refused", reason: "That file could not be read.", settled: null };
       }
       const becameOfTheSavedChanges = { made: "The saved slab was made the profile’s slab. ", deleted: "The saved changes were deleted. " }[outcome.settled] ?? "";
-      const becameOfTheFort = { remade: " The profile’s fort was made again from it.", left: " The profile’s file was left as it is, because the slab does not make it.", none: "" };
+      const becameOfTheFort = { remade: " The profile’s keep was made again from it.", left: " The profile’s file was left as it is, because the slab does not make it.", none: "" };
       let sentence;
       if (outcome.status === "refused") sentence = outcome.reason;
-      else if (outcome.status === "cancelled") sentence = `Nothing was taken from ${who}’s keep.`;
+      else if (outcome.status === "cancelled") sentence = `Nothing was taken from ${theirKeep}.`;
       else if (outcome.status === "guest-saved") {
         sentence = `${outcome.isNew ? `${outcome.name} is now a guest on the slab of profile ${profileId}, with the code ${outcome.code}.` : `${outcome.name}’s row on the slab of profile ${profileId} now says what their keep says.`}${becameOfTheFort[outcome.stored]}`;
       } else if (outcome.status === "same" && outcome.name !== undefined) sentence = `The slab already says everything that keep says of ${outcome.name}.`;
       else if (outcome.status === "same") sentence = `That keep asks for no change: ${who}’s rows in it are as they were handed out.`;
-      else if (outcome.taken.length === 0) sentence = `No change from ${who}’s keep was put into the slab, which is as it was.`;
+      else if (outcome.taken.length === 0) sentence = `No change from ${theirKeep} was put into the slab, which is as it was.`;
       else {
-        const sendANewOne = holder.type === "Guest" ? "The Guest’s keep to hand out is the one the slab makes now." : `Send ${holder.person} a new keep: the one they hold was made before.`;
-        sentence = `${outcome.taken.length === 1 ? "1 change" : `${outcome.taken.length} changes`} from ${who}’s keep ${outcome.taken.length === 1 ? "is" : "are"} now in the slab of profile ${profileId}.${becameOfTheFort[outcome.stored]} ${sendANewOne}`;
+        const sendANewOne = holder.type === "Guest" ? "The Guest keep to hand out is the one the slab makes now." : `Send ${holder.person} a new keep: the one they hold was made before.`;
+        sentence = `${outcome.taken.length === 1 ? "1 change" : `${outcome.taken.length} changes`} from ${theirKeep} ${outcome.taken.length === 1 ? "is" : "are"} now in the slab of profile ${profileId}.${becameOfTheFort[outcome.stored]} ${sendANewOne}`;
       }
       await sayOutcome(`${becameOfTheSavedChanges}${sentence}`);
-      if (outcome.status === "taken" && outcome.notTaken.length > 0) await showKeepsChangesNotTaken(who, outcome.notTaken);
+      if (outcome.status === "taken" && outcome.notTaken.length > 0) await showKeepsChangesNotTaken(who, theirKeep, outcome.notTaken);
     } finally {
       keepIsBeingTaken = false;
       replaceInput.value = "";
@@ -170,10 +170,10 @@ export function homeFileActions({ replaceInput, say, sayOutcome }) {
 
 /** The row of the file the profile holds, or null when it holds none. `stored` is what
  *  readActiveKeep gave. */
-function homeFileRow(stored, actions) {
+function profilesKeepRow(stored, actions) {
   const { profileId } = stored;
   if (stored.status === "keep") {
-    return fileRow(`${codeOf(stored.keep)}, this profile’s ${wordForKeep(stored.keep.meta.type)}`, [], [
+    return fileRow(`${codeOf(stored.keep)}, this profile’s keep`, [], [
       rowButton("Remove from profile", codeOf(stored.keep), () => { void actions.removeTheKeep(profileId, describeKeep(stored.keep)); }),
       rowButton("Download", codeOf(stored.keep), () => downloadKeep(stored.keep)),
     ]);
@@ -185,7 +185,7 @@ function homeFileRow(stored, actions) {
 }
 
 /** A row for each keep among `holders` that the slab makes, the one the profile already holds
- *  left out: Set as profile’s keep (or fort) beside its name, and under it Download, and Upload on a Knight's while the
+ *  left out: Set as profile’s keep beside its name, and under it Download, and Upload on a Knight's while the
  *  profile is a Champion's, since a keep comes back to the fort's Champion.
  *
  *  The slab may have been uploaded again since the profile's file was made from it: the same
@@ -198,7 +198,7 @@ function madeKeepRows(holders, stored, actions) {
   return holders.filter((holder) => holder.made && !isTheProfiles(holder.keep)).map((holder) => {
     const label = isForTheSamePerson(stored, holder.keep) ? `${codeOf(holder.keep)}, as the slab has it now` : codeOf(holder.keep);
     return fileRow(label, [
-      rowButton(`Set as profile’s ${wordForKeep(holder.keep.meta.type)}`, label, () => { void actions.setAsTheKeep(profileId, holder.keep, holdsAKeep); }),
+      rowButton("Set as profile’s keep", label, () => { void actions.setAsTheKeep(profileId, holder.keep, holdsAKeep); }),
     ], [
       rowButton("Download", label, () => downloadKeep(holder.keep)),
       ...(isAChampions && holder.type === "Knight" ? [rowButton("Upload", label, () => actions.replaceTheKeep(profileId, { type: holder.type, person: holder.person }))] : []),
@@ -218,8 +218,8 @@ function rowList(rows) {
  *  is the fort's name passes `{ fort: null, part: "h2" }`. */
 const HEADINGS_IN_A_PANEL = { fort: "h3", part: "h4" };
 
-/** One fort: its fort file, its knights' keeps, and the count of its royals and of the guests it
- *  received, with the Guest's keep it hands out, when it has one, to download under the guests.
+/** One fort: its Champion's keep, its knights' keeps, and the count of its royals and of the guests it
+ *  received, with the Guest keep it hands out, when it has one, to download under the guests.
  *  `holders` are everyone its slab names a keep for, and `itsOwnRow` the row of the file the
  *  profile holds when this fort's slab makes that file, or null. */
 function fortBlock(fortName, holders, stored, itsOwnRow, actions, headings) {
@@ -231,15 +231,15 @@ function fortBlock(fortName, holders, stored, itsOwnRow, actions, headings) {
     ...(ownType === type ? [itsOwnRow] : []),
     ...madeKeepRows(holders.filter((holder) => holder.type === type), stored, actions),
   ];
-  // The row of the Guest's keep is a file to hand out and nobody's own, so it is not counted as a guest.
+  // The row of the Guest keep is a file to hand out and nobody's own, so it is not counted as a guest.
   const countOf = (type) => holders.filter((holder) => holder.type === type && !holder.made).length;
 
-  block.appendChild(element(headings.part, null, "Fort file"));
-  const fortRows = rowsOf("Champion");
-  block.appendChild(fortRows.length > 0 ? rowList(fortRows) : element("p", "muted", "The slab names no Champion, so it makes no fort file."));
+  block.appendChild(element(headings.part, null, "Champion’s keep"));
+  const championsRows = rowsOf("Champion");
+  block.appendChild(championsRows.length > 0 ? rowList(championsRows) : element("p", "muted", "The slab names no Champion, so it makes no Champion’s keep."));
 
   block.appendChild(element(headings.part, null, "Keeps"));
-  // The Guest's keep is listed here only as the profile's own file.
+  // The Guest keep is listed here only as the profile's own file.
   const keepRows = [...rowsOf("Knight"), ...(ownType === "Guest" ? [itsOwnRow] : [])];
   block.appendChild(keepRows.length > 0 ? rowList(keepRows) : element("p", "muted", "The slab names no knight to make a keep for."));
 
@@ -248,7 +248,7 @@ function fortBlock(fortName, holders, stored, itsOwnRow, actions, headings) {
   // A guest's file comes back to the fort's Champion, as a knight's keep does.
   const guests = holders.find((holder) => holder.type === "Guest" && holder.made);
   if (guests) {
-    // With the Guest's keep as the profile's own file, its row above has a Download of its own.
+    // With the Guest keep as the profile's own file, its row above has a Download of its own.
     const label = ownType === "Guest" ? `${codeOf(guests.keep)}, as the slab makes it` : codeOf(guests.keep);
     block.appendChild(buttonLine([
       rowButton("Download", label, () => downloadKeep(guests.keep)),
@@ -258,12 +258,12 @@ function fortBlock(fortName, holders, stored, itsOwnRow, actions, headings) {
   return block;
 }
 
-/** The words that say which kind of home file the profile holds, to lead a page's sentence about it;
+/** The words that say which kind of keep the profile holds, to lead a page's sentence about it;
  *  or null when what is stored does not read, which has a reason of its own to say. */
-export function homeFileKindWords(stored) {
-  const kind = homeFileKind(stored);
-  if (kind !== null) return `Home file: a ${kind}.`;
-  return stored.status === "none" ? "Home file: none yet." : null;
+export function keepKindWords(stored) {
+  const kind = keepKind(stored);
+  if (kind !== null) return `Keep: a ${kind}.`;
+  return stored.status === "none" ? "Keep: none yet." : null;
 }
 
 /** What is saved on a profile, as elements to put on a page: the file it holds, and the fort its
@@ -272,7 +272,7 @@ export function homeFileKindWords(stored) {
  *  `headings` are the tags of the fort's headings. */
 export function savedFileBlocks(stored, made, actions, headings = HEADINGS_IN_A_PANEL) {
   const blocks = [];
-  const itsOwnRow = homeFileRow(stored, actions);
+  const itsOwnRow = profilesKeepRow(stored, actions);
   const isOfTheFort = made?.ok === true && stored.status === "keep" && slabMakesTheProfiles(stored, made.holders);
   // A file the saved slab does not make, a keep handed over from another fort for one, stands on its own.
   if (itsOwnRow !== null && !isOfTheFort) blocks.push(rowList([itsOwnRow]));

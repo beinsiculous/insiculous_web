@@ -11,7 +11,7 @@
 // (make-keep.js), and a change is whatever differs between those and the keep's rows now
 // (changes.js), so a change made here and one made in the file read the same to the Champion.
 //
-// A guest changes the one row of the Guest's keep, and nothing else: its name and its code are how
+// A guest changes the one row of the Guest keep, and nothing else: its name and its code are how
 // a guest says who they are, since the keep they were handed is every guest's. A guest adds no
 // task and no event.
 //
@@ -27,15 +27,15 @@ import { codesOf, headerThatSaysWhose, isOneOfTheirRows, knightsPeople } from ".
 import { headersOfRows, readKeep, rowsOfType } from "./read-keep.js";
 
 /** Why a knight's change may not give a person the name Guest: with a `Keep` cell that says Guest,
- *  that row would become the Guest's keep the fort hands out. */
-export const WHY_NO_KNIGHT_NAMES_A_ROW_GUEST = "The name Guest is the row of the Guest’s keep, which only the fort’s Champion names.";
+ *  that row would become the Guest keep the fort hands out. */
+export const WHY_NO_KNIGHT_NAMES_A_ROW_GUEST = "The name Guest is the row of the Guest keep, which only the fort’s Champion names.";
 
 /** The tabs a knight adds rows to and removes rows from. */
 export const TABS_A_KNIGHT_ADDS_TO = Object.freeze(["Events", "Tasks"]);
 /** The headers of the people tab a knight never changes: they say who a person is, which keep
  *  they receive and whose rows a knight may change. */
 export const HEADERS_ONLY_A_CHAMPION_CHANGES = Object.freeze(["Code", "Keep", "Responsibility"]);
-/** The same for the row of the Guest's keep in a guest's hands: the code is the guest's to choose. */
+/** The same for the row of the Guest keep in a guest's hands: the code is the guest's to choose. */
 const HEADERS_NO_GUEST_CHANGES = Object.freeze(["Keep", "Responsibility"]);
 
 const isAGuests = (keep) => keep.meta.type === "Guest";
@@ -69,7 +69,7 @@ function hasSomeonesRows(stone, tab) {
 
 /** Whether a keep has rows its holder changes on the options page of the stone `stoneKey`: a
  *  Champion changes every stone of the slab, a knight the stones that hold rows of their own, and a
- *  guest the stone that holds the row of the Guest's keep, when that row was handed out. */
+ *  guest the stone that holds the row of the Guest keep, when that row was handed out. */
 export function hasRowsToChange(keep, stoneKey) {
   if (keep.meta.type === "Champion") return true;
   const stone = keep.stones.find((candidate) => candidate.meta.stone === stoneKey);
@@ -233,9 +233,9 @@ function checkTheirRow(tab, row, people, whoseWasWritten) {
   }
 }
 
-/** Hold the row of the Guest's keep, as a guest changed it, to what its fort's Champion can take:
+/** Hold the row of the Guest keep, as a guest changed it, to what its fort's Champion can take:
  *  a name and a code, and with a name of the guest's own a code of their own too, since the code
- *  it was handed out with is the Guest's keep's on the slab. `handedOut` is the row as handed out. */
+ *  it was handed out with is the Guest keep's on the slab. `handedOut` is the row as handed out. */
 function checkTheGuestsRow(row, handedOut) {
   if (Object.hasOwn(row, NAME_HEADER) && isBlank(row[NAME_HEADER])) throw new KeepRefusal(`${NAME_HEADER} cannot be left empty.`, NAME_HEADER);
   const code = isBlank(row.Code) ? "" : String(row.Code).trim();
@@ -245,8 +245,8 @@ function checkTheGuestsRow(row, handedOut) {
   // A fort that keeps its Name column off the screen hands out a row with no name to change.
   if (!Object.hasOwn(row, NAME_HEADER) && !hasTheCodeHandedOut) throw new KeepRefusal(`This keep’s row has no ${NAME_HEADER} to put yours under, so its code stays ${handedOut.Code}. Ask the fort’s Champion to show the ${NAME_HEADER} column.`, "Code");
   const isNamedGuest = !Object.hasOwn(row, NAME_HEADER) || namesTheGuestsKeep(row[NAME_HEADER]);
-  if (isNamedGuest && !hasTheCodeHandedOut) throw new KeepRefusal(`The code ${handedOut.Code} is the Guest’s keep’s. Put your own name under ${NAME_HEADER} to choose a code of your own.`, "Code");
-  if (!isNamedGuest && hasTheCodeHandedOut) throw new KeepRefusal(`The code ${handedOut.Code} is the Guest’s keep’s. Choose a code of your own, of one to ${MOST_CHARACTERS_IN_A_CODE} characters, to go with your name.`, "Code");
+  if (isNamedGuest && !hasTheCodeHandedOut) throw new KeepRefusal(`The code ${handedOut.Code} is the Guest keep’s. Put your own name under ${NAME_HEADER} to choose a code of your own.`, "Code");
+  if (!isNamedGuest && hasTheCodeHandedOut) throw new KeepRefusal(`The code ${handedOut.Code} is the Guest keep’s. Choose a code of your own, of one to ${MOST_CHARACTERS_IN_A_CODE} characters, to go with your name.`, "Code");
 }
 
 /** Where a row with the slab row `rowNumber` goes among `rowNumbers`: before the first row further
@@ -336,7 +336,7 @@ export function withKnightsEdits(keep, edits) {
     if (edit.kind !== "set") throw new KeepRefusal("That is not a change a keep takes.");
     if (!headersOfRows(rows, stone.headers?.[tab] ?? []).includes(edit.header)) throw new KeepRefusal(`The ${tab} tab has no ${edit.header} column.`);
     if (stone.types[tab] === "people" && lockedHeadersOf(changed).includes(edit.header)) throw new KeepRefusal(`${edit.header} is changed by your fort’s Champion.`);
-    // A guest who gave the row a name may give it the name Guest back: it is the Guest's keep's own.
+    // A guest who gave the row a name may give it the name Guest back: it is the Guest keep's own.
     if (stone.types[tab] === "people" && !isAGuests(changed) && edit.header === NAME_HEADER && namesTheGuestsKeep(edit.value)) throw new KeepRefusal(WHY_NO_KNIGHT_NAMES_A_ROW_GUEST, edit.header);
     if (stone.formulas[tab][place].includes(edit.header)) throw new KeepRefusal(`${edit.header} holds a formula, which is changed in the spreadsheet.`);
     row[edit.header] = cellFor(edit.header, edit.value, row[edit.header], rows);

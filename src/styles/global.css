@@ -450,6 +450,23 @@ header .nav-profile select {
 .changes-dialog-status:empty {
   display: none;
 }
+.changes-dialog-code {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.changes-dialog .changes-dialog-code input {
+  width: 6rem;
+  max-width: 100%;
+}
+.changes-dialog-refusal:empty {
+  display: none;
+}
+.changes-dialog-refusal {
+  font-weight: 700;
+}
 
 /* Keyboard focus must be obvious everywhere. The browser default outline was the only indicator
    before, and it vanished against this palette. */

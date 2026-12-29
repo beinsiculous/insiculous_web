@@ -1,7 +1,7 @@
 // Accessibility gate: serve dist/ locally, run axe-core (WCAG 2.0/2.2 A+AA) on every page, and
 // fail the build on any violation. Runs as part of `npm run verify`, so a regression blocks a
 // deploy exactly like a type error does. The keep-fed pages are audited twice: with the
-// invented household's Champion's fort saved, and again with a Knight's (./lib/a11y-scenarios.mjs).
+// invented household's Champion's keep saved, and again with a Knight's (./lib/a11y-scenarios.mjs).
 //
 // axe finds roughly half of real-world issues — the rest is the manual checklist in README
 // (keyboard pass, screen-reader pass, zoom/reflow). Zero violations here is necessary, not

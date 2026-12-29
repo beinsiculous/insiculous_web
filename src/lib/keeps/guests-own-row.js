@@ -1,4 +1,4 @@
-// Which row of a Guest's keep is its guest's: the one rule, for the pages that draw the keep and for
+// Which row of a Guest keep is its guest's: the one rule, for the pages that draw the keep and for
 // the Champion's check of one that comes back.
 //
 // The row is told by its place in the slab, never by what it says. A guest changes its name and its
@@ -6,7 +6,7 @@
 // code nor the word Guest picks it out.
 import { normalizeName } from "../slab/normalize.js";
 
-/** The guest's own row in `keep`, a Guest's keep that read, as `{ stone, tab, index, cells }`, or
+/** The guest's own row in `keep`, a Guest keep that read, as `{ stone, tab, index, cells }`, or
  *  null when it has none: the row of the people tab that was handed out. A keep made before rows
  *  were handed out has it as the row with the code the keep was made for. */
 export function guestsOwnRow(keep) {

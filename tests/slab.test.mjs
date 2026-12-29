@@ -240,7 +240,7 @@ test('an empty tab is accepted as empty, with or without its header row', async 
   assert.deepEqual([result.types.Shopping, result.types.Events, result.types.Tasks, result.types.Work], ['plain', 'events', 'tasks', 'blocks']);
 });
 
-test('a fort hands out one Guest\'s keep at most: a second row named Guest is refused, and none is fine', async () => {
+test('a fort hands out one Guest keep at most: a second row named Guest is refused, and none is fine', async () => {
   const tabs = withAGuestsKeep(inventedTabs());
   assert.equal((await read(tabs)).ok, true);
   const people = rowsOf(tabs, 'Friends&Family');
@@ -249,7 +249,7 @@ test('a fort hands out one Guest\'s keep at most: a second row named Guest is re
   second[2] = 'G2';
   second[18] = ' guest ';
   people.push(second);
-  assert.equal((await read(tabs)).reason, 'The `Friends&Family` tab has 2 rows whose `Name` and `Keep` cells both say Guest, rows 8 and 9; a fort hands out one Guest\'s keep, so keep one of them. Every other guest goes by their own name.');
+  assert.equal((await read(tabs)).reason, 'The `Friends&Family` tab has 2 rows whose `Name` and `Keep` cells both say Guest, rows 8 and 9; a fort hands out one Guest keep, so keep one of them. Every other guest goes by their own name.');
   // Under another name the second row is a guest the fort received.
   second[18] = 'Cousin Rae';
   assert.equal((await read(tabs)).ok, true);

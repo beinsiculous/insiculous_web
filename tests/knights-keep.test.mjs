@@ -71,7 +71,7 @@ function throughText(keep) {
 
 // ----- what is changed -----
 
-test('a keep as it was handed out has no changes, and a Champion\'s fort has none to speak of', async () => {
+test('a keep as it was handed out has no changes, and a Champion\'s keep has none to speak of', async () => {
   assert.deepEqual(knightsChanges(await keepFor('JV')), []);
   assert.deepEqual(knightsChanges(await keepFor('RV')), []);
 });
@@ -202,14 +202,14 @@ test('a cell of a kind the page did not check is still held to what the keep was
   assert.equal(result.editIndex, 0, 'with no edit to the cell at fault, the refusal goes to the row\'s first');
 });
 
-test('a knight gives nobody the name Guest, which is the row of the Guest\'s keep', async () => {
+test('a knight gives nobody the name Guest, which is the row of the Guest keep', async () => {
   const tabs = withAGuestsKeep(inventedTabs());
   rowsOf(tabs, 'Friends&Family')[2][17] = 'CR';
   const keep = await keepFor('JV', tabs);
   const rows = keep.stones.find((stone) => stone.meta.stone === 'folk-knowledge').tabs['Friends&Family'];
   const place = rows.findIndex((row) => row.Code === 'CR');
   const naming = (value) => withKnightsEdits(keep, [{ kind: 'set', tab: 'Friends&Family', rowIndex: place, rowNumber: 6, header: 'Name', value }]);
-  for (const name of ['Guest', ' guest ', 'GUEST!']) assert.deepEqual([naming(name).ok, naming(name).reason], [false, 'The name Guest is the row of the Guest’s keep, which only the fort’s Champion names.'], name);
+  for (const name of ['Guest', ' guest ', 'GUEST!']) assert.deepEqual([naming(name).ok, naming(name).reason], [false, 'The name Guest is the row of the Guest keep, which only the fort’s Champion names.'], name);
   assert.equal(naming('Cousin Rae').ok, true);
 });
 
@@ -380,7 +380,7 @@ test('on a fort that keeps its people on Operations, a knight changes their own 
 
 // ----- a guest's keep -----
 
-test('a guest puts a name and a code of their own in the row of the Guest\'s keep, and changes nothing else', async () => {
+test('a guest puts a name and a code of their own in the row of the Guest keep, and changes nothing else', async () => {
   const keep = await keepFor('GS', withAGuestsKeep(inventedTabs()));
   const model = knightsTab(keep, 'Friends&Family');
   assert.deepEqual(Object.keys(model.locked), ['Keep', 'Responsibility']);
@@ -391,9 +391,9 @@ test('a guest puts a name and a code of their own in the row of the Guest\'s kee
   const named = setting({ Name: 'Cousin Rae', Code: 'RAE' });
   assert.equal(named.ok, true, named.reason);
   assert.deepEqual(lines(throughText(named.keep)).length, 1);
-  // A name of their own needs a code of their own, and the Guest's keep keeps its code.
-  assert.match(setting({ Name: 'Cousin Rae' }).reason, /^The code GS is the Guest’s keep’s\. Choose a code of your own/);
-  assert.match(setting({ Code: 'RAE' }).reason, /^The code GS is the Guest’s keep’s\. Put your own name under Name/);
+  // A name of their own needs a code of their own, and the Guest keep holds on to its code.
+  assert.match(setting({ Name: 'Cousin Rae' }).reason, /^The code GS is the Guest keep’s\. Choose a code of your own/);
+  assert.match(setting({ Code: 'RAE' }).reason, /^The code GS is the Guest keep’s\. Put your own name under Name/);
   assert.equal(setting({ Name: 'Cousin Rae', Code: 'RAEX' }).reason, 'A Code is one to 3 characters.');
   assert.equal(setting({ Name: 'Cousin Rae', Code: '' }).reason, 'Code cannot be left empty.');
   assert.equal(setting({ Name: '' }).reason, 'Name cannot be left empty.');
@@ -407,7 +407,7 @@ test('a guest puts a name and a code of their own in the row of the Guest\'s kee
   assert.match(withKnightsEdits(keep, [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '3', Category: 'GS', Description: 'Water the plants' } }]).reason, /^Rows are added to Tasks by your fort’s Champion/);
 });
 
-test('a Guest\'s keep whose fort keeps Name off the screen says why a code of the guest\'s own is not taken', async () => {
+test('a Guest keep whose fort keeps Name off the screen says why a code of the guest\'s own is not taken', async () => {
   const keep = await keepFor('GS', withAGuestsKeep(inventedTabs()));
   const stone = keep.stones.find((candidate) => candidate.meta.stone === 'folk-knowledge');
   delete stone.tabs['Friends&Family'][0].Name;

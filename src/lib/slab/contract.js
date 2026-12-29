@@ -75,7 +75,7 @@ export const EMOJI_HEADER = "Emoji";
 export const DESCRIPTION_HEADER = "Description";
 
 /** The column of the people tab that says what a person is called. A person is told apart by their
- *  `Code`, and the site reads this one only to find the row of the Guest's keep. */
+ *  `Code`, and the site reads this one only to find the row of the Guest keep. */
 export const NAME_HEADER = "Name";
 
 /** The keep types a `Responsibility` cell may name the holders of: a knight is responsible for royals

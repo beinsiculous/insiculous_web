@@ -173,7 +173,7 @@ export function drawStoneTab(plan, tab, { headingId, level, undatedIsSaid = fals
     }
     wrapper.appendChild(drawPeriodTab({
       subject: tab,
-      // The row of the Guest's keep has a code and is nobody: every guest reads it as their own.
+      // The row of the Guest keep has a code and is nobody: every guest reads it as their own.
       periods: [{ when: "You", name: plan.isTheGuests ? "a guest of the fort" : plan.person ?? "nobody this keep names", span: own?.Keep && !plan.isTheGuests ? String(own.Keep) : null }],
       allLabel: "All fort knights",
       drawAllRows: () => drawFortKnightGroups(plan, tab, level + 1, table),

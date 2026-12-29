@@ -72,6 +72,9 @@ export async function copiedOrSelected(text, node, copiedSentence) {
  *  a rejected change is shown with its reason and no box. A removal of a row shared with other
  *  people (`shared`, returned-keep.js) has three answers in place of the box: keep the row for
  *  everyone, which is chosen at first, keep it for the others only, where that can be, or remove it.
+ *  An entry with `code` (returned-keep.js) has a box for a code under its tick box, the one thing
+ *  typed in the pop-up, and typing in it ticks the entry: ticked, the entry is taken as `code.withCode(typed)`, and while
+ *  `code.whyNot(typed)` gives a sentence, `confirmLabel` says it under the box and closes nothing.
  *  Resolves the changes to make when `confirmLabel` is pressed, a row kept for the others as its
  *  `shared.withoutTheKnight`, or null when the dialog is cancelled, by its button or by Escape. */
 export function askAboutChanges({ title, lead, sorted, confirmLabel, tickedAtFirst }) {
@@ -81,6 +84,9 @@ export function askAboutChanges({ title, lead, sorted, confirmLabel, tickedAtFir
   list.setAttribute("role", "list");
   // One for each entry a person answers: the change to make for the answer given, or null.
   const answers = [];
+  // One for each code to type: the box to send the focus to while its code cannot be taken, or null.
+  const codeChecks = [];
+  const codeInputs = [];
   for (const [index, entry] of sorted.entries()) {
     const item = element("li");
     if (entry.shared) {
@@ -110,10 +116,40 @@ export function askAboutChanges({ title, lead, sorted, confirmLabel, tickedAtFir
       const box = element("input");
       box.type = "checkbox";
       box.checked = tickedAtFirst && entry.status === "ready";
-      label.append(box, element("span", null, describeChange(entry.change)));
+      // The code is said by its own box below, so the row is described without the one it came with.
+      label.append(box, element("span", null, describeChange(entry.code ? entry.code.withCode("") : entry.change)));
       item.appendChild(label);
       if (entry.status === "already-there") item.appendChild(element("p", "muted", "The slab already has a row like this one, so it is not ticked."));
-      answers.push(() => (box.checked ? entry.change : null));
+      if (entry.code) {
+        const why = element("p", "muted", entry.code.why);
+        why.id = `changesDialog${dialogCount}Why${index}`;
+        const field = element("label", "changes-dialog-code");
+        const input = element("input");
+        input.type = "text";
+        input.value = entry.code.value;
+        input.autocomplete = "off";
+        input.spellcheck = false;
+        const refusal = element("p", "changes-dialog-refusal");
+        refusal.id = `changesDialog${dialogCount}Refusal${index}`;
+        refusal.setAttribute("role", "alert");
+        input.setAttribute("aria-describedby", `${why.id} ${refusal.id}`);
+        field.append(element("span", null, entry.code.label), input);
+        item.append(why, field, refusal);
+        // A code typed is an answer: it ticks its row, and what was said of the code before no longer holds.
+        input.addEventListener("input", () => {
+          box.checked = true;
+          refusal.textContent = "";
+          input.removeAttribute("aria-invalid");
+        });
+        codeInputs.push({ input, box });
+        codeChecks.push(() => {
+          const reason = box.checked ? entry.code.whyNot(input.value) : null;
+          refusal.textContent = reason ?? "";
+          input.setAttribute("aria-invalid", String(reason !== null));
+          return reason === null ? null : input;
+        });
+        answers.push(() => (box.checked ? entry.code.withCode(input.value) : null));
+      } else answers.push(() => (box.checked ? entry.change : null));
     }
     list.appendChild(item);
   }
@@ -122,9 +158,25 @@ export function askAboutChanges({ title, lead, sorted, confirmLabel, tickedAtFir
   const confirm = button(confirmLabel);
   cancel.addEventListener("click", () => dialog.close());
   confirm.addEventListener("click", () => {
+    // Every check runs, so each box says its own sentence.
+    const firstRefused = codeChecks.map((check) => check()).find((input) => input !== null);
+    if (firstRefused !== undefined) {
+      firstRefused.focus();
+      return;
+    }
     approved = answers.map((answer) => answer()).filter((change) => change !== null);
     dialog.close();
   });
+  // Enter in a code's box answers the pop-up with that code, as it does in any box that is typed
+  // in, so it ticks the row first: left unticked, the row would be dropped with the code in it.
+  for (const { input, box } of codeInputs) {
+    input.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter") return;
+      event.preventDefault();
+      box.checked = true;
+      confirm.click();
+    });
+  }
   const actions = element("div", "button-row");
   actions.append(cancel, confirm);
   form.append(list, actions);

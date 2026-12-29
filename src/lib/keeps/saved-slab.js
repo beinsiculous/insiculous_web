@@ -161,7 +161,7 @@ function holderOfFile(holders, file, slabName) {
 }
 
 /** What the pages say, once, when a file was made again because the site was updated. */
-const FILE_WAS_MADE_AGAIN = "This site was updated since the fort on this profile was made, so the fort was made again from the profile’s slab.";
+const FILE_WAS_MADE_AGAIN = "This site was updated since the keep on this profile was made, so the keep was made again from the profile’s slab.";
 
 /** Make a Champion's stored file again when an update to the site left it behind and the profile
  *  holds the slab it was made from: the Champion has what makes it, so is not sent to upload it.
@@ -187,9 +187,9 @@ export async function remakeBumpedFile(profileId) {
     made = await keepsOfSlab(stored.bytes, fortNameOfSlab(stored.name));
   } catch {
     // The pages start from this, so a slab whose bytes cannot be read at all must not stop them.
-    return { remade: false, reason: "The slab saved on this profile could not be read, so the fort was not made again from it." };
+    return { remade: false, reason: "The slab saved on this profile could not be read, so the keep was not made again from it." };
   }
-  if (!made.ok) return { remade: false, reason: `The slab saved on this profile no longer reads, so the fort was not made again from it. ${made.reason}` };
+  if (!made.ok) return { remade: false, reason: `The slab saved on this profile no longer reads, so the keep was not made again from it. ${made.reason}` };
   const holder = holderOfFile(made.holders, file, stored.name);
   if (holder === undefined) return left;
   try {

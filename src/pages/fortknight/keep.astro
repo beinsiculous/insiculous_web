@@ -1,5 +1,5 @@
 ---
-// My Fort: where a slab becomes keeps, and where a keep someone was handed is loaded.
+// Keep: where a slab becomes keeps, and where a keep someone was handed is loaded.
 //
 // One file input takes either. A slab is read, checked and chiselled into stones here in the browser,
 // and saved onto the profile active on this device, replacing the one it held. The page then draws
@@ -15,8 +15,8 @@
 // read first, and each saved change is offered to it in a pop-up, to put into it or to leave. What
 // is not taken is listed to copy. Cancel leaves the profile's slab and the saved changes as they were.
 //
-// What is saved is listed the way the Keep panel of /profile/ lists it: the profile's file, and
-// the fort its slab builds (src/lib/keeps/home-file-rows.js). Once a slab builds a fort the page is
+// What is saved is listed the way the Slabs and Keeps panel of /profile/ lists it: the profile's file, and
+// the fort its slab builds (src/lib/keeps/keep-rows.js). Once a slab builds a fort the page is
 // headed with the fort's name, and the file button says Upload Keep. It still takes either file.
 //
 // The list under The file you chose is for a file that is not on the profile yet: a keep someone
@@ -26,9 +26,9 @@
 // saved. Only the status line says why.
 import FaceLayout from "../../layouts/FaceLayout.astro";
 ---
-<FaceLayout title="My Fort" face="fortknight">
+<FaceLayout title="Keep" face="fortknight">
   <section class="panel">
-    <h1 id="pageHeading">My Fort</h1>
+    <h1 id="pageHeading">Keep</h1>
     <p id="chooseWords">
       Choose your fort’s slab, the Fort Knight spreadsheet, to make its keeps. Or choose a keep someone
       gave you, to save it here.
@@ -61,7 +61,7 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
   import { unlockAchievement } from "../../lib/achievements.js";
   import { KEEP_CHANGED_EVENT, storedSavedKeepText } from "../../lib/keeps/keep-store.js";
   import { describeKeep, element } from "../../lib/keeps/keep-view.js";
-  import { homeFileActions, savedFileBlocks } from "../../lib/keeps/home-file-rows.js";
+  import { keepRowActions, savedFileBlocks } from "../../lib/keeps/keep-rows.js";
   import { keepsOfSlab } from "../../lib/keeps/keeps-of-slab.js";
   import { fortNameOfSlab } from "../../lib/slab/fort-name.js";
   import { ProfileChanged, activeProfileKeep, readActiveKeep, saveKeepToActiveProfile, saveSlabToActiveProfile } from "../../lib/keeps/profile-keeps.js";
@@ -88,7 +88,7 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
   // The page's own heading names the fort, so the fort's parts are headed one level under it.
   const HEADINGS_UNDER_THE_PAGES = { fort: null, part: "h2" };
 
-  const savedActions = homeFileActions({
+  const savedActions = keepRowActions({
     replaceInput: document.getElementById("replaceKeepInput"),
     say: (sentence) => { savedActionStatus.textContent = sentence; },
     async sayOutcome(sentence) {
@@ -126,7 +126,7 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
       if (thisDrawing !== savedDrawings) return;
     }
     const fortName = made?.ok ? made.fortName : null;
-    pageHeading.textContent = fortName === null ? "My Fort" : `Fort: ${fortName}`;
+    pageHeading.textContent = fortName === null ? "Keep" : `Fort: ${fortName}`;
     chooseWords.hidden = fortName !== null;
     fileButtonWords.textContent = fortName === null ? "Choose a slab or keep" : "Upload Keep";
     savedFiles.replaceChildren(...savedFileBlocks(stored, made, savedActions, HEADINGS_UNDER_THE_PAGES));
@@ -238,8 +238,8 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
   function listHolders(holders) {
     const handsOutAGuestsKeep = holders.some((holder) => holder.type === "Guest" && holder.made);
     const wordsOfAGuest = handsOutAGuestsKeep
-      ? "a guest, who is handed the fort’s one Guest’s keep."
-      : "a guest. The slab has no row named Guest, so the fort hands out no Guest’s keep.";
+      ? "a guest, who is handed the fort’s one Guest keep."
+      : "a guest. The slab has no row named Guest, so the fort hands out no Guest keep.";
     listKeeps(holders.map((holder) => {
       if (holder.made) return keepRow(holder.keep, { canDownload: true });
       const row = element("li");

@@ -20,7 +20,7 @@ export function downloadFile(name, parts, type) {
 
 /** A keep's file name: its person's code, an underscore, its fort's name. A keep for nobody by name,
  *  the Champion's of a fort that lists no people, says Champion where the code would be, and the
- *  Guest's keep, which is every guest's, says Guest. */
+ *  Guest keep, which is every guest's, says Guest. */
 export function keepFileName(keep) {
   const named = typeof keep.meta.person === "string" && keep.meta.person.trim() !== "" ? keep.meta.person : "Champion";
   const person = keep.meta.type === "Guest" ? "Guest" : named;

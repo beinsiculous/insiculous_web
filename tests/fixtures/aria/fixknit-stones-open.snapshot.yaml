@@ -6,7 +6,7 @@
   - group
   - group:
     - navigation:
-      - link "My Fort":
+      - link "Keep":
         - /url: /fortknight/keep/
       - group:
         - text: Stones , current section

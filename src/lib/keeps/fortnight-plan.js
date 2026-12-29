@@ -13,7 +13,7 @@ import { shownValue, writtenValue } from "./shown-value.js";
 import { cellOf, headersOfKeep, headersOfRows, rolesOfKeep, starredOfKeep, starredTabsOfKeep, tabsOfKeep, typesOfKeep } from "./read-keep.js";
 import { guestsOwnRow } from "./guests-own-row.js";
 
-/** The code of the person `keep` is for, or null. A guest gives the row of the Guest's keep a code
+/** The code of the person `keep` is for, or null. A guest gives the row of the Guest keep a code
  *  of their own, so that keep's person is whoever its own row says now. */
 function personOf(keep) {
   const written = keep.meta.type === "Guest" ? guestsOwnRow(keep)?.cells.Code ?? keep.meta.person : keep.meta.person;

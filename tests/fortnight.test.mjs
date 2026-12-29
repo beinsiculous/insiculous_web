@@ -179,7 +179,7 @@ async function keepsOf(tabs) {
   return { champion: makeKeep(stones, holders[0]), knight: makeKeep(stones, holders[1]) };
 }
 
-test("a Champion's fort is planned with dates, today, its seasons and the block of the day", async () => {
+test("a Champion's keep is planned with dates, today, its seasons and the block of the day", async () => {
   const { champion } = await keepsOf(inventedTabs());
   // The invented household's Winter starts on the Sunday on or after December 1: 2026-12-06.
   const plan = planFortnight(champion, new Date(2026, 11, 24, 18, 30));

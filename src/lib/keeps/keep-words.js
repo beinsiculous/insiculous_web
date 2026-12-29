@@ -1,13 +1,14 @@
-// What a keep is called. The file format is one, `fort-knight-keep`, whoever it is for, but a Champion's
-// is a fort: a Champion has a fort and a knight has a keep (M, 2026-12-26).
+// What a keep is called. The file format is one, `fort-knight-keep`, whoever it is for, and so is the
+// word: a Commander's keep, a Champion's keep, a Knight's keep or a Guest keep (M, 2026-12-29). A
+// keep lives in a fort and a fort in a castle; neither of those is a file.
 
-/** The word for a keep of this type: "fort" for a Champion's, "keep" for any other. */
-export function wordForKeep(type) {
-  return type === "Champion" ? "fort" : "keep";
+/** A keep of this type, in words: "Champion’s keep", "Knight’s keep", "Guest keep". */
+export function keepOfType(type) {
+  return type === "Guest" ? "Guest keep" : `${type}’s keep`;
 }
 
-/** Whose keep one of `type` for `person` is, in words: "RV’s keep", or "RV’s fort" for a Champion's.
- *  The Guest's is every guest's, so it is "the Guest’s keep" whatever code its row has. */
+/** Whose keep one of `type` for `person` is, in words: a person's is "[CODE]’s keep" whatever its
+ *  type. The Guest keep is every guest's, so it is "the Guest keep" whatever code its row has. */
 export function whoseKeep(type, person) {
-  return type === "Guest" ? "the Guest’s keep" : `${person}’s ${wordForKeep(type)}`;
+  return type === "Guest" ? "the Guest keep" : `${person}’s keep`;
 }

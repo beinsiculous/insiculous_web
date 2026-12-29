@@ -42,7 +42,7 @@ export function askToDeleteProfile({ profileId, otherProfileCount, hasPlayer, ca
   const heading = document.createElement("h2");
   heading.id = "deleteProfileDialogTitle";
   heading.textContent = `Delete profile ${profileId}?`;
-  const whatGoes = paragraph(`This deletes the profile ${profileId} from this device: its name, its player, its slab, its keep or fort, and the changes saved to either on this site.`);
+  const whatGoes = paragraph(`This deletes the profile ${profileId} from this device: its name, its player, its slab, its keep, and the changes saved to either on this site.`);
   const warning = paragraph("This cannot be undone. Unless you downloaded this profile before, it is gone forever: this site holds no copy of it.");
   warning.id = "deleteProfileDialogWarning";
   const emphasis = document.createElement("strong");

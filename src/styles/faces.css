@@ -359,6 +359,10 @@ p.saved-change-tag { margin: 0 0 0.5rem; }
 .changes-dialog-shared { min-width: 0; margin: 0; padding: 0; border: 0; display: grid; gap: 0.35rem; }
 .changes-dialog-shared legend { padding: 0; overflow-wrap: anywhere; }
 .changes-dialog-status:empty { display: none; }
+.changes-dialog-code { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; min-width: 0; }
+.changes-dialog .changes-dialog-code input { width: 6rem; max-width: 100%; }
+.changes-dialog-refusal:empty { display: none; }
+.changes-dialog-refusal { font-weight: 700; }
 
 /* ---------- mobile (phones) ---------- */
 /* Everything below only narrows geometry; the wide layout above is untouched. Tables that were
@@ -541,7 +545,7 @@ main a.fortnight-cell.fortnight-cell-today[aria-current="page"] { border-color: 
 .keeps-list { margin: 0 0 1rem; padding: 0; list-style: none; }
 .keeps-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--line); }
 .keeps-list .keeps-who { flex: 1 1 14rem; overflow-wrap: anywhere; }
-/* The rows src/lib/keeps/home-file-rows.js draws. /profile/ wears the studio's skin and has the same
+/* The rows src/lib/keeps/keep-rows.js draws. /profile/ wears the studio's skin and has the same
    three rules in its own <style>: change one, change the other. */
 .keep-rows { margin: 0 0 1rem; padding: 0; list-style: none; }
 .keep-rows li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.6rem 0; border-top: 1px solid var(--line); }
