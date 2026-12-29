@@ -35,3 +35,6 @@ shots/
 
 # A slab is a real household's schedule. No spreadsheet is ever committed here.
 *.xlsx
+
+# JetBrains IDE project files, one person's setup
+.idea/
