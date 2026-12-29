@@ -1,0 +1,11 @@
+---
+// The Hidden options page: every tab the fort marked with an exclamation point, whichever stone it
+// is cut into, changed by a Champion (src/components/StoneOptions.astro). Which tabs those are is
+// the slab's to say, so the page is given all ten and draws the marked ones.
+import StoneOptions from "../../../components/StoneOptions.astro";
+import { HIDDEN_OPTIONS } from "../../../lib/faces.js";
+import { SLAB_TABS } from "../../../lib/slab/contract.js";
+
+const menu = { key: HIDDEN_OPTIONS.key, name: HIDDEN_OPTIONS.name, tabs: SLAB_TABS.map((contract) => contract.tab) };
+---
+<StoneOptions stone={menu} holdsHiddenTabs />

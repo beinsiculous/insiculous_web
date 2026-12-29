@@ -88,16 +88,16 @@ const wardrobes = readGameWardrobes(games);
 
   <section class="panel">
     <h2>Keep</h2>
-    <p class="muted">Made from your fort’s slab on <a href={facePath("fortknight", "keep/")}>Slabs to keep</a>. Stored on this device only.</p>
+    <p class="muted">Made from your fort’s slab on <a href={facePath("fortknight", "keep/")}>My Fort</a>. Stored on this device only.</p>
     <p class="muted" id="keepStatus" role="status">Checking…</p>
     {/* What became of the saved slab, or the saved keep, when one of its two buttons was pressed. It takes the focus
         then, since the list under it is drawn again and the button pressed is gone. */}
     <p class="muted" id="savedSlabStatus" role="status" tabindex="-1"></p>
     {/* The profile's slab and the changes saved on the site, then the home file and the fort the
-        slab builds, drawn by src/lib/keeps/home-file-rows.js as on FortKnight's Slabs to keep page. */}
+        slab builds, drawn by src/lib/keeps/home-file-rows.js as on FortKnight's My Fort page. */}
     <ul class="keep-rows" id="keepRows" role="list"></ul>
     <div id="homeFiles"></div>
-    {/* The one file input behind every Replace button of the list. The buttons open it, so it is
+    {/* The one file input behind every Upload button of the list. The buttons open it, so it is
         out of the tab order and out of the accessibility tree itself. */}
     <input type="file" id="replaceKeepInput" accept="application/json,.json" hidden />
     <div id="strandedKeeps" hidden>
@@ -674,7 +674,7 @@ const wardrobes = readGameWardrobes(games);
     // saved keep was left on it.
     const keepTexts = keepTextsOf(profileId);
     const hasSavedKeepChanges = keepTexts.savedText !== null;
-    if (hasSavedKeepChanges || (stored.status === "keep" && stored.keep.meta.type === "Knight")) {
+    if (hasSavedKeepChanges || (stored.status === "keep" && stored.keep.meta.type !== "Champion")) {
       const keeps = hasSavedKeepChanges ? readKeepsOf(keepTexts) : null;
       const count = keeps?.ok ? keeps.changes.length : 0;
       const label = !hasSavedKeepChanges
@@ -970,7 +970,7 @@ const wardrobes = readGameWardrobes(games);
     border-radius: 6px;
   }
 
-  /* The rows src/lib/keeps/home-file-rows.js draws. The face has the same three rules in
+  /* The rows src/lib/keeps/home-file-rows.js draws. The face has the same rules in
      src/styles/faces.css, for /fortknight/keep/: change one, change the other. */
   .keep-rows, #homeFiles :global(.keep-rows) {
     margin: 0 0 1rem;
@@ -990,5 +990,21 @@ const wardrobes = readGameWardrobes(games);
   .keep-rows :global(.keep-row-name), #homeFiles :global(.keep-row-name) {
     flex: 1 1 12rem;
     overflow-wrap: anywhere;
+  }
+
+  #homeFiles :global(.keep-row-head), #homeFiles :global(.keep-row-buttons) {
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  #homeFiles :global(.keep-row-head .keep-row-name) {
+    flex: 0 1 auto;
+  }
+
+  #homeFiles :global(.saved-fort > .keep-row-buttons) {
+    margin: 0 0 1rem;
   }
 </style>

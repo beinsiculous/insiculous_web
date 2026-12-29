@@ -72,12 +72,13 @@ class FortKnightKeepSchemaTest(unittest.TestCase):
         for keep in keeps:
             self.assertEqual(self.problems(keep), [], keep["meta"]["person"])
 
-    def test_the_guests_keep_conforms_and_hands_nothing_out(self):
+    def test_the_guests_keep_conforms_and_hands_out_its_one_row(self):
         keeps = run_node(MAKE_EVERY_KEEP, {"emptyTabs": [], "handsOutAGuestsKeep": True, "markedForEveryKeep": [["Tasks", 3]]})
         self.assertEqual([keep["meta"]["type"] for keep in keeps], ["Champion", "Knight", "Knight", "Guest"])
         guests = keeps[-1]
         self.assertEqual(self.problems(guests), [])
-        self.assertFalse(any("handedOut" in stone for stone in guests["stones"]))
+        handed_out = [rows for stone in guests["stones"] for rows in stone.get("handedOut", {}).values() if rows]
+        self.assertEqual([len(rows) for rows in handed_out], [1])
 
     def test_keeps_made_from_a_slab_that_marks_columns_for_every_keep_conform(self):
         keeps = run_node(MAKE_EVERY_KEEP, {"emptyTabs": [], "markedForEveryKeep": [["Tasks", 3], ["Friends&Family", 16], ["Meals", 1]]})

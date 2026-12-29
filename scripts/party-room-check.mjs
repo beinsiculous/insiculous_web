@@ -50,6 +50,7 @@ const CONTROLLERS = [
   { layout: "vertical-paddle", actions: [["move-left", "Bite"], ["move-right", "Open"], ["action-1", "Serve"]] },
   { layout: "horizontal-paddle", actions: [["move-up", "Bite"], ["move-down", "Open"], ["action-1", "Launch"]] },
   { layout: "dpad-action", actions: [["action-1", "Start"]] },
+  { layout: "dpad-action", game: "bratdog", actions: [["action-1", "Start"]] },
   { layout: "move-aim-action", analogAim: true, actions: [["action-1", "Grip"]] },
   { layout: "rotate-thrust-fire", actions: [["move-up", "Thrust"], ["action-1", "Fire"]] },
   { layout: "buttons-4", actions: [] },
@@ -399,6 +400,8 @@ async function checkPhoneHost(browser, origin) {
     }
     await checkLiveSizes(guest.page, "phone-host");
     await guest.page.setViewportSize({ width: 390, height: 844 });
+    await swipeCorner(guest.page, "#game-view-video");
+    await guest.page.locator("#controller-sticks").tap();
     const pressed = () => heldDirections(guest.page);
     const [up, right] = await Promise.all(["move-up", "move-right"].map((action) => guest.page.locator(`#controller-pad [data-action="${action}"]`).boundingBox()));
     await guest.page.mouse.move(up.x + up.width / 2, up.y + up.height / 2);
@@ -480,6 +483,8 @@ async function checkIdentity(browser, origin) {
       await twin.locator("#player-code").fill(code);
       await twin.locator("#player-form button[type=submit]").click();
       await sees(twin, "#seat-label", code);
+      await swipeCorner(twin, ".pad-swipe");
+      await shoot(twin, direct ? "direct-swipe" : "relay-swipe");
       await sees(host, "#party-room-seats", code);
     }
     await shoot(host, "host-list");
@@ -533,6 +538,34 @@ function layoutFaults() {
   return faults;
 }
 
+async function swipeCorner(page, selector) {
+  const surface = page.locator(selector);
+  await surface.scrollIntoViewIfNeeded();
+  const { x, y, width, height } = await surface.boundingBox();
+  const start = { x: x + width / 2, y: y + height / 2, id: 1 };
+  const up = { ...start, y: start.y - 35 };
+  const session = await page.context().newCDPSession(page);
+  const touch = (type, touchPoints) => session.send("Input.dispatchTouchEvent", { type, touchPoints });
+  const held = () => page.locator(".pad-swipe [data-pressed=true]").evaluateAll(buttons => buttons.map(button => button.dataset.action));
+  try {
+    await touch("touchStart", [start]);
+    await touch("touchMove", [up]);
+    await page.waitForSelector(".pad-swipe [data-action=move-up][data-pressed=true]", { state: "attached", timeout: WAIT_MILLISECONDS });
+    assert.deepEqual(await held(), ["move-up"]);
+    await touch("touchMove", [{ ...up, x: up.x - 35 }]);
+    await page.waitForSelector(".pad-swipe [data-action=move-left][data-pressed=true]", { state: "attached", timeout: WAIT_MILLISECONDS });
+    assert.deepEqual(await held(), ["move-left"]);
+    if (selector === "#game-view-video" && process.env.PARTY_ROOM_SHOTS) {
+      await page.screenshot({ path: join(process.env.PARTY_ROOM_SHOTS, "bratdog-video-turn.png") });
+    }
+    await touch("touchCancel", []);
+    await page.waitForSelector(".pad-swipe [data-pressed=true]", { state: "detached", timeout: WAIT_MILLISECONDS });
+    assert.deepEqual(await held(), []);
+  } finally {
+    await session.detach();
+  }
+}
+
 function heldDirections(page) {
   return page.locator("#controller-pad .pad-directions [data-pressed='true']").evaluateAll((buttons) => buttons.map((button) => button.dataset.action));
 }
@@ -573,10 +606,10 @@ async function checkFingerSlides(page, layout) {
   }
 }
 
-async function checkPad(browser, origin, { layout, analogAim = false, actions }) {
+async function checkPad(browser, origin, { layout, game = layout, analogAim = false, actions }) {
   const session = createHostRoomSession({
     origin,
-    game: layout,
+    game,
     maxSeats: 2,
     controller: { layout, analogAim, title: layout, actions: actions.map(([action, label]) => ({ action, label })) },
     PeerConnectionCtor: null,
@@ -601,14 +634,14 @@ async function checkPad(browser, origin, { layout, analogAim = false, actions })
           faults.push(`[${violation.id}] ${violation.help}: ${violation.nodes.map((node) => node.target.join(" ")).join("; ")}`);
         }
         if (process.env.PARTY_ROOM_SHOTS) {
-          await page.screenshot({ path: join(process.env.PARTY_ROOM_SHOTS, `${layout}-${modeName}-${width}-${textPixels}.png`), fullPage: true });
+          await page.screenshot({ path: join(process.env.PARTY_ROOM_SHOTS, `${game}-${modeName}-${width}-${textPixels}.png`), fullPage: true });
         }
         assert.deepEqual(faults, [], `${layout} (${modeName}) at ${width} px, text at ${textPixels} px`);
       }
       await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
     };
-    if (layout === "move-aim-action") {
-      await checkSizesForCurrentMode("sticks");
+    if (layout === "move-aim-action" || game === "bratdog") {
+      await checkSizesForCurrentMode(game === "bratdog" ? "swipes" : "sticks");
       await page.click("#controller-sticks");
       assert.equal(await page.locator("#controller-pad").getAttribute("data-style"), "dpads");
     }
@@ -681,7 +714,7 @@ try {
     ["play", () => checkPlay(browser, origin)],
     ["phone host", () => checkPhoneHost(browser, origin)],
     ["api", () => checkApi(origin)],
-    ...CONTROLLERS.map((controller) => [controller.layout, () => checkPad(browser, origin, controller)]),
+    ...CONTROLLERS.map((controller) => [controller.game ?? controller.layout, () => checkPad(browser, origin, controller)]),
   ];
   async function runChecks() {
     while (checks.length) {

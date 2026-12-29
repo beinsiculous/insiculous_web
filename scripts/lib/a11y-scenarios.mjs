@@ -357,6 +357,34 @@ const openFoldedMenu = () => {
   return true;
 };
 
+// The same household keeping two tabs off the screen, `Shopping!` and `Health!`: what the Hidden
+// options page draws, and what the two stones' own options pages send there.
+const hiddenTabs = inventedTabsWithStars();
+for (const entry of hiddenTabs) if (entry.tab === "Shopping" || entry.tab === "Health") entry.tab = `${entry.tab}!`;
+const hiddenTabsSlabBytes = buildSlabFile(hiddenTabs);
+const hiddenTabsSlab = await readSlab(hiddenTabsSlabBytes);
+if (!hiddenTabsSlab.ok) throw new Error(`the invented slab with hidden tabs was refused: ${hiddenTabsSlab.reason}`);
+const hiddenTabsStones = chisel(hiddenTabsSlab);
+const PROFILE_WITH_HIDDEN_TABS_SEED = {
+  "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE),
+  [SEEDED_KEEP_KEY]: JSON.stringify(makeKeep(hiddenTabsStones, keepHolders(hiddenTabsStones)[0])),
+  [slabKey(SEEDED_PROFILE.activeWeightsId)]: slabText("FortKnight.xlsx", hiddenTabsSlabBytes),
+};
+
+// An options page with one tab's panel folded to its heading and a row of each other tab open.
+const foldAnOptionsPanel = () => {
+  const menu = document.querySelector("details.menu");
+  if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+  const toggles = [...document.querySelectorAll("#optionsBody .options-tab-toggle")];
+  if (toggles.length === 0) return "the options page drew no panel to fold";
+  toggles[0].click();
+  const folded = document.getElementById(toggles[0].getAttribute("aria-controls"));
+  if (toggles[0].getAttribute("aria-expanded") !== "false" || folded.getBoundingClientRect().height !== 0) return "folding a panel left its rows on the page";
+  for (const row of document.querySelectorAll("#optionsBody section li:first-child > details.row-editor-row")) row.open = true;
+  if (document.getElementById("optionsMenus").hidden || document.querySelectorAll("#optionsMenus a").length !== 8) return "the page did not list the eight other options menus";
+  return true;
+};
+
 // An options page with a slab to change: a row of each tab opened onto its inputs, and a new row.
 const openOptionsRows = () => {
   const menu = document.querySelector("details.menu");
@@ -435,22 +463,22 @@ const takeNewerSlab = async () => {
   return "the pop-up offering the saved changes did not open";
 };
 
-// A knight's keep sent back: Replace on its row of the Keep panel, and the pop-up that comes first,
+// A knight's keep sent back: Upload on its row of the Keep panel, and the pop-up that comes first,
 // which asks about each change, or about the changes saved on the site when there are any.
 const replaceAKeep = async () => {
   const menu = document.querySelector("details.menu");
   if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
   const text = localStorage.getItem("gate.returned-keep");
   const input = document.getElementById("replaceKeepInput");
-  if (!(input instanceof HTMLInputElement) || !text) return "the Replace input or the returned keep is missing";
+  if (!(input instanceof HTMLInputElement) || !text) return "the Upload input or the returned keep is missing";
   localStorage.removeItem("gate.returned-keep");
   // The Keep panel lists the slab's keeps once it has made them.
   let replace;
   for (let attempt = 0; attempt < 50 && !replace; attempt += 1) {
-    replace = [...document.querySelectorAll("#homeFiles button")].find((button) => button.getAttribute("aria-label") === "Replace: JV");
+    replace = [...document.querySelectorAll("#homeFiles button")].find((button) => button.getAttribute("aria-label") === "Upload: JV");
     if (!replace) await new Promise((resolve) => setTimeout(resolve, 100));
   }
-  if (!replace) return "the Keep panel has no Replace button for JV’s keep";
+  if (!replace) return "the Keep panel has no Upload button for JV’s keep";
   // The button opens the browser's file chooser, which a script cannot answer: the file is put
   // into the input behind it, as choosing it would.
   replace.click();
@@ -467,14 +495,14 @@ const leaveAKeepsChanges = async () => {
   if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
   const text = localStorage.getItem("gate.returned-keep");
   const input = document.getElementById("replaceKeepInput");
-  if (!(input instanceof HTMLInputElement) || !text) return "the Replace input or the returned keep is missing";
+  if (!(input instanceof HTMLInputElement) || !text) return "the Upload input or the returned keep is missing";
   localStorage.removeItem("gate.returned-keep");
   let replace;
   for (let attempt = 0; attempt < 50 && !replace; attempt += 1) {
-    replace = [...document.querySelectorAll("#homeFiles button")].find((button) => button.getAttribute("aria-label") === "Replace: JV");
+    replace = [...document.querySelectorAll("#homeFiles button")].find((button) => button.getAttribute("aria-label") === "Upload: JV");
     if (!replace) await new Promise((resolve) => setTimeout(resolve, 100));
   }
-  if (!replace) return "the Keep panel has no Replace button for JV’s keep";
+  if (!replace) return "the Keep panel has no Upload button for JV’s keep";
   replace.click();
   const transfer = new DataTransfer();
   transfer.items.add(new File([text], "JV_FortKnight.json", { type: "application/json" }));
@@ -723,6 +751,19 @@ export const OPENED_ELEMENT_ROUTES = [
       viewport,
       waitFor: "#optionsBody details.row-editor-row[open] input",
       open: openOptionsRows,
+    }))
+  )),
+  // Tabs kept off the screen: the Hidden options page with a panel folded, and the Overview's
+  // options page, which says its Shopping tab is changed there.
+  ...["/fortknight/hidden/options/", "/fortknight/options/"].flatMap((route) => (
+    [["hidden tabs, a panel folded", undefined], ["hidden tabs, a panel folded, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+      route,
+      seed: PROFILE_WITH_HIDDEN_TABS_SEED,
+      label,
+      shots: true,
+      viewport,
+      waitFor: "#optionsBody .options-tab-toggle",
+      open: foldAnOptionsPanel,
     }))
   )),
   // A fort that lays its slab out its own way, at a desk and on the narrowest phone: the Overview,

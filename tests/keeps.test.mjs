@@ -106,7 +106,7 @@ test('a row named Guest that is not a guest by its Keep cell hands out nothing',
   assert.deepEqual(keepHolders(await stonesOf(tabs)).filter((holder) => holder.made).map((holder) => holder.type), ['Champion', 'Knight', 'Knight']);
 });
 
-test('the Guest\'s keep holds its row as the screen shows it and what every keep is given, and nothing of anybody\'s', async () => {
+test('the Guest\'s keep holds its row as the screen shows it and what every keep is given, and hands out that row alone', async () => {
   const tabs = withAGuestsKeep(inventedTabsWithStars());
   // A task and an event that name the row's code, and a Responsibility that names a royal: none makes a row a guest's.
   rowsOf(tabs, 'Tasks')[1][1] = INVENTED_GUESTS_KEEP.code;
@@ -128,7 +128,9 @@ test('the Guest\'s keep holds its row as the screen shows it and what every keep
   assert.equal(starredOfKeep(keep)['Friends&Family'], undefined);
 
   assert.deepEqual([tabsOfKeep(keep).Tasks, tabsOfKeep(keep).Events], [[], []]);
-  assert.equal(keep.stones.some((stone) => stone.handedOut !== undefined), false);
+  // Its one row is handed out, for a guest to put a name and a code in; no task or event is.
+  const handedOut = keep.stones.flatMap((stone) => Object.entries(stone.handedOut ?? {}));
+  assert.deepEqual(handedOut.filter(([, rows]) => rows.length > 0).map(([tab, rows]) => [tab, rows.map((row) => row.cells.Code)]), [['Friends&Family', [INVENTED_GUESTS_KEEP.code]]]);
   // What every knight shares is a guest's too: the days and the blocks whole.
   const knights = makeKeep(stones, keepHolders(stones).find((holder) => holder.person === 'JV'), 'Vale House');
   for (const tab of ['Operations', 'Work', 'Spirituality&Development']) assert.deepEqual(tabsOfKeep(keep)[tab], tabsOfKeep(knights)[tab], tab);
@@ -188,7 +190,8 @@ test('the Guest\'s keep is called that, and its file says Guest where a code wou
   const keep = makeKeep(stones, keepHolders(stones).find((holder) => holder.type === 'Guest' && holder.made), 'Vale House');
   assert.equal(keepFileName(keep), 'Guest_Vale House.json');
   assert.equal(describeKeep(keep), 'the Guest’s keep');
-  assert.deepEqual(['fort-knight', 'folk-knowledge', 'fix-knit'].map((stone) => hasRowsToChange(keep, stone)), [false, false, false]);
+  // A guest changes the row of the Guest's keep, on the stone that holds it, and nothing else.
+  assert.deepEqual(['fort-knight', 'folk-knowledge', 'fix-knit'].map((stone) => hasRowsToChange(keep, stone)), [false, true, false]);
 });
 
 // ----- a fort's name, and the names of its files -----

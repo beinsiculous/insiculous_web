@@ -342,6 +342,14 @@ p.saved-change-tag { margin: 0 0 0.5rem; }
 .saved-changes-buttons { justify-content: flex-end; }
 .saved-removals { margin-top: 1rem; }
 .options-needed { margin: 0 0 1rem; }
+/* A tab's panel on an options page: its heading, and at the right the button that folds the panel
+   to it. The button is a square a thumb finds, whatever a theme makes of a button. */
+.options-tab-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.5rem 1rem; }
+.options-tab-head > h2 { min-width: 0; overflow-wrap: anywhere; }
+.options-tab-head .options-tab-toggle { flex: none; width: 2.75rem; height: 2.75rem; padding: 0; font-size: 1.5rem; font-weight: 700; line-height: 1; }
+.options-tab-content[hidden] { display: none; }
+.options-menus { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.25rem; }
+.options-menus a { display: inline-block; padding: 0.5rem 0; }
 .changes-dialog { width: min(40rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; }
 .changes-dialog p { margin: 0; overflow-wrap: anywhere; }
 .changes-dialog-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 0.6rem; }
@@ -521,7 +529,10 @@ main a.fortnight-cell.fortnight-cell-today[aria-current="page"] { border-color: 
 .keep-rows { margin: 0 0 1rem; padding: 0; list-style: none; }
 .keep-rows li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.6rem 0; border-top: 1px solid var(--line); }
 .keep-rows .keep-row-name { flex: 1 1 12rem; overflow-wrap: anywhere; }
-.saved-fort h4 { margin: 1rem 0 0.25rem; }
+.keep-rows .keep-row-head, .keep-row-buttons { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.keep-rows .keep-row-head .keep-row-name { flex: 0 1 auto; }
+.saved-fort > .keep-row-buttons { margin: 0 0 1rem; }
+.saved-fort h2, .saved-fort h4 { margin: 1rem 0 0.25rem; }
 
 /* ---------- touch ---------- */
 /* Keyed to the pointer, not the viewport: a touchscreen laptop needs these and a narrow desktop window does not.
