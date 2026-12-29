@@ -111,9 +111,13 @@ await offline(async () => {
   await page.waitForFunction(() => document.getElementById("fileStatus").textContent.startsWith("Read JV"), null, { timeout: 5000 });
   await page.getByRole("button", { name: "Save JV’s keep to this profile" }).click();
   await page.waitForFunction(() => document.getElementById("fileStatus").textContent.startsWith("Saved JV"), null, { timeout: 5000 });
+  // The sentence is said at once and the list under it is drawn a moment later, from the keeps the slab makes.
+  await page.waitForFunction(() => document.getElementById("savedFiles").textContent.includes("JV, this profile’s keep"), null, { timeout: 5000 });
 
   await page.setInputFiles("#fileInput", { name: "notes.json", mimeType: "application/json", buffer: Buffer.from('{"meta": {"format": "keep"}}') });
   await page.waitForFunction(() => document.getElementById("fileStatus").textContent.includes("before Fort Knight was rebuilt"), null, { timeout: 5000 });
+  // The input is emptied once the list has been drawn again after the refusal.
+  await page.waitForFunction(() => document.getElementById("fileInput").value === "", null, { timeout: 5000 });
   check((await page.locator("#savedFiles").textContent()).includes("JV, this profile’s keep"), "a refused file must leave the saved keep alone");
 });
 

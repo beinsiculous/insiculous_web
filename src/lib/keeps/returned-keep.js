@@ -9,7 +9,7 @@
 //
 // A keep is taken in only while no changes are saved on the site, so the slab it goes into is the
 // profile's and there is one answer to "what does the slab say now".
-import { NAME_HEADER } from "../slab/contract.js";
+import { MOST_CHARACTERS_IN_A_CODE, NAME_HEADER } from "../slab/contract.js";
 import { isTheGuestsKeepRow, namesTheGuestsKeep } from "../slab/guests-row.js";
 import { BETWEEN_PEOPLE, normalizeName, peopleNamed } from "../slab/normalize.js";
 import { ROW_FORMULAS, ROW_NUMBER } from "../slab/row-facts.js";
@@ -247,8 +247,10 @@ export async function takeReturnedKeep({ profileId, holder, text }, { askAboutSa
 //
 // Every guest of a fort is handed the same Guest's keep, so the file that comes back says who its
 // guest is: the name in its row. With a name of the guest's own the row is saved as that guest on
-// the slab, a row of its own beside the Guest's keep's. With the name still Guest the file is the
-// Guest's keep itself, and what was changed in its row is asked about as a knight's changes are.
+// the slab, a row of its own beside the Guest's keep's, once the Champion ticks it in the pop-up a
+// knight's changes are asked about in; a code that cannot go in, because someone of the fort has
+// it, is typed again there, and nothing else is. With the name still Guest the file is the Guest's
+// keep itself, and what was changed in its row is asked about the same way.
 
 /** Read the text of a file as a Guest's keep of the fort `fortName`. Returns `{ ok: true, keep }`,
  *  or `{ ok: false, reason }` in one sentence. */
@@ -275,32 +277,55 @@ function guestsRowOf(keep) {
   return own === null ? null : { cells: own.cells, formulas: own.stone.formulas[own.tab][own.index] };
 }
 
-/** The change that saves `guest` (guestsRowOf), a guest with a name of their own, on `slab`: the
- *  row whose name and code match theirs is given what the file says, and a row is added when none
- *  does. Returns `{ change, isNew }`, `{ change: null }` when the slab already says it all, or
- *  `{ reason }` in a sentence. A cell that holds a formula is the spreadsheet's, and whom a knight
- *  looks after is the Champion's to say, so neither is written. */
-function changeThatSavesAGuest(slab, guest) {
+/** Why `typed` cannot be the code of a guest added to the people `rows`, in a sentence, or null
+ *  when it can. */
+function whyNotThisCode(rows, typed) {
+  const code = String(typed ?? "").trim();
+  if (code === "") return "A person of a fort is told by their code, and this guest has none.";
+  if ([...code].length > MOST_CHARACTERS_IN_A_CODE) return `A Code is one to ${MOST_CHARACTERS_IN_A_CODE} characters, and ${code} is longer.`;
+  if (rows.some((row) => normalizeName(row.Code) === normalizeName(code))) return `The slab already names someone ${code}, and each code must be different.`;
+  return null;
+}
+
+/** What saves `guest` (guestsRowOf), a guest with a name of their own, on `slab`, as an entry
+ *  for the Champion to approve: `{ change, status: "ready", isNew }`. The row whose name and code
+ *  match theirs is given what the file says, and a row is added when none does. `change` is null
+ *  when the slab already says it all. A new guest whose code cannot go into the slab, for want of
+ *  one or because someone has it, also carries `code`, the one thing the Champion types:
+ *  `{ label, value, why, whyNot(typed), withCode(typed) }`, the last giving the change with that
+ *  code in it. A cell that holds a formula is the spreadsheet's, and whom a knight looks after is
+ *  the Champion's to say, so neither is written. */
+function entryThatSavesAGuest(slab, guest) {
   const tab = tabOfType(slab.types, "people");
   const rows = rowsOfTab(slab, tab);
-  const name = guest.cells[NAME_HEADER];
+  const name = String(guest.cells[NAME_HEADER]).trim();
   const code = normalizeName(guest.cells.Code);
-  if (code === "") return { reason: "The keep’s row has no code, and a person of a fort is told by their code. Ask the guest to choose one and send the keep again." };
   // A column the slab has lost since the keep was handed out has nowhere to go, in a new row as in a row brought up to date.
   const headers = Object.hasOwn(slab.headers, tab) ? slab.headers[tab] : [];
   const written = Object.fromEntries(Object.entries(guest.cells).filter(([header]) => header !== "Responsibility" && headers.includes(header) && !guest.formulas.includes(header)));
   written.Keep = "Guest";
-  const theirs = rows.find((row) => saysGuest(row.Keep) && !isTheGuestsKeepRow(row) && normalizeName(row.Code) === code && normalizeName(row[NAME_HEADER]) === normalizeName(name));
+  const theirs = code === "" ? undefined : rows.find((row) => saysGuest(row.Keep) && !isTheGuestsKeepRow(row) && normalizeName(row.Code) === code && normalizeName(row[NAME_HEADER]) === normalizeName(name));
   if (theirs !== undefined) {
     const before = cellsOf(theirs);
     const after = { ...before, ...Object.fromEntries(Object.entries(written).filter(([header]) => !theirs[ROW_FORMULAS].includes(header))) };
     const change = { kind: "changed", tab, rowNumber: theirs[ROW_NUMBER], before, after };
-    return changedHeaders(change).length === 0 ? { change: null } : { change, isNew: false };
+    return { change: changedHeaders(change).length === 0 ? null : change, status: "ready", isNew: false };
   }
-  if (rows.some((row) => normalizeName(row.Code) === code)) {
-    return { reason: `The slab already names someone ${guest.cells.Code}, and each code must be different. Ask ${name} to choose another code and send the keep again.` };
-  }
-  return { change: { kind: "added", tab, after: written }, isNew: true };
+  const change = { kind: "added", tab, after: written };
+  const why = whyNotThisCode(rows, guest.cells.Code);
+  if (why === null) return { change, status: "ready", isNew: true };
+  return {
+    change,
+    status: "ready",
+    isNew: true,
+    code: {
+      label: `Code for ${name}`,
+      value: String(guest.cells.Code ?? "").trim(),
+      why: `${why} Type a code for ${name} to save them under.`,
+      whyNot: (typed) => whyNotThisCode(rows, typed),
+      withCode: (typed) => ({ ...change, after: { ...written, Code: String(typed).trim() } }),
+    },
+  };
 }
 
 /** Sort what `keep`, the Guest's keep still named Guest, asks to change against `slab`: only its
@@ -328,12 +353,14 @@ export function sortGuestsChanges(slab, keep) {
 }
 
 /** Take a Guest's keep that came back into the slab of the profile `profileId`. `text` is the
- *  file's text, and the questions are takeReturnedKeep's. Resolves what takeReturnedKeep does, and
- *  for a guest with a name of their own, who is saved without a question since the row is nobody
- *  else's:
+ *  file's text, and the questions are takeReturnedKeep's. Resolves what takeReturnedKeep does. A
+ *  guest with a name of their own is one entry in `askAboutChanges`, the row to add or to bring up
+ *  to the file, with the code to type when theirs cannot go in (entryThatSavesAGuest), and resolves:
  *  - `{ status: "guest-saved", name, code, isNew, stored }`: the guest's row is on the slab now,
- *    added or brought up to the file, and what became of the profile's stored file;
- *  - `{ status: "same", name }`: the slab already says everything the file does of that guest. */
+ *    added or brought up to the file, under the code it went in with, and what became of the
+ *    profile's stored file;
+ *  - `{ status: "same", name }`: the slab already says everything the file does of that guest;
+ *  - `{ status: "taken", taken: [], notTaken, stored: null }` when the Champion left it. */
 export async function takeReturnedGuestsKeep({ profileId, text }, { askAboutSavedChanges, askAboutChanges }) {
   const ready = await slabReadyFor(profileId, (fortName) => readReturnedGuestsKeep(text, fortName), askAboutSavedChanges);
   if (!ready.ok) return ready.outcome;
@@ -347,12 +374,17 @@ export async function takeReturnedGuestsKeep({ profileId, text }, { askAboutSave
 
   const name = String(guest.cells[NAME_HEADER] ?? "").trim();
   if (name === "") return refused("The keep’s row has no name. Ask the guest to put their name in and send the keep again.");
-  const saving = changeThatSavesAGuest(slab, guest);
-  if (saving.reason !== undefined) return refused(saving.reason);
-  if (saving.change === null) return { status: "same", name, settled };
-  const result = await takeChanges(slabs.working.bytes, slabs.fortName, [saving.change]);
+  const entry = entryThatSavesAGuest(slab, guest);
+  if (entry.change === null) return { status: "same", name, settled };
+  const approved = await askAboutChanges([entry], slabs.fortName);
+  if (approved === null) return { status: "cancelled", settled };
+  if (approved.length === 0) return { status: "taken", taken: [], notTaken: [lineOfRejected(entry.change, "You left it.")], stored: null, settled };
+  const [change] = approved;
+  // What the pop-up held the code to is held again here: the answer is only a request too.
+  if (entry.code !== undefined && entry.code.whyNot(change.after.Code) !== null) return refused(`${name} was not saved on the slab. ${entry.code.whyNot(change.after.Code)}`);
+  const result = await takeChanges(slabs.working.bytes, slabs.fortName, [change]);
   if (result.taken.length === 0) return refused(`${name} was not saved on the slab. ${result.rejected[0].reason}`);
   const written = await storeSlabWithItsFile(texts, slabs.name, result.bytes);
   if (!written.ok) return refused(written.reason);
-  return { status: "guest-saved", name, code: String(guest.cells.Code).trim(), isNew: saving.isNew, stored: written.stored, settled };
+  return { status: "guest-saved", name, code: String(change.after.Code).trim(), isNew: entry.isNew, stored: written.stored, settled };
 }

@@ -223,8 +223,9 @@ columns that travel. A people tab kept off the screen whole is not cut for that:
 says so and no page draws it. No row of `Events` or `Tasks` is anybody's in it, so those travel only by an `@`. And
 `handedOut` lists that one row and no other: a guest changes it, to put their own name and code
 in or to ask the Champion for a change, and adds no task or event. When the file comes back, a
-`Name` other than Guest saves the row as a guest on the slab, and the name Guest has what differs
-from `handedOut` asked about, as a Knight's keep has (ruling 117). Its file is named
+`Name` other than Guest offers the row to its Champion to save as a guest on the slab, under
+another code when someone has the one it came with, and the name Guest has what differs from
+`handedOut` asked about, both in the pop-up a Knight's keep has (rulings 117 and 118). Its file is named
 `Guest_[Fort Name].json`.
 
 A tab none of which travels is not in the keep, and `types` and `roles` say nothing of it.

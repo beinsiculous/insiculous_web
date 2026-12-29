@@ -359,6 +359,10 @@ p.saved-change-tag { margin: 0 0 0.5rem; }
 .changes-dialog-shared { min-width: 0; margin: 0; padding: 0; border: 0; display: grid; gap: 0.35rem; }
 .changes-dialog-shared legend { padding: 0; overflow-wrap: anywhere; }
 .changes-dialog-status:empty { display: none; }
+.changes-dialog-code { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; min-width: 0; }
+.changes-dialog .changes-dialog-code input { width: 6rem; max-width: 100%; }
+.changes-dialog-refusal:empty { display: none; }
+.changes-dialog-refusal { font-weight: 700; }
 
 /* ---------- mobile (phones) ---------- */
 /* Everything below only narrows geometry; the wide layout above is untouched. Tables that were

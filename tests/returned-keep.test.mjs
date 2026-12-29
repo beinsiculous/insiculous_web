@@ -616,13 +616,20 @@ const takeGuests = (keep, questions = answering()) => takeReturnedGuestsKeep({ p
 const peopleOfSlab = async () => (await profilesSlab()).tabs['Friends&Family'];
 const setInGuestsRow = (keep, cells) => edited(keep, Object.entries(cells).map(([header, value]) => ({ kind: 'set', tab: 'Friends&Family', rowIndex: 0, header, value })));
 
-test('a Guest\'s keep with a name of the guest\'s own is saved as a guest on the slab, with no question asked', async () => {
+test('a Guest\'s keep with a name of the guest\'s own is saved as a guest on the slab once its Champion ticks it', async () => {
   const keeps = await championsProfile(withAGuestsKeep(inventedTabs()));
   const rowsBefore = (await peopleOfSlab()).length;
+  const named = setInGuestsRow(keeps.GS, { Name: 'Cousin Rae', Code: 'RAE', Notes: 'Allergic to wool' });
+  const before = everything();
+  assert.deepEqual(await takeGuests(named, answering({ approve: () => null })), { status: 'cancelled', settled: null });
+  const left = await takeGuests(named, answering({ approve: () => [] }));
+  assert.deepEqual([left.status, left.taken.length, left.notTaken.length, left.stored], ['taken', 0, 1, null]);
+  assert.equal(everything(), before);
   const questions = answering();
-  const outcome = await takeGuests(setInGuestsRow(keeps.GS, { Name: 'Cousin Rae', Code: 'RAE', Notes: 'Allergic to wool' }), questions);
+  const outcome = await takeGuests(named, questions);
   assert.deepEqual(outcome, { status: 'guest-saved', name: 'Cousin Rae', code: 'RAE', isNew: true, stored: 'remade', settled: null });
-  assert.equal(questions.asked.sorted, null);
+  // One row to add, with a tick box and no code to type: RAE is nobody's.
+  assert.deepEqual(questions.asked.sorted.map((entry) => [entry.change.kind, entry.status, entry.code]), [['added', 'ready', undefined]]);
   const people = await peopleOfSlab();
   assert.equal(people.length, rowsBefore + 1);
   const rae = people.find((row) => row.Code === 'RAE');
@@ -647,12 +654,42 @@ test('the same guest\'s keep coming back again brings their row up to the file, 
   assert.deepEqual(await takeGuests(again), { status: 'same', name: 'Cousin Rae', settled: null });
 });
 
-test('a guest whose code someone of the fort already has is refused, and nothing is written', async () => {
+test('a guest whose code someone of the fort already has is given another by the Champion, in the pop-up', async () => {
   const keeps = await championsProfile(withAGuestsKeep(inventedTabs()));
+  const clashing = setInGuestsRow(keeps.GS, { Name: 'Cousin Rae', Code: 'JV', Notes: 'Allergic to wool' });
   const before = everything();
-  const outcome = await takeGuests(setInGuestsRow(keeps.GS, { Name: 'Cousin Rae', Code: 'JV' }));
-  assert.deepEqual([outcome.status, outcome.reason], ['refused', 'The slab already names someone JV, and each code must be different. Ask Cousin Rae to choose another code and send the keep again.']);
+  // An answer that kept the taken code, as no pop-up gives, writes nothing.
+  const kept = answering();
+  const keptOutcome = await takeGuests(clashing, kept);
+  assert.deepEqual([keptOutcome.status, keptOutcome.reason], ['refused', 'Cousin Rae was not saved on the slab. The slab already names someone JV, and each code must be different.']);
   assert.equal(everything(), before);
+  const [{ code }] = kept.asked.sorted;
+  assert.deepEqual([code.label, code.value, code.why], ['Code for Cousin Rae', 'JV', 'The slab already names someone JV, and each code must be different. Type a code for Cousin Rae to save them under.']);
+  assert.deepEqual(['jv', ' GS ', '', 'RAES', 'RAE'].map((typed) => code.whyNot(typed)), [
+    'The slab already names someone jv, and each code must be different.',
+    'The slab already names someone GS, and each code must be different.',
+    'A person of a fort is told by their code, and this guest has none.',
+    'A Code is one to 3 characters, and RAES is longer.',
+    null,
+  ]);
+
+  const outcome = await takeGuests(clashing, answering({ approve: (sorted) => [sorted[0].code.withCode(' RAE ')] }));
+  assert.deepEqual([outcome.status, outcome.name, outcome.code, outcome.isNew], ['guest-saved', 'Cousin Rae', 'RAE', true]);
+  const people = await peopleOfSlab();
+  const rae = people.find((row) => row.Code === 'RAE');
+  assert.deepEqual([rae.Name, rae.Keep, rae.Notes], ['Cousin Rae', 'Guest', 'Allergic to wool']);
+  // JV is who they were.
+  assert.equal(people.filter((row) => row.Code === 'JV').length, 1);
+});
+
+test('a guest who sent no code is given one by the Champion', async () => {
+  const keeps = await championsProfile(withAGuestsKeep(inventedTabs()));
+  const named = inItsFile(setInGuestsRow(keeps.GS, { Name: 'Cousin Rae', Code: 'RAE' }));
+  stoneOf(named, 'Friends&Family').tabs['Friends&Family'][0].Code = null;
+  const questions = answering({ approve: (sorted) => [sorted[0].code.withCode('RAE')] });
+  const outcome = await takeGuests(named, questions);
+  assert.equal(questions.asked.sorted[0].code.value, '');
+  assert.deepEqual([outcome.status, outcome.code], ['guest-saved', 'RAE']);
 });
 
 test('a Guest\'s keep still named Guest has its changes asked about, as a knight\'s are', async () => {

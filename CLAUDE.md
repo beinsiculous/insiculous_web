@@ -440,11 +440,14 @@ A guest changes that one row on the options page of the stone that holds the peo
 included and `Keep` and `Responsibility` not, and adds no task or event (`knights-keep.js`): a
 name of their own needs a code of their own, and under the name Guest the row keeps its code. On a
 Champion's profile **Upload** under the guests' count takes the file (`takeReturnedGuestsKeep` in
-`returned-keep.js`). With a name other than Guest the row is saved as a guest on the slab with no
-question asked: the row whose `Name` and `Code` match is brought up to the file, a row is added
-when none does, and a code someone of the fort already has is refused. With the name Guest the
-file is the Guest's keep itself, and what differs in its row from what was handed out is asked
-about in the same pop-up as a knight's changes, each with a tick box; anything beyond that row,
+`returned-keep.js`). Every keep that comes back is asked about in the one pop-up of differences (M, 2026-12-29,
+ruling 118; `askAboutChanges` in `changes-dialog.js`). With a name other than Guest the row is
+saved as a guest on the slab once the Champion ticks it: the row whose `Name` and `Code` match
+is brought up to the file, and a row is added when none does. A new guest whose code someone of
+the fort already has, or who sent none, has a **Code** box under the tick box, the one thing a
+Champion types in the pop-up, and the pop-up stays open until the code is one nobody has. With
+the name Guest the file is the Guest's keep itself, and what differs in its row from what was
+handed out is asked about there too, each with a tick box; anything beyond that row,
 and `Code`, `Keep` and `Responsibility`, is rejected. Either way the saved changes are settled
 first and the stored fort is made again, as for a knight's keep. A **Champion's**
 keep is every stone whole. A **Knight's** keep holds the people tab's row of each of their people, the `Events`
