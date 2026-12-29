@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "looks": [
+    {
+      "id": "skillet",
+      "label": "Spaghetti",
+      "picture": "wardrobe/skillet.png",
+      "gear": [
+        {
+          "id": "stripe",
+          "label": "Striped mitt",
+          "picture": "wardrobe/skillet.stripe.png"
+        },
+        {
+          "id": "spot",
+          "label": "Polka-dot mitt",
+          "picture": "wardrobe/skillet.spot.png"
+        }
+      ]
+    },
+    {
+      "id": "wok",
+      "label": "Ravioli",
+      "picture": "wardrobe/wok.png",
+      "gear": [
+        {
+          "id": "stripe",
+          "label": "Striped mitt",
+          "picture": "wardrobe/wok.stripe.png"
+        },
+        {
+          "id": "spot",
+          "label": "Polka-dot mitt",
+          "picture": "wardrobe/wok.spot.png"
+        }
+      ]
+    },
+    {
+      "id": "swedish",
+      "label": "Swedish meatballs",
+      "picture": "wardrobe/swedish.png",
+      "gear": [
+        {
+          "id": "stripe",
+          "label": "Striped mitt",
+          "picture": "wardrobe/swedish.stripe.png"
+        },
+        {
+          "id": "spot",
+          "label": "Polka-dot mitt",
+          "picture": "wardrobe/swedish.spot.png"
+        }
+      ]
+    },
+    {
+      "id": "sub",
+      "label": "Meatball sub",
+      "picture": "wardrobe/sub.png",
+      "gear": [
+        {
+          "id": "stripe",
+          "label": "Striped mitt",
+          "picture": "wardrobe/sub.stripe.png"
+        },
+        {
+          "id": "spot",
+          "label": "Polka-dot mitt",
+          "picture": "wardrobe/sub.spot.png"
+        }
+      ]
+    }
+  ]
+}

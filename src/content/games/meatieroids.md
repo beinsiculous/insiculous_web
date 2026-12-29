@@ -10,8 +10,8 @@ controls:
 winConditions:
   - 'Survive as many waves as you can. The last pan lost ends the run.'
 status: 'playable'
-wasm: '/games/meatieroids/v21/game.js'
-editor: '/playground/asteroids/v13/game.js'
+wasm: '/games/meatieroids/v22/game.js'
+editor: '/playground/asteroids/v14/game.js'
 controller:
   maxPlayers: 2
   hostPlaysLocally: true
@@ -22,17 +22,17 @@ controller:
     - action: 'action-1'
       label: 'Fire'
 screenshots:
-  - src: '/images/meatieroids-play-2026-12.png'
-    alt: 'Two Frying Saucers fly between scowling meatballs with their fists up. One trails a striped mitt and the other a blue polka-dot mitt.'
-  - src: '/images/meatieroids-players-2026-12.png'
-    alt: 'The guest in seat P2 flies a sunny-side-up skillet in the Thrust pose, with a blue polka-dot mitt.'
+  - src: '/images/meatieroids-dishes-play-2026-12.png'
+    alt: 'Two Frying Saucers fly between scowling meatballs. P1’s pan of spaghetti trails a striped mitt, and P2’s meatball sub trails a blue polka-dot mitt.'
+  - src: '/images/meatieroids-dishes-players-2026-12.png'
+    alt: 'The guest in seat P2 flies a meatball sub in the Thrust pose, with a blue polka-dot mitt.'
 capsule: '/images/capsules/ai_meatieroids_capsule_256x256.png'
 namePlate: '/images/capsules/ai_meatieroids_name_256x64.png'
 order: 5
 ---
 
-Fly a sunny-side-up skillet or take the dumpling wok for a spin. Pick a
-striped or polka-dot mitt for the handle. The pouring lip points the way
+Pick the meatball dish in your pan: spaghetti, ravioli, Swedish meatballs or a
+meatball sub. Add a striped or polka-dot mitt for the handle. The pouring lip points the way
 your next shot will fly. In co-op, P1 fires black peppercorns and P2 fires
 white. Each pilot has a separate score and set of lives.
 
