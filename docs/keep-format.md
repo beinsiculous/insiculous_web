@@ -311,6 +311,51 @@ still loads:
 
 A refusal is one plain sentence and changes nothing that was already saved.
 
+## The moss
+
+A third format sits beside a keep and is no part of it: a profile's **moss**, `meta.format:
+"fort-knight-moss"`, version 1, written by `src/lib/moss/moss-store.js` and read by
+`readMossText` in `src/lib/moss/moss.js`, the one reader storage, a loaded file and a profile's
+file all go through. It holds what a keep never does: which tasks and events are checked off,
+and the profile's temporary tasks and events. It names no fort and no person, and it has no
+machine schema: `tests/moss.test.mjs` holds the reader to this section.
+
+```json
+{
+  "meta": { "format": "fort-knight-moss", "version": 1 },
+  "fortnightStart": "2026-12-20",
+  "checked": {
+    "Tasks": [{ "mark": "[\"Tasks\",[[\"Category\",\"AV\"],[\"Day Key\",\"5\"],[\"Description\",\"Water the tomatoes\"],[\"Subject\",\"Garden\"]]]", "rowNumber": 5, "place": 0 }],
+    "Events": []
+  },
+  "temporary": [
+    { "id": 1, "kind": "event", "date": "2027-01-05", "description": "Dentist", "start": "14:30", "end": null, "done": false },
+    { "id": 2, "kind": "task", "date": "2026-12-24", "description": "Post the parcel", "subject": null, "done": true }
+  ]
+}
+```
+
+- **`fortnightStart`** is the date of day 1 of the fortnight the checks are from, or null while
+  the days have no dates.
+- **A check** is its row's `mark`, the slab row number it was made on (null for a row that has
+  none) and its `place` among the rows with that mark and no number. The mark is the tab and the
+  row's `[header, value]` pairs as JSON: only the cells a screen shows, each value as text with
+  its ends trimmed, the pairs sorted by header, and a cell that shows nothing left out. It is
+  readable on purpose. The reader takes any text for a mark: one that matches no row is a check
+  that is not drawn, and nothing says so.
+- **A temporary one** has an `id`, a whole number from 1, a `kind` (`task` or `event`), a `date`, a `description` and
+  `done`; a task has a `subject` or null, an event a `start` and an `end` or null. A date is
+  `YYYY-MM-DD` and a real day, a time is `HH:MM`, an end needs a start and is not before it, and
+  no two share an `id`.
+- **The reader refuses and never repairs**: a file that is not a moss, one of a higher version,
+  or one that breaks a rule above is refused in one sentence, and what is stored is left as it
+  was.
+- **Where it lives.** In `localStorage` under `beinsiculous.fort-knight-moss.<profileId>`, one
+  per profile. It downloads from `/profile/` as `[CODE]_[Fort Name]_moss.json`, or
+  `[profile's name]_moss.json` for a profile with no keep, and rides in a profile's file as its
+  `moss` part: absent when left out, null when the profile has none.
+- **Never committed.** `scripts/fk_core/no_schedules.py` refuses a file of this format too.
+
 ## Where a keep lives
 
 - **Saved on a profile.** `/fortknight/keep/` saves a keep onto the active profile, in

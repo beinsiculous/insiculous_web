@@ -20,7 +20,7 @@ import { normalizeName, peopleNamed } from "./normalize.js";
 import { ROW_FORMULAS, ROW_IS_FIXED, ROW_NUMBER } from "./row-facts.js";
 import { SlabRefusal } from "./refusal.js";
 import { FIXED_TYPE_OF_TAB, REQUIRED_TYPES, TAB_TYPES, columnsNeededBy, rhythmIn, rhythmNameOf, typeClaimedBy, typeOfEmptyTab, typeOfTab } from "./tab-types.js";
-import { writtenValue } from "../keeps/shown-value.js";
+import { shownValue, writtenValue } from "../keeps/shown-value.js";
 import { isLookedAfter, isTheGuestsKeepRow } from "./guests-row.js";
 import { FormulaError, readWorkbook } from "./xlsx.js";
 
@@ -405,15 +405,17 @@ function checkCategoryCells(tab, { rows, columnOf }, people, peopleTab) {
 
 /** A day may not hold the same task twice. A page tells a day's tasks apart by what they say on the
  *  screen, which is how a check stays with its task when rows move, so two that say the same in every
- *  column the screen shows are refused. `starredHeaders` are the columns kept off the screen. */
+ *  column the screen shows are refused. `starredHeaders` are the columns kept off the screen, of which
+ *  a cell that ends in the mark is shown after all, and so tells two tasks apart. */
 function checkTasksDiffer(tab, { rows }, starredHeaders) {
   const rowOfWords = new Map();
   for (const row of rows) {
     const words = JSON.stringify(
       Object.keys(row)
-        .filter((header) => !starredHeaders.includes(header) && row[header] !== null)
         .sort()
-        .map((header) => [header, String(row[header]).trim()]),
+        .map((header) => [header, shownValue(row[header], starredHeaders.includes(header))])
+        .filter(([, shown]) => shown !== null && String(shown).trim() !== "")
+        .map(([header, shown]) => [header, String(shown).trim()]),
     );
     const earlier = rowOfWords.get(words);
     if (earlier !== undefined) {

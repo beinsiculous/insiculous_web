@@ -96,6 +96,7 @@ it on 2026-12-25), and `fixknitt` → `fixknit/` (Fix Knitt was respelled Fix Kn
 | the saved copies | `src/lib/keeps/saved-slab.js`, `saved-keep.js`, `saved-view.js`, `saved-marks.js`, `saved-changes-bar.js` | a Champion's saved slab and a knight's saved keep, the pages that draw them with each change marked, and the two buttons that settle them |
 | a knight's side | `src/lib/keeps/knights-rows.js`, `knights-keep.js` | which rows are a knight's to change, and the keep with a change in it |
 | a keep coming back | `src/lib/keeps/returned-keep.js` | reads the file a knight sent, works out again whose rows are whose, and sorts each change |
+| the moss | `src/lib/moss/moss.js`, `moss-store.js`, `moss-view.js`, `temporary-view.js`, `moss-dialog.js`, `moss-panel.js` | what a moss holds and its one reader, where it is stored and the one way it is written, the boxes, counts and resets a page draws, the temporary ones and their form, the pop-up they share, and the Profile page's panel |
 
 None of these makes a request. The two formats are specified in `docs/keep-format.md`.
 
@@ -133,15 +134,56 @@ None of these makes a request. The two formats are specified in `docs/keep-forma
   not parse is removed. A keep that parses and is refused is usually one from a newer version of
   the site open in an older tab, so it is left alone and the page says so.
 
+### The moss
+
+A profile has a **moss** beside its keep (rulings 121 to 126): a JSON file of its own that holds
+which tasks and events are checked off, and its temporary tasks and events. It is never part of
+a slab, a stone or a keep. Its format is in `docs/keep-format.md`.
+
+- **Every task and event a page lists by day has a box**: on the Overview, a day's page and the
+  `Tasks` and `Events` tabs, today's rows and all fourteen days alike. The circles on a day's card
+  and the tallies on the strips say how many are left of how many (`2 of 5`), from the one list
+  the page draws (`listOn` in `src/lib/keeps/fortnight-plan.js`). A done row is struck through
+  and says *done*. A check changes its own row where it stands, so focus stays on the box.
+- **A check holds on to its row by what the row says on the screen** (`rowMark`): replace the
+  slab and every row that still reads the same is still checked. A cell kept off the screen is
+  no part of it.
+- **A temporary task or event** is typed in a pop-up form from **Add a temporary task** or **Add
+  a temporary event** under either list, is fixed to a date, and is drawn with the slab's on
+  that date with the word *temporary*, a box, **Change** and **Erase**. One dated on none of the
+  fourteen days is under *Dated outside these fourteen days*. One of a tab the slab marks with
+  `!` is in the **Moss** panel at the top of `/fortknight/hidden/options/`.
+- **A day does not hold the same task twice.** The slab's reader refuses two rows of `Tasks`
+  that read the same on one day, and the form refuses a temporary task that says what another,
+  or one of the slab's, does on that day.
+- **Reset tasks, Reset events and Reset fortnight** each open a pop-up that asks *Are you sure?*,
+  lists what was not checked off, copies the list, and resets only when the moss is still the
+  one it listed. Reset fortnight also erases the temporary ones it lists.
+- **A moss of an earlier fortnight is not cleared unasked**: a sentence says which fortnight it
+  is from, with Reset fortnight beside it.
+- **Storage.** One moss per profile, in `localStorage` under
+  `beinsiculous.fort-knight-moss.<profileId>`. `changeMoss` in `moss-store.js` is the one way it
+  is changed and holds the profiles' lock; it is never called from inside that lock. A moss
+  moves with its profile on a rename and is deleted with it, and outlives the keep or slab it
+  grew on. A stored moss the site cannot read is never written over unasked: the page says so,
+  with Download and Delete.
+- **`/profile/` has a Moss panel**: what the moss holds in one line, **Download**
+  (`[CODE]_[Fort Name]_moss.json`), **Load a moss file**, which replaces the profile's after a
+  question, **Reset fortnight** and **Delete**. A moss stored under a name no profile has is
+  listed with the keeps and slabs stranded that way. A profile's file (version 3) carries the
+  moss, with a tick box for download and import; with the box ticked, a moss in it that does
+  not read refuses the whole import.
+
 ### What holds "never uploaded"
 
 - `scripts/fk_core/no_schedules.py`, run by `validate.py`, refuses any committed JSON that is a
-  stone, a keep in the new format or either old one, or a champion keep, and exempts no file.
+  stone, a keep in the new format or either old one, a champion keep or a moss, and exempts no file.
   `*.xlsx` is gitignored. The tests and gates build an invented household's slab in memory
   (`tests/slab_fixture.mjs`) and make their keeps from it.
 - `scripts/offline-check.mjs` (`npm run offline`, in `npm run verify` and the deploy workflow)
   cuts the network, uploads the invented slab, saves the Champion's keep, downloads a Knight's
-  keep, loads that file back and opens the pages that draw the saved keep. Any request made while
+  keep, loads that file back and opens the pages that draw the saved keep. It checks a task off,
+  adds a temporary one, and downloads a moss and loads it back. Any request made while
   a page holds a household's file fails the gate.
 - The accessibility, announce, keyboard and layout gates audit the keep-fed pages with a
   Champion's keep made the same way (`scripts/lib/a11y-scenarios.mjs`). Only the accessibility

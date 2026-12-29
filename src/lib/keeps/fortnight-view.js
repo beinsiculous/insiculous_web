@@ -369,7 +369,9 @@ function listSection(plan, list, dayKey, level, moss) {
  *  the tabs it draws, so a link in the card to one of them goes down to it and not to this same
  *  page. An agenda stands as it is today, so the card counts into it only when the day shown is today.
  *  `moss` is the page's controller (mossOnPage), which gives what is listed its boxes and its counts. */
-/** What places week two of the fortnight drawn in each container, as the screen's width changes. */
+/** For each container a fortnight is drawn in: what watches the screen's width for it, and what places
+ *  its week two when that changes. The browser hands out a new watcher every time it is asked for one,
+ *  so a listener can only be taken off the watcher it was put on. */
 const weekTwoPlacers = new WeakMap();
 
 export function drawFortnight(container, plan, { shownKey: askedKey, level, agenda = null, moss = null }) {
@@ -420,7 +422,8 @@ export function drawFortnight(container, plan, { shownKey: askedKey, level, agen
   placeWeekTwo();
   // A page draws its lists again after every temporary one added or erased: the drawing before this
   // one stops listening, or each would keep its whole board alive.
-  fourteenAcross.removeEventListener("change", weekTwoPlacers.get(container));
-  weekTwoPlacers.set(container, placeWeekTwo);
+  const earlier = weekTwoPlacers.get(container);
+  earlier?.watcher.removeEventListener("change", earlier.place);
+  weekTwoPlacers.set(container, { watcher: fourteenAcross, place: placeWeekTwo });
   fourteenAcross.addEventListener("change", placeWeekTwo);
 }

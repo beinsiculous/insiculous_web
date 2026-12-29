@@ -1182,10 +1182,17 @@ test("drawing a page's lists again leaves one listener for the screen's width, n
   const { champion } = await keepsOf(inventedTabs());
   openPage();
   const plan = planFortnight(champion, THURSDAY);
-  const listening = new Set();
-  const media = { matches: false, addEventListener: (type, listener) => listening.add(listener), removeEventListener: (type, listener) => listening.delete(listener) };
+  // A browser hands out a new watcher each time it is asked, and a listener comes off only the one it is on.
+  const watchers = [];
+  const newWatcher = () => {
+    const listeners = new Set();
+    const watcher = { matches: false, listeners, addEventListener: (type, listener) => listeners.add(listener), removeEventListener: (type, listener) => listeners.delete(listener) };
+    watchers.push(watcher);
+    return watcher;
+  };
+  const listening = { get size() { return watchers.reduce((count, watcher) => count + watcher.listeners.size, 0); } };
   const matchMedia = window.matchMedia;
-  window.matchMedia = () => media;
+  window.matchMedia = newWatcher;
   try {
     const container = document.createElement("div");
     for (let drawing = 0; drawing < 3; drawing += 1) drawFortnight(container, plan, { shownKey: 3, level: 2 });

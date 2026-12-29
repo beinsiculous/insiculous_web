@@ -778,3 +778,22 @@ test('a rhythm column kept off the screen is still held to its turns, and a cell
   );
   assert.equal(rhythmCells(inventedTabs()).length, 14);
 });
+
+test('two tasks the screen tells apart only by a cell shown from a hidden column are two tasks', async () => {
+  const withAHiddenColumn = (first, second) => {
+    const tabs = inventedTabs();
+    const rows = rowsOf(tabs, 'Tasks');
+    rows[0].push('Where!');
+    for (const row of rows.slice(1)) row.push(null);
+    rows.push([...rows.at(-1)]);
+    rows.at(-2)[rows[0].length - 1] = first;
+    rows.at(-1)[rows[0].length - 1] = second;
+    return read(tabs);
+  };
+  const shownApart = await withAHiddenColumn('Kitchen!', 'Bathroom!');
+  assert.equal(shownApart.ok, true, shownApart.reason);
+  const hiddenApart = await withAHiddenColumn('Kitchen', 'Bathroom');
+  assert.match(hiddenApart.reason, /Rows 8 and 9 of the `Tasks` tab are the same task on day 13/);
+  const shownTheSame = await withAHiddenColumn('Kitchen!', 'Kitchen !');
+  assert.match(shownTheSame.reason, /Rows 8 and 9 of the `Tasks` tab are the same task on day 13/);
+});

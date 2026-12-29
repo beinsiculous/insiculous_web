@@ -45,7 +45,9 @@ focus, weights) is specific to this project.
    `fortnight-calendar.js`, `fortnight-plan.js`, `fortnight-view.js`, `period-view.js` and
    `season-wheel.js`), and changes a slab or a keep on the options pages (`editable-tab.js`,
    `row-editor.js`, `changes.js`, `take-changes.js`, `saved-slab.js`, `saved-keep.js`,
-   `knights-keep.js`, `returned-keep.js`). None of it makes a
+   `knights-keep.js`, `returned-keep.js`). `src/lib/moss/` is the moss, a profile's file of checks
+   and temporary tasks and events beside its keep (`moss.js`, `moss-store.js`, `moss-view.js`,
+   `temporary-view.js`, `moss-dialog.js`, `moss-panel.js`). None of it makes a
    request. `src/lib/shared/*.js` is what survived the creation chain's removal: `clock.js`,
    `astronomy.js` and `fortknight-rules.js` (each with a Python twin in `scripts/fk_core/`), plus
    `user-settings.js` and `profile-names.js`, which have none. The tests build an invented
@@ -483,6 +485,20 @@ moves with its profile on rename and is deleted with it, and no new profile can 
 is stored under. Every page that draws a keep boots from `readActiveKeep()` and draws with
 `keep-view.js`, which builds with `createElement` and `textContent` only, because a keep is a file
 someone was handed. `docs/keep-format.md` is the spec of both formats.
+
+**The moss** (2026-12-29, rulings 121 to 126) is a third file, a profile's own and no part of a
+keep: which tasks and events are checked off, and its temporary tasks and events, under
+`beinsiculous.fort-knight-moss.<profileId>`. `moss.js` is pure, with the one reader every path
+goes through (`readMossText`). `changeMoss` in `moss-store.js` is the only way a moss is changed:
+it holds the profiles' lock, so **never call it from inside `withProfilesLock`**, and removing a
+moss's key (`deleteMoss`, `profile-keeps.js`, `profile-import.js`) always happens under that lock.
+A check finds its row by `rowMark`, what the row says on the screen, never by a tab's order.
+Every count and every list of `Tasks` and `Events` comes from `listOn` in `fortnight-plan.js`,
+which takes the moss; nothing reads `rowsOn` for those two. A page makes one controller for each
+drawing of its lists (`mossOnPage` in `moss-view.js`): a check updates in place, and only a
+temporary one added, changed or erased draws the lists again. A date in a moss is `YYYY-MM-DD`
+text made with `formatIsoDate`, never the local clock's. `docs/app.md` § *The moss* says what a
+visitor sees, and `docs/keep-format.md` § *The moss* is the format.
 
 **The old web keep is not read.** The key `beinsiculous.keep` is only ever removed: `/profile/`
 says when one is still stored and offers to delete it, and a file with `meta.format` `"keep"` or
