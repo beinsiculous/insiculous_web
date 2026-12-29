@@ -2,6 +2,7 @@
 // (stone-today.js), or the sentence saying why there is nothing to show. A stone's page draws its
 // tabs with this, and the Overview draws the Fort Knight stone's with it.
 import { element, renderSavedRemovals } from "./keep-view.js";
+import { TABS_LISTED_BY_DAY, resetUnderList } from "./fortnight-view.js";
 import { drawStoneTab } from "./stone-today.js";
 
 /** Why a tab has no rows, in the keep's own terms. */
@@ -15,9 +16,12 @@ function emptyTabNote(keep, tab) {
 /** One panel for each of `tabs` that `cut`, a stone of `keep`, carries, in that order. `level` is
  *  the heading level of a tab's name and `idOfTab(tab)` the id its heading takes. `undatedIsSaid` is
  *  true on a page that has already said why the days have no dates, and `yearIsDrawnBelow` on one
- *  that draws the wheel of the year itself. */
-export function drawStoneSections(keep, plan, cut, tabs, { level, idOfTab, undatedIsSaid = false, yearIsDrawnBelow = false }) {
+ *  that draws the wheel of the year itself. `moss` is the page's controller (mossOnPage), for the
+ *  boxes of `Tasks` and `Events`. */
+export function drawStoneSections(keep, plan, cut, tabs, { level, idOfTab, undatedIsSaid = false, yearIsDrawnBelow = false, moss = null }) {
   const sections = [];
+  const hasBoxes = (tab) => moss !== null && TABS_LISTED_BY_DAY.includes(tab);
+  if (tabs.some((tab) => hasBoxes(tab) && cut.tabs[tab] !== undefined && !plan.isOffScreen(tab))) sections.push(moss.unreadableNote());
   for (const tab of tabs) {
     const rows = cut.tabs[tab];
     if (rows === undefined) continue;
@@ -37,7 +41,8 @@ export function drawStoneSections(keep, plan, cut, tabs, { level, idOfTab, undat
       section.appendChild(element("p", "stone-note muted", `${starredCount === 1 ? "One column of this tab is" : `${starredCount} columns of this tab are`} marked with ! in the slab and not shown here, except a cell that ends in one.`));
     }
     if (rows.length === 0) section.appendChild(element("p", "stone-note", emptyTabNote(keep, tab)));
-    else section.appendChild(drawStoneTab(plan, tab, { headingId: heading.id, level, undatedIsSaid, yearIsDrawnBelow }));
+    else section.appendChild(drawStoneTab(plan, tab, { headingId: heading.id, level, undatedIsSaid, yearIsDrawnBelow, moss }));
+    if (hasBoxes(tab)) section.append(...resetUnderList(plan, tab, moss));
     const removals = renderSavedRemovals(plan.savedRemovals(tab), { headers: plan.headers[tab], starred: plan.starred[tab] });
     if (removals !== null) section.appendChild(removals);
   }

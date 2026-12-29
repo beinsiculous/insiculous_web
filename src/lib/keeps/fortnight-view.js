@@ -11,7 +11,7 @@
 // order a keyboard walks is the order the eye reads at every width.
 import { facePath, stonePath } from "../faces.js";
 import { INSPECTION_HEADER } from "../slab/contract.js";
-import { element, profilesLine, renderSavedRemovals, renderTabTable, savedTag } from "./keep-view.js";
+import { element, profilesLine, renderSavedRemovals, renderTabTable, savedTag, singularOf } from "./keep-view.js";
 import { profilesCell } from "./saved-marks.js";
 import { headersOfRows } from "./read-keep.js";
 import { drawWheelPicture } from "./season-wheel.js";
@@ -32,6 +32,11 @@ const DAY_OF_MONTH = formatter({ day: "numeric" });
 /** A date as "Thursday, December 24". */
 export function dateInWords(date) {
   return `${WEEKDAY_NAME.format(date)}, ${LONG_DATE.format(date)}`;
+}
+
+/** A date as "December 24". */
+export function monthAndDay(date) {
+  return LONG_DATE.format(date);
 }
 
 /** A season's stretch as "Nov 1 to Dec 26": its first day to its last. */
@@ -67,7 +72,28 @@ function weekdayOf(plan, day) {
   return written === null ? null : String(written);
 }
 
-function dayTile(plan, day, shownKey) {
+/** A day's tally of each list, the last list first. With a moss it says how many are left of how many,
+ *  in figures for the eye and in words for the tile's name. */
+function tallyOf(plan, dayKey, moss) {
+  const tabs = [...listedTabs(plan)].reverse();
+  if (tabs.length === 0) return [];
+  const tally = element("span", "fortnight-tally");
+  if (moss === null) {
+    tally.textContent = tabs.map((tab) => counted(plan.leftOn(tab, dayKey).all, singularOf(tab).toLowerCase())).join(", ");
+    return [tally];
+  }
+  tally.setAttribute("aria-hidden", "true");
+  const inWords = element("span", "visually-hidden");
+  tabs.forEach((tab, index) => {
+    const separator = index === 0 ? "" : ", ";
+    const noun = singularOf(tab).toLowerCase();
+    tally.append(separator, moss.countFor(tab, dayKey), ` ${plan.leftOn(tab, dayKey).all === 1 ? noun : `${noun}s`}`);
+    inWords.append(separator, moss.countInWordsFor(tab, dayKey));
+  });
+  return [inWords, tally];
+}
+
+function dayTile(plan, day, shownKey, moss) {
   const dayKey = day["Day Key"];
   const date = plan.dateOf(dayKey);
   const weekday = weekdayOf(plan, day);
@@ -87,35 +113,36 @@ function dayTile(plan, day, shownKey) {
   number.setAttribute("aria-hidden", "true");
   const said = [weekday, date === null ? null : LONG_DATE.format(date), `Day ${dayKey}`, isToday ? "today" : null].filter((part) => part !== null);
   tile.append(letter, number, element("span", "visually-hidden", `${said.join(", ")}: `));
-  const tally = [...listedTabs(plan)].reverse().map((tab) => counted(plan.rowsOn(tab, dayKey).length, tab.toLowerCase().slice(0, -1)));
-  if (tally.length > 0) tile.appendChild(element("span", "fortnight-tally", tally.join(", ")));
+  tile.append(...tallyOf(plan, dayKey, moss));
   return tile;
 }
 
-function weekStrip(plan, days, label, shownKey) {
+function weekStrip(plan, days, label, shownKey, moss) {
   const strip = element("nav", "fortnight-week");
   strip.setAttribute("aria-label", label);
   const list = element("ol");
   for (const day of days) {
     const item = element("li");
-    item.appendChild(dayTile(plan, day, shownKey));
+    item.appendChild(dayTile(plan, day, shownKey, moss));
     list.appendChild(item);
   }
   strip.appendChild(list);
   return strip;
 }
 
-/** A count in a circle, linking down to the list it counts. */
+/** A count in a circle, linking down to the list it counts. `count` is a number or a node. */
 function countLink(count, label, targetId) {
   const link = element("a", "fortnight-count");
   link.href = `#${targetId}`;
-  link.append(element("span", "fortnight-count-number", String(count)), element("span", "fortnight-count-label", label));
+  const number = element("span", "fortnight-count-number");
+  number.append(count);
+  link.append(number, element("span", "fortnight-count-label", label));
   return link;
 }
 
 /** The card of one day: its weekday and date, its marks, a count of each list in `lists` that links
  *  down to it, and the periods the day falls in. */
-function drawDayCard(plan, day, level, lists, idOnThisPage) {
+function drawDayCard(plan, day, level, lists, idOnThisPage, moss) {
   const dayKey = day["Day Key"];
   const date = plan.dateOf(dayKey);
   const weekday = weekdayOf(plan, day);
@@ -137,7 +164,11 @@ function drawDayCard(plan, day, level, lists, idOnThisPage) {
   if (inspection !== null) facts.appendChild(element("p", "fortnight-card-inspection", `7:30 AM inspection: ${inspection}`));
 
   const counts = element("p", "fortnight-counts");
-  for (const list of lists) counts.appendChild(countLink(list.rows.length, list.tab, list.id));
+  for (const list of lists) {
+    const link = countLink(moss === null ? String(list.entries.length) : moss.countFor(list.tab, dayKey), list.tab, list.id);
+    if (moss !== null) link.appendChild(element("span", "visually-hidden", " left to check off"));
+    counts.appendChild(link);
+  }
   if (lists.length > 0) facts.appendChild(counts);
 
   const body = element("div", "fortnight-card-body");
@@ -195,27 +226,16 @@ export function drawYearWheel(plan) {
   return drawWheelPicture(seasons.map((season) => ({ name: season.name, size: season.endDate - season.startDate, span: spanInWords(season), emoji: plan.emojiOf(plan.seasonStartsTab, season.rows[0]) })), { whole: "year", part: "season" });
 }
 
-/** The columns of `Tasks` a task's line is made of, and the one the page already says another way. */
-const TASK_COLUMNS_SAID = ["Day Key", "Subject", "Description", "Category"];
-
-/** A day's tasks, gathered under their subjects side by side, the way a wall board lists them. A
- *  column of the fort's own follows its task under its header. */
-export function drawTaskGroups(plan, rows, level) {
-  const ownHeaders = headersOfRows(rows, plan.headers.Tasks).filter((header) => !TASK_COLUMNS_SAID.includes(header));
+/** A day's tasks, entries of listOn (fortnight-plan.js), gathered under their subjects side by side, the way a wall
+ *  board lists them. With a moss each has its box at the head of its line, and with `saysDay`, for a
+ *  page that lists more than one day, each box's name ends with its day. */
+export function drawTaskGroups(plan, entries, level, moss = null, { saysDay = false } = {}) {
   const groups = new Map();
-  for (const row of rows) {
-    const subject = plan.shown("Tasks", row, "Subject");
-    const said = [plan.shown("Tasks", row, "Description"), plan.shown("Tasks", row, "Category")].filter((part) => part !== null);
-    // A row may be all columns of the fort's own: another person's task, of which this keep was given
-    // only those.
-    for (const header of ownHeaders) {
-      const value = plan.shown("Tasks", row, header);
-      if (value !== null) said.push(`${header}: ${value}`);
-    }
-    if (said.length === 0) continue;
+  for (const entry of entries) {
+    const subject = plan.shown("Tasks", entry.row, "Subject");
     const key = subject === null ? "" : String(subject);
     if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push({ said, row });
+    groups.get(key).push(entry);
   }
   if (groups.size === 0) return null;
   const wrapper = element("div", "fortnight-task-groups");
@@ -224,9 +244,21 @@ export function drawTaskGroups(plan, rows, level) {
     // One group with no subject is simply the list; a heading is only needed to tell groups apart.
     if (subject !== "" || groups.size > 1) group.appendChild(heading(level, subject === "" ? "No subject" : subject));
     const list = element("ul");
-    for (const { said: [first, ...rest], row } of tasks) {
-      const item = element("li", null, String(first));
-      for (const more of rest) item.append(" ", element("span", "muted", `(${more})`));
+    // A list drawn without its bullets is no list to some screen readers unless its role says so.
+    if (moss !== null) list.setAttribute("role", "list");
+    for (const entry of tasks) {
+      const { row } = entry;
+      const [first, ...rest] = plan.taskLine(row);
+      const item = element("li");
+      const line = element("span", "fortnight-task-line", first);
+      for (const more of rest) line.append(" ", element("span", "muted", `(${more})`));
+      if (moss === null) item.appendChild(line);
+      else {
+        const label = element("label", "moss-task");
+        label.append(moss.checkbox(entry), " ", line);
+        if (saysDay) label.appendChild(element("span", "visually-hidden", `, ${moss.dayOf(entry)}`));
+        item.append(label, " ", moss.doneWord(entry, item));
+      }
       // Every column the change touched, the day and the subject included: a task that moved
       // is listed where it now is, and this says where the profile's slab has it.
       const was = headersOfRows([row], plan.headers.Tasks)
@@ -247,7 +279,41 @@ export function drawTaskGroups(plan, rows, level) {
   return wrapper;
 }
 
-function listSection(plan, list, dayKey, level) {
+/** Some of what `Tasks` or `Events` lists, entries of listOn or listOfAll: tasks under their subjects, whose
+ *  headings take `level`, and events as a table named by `labelledBy`. Null when there is no column to
+ *  draw, which there always is with a moss. */
+export function drawListed(plan, tab, entries, { labelledBy, level, moss = null, omit = ["Day Key"], stacked = false }) {
+  if (tab === "Tasks") return drawTaskGroups(plan, entries, level, moss);
+  return renderTabTable(entries.map((entry) => entry.row), {
+    labelledBy, headers: plan.headers[tab], omit, starred: plan.starred[tab], stacked, leading: moss?.doneColumn(tab, entries) ?? null,
+  });
+}
+
+/** Everything `Tasks` or `Events` lists, with the boxes of `moss`. Each day's tasks are under a heading for
+ *  the day, which takes `level`; a row of the events table says its day itself. */
+export function drawListedOnAllDays(plan, tab, { labelledBy, level, moss }) {
+  if (tab !== "Tasks") return drawListed(plan, tab, plan.listOfAll(tab), { labelledBy, level, moss, omit: [] });
+  const wrapper = element("div", "fortnight-task-days");
+  for (const { dayKey, entries } of plan.listByDay(tab)) {
+    const date = dayKey === null ? null : plan.dateOf(dayKey);
+    const title = dayKey === null ? "No day of the fortnight" : date === null ? `Day ${dayKey}` : dateInWords(date);
+    wrapper.append(heading(level, title), drawTaskGroups(plan, entries, level + 1, moss, { saysDay: true }));
+  }
+  return wrapper;
+}
+
+/** Whether a tab has rows and the fort keeps the whole of every one off the screen. */
+export function showsNoRow(plan, tab) {
+  return plan.listOfAll(tab).length === 0 && plan.markedRows(tab).length > 0;
+}
+
+/** The button that resets `Tasks` or `Events`, for under that tab's list, or nothing where there is
+ *  nothing to check off. */
+export function resetUnderList(plan, tab, moss) {
+  return moss === null || plan.listOfAll(tab).length === 0 ? [] : [moss.resetButton(tab === "Tasks" ? "tasks" : "events")];
+}
+
+function listSection(plan, list, dayKey, level, moss) {
   const section = element("section", "panel");
   const title = heading(level, list.tab);
   title.id = list.id;
@@ -255,9 +321,10 @@ function listSection(plan, list, dayKey, level) {
   title.tabIndex = -1;
   section.appendChild(title);
   const everyColumnStarred = `Every column of the ${list.tab} tab is marked with ! in the slab, so none of it is shown here.`;
-  if (list.rows.length === 0) section.appendChild(element("p", "stone-note muted", `No ${list.tab.toLowerCase()} on day ${dayKey}.`));
-  else if (list.tab === "Tasks") section.appendChild(drawTaskGroups(plan, list.rows, level + 1) ?? element("p", "stone-note muted", everyColumnStarred));
-  else section.appendChild(renderTabTable(list.rows, { labelledBy: title.id, headers: plan.headers[list.tab], omit: ["Day Key"], starred: plan.starred[list.tab] }) ?? element("p", "stone-note muted", everyColumnStarred));
+  if (showsNoRow(plan, list.tab)) section.appendChild(element("p", "stone-note muted", everyColumnStarred));
+  else if (list.entries.length === 0) section.appendChild(element("p", "stone-note muted", `No ${list.tab.toLowerCase()} on day ${dayKey}.`));
+  else section.appendChild(drawListed(plan, list.tab, list.entries, { labelledBy: title.id, level: level + 1, moss }) ?? element("p", "stone-note muted", everyColumnStarred));
+  section.append(...resetUnderList(plan, list.tab, moss));
   const removals = renderSavedRemovals(plan.savedRemovals(list.tab).filter((row) => row["Day Key"] === dayKey), { headers: plan.headers[list.tab], omit: ["Day Key"], starred: plan.starred[list.tab] });
   if (removals !== null) section.appendChild(removals);
   return section;
@@ -268,14 +335,15 @@ function listSection(plan, list, dayKey, level) {
  *  `agenda`, when given, goes under the card in place of the shown day's lists: `sections` are its
  *  nodes, `idOfTab(tab)` is the id of the heading a count in the card links down to, and `tabs` are
  *  the tabs it draws, so a link in the card to one of them goes down to it and not to this same
- *  page. An agenda stands as it is today, so the card counts into it only when the day shown is today. */
-export function drawFortnight(container, plan, { shownKey: askedKey, level, agenda = null }) {
+ *  page. An agenda stands as it is today, so the card counts into it only when the day shown is today.
+ *  `moss` is the page's controller (mossOnPage), which gives what is listed its boxes and its counts. */
+export function drawFortnight(container, plan, { shownKey: askedKey, level, agenda = null, moss = null }) {
   // A keep someone edited by hand may lack the day asked for. The first day it has is shown instead:
   // a page that draws a keep never throws over one.
   const day = plan.days.find((row) => row["Day Key"] === askedKey) ?? plan.days[0];
   const shownKey = day["Day Key"];
   const idOfTab = agenda?.idOfTab ?? ((tab) => `day-${tab.toLowerCase()}`);
-  const lists = listedTabs(plan).map((tab) => ({ tab, id: idOfTab(tab), rows: plan.rowsOn(tab, shownKey) }));
+  const lists = listedTabs(plan).map((tab) => ({ tab, id: idOfTab(tab), entries: plan.listOn(tab, shownKey) }));
   const countedInCard = agenda === null || shownKey === plan.todayKey ? lists : [];
 
   const board = element("div", "fortnight-board");
@@ -287,13 +355,23 @@ export function drawFortnight(container, plan, { shownKey: askedKey, level, agen
     board.appendChild(element("p", "stone-note", `This is a transition week: ${ended} has ended and ${starting} starts on ${LONG_DATE.format(plan.fortnight.season.startDate)}. These are the first fourteen days after it.`));
   }
 
-  const weekOne = weekStrip(plan, plan.days.slice(0, DAYS_IN_A_WEEK), "Week one", shownKey);
-  const weekTwo = weekStrip(plan, plan.days.slice(DAYS_IN_A_WEEK), "Week two", shownKey);
+  const weekOne = weekStrip(plan, plan.days.slice(0, DAYS_IN_A_WEEK), "Week one", shownKey, moss);
+  const weekTwo = weekStrip(plan, plan.days.slice(DAYS_IN_A_WEEK), "Week two", shownKey, moss);
   const dayParts = element("div", "fortnight-day-parts");
   const idOnThisPage = (tab) => (agenda?.tabs?.includes(tab) ? idOfTab(tab) : null);
-  dayParts.appendChild(drawDayCard(plan, day, level, countedInCard, idOnThisPage));
+  dayParts.appendChild(drawDayCard(plan, day, level, countedInCard, idOnThisPage, moss));
   const listParts = element("div", "fortnight-day-parts");
-  listParts.append(...(agenda?.sections ?? lists.map((list) => listSection(plan, list, shownKey, level))));
+  if (agenda !== null) listParts.append(...agenda.sections);
+  else {
+    if (moss !== null && lists.length > 0) listParts.appendChild(moss.unreadableNote());
+    listParts.append(...lists.map((list) => listSection(plan, list, shownKey, level, moss)));
+  }
+  if (moss !== null && agenda !== null && lists.some((list) => agenda.tabs.includes(list.tab) && plan.listOfAll(list.tab).length > 0)) {
+    // In a panel, as the agenda's tabs are: a button's own colours are read against one.
+    const foot = element("div", "panel fortnight-reset");
+    foot.appendChild(moss.resetButton("fortnight"));
+    listParts.appendChild(foot);
+  }
 
   const weeks = element("div", "fortnight-weeks");
   weeks.appendChild(weekOne);

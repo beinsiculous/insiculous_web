@@ -30,10 +30,21 @@ function isWebAddress(value) {
   return typeof value === "string" && /^https?:\/\/\S+$/i.test(value);
 }
 
-function cellText(value) {
+/** A cell's value as the text a page shows. */
+export function cellText(value) {
   if (value === null || value === undefined) return "";
   if (typeof value === "boolean") return value ? "Yes" : "No";
   return String(value);
+}
+
+/** One of what a tab lists, by the tab's name: `Event` for `Events`. */
+export function singularOf(tab) {
+  return tab.slice(0, -1);
+}
+
+/** What a row that shows nothing of itself is called: `Event on day 3`. */
+export function rowOnItsDay(tab, row) {
+  return `${singularOf(tab)} on day ${cellText(cellOf(row, "Day Key"))}`;
 }
 
 /** Put a cell's value into `node`: a link when the whole of it is a web address, else its text. */
@@ -109,24 +120,33 @@ function renderColumnList(rows, header, isStarred) {
  *  fort starred: such a column is drawn only when one of these rows has a cell that shownValue shows,
  *  and then with those cells alone. `stacked` draws each row as a list of header and value at every
  *  width, which is how one row on its own reads best. Returns null when that leaves no column to draw,
- *  and a list under the header, not a table, when it leaves exactly one. */
-export function renderTabTable(rows, { labelledBy, headers: listed = [], omit = [], starred = [], stacked = false } = {}) {
+ *  and a list under the header, not a table, when it leaves exactly one.
+ *
+ *  `leading`, `{ header, tab, cellOf(row, rowIndex, line) }`, puts a column before the tab's own: what
+ *  `cellOf` returns, under `header`. `line` is the element of the whole row. The result is then always
+ *  a table, and a row that shows nothing else says which day of `tab` it is on. */
+export function renderTabTable(rows, { labelledBy, headers: listed = [], omit = [], starred = [], stacked = false, leading = null } = {}) {
   const isStarred = (header) => starred.includes(header);
   const headers = headersOfRows(rows, listed)
     .filter((header) => !omit.includes(header))
     .filter((header) => !isStarred(header) || rows.some((row) => shownValue(cellOf(row, header), true) !== null));
-  if (headers.length === 0) return null;
-  if (headers.length === 1) return renderColumnList(rows, headers[0], isStarred(headers[0]));
+  if (leading === null && headers.length === 0) return null;
+  if (leading === null && headers.length === 1) return renderColumnList(rows, headers[0], isStarred(headers[0]));
+  const showsNothing = (row) => headers.every((header) => cellText(shownValue(cellOf(row, header), isStarred(header))).trim() === "");
+  // Not a header the fort has: two columns of one name are one column to a screen reader.
+  const dayHeaderFor = (tab) => (headers.includes(singularOf(tab)) ? `This ${singularOf(tab).toLowerCase()}` : singularOf(tab));
+  const dayHeader = leading !== null && rows.some(showsNothing) ? dayHeaderFor(leading.tab) : null;
+  const columns = [...(leading === null ? [] : [leading.header]), ...(dayHeader === null ? [] : [dayHeader]), ...headers];
   const table = element("table", "stone-table");
   table.setAttribute("role", "table");
   if (labelledBy) table.setAttribute("aria-labelledby", labelledBy);
-  if (stacked || headers.length > MOST_COLUMNS_DRAWN_SIDE_BY_SIDE) table.classList.add("stone-table-stacked");
+  if (stacked || columns.length > MOST_COLUMNS_DRAWN_SIDE_BY_SIDE) table.classList.add("stone-table-stacked");
 
   const head = element("thead");
   head.setAttribute("role", "rowgroup");
   const headRow = element("tr");
   headRow.setAttribute("role", "row");
-  for (const header of headers) {
+  for (const header of columns) {
     const heading = element("th", null, header);
     heading.scope = "col";
     heading.setAttribute("role", "columnheader");
@@ -137,7 +157,7 @@ export function renderTabTable(rows, { labelledBy, headers: listed = [], omit = 
 
   const body = element("tbody");
   body.setAttribute("role", "rowgroup");
-  for (const row of rows) {
+  for (const [rowIndex, row] of rows.entries()) {
     const line = element("tr");
     line.setAttribute("role", "row");
     const profiles = headers.map((header) => profilesCell(row, header, isStarred(header)));
@@ -149,12 +169,18 @@ export function renderTabTable(rows, { labelledBy, headers: listed = [], omit = 
       says.setAttribute("role", "row");
       const across = element("td");
       across.setAttribute("role", "cell");
-      across.colSpan = headers.length;
+      across.colSpan = columns.length;
       across.appendChild(tag);
       says.appendChild(across);
       body.appendChild(says);
       line.classList.add("saved-change");
     }
+    if (leading !== null) {
+      const first = cell(leading.header, null);
+      first.appendChild(leading.cellOf(row, rowIndex, line));
+      line.appendChild(first);
+    }
+    if (dayHeader !== null) line.appendChild(cell(dayHeader, showsNothing(row) ? rowOnItsDay(leading.tab, row) : null));
     headers.forEach((header, index) => {
       line.appendChild(cell(header, shownValue(cellOf(row, header), isStarred(header)), { was: profiles[index], row }));
     });

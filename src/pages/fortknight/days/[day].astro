@@ -40,15 +40,18 @@ const dayPath = (number) => facePath("fortknight", `days/${number}/`);
   import { planFortnight } from "../../../lib/keeps/fortnight-plan.js";
   import { drawFortnight } from "../../../lib/keeps/fortnight-view.js";
   import { readActiveKeepRemade } from "../../../lib/keeps/saved-slab.js";
+  import { storedMoss } from "../../../lib/moss/moss-store.js";
+  import { mossOnPage } from "../../../lib/moss/moss-view.js";
 
   const panel = document.getElementById("dayPanel");
   const status = document.getElementById("dayStatus");
   const prompt = document.getElementById("dayPrompt");
   const day = Number(panel.dataset.day);
+  let moss = null;
 
   function draw(keep, profileId, saved, settled) {
     prompt.hidden = true;
-    const plan = planFortnight(keep);
+    const plan = planFortnight(keep, new Date(), storedMoss(profileId).moss);
     if (!plan.days.some((row) => row["Day Key"] === day)) {
       status.textContent = `${describeKeep(keep)} has no day ${day}.`;
       return;
@@ -63,7 +66,9 @@ const dayPath = (number) => facePath("fortknight", `days/${number}/`);
       fortnight.appendChild(top);
     }
     if (bar.note) fortnight.appendChild(bar.note);
-    drawFortnight(fortnight, plan, { shownKey: day, level: 2 });
+    moss?.stop();
+    moss = mossOnPage({ profileId, plan, status });
+    drawFortnight(fortnight, plan, { shownKey: day, level: 2, moss });
     bar.focus();
   }
 

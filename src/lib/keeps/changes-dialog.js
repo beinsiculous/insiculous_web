@@ -17,7 +17,7 @@ import { element } from "./keep-view.js";
 let dialogCount = 0;
 
 /** A dialog with a heading and nothing else yet, and the form its content goes in. */
-function buildDialog(title) {
+export function buildDialog(title) {
   dialogCount += 1;
   const dialog = element("dialog", "name-dialog changes-dialog");
   const form = element("form", "name-dialog-form");
@@ -34,14 +34,14 @@ function buildDialog(title) {
 }
 
 // Never a submit button: Enter in a tick box would then press it, and take every ticked change.
-function button(label) {
+export function button(label) {
   const node = element("button", null, label);
   node.type = "button";
   return node;
 }
 
 /** Open `dialog` and resolve what `answer()` gives when it closes. */
-function opened(dialog, answer) {
+export function opened(dialog, answer) {
   return new Promise((resolve) => {
     dialog.addEventListener("close", () => {
       dialog.remove();
@@ -49,6 +49,22 @@ function opened(dialog, answer) {
     }, { once: true });
     dialog.showModal();
   });
+}
+
+/** Copy `text`, and resolve the sentence that says so. When the browser will not copy, `node`, where
+ *  the text stands, is selected and the sentence says that. */
+export async function copiedOrSelected(text, node, copiedSentence) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return copiedSentence;
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const selection = getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    return "This browser would not copy them. They are selected above: copy them with your keyboard or your browser’s menu.";
+  }
 }
 
 /** Ask which changes to take. `sorted` is take-changes.js's list: a ready change has a tick box,
@@ -130,17 +146,7 @@ export function showNotTaken({ title, lead, lines, confirmLabel = null }) {
   const copy = button("Copy rejected changes");
   const close = button(confirmLabel === null ? "Close" : "Cancel");
   copy.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(lines.join("\n"));
-      status.textContent = lines.length === 1 ? "Copied the line." : `Copied ${lines.length} lines.`;
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(list);
-      const selection = getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      status.textContent = "This browser would not copy them. They are selected above: copy them with your keyboard or your browser’s menu.";
-    }
+    status.textContent = await copiedOrSelected(lines.join("\n"), list, lines.length === 1 ? "Copied the line." : `Copied ${lines.length} lines.`);
   });
   close.addEventListener("click", () => dialog.close());
   let confirmed = false;

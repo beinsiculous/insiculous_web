@@ -1,4 +1,5 @@
-// Minimal DOM harness for testing the party room's page controllers in Node.
+// Minimal DOM harness for testing page controllers in Node: FakeElement for the party room's, and
+// FakePageElement, a tree with parents and text, for the pages that draw a keep.
 export class FakeElement {
   getBoundingClientRect() {
     return { left: 0, top: 0, width: 200, height: 200 };
@@ -93,4 +94,96 @@ export class FakeElement {
     }
     return null;
   }
+}
+
+/** An element of a tree: it knows its parent, its text is its children's, and it takes focus. */
+export class FakePageElement extends FakeElement {
+  constructor(tagName, page) {
+    super(tagName);
+    this.page = page;
+    this.parent = null;
+    const names = () => this.className.split(/\s+/).filter(Boolean);
+    this.classList = {
+      contains: (name) => names().includes(name),
+      add: (name) => { if (!names().includes(name)) this.className = [...names(), name].join(' '); },
+      remove: (name) => { this.className = names().filter((other) => other !== name).join(' '); },
+      toggle: (name, isOn) => this.classList[isOn ? 'add' : 'remove'](name),
+    };
+  }
+
+  get textContent() {
+    return this.children.map((child) => (typeof child === 'string' ? child : child.textContent)).join('');
+  }
+
+  set textContent(text) {
+    this.replaceChildren(...(text === '' ? [] : [String(text)]));
+  }
+
+  get isConnected() {
+    return this.parent === null ? this === this.page?.body : this.parent.isConnected;
+  }
+
+  append(...nodes) {
+    for (const node of nodes) {
+      if (node instanceof FakePageElement) {
+        node.remove();
+        node.parent = this;
+        this.children.push(node);
+      } else this.children.push(String(node));
+    }
+  }
+
+  appendChild(node) {
+    this.append(node);
+    return node;
+  }
+
+  insertBefore(node, reference) {
+    this.append(node);
+    this.children.splice(this.children.indexOf(reference), 0, this.children.pop());
+    return node;
+  }
+
+  replaceChildren(...nodes) {
+    for (const child of this.children) if (child instanceof FakePageElement) child.parent = null;
+    this.children = [];
+    this.append(...nodes);
+  }
+
+  remove() {
+    if (this.parent) this.parent.children.splice(this.parent.children.indexOf(this), 1);
+    this.parent = null;
+  }
+
+  focus() {
+    this.page.activeElement = this;
+  }
+
+  showModal() {
+    this.open = true;
+  }
+
+  close() {
+    this.open = false;
+    this.dispatch('close');
+  }
+
+  /** Every element under this one, itself left out, in document order. */
+  descendants() {
+    return this.children.filter((child) => child instanceof FakePageElement).flatMap((child) => [child, ...child.descendants()]);
+  }
+}
+
+/** Put a document and a window on globalThis for code that draws a page. Returns the document. */
+export function openFakePage() {
+  const page = new FakeElement('document');
+  page.createElement = (tag) => new FakePageElement(tag, page);
+  page.dispatchEvent = (event) => page.dispatch(event.type);
+  page.body = page.createElement('body');
+  page.activeElement = page.body;
+  const windowTarget = new FakeElement('window');
+  windowTarget.matchMedia = () => ({ matches: false, addEventListener() {} });
+  globalThis.document = page;
+  globalThis.window = windowTarget;
+  return page;
 }

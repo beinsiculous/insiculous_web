@@ -7,7 +7,7 @@
 // same ones.
 import { facePath, stonePath } from "../faces.js";
 import { fortKnightGroups, ownFortKnightRow } from "./fort-knights.js";
-import { dateInWords, drawTaskGroups, drawYearWheel, spanInWords } from "./fortnight-view.js";
+import { TABS_LISTED_BY_DAY, dateInWords, drawListed, drawListedOnAllDays, drawYearWheel, showsNoRow, spanInWords } from "./fortnight-view.js";
 import { element, renderTabTable } from "./keep-view.js";
 import { drawPeriodTab } from "./period-view.js";
 import { drawWheelPicture } from "./season-wheel.js";
@@ -45,14 +45,19 @@ function wheelSection(title, level, picture) {
 /** Draw one tab of a stone for today. `headingId` is the id of the tab's heading, `level` that
  *  heading's level. The tab has rows, and its fort shows it. `undatedIsSaid` is true on a page that
  *  has already said why the days have no dates, and `yearIsDrawnBelow` on a page that draws the
- *  wheel of the year itself, so a tab kept by season does not draw a second one. */
-export function drawStoneTab(plan, tab, { headingId, level, undatedIsSaid = false, yearIsDrawnBelow = false }) {
+ *  wheel of the year itself, so a tab kept by season does not draw a second one. `moss` is the page's
+ *  controller (mossOnPage), which gives each task and event its box. */
+export function drawStoneTab(plan, tab, { headingId, level, undatedIsSaid = false, yearIsDrawnBelow = false, moss = null }) {
   const rows = plan.tabs[tab];
   const type = plan.types[tab];
+  const nothingShown = () => element("p", "stone-note", "Every column of this tab is marked with ! in the slab, so none of it is shown here.");
   const table = (shownRows, options = {}) =>
-    renderTabTable(shownRows, { labelledBy: headingId, headers: plan.headers[tab], starred: plan.starred[tab], ...options })
-    ?? element("p", "stone-note", "Every column of this tab is marked with ! in the slab, so none of it is shown here.");
-  const whole = () => table(rows);
+    renderTabTable(shownRows, { labelledBy: headingId, headers: plan.headers[tab], starred: plan.starred[tab], ...options }) ?? nothingShown();
+  const isListedByDay = TABS_LISTED_BY_DAY.includes(tab);
+  const whole = () => {
+    if (!isListedByDay || moss === null) return table(rows);
+    return showsNoRow(plan, tab) ? nothingShown() : drawListedOnAllDays(plan, tab, { labelledBy: headingId, level: level + 1, moss });
+  };
   const wrapper = element("div", "stone-today");
 
   if (TYPES_KEPT_BY_DAY.includes(type)) {
@@ -70,9 +75,15 @@ export function drawStoneTab(plan, tab, { headingId, level, undatedIsSaid = fals
       allLabel: "All 14 days",
       drawAllRows: whole,
       drawPeriodRows: () => {
+        const nothingToday = () => element("p", "stone-note muted", `No ${tab.toLowerCase()} today.`);
+        if (isListedByDay) {
+          if (showsNoRow(plan, tab)) return nothingShown();
+          const entries = todayKey === null ? [] : plan.listOn(tab, todayKey);
+          if (entries.length === 0) return nothingToday();
+          return drawListed(plan, tab, entries, { labelledBy: headingId, level: level + 1, moss, stacked: entries.length === 1 }) ?? nothingShown();
+        }
         const todaysRows = todayKey === null ? [] : plan.rowsOn(tab, todayKey);
-        if (todaysRows.length === 0) return element("p", "stone-note muted", `No ${tab.toLowerCase()} today.`);
-        if (type === "tasks") return drawTaskGroups(plan, todaysRows, level + 1) ?? table(todaysRows);
+        if (todaysRows.length === 0) return nothingToday();
         return table(todaysRows, { omit: ["Day Key"], stacked: todaysRows.length === 1 });
       },
     }));

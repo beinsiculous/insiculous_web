@@ -286,6 +286,34 @@ await offline(async () => {
   await page.waitForTimeout(250);
 });
 
+// A task is checked off, and is still checked when the page is loaded again; then the tasks are reset
+// through the pop-up that asks first.
+await page.goto(`${origin}/fortknight/days/2/`, { waitUntil: "networkidle" });
+const lentils = page.getByRole("checkbox", { name: /^Cook the lentil base/ });
+await offline(async () => {
+  await lentils.check();
+  await page.waitForFunction(() => document.getElementById("dayStatus").textContent.startsWith("Checked off: Cook the lentil base"), null, { timeout: 5000 });
+  await page.waitForTimeout(250);
+});
+await page.reload({ waitUntil: "networkidle" });
+await offline(async () => {
+  await lentils.waitFor({ timeout: 5000 });
+  check(await lentils.isChecked(), "a task checked off should still be checked when the page is loaded again");
+  await page.getByRole("button", { name: "Reset tasks" }).click();
+  const asking = page.locator("dialog.changes-dialog[open]");
+  check((await asking.locator("li").allTextContents()).some((line) => line.startsWith("Pack the swimming bag")), "the reset pop-up should list a task that was not checked off");
+  check(!(await asking.textContent()).includes("Cook the lentil base"), "the reset pop-up should not list the task that was");
+  await asking.getByRole("button", { name: "Reset", exact: true }).click();
+  await page.waitForFunction(() => document.getElementById("dayStatus").textContent.startsWith("The tasks were reset"), null, { timeout: 5000 });
+  check(!(await lentils.isChecked()), "a reset should uncheck the task");
+  await page.waitForTimeout(250);
+});
+await page.reload({ waitUntil: "networkidle" });
+await offline(async () => {
+  await lentils.waitFor({ timeout: 5000 });
+  check(!(await lentils.isChecked()), "a reset should still hold when the page is loaded again");
+});
+
 // The fort lays its slab out another way. The new slab replaces the profile's and the fort is made
 // again from it; a page that found a tab by its name would now draw the people for the days.
 await page.goto(`${origin}/fortknight/keep/`, { waitUntil: "networkidle" });
@@ -325,4 +353,4 @@ if (failures.length) {
   for (const failure of failures) console.error(`  - ${failure}`);
   process.exit(1);
 }
-console.log("offline check: a slab became keeps, a keep was saved, downloaded and loaded back, the fortnight was drawn, a cell of the slab was changed, saved, made the profile's and downloaded, a knight's keep was changed, sent back and taken in one change at a time, and a slab laid out another way was drawn by what its tabs hold, with no request made");
+console.log("offline check: a slab became keeps, a keep was saved, downloaded and loaded back, the fortnight was drawn, a cell of the slab was changed, saved, made the profile's and downloaded, a knight's keep was changed, sent back and taken in one change at a time, a task was checked off and reset, and a slab laid out another way was drawn by what its tabs hold, with no request made");

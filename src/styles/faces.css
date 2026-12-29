@@ -475,9 +475,27 @@ main a.fortnight-cell.fortnight-cell-today[aria-current="page"] { border-color: 
 .period-shared { align-items: center; margin: 0; }
 .fortnight-task-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.75rem 1.25rem; }
 .fortnight-task-group { padding-top: 0.5rem; border-top: 3px solid var(--accent); }
-.fortnight-task-group :is(h3, h4) { margin: 0 0 0.4rem; font-size: 0.95rem; letter-spacing: 0.06em; text-transform: uppercase; overflow-wrap: anywhere; }
+.fortnight-task-group :is(h3, h4, h5) { margin: 0 0 0.4rem; font-size: 0.95rem; letter-spacing: 0.06em; text-transform: uppercase; overflow-wrap: anywhere; }
 .fortnight-task-group ul { margin: 0; padding-left: 1.1rem; }
 .fortnight-task-group li { overflow-wrap: anywhere; }
+/* What is checked off (src/lib/moss/moss-view.js). A box is 24 pixels each way at least, and a done row
+   is struck through and says so in a word. */
+.fortnight-task-days { display: grid; gap: 0.75rem; }
+.fortnight-task-days > * { min-width: 0; margin: 0; }
+.fortnight-task-group ul[role="list"] { padding-left: 0; list-style: none; }
+.fortnight-task-group ul[role="list"] li { padding: 0.2rem 0; }
+.fortnight-task-group ul[role="list"] li.saved-change { padding: 0.35rem 0.5rem 0.35rem 0.75rem; }
+.moss-box { flex: none; width: max(24px, 1.4rem); height: max(24px, 1.4rem); margin: 0; vertical-align: middle; accent-color: var(--accent); }
+.moss-done-cell { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; }
+.moss-done .fortnight-task-line, .moss-done > td:not(:first-child) { text-decoration: line-through; }
+.moss-done-word { font-size: 0.9rem; font-weight: 700; }
+.fortnight-count .moss-count { white-space: nowrap; }
+.moss-reset { min-height: 24px; margin-top: 0.75rem; justify-self: start; }
+.fortnight-reset > .moss-reset { margin-top: 0; }
+.moss-not-done { max-height: 40dvh; overflow: auto; padding: 0.5rem 0.75rem; border: 1px solid var(--line); border-radius: 6px; }
+.changes-dialog :is(h3, h4) { margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
+.moss-not-done ul { margin: 0.25rem 0 0.75rem; padding-left: 1.25rem; }
+.moss-not-done li { overflow-wrap: anywhere; }
 .fortnight-day-nav { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .fortnight-year-picture { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; }
 .fortnight-wheel { flex: 0 0 auto; width: min(15rem, 100%); height: auto; }

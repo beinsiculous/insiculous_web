@@ -54,6 +54,8 @@ const optionsPage = facePath("fortknight", stoneOptionsPath(stone.key));
   import { keepWithSavedChanges } from "../../lib/keeps/saved-view.js";
   import { reloadWhenRestored, savedChangesBar } from "../../lib/keeps/saved-changes-bar.js";
   import { drawStoneSections } from "../../lib/keeps/stone-sections.js";
+  import { storedMoss } from "../../lib/moss/moss-store.js";
+  import { mossOnPage } from "../../lib/moss/moss-view.js";
   import { STONES } from "../../lib/slab/contract.js";
 
   const panel = document.getElementById("stonePanel");
@@ -61,6 +63,7 @@ const optionsPage = facePath("fortknight", stoneOptionsPath(stone.key));
   const prompt = document.getElementById("stonePrompt");
   const body = document.getElementById("stoneBody");
   const stone = STONES.find((entry) => entry.key === panel.dataset.stone);
+  let moss = null;
 
   function draw(keep, profileId, saved, settled) {
     prompt.hidden = true;
@@ -79,7 +82,10 @@ const optionsPage = facePath("fortknight", stoneOptionsPath(stone.key));
       body.appendChild(top);
     }
     if (bar.note) body.appendChild(bar.note);
-    body.append(...drawStoneSections(keep, planFortnight(keep), cut, stone.tabs, { level: 2, idOfTab: (tab) => `tab-${stone.tabs.indexOf(tab)}` }));
+    const plan = planFortnight(keep, new Date(), storedMoss(profileId).moss);
+    moss?.stop();
+    moss = mossOnPage({ profileId, plan, status });
+    body.append(...drawStoneSections(keep, plan, cut, stone.tabs, { level: 2, idOfTab: (tab) => `tab-${stone.tabs.indexOf(tab)}`, moss }));
     bar.focus();
   }
 

@@ -1,26 +1,31 @@
 // A keep's fortnight, worked out for one moment: the fourteen days with their dates, which one is today,
 // the seasons, and the block of the day the clock is in. No DOM here; fortnight-view.js draws what this
 // returns.
+import { checkedIndexes, emptyMoss, rowMark } from "../moss/moss.js";
 import { localTodayIsoDate } from "../shared/clock.js";
 import { savedRemovalsOf } from "./saved-marks.js";
-import { parseIsoDate } from "../shared/fortknight-rules.js";
+import { formatIsoDate, parseIsoDate } from "../shared/fortknight-rules.js";
 import { EMOJI_HEADER, SLAB_TABS, STONES } from "../slab/contract.js";
 import { emojiOfCell } from "./emoji.js";
 import { rhythmIn, tabOfType } from "../slab/tab-types.js";
 import { blockIndexAt, blockLengthMinutes, blocksMakeOneDay, fortnightAround, seasonSpans, seasonsOfTab, timeframeMinutes, yearOfSpans } from "./fortnight-calendar.js";
 import { shownValue, writtenValue } from "./shown-value.js";
-import { cellOf, headersOfKeep, rolesOfKeep, starredOfKeep, starredTabsOfKeep, tabsOfKeep, typesOfKeep } from "./read-keep.js";
+import { cellOf, headersOfKeep, headersOfRows, rolesOfKeep, starredOfKeep, starredTabsOfKeep, tabsOfKeep, typesOfKeep } from "./read-keep.js";
 
 /** The types of tab whose rows belong to a season: the tab that says when each season starts, and
  *  any tab kept by season. A `Season` column on a tab of another type is the fort's own. */
 const TYPES_KEPT_BY_SEASON = Object.freeze(["season-starts", "kept-by-season"]);
 
+/** The columns of `Tasks` that are not part of a task's line, or have a place of their own in it. */
+const TASK_COLUMNS_PLACED = Object.freeze(["Day Key", "Subject", "Description", "Category"]);
+
 function sameName(first, second) {
   return String(first).trim().toLowerCase() === String(second).trim().toLowerCase();
 }
 
-/** Everything the fortnight's pages draw from a keep at the moment `now`. */
-export function planFortnight(keep, now = new Date()) {
+/** Everything the fortnight's pages draw from a keep at the moment `now`, with what `moss`, the
+ *  profile's own, says is checked off. */
+export function planFortnight(keep, now = new Date(), moss = emptyMoss()) {
   const tabs = tabsOfKeep(keep);
   const starred = starredOfKeep(keep);
   const headers = headersOfKeep(keep);
@@ -61,7 +66,8 @@ export function planFortnight(keep, now = new Date()) {
   // The weekday the keep reader has already checked, not the cell of day 1: a keep is a file someone was
   // handed, and that cell may hold anything.
   const startWeekday = keep.stones.find((stone) => stone.fortnight !== undefined).fortnight.startWeekday;
-  const today = parseIsoDate(localTodayIsoDate(now));
+  const todayText = localTodayIsoDate(now);
+  const today = parseIsoDate(todayText);
   const seasons = seasonStartsTab === null
     ? seasonsOfTab(undefined, undefined, startWeekday)
     : seasonsOfTab(tabs[seasonStartsTab], roles[seasonStartsTab], startWeekday, starred[seasonStartsTab] ?? [], isOffScreen(seasonStartsTab));
@@ -70,6 +76,62 @@ export function planFortnight(keep, now = new Date()) {
   const undatedReason = seasons.dated ? (fortnight === null ? "No season of the slab covers today, so the days have no dates." : null) : seasons.reason;
 
   const rowsOn = (tab, dayKey) => (tabs[tab] ?? []).filter((row) => row["Day Key"] === dayKey);
+
+  const isFilled = (value) => value !== null && String(value).trim() !== "";
+  /** `[header, value]` for each cell of a row that a screen shows something of. */
+  const shownCells = (tab, row) => headersOfRows([row], headers[tab]).map((header) => [header, shown(tab, row, header)]).filter(([, value]) => isFilled(value));
+
+  /** What a task's line says, in its parts: the description, the category, then each column of the
+   *  fort's own under its header. A row may be all columns of the fort's own: another person's task, of
+   *  which this keep was given only those. One that shows only its subject says that, and one that
+   *  shows none of these is no line. */
+  function taskLine(row) {
+    const cells = new Map(shownCells("Tasks", row));
+    const own = [...cells].filter(([header]) => !TASK_COLUMNS_PLACED.includes(header)).map(([header, value]) => `${header}: ${value}`);
+    const said = [cells.get("Description"), cells.get("Category"), ...own].filter((part) => part !== undefined).map(String);
+    return said.length === 0 && cells.has("Subject") ? [String(cells.get("Subject"))] : said;
+  }
+
+  const rowNumbersOf = (tab) => keep.stones.find((stone) => Object.hasOwn(stone.tabs, tab))?.rowNumbers?.[tab];
+  const marked = new Map();
+  /** Every row of a tab in the tab's own order as `{ row, mark, rowNumber }`, what a check holds on
+   *  to it by (moss.js). */
+  function markedRows(tab) {
+    if (!marked.has(tab)) {
+      const rowNumbers = rowNumbersOf(tab);
+      marked.set(tab, (tabs[tab] ?? []).map((row, index) => ({ row, mark: rowMark(tab, shownCells(tab, row)), rowNumber: rowNumbers?.[index] ?? null })));
+    }
+    return marked.get(tab);
+  }
+
+  const listed = new Map();
+  /** What the pages list of `Tasks` or `Events`, over all the days: `{ kind: "row", tab, row, index,
+   *  isChecked }`, `index` the row's place in markedRows. Every count and every list is made from this,
+   *  so it leaves out what is not drawn: a tab off the screen, and a task with no line. */
+  function listOfAll(tab) {
+    if (!listed.has(tab)) {
+      const checked = new Set(checkedIndexes(moss, tab, markedRows(tab)));
+      const entries = markedRows(tab).map(({ row }, index) => ({ kind: "row", tab, row, index, isChecked: checked.has(index) }));
+      listed.set(tab, isOffScreen(tab) ? [] : entries.filter(({ row }) => tab !== "Tasks" || taskLine(row).length > 0));
+    }
+    return listed.get(tab);
+  }
+  const dayKeyOf = (entry) => cellOf(entry.row, "Day Key");
+  const listOn = (tab, dayKey) => listOfAll(tab).filter((entry) => dayKeyOf(entry) === dayKey);
+  /** What a tab lists by day, `[{ dayKey, entries }]`, without the days that have nothing. A keep
+   *  changed by hand may have a row on no day of its own; those come last, under a null day. */
+  function listByDay(tab) {
+    const dayKeys = days.map((day) => day["Day Key"]);
+    return [
+      ...dayKeys.map((dayKey) => ({ dayKey, entries: listOn(tab, dayKey) })),
+      { dayKey: null, entries: listOfAll(tab).filter((entry) => !dayKeys.includes(dayKeyOf(entry))) },
+    ].filter(({ entries }) => entries.length > 0);
+  }
+  /** How many a day has left to check off, and how many there are. */
+  function leftOn(tab, dayKey) {
+    const entries = listOn(tab, dayKey);
+    return { left: entries.filter((entry) => !entry.isChecked).length, all: entries.length };
+  }
 
   /** The rows `tab` keeps for a season. On the season-start tab that is the season's own row, found
    *  by its place and not its name, because two seasons may share a name. On any other tab kept by
@@ -135,6 +197,13 @@ export function planFortnight(keep, now = new Date()) {
 
   return {
     tabs, starred, headers, types, roles, isOffScreen, shown, dayKindOf, days, today, spans, fortnight, undatedReason, rowsOn, seasonPeriods, seasonsOfTheYear, seasonNameForThePage, blocksFromNow,
+    shownCells, taskLine, markedRows, listOn, listOfAll, listByDay, leftOn,
+    /** The first and last of the fourteen dates, null when the days have none, and today, as the
+     *  YYYY-MM-DD text a moss compares. A date of the fortnight is midnight in UTC, so it is read in
+     *  UTC; today is the visitor's own. */
+    currentStart: fortnight === null ? null : formatIsoDate(fortnight.dates[0]),
+    lastDate: fortnight === null ? null : formatIsoDate(fortnight.dates.at(-1)),
+    todayText,
     /** The rows of a tab that changes saved on the site remove, as the profile's slab has them. */
     savedRemovals: (tab) => savedRemovalsOf(keep, tab),
     /** The emoji a row's fort gave it, as a screen may show it, or null. */

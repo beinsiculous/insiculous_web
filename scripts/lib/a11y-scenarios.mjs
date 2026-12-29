@@ -5,11 +5,14 @@
 // Centralising these definitions ensures that all accessibility and layout gates audit the
 // identical populated states and opened disclosure scenarios.
 
+import { planFortnight } from "../../src/lib/keeps/fortnight-plan.js";
 import { keepKey, savedKeepKey } from "../../src/lib/keeps/keep-store.js";
 import { withKnightsEdits } from "../../src/lib/keeps/knights-keep.js";
 import { readKeepText, rowsOfType } from "../../src/lib/keeps/read-keep.js";
 import { savedSlabKey, slabKey, slabText } from "../../src/lib/keeps/slab-store.js";
 import { keepHolders, makeKeep } from "../../src/lib/keeps/make-keep.js";
+import { mossKey } from "../../src/lib/moss/moss-store.js";
+import { emptyMoss, movedUpTo, withCheck } from "../../src/lib/moss/moss.js";
 import { chisel } from "../../src/lib/slab/chisel.js";
 import { patchSlab } from "../../src/lib/slab/patch-slab.js";
 import { readSlab } from "../../src/lib/slab/read-slab.js";
@@ -62,6 +65,12 @@ export const PROFILE_WITH_KEEP_SEED = {
   "fortknight.user-settings": JSON.stringify(SEEDED_PROFILE),
   [SEEDED_KEEP_KEY]: championKeepSeed,
 };
+// The same profile with a moss of the fortnight showing: every other task and the first event checked
+// off, so a list holds done rows and rows that are not.
+const planOfTheFort = planFortnight(JSON.parse(championKeepSeed));
+const mossWithChecks = [["Tasks", 0], ["Tasks", 2], ["Tasks", 4], ["Tasks", 6], ["Events", 0]]
+  .reduce((moss, [tab, index]) => withCheck(moss, tab, planOfTheFort.markedRows(tab), index, true), movedUpTo(emptyMoss(), planOfTheFort.currentStart));
+const PROFILE_WITH_A_MOSS_SEED = { ...PROFILE_WITH_KEEP_SEED, [mossKey(SEEDED_PROFILE.activeWeightsId)]: JSON.stringify(mossWithChecks) };
 const PROFILE_WITH_EMOJI_KEEP_SEED = { ...PROFILE_WITH_KEEP_SEED, [SEEDED_KEEP_KEY]: championKeepWithEmojisSeed };
 // The scenario that uploads a slab runs inside the page, which cannot be handed bytes. They ride in on
 // a storage record the scenario reads and removes before it builds the file.
@@ -498,7 +507,50 @@ const expectGridGameChrome = () => {
     : "expected side-by-side game chrome";
 };
 
+/** Shows all fourteen days of the Overview's tasks and events, with the folded menu open on a phone. */
+const showEveryBox = async () => {
+  const menu = document.querySelector("details.menu");
+  if (menu instanceof HTMLDetailsElement && getComputedStyle(menu.querySelector("summary")).display !== "none") menu.open = true;
+  for (let attempt = 0; attempt < 50 && document.querySelector("#fortnight .moss-reset") === null; attempt += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  for (const button of document.querySelectorAll("#fortnight button")) if (/^All 14 days of (Tasks|Events)/.test(button.textContent)) button.click();
+  const boxes = document.querySelectorAll("#fortnight .moss-box");
+  const done = document.querySelectorAll("#fortnight .moss-box:checked");
+  return (boxes.length === 10 && done.length === 5) || `expected ten boxes with five checked, found ${boxes.length} with ${done.length}`;
+};
+
+/** Opens the pop-up that asks before the fortnight is reset. */
+const openResetFortnight = async () => {
+  const resetButton = () => [...document.querySelectorAll("#fortnight .moss-reset")].find((button) => button.textContent === "Reset fortnight");
+  for (let attempt = 0; attempt < 50 && resetButton() === undefined; attempt += 1) {
+    await new Promise((resolve) => setTimeout(resolve, 100));
+  }
+  if (resetButton() === undefined) return "the Reset fortnight button is not shown";
+  resetButton().click();
+  return true;
+};
+
 export const OPENED_ELEMENT_ROUTES = [
+  // Tasks and events checked off, and the pop-up that asks before a reset.
+  ...[["tasks and events checked off", undefined], ["tasks and events checked off, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+    route: "/fortknight/",
+    seed: PROFILE_WITH_A_MOSS_SEED,
+    label,
+    shots: true,
+    viewport,
+    waitFor: "#fortnight .moss-done",
+    open: showEveryBox,
+  })),
+  ...[["reset fortnight", undefined], ["reset fortnight, phone", { width: 320, height: 640 }]].map(([label, viewport]) => ({
+    route: "/fortknight/",
+    seed: PROFILE_WITH_A_MOSS_SEED,
+    label,
+    shots: true,
+    viewport,
+    waitFor: "dialog.changes-dialog[open] .moss-not-done li",
+    open: openResetFortnight,
+  })),
   {
     route: "/games/food-pyramid/",
     seed: { "beinsiculous.games.food-pyramid.scores": foodPyramidScores, "beinsiculous.games.breakout.scores": formerKeyScores },

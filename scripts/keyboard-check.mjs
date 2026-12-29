@@ -11,6 +11,8 @@
 //    one row over the editor and one under it, and the rest of the window is the editor's. With
 //    Full description open the editor keeps its bars and some of what is under them. The same clear
 //    of a notch and a home bar, and at twice the text the header's links never meet.
+// 6. A task checked off with Space keeps the focus on its box and its tab on all fourteen days, and a
+//    reset's pop-up opens on Cancel and closes by Escape back to its button.
 //
 // Focus-ring contrast against custom backgrounds cannot be verified mechanically here and stays
 // a human visual check.
@@ -52,6 +54,7 @@ if (only && filteredRoutes.length === 0) {
   process.exit(1);
 }
 
+const OVERVIEW_ROUTE = "/fortknight/";
 const MIDI_EVIL_ROUTE = "/midi-evil/play/";
 // The smallest phones the buttons under its canvas stay in view on, upright and on its side.
 const MIDI_EVIL_SMALL_PHONES = [[320, 568], [640, 360], [390, 664], [664, 390], [568, 320]];
@@ -362,6 +365,44 @@ async function midiEvilWholeDescriptionFindings(page, canvasId, described) {
   return findings;
 }
 
+// The Overview's Tasks tab, on a profile whose moss is empty, worked by keys alone.
+async function mossFindings(page) {
+  const findings = [];
+  const focused = () => page.evaluate(() => {
+    const element = document.activeElement;
+    return { name: (element?.getAttribute("aria-label") ?? element?.textContent ?? "").trim(), box: [...document.querySelectorAll("#fortnight .moss-box")].indexOf(element) };
+  });
+  const section = page.locator("#fortnight section.panel", { has: page.locator("h3", { hasText: /^Tasks$/ }) });
+  const all = section.getByRole("button", { name: /^All 14 days/ });
+  await all.focus();
+  await page.keyboard.press("Enter");
+  const boxCount = await section.locator(".moss-box").count();
+  if (boxCount < 2) return [`all fourteen days of Tasks show ${boxCount} box(es)`];
+  await section.locator(".moss-box").nth(1).focus();
+  const before = await focused();
+  await page.keyboard.press("Space");
+  const wasSaid = await page.waitForFunction(() => document.getElementById("keepOverviewStatus").textContent.startsWith("Checked off: "), null, { timeout: 5000 }).then(() => true, () => false);
+  if (!wasSaid) findings.push("Space on a task's box was not said in the page's status");
+  const after = await focused();
+  if (after.box !== before.box || after.box === -1) findings.push(`after a check the focus is on '${after.name}', not on the box`);
+  if (!(await section.locator(".moss-box").nth(1).isChecked())) findings.push("Space did not check the task's box");
+  if ((await all.getAttribute("aria-pressed")) !== "true" || (await section.locator(".moss-box").count()) !== boxCount) {
+    findings.push("after a check the tab no longer shows all fourteen days");
+  }
+
+  await section.getByRole("button", { name: "Reset tasks" }).focus();
+  await page.keyboard.press("Enter");
+  if ((await page.locator("dialog[open]").count()) !== 1) return [...findings, "Enter on Reset tasks opened no pop-up"];
+  const opened = await focused();
+  if (opened.name !== "Cancel") findings.push(`the reset pop-up opens with the focus on '${opened.name}', not on Cancel`);
+  await page.keyboard.press("Escape");
+  if ((await page.locator("dialog[open]").count()) !== 0) findings.push("Escape did not close the reset pop-up");
+  const closed = await focused();
+  if (closed.name !== "Reset tasks") findings.push(`the reset pop-up closed to '${closed.name}', not to its button`);
+  if (!(await section.locator(".moss-box").nth(1).isChecked())) findings.push("Escape from the reset pop-up unchecked a task");
+  return findings;
+}
+
 const SEGMENTED_INPUT_SELECTOR = 'input[type="date"], input[type="time"], input[type="datetime-local"]';
 
 async function walkPageByTab(page, expectedCount, isModal, editorCanvasId, editorLeave) {
@@ -471,6 +512,12 @@ try {
     for (const finding of findings) {
       failures.push(`${route}: ${finding}`);
     }
+  }
+  if (filteredRoutes.includes(OVERVIEW_ROUTE)) {
+    await mainPage.goto(`http://localhost:${port}${OVERVIEW_ROUTE}`, { waitUntil: "networkidle" });
+    await mainPage.waitForSelector("#fortnight .moss-reset", { timeout: 5000 });
+    analyzedPages += 1;
+    for (const finding of await mossFindings(mainPage)) failures.push(`${OVERVIEW_ROUTE} (checking off): ${finding}`);
   }
   await mainContext.close();
 
