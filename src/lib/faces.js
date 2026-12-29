@@ -4,7 +4,7 @@
 // public/app/shared/themes.css). The studio pages of beinsiculous.com — including /profile/ — use their own
 // layout entirely (src/layouts/BaseLayout.astro).
 import { withBase } from "./paths.js";
-import { STONES } from "./slab/contract.js";
+import { SLAB_TABS, STONES } from "./slab/contract.js";
 
 export const FACES = {
   fortknight: { id: "fortknight", label: "FortKnight", logo: "🏰🛡️", favicon: "🗡️", theme: "fort-knight", home: "fortknight/", blurb: "a fort’s fortnight: upload a slab, make keeps, and see the fourteen days" },
@@ -32,10 +32,21 @@ export function stoneOptionsPath(stoneKey) {
  *  stones they are cut into: such a tab is on no stone's page, so it is changed here and not on its
  *  stone's options page. It is no stone, and has no page but this one. */
 export const HIDDEN_OPTIONS = Object.freeze({ key: "hidden", name: "Hidden", path: "hidden/options/" });
-/** Every options menu, as `{ key, name, path }`, in the order the stones are listed, with Hidden last. */
+/** The categories a stone's tabs are, as a person writes them and joined as a sentence would:
+ *  `Cleaning`, or `Shopping, Events and Tasks`. */
+function categoriesOf(stone) {
+  const categories = stone.tabs.map((tab) => SLAB_TABS.find((entry) => entry.tab === tab).category);
+  return categories.length === 1 ? categories[0] : `${categories.slice(0, -1).join(", ")} and ${categories.at(-1)}`;
+}
+/** Every options menu, as `{ key, name, label, path }`, in the order the stones are listed, with Hidden
+ *  last. `label` is what a link to the menu says: the categories it changes, since that is what a
+ *  person comes to change, and not the stone's name. */
 export function optionsMenus() {
   const stones = [STONES.find((stone) => stone.key === OVERVIEW_STONE), ...stonesWithAPage()];
-  return [...stones.map((stone) => ({ key: stone.key, name: stone.name, path: stoneOptionsPath(stone.key) })), HIDDEN_OPTIONS];
+  return [
+    ...stones.map((stone) => ({ key: stone.key, name: stone.name, label: categoriesOf(stone), path: stoneOptionsPath(stone.key) })),
+    { ...HIDDEN_OPTIONS, label: HIDDEN_OPTIONS.name },
+  ];
 }
 /** The face’s menu: the Keep page, the eight stones, Achievements. The bar shows the stones
  *  behind one Stones dropdown. Fort Knight leads them and opens the Overview, which draws that stone,

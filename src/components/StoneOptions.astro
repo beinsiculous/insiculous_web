@@ -87,7 +87,7 @@ const otherMenus = optionsMenus().filter((menu) => menu.key !== stone.key);
   <nav class="panel" id="optionsMenus" aria-labelledby="optionsMenusHeading" hidden>
     <h2 id="optionsMenusHeading">Other options</h2>
     <ul class="options-menus" role="list">
-      {otherMenus.map((menu) => <li data-menu={menu.key}><a href={facePath("fortknight", menu.path)}>{menu.name} options</a></li>)}
+      {otherMenus.map((menu) => <li data-menu={menu.key}><a href={facePath("fortknight", menu.path)}>{menu.label} options</a></li>)}
     </ul>
   </nav>
 </FaceLayout>
