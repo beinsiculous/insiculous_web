@@ -17,7 +17,7 @@ import { DAYS_IN_A_FORTNIGHT } from "../slab/contract.js";
 import { FIXED_TYPE_OF_TAB } from "../slab/tab-types.js";
 import { normalizeName, peopleNamed } from "../slab/normalize.js";
 import { changesBetween } from "./changes.js";
-import { kindOfColumn, kindOfValue } from "./editable-tab.js";
+import { dayWordsOf, kindOfColumn, kindOfValue } from "./editable-tab.js";
 import { codesOf, headerThatSaysWhose, isOneOfTheirRows, knightsPeople } from "./knights-rows.js";
 import { headersOfRows, readKeep, rowsOfType } from "./read-keep.js";
 
@@ -135,6 +135,7 @@ export function knightsTab(keep, tab) {
     choices: takesRows
       ? Object.fromEntries([["Day Key", DAY_KEYS], [whose, people.written]].filter(([header]) => headers.includes(header)))
       : {},
+    choiceWords: takesRows && headers.includes("Day Key") ? { "Day Key": dayWordsOf(rowsOfType(keep, "days")) } : {},
     waiting: {},
     locked: stone.types[tab] === "people"
       ? Object.fromEntries(HEADERS_ONLY_A_CHAMPION_CHANGES.filter((header) => headers.includes(header)).map((header) => [header, "Changed by your fort’s Champion."]))

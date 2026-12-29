@@ -111,15 +111,16 @@ export function drawTabEditor(model, idPrefix) {
   }
 
   /** A dropdown of what a cell may say. The cell's own value is always among them, so a cell nobody
-   *  touches stays as it is written, in whatever letter case; and nothing is chosen for a blank one. */
-  function dropdown(choices, value, isNeeded) {
+   *  touches stays as it is written, in whatever letter case; and nothing is chosen for a blank one.
+   *  `words` gives a choice what the dropdown says for it, where that is more than the value. */
+  function dropdown(choices, value, isNeeded, words) {
     const select = element("select");
     const options = [...choices];
     if (shown(value) !== "" && !options.includes(shown(value))) options.push(shown(value));
     select.appendChild(element("option", null, isNeeded ? "Choose…" : "Nothing"));
     select.firstChild.value = "";
     for (const choice of options) {
-      const option = element("option", null, choice);
+      const option = element("option", null, Object.hasOwn(words, choice) ? words[choice] : choice);
       option.value = choice;
       select.appendChild(option);
     }
@@ -164,7 +165,7 @@ export function drawTabEditor(model, idPrefix) {
     const choices = Object.hasOwn(model.choices, header) ? model.choices[header] : null;
     const ownKind = choices !== null ? "choice" : kindOfValue(value) ?? kind;
     // A one-line input drops a cell's line breaks, so a cell with several lines gets a text area.
-    const input = choices !== null ? dropdown(choices, value, isNeeded) : element(hasSeveralLines(value) ? "textarea" : "input");
+    const input = choices !== null ? dropdown(choices, value, isNeeded, model.choiceWords?.[header] ?? {}) : element(hasSeveralLines(value) ? "textarea" : "input");
     input.id = id;
     input.required = isNeeded;
     const refusal = element("p", "row-editor-refusal");

@@ -41,6 +41,14 @@ const CHOICES_COME_FROM = Object.freeze({
 const DAY_KEYS = Array.from({ length: DAYS_IN_A_FORTNIGHT }, (unused, index) => String(index + 1));
 const filled = (value) => value !== null && value !== undefined && value !== "";
 
+/** What a `Day Key` dropdown says for each day of `dayRows`, the rows of a days tab: the key and
+ *  its weekday, as `1 Sunday`, by the key as a dropdown holds it. A day with no weekday to say has
+ *  no entry, and the dropdown says its key alone. */
+export function dayWordsOf(dayRows) {
+  const said = dayRows.filter((row) => filled(row["Day Key"]) && typeof row.Weekday === "string" && row.Weekday.trim() !== "");
+  return Object.fromEntries(said.map((row) => [String(row["Day Key"]), `${row["Day Key"]} ${row.Weekday.trim()}`]));
+}
+
 /** What a cell under `header` of `tab` of `slab` may say, when the reader holds it to a list, and
  *  otherwise null. A `Category` or a `Responsibility` cell may also name several people joined by
  *  `&`: a joining the column already holds is among the choices, and a new one is written in the
@@ -168,7 +176,9 @@ export function kindOfColumn(rows, header) {
 /** The `tab` of `slab`, a slab that read as the fort `fortName`, for an options page: `headers` in
  *  the slab's order, `rows` each `{ rowNumber, cells, formulas, fixed }`, `kinds` giving each header
  *  the kind a blank cell under it takes, `choices` giving a header whose cells take one of a few
- *  values the list of them, `waiting` giving a header whose dropdown waits on saved changes the
+ *  values the list of them, `choiceWords` giving a header whose dropdown says more than the value
+ *  it writes what it says for each value (the days of an events or tasks tab, each with its
+ *  weekday), `waiting` giving a header whose dropdown waits on saved changes the
  *  sentence that says so, `needed` the headers whose cell cannot be left blank, whether rows
  *  `canBeAdded` and `canBeRemoved`, whether the tab `isOffScreen`, and `note`, a sentence about the
  *  whole tab or null, `swap` what a days tab's rhythm column becomes when its two names change
@@ -202,6 +212,8 @@ export function editableTab(slab, tab, fortName, changes = []) {
     })),
     kinds: Object.fromEntries(headers.map((header) => [header, kindOfColumn(rows, header)])),
     choices: Object.fromEntries(headers.map((header) => [header, choicesOf(slab, tab, header, fortName)]).filter(([, choices]) => choices !== null)),
+    // The days tab's own rows say their weekday in the box beside the key, where it is changed.
+    choiceWords: !holdsTheDays && headers.includes("Day Key") && needed.includes("Day Key") ? { "Day Key": dayWordsOf(slab.tabs[tabOfType(slab.types, "days")] ?? []) } : {},
     waiting: Object.fromEntries(Object.entries(waitsOn).map(([header, what]) => [header, `Changed here ${what}`])),
     needed,
     canBeAdded: headers.length > 0 && !holdsTheDays && neededAndWaiting === undefined,

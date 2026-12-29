@@ -133,6 +133,7 @@ test('a knight with no tasks adds one', async () => {
   const model = knightsTab(keep, 'Tasks');
   assert.equal(model.canBeAdded, true);
   assert.deepEqual(model.choices.Category, ['JV']);
+  assert.match(model.choiceWords['Day Key']['6'], /^6 \w+day$/);
   const changed = edited(keep, [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '6', Category: 'JV', Subject: 'Pets', Description: 'Walk Biscuit' } }]);
   assert.deepEqual(tasksOf(changed), [{ 'Day Key': 6, Category: 'JV', Subject: 'Pets', Description: 'Walk Biscuit' }]);
 });

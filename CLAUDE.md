@@ -296,7 +296,9 @@ cell where the tab has that column on the screen and the row has it filled (M, 2
 tab must have the column and the events tab is read for it) and otherwise by its row number and its
 first cells, the off-screen tabs and
 columns included (`editable-tab.js` works out the model, `row-editor.js` draws it): an input's kind
-comes from the shape of the value, a cell that takes one of a few values is a dropdown (a day key, a
+comes from the shape of the value, a cell that takes one of a few values is a dropdown (a day key,
+said with its weekday on the events and tasks tabs, as `1 Sunday`, and written as the key alone
+(M, 2026-12-28; `choiceWords`), a
 weekday, a `Keep`, a `Category`, a `Responsibility`, the room a day inspects; the cell's own value
 is always among them, so several people joined by `&` are a choice once the column holds them, and
 a new joining is written in the spreadsheet), a dropdown whose choices come from columns a Champion
