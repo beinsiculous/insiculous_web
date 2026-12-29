@@ -1,16 +1,17 @@
-// What this browser holds for the site apart from a profile's own record, slab and keep: the
+// What this browser holds for the site apart from a profile's own record, slab, keep and moss: the
 // achievements, the games' saves and settings, the display preferences and the game-editor projects.
 // None of it belongs to one profile. Every profile on the device shares it, so it is deleted only
 // when a person asks for everything to go (delete-profile.js).
 import { GAME_PROGRESS_LOCK } from "./game-progress-lock.js";
 import { KEEP_KEY_PREFIX, SAVED_KEEP_KEY_PREFIX } from "./keeps/keep-store.js";
 import { SAVED_SLAB_KEY_PREFIX, SLAB_KEY_PREFIX } from "./keeps/slab-store.js";
+import { MOSS_KEY_PREFIX } from "./moss/moss-store.js";
 import { PLAYER_MIRROR_KEY } from "./shared/player-mirror.js";
 
 /** Every key the site stores under starts with this, but for the profiles' record (user-settings.js). */
 const SITE_KEY_PREFIX = "beinsiculous.";
-/** What a profile that stays keeps: its keep, its slab and the changes saved to either. */
-const A_PROFILES_OWN_PREFIXES = Object.freeze([KEEP_KEY_PREFIX, SAVED_KEEP_KEY_PREFIX, SLAB_KEY_PREFIX, SAVED_SLAB_KEY_PREFIX]);
+/** What a profile that stays keeps: its keep, its slab, the changes saved to either, and its moss. */
+const A_PROFILES_OWN_PREFIXES = Object.freeze([KEEP_KEY_PREFIX, SAVED_KEEP_KEY_PREFIX, SLAB_KEY_PREFIX, SAVED_SLAB_KEY_PREFIX, MOSS_KEY_PREFIX]);
 
 /** The database the game editors keep their projects in (the engine's playground store). */
 export const EDITOR_PROJECTS_DATABASE = "beinsiculous.playground";

@@ -15,6 +15,7 @@ import { profilePictureOf } from "../shared/player-code.js";
 import {
   announceProfiles, activeWeights, createProfile, deleteProfile, emptyProfile, forgetDeviceDefaultProfileId, loadSettings, loadSettingsToChange, newProfileId, profileIds, renameProfile, saveSettings, setActiveWeights, takenProfileIds,
 } from "../shared/user-settings.js";
+import { announceMossChange, forgetMoss, mossKey, storedMossText } from "../moss/moss-store.js";
 import { announceKeepChange, forgetSavedKeep, keepKey, keepProfileIds, readStoredKeep, savedKeepKey, savedKeepProfileIds, storedKeepText, storedSavedKeepText } from "./keep-store.js";
 import { forgetSavedSlab, forgetSlab, savedSlabKey, savedSlabProfileIds, setSlabText, slabProfileIds, slabText, storedSavedSlabText, storedSlabText } from "./slab-store.js";
 
@@ -194,7 +195,7 @@ export function saveSlabToActiveProfile(name, bytes, expectedProfileId) {
   return profileId;
 }
 
-/** Rename a profile and move its keep, its saved keep, its slab and its saved slab with it. Returns the new id. The keep is written under the new
+/** Rename a profile and move its keep, its saved keep, its slab, its saved slab and its moss with it. Returns the new id. The keep is written under the new
  *  name before the settings are saved and removed from the old name only after, so a refusal part-way
  *  leaves the profile and its keep where they were.
  *
@@ -217,18 +218,21 @@ export function renameProfileWithKeep(fromId, typedName, change) {
   const itsSlabText = storedSlabText(fromId);
   const itsSavedSlabText = storedSavedSlabText(fromId);
   const itsSavedKeepText = storedSavedKeepText(fromId);
+  const itsMossText = storedMossText(fromId);
   if (keepText !== null) localStorage.setItem(keepKey(newId), keepText);
   try {
     if (itsSavedKeepText !== null) localStorage.setItem(savedKeepKey(newId), itsSavedKeepText);
     // The slabs move as the keep does: written under the new name first, removed from the old last.
     if (itsSlabText !== null) setSlabText(newId, itsSlabText);
     if (itsSavedSlabText !== null) localStorage.setItem(savedSlabKey(newId), itsSavedSlabText);
+    if (itsMossText !== null) localStorage.setItem(mossKey(newId), itsMossText);
     saveSettings(settings);
   } catch (error) {
     if (keepText !== null) restoreKeepText(newId, null);
     if (itsSlabText !== null) forgetSlab(newId);
     if (itsSavedSlabText !== null) forgetSavedSlab(newId);
     if (itsSavedKeepText !== null) forgetSavedKeep(newId);
+    if (itsMossText !== null) forgetMoss(newId);
     throw error;
   }
   if (itsSavedKeepText !== null) forgetSavedKeep(fromId);
@@ -238,10 +242,14 @@ export function renameProfileWithKeep(fromId, typedName, change) {
     restoreKeepText(fromId, null);
     announceKeepChange();
   }
+  if (itsMossText !== null) {
+    forgetMoss(fromId);
+    announceMossChange();
+  }
   return newId;
 }
 
-/** Delete a profile, its keep, its saved keep, its slab and its saved slab. The settings are saved first: if that is refused the keep is untouched,
+/** Delete a profile, its keep, its saved keep, its slab, its saved slab and its moss. The settings are saved first: if that is refused the keep is untouched,
  *  and once it succeeds the keep is removed, so deleting a profile never leaves its keep behind.
  *
  *  With `carryPlayer`, the last profile's code, color, looks and picture are kept: a player lives on a profile
@@ -269,11 +277,14 @@ export function deleteProfileWithKeep(profileId, { carryPlayer = false } = {}) {
   }
   saveSettings(settings);
   const hadKeep = storedKeepText(profileId) !== null;
+  const hadMoss = storedMossText(profileId) !== null;
   restoreKeepText(profileId, null);
   forgetSavedKeep(profileId);
   forgetSlab(profileId);
   forgetSavedSlab(profileId);
+  forgetMoss(profileId);
   if (hadKeep) announceKeepChange();
+  if (hadMoss) announceMossChange();
   return carriedTo;
 }
 

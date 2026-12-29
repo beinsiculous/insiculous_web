@@ -403,6 +403,28 @@ function checkCategoryCells(tab, { rows, columnOf }, people, peopleTab) {
   }
 }
 
+/** A day may not hold the same task twice. A page tells a day's tasks apart by what they say on the
+ *  screen, which is how a check stays with its task when rows move, so two that say the same in every
+ *  column the screen shows are refused. `starredHeaders` are the columns kept off the screen. */
+function checkTasksDiffer(tab, { rows }, starredHeaders) {
+  const rowOfWords = new Map();
+  for (const row of rows) {
+    const words = JSON.stringify(
+      Object.keys(row)
+        .filter((header) => !starredHeaders.includes(header) && row[header] !== null)
+        .sort()
+        .map((header) => [header, String(row[header]).trim()]),
+    );
+    const earlier = rowOfWords.get(words);
+    if (earlier !== undefined) {
+      throw new SlabRefusal(
+        `Rows ${earlier[ROW_NUMBER]} and ${row[ROW_NUMBER]} of the \`${tab}\` tab are the same task on day ${row["Day Key"]}; a day holds a task once, so change one of them or remove it.`,
+      );
+    }
+    rowOfWords.set(words, row);
+  }
+}
+
 /** The same room may not go by two names. A room is named on the rooms tab and inspected on the
  *  days tab; two spellings that differ only in letter case or spacing are one room named twice, and
  *  an inspection of a room the rooms tab does not list is a second name for some room it does.
@@ -586,6 +608,8 @@ export async function readSlab(bytes, fortName = DEFAULT_FORT_NAME) {
     const people = checkPeople(peopleTab, read[peopleTab]);
     checkResponsibilities(peopleTab, read[peopleTab], fortName);
     for (const tab of Object.keys(FIXED_TYPE_OF_TAB)) checkCategoryCells(tab, read[tab], people, peopleTab);
+    const tasksTab = Object.keys(FIXED_TYPE_OF_TAB).find((tab) => FIXED_TYPE_OF_TAB[tab] === "tasks");
+    checkTasksDiffer(tasksTab, read[tasksTab], starred[tasksTab] ?? []);
     const roomsTab = tabOfType.get("rooms");
     checkRooms(roomsTab === undefined ? null : { tab: roomsTab, rows: tabs[roomsTab] }, { tab: daysTab, rows: tabs[daysTab] });
     if (tabs[seasonStartsTab].length === 0) {

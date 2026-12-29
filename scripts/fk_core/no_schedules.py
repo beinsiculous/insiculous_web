@@ -19,6 +19,8 @@ The shapes it knows, and why they are that specific:
   * `meta.format == "beinsiculous-profile"` — a profile downloaded from /profile/ by
     src/lib/profile-download.js. It carries that profile's slab and keep whole.
   * `meta.format == "fort-knight-keep"` — a keep made from those stones by src/lib/keeps/make-keep.js.
+  * `meta.format == "fort-knight-moss"` — a moss (src/lib/moss/moss.js): the tasks and events a person
+    checked off, in the slab's own words, and their appointments.
 
 A bare `tasks` or `days` key is NOT the test, and that is the whole subtlety. `data/questionnaire.json`
 carries `tasks`, and `data/days.json` and `examples/workbook/days.json` carry `days` — committed files
@@ -62,6 +64,8 @@ def describe_schedule_document(parsed):
         return "a stone (meta.format is \"stone\")"
     if isinstance(meta, dict) and meta.get("format") == "fort-knight-keep":
         return "a Fort Knight keep (meta.format is \"fort-knight-keep\")"
+    if isinstance(meta, dict) and meta.get("format") == "fort-knight-moss":
+        return "a Fort Knight moss (meta.format is \"fort-knight-moss\")"
     if isinstance(meta, dict) and meta.get("format") == "beinsiculous-profile":
         return "a downloaded profile (meta.format is \"beinsiculous-profile\")"
     if {"meta", "calendar", "days", "tasks"} <= set(parsed):

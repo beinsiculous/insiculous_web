@@ -19,6 +19,7 @@ const { EDITOR_PROJECTS_DATABASE } = await import('../src/lib/device-data.js');
 const { GAME_PROGRESS_LOCK } = await import('../src/lib/game-progress-lock.js');
 const { keepKey, savedKeepKey } = await import('../src/lib/keeps/keep-store.js');
 const { savedSlabKey, slabKey } = await import('../src/lib/keeps/slab-store.js');
+const { mossKey } = await import('../src/lib/moss/moss-store.js');
 const { PLAYER_MIRROR_KEY } = await import('../src/lib/shared/player-mirror.js');
 const { SETTINGS_SCHEMA_VERSION, loadSettings, profileIds } = await import('../src/lib/shared/user-settings.js');
 
@@ -35,7 +36,7 @@ const SHARED_KEYS = [
 ];
 const PLAYER = { code: 'RV', color: 'red', looks: {} };
 
-/** A device with the profiles named, each with a slab, a keep and changes saved to both, and the
+/** A device with the profiles named, each with a slab, a keep, changes saved to both and a moss, and the
  *  browser's shared data beside them. */
 function aDevice(...ids) {
   device.clear();
@@ -43,7 +44,7 @@ function aDevice(...ids) {
   device.set('fortknight.user-settings', JSON.stringify({ schemaVersion: SETTINGS_SCHEMA_VERSION, activeWeightsId: ids[0], weightsProfiles }));
   device.set('fortknight.user-settings.v2-backup', JSON.stringify({ weightsProfiles }));
   for (const id of ids) {
-    for (const key of [keepKey(id), savedKeepKey(id), slabKey(id), savedSlabKey(id)]) device.set(key, '{}');
+    for (const key of ownKeys(id)) device.set(key, '{}');
   }
   for (const key of SHARED_KEYS) device.set(key, '{}');
 }
@@ -68,7 +69,7 @@ function aBrowser({ heldLocks = [], deletion = 'onsuccess' } = {}) {
   return deleted;
 }
 
-const ownKeys = (id) => [keepKey(id), savedKeepKey(id), slabKey(id), savedSlabKey(id)];
+const ownKeys = (id) => [keepKey(id), savedKeepKey(id), slabKey(id), savedSlabKey(id), mossKey(id)];
 const present = (keys) => keys.filter((key) => device.has(key));
 
 test('deleting the only profile with nothing saved leaves nothing of the site in the browser', async () => {
@@ -82,12 +83,13 @@ test('deleting the only profile with nothing saved leaves nothing of the site in
   assert.equal(device.has('fortknight.user-settings.v2-backup'), false, 'a copy of the profiles from before a migration is still the profile');
 });
 
-test('a keep stranded under a name no profile has goes with the last profile', async () => {
+test('a keep or a moss stranded under a name no profile has goes with the last profile', async () => {
   aDevice('rowan');
   aBrowser();
   device.set(keepKey('nobody'), '{}');
+  device.set(mossKey('nobody'), '{}');
   await deleteProfileFromThisDevice('rowan', { keepGameProgress: false });
-  assert.equal(device.has(keepKey('nobody')), false);
+  assert.deepEqual(present([keepKey('nobody'), mossKey('nobody')]), []);
 });
 
 test('deleting one of two profiles deletes the shared data and leaves the other profile its own', async () => {

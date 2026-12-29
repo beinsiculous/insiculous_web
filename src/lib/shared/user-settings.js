@@ -4,6 +4,7 @@
 import { DAY_KEY_ORDER } from "./fortknight-rules.js";
 import { keepProfileIds, savedKeepProfileIds } from "../keeps/keep-store.js";
 import { savedSlabProfileIds, slabProfileIds } from "../keeps/slab-store.js";
+import { mossProfileIds } from "../moss/moss-store.js";
 import { playerOf } from "./player-code.js";
 import { writePlayerMirror } from "./player-mirror.js";
 import { randomProfileName } from "./profile-names.js";
@@ -289,13 +290,14 @@ export function newProfileId(settings, typedName) {
   if (savedKeepProfileIds().includes(id)) throw new Error(`Changes to a keep are already saved on this device under the name ${id}. Choose another name, or delete those changes on the Profile page.`);
   if (slabProfileIds().includes(id)) throw new Error(`A slab is already saved on this device under the name ${id}. Choose another name, or delete that slab on the Profile page.`);
   if (savedSlabProfileIds().includes(id)) throw new Error(`Changes to a slab are already saved on this device under the name ${id}. Choose another name, or delete those changes on the Profile page.`);
+  if (mossProfileIds().includes(id)) throw new Error(`A moss is already saved on this device under the name ${id}. Choose another name.`);
   return id;
 }
 
 /** Every id newProfileId would refuse: the saved profiles, the active one even when it is not saved
- *  yet, and any name a keep is stored under. What a generated name must avoid. */
+ *  yet, and any name a keep, a slab or a moss is stored under. What a generated name must avoid. */
 export function takenProfileIds(settings) {
-  return [...new Set([...profileIds(settings), settings.activeWeightsId, ...keepProfileIds(), ...savedKeepProfileIds(), ...slabProfileIds(), ...savedSlabProfileIds()])];
+  return [...new Set([...profileIds(settings), settings.activeWeightsId, ...keepProfileIds(), ...savedKeepProfileIds(), ...slabProfileIds(), ...savedSlabProfileIds(), ...mossProfileIds()])];
 }
 
 /** The codes this device's profiles have, which a suggestion avoids. */

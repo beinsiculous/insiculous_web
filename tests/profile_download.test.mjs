@@ -19,6 +19,7 @@ const { profileDownload } = await import('../src/lib/profile-download.js');
 const { importProfile, profileIsOnThisDevice, readProfileFile } = await import('../src/lib/profile-import.js');
 const { keepKey } = await import('../src/lib/keeps/keep-store.js');
 const { slabKey, slabOfText, slabText, storedSlab } = await import('../src/lib/keeps/slab-store.js');
+const { mossKey } = await import('../src/lib/moss/moss-store.js');
 const { loadSettings, profileIds } = await import('../src/lib/shared/user-settings.js');
 
 const SLAB_BYTES = Uint8Array.from({ length: 70000 }, (unused, index) => index % 251);
@@ -100,6 +101,13 @@ test('a file that says the profile has no keep or slab removes the ones stored u
   assert.equal(importProfile(file), 'ash');
   assert.equal(device.has(keepKey('ash')), false);
   assert.equal(device.has(slabKey('ash')), false);
+  assert.equal(profileIsOnThisDevice('ash'), true);
+});
+
+test('a moss alone under a name counts as something on this device', () => {
+  device.clear();
+  assert.equal(profileIsOnThisDevice('ash'), false);
+  device.set(mossKey('ash'), 'not even readable');
   assert.equal(profileIsOnThisDevice('ash'), true);
 });
 

@@ -45,6 +45,11 @@ class DescribeScheduleDocumentTests(unittest.TestCase):
         profile = {"meta": {"format": "beinsiculous-profile", "version": 1}, "profile": {"name": "vale-fort"}, "slab": None, "keep": None}
         self.assertEqual(describe_schedule_document(profile), 'a downloaded profile (meta.format is "beinsiculous-profile")')
 
+    def test_it_names_a_moss(self):
+        moss = {"meta": {"format": "fort-knight-moss", "version": 1}, "fortnightStart": None,
+                "checked": {"Tasks": [], "Events": []}, "temporary": []}
+        self.assertEqual(describe_schedule_document(moss), 'a Fort Knight moss (meta.format is "fort-knight-moss")')
+
     def test_it_names_a_champion_keep(self):
         self.assertIn("Fort Knight champion keep", describe_schedule_document(KEEP_SEED))
 

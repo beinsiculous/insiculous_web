@@ -292,6 +292,7 @@ const REFUSALS = [
   ['an old-style day key', (tabs) => { rowsOf(tabs, 'Events')[1][0] = 'sun-a'; }, 'Cell A2 of the `Events` tab must be a day key, a whole number from 1 to 14, and it says `sun-a`.'],
   ['a blank day key', (tabs) => { rowsOf(tabs, 'Tasks')[4][0] = null; }, 'Cell A5 of the `Tasks` tab must be a day key, a whole number from 1 to 14, and it is blank.'],
   ['a day missing from Operations', (tabs) => { rowsOf(tabs, 'Operations').splice(9, 1); }, 'The `Operations` tab has no row for day 9; it needs days 1 to 14, once each.'],
+  ['the same task twice on one day', (tabs) => { const rows = rowsOf(tabs, 'Tasks'); rows.push([...rows.at(-1)]); }, 'Rows 8 and 9 of the `Tasks` tab are the same task on day 13; a day holds a task once, so change one of them or remove it.'],
   ['a day twice in Operations', (tabs) => { rowsOf(tabs, 'Operations')[9][0] = 8; }, 'The `Operations` tab has day 8 twice, in rows 9 and 10.'],
   ['a weekday not written in full', (tabs) => { rowsOf(tabs, 'Operations')[3][1] = 'Tue'; }, 'Cell B4 of the `Operations` tab must be a weekday written in full, such as Sunday, and it says `Tue`.'],
   ['weekdays that do not run on', (tabs) => { rowsOf(tabs, 'Operations')[3][1] = 'Friday'; }, 'Cell B4 of the `Operations` tab says Friday for day 3; counting on from day 1, a Sunday, it must be Tuesday.'],
