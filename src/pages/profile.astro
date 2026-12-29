@@ -82,36 +82,32 @@ const wardrobes = readGameWardrobes(games);
         <label><input type="checkbox" id="withKeepInput" checked /> With its keep or fort</label>
       </fieldset>
       <p class="muted" id="downloadProfileStatus" role="status"></p>
-      <p class="muted">Download profile saves one file holding this profile whole: its name, and the achievements and high scores recorded in this browser, with its slab and its keep or fort unless you untick them. Import profile reads such a file back, on this device or another, and makes that profile the active one; a part that is unticked, or that the file was downloaded without, leaves this device’s as it is. Import profile also restores a game progress backup this site exported on its own before. The file is made and read on this device and nothing is uploaded.</p>
-      <p class="muted">The name becomes the profile’s id — <code>family</code> gives the weights file <code>weights.family.json</code>. Renaming moves the saved answers under the new id. Profiles are switched from the dropdown in the header menu. A keep saved on a profile moves with it when it is renamed and is deleted with it. Delete profile asks first, and deletes the achievements, the high scores, the games’ settings and the game-editor projects in this browser as well unless you tick Save game progress. Your fortnight is on FortKnight’s <a href={facePath("fortknight")}>Overview</a>, shown from the keep saved on the active profile.</p>
+      <p class="muted">The file is made and read on this device. Nothing is uploaded.</p>
     </div>
   </section>
 
   <section class="panel">
     <h2>Keep</h2>
-    <p class="muted">
-      A keep is made from your fort’s slab on FortKnight’s <a href={facePath("fortknight", "keep/")}>Slabs to keep</a> page
-      and saved onto a profile, and the slab is saved beside it. Both stay on this device only: neither was ever uploaded and this site holds no copy of them.
-    </p>
+    <p class="muted">Made from your fort’s slab on <a href={facePath("fortknight", "keep/")}>My Fort</a>. Stored on this device only.</p>
     <p class="muted" id="keepStatus" role="status">Checking…</p>
     {/* What became of the saved slab, or the saved keep, when one of its two buttons was pressed. It takes the focus
         then, since the list under it is drawn again and the button pressed is gone. */}
     <p class="muted" id="savedSlabStatus" role="status" tabindex="-1"></p>
     {/* The profile's slab and the changes saved on the site, then the home file and the fort the
-        slab builds, drawn by src/lib/keeps/home-file-rows.js as on FortKnight's Slabs to keep page. */}
+        slab builds, drawn by src/lib/keeps/home-file-rows.js as on FortKnight's My Fort page. */}
     <ul class="keep-rows" id="keepRows" role="list"></ul>
     <div id="homeFiles"></div>
-    {/* The one file input behind every Replace button of the list. The buttons open it, so it is
+    {/* The one file input behind every Upload button of the list. The buttons open it, so it is
         out of the tab order and out of the accessibility tree itself. */}
     <input type="file" id="replaceKeepInput" accept="application/json,.json" hidden />
     <div id="strandedKeeps" hidden>
       <h3>Keeps and slabs without a profile</h3>
-      <p class="muted">These are stored on this device under a name no saved profile has. Nothing shows them, and they can be deleted here.</p>
+      <p class="muted">Stored on this device under a name no saved profile has.</p>
       <ul id="strandedKeepsList"></ul>
     </div>
     <div id="oldKeep" hidden>
       <h3>A keep from before the rebuild</h3>
-      <p class="muted">A keep in the format this site read before Fort Knight was rebuilt is still stored on this device. The site no longer reads it. Upload your slab to make a new one.</p>
+      <p class="muted">The site no longer reads it. Upload your slab to make a new one.</p>
       <div class="button-row">
         <button type="button" id="deleteOldKeepButton">Delete the old keep from this device</button>
       </div>
@@ -125,11 +121,7 @@ const wardrobes = readGameWardrobes(games);
        screen reader than a region nested in the page. -->
   <section class="panel" id="achievements">
     <h2>Achievements</h2>
-    <p class="muted">
-      Three kinds live here: the studio’s (Be Insiculous), the games’ and FortKnight’s. Only what
-      has been unlocked is listed; each game’s page lists its own in full. Everything is recorded
-      on this device only — nothing is uploaded, and no server holds a copy.
-    </p>
+    <p class="muted">Only what has been unlocked is listed. Recorded on this device only.</p>
     <div id="achievementsBoard" data-catalogs={JSON.stringify(catalogs)}></div>
     <div id="gameProgress">
       <div id="gameProgressRollup"></div>
@@ -154,10 +146,7 @@ const wardrobes = readGameWardrobes(games);
     </div>
     <p class="muted" id="deleteAchievementsStatus" role="status"></p>
     <p class="muted" id="gameProgressStatus" role="status"></p>
-    <p class="muted">All players in this browser share scores and achievements, including guests.
-      A game that wears your profile’s look shows it in its row above, with an Edit button. Any other
-      game keeps its own list, under <strong>Players</strong> on its title screen.
-      Game achievements and high scores travel in a profile’s file, with Download profile and Import profile above. Importing or deleting them leaves players and outfits in place. Close or reload old game tabs before importing or deleting.</p>
+    <p class="muted">All players in this browser share scores and achievements. Close other game tabs before importing or deleting.</p>
   </section>
 
   <script type="application/json" id="wardrobes" is:inline set:html={JSON.stringify(wardrobes).replaceAll("<", "\\u003c")} />
@@ -648,7 +637,7 @@ const wardrobes = readGameWardrobes(games);
       // here, and the row says why they have nothing to do while the two slabs match.
       const count = slabs?.ok ? slabs.changes.length : 0;
       const label = !hasSavedChanges
-        ? "Changes saved on this site: none. The saved slab and the profile’s slab match, so there is nothing to make the profile’s and nothing to delete."
+        ? "Changes saved on this site: none."
         : slabs?.ok
           ? `Changes saved on this site: ${count}, in this browser only and not yet in the profile’s slab.`
           : `Changes saved on this site, which cannot be listed. ${slabs?.reason ?? "The slab could not be read."}`;
@@ -685,11 +674,11 @@ const wardrobes = readGameWardrobes(games);
     // saved keep was left on it.
     const keepTexts = keepTextsOf(profileId);
     const hasSavedKeepChanges = keepTexts.savedText !== null;
-    if (hasSavedKeepChanges || (stored.status === "keep" && !isAChampions)) {
+    if (hasSavedKeepChanges || (stored.status === "keep" && stored.keep.meta.type !== "Champion")) {
       const keeps = hasSavedKeepChanges ? readKeepsOf(keepTexts) : null;
       const count = keeps?.ok ? keeps.changes.length : 0;
       const label = !hasSavedKeepChanges
-        ? "Changes saved to the keep on this site: none. The saved keep and the profile’s keep match, so there is nothing to make the profile’s and nothing to delete."
+        ? "Changes saved to the keep on this site: none."
         : keeps.ok
           ? `Changes saved to the keep on this site: ${count}, in this browser only and not yet in the profile’s keep.`
           : `Changes saved to the keep on this site, which cannot be listed. ${keeps.reason}`;
@@ -981,7 +970,7 @@ const wardrobes = readGameWardrobes(games);
     border-radius: 6px;
   }
 
-  /* The rows src/lib/keeps/home-file-rows.js draws. The face has the same three rules in
+  /* The rows src/lib/keeps/home-file-rows.js draws. The face has the same rules in
      src/styles/faces.css, for /fortknight/keep/: change one, change the other. */
   .keep-rows, #homeFiles :global(.keep-rows) {
     margin: 0 0 1rem;
@@ -1001,5 +990,21 @@ const wardrobes = readGameWardrobes(games);
   .keep-rows :global(.keep-row-name), #homeFiles :global(.keep-row-name) {
     flex: 1 1 12rem;
     overflow-wrap: anywhere;
+  }
+
+  #homeFiles :global(.keep-row-head), #homeFiles :global(.keep-row-buttons) {
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  #homeFiles :global(.keep-row-head .keep-row-name) {
+    flex: 0 1 auto;
+  }
+
+  #homeFiles :global(.saved-fort > .keep-row-buttons) {
+    margin: 0 0 1rem;
   }
 </style>

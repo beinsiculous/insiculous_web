@@ -7,13 +7,13 @@ import { keepKey } from '../src/lib/keeps/keep-store.js';
 import { keepsOfSlab } from '../src/lib/keeps/keeps-of-slab.js';
 import { withKnightsEdits } from '../src/lib/keeps/knights-keep.js';
 import { readKeepText } from '../src/lib/keeps/read-keep.js';
-import { readReturnedKeep, sortKnightsChanges, takeReturnedKeep } from '../src/lib/keeps/returned-keep.js';
+import { readReturnedKeep, sortKnightsChanges, takeReturnedGuestsKeep, takeReturnedKeep } from '../src/lib/keeps/returned-keep.js';
 import { saveEdits, slabTextsOf } from '../src/lib/keeps/saved-slab.js';
 import { slabKey, slabOfText, slabText, storedSavedSlabText, storedSlabText } from '../src/lib/keeps/slab-store.js';
 import { takeChanges } from '../src/lib/keeps/take-changes.js';
 import { createProfile, loadSettings, saveSettings } from '../src/lib/shared/user-settings.js';
 import { readSlab } from '../src/lib/slab/read-slab.js';
-import { buildSlabFile, inventedTabs, inventedTabsMoved, inventedTabsWithStars, rowsOf } from './slab_fixture.mjs';
+import { buildSlabFile, inventedTabs, inventedTabsMoved, inventedTabsWithStars, rowsOf, withAGuestsKeep } from './slab_fixture.mjs';
 
 const PROFILE = 'vale-fort';
 const JUNIPER = Object.freeze({ type: 'Knight', person: 'JV' });
@@ -107,12 +107,12 @@ test('a file that is not a keep, a Champion\'s on a knight\'s row, another knigh
   const keeps = await championsProfile();
   assert.match(readReturnedKeep('{"meta": {}}', JUNIPER, 'FortKnight').reason, /not a keep|not .*keep/i);
   assert.equal(readReturnedKeep('not json', JUNIPER, 'FortKnight').reason, 'That file is not readable JSON.');
-  assert.equal(readReturnedKeep(JSON.stringify(keeps.RV), JUNIPER, 'FortKnight').reason, 'That file is RV’s fort, and Replace was pressed on JV’s keep.');
-  assert.equal(readReturnedKeep(JSON.stringify(keeps.AV), JUNIPER, 'FortKnight').reason, 'That file is AV’s keep, and Replace was pressed on JV’s keep.');
+  assert.equal(readReturnedKeep(JSON.stringify(keeps.RV), JUNIPER, 'FortKnight').reason, 'That file is RV’s fort, and Upload was pressed on JV’s keep.');
+  assert.equal(readReturnedKeep(JSON.stringify(keeps.AV), JUNIPER, 'FortKnight').reason, 'That file is AV’s keep, and Upload was pressed on JV’s keep.');
   // A file that says it is a Champion's and JV's is no knight's keep either.
   const claimed = inItsFile(keeps.JV);
   claimed.meta.type = 'Champion';
-  assert.equal(readReturnedKeep(JSON.stringify(claimed), JUNIPER, 'FortKnight').reason, 'That file is JV’s fort, and Replace was pressed on JV’s keep.');
+  assert.equal(readReturnedKeep(JSON.stringify(claimed), JUNIPER, 'FortKnight').reason, 'That file is JV’s fort, and Upload was pressed on JV’s keep.');
   const elsewhere = inItsFile(keeps.JV);
   elsewhere.meta.fort = 'Hollow Fort';
   assert.equal(readReturnedKeep(JSON.stringify(elsewhere), JUNIPER, 'FortKnight').reason, 'That file is of the fort Hollow Fort, and this profile’s slab is the fort FortKnight’s.');
@@ -215,6 +215,19 @@ test('a row changed in the slab since the keep was handed out is rejected', asyn
   assert.equal(reasonOf(questions.asked.sorted, /row 4/), 'Row 4 of the slab’s Tasks tab is not as it was when this change was made.');
   assert.equal(outcome.taken.length, 2);
   assert.equal((await tasksOfSlab()).includes('Pack the gym bag'), true);
+});
+
+test('a keep that comes back naming a guest Guest is rejected: only the Champion names the row of the Guest\'s keep', async () => {
+  const tabs = withAGuestsKeep(inventedTabs());
+  rowsOf(tabs, 'Friends&Family')[2][17] = 'CR';
+  const keeps = await championsProfile(tabs);
+  const keep = inItsFile(keeps.JV);
+  rowOf(keep, 'Friends&Family', 6).Name = 'guest';
+  const sorted = sortKnightsChanges(await profilesSlab(), keep, 'JV', 'FortKnight');
+  assert.deepEqual(sorted.map((entry) => [entry.status, entry.reason]), [['rejected', 'The name Guest is the row of the Guest’s keep, which only the fort’s Champion names.']]);
+  // Upload pressed on a knight's row with the Guest's keep chosen says whose file it is without a code.
+  const outcome = await take(keeps.GS, answering());
+  assert.deepEqual([outcome.status, outcome.reason], ['refused', 'That file is the Guest’s keep, and Upload was pressed on JV’s keep.']);
 });
 
 test('a change to Code, Keep, Responsibility or a formula, to a row not theirs, an added Work row, a removed Friends&Family row and a task renamed to someone not theirs are each rejected with a reason', async () => {
@@ -477,7 +490,7 @@ test('a change another tab saves just after the saved changes were settled stops
   };
   const questions = answering({ savedChanges: 'delete' });
   const outcome = await take(returned, questions);
-  assert.deepEqual(outcome, { status: 'refused', reason: 'Another tab saved a change to the slab meanwhile, so the keep was not looked at. Press Replace again.', settled: 'deleted' });
+  assert.deepEqual(outcome, { status: 'refused', reason: 'Another tab saved a change to the slab meanwhile, so the keep was not looked at. Press Upload again.', settled: 'deleted' });
   assert.equal(questions.asked.sorted, null);
   assert.equal((await tasksOfSlab()).includes('Beat the mats'), false);
   assert.equal(storedSavedSlabText(PROFILE), otherTabsSave);
@@ -595,4 +608,161 @@ test('a keep handed out before the fort moved its tabs has each change to a move
     ['Friends&Family', 'rejected', 'The slab’s Friends&Family tab was the people tab when this change was made and is a plain tab now.'],
     ['Tasks', 'ready', undefined],
   ]);
+});
+
+// ----- the Guest's keep comes back -----
+
+const takeGuests = (keep, questions = answering()) => takeReturnedGuestsKeep({ profileId: PROFILE, text: JSON.stringify(keep) }, questions);
+const peopleOfSlab = async () => (await profilesSlab()).tabs['Friends&Family'];
+const setInGuestsRow = (keep, cells) => edited(keep, Object.entries(cells).map(([header, value]) => ({ kind: 'set', tab: 'Friends&Family', rowIndex: 0, header, value })));
+
+test('a Guest\'s keep with a name of the guest\'s own is saved as a guest on the slab once its Champion ticks it', async () => {
+  const keeps = await championsProfile(withAGuestsKeep(inventedTabs()));
+  const rowsBefore = (await peopleOfSlab()).length;
+  const named = setInGuestsRow(keeps.GS, { Name: 'Cousin Rae', Code: 'RAE', Notes: 'Allergic to wool' });
+  const before = everything();
+  assert.deepEqual(await takeGuests(named, answering({ approve: () => null })), { status: 'cancelled', settled: null });
+  const left = await takeGuests(named, answering({ approve: () => [] }));
+  assert.deepEqual([left.status, left.taken.length, left.notTaken.length, left.stored], ['taken', 0, 1, null]);
+  assert.equal(everything(), before);
+  const questions = answering();
+  const outcome = await takeGuests(named, questions);
+  assert.deepEqual(outcome, { status: 'guest-saved', name: 'Cousin Rae', code: 'RAE', isNew: true, stored: 'remade', settled: null });
+  // One row to add, with a tick box and no code to type: RAE is nobody's.
+  assert.deepEqual(questions.asked.sorted.map((entry) => [entry.change.kind, entry.status, entry.code]), [['added', 'ready', undefined]]);
+  const people = await peopleOfSlab();
+  assert.equal(people.length, rowsBefore + 1);
+  const rae = people.find((row) => row.Code === 'RAE');
+  assert.deepEqual([rae.Name, rae.Keep, rae.Notes], ['Cousin Rae', 'Guest', 'Allergic to wool']);
+  // The Guest's keep itself is as it was, and is still the one row the fort hands out.
+  const guests = people.find((row) => row.Code === 'GS');
+  assert.deepEqual([guests.Name, guests.Keep, guests.Notes], ['GUEST', 'Guest', 'The spare key is with the neighbour']);
+  // The Champion's fort was made again and holds the new guest.
+  assert.equal(JSON.stringify(storedFort()).includes('Cousin Rae'), true);
+});
+
+test('the same guest\'s keep coming back again brings their row up to the file, and adds none', async () => {
+  const keeps = await championsProfile(withAGuestsKeep(inventedTabs()));
+  await takeGuests(setInGuestsRow(keeps.GS, { Name: 'Cousin Rae', Code: 'RAE' }));
+  const rowsAfterFirst = (await peopleOfSlab()).length;
+  const again = setInGuestsRow(keeps.GS, { Name: 'Cousin Rae', Code: 'RAE', Shirt: 'Medium' });
+  const outcome = await takeGuests(again);
+  assert.deepEqual([outcome.status, outcome.isNew], ['guest-saved', false]);
+  const people = await peopleOfSlab();
+  assert.equal(people.length, rowsAfterFirst);
+  assert.equal(people.find((row) => row.Code === 'RAE').Shirt, 'Medium');
+  assert.deepEqual(await takeGuests(again), { status: 'same', name: 'Cousin Rae', settled: null });
+});
+
+test('a guest whose code someone of the fort already has is given another by the Champion, in the pop-up', async () => {
+  const keeps = await championsProfile(withAGuestsKeep(inventedTabs()));
+  const clashing = setInGuestsRow(keeps.GS, { Name: 'Cousin Rae', Code: 'JV', Notes: 'Allergic to wool' });
+  const before = everything();
+  // An answer that kept the taken code, as no pop-up gives, writes nothing.
+  const kept = answering();
+  const keptOutcome = await takeGuests(clashing, kept);
+  assert.deepEqual([keptOutcome.status, keptOutcome.reason], ['refused', 'Cousin Rae was not saved on the slab. The slab already names someone JV, and each code must be different.']);
+  assert.equal(everything(), before);
+  const [{ code }] = kept.asked.sorted;
+  assert.deepEqual([code.label, code.value, code.why], ['Code for Cousin Rae', 'JV', 'The slab already names someone JV, and each code must be different. Type a code for Cousin Rae to save them under.']);
+  assert.deepEqual(['jv', ' GS ', '', 'RAES', 'RAE'].map((typed) => code.whyNot(typed)), [
+    'The slab already names someone jv, and each code must be different.',
+    'The slab already names someone GS, and each code must be different.',
+    'A person of a fort is told by their code, and this guest has none.',
+    'A Code is one to 3 characters, and RAES is longer.',
+    null,
+  ]);
+
+  const outcome = await takeGuests(clashing, answering({ approve: (sorted) => [sorted[0].code.withCode(' RAE ')] }));
+  assert.deepEqual([outcome.status, outcome.name, outcome.code, outcome.isNew], ['guest-saved', 'Cousin Rae', 'RAE', true]);
+  const people = await peopleOfSlab();
+  const rae = people.find((row) => row.Code === 'RAE');
+  assert.deepEqual([rae.Name, rae.Keep, rae.Notes], ['Cousin Rae', 'Guest', 'Allergic to wool']);
+  // JV is who they were.
+  assert.equal(people.filter((row) => row.Code === 'JV').length, 1);
+});
+
+test('a guest who sent no code is given one by the Champion', async () => {
+  const keeps = await championsProfile(withAGuestsKeep(inventedTabs()));
+  const named = inItsFile(setInGuestsRow(keeps.GS, { Name: 'Cousin Rae', Code: 'RAE' }));
+  stoneOf(named, 'Friends&Family').tabs['Friends&Family'][0].Code = null;
+  const questions = answering({ approve: (sorted) => [sorted[0].code.withCode('RAE')] });
+  const outcome = await takeGuests(named, questions);
+  assert.equal(questions.asked.sorted[0].code.value, '');
+  assert.deepEqual([outcome.status, outcome.code], ['guest-saved', 'RAE']);
+});
+
+test('a Guest\'s keep still named Guest has its changes asked about, as a knight\'s are', async () => {
+  const keeps = await championsProfile(withAGuestsKeep(inventedTabs()));
+  assert.deepEqual(await takeGuests(keeps.GS), { status: 'same', settled: null });
+  const changed = setInGuestsRow(keeps.GS, { Notes: 'The spare key is under the mat' });
+
+  const left = answering({ approve: () => [] });
+  const leftOutcome = await takeGuests(changed, left);
+  assert.deepEqual([leftOutcome.status, leftOutcome.taken.length, leftOutcome.notTaken.length], ['taken', 0, 1]);
+  assert.deepEqual(left.asked.sorted.map((entry) => entry.status), ['ready']);
+  assert.equal((await peopleOfSlab()).find((row) => row.Code === 'GS').Notes, 'The spare key is with the neighbour');
+
+  const outcome = await takeGuests(changed);
+  assert.deepEqual([outcome.status, outcome.taken.length, outcome.stored], ['taken', 1, 'remade']);
+  assert.equal((await peopleOfSlab()).find((row) => row.Code === 'GS').Notes, 'The spare key is under the mat');
+});
+
+test('what a Guest\'s keep asks beyond its own row, and of what only a Champion says, is rejected', async () => {
+  const keeps = await championsProfile(withAGuestsKeep(inventedTabs()));
+  const keep = inItsFile(keeps.GS);
+  stoneOf(keep, 'Friends&Family').tabs['Friends&Family'][0].Responsibility = 'GF';
+  addInItsFile(keep, 'Tasks', { 'Day Key': 3, Category: 'GS', Subject: 'Garden', Description: 'Water the plants' });
+  const questions = answering();
+  const outcome = await takeGuests(keep, questions);
+  assert.deepEqual(questions.asked.sorted.map((entry) => [entry.status, entry.reason]).sort(), [
+    ['rejected', 'A Guest’s keep changes only its own row of the people tab.'],
+    ['rejected', 'Responsibility is changed by the fort’s Champion only.'],
+  ]);
+  assert.deepEqual([outcome.status, outcome.taken.length], ['taken', 0]);
+});
+
+test('a knight\'s keep, another fort\'s Guest\'s keep and a slab with no row named Guest are each refused under Guests', async () => {
+  const keeps = await championsProfile(withAGuestsKeep(inventedTabs()));
+  assert.equal((await takeGuests(keeps.JV)).reason, 'That file is JV’s keep, and Upload was pressed on the Guest’s keep.');
+  const elsewhere = inItsFile(keeps.GS);
+  elsewhere.meta.fort = 'Hollow Fort';
+  assert.equal((await takeGuests(elsewhere)).reason, 'That file is of the fort Hollow Fort, and this profile’s slab is the fort FortKnight’s.');
+});
+
+test('changes saved on the site are settled before a Guest\'s keep is looked at', async () => {
+  const keeps = await championsProfile(withAGuestsKeep(inventedTabs()));
+  assert.equal((await saveEdits(slabTextsOf(PROFILE), [{ kind: 'set', tab: 'Tasks', rowNumber: 4, header: 'Description', value: 'Pack the bag' }])).ok, true);
+  const named = setInGuestsRow(keeps.GS, { Name: 'Cousin Rae', Code: 'RAE' });
+  assert.deepEqual(await takeGuests(named, answering({ savedChanges: null })), { status: 'cancelled', settled: null });
+  const outcome = await takeGuests(named, answering({ savedChanges: 'delete' }));
+  assert.deepEqual([outcome.status, outcome.settled], ['guest-saved', 'deleted']);
+  assert.equal(storedSavedSlabText(PROFILE), null);
+});
+
+test('the guest\'s row is told by its place in the slab, though the fort gives every keep everybody\'s Keep, Code and Name', async () => {
+  const tabs = withAGuestsKeep(inventedTabs());
+  const [headers] = rowsOf(tabs, 'Friends&Family');
+  for (const header of ['Keep', 'Code', 'Name']) headers[headers.indexOf(header)] = `${header}@`;
+  const keeps = await championsProfile(tabs);
+  // CR, a guest the fort received, is above the Guest's keep's row and travels in it now.
+  assert.equal(stoneOf(keeps.GS, 'Friends&Family').tabs['Friends&Family'].some((row) => row.Code === 'CR' && row.Keep === 'Guest'), true);
+  const place = placeOf(keeps.GS, 'Friends&Family', stoneOf(keeps.GS, 'Friends&Family').handedOut['Friends&Family'][0].rowNumber);
+  const named = edited(keeps.GS, [['Name', 'Cousin Rae'], ['Code', 'RAE']].map(([header, value]) => ({ kind: 'set', tab: 'Friends&Family', rowIndex: place, header, value })));
+  const outcome = await takeGuests(named);
+  assert.deepEqual([outcome.status, outcome.name, outcome.code, outcome.isNew], ['guest-saved', 'Cousin Rae', 'RAE', true]);
+  // And a file that changed the row's Keep by hand is still that row's, saved as a guest all the same.
+  const byHand = inItsFile(named);
+  rowOf(byHand, 'Friends&Family', stoneOf(byHand, 'Friends&Family').handedOut['Friends&Family'][0].rowNumber).Keep = 'Knight';
+  rowOf(byHand, 'Friends&Family', stoneOf(byHand, 'Friends&Family').handedOut['Friends&Family'][0].rowNumber).Code = 'RA2';
+  rowOf(byHand, 'Friends&Family', stoneOf(byHand, 'Friends&Family').handedOut['Friends&Family'][0].rowNumber).Name = 'Rae Two';
+  assert.equal((await takeGuests(byHand)).status, 'guest-saved');
+  assert.equal((await peopleOfSlab()).find((row) => row.Code === 'RA2').Keep, 'Guest');
+});
+
+test('a column the slab has lost since the Guest\'s keep was handed out does not stop a new guest being saved', async () => {
+  const keeps = await championsProfile(withAGuestsKeep(inventedTabs()));
+  const named = inItsFile(setInGuestsRow(keeps.GS, { Name: 'Cousin Rae', Code: 'RAE' }));
+  stoneOf(named, 'Friends&Family').tabs['Friends&Family'][0]['Hat Size'] = 'Large';
+  assert.equal((await takeGuests(named)).status, 'guest-saved');
 });

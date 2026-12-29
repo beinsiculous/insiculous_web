@@ -8,6 +8,7 @@ import { drawStoneTab } from "./stone-today.js";
 function emptyTabNote(keep, tab) {
   const isAKnightsOwnTab = keep.meta.type === "Knight" && (tab === "Events" || tab === "Tasks");
   if (isAKnightsOwnTab) return `Nothing on the ${tab} tab names ${keep.meta.person}.`;
+  if (keep.meta.type === "Guest" && (tab === "Events" || tab === "Tasks")) return `Nothing on the ${tab} tab is given to a guest.`;
   return `The ${tab} tab is empty. What an empty tab should default to is not decided yet.`;
 }
 

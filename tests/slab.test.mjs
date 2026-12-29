@@ -7,7 +7,7 @@ import { ROW_NUMBER, readSlab } from '../src/lib/slab/read-slab.js';
 import { ROW_FORMULAS, ROW_IS_FIXED } from '../src/lib/slab/row-facts.js';
 import { decodeEntities } from '../src/lib/slab/xml.js';
 import { SLAB_TABS } from '../src/lib/slab/contract.js';
-import { INVENTED_HEADERS, buildSlabFile, inventedTabs, inventedTabsMoved, inventedTabsWithoutBlocksOrRooms, rowsOf, INVENTED_STARRED_HEADERS, inventedTabsWithStars } from './slab_fixture.mjs';
+import { INVENTED_HEADERS, buildSlabFile, inventedTabs, inventedTabsMoved, inventedTabsWithoutBlocksOrRooms, rowsOf, INVENTED_STARRED_HEADERS, inventedTabsWithStars, withAGuestsKeep } from './slab_fixture.mjs';
 
 async function read(tabs, options) {
   return readSlab(buildSlabFile(tabs, options));
@@ -238,6 +238,22 @@ test('an empty tab is accepted as empty, with or without its header row', async 
   assert.deepEqual([result.tabs.Health, result.tabs.Shopping, result.tabs.Events, result.tabs.Tasks, result.tabs.Work], [[], [], [], [], []]);
   // A tab with no header row has no columns to take a type from, and the two fixed tabs keep theirs.
   assert.deepEqual([result.types.Shopping, result.types.Events, result.types.Tasks, result.types.Work], ['plain', 'events', 'tasks', 'blocks']);
+});
+
+test('a fort hands out one Guest\'s keep at most: a second row named Guest is refused, and none is fine', async () => {
+  const tabs = withAGuestsKeep(inventedTabs());
+  assert.equal((await read(tabs)).ok, true);
+  const people = rowsOf(tabs, 'Friends&Family');
+  const second = [...people.at(-1)];
+  second[0] = 'G2';
+  second[2] = 'G2';
+  second[18] = ' guest ';
+  people.push(second);
+  assert.equal((await read(tabs)).reason, 'The `Friends&Family` tab has 2 rows whose `Name` and `Keep` cells both say Guest, rows 8 and 9; a fort hands out one Guest\'s keep, so keep one of them. Every other guest goes by their own name.');
+  // Under another name the second row is a guest the fort received.
+  second[18] = 'Cousin Rae';
+  assert.equal((await read(tabs)).ok, true);
+  assert.equal(await refusalAfter((changed) => { rowsOf(changed, 'Friends&Family')[0].push('name'); }), 'Cell S1 of the `Friends&Family` tab must say `Name` exactly: the site reads that column by its header.');
 });
 
 test('a fortnight may start on any weekday', async () => {

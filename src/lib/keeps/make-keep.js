@@ -16,10 +16,18 @@
 // A knight who looks after royals or guests, by the `Responsibility` cell of their own row, receives
 // those people's rows as they receive their own. knights-rows.js holds that rule.
 //
-// What a Royal's and a Guest's keep hold is not ruled yet, so they are listed and not made.
+// A royal has no keep of their own. Every guest of a fort is handed the same Guest's keep, made from
+// the one row of the people tab that guests-row.js says is its row: that row as the screen shows it,
+// which is without the cells its fort keeps off the screen, and what every keep is given. It carries no task or event as anybody's. Its one
+// row is handed out, for a guest to put their own name and code in and send back (returned-keep.js).
+// A row that says Guest under any other name is a guest whose file the fort received, and no keep
+// is made for it.
 import { DEFAULT_FORT_NAME } from "../slab/fort-name.js";
+import { isTheGuestsKeepRow } from "../slab/guests-row.js";
+import { normalizeName } from "../slab/normalize.js";
 import { TYPES_EVERY_KNIGHT_CARRIES_WHOLE, headersReadOnTab } from "../slab/tab-types.js";
 import { codesOf, headerThatSaysWhose, isOneOfTheirRows, knightsPeople } from "./knights-rows.js";
+import { shownValue } from "./shown-value.js";
 
 export const KEEP_FORMAT = "fort-knight-keep";
 /** 10 since the tasks tab's column for the task is headed `Description`, where it was `Task`.
@@ -33,8 +41,8 @@ export const KEEP_VERSION = 10;
  *  they are made again from the slab, until M rules otherwise. */
 export const OLDEST_KEEP_VERSION_READ = KEEP_VERSION;
 
-/** The keep types this site makes today. */
-export const KEEP_TYPES_MADE = Object.freeze(["Champion", "Knight"]);
+/** The keep types this site makes today. A Guest's is made for one row only (guests-row.js). */
+export const KEEP_TYPES_MADE = Object.freeze(["Champion", "Knight", "Guest"]);
 
 /** The lists a stone keeps beside each tab's rows, one entry for each row. */
 const LISTS_BESIDE_THE_ROWS = ["rowNumbers", "formulas", "fixed"];
@@ -48,12 +56,19 @@ function peopleRowsOf(stones) {
   return [];
 }
 
+/** Whether a keep is made for a row of the people tab: for a Champion and for every knight, and of
+ *  the rows that say Guest for the one the fort hands out. */
+function isMadeFor(row) {
+  if (row.Keep === "Guest") return isTheGuestsKeepRow(row);
+  return KEEP_TYPES_MADE.includes(row.Keep);
+}
+
 /** Everyone the fort's stones name a keep for, in the slab's order: `{ person, type, made }`, where
- *  `made` says whether this site makes that type yet. */
+ *  `made` says whether this site makes a keep for that row. */
 export function keepHolders(stones) {
   return peopleRowsOf(stones)
     .filter((row) => row.Keep !== null)
-    .map((row) => ({ person: String(row.Code), type: row.Keep, made: KEEP_TYPES_MADE.includes(row.Keep) }));
+    .map((row) => ({ person: String(row.Code), type: row.Keep, made: isMadeFor(row) }));
 }
 
 function onlyColumns(row, headers) {
@@ -64,8 +79,12 @@ function onlyColumns(row, headers) {
  *  when none of it travels. `indexes` says which row of the stone each row was, and `theirs` whether
  *  each is one of the knight's own. Every keep carries the days and the blocks whole, a tab the fort
  *  marked with @ whole, a column it marked with @ in every row, and the columns the site reads. Of a
- *  tab whose rows belong to people, the columns the site reads travel only in the knight's own rows. */
-function knightsTab(stone, tab, isTheirs) {
+ *  tab whose rows belong to people, the columns the site reads travel only in the knight's own rows.
+ *  With `ownRowsAsShown`, an own row travels as the screen shows it: without the cells of the
+ *  columns its fort keeps off the screen, but for a cell that ends in the mark, which is shown. The
+ *  tab's headers then list only the columns that travel. A tab kept off the screen whole is not
+ *  cut for that: the keep says so, and no page draws it. */
+function knightsTab(stone, tab, isTheirs, ownRowsAsShown) {
   const type = stone.types[tab];
   const rows = stone.tabs[tab];
   const everyIndex = rows.map((row, index) => index);
@@ -77,10 +96,16 @@ function knightsTab(stone, tab, isTheirs) {
   const travelsWhole = type !== "people" && (TYPES_EVERY_KNIGHT_CARRIES_WHOLE.includes(type) || (stone.sharedTabs ?? []).includes(tab));
   if (travelsWhole) return { rows, headers, indexes: everyIndex, theirs };
   if (headerThatSaysWhose(type) !== null) {
-    const kept = rows.map((row, index) => (theirs[index] ? row : onlyColumns(row, markedForEveryKeep)));
+    const offScreen = stone.starred?.[tab] ?? [];
+    const travelsInAnOwnRow = (header, value) => !ownRowsAsShown || !offScreen.includes(header) || markedForEveryKeep.includes(header) || shownValue(value, true) !== null;
+    const ownRow = (row) => Object.fromEntries(Object.entries(row).filter(([header, value]) => travelsInAnOwnRow(header, value)));
+    const kept = rows.map((row, index) => (theirs[index] ? ownRow(row) : onlyColumns(row, markedForEveryKeep)));
     // Another person's row with nothing written in its marked columns says nothing, and does not travel.
-    const indexes = everyIndex.filter((index) => Object.values(kept[index]).some((value) => value !== null));
-    return { rows: indexes.map((index) => kept[index]), headers, indexes, theirs: indexes.map((index) => theirs[index]) };
+    const indexes = everyIndex.filter((index) => theirs[index] || Object.values(kept[index]).some((value) => value !== null));
+    const travelling = ownRowsAsShown
+      ? headers.filter((header) => !offScreen.includes(header) || markedForEveryKeep.includes(header) || indexes.some((index) => theirs[index] && Object.hasOwn(kept[index], header)))
+      : headers;
+    return { rows: indexes.map((index) => kept[index]), headers: travelling, indexes, theirs: indexes.map((index) => theirs[index]) };
   }
   // Of any other tab, only what the site reads: the seasons and when each starts, the rooms' names.
   // A column of the fort's own stays with the Champion unless the fort marked it.
@@ -94,14 +119,29 @@ function knightsStones(stones, person, fortName) {
   const peopleRows = peopleRowsOf(stones);
   const people = knightsPeople(peopleRows, person, fortName);
   const everyCode = codesOf(peopleRows);
-  const isTheirs = (type, row) => isOneOfTheirRows(type, row, people, everyCode);
+  return stonesCutFor(stones, (type, row) => isOneOfTheirRows(type, row, people, everyCode), { ownRowsAsShown: false, handsOut: true });
+}
+
+/** The stones of the Guest's keep, whose row of the people tab has the code `person`: that row as
+ *  the screen shows it, and what every keep is given. A task or an event that names the row's code is
+ *  not a guest's, and the row's `Responsibility` cell brings nobody else's row. The row is handed
+ *  out, so what a guest changed in it can be told when the keep comes back. */
+function guestsStones(stones, person) {
+  const isTheGuestsRow = (type, row) => type === "people" && normalizeName(row.Code) === normalizeName(person);
+  return stonesCutFor(stones, isTheGuestsRow, { ownRowsAsShown: true, handsOut: true });
+}
+
+/** A fort's stones cut down to what one keep carries. `isTheirs(type, row)` says whether a row of a
+ *  tab of `type` is one of the keep's own. `handsOut` says whether the own rows are also listed as
+ *  handed out, to be changed and sent back. */
+function stonesCutFor(stones, isTheirs, { ownRowsAsShown, handsOut }) {
   const kept = [];
   for (const stone of stones) {
     const tabs = {};
     const headers = {};
     const travelled = {};
     for (const tab of Object.keys(stone.tabs)) {
-      const travelling = knightsTab(stone, tab, isTheirs);
+      const travelling = knightsTab(stone, tab, isTheirs, ownRowsAsShown);
       if (travelling === null) continue;
       tabs[tab] = travelling.rows;
       headers[tab] = travelling.headers;
@@ -133,7 +173,7 @@ function knightsStones(stones, person, fortName) {
     // The knight's own rows as they are handed out, each with its row of the slab. What differs from
     // these when the keep comes back is what the knight changed, wherever they changed it.
     const handedOut = Object.entries(travelled)
-      .filter(([tab]) => headerThatSaysWhose(stone.types[tab]) !== null && cut.rowNumbers !== undefined)
+      .filter(([tab]) => handsOut && headerThatSaysWhose(stone.types[tab]) !== null && cut.rowNumbers !== undefined)
       .map(([tab, { rows, theirs }]) => [tab, rows
         .map((row, index) => ({ rowNumber: cut.rowNumbers[tab][index], cells: { ...row }, isTheirs: theirs[index] }))
         .filter((entry) => entry.isTheirs && entry.rowNumber !== null)
@@ -152,13 +192,23 @@ function knightsStones(stones, person, fortName) {
   return kept;
 }
 
+/** The stones a keep of `holder` carries. */
+function stonesFor(stones, holder, fortName) {
+  if (holder.type === "Champion") return stones;
+  if (holder.type === "Knight") return knightsStones(stones, holder.person, fortName);
+  // Asked of the stones, never of the holder: only the row the fort hands out makes a Guest's keep.
+  const isTheHandedOutRow = peopleRowsOf(stones).some((row) => normalizeName(row.Code) === normalizeName(holder.person) && isTheGuestsKeepRow(row));
+  if (!isTheHandedOutRow) throw new Error(`${holder.person} is a guest the fort received, and no keep is made for one.`);
+  return guestsStones(stones, holder.person);
+}
+
 /** The keep for one of keepHolders' entries, of the fort named `fortName`. Throws for a type this site
- *  does not make yet. */
+ *  does not make, and for a guest who is not the row the fort hands out. */
 export function makeKeep(stones, holder, fortName = DEFAULT_FORT_NAME) {
   if (!KEEP_TYPES_MADE.includes(holder.type)) throw new Error(`A ${holder.type}'s keep is not made yet.`);
   if (typeof fortName !== "string" || fortName.trim() === "") throw new TypeError("makeKeep needs the fort's name.");
   return {
     meta: { format: KEEP_FORMAT, version: KEEP_VERSION, type: holder.type, person: holder.person, fort: fortName },
-    stones: holder.type === "Champion" ? stones : knightsStones(stones, holder.person, fortName),
+    stones: stonesFor(stones, holder, fortName),
   };
 }

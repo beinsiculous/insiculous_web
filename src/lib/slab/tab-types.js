@@ -7,6 +7,7 @@
 //
 // One tab holds one type. This is the one place that says which, for the reader and for everything
 // that later asks a stone or a keep what one of its tabs is.
+import { NAME_HEADER } from "./contract.js";
 import { normalizeName } from "./normalize.js";
 import { SlabRefusal } from "./refusal.js";
 
@@ -22,7 +23,7 @@ export const SEASON_HEADER = "Season";
  *  such tab at most (`isOnOneTab`). The season-start type has no trigger header: its trigger is any
  *  header that starts with SEASON_START_WORDS. */
 export const TAB_TYPES = Object.freeze({
-  people: Object.freeze({ words: "the people tab", trigger: "Code", required: ["Code", "Keep", "Responsibility"], readWhenPresent: [], cannotBeMarked: ["Code", "Keep", "Responsibility"], isOnOneTab: true }),
+  people: Object.freeze({ words: "the people tab", trigger: "Code", required: ["Code", "Keep", "Responsibility"], readWhenPresent: [NAME_HEADER], cannotBeMarked: ["Code", "Keep", "Responsibility"], isOnOneTab: true }),
   days: Object.freeze({ words: "the days tab", trigger: "Weekday", required: ["Weekday", "Day Key"], readWhenPresent: ["Day Type", "7:30 AM Inspection"], cannotBeMarked: ["Day Key", "Weekday", "7:30 AM Inspection"], isOnOneTab: true }),
   "season-starts": Object.freeze({ words: "the season-start tab", trigger: null, required: [SEASON_HEADER], readWhenPresent: ["Emoji"], cannotBeMarked: [], isOnOneTab: true }),
   blocks: Object.freeze({ words: "the blocks tab", trigger: "Block", required: ["Block", "Timeframe"], readWhenPresent: ["Emoji"], cannotBeMarked: [], isOnOneTab: true }),

@@ -13,12 +13,12 @@ weights, date resolver, the web app, questionnaire-as-settings, assistant worksp
 person's own AI workspace + apply-back), docs, tests.
 
 **Shipping status.** `main` is production. FortKnight's face was rebuilt on 2026-12-24: a Champion
-chooses the fort's slab on Slabs to keep (`/fortknight/keep/`), the browser chisels it into eight
+chooses the fort's slab on My Fort (`/fortknight/keep/`), the browser chisels it into eight
 stones and makes Champion's and Knight's keeps, and a keep saved on the active profile is shown as
 a fortnight on real dates, worked out from the fort's seasons, on the Overview (`/fortknight/`), on the fourteen day pages
 (`/fortknight/days/1/` to `/fortknight/days/14/`) and on a page for each stone. The achievements
 boards are live too: the Achievements panel of `/profile/`, listing what was unlocked of every kind, and the face's `/fortknight/achievements/`, the active profile's unlocked fortnight
-achievements. The menu is Slabs to keep, a Stones dropdown and Achievements, and every entry has a
+achievements. The menu is My Fort, a Stones dropdown and Achievements, and every entry has a
 page. `docs/app.md` describes all of it.
 
 Two earlier designs are gone from the code and preserved at annotated tags. The creation chain
@@ -38,7 +38,7 @@ contracts (`docs/questionnaire.md`, `docs/generator.md`, `docs/importers.md`, `d
 `docs/assistant-workspace.md`, `docs/fork-knife-chain.md`, `docs/fortress.md`) are still shipped as
 design documents; none of them is built.
 
-**Not built yet on the face:** category slabs, Royal's, Guest's and Public keeps, real dates and
+**Not built yet on the face:** category slabs, a Guest's keep coming back, a Public keep, real dates and
 seasons, and defaults for an empty tab other than `Operations`.
 
 ## What is web-specific, and stays here

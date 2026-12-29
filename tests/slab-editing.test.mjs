@@ -671,6 +671,11 @@ test('a dropdown offers the days, the categories and the fort’s people, and wh
   const slab = await readSlab(buildSlabFile(tabs), 'FortKnight');
   const tasks = editableTab(slab, 'Tasks', 'FortKnight');
   assert.deepEqual(tasks.choices['Day Key'], ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14']);
+  // A day is offered with its weekday, and still written as its key alone.
+  const dayRows = slab.tabs.Operations;
+  assert.equal(tasks.choiceWords['Day Key']['1'], `1 ${dayRows.find((row) => row['Day Key'] === 1).Weekday}`);
+  assert.equal(Object.keys(tasks.choiceWords['Day Key']).length, 14);
+  assert.deepEqual(editableTab(slab, 'Operations', 'FortKnight').choiceWords, {});
   assert.deepEqual(tasks.choices.Category.slice(0, 10), SLAB_TABS.map((contract) => contract.category));
   assert.ok(tasks.choices.Category.includes('JV'));
   assert.equal(new Set(tasks.choices.Category).size, tasks.choices.Category.length);

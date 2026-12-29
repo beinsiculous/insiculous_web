@@ -13,7 +13,7 @@ import { shownValue } from '../src/lib/keeps/shown-value.js';
 import { createProfile, loadSettings, saveSettings } from '../src/lib/shared/user-settings.js';
 import { chisel } from '../src/lib/slab/chisel.js';
 import { readSlab } from '../src/lib/slab/read-slab.js';
-import { INVENTED_STARRED_HEADERS, buildSlabFile, inventedTabs, inventedTabsMoved, inventedTabsWithStars, rowsOf } from './slab_fixture.mjs';
+import { INVENTED_STARRED_HEADERS, buildSlabFile, inventedTabs, inventedTabsMoved, inventedTabsWithStars, rowsOf, withAGuestsKeep } from './slab_fixture.mjs';
 
 const PROFILE = 'juniper';
 
@@ -133,6 +133,7 @@ test('a knight with no tasks adds one', async () => {
   const model = knightsTab(keep, 'Tasks');
   assert.equal(model.canBeAdded, true);
   assert.deepEqual(model.choices.Category, ['JV']);
+  assert.match(model.choiceWords['Day Key']['6'], /^6 \w+day$/);
   const changed = edited(keep, [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '6', Category: 'JV', Subject: 'Pets', Description: 'Walk Biscuit' } }]);
   assert.deepEqual(tasksOf(changed), [{ 'Day Key': 6, Category: 'JV', Subject: 'Pets', Description: 'Walk Biscuit' }]);
 });
@@ -199,6 +200,17 @@ test('a cell of a kind the page did not check is still held to what the keep was
   assert.equal(result.ok, false);
   assert.match(result.reason, /Day Key/);
   assert.equal(result.editIndex, 0, 'with no edit to the cell at fault, the refusal goes to the row\'s first');
+});
+
+test('a knight gives nobody the name Guest, which is the row of the Guest\'s keep', async () => {
+  const tabs = withAGuestsKeep(inventedTabs());
+  rowsOf(tabs, 'Friends&Family')[2][17] = 'CR';
+  const keep = await keepFor('JV', tabs);
+  const rows = keep.stones.find((stone) => stone.meta.stone === 'folk-knowledge').tabs['Friends&Family'];
+  const place = rows.findIndex((row) => row.Code === 'CR');
+  const naming = (value) => withKnightsEdits(keep, [{ kind: 'set', tab: 'Friends&Family', rowIndex: place, rowNumber: 6, header: 'Name', value }]);
+  for (const name of ['Guest', ' guest ', 'GUEST!']) assert.deepEqual([naming(name).ok, naming(name).reason], [false, 'The name Guest is the row of the Guest’s keep, which only the fort’s Champion names.'], name);
+  assert.equal(naming('Cousin Rae').ok, true);
 });
 
 test('a run of digits too long for a number is refused in a number cell and is text in a blank one', async () => {
@@ -364,4 +376,43 @@ test('on a fort that keeps its people on Operations, a knight changes their own 
     'Tasks, row 4: Description changed from “Pack the library bag” to “Pack the swimming bag”.',
     'Tasks: a row added, with Day Key 11, Category “JV”, Subject “School”, Description “Return the library books”.',
   ]);
+});
+
+// ----- a guest's keep -----
+
+test('a guest puts a name and a code of their own in the row of the Guest\'s keep, and changes nothing else', async () => {
+  const keep = await keepFor('GS', withAGuestsKeep(inventedTabs()));
+  const model = knightsTab(keep, 'Friends&Family');
+  assert.deepEqual(Object.keys(model.locked), ['Keep', 'Responsibility']);
+  assert.deepEqual([model.canBeAdded, model.canBeRemoved, model.needed], [false, false, ['Code', 'Name']]);
+  assert.deepEqual(model.rows.map((row) => row.readOnly), [false]);
+  const setting = (cells) => withKnightsEdits(keep, Object.entries(cells).map(([header, value]) => ({ kind: 'set', tab: 'Friends&Family', rowIndex: 0, header, value })));
+
+  const named = setting({ Name: 'Cousin Rae', Code: 'RAE' });
+  assert.equal(named.ok, true, named.reason);
+  assert.deepEqual(lines(throughText(named.keep)).length, 1);
+  // A name of their own needs a code of their own, and the Guest's keep keeps its code.
+  assert.match(setting({ Name: 'Cousin Rae' }).reason, /^The code GS is the Guest’s keep’s\. Choose a code of your own/);
+  assert.match(setting({ Code: 'RAE' }).reason, /^The code GS is the Guest’s keep’s\. Put your own name under Name/);
+  assert.equal(setting({ Name: 'Cousin Rae', Code: 'RAEX' }).reason, 'A Code is one to 3 characters.');
+  assert.equal(setting({ Name: 'Cousin Rae', Code: '' }).reason, 'Code cannot be left empty.');
+  assert.equal(setting({ Name: '' }).reason, 'Name cannot be left empty.');
+  assert.equal(setting({ Keep: 'Knight' }).reason, 'Keep is changed by your fort’s Champion.');
+  // The name Guest back, with the code it came with, is the row as it was handed out.
+  const back = withKnightsEdits(named.keep, [{ kind: 'set', tab: 'Friends&Family', rowIndex: 0, header: 'Name', value: 'GUEST' }, { kind: 'set', tab: 'Friends&Family', rowIndex: 0, header: 'Code', value: 'GS' }]);
+  assert.equal(back.ok, true, back.reason);
+  assert.deepEqual(lines(back.keep), []);
+  // Another cell of the row is theirs to change under the name Guest too.
+  assert.equal(setting({ Notes: 'Allergic to wool' }).ok, true);
+  assert.match(withKnightsEdits(keep, [{ kind: 'append', tab: 'Tasks', cells: { 'Day Key': '3', Category: 'GS', Description: 'Water the plants' } }]).reason, /^Rows are added to Tasks by your fort’s Champion/);
+});
+
+test('a Guest\'s keep whose fort keeps Name off the screen says why a code of the guest\'s own is not taken', async () => {
+  const keep = await keepFor('GS', withAGuestsKeep(inventedTabs()));
+  const stone = keep.stones.find((candidate) => candidate.meta.stone === 'folk-knowledge');
+  delete stone.tabs['Friends&Family'][0].Name;
+  delete stone.handedOut['Friends&Family'][0].cells.Name;
+  stone.headers['Friends&Family'] = stone.headers['Friends&Family'].filter((header) => header !== 'Name');
+  const result = withKnightsEdits(throughText(keep), [{ kind: 'set', tab: 'Friends&Family', rowIndex: 0, header: 'Code', value: 'RAE' }]);
+  assert.deepEqual([result.ok, result.reason], [false, 'This keep’s row has no Name to put yours under, so its code stays GS. Ask the fort’s Champion to show the Name column.']);
 });

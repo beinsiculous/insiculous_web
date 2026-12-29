@@ -5,6 +5,9 @@
 import { PeerChannel } from './peer-channel.js';
 import {
   INPUT_HEARTBEAT_INTERVAL_MS,
+  MAX_RECENT_TURNS,
+  TURN_HISTORY_MS,
+  TURN_MASK,
   REMOTE_ACTION,
   createHeartbeatEnvelope,
   createIdentityEnvelope,
@@ -151,6 +154,8 @@ export function createGuestRoomSession(options = {}) {
   let cancelPendingConnect = null;
   let closeReason = null;
   let inputSequence = 0;
+  let recentTurns = [];
+  let lastDirection = 0;
   let heartbeatTimerId = null;
   let coalesceTimerId = null;
   let releaseEchoTimerIds = [];
@@ -290,6 +295,19 @@ export function createGuestRoomSession(options = {}) {
       interruptedAtSeq,
       sequence: inputSequence,
     });
+    // A lift may overtake the turn on either route, including during a handoff.
+    if (roomState.game === 'bratdog') {
+      recentTurns = recentTurns.filter(turn => turn.time <= sentAtMs && sentAtMs - turn.time < TURN_HISTORY_MS);
+      if (recentTurns.length) {
+        envelope.turns = recentTurns.map(({ mask, seq, time }) => ({ mask, seq, ageMs: sentAtMs - time }));
+      }
+      const direction = envelope.mask & TURN_MASK;
+      if (direction !== lastDirection) {
+        recentTurns.push({ mask: direction, seq: inputSequence, time: sentAtMs });
+        if (recentTurns.length > MAX_RECENT_TURNS) recentTurns.shift();
+        lastDirection = direction;
+      }
+    }
     peerChannel.send(envelope, { reliable });
     lastSentMove = { x: currentInput.moveX, y: currentInput.moveY };
     sentMenuDirection = stepMenuDirection(sentMenuDirection, currentInput.moveX, currentInput.moveY);

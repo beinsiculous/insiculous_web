@@ -355,6 +355,32 @@ export function inventedTabsWithStars() {
   return tabs;
 }
 
+/** The code of the row `withAGuestsKeep` adds, and what its `Notes` cell says. */
+export const INVENTED_GUESTS_KEEP = Object.freeze({ code: "GS", notes: "The spare key is with the neighbour" });
+
+/** `tabs` with a `Name` column on `Friends&Family` and a row for the Guest's keep the fort hands out:
+ *  `Name` and `Keep` both say Guest. Every other row is named by its code, so `CR` stays a guest
+ *  whose file the fort received. Returns `tabs`. */
+export function withAGuestsKeep(tabs) {
+  const rows = rowsOf(tabs, "Friends&Family");
+  const [headers] = rows;
+  const columnCount = headers.length;
+  const written = (header) => headers.findIndex((candidate) => candidate.replace(/[!@]+$/, "") === header);
+  for (const row of rows.slice(1)) {
+    while (row.length < columnCount) row.push(null);
+    row.push(row[written("Code")]);
+  }
+  headers.push("Name");
+  const guestsRow = Array.from({ length: columnCount }, () => null);
+  guestsRow[written("Code")] = INVENTED_GUESTS_KEEP.code;
+  guestsRow[written("Keep")] = "Guest";
+  guestsRow[written("Shirt")] = "Any";
+  guestsRow[written("Notes")] = INVENTED_GUESTS_KEEP.notes;
+  guestsRow.push("GUEST");
+  rows.push(guestsRow);
+  return tabs;
+}
+
 /** The emojis the invented household gives its seasons, in the slab's order. */
 export const INVENTED_SEASON_EMOJIS = Object.freeze(["❄️", "☀️"]);
 

@@ -3,6 +3,12 @@
 // from, and anyone else the rows of their keep that are theirs. One is prerendered for each of the eight stones, the Overview's included, at the address
 // stoneOptionsPath gives (src/lib/faces.js).
 //
+// A tab the fort marked with an exclamation point is on no stone's page, so it is not on its stone's
+// options page either: every such tab is on the Hidden options page, which is this component given
+// all ten tabs and `holdsHiddenTabs`. Under the Save panel every options page lists the others,
+// Hidden last. A tab's panel folds to its heading with the button at its top right, and stays
+// folded through a save.
+//
 // It is a page and not a pop-up because a table of inputs does not fit a pop-up on a phone. Like a
 // stone's page it says the same thing to everyone until the script runs: the slab lives only in the
 // visitor's own browser.
@@ -25,31 +31,37 @@
 // out, and the Champion takes that into the slab from the Profile page's Keep panel
 // (returned-keep.js).
 import FaceLayout from "../layouts/FaceLayout.astro";
-import { facePath, stonePath } from "../lib/faces.js";
+import { HIDDEN_OPTIONS, OVERVIEW_STONE, facePath, optionsMenus, stonePath } from "../lib/faces.js";
+import { STONES } from "../lib/slab/contract.js";
 
-const { stone } = Astro.props;
+const { stone, holdsHiddenTabs = false } = Astro.props;
 const keepPage = facePath("fortknight", "keep/");
-const stonePage = facePath("fortknight", stonePath(stone.key));
+// The Hidden menu is no stone: its way back is the Overview.
+const backTo = holdsHiddenTabs ? STONES.find((entry) => entry.key === OVERVIEW_STONE) : stone;
+const stonePage = facePath("fortknight", stonePath(backTo.key));
 const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0, -1).join(", ")} and ${stone.tabs.at(-1)}`;
+const intro = holdsHiddenTabs
+  ? "A Champion changes the tabs the slab marks with ! here. They are on no other page of the site. The slab stays in your browser and is never uploaded."
+  : `A Champion changes the rows of the slab’s ${tabList} ${stone.tabs.length === 1 ? "tab" : "tabs"} here. The slab stays in your browser and is never uploaded.`;
+const otherMenus = optionsMenus().filter((menu) => menu.key !== stone.key);
 ---
 <FaceLayout title={`${stone.name} options`} face="fortknight">
-  <section class="panel" id="optionsPanel" data-stone={stone.key}>
+  <section class="panel" id="optionsPanel" data-stone={stone.key} data-stone-name={stone.name} data-tabs={JSON.stringify(stone.tabs)} data-holds-hidden-tabs={String(holdsHiddenTabs)} data-hidden-menu={HIDDEN_OPTIONS.key}>
     <h1>{stone.name} options</h1>
     <p class="muted" id="optionsIntro">
-      A Champion changes the rows of the slab’s {tabList} {stone.tabs.length === 1 ? "tab" : "tabs"} here.
-      The slab stays in your browser and is never uploaded.
+      {intro}
     </p>
     <p id="optionsStatus" role="status" aria-live="polite">No keep is saved on this profile yet.</p>
     <div class="button-row">
       <a class="button" id="optionsUpload" href={keepPage}>Upload a slab or load a keep</a>
-      <a class="button" href={stonePage}>Back to {stone.name}</a>
+      <a class="button" href={stonePage}>Back to {backTo.name}</a>
     </div>
     <noscript><p class="muted">This page needs JavaScript to read your slab.</p></noscript>
   </section>
   <form id="optionsForm" class="options-form" novalidate hidden>
-    <p class="options-needed muted">A box marked * cannot be left empty.</p>
+    <p class="options-needed muted" id="optionsNeeded">A box marked * cannot be left empty.</p>
     <div id="optionsBody" class="options-body"></div>
-    <section class="panel" aria-labelledby="optionsSaveHeading">
+    <section class="panel" id="optionsSavePanel" aria-labelledby="optionsSaveHeading">
       <h2 id="optionsSaveHeading">Save</h2>
       <p class="muted" id="optionsSaveNote">
         What you type is lost if you leave this page before you save. Save keeps your changes in this
@@ -63,6 +75,12 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
       <p id="optionsSaveStatus" role="status" aria-live="polite" tabindex="-1"></p>
     </section>
   </form>
+  <nav class="panel" id="optionsMenus" aria-labelledby="optionsMenusHeading" hidden>
+    <h2 id="optionsMenusHeading">Other options</h2>
+    <ul class="options-menus" role="list">
+      {otherMenus.map((menu) => <li data-menu={menu.key}><a href={facePath("fortknight", menu.path)}>{menu.name} options</a></li>)}
+    </ul>
+  </nav>
 </FaceLayout>
 
 <script>
@@ -76,7 +94,6 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
   import { COMMIT_SAVED_KEEP_LABEL, keepTextsOf, makeSavedKeepTheProfiles, readKeepsOf, saveKnightsEdits } from "../lib/keeps/saved-keep.js";
   import { makeSavedSlabTheProfiles, readActiveKeepRemade, readSlabsOf, saveEdits, slabTextsOf } from "../lib/keeps/saved-slab.js";
   import { PROFILE_LEAVING_EVENT } from "../lib/shared/user-settings.js";
-  import { STONES } from "../lib/slab/contract.js";
 
   const panel = document.getElementById("optionsPanel");
   const status = document.getElementById("optionsStatus");
@@ -85,7 +102,18 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
   const body = document.getElementById("optionsBody");
   const saveButton = document.getElementById("optionsSave");
   const saveStatus = document.getElementById("optionsSaveStatus");
-  const stone = STONES.find((entry) => entry.key === panel.dataset.stone);
+  const menus = document.getElementById("optionsMenus");
+  /** What this page changes: a stone, or the Hidden menu, which is given all ten tabs. */
+  const stone = { key: panel.dataset.stone, name: panel.dataset.stoneName, tabs: JSON.parse(panel.dataset.tabs) };
+  /** Whether this is the Hidden menu, which draws the tabs marked with ! and no other. Every other
+   *  options page draws its stone's tabs that are not marked. */
+  const holdsHiddenTabs = panel.dataset.holdsHiddenTabs === "true";
+  /** The key of the Hidden menu among the other menus' links (HIDDEN_OPTIONS in src/lib/faces.js). */
+  const HIDDEN_MENU = panel.dataset.hiddenMenu;
+  /** The tabs folded to their headings, by name, kept through every redraw. */
+  const collapsedTabs = new Set();
+  /** How to unfold or fold each tab's panel that is drawn now. */
+  let panels = [];
 
   /** The profile's two slabs as this page read them. Every save hands them back, so a save made
    *  from what another tab has since replaced is refused. Null until a slab is drawn. */
@@ -111,28 +139,89 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
       : `Changing ${name}. ${countOf(changes)} saved in this browser and not yet in the profile’s slab.`;
   }
 
-  /** A panel for one tab, with its heading. */
+  /** A panel for one tab, as `{ section, content }`: its heading beside the button that folds the
+   *  panel to it, and `content`, where what the panel holds goes. */
   function tabSection(tab, index) {
     const section = element("section", "panel");
     const heading = element("h2", null, tab);
     heading.id = `options-tab-${index}`;
     section.setAttribute("aria-labelledby", heading.id);
-    section.appendChild(heading);
+    const content = element("div", "options-tab-content");
+    content.id = `options-tab-${index}-content`;
+    const toggle = element("button", "options-tab-toggle");
+    toggle.type = "button";
+    toggle.setAttribute("aria-controls", content.id);
+    toggle.setAttribute("aria-label", `${tab} rows`);
+    /** `isRemembered` is false for an unfolding the page does itself, which a redraw undoes. */
+    const fold = (isFolded, isRemembered = true) => {
+      if (isRemembered && isFolded) collapsedTabs.add(tab);
+      else if (isRemembered) collapsedTabs.delete(tab);
+      content.hidden = isFolded;
+      toggle.setAttribute("aria-expanded", String(!isFolded));
+      toggle.textContent = isFolded ? "+" : "−";
+    };
+    toggle.addEventListener("click", () => fold(!content.hidden));
+    fold(collapsedTabs.has(tab));
+    panels.push({ fold });
+    const head = element("div", "options-tab-head");
+    head.append(heading, toggle);
+    section.append(head, content);
+    return { section, content };
+  }
+
+  /** Unfold every panel: a refusal is shown beside a cell, which a folded panel would keep out of sight
+   *  and out of reach of the focus. What the person folded is not forgotten: the next save that goes
+   *  through draws those panels folded again. */
+  function unfoldEveryPanel() {
+    for (const { fold } of panels) fold(false, false);
+  }
+
+  /** Show what was drawn. A page with no tab to change, because its tabs are all on the Hidden menu
+   *  or none is hidden, has nothing to save: it keeps its sentences and loses the Save panel. */
+  function showTheForm() {
+    const hasNothingToSave = editors.length === 0;
+    document.getElementById("optionsNeeded").hidden = hasNothingToSave;
+    document.getElementById("optionsSavePanel").hidden = hasNothingToSave;
+    form.hidden = false;
+  }
+
+  /** A panel that only says something: which tabs are changed on another menu, or that none is here. */
+  function notePanel(sentence) {
+    const section = element("section", "panel");
+    section.appendChild(element("p", "stone-note", sentence));
     return section;
+  }
+
+  const listed = (names) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
+
+  /** What a stone's options page says of its tabs that are marked with !, which it does not draw. */
+  function movedToHiddenNote(tabs) {
+    return tabs.length === 1
+      ? `The ${tabs[0]} tab is marked with ! in the slab, so it is changed on the Hidden options page, linked at the bottom of this one.`
+      : `The ${listed(tabs)} tabs are marked with ! in the slab, so they are changed on the Hidden options page, linked at the bottom of this one.`;
+  }
+
+  /** The panels of this page for `tabs`, each `{ tab, isHidden, section }`, `section(index)` drawing
+   *  the tab's panel: the Hidden menu draws the hidden ones and says so when there are none, and any
+   *  other page draws the rest and says where the hidden ones went. */
+  function sectionsOf(tabs) {
+    const drawn = tabs.filter((entry) => entry.isHidden === holdsHiddenTabs).map((entry, index) => entry.section(index));
+    if (holdsHiddenTabs) return drawn.length > 0 ? drawn : [notePanel("No tab of the slab is marked with !, so nothing is hidden.")];
+    const moved = tabs.filter((entry) => entry.isHidden).map((entry) => entry.tab);
+    return moved.length > 0 ? [...drawn, notePanel(movedToHiddenNote(moved))] : drawn;
   }
 
   /** The panel of one tab's editor, drawn from `model` (editable-tab.js or knights-keep.js). */
   function editorSection(tab, index, model) {
-    const section = tabSection(tab, index);
+    const { section, content } = tabSection(tab, index);
     const refusal = element("p", "row-editor-refusal");
     refusal.hidden = true;
-    section.appendChild(refusal);
-    if (model.isOffScreen) section.appendChild(element("p", "stone-note muted", `The ${tab} tab is marked with ! in the slab. It is on no page of the site, and it is changed here like any other.`));
+    content.appendChild(refusal);
     if (model.rows.some((row) => row.formulas.length > 0)) {
-      section.appendChild(element("p", "stone-note muted", "A cell that holds a formula shows the result it had when the slab was last saved by a spreadsheet program, and is changed there. The result is worked out again when the slab is next opened in one."));
+      content.appendChild(element("p", "stone-note muted", "A cell that holds a formula shows the result it had when the slab was last saved by a spreadsheet program, and is changed there. The result is worked out again when the slab is next opened in one."));
     }
     const editor = drawTabEditor(model, `options-${index}`);
-    section.appendChild(editor.node);
+    content.appendChild(editor.node);
     editors.push({ tab, refusal, edits: editor.edits, missing: editor.missing, clearRefusals: editor.clearRefusals });
     return section;
   }
@@ -140,7 +229,51 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
   /** Draw the editors of `slab`, the slab being worked on, with `changes`, what is saved in it and not yet the profile's. */
   function draw(slab, changes) {
     editors = [];
-    body.replaceChildren(...stone.tabs.map((tab, index) => editorSection(tab, index, editableTab(slab, tab, fortName, changes))));
+    panels = [];
+    body.replaceChildren(...sectionsOf(stone.tabs.map((tab) => ({
+      tab,
+      isHidden: slab.starredTabs.includes(tab),
+      section: (index) => editorSection(tab, index, editableTab(slab, tab, fortName, changes)),
+    }))));
+  }
+
+  /** The tabs of a keep that is not a Champion's which this page is given, each with the stone of
+   *  the keep that carries it. The Hidden menu is given only the ones whose rows belong to people:
+   *  a tab that is the fort's is said on its own stone's options page. */
+  /** Whether the rows of `tab`, in the stone `carried` of `keep`, each belong to someone its
+   *  holder could change them for: in the Guest's keep only the people tab has such a row. */
+  function hasSomeonesRows(keep, carried, tab) {
+    return keep.meta.type === "Guest" ? carried.types[tab] === "people" : headerThatSaysWhose(carried.types[tab]) !== null;
+  }
+
+  function knightsTabs(keep) {
+    return stone.tabs.flatMap((tab) => {
+      const carried = keep.stones.find((entry) => Object.hasOwn(entry.tabs, tab));
+      if (carried === undefined) return [];
+      const isSomeones = hasSomeonesRows(keep, carried, tab);
+      const isHidden = (carried.starredTabs ?? []).includes(tab);
+      return holdsHiddenTabs && !isSomeones ? [] : [{ tab, isSomeones, isHidden }];
+    });
+  }
+
+  /** Whether a keep that is not a Champion's has rows its holder changes on the options menu
+   *  `menuKey`: a stone's, or the Hidden menu's, which holds the tabs marked with ! whose rows belong
+   *  to people. Asked through hasRowsToChange either way, so a guest changes only the row of the Guest's keep. */
+  function hasRowsToChangeOn(keep, menuKey) {
+    if (menuKey !== HIDDEN_MENU) return hasRowsToChange(keep, menuKey);
+    return keep.stones.some((carried) => hasRowsToChange(keep, carried.meta.stone)
+      && Object.keys(carried.tabs).some((tab) => hasSomeonesRows(keep, carried, tab) && (carried.starredTabs ?? []).includes(tab)));
+  }
+
+  /** List the other options menus: all of them for a Champion, who changes every tab, and for
+   *  anyone else the ones that hold rows of theirs. With none to list, the list is not shown. */
+  function showTheOtherMenus(keep) {
+    let listed = 0;
+    for (const item of menus.querySelectorAll("li[data-menu]")) {
+      item.hidden = keep.meta.type !== "Champion" && !hasRowsToChangeOn(keep, item.dataset.menu);
+      if (!item.hidden) listed += 1;
+    }
+    menus.hidden = listed === 0;
   }
 
   const countSinceHandedOut = (changes) => (changes.length === 1 ? "1 change" : `${changes.length} changes`);
@@ -149,14 +282,19 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
    *  its holder's own, a sentence for each tab that is the fort's, and what has been changed. */
   function drawKnight() {
     const { keep } = knight;
-    const carried = keep.stones.find((entry) => entry.meta.stone === stone.key);
     editors = [];
-    const sections = stone.tabs.filter((tab) => Object.hasOwn(carried.tabs, tab)).map((tab, index) => {
-      if (headerThatSaysWhose(carried.types[tab]) !== null) return editorSection(tab, index, knightsTab(keep, tab));
-      const section = tabSection(tab, index);
-      section.appendChild(element("p", "stone-note", `The ${tab} tab is the fort’s. Your fort’s Champion changes it, and the ${stone.name} page shows it.`));
-      return section;
-    });
+    panels = [];
+    const sections = sectionsOf(knightsTabs(keep).map(({ tab, isSomeones, isHidden }) => ({
+      tab,
+      // A tab that is the fort's is a sentence here whatever its mark: nothing of it is changed anywhere by a knight.
+      isHidden: isSomeones && isHidden,
+      section: (index) => {
+        if (isSomeones) return editorSection(tab, index, knightsTab(keep, tab));
+        const { section, content } = tabSection(tab, index);
+        content.appendChild(element("p", "stone-note", `The ${tab} tab is the fort’s. Your fort’s Champion changes it, and the ${stone.name} page shows it.`));
+        return section;
+      },
+    })));
     const changes = knightsChanges(keep);
     const changed = element("section", "panel");
     const heading = element("h2", null, "Your changes");
@@ -204,7 +342,9 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
   function focusAfterSaving(place) {
     if (place === null) return;
     const summary = body.children[place.section]?.querySelectorAll(".row-editor-rows > li > details > summary")[place.row];
-    const target = summary ?? saveStatus;
+    // A row in a folded panel takes no focus. Enter in a box submits by the page's first check mark,
+    // which may be in one.
+    const target = summary !== undefined && summary.closest("[hidden]") === null ? summary : saveStatus;
     target.focus({ preventScroll: true });
     // The rows are drawn closed again, so the page is shorter than it was a moment ago.
     target.scrollIntoView({ block: "center" });
@@ -233,6 +373,7 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
     clearRefusals();
     const missing = editors.flatMap((editor) => editor.missing());
     if (missing.length > 0) {
+      unfoldEveryPanel();
       for (const cell of missing) cell.mark();
       missing[0].focus();
       saveStatus.textContent = missing.length === 1
@@ -261,6 +402,7 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
     if (!result.ok) {
       isSaving = false;
       saveStatus.textContent = `Not saved. ${result.reason}`;
+      unfoldEveryPanel();
       if (result.editIndex !== null) typed[result.editIndex].refuse(result.reason);
       else refuseTheTab(result.reason);
       return;
@@ -393,7 +535,9 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
     texts = null;
     knight = null;
     editors = [];
+    panels = [];
     form.hidden = true;
+    menus.hidden = true;
     body.replaceChildren();
     const stored = await readActiveKeepRemade();
     if (stored.status === "cleared" || stored.status === "kept") {
@@ -403,8 +547,11 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
     if (stored.status !== "keep") return;
     if (stored.keep.meta.type !== "Champion") {
       upload.hidden = true;
-      if (!hasRowsToChange(stored.keep, stone.key)) {
-        status.textContent = `This profile holds ${describeKeep(stored.keep)}. Nothing of the ${stone.name} stone in it is yours to change: its rows are the fort’s, and your fort’s Champion changes them.`;
+      showTheOtherMenus(stored.keep);
+      if (!hasRowsToChangeOn(stored.keep, stone.key)) {
+        status.textContent = holdsHiddenTabs
+          ? `This profile holds ${describeKeep(stored.keep)}. No tab marked with ! in it has rows that are yours to change.`
+          : `This profile holds ${describeKeep(stored.keep)}. Nothing of the ${stone.name} stone in it is yours to change: its rows are the fort’s, and your fort’s Champion changes them.`;
         return;
       }
       const keepTexts = keepTextsOf(stored.profileId);
@@ -414,10 +561,12 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
         return;
       }
       knight = { texts: keepTexts, keep: keeps.working, saved: keeps.changes };
-      document.getElementById("optionsIntro").textContent = "You change your own rows here, and those of the people you are responsible for. The keep stays in your browser and is never uploaded.";
+      document.getElementById("optionsIntro").textContent = stored.keep.meta.type === "Guest"
+        ? "Put your own name and a code of your own here, of one to three characters, and the fort’s Champion saves you as a guest of the fort. Under the name Guest, what you change is asked of the Champion. The keep stays in your browser and is never uploaded."
+        : "You change your own rows here, and those of the people you are responsible for. The keep stays in your browser and is never uploaded.";
       document.getElementById("optionsSaveNote").textContent = "What you type is lost if you leave this page before you save. Save keeps your changes in this browser as the saved keep. The site’s pages show them highlighted, with what the profile’s keep says under each, until you make the saved keep the profile’s, which this page offers when you leave it and the Profile page offers at any time. The keep you download from the Profile page carries them only then: send that file to your fort’s Champion, who takes each change into the fort’s slab or leaves it.";
       drawKnight();
-      form.hidden = false;
+      showTheForm();
       return;
     }
     const read = slabTextsOf(stored.profileId);
@@ -437,11 +586,13 @@ const tabList = stone.tabs.length === 1 ? stone.tabs[0] : `${stone.tabs.slice(0,
     }
     texts = read;
     upload.hidden = true;
+    // Only now: without a slab that reads, no options menu has anything to change.
+    showTheOtherMenus(stored.keep);
     fortName = slabs.fortName;
     draw(slabs.working.slab, slabs.changes);
     describeSaved(slabs.name, slabs.changes);
     if (stored.remadeNote !== null) status.textContent = `${stored.remadeNote} ${status.textContent}`;
-    form.hidden = false;
+    showTheForm();
   }
 
   void start();

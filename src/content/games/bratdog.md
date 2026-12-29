@@ -5,13 +5,14 @@ blurb: 'A dachshund, a kitchen full of snacks and one very long sausage. How man
 controls:
   - 'P1 steers with WASD and P2 with the arrow keys. In solo play, use either set.'
   - 'Steer with the stick or D-pad on a gamepad. Press Space, Enter or A to start another round.'
-  - 'In Party, each phone in the Party Room steers its own dog with the D-pad.'
+  - 'Swipe on the board or the Swipe area to turn. To use arrows instead, choose Settings → Gameplay → Touch Steering → D-pad.'
+  - 'In Party, swipe on your phone’s live picture or Swipe area. Turn Swipe off for the D-pad.'
 winConditions:
   - 'Eat to grow and score. In versus play the last dog standing wins. A simultaneous crash is a draw.'
   - 'Party takes two to eight dogs. The last one running wins, and if the last ones fall together it is a draw.'
 status: 'playable'
-wasm: '/games/bratdog/v24/game.js'
-editor: '/playground/snake/v12/game.js'
+wasm: '/games/bratdog/v25/game.js'
+editor: '/playground/snake/v13/game.js'
 controller:
   maxPlayers: 8
   hostPlaysLocally: true

@@ -9,7 +9,8 @@ import { keepHolders, makeKeep } from '../src/lib/keeps/make-keep.js';
 import {
   ProfileChanged, activeProfileKeep, deleteProfileWithKeep, keepsWithoutAProfile, readActiveKeep, renameProfileWithKeep, saveKeepToActiveProfile, saveSlabToActiveProfile,
 } from '../src/lib/keeps/profile-keeps.js';
-import { shownValue } from '../src/lib/keeps/keep-view.js';
+import { describeKeep, shownValue } from '../src/lib/keeps/keep-view.js';
+import { hasRowsToChange } from '../src/lib/keeps/knights-keep.js';
 import { headersOfKeep, readKeep, readKeepText, rolesOfKeep, rowsOfType, starredOfKeep, tabsOfKeep, typesOfKeep } from '../src/lib/keeps/read-keep.js';
 import {
   createProfile, duplicateProfile, loadSettings, newProfileId, profileIds, saveSettings, switchProfile, takenProfileIds,
@@ -19,7 +20,7 @@ import { fortNameOfSlab } from '../src/lib/slab/fort-name.js';
 import { keepFileName, slabFileName } from '../src/lib/download.js';
 import { keepsOfSlab } from '../src/lib/keeps/keeps-of-slab.js';
 import { readSlab } from '../src/lib/slab/read-slab.js';
-import { buildSlabFile, INVENTED_HEADERS, INVENTED_STARRED_HEADERS, inventedTabs, inventedTabsMoved, inventedTabsWithStars, inventedTabsWithoutBlocksOrRooms, rowsOf } from './slab_fixture.mjs';
+import { buildSlabFile, INVENTED_GUESTS_KEEP, INVENTED_HEADERS, INVENTED_STARRED_HEADERS, inventedTabs, inventedTabsMoved, inventedTabsWithStars, inventedTabsWithoutBlocksOrRooms, rowsOf, withAGuestsKeep } from './slab_fixture.mjs';
 
 const SETTINGS_KEY_PATTERN = /settings/;
 
@@ -83,6 +84,114 @@ test('the Keep column decides who is given a keep, and which types are made yet'
 test('a keep of a type not made yet is refused, not guessed at', async () => {
   const stones = await stonesOf();
   assert.throws(() => makeKeep(stones, { person: 'GF', type: 'Royal', made: false }), /Royal's keep is not made yet/);
+});
+
+// ----- the Guest's keep -----
+
+test('a Guest\'s keep is made for the one row named Guest, and for no other guest', async () => {
+  const stones = await stonesOf(withAGuestsKeep(inventedTabs()));
+  const holders = keepHolders(stones);
+  assert.deepEqual(holders.filter((holder) => holder.type === 'Guest'), [
+    { person: 'CR', type: 'Guest', made: false },
+    { person: INVENTED_GUESTS_KEEP.code, type: 'Guest', made: true },
+  ]);
+  assert.throws(() => makeKeep(stones, { person: 'CR', type: 'Guest', made: true }), /CR is a guest the fort received/);
+  // A fort need not hand one out: with no row named Guest, no guest has a keep.
+  assert.deepEqual(keepHolders(await stonesOf()).filter((holder) => holder.type === 'Guest'), [{ person: 'CR', type: 'Guest', made: false }]);
+});
+
+test('a row named Guest that is not a guest by its Keep cell hands out nothing', async () => {
+  const tabs = withAGuestsKeep(inventedTabs());
+  rowsOf(tabs, 'Friends&Family').at(-1)[3] = 'Royal';
+  assert.deepEqual(keepHolders(await stonesOf(tabs)).filter((holder) => holder.made).map((holder) => holder.type), ['Champion', 'Knight', 'Knight']);
+});
+
+test('the Guest\'s keep holds its row as the screen shows it and what every keep is given, and hands out that row alone', async () => {
+  const tabs = withAGuestsKeep(inventedTabsWithStars());
+  // A task and an event that name the row's code, and a Responsibility that names a royal: none makes a row a guest's.
+  rowsOf(tabs, 'Tasks')[1][1] = INVENTED_GUESTS_KEEP.code;
+  rowsOf(tabs, 'Events')[1][INVENTED_HEADERS.Events.indexOf('Category')] = INVENTED_GUESTS_KEEP.code;
+  rowsOf(tabs, 'Friends&Family').at(-1)[17] = 'GF';
+  const stones = await stonesOf(tabs);
+  const keep = makeKeep(stones, keepHolders(stones).find((holder) => holder.type === 'Guest' && holder.made), 'Vale House');
+  assert.deepEqual(keep.meta, { format: 'fort-knight-keep', version: keep.meta.version, type: 'Guest', person: INVENTED_GUESTS_KEEP.code, fort: 'Vale House' });
+  const read = readKeepText(JSON.stringify(keep));
+  assert.equal(read.ok, true, read.reason);
+  assert.deepEqual(read.keep, keep);
+
+  const people = tabsOfKeep(keep)['Friends&Family'];
+  assert.equal(people.length, 1);
+  const shownHeaders = INVENTED_HEADERS['Friends&Family'].filter((header) => !INVENTED_STARRED_HEADERS.includes(header)).concat('Name');
+  assert.deepEqual(Object.keys(people[0]).sort(), [...shownHeaders].sort());
+  assert.deepEqual(headersOfKeep(keep)['Friends&Family'], shownHeaders);
+  assert.equal(people[0].Notes, INVENTED_GUESTS_KEEP.notes);
+  assert.equal(starredOfKeep(keep)['Friends&Family'], undefined);
+
+  assert.deepEqual([tabsOfKeep(keep).Tasks, tabsOfKeep(keep).Events], [[], []]);
+  // Its one row is handed out, for a guest to put a name and a code in; no task or event is.
+  const handedOut = keep.stones.flatMap((stone) => Object.entries(stone.handedOut ?? {}));
+  assert.deepEqual(handedOut.filter(([, rows]) => rows.length > 0).map(([tab, rows]) => [tab, rows.map((row) => row.cells.Code)]), [['Friends&Family', [INVENTED_GUESTS_KEEP.code]]]);
+  // What every knight shares is a guest's too: the days and the blocks whole.
+  const knights = makeKeep(stones, keepHolders(stones).find((holder) => holder.person === 'JV'), 'Vale House');
+  for (const tab of ['Operations', 'Work', 'Spirituality&Development']) assert.deepEqual(tabsOfKeep(keep)[tab], tabsOfKeep(knights)[tab], tab);
+  assert.equal(JSON.stringify(keep).includes('Prefers wool'), false);
+});
+
+test('a cell of the Guest\'s row that the fort shows in a column kept off the screen travels, with its mark', async () => {
+  const tabs = withAGuestsKeep(inventedTabsWithStars());
+  rowsOf(tabs, 'Friends&Family').at(-1)[4] = 'Any!';
+  const stones = await stonesOf(tabs);
+  const keep = makeKeep(stones, keepHolders(stones).find((holder) => holder.type === 'Guest' && holder.made));
+  const [row] = tabsOfKeep(keep)['Friends&Family'];
+  assert.equal(row.Shirt, 'Any!');
+  assert.deepEqual(starredOfKeep(keep)['Friends&Family'], ['Shirt']);
+  assert.equal(shownValue(row.Shirt, true), 'Any');
+  assert.equal(headersOfKeep(keep)['Friends&Family'].includes('Shirt'), true);
+  assert.equal(Object.hasOwn(row, 'Pants'), false);
+  assert.equal(readKeepText(JSON.stringify(keep)).ok, true);
+});
+
+test('a people tab kept off the screen whole still gives the Guest\'s keep its row', async () => {
+  const tabs = withAGuestsKeep(inventedTabs());
+  tabs.find((entry) => entry.tab === 'Friends&Family').tab = 'Friends&Family!';
+  const stones = await stonesOf(tabs);
+  const keep = makeKeep(stones, keepHolders(stones).find((holder) => holder.type === 'Guest' && holder.made));
+  const [row] = tabsOfKeep(keep)['Friends&Family'];
+  assert.deepEqual([row.Code, row.Keep, row.Notes], [INVENTED_GUESTS_KEEP.code, 'Guest', INVENTED_GUESTS_KEEP.notes]);
+  assert.equal(readKeepText(JSON.stringify(keep)).keep.stones.some((stone) => (stone.starredTabs ?? []).includes('Friends&Family')), true);
+});
+
+test('a column or a tab marked with @ reaches the Guest\'s keep as it reaches a Knight\'s', async () => {
+  const tabs = withAGuestsKeep(inventedTabs());
+  rowsOf(tabs, 'Tasks')[0][3] += '@';
+  tabs.find((entry) => entry.tab === 'Shopping').tab = 'Shopping@';
+  const stones = await stonesOf(tabs);
+  const [champion] = keepHolders(stones);
+  const keep = makeKeep(stones, keepHolders(stones).find((holder) => holder.type === 'Guest' && holder.made));
+  const whole = tabsOfKeep(makeKeep(stones, champion));
+  assert.deepEqual(tabsOfKeep(keep).Shopping, whole.Shopping);
+  assert.deepEqual(tabsOfKeep(keep).Tasks, whole.Tasks.map((row) => ({ Description: row.Description })));
+});
+
+test('the row of the Guest\'s keep is nobody a knight looks after, by the fort\'s name or by its code', async () => {
+  const tabs = withAGuestsKeep(inventedTabs());
+  rowsOf(tabs, 'Friends&Family')[2][17] = 'FortKnight';
+  const stones = await stonesOf(tabs);
+  const knights = makeKeep(stones, keepHolders(stones).find((holder) => holder.person === 'JV'));
+  assert.deepEqual(tabsOfKeep(knights)['Friends&Family'].map((row) => row.Code), ['JV', 'GF', 'CR']);
+  assert.equal(JSON.stringify(knights).includes(INVENTED_GUESTS_KEEP.notes), false);
+  rowsOf(tabs, 'Friends&Family')[2][17] = INVENTED_GUESTS_KEEP.code;
+  const refused = await readSlab(buildSlabFile(tabs));
+  assert.match(refused.reason, /^Cell R3 of the `Friends&Family` tab says `GS`; a `Responsibility` cell must be blank, or name the `Code` of a Royal or a Guest/);
+});
+
+test('the Guest\'s keep is called that, and its file says Guest where a code would be', async () => {
+  const stones = await stonesOf(withAGuestsKeep(inventedTabs()));
+  const keep = makeKeep(stones, keepHolders(stones).find((holder) => holder.type === 'Guest' && holder.made), 'Vale House');
+  assert.equal(keepFileName(keep), 'Guest_Vale House.json');
+  assert.equal(describeKeep(keep), 'the Guest’s keep');
+  // A guest changes the row of the Guest's keep, on the stone that holds it, and nothing else.
+  assert.deepEqual(['fort-knight', 'folk-knowledge', 'fix-knit'].map((stone) => hasRowsToChange(keep, stone)), [false, true, false]);
 });
 
 // ----- a fort's name, and the names of its files -----

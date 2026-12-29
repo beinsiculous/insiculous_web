@@ -61,7 +61,7 @@ const SENTINELS = {
     "Tong — 9 of 18 unlocked",
   ],
   "/fortknight/keep/": [
-    "Saved on this profile",
+    "My Fort",
   ],
   "/fortknight/days/3/": [
     "Day 3",

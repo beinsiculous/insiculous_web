@@ -1,10 +1,9 @@
 ---
-// Slabs to keep: where a slab becomes keeps, and where a keep someone was handed is loaded.
+// My Fort: where a slab becomes keeps, and where a keep someone was handed is loaded.
 //
 // One file input takes either. A slab is read, checked and chiselled into stones here in the browser,
-// and the page lists the keeps the slab names: each can be downloaded as a file, or saved to the
-// profile active on this device. A slab that reads is itself saved onto that profile, replacing the
-// one it held, so its keeps can be made again from the Profile page. A keep file, the kind a
+// and saved onto the profile active on this device, replacing the one it held. The page then draws
+// the fort that slab builds: each of its files can be downloaded, or set as the profile's. A keep file, the kind a
 // Champion hands a knight, is checked and offered for saving the same way. When no profile is saved
 // on the device, choosing a file first asks for a name to save it under.
 //
@@ -16,44 +15,43 @@
 // read first, and each saved change is offered to it in a pop-up, to put into it or to leave. What
 // is not taken is listed to copy. Cancel leaves the profile's slab and the saved changes as they were.
 //
-// The Saved on this profile panel says which kind of home file the profile holds, a keep or a fort,
-// and lists what is saved the way the Keep panel of /profile/ does: the file itself, and the fort
-// its slab builds (src/lib/keeps/home-file-rows.js).
+// What is saved is listed the way the Keep panel of /profile/ lists it: the profile's file, and
+// the fort its slab builds (src/lib/keeps/home-file-rows.js). Once a slab builds a fort the page is
+// headed with the fort's name, and the file button says Upload Keep. It still takes either file.
+//
+// The list under The file you chose is for a file that is not on the profile yet: a keep someone
+// handed over, or the keeps of a slab read while no profile was named to save it on.
 //
 // A file that is refused changes nothing: whatever was listed stays listed and whatever was saved stays
 // saved. Only the status line says why.
 import FaceLayout from "../../layouts/FaceLayout.astro";
 ---
-<FaceLayout title="Slabs to keep" face="fortknight">
+<FaceLayout title="My Fort" face="fortknight">
   <section class="panel">
-    <h1>Slabs to keep</h1>
-    <p>
+    <h1 id="pageHeading">My Fort</h1>
+    <p id="chooseWords">
       Choose your fort’s slab, the Fort Knight spreadsheet, to make its keeps. Or choose a keep someone
-      gave you, to save it here. The file is read in your browser and is never uploaded. A slab is
-      saved onto your profile on this device, where the Profile page lists it with its keeps.
+      gave you, to save it here.
     </p>
     <div class="button-row">
-      <label class="file-button">Choose a slab or a keep
+      <label class="file-button"><span id="fileButtonWords">Choose a slab or keep</span>
         <span class="visually-hidden"> (an .xlsx spreadsheet or a .json keep file)</span>
         <input type="file" id="fileInput" accept=".xlsx,.json,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="visually-hidden" /></label>
     </div>
     <p id="fileStatus" role="status" aria-live="polite"></p>
     <noscript><p class="muted">This page needs JavaScript to read your slab.</p></noscript>
-  </section>
 
-  <section class="panel" id="keepsPanel" aria-labelledby="keepsHeading" hidden>
-    <h2 id="keepsHeading">Keeps</h2>
-    <ul class="keeps-list" id="keepsList"></ul>
-  </section>
+    <div id="keepsPanel" hidden>
+      <h2>The file you chose</h2>
+      <ul class="keeps-list" id="keepsList"></ul>
+    </div>
 
-  <section class="panel" aria-labelledby="savedHeading">
-    <h2 id="savedHeading">Saved on this profile</h2>
     <p id="savedStatus">Checking…</p>
     {/* What a button of the lists below did. It takes the focus then, since the lists are drawn
         again and the button pressed is gone. */}
     <p id="savedActionStatus" role="status" tabindex="-1"></p>
     <div id="savedFiles"></div>
-    {/* The one file input behind every Replace button. The buttons open it, so it is out of the
+    {/* The one file input behind every Upload button. The buttons open it, so it is out of the
         tab order and out of the accessibility tree itself. */}
     <input type="file" id="replaceKeepInput" accept="application/json,.json" hidden />
   </section>
@@ -63,7 +61,7 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
   import { unlockAchievement } from "../../lib/achievements.js";
   import { KEEP_CHANGED_EVENT, storedSavedKeepText } from "../../lib/keeps/keep-store.js";
   import { describeKeep, element } from "../../lib/keeps/keep-view.js";
-  import { homeFileActions, homeFileKindWords, savedFileBlocks } from "../../lib/keeps/home-file-rows.js";
+  import { homeFileActions, savedFileBlocks } from "../../lib/keeps/home-file-rows.js";
   import { keepsOfSlab } from "../../lib/keeps/keeps-of-slab.js";
   import { fortNameOfSlab } from "../../lib/slab/fort-name.js";
   import { ProfileChanged, activeProfileKeep, readActiveKeep, saveKeepToActiveProfile, saveSlabToActiveProfile } from "../../lib/keeps/profile-keeps.js";
@@ -76,7 +74,6 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
   import { unusedProfileName } from "../../lib/shared/profile-names.js";
   import { withProfilesLock } from "../../lib/shared/profiles-lock.js";
   import { announceProfiles, createProfile, loadSettings, loadSettingsToChange, profileIds, saveSettings, takenPlayerCodes, takenProfileIds } from "../../lib/shared/user-settings.js";
-  import { facePath } from "../../lib/faces.js";
 
   const fileInput = document.getElementById("fileInput");
   const fileStatus = document.getElementById("fileStatus");
@@ -85,6 +82,11 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
   const savedStatus = document.getElementById("savedStatus");
   const savedActionStatus = document.getElementById("savedActionStatus");
   const savedFiles = document.getElementById("savedFiles");
+  const pageHeading = document.getElementById("pageHeading");
+  const chooseWords = document.getElementById("chooseWords");
+  const fileButtonWords = document.getElementById("fileButtonWords");
+  // The page's own heading names the fort, so the fort's parts are headed one level under it.
+  const HEADINGS_UNDER_THE_PAGES = { fort: null, part: "h2" };
 
   const savedActions = homeFileActions({
     replaceInput: document.getElementById("replaceKeepInput"),
@@ -100,26 +102,17 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
   // meanwhile: only the newest drawing is put on the page.
   let savedDrawings = 0;
 
-  /** Say which home file the active profile holds and list what is saved on it: `stored` when
-   *  the page has just read it. */
+  /** List what is saved on the active profile, `stored` when the page has just read it, and head
+   *  the page with the fort its slab builds. A row says which file is the profile's, so only a
+   *  stored file that does not read gets a sentence. */
   async function describeSaved(stored = readActiveKeep()) {
     savedDrawings += 1;
     const thisDrawing = savedDrawings;
-    // The sentence is said at once, as it always was. The fort under it waits for its keeps.
-    savedStatus.replaceChildren();
-    const kindWords = homeFileKindWords(stored);
-    if (kindWords !== null) savedStatus.append(element("strong", null, kindWords), " ");
-    if (stored.status === "keep") {
-      savedStatus.append(`Profile ${stored.profileId} holds ${describeKeep(stored.keep)}. Its fortnight is on the `);
-      const overview = element("a", null, "Overview");
-      overview.href = facePath("fortknight");
-      savedStatus.append(overview, ".");
-    } else if (stored.status === "none") {
-      savedStatus.append(`No keep is saved on profile ${stored.profileId} yet.`);
-    } else {
-      savedStatus.append(stored.reason);
-    }
-    if (typeof stored.remadeNote === "string") savedStatus.append(` ${stored.remadeNote}`);
+    // The sentence is said at once. The fort under it waits for its keeps.
+    const sentences = [];
+    if (stored.status !== "keep" && stored.status !== "none") sentences.push(stored.reason);
+    if (typeof stored.remadeNote === "string") sentences.push(stored.remadeNote);
+    savedStatus.textContent = sentences.join(" ");
 
     const slab = storedSlab(stored.profileId);
     let made = null;
@@ -132,7 +125,11 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
       }
       if (thisDrawing !== savedDrawings) return;
     }
-    savedFiles.replaceChildren(...savedFileBlocks(stored, made, savedActions));
+    const fortName = made?.ok ? made.fortName : null;
+    pageHeading.textContent = fortName === null ? "My Fort" : `Fort: ${fortName}`;
+    chooseWords.hidden = fortName !== null;
+    fileButtonWords.textContent = fortName === null ? "Choose a slab or keep" : "Upload Keep";
+    savedFiles.replaceChildren(...savedFileBlocks(stored, made, savedActions, HEADINGS_UNDER_THE_PAGES));
   }
 
   /** The slab the list was made from, until it is saved: with no profile named when it was read, it
@@ -162,6 +159,7 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
     unlockAchievement("moved-in");
     fileStatus.textContent = `Saved ${describeKeep(keep)} to profile ${profileId}.${slabNotYetSaved ? ` The slab: ${(await saveTheSlab(profileId)).toLowerCase()}` : ""}`;
     // A slab saved only now, with its first keep, announces nothing, and the fort below is made from it.
+    if (slabNotYetSaved === null) keepsPanel.hidden = true;
     void describeSaved();
   }
 
@@ -238,10 +236,14 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
 
   /** List the keeps a slab makes, and return in words how many there are. */
   function listHolders(holders) {
+    const handsOutAGuestsKeep = holders.some((holder) => holder.type === "Guest" && holder.made);
+    const wordsOfAGuest = handsOutAGuestsKeep
+      ? "a guest, who is handed the fort’s one Guest’s keep."
+      : "a guest. The slab has no row named Guest, so the fort hands out no Guest’s keep.";
     listKeeps(holders.map((holder) => {
       if (holder.made) return keepRow(holder.keep, { canDownload: true });
       const row = element("li");
-      row.appendChild(element("span", "keeps-who", `${holder.person}: a ${holder.type}’s keep is not made yet.`));
+      row.appendChild(element("span", "keeps-who", `${holder.person}: ${holder.type === "Guest" ? wordsOfAGuest : `a ${holder.type} has no keep of their own.`}`));
       return row;
     }));
     const made = holders.filter((holder) => holder.made).length;
@@ -270,6 +272,7 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
     const slab = await keepsOfSlab(offer.bytes, fortNameOfSlab(name));
     const taken = offer.taken.length;
     fileStatus.textContent = `Read the slab and put ${taken === 1 ? "1 saved change" : `${taken} saved changes`} into it. ${slab.ok ? listHolders(slab.holders) : ""} It is saved on profile ${profileId}.`;
+    keepsPanel.hidden = true;
     if (offer.notTaken.length > 0) await showChangesNotTaken(offer.notTaken);
   }
 
@@ -286,7 +289,11 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
     }
     slabNotYetSaved = { name, bytes };
     await nameAProfileWhenThereIsNone();
-    fileStatus.textContent = `Read the slab. ${listHolders(slab.holders)} ${await saveTheSlab()}`;
+    // Saved first: a slab that was saved is drawn below as its fort, with the same keeps to set or
+    // download, so its list is never shown, not even while the save waits its turn.
+    const whatBecameOfIt = await saveTheSlab();
+    fileStatus.textContent = `Read the slab. ${listHolders(slab.holders)} ${whatBecameOfIt}`;
+    keepsPanel.hidden = slabNotYetSaved === null;
   }
 
   async function readChosenKeep(text) {
@@ -319,7 +326,7 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
     }
     fileInput.disabled = false;
     // A slab that was saved changes what the fort below is made of, and announces nothing.
-    void describeSaved();
+    await describeSaved();
     // Cleared so that choosing the same file again, after fixing it, is still a change.
     fileInput.value = "";
   });

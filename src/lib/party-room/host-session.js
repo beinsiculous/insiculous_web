@@ -5,6 +5,8 @@
 import { PeerChannel } from './peer-channel.js';
 import {
   MIN_ROOM_SEATS,
+  TURN_HISTORY_MS,
+  TURN_MASK,
   REMOTE_ACTION,
   ROOM_PROTOCOL_VERSION,
   clampMaxSeats,
@@ -640,6 +642,15 @@ export function createHostRoomSession(options = {}) {
       return;
     }
 
+    if (game === 'bratdog' && envelope.turns) {
+      // Recover only missing direction edges. Never synthesize a Menu or Start press.
+      const lifetime = Math.min(remoteInputTimeoutMs, TURN_HISTORY_MS);
+      for (const turn of envelope.turns) {
+        if (turn.seq <= previousAcceptedSeq || turn.ageMs + (maxTransitMs ?? 0) >= lifetime) continue;
+        const mask = (peerEntry.lastEmittedMask & ~TURN_MASK) | turn.mask;
+        if (mask !== peerEntry.lastEmittedMask) emitInput(mask, 0, 0, 0, 0);
+      }
+    }
     peerEntry.lastInputAtMs = arrivedAtMs;
 
     if (switchedLiveHoldSeq && !emittedLiveHoldBoundary) {

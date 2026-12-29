@@ -10,6 +10,15 @@ import { rhythmIn, tabOfType } from "../slab/tab-types.js";
 import { blockIndexAt, blockLengthMinutes, blocksMakeOneDay, fortnightAround, seasonSpans, seasonsOfTab, timeframeMinutes, yearOfSpans } from "./fortnight-calendar.js";
 import { shownValue, writtenValue } from "./shown-value.js";
 import { cellOf, headersOfKeep, rolesOfKeep, starredOfKeep, starredTabsOfKeep, tabsOfKeep, typesOfKeep } from "./read-keep.js";
+import { guestsOwnRow } from "./guests-own-row.js";
+
+/** The code of the person `keep` is for, or null. A guest gives the row of the Guest's keep a code
+ *  of their own, so that keep's person is whoever its own row says now. */
+function personOf(keep) {
+  const written = keep.meta.type === "Guest" ? guestsOwnRow(keep)?.cells.Code ?? keep.meta.person : keep.meta.person;
+  const code = written === null || written === undefined ? "" : String(written).trim();
+  return code === "" ? null : code;
+}
 
 /** The types of tab whose rows belong to a season: the tab that says when each season starts, and
  *  any tab kept by season. A `Season` column on a tab of another type is the fort's own. */
@@ -151,8 +160,10 @@ export function planFortnight(keep, now = new Date()) {
     /** The tab that holds the blocks of the day, as the contract names it, or null: a fort need not have one. */
     blockTab: SLAB_TABS.find((contract) => contract.tab === blockTab) ?? null,
     stoneOfTab: (tab) => STONES.find((stone) => stone.tabs.includes(tab)),
+    /** Whether the keep is the one every guest of the fort is handed, whose row is nobody's own. */
+    isTheGuests: keep.meta.type === "Guest",
     /** Who the keep is for, as their row of the people tab names them, or null. */
-    person: typeof keep.meta.person === "string" && keep.meta.person.trim() !== "" ? keep.meta.person : null,
+    person: personOf(keep),
     /** The date of one of the fourteen days, or null when the days have no dates. */
     dateOf: (dayKey) => (fortnight === null ? null : fortnight.dates[dayKey - 1]),
     /** Today's day key, or null: the days have no dates, or this is a transition week. */
