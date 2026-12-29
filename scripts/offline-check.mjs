@@ -117,8 +117,8 @@ for (const [route, expectation] of [
   ["/fortknight/days/3/", async () => (await page.locator("#fortnight table").count()) === 1 && (await page.locator(".fortnight-cell").count()) === 14],
   ["/fortknight/fixknit/", async () => (await page.locator('#stoneBody [id^="tab-"]').count()) === 1],
   ["/fortknight/funknee/", async () => /does not carry the Fun Knee stone/.test(await page.locator("#stoneStatus").textContent())],
-  // The profile page makes the saved slab's keeps again to list them: the slab, the changes saved to it and those saved to the keep, then the fort's file, its two keeps and its royal.
-  ["/profile/", async () => page.waitForFunction(() => document.querySelectorAll("#keepRows li").length === 3 && document.querySelectorAll("#homeFiles li").length === 4, null, { timeout: 5000 }).then(() => true, () => false)],
+  // The profile page makes the saved slab's keeps again to list them: the slab, the changes saved to it and those saved to the keep, then the fort's file and its two keeps, and the one line that counts its royal and its guest.
+  ["/profile/", async () => page.waitForFunction(() => document.querySelectorAll("#keepRows li").length === 3 && document.querySelectorAll("#homeFiles li").length === 3 && document.querySelector("#homeFiles").textContent.includes("Royals — 1 & Guests — 1"), null, { timeout: 5000 }).then(() => true, () => false)],
 ]) {
   await page.goto(`${origin}${route}`, { waitUntil: "networkidle" });
   await offline(async () => {

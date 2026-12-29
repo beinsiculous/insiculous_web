@@ -5,3 +5,9 @@
 export function wordForKeep(type) {
   return type === "Champion" ? "fort" : "keep";
 }
+
+/** Whose keep one of `type` for `person` is, in words: "RV’s keep", or "RV’s fort" for a Champion's.
+ *  The Guest's is every guest's, so it is "the Guest’s keep" whatever code its row has. */
+export function whoseKeep(type, person) {
+  return type === "Guest" ? "the Guest’s keep" : `${person}’s ${wordForKeep(type)}`;
+}

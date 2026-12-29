@@ -12,8 +12,9 @@
 // blank, and the cells that take one of a few values. They are said again so that a page can offer
 // a choice and mark what is needed before Save, and tests/slab-editing.test.mjs holds the pair
 // together: every choice offered must read, and every needed cell left blank must be refused.
-import { DAYS_IN_A_FORTNIGHT, INSPECTION_HEADER, KEEP_TYPES, KEEP_TYPES_LOOKED_AFTER, OFF_SCREEN_MARK, SLAB_TABS, WEEKDAYS } from "../slab/contract.js";
+import { DAYS_IN_A_FORTNIGHT, INSPECTION_HEADER, KEEP_TYPES, OFF_SCREEN_MARK, SLAB_TABS, WEEKDAYS } from "../slab/contract.js";
 import { changedHeaders } from "./changes.js";
+import { isLookedAfter } from "../slab/guests-row.js";
 import { normalizeName } from "../slab/normalize.js";
 import { ROW_FORMULAS, ROW_IS_FIXED, ROW_NUMBER } from "../slab/row-facts.js";
 import { writtenValue } from "./shown-value.js";
@@ -68,7 +69,7 @@ function choicesOf(slab, tab, header, fortName) {
   }
   if (type === "people" && header === "Keep") return [...KEEP_TYPES];
   if (type === "people" && header === "Responsibility") {
-    const lookedAfter = written(people.filter((row) => KEEP_TYPES_LOOKED_AFTER.includes(row.Keep)), "Code");
+    const lookedAfter = written(people.filter(isLookedAfter), "Code");
     return withoutRepeats([...(filled(fortName) ? [fortName] : []), ...lookedAfter, ...written(slab.tabs[tab], header)]);
   }
   if ((type === "events" || type === "tasks") && header === "Category") {

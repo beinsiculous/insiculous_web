@@ -151,6 +151,8 @@ export function planFortnight(keep, now = new Date()) {
     /** The tab that holds the blocks of the day, as the contract names it, or null: a fort need not have one. */
     blockTab: SLAB_TABS.find((contract) => contract.tab === blockTab) ?? null,
     stoneOfTab: (tab) => STONES.find((stone) => stone.tabs.includes(tab)),
+    /** Whether the keep is the one every guest of the fort is handed, whose row is nobody's own. */
+    isTheGuests: keep.meta.type === "Guest",
     /** Who the keep is for, as their row of the people tab names them, or null. */
     person: typeof keep.meta.person === "string" && keep.meta.person.trim() !== "" ? keep.meta.person : null,
     /** The date of one of the fourteen days, or null when the days have no dates. */

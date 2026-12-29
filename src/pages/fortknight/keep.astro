@@ -238,10 +238,14 @@ import FaceLayout from "../../layouts/FaceLayout.astro";
 
   /** List the keeps a slab makes, and return in words how many there are. */
   function listHolders(holders) {
+    const handsOutAGuestsKeep = holders.some((holder) => holder.type === "Guest" && holder.made);
+    const wordsOfAGuest = handsOutAGuestsKeep
+      ? "a guest, who is handed the fort’s one Guest’s keep."
+      : "a guest. The slab has no row named Guest, so the fort hands out no Guest’s keep.";
     listKeeps(holders.map((holder) => {
       if (holder.made) return keepRow(holder.keep, { canDownload: true });
       const row = element("li");
-      row.appendChild(element("span", "keeps-who", `${holder.person}: a ${holder.type}’s keep is not made yet.`));
+      row.appendChild(element("span", "keeps-who", `${holder.person}: ${holder.type === "Guest" ? wordsOfAGuest : `a ${holder.type} has no keep of their own.`}`));
       return row;
     }));
     const made = holders.filter((holder) => holder.made).length;

@@ -674,7 +674,7 @@ const wardrobes = readGameWardrobes(games);
     // saved keep was left on it.
     const keepTexts = keepTextsOf(profileId);
     const hasSavedKeepChanges = keepTexts.savedText !== null;
-    if (hasSavedKeepChanges || (stored.status === "keep" && !isAChampions)) {
+    if (hasSavedKeepChanges || (stored.status === "keep" && stored.keep.meta.type === "Knight")) {
       const keeps = hasSavedKeepChanges ? readKeepsOf(keepTexts) : null;
       const count = keeps?.ok ? keeps.changes.length : 0;
       const label = !hasSavedKeepChanges

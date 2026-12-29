@@ -2,11 +2,13 @@
 // Champion's check of a keep that comes back.
 //
 // A knight's people are the knight, and the royals and guests their `Responsibility` cell names: by
-// code, several joined by `&`, or every one of them when the cell says the fort's name. A row is the
+// code, several joined by `&`, or every one of them when the cell says the fort's name. The row of
+// the Guest's keep is a file to hand out and nobody a knight looks after (guests-row.js). A row is the
 // knight's when it is the row of one of their people on the people tab, or an `Events` or `Tasks` row
 // whose `Category` cell names one of them, alone or among several. Which tab is which is its type
 // (tab-types.js): a fort keeps its people on whichever tab suits it.
-import { KEEP_TYPES_LOOKED_AFTER, SLAB_TABS } from "../slab/contract.js";
+import { SLAB_TABS } from "../slab/contract.js";
+import { isLookedAfter } from "../slab/guests-row.js";
 import { BETWEEN_PEOPLE, normalizeName, peopleNamed } from "../slab/normalize.js";
 
 /** The types of tab whose rows each belong to someone, and the header that says whose a row is. */
@@ -38,9 +40,7 @@ export function knightsPeople(peopleRows, person, fortName) {
   if (own === "") return new Set();
   const people = new Set([own]);
   const rows = rowsOfPeople(peopleRows);
-  const lookedAfter = new Set(rows
-    .filter((row) => KEEP_TYPES_LOOKED_AFTER.some((type) => normalizeName(type) === normalizeName(row.Keep)))
-    .map((row) => normalizeName(row.Code)));
+  const lookedAfter = new Set(rows.filter(isLookedAfter).map((row) => normalizeName(row.Code)));
   const written = rows.find((row) => normalizeName(row.Code) === own)?.Responsibility ?? null;
   if (written === null) return people;
   // A code is looked for before the fort's name: in a fort named as one of its royals is coded, the

@@ -13,7 +13,7 @@
 // below are run on whichever tab holds the people, the days and the rest, and name that tab. What
 // comes out is keyed by each header's name, trimmed and without its mark, so a stray space after a
 // header in the spreadsheet does not reach a stone.
-import { DAYS_IN_A_FORTNIGHT, FORMER_OFF_SCREEN_MARK, INSPECTION_HEADER, KEEP_TYPES, KEEP_TYPES_LOOKED_AFTER, MOST_BLOCKS_IN_A_DAY, MOST_CHARACTERS_IN_A_CODE, OFF_SCREEN_MARK, RULES_ROW_WORDS, SHARED_MARK, SLAB_ONLY_PREFIX, SLAB_TABS, WEEKDAYS } from "./contract.js";
+import { DAYS_IN_A_FORTNIGHT, FORMER_OFF_SCREEN_MARK, INSPECTION_HEADER, KEEP_TYPES, MOST_BLOCKS_IN_A_DAY, MOST_CHARACTERS_IN_A_CODE, NAME_HEADER, OFF_SCREEN_MARK, RULES_ROW_WORDS, SHARED_MARK, SLAB_ONLY_PREFIX, SLAB_TABS, WEEKDAYS } from "./contract.js";
 import { cellName } from "./cell-names.js";
 import { DEFAULT_FORT_NAME } from "./fort-name.js";
 import { normalizeName, peopleNamed } from "./normalize.js";
@@ -21,6 +21,7 @@ import { ROW_FORMULAS, ROW_IS_FIXED, ROW_NUMBER } from "./row-facts.js";
 import { SlabRefusal } from "./refusal.js";
 import { FIXED_TYPE_OF_TAB, REQUIRED_TYPES, TAB_TYPES, columnsNeededBy, rhythmIn, rhythmNameOf, typeClaimedBy, typeOfEmptyTab, typeOfTab } from "./tab-types.js";
 import { writtenValue } from "../keeps/shown-value.js";
+import { isLookedAfter, isTheGuestsKeepRow } from "./guests-row.js";
 import { FormulaError, readWorkbook } from "./xlsx.js";
 
 export { ROW_NUMBER };
@@ -362,6 +363,13 @@ function checkPeople(tab, { rows, columnOf }) {
         : `The \`${tab}\` tab names ${champions.length} Champions, in rows ${champions.map((row) => row[ROW_NUMBER]).join(" and ")}; exactly one row's \`Keep\` cell must say Champion.`,
     );
   }
+  // Every guest is handed the same keep, so a fort has one row for it at most, and may have none.
+  const guestsKeepRows = rows.filter(isTheGuestsKeepRow);
+  if (guestsKeepRows.length > 1) {
+    throw new SlabRefusal(
+      `The \`${tab}\` tab has ${guestsKeepRows.length} rows whose \`${NAME_HEADER}\` and \`Keep\` cells both say Guest, rows ${guestsKeepRows.map((row) => row[ROW_NUMBER]).join(" and ")}; a fort hands out one Guest's keep, so keep one of them. Every other guest goes by their own name.`,
+    );
+  }
   return people;
 }
 
@@ -369,7 +377,7 @@ function checkPeople(tab, { rows, columnOf }) {
  *  fort's name for every one of them, or nothing. */
 function checkResponsibilities(tab, { rows, columnOf }, fortName) {
   const column = columnOf.get("Responsibility");
-  const lookedAfter = new Set(rows.filter((row) => KEEP_TYPES_LOOKED_AFTER.includes(row.Keep)).map((row) => normalizeName(row.Code)));
+  const lookedAfter = new Set(rows.filter(isLookedAfter).map((row) => normalizeName(row.Code)));
   for (const row of rows) {
     const written = row.Responsibility;
     if (written === null || peopleNamed(written, lookedAfter) !== null || normalizeName(written) === normalizeName(fortName)) continue;

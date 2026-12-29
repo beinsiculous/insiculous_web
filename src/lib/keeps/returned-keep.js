@@ -9,12 +9,14 @@
 //
 // A keep is taken in only while no changes are saved on the site, so the slab it goes into is the
 // profile's and there is one answer to "what does the slab say now".
+import { NAME_HEADER } from "../slab/contract.js";
+import { namesTheGuestsKeep } from "../slab/guests-row.js";
 import { BETWEEN_PEOPLE, normalizeName, peopleNamed } from "../slab/normalize.js";
 import { ROW_FORMULAS, ROW_NUMBER } from "../slab/row-facts.js";
 import { tabOfType } from "../slab/tab-types.js";
 import { changedHeaders, changesBetween, sameValue } from "./changes.js";
-import { wordForKeep } from "./keep-words.js";
-import { HEADERS_ONLY_A_CHAMPION_CHANGES, TABS_A_KNIGHT_ADDS_TO } from "./knights-keep.js";
+import { whoseKeep, wordForKeep } from "./keep-words.js";
+import { HEADERS_ONLY_A_CHAMPION_CHANGES, TABS_A_KNIGHT_ADDS_TO, WHY_NO_KNIGHT_NAMES_A_ROW_GUEST } from "./knights-keep.js";
 import { codesOf, headerThatSaysWhose, isOneOfTheirRows, knightsPeople } from "./knights-rows.js";
 import { readKeepText, typesOfKeep } from "./read-keep.js";
 import { deleteSavedChanges, lineOfRejected, makeSavedSlabTheProfiles, readSlabsOf, slabTextsOf, storeSlabWithItsFile } from "./saved-slab.js";
@@ -37,7 +39,7 @@ export function readReturnedKeep(text, holder, fortName) {
     return { ok: false, reason: `That file is of the fort ${fort}, and this profile’s slab is the fort ${fortName}’s.` };
   }
   if (type !== holder.type || normalizeName(person) !== normalizeName(holder.person)) {
-    const whose = person === null ? `a ${type}’s ${wordForKeep(type)}` : `${person}’s ${wordForKeep(type)}`;
+    const whose = person === null ? `a ${type}’s ${wordForKeep(type)}` : whoseKeep(type, person);
     return { ok: false, reason: `That file is ${whose}, and Replace was pressed on ${holder.person}’s ${wordForKeep(holder.type)}.` };
   }
   return { ok: true, keep: read.keep };
@@ -82,6 +84,7 @@ function whyNotTheirs(slab, change, person, people, everyCode) {
   if (change.kind === "changed" && type === "people") {
     const locked = changedHeaders(change).find((header) => HEADERS_ONLY_A_CHAMPION_CHANGES.includes(header));
     if (locked !== undefined) return `${locked} is changed by the fort’s Champion only.`;
+    if (changedHeaders(change).includes(NAME_HEADER) && namesTheGuestsKeep(change.after[NAME_HEADER])) return WHY_NO_KNIGHT_NAMES_A_ROW_GUEST;
   }
   // What a knight writes is held tighter than what they were handed, as their own Save holds it
   // (knights-keep.js): a cell they wrote names only their people, and a row handed out as shared

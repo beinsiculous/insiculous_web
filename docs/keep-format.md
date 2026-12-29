@@ -176,10 +176,11 @@ whichever stone holds them otherwise; no other stone has one.
 
 The example shows one of the keep's stones, with one row of each tab.
 
-- `meta.type` is the type of keep. This site makes `Champion` and `Knight`. A slab's royals and
-  guests are counted on the page: a royal has no keep of their own, and the one Guest's keep that
-  all of a fort's guests receive is not made yet (ruling 114); a Public keep is not made either.
-- `meta.person` is who the keep is for: the `Code` cell of their row on the people tab.
+- `meta.type` is the type of keep. This site makes `Champion`, `Knight` and `Guest`. A slab's royals and
+  guests are counted on the page: a royal has no keep of their own, and all of a fort's guests
+  receive the one Guest's keep (rulings 114 and 115); a Public keep is not made.
+- `meta.person` is who the keep is for: the `Code` cell of their row on the people tab. In the
+  Guest's keep it is the code of the row the keep is made from, which is nobody's own.
 - `meta.fort` is the fort's name: the name of its slab's file without `.xlsx`, or `FortKnight`
   when the file has no name to give (`fortNameOfSlab` in `src/lib/slab/fort-name.js`). The name
   is not inside the spreadsheet, so whatever reads a slab or makes a keep is told it.
@@ -208,11 +209,27 @@ What travels goes by a tab's type, on whichever tab the fort keeps it:
 | any but `people` | a tab whose name ends in `@` in the slab: every row, whole |
 | any | a column whose header ends in `@` in the slab: every row of its tab, other people's included, with that column |
 
+### What the Guest's keep carries
+
+One row of the people tab makes it: the row whose `Name` cell says Guest, in any letter case, and
+whose `Keep` cell says Guest (`src/lib/slab/guests-row.js`). A slab with two such rows is refused,
+and one with none makes no Guest's keep. Every other row that says Guest is a guest file the fort
+received.
+
+It carries what the table above gives a Knight's keep, with three differences. Of the people tab it
+carries that one row as the screen shows it: without the cells of the columns the fort keeps off
+the screen, but for a cell that ends in the mark, which is shown, and `headers` lists only the
+columns that travel. A people tab kept off the screen whole is not cut for that: `starredTabs`
+says so and no page draws it. No row of `Events` or `Tasks` is anybody's in it, so those travel only by an `@`. And
+no stone has `handedOut`: nothing in it is a guest's to change. Its file is named
+`Guest_[Fort Name].json`.
+
 A tab none of which travels is not in the keep, and `types` and `roles` say nothing of it.
 `Shopping` is a plain tab like any other: until version 9 it travelled whole by its name, and a
 fort that wants every knight to have it marks it `Shopping@`.
 
-- **A knight's people** are the knight and the royals and guests the knight looks after, which the
+- **A knight's people** are the knight and the royals and guests the knight looks after (never
+  the row of the Guest's keep, which is nobody of the fort), which the
   `Responsibility` cell of the knight's own row says: their codes, several joined
   by `&`, or the fort's name for every royal and every guest. It never reaches another knight, the
   Champion or a row given no keep, and a slab whose cell says otherwise is refused.

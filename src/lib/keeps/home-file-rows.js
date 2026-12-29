@@ -6,8 +6,9 @@
 // are here once. A page says where a sentence goes.
 //
 // A profile's home file is a keep or a fort. A fort is drawn as what its slab builds: the fort
-// file, each knight's keep, and how many royals and guests the slab names. A royal has no keep of
-// their own and the guests share one, which is not made yet, so they are counted and not listed.
+// file, each knight's keep, the Guest's keep when the slab has its row, and how many royals and
+// guests the slab names. A royal has no keep of their own and the guests share the one Guest's keep,
+// so they are counted and not listed.
 // A Castle is not built: it would list several forts, each drawn as fortBlock draws one.
 import { unlockAchievement } from "../achievements.js";
 import { downloadKeep } from "../download.js";
@@ -41,8 +42,9 @@ export function row(label, buttons) {
   return item;
 }
 
-/** A keep is named by the code of the person it is for. */
-export const codeOf = (keep) => keep.meta.person ?? `${keep.meta.type}’s ${wordForKeep(keep.meta.type)}`;
+/** A keep is named by the code of the person it is for, and the Guest's keep, which is every
+ *  guest's, by its type. */
+export const codeOf = (keep) => (keep.meta.type === "Guest" ? null : keep.meta.person) ?? `${keep.meta.type}’s ${wordForKeep(keep.meta.type)}`;
 
 /** A sentence for a question about replacing or removing the keep of `profileId`, saying that
  *  the changes saved to it on the site go with it, or nothing when none are saved. */
@@ -185,8 +187,8 @@ function rowList(rows) {
   return list;
 }
 
-/** One fort: its fort file, its knights' keeps, and the count of its royals and guests, under the
- *  fort's name. `holders` are everyone its slab names a keep for, and `itsOwnRow` the row of the file
+/** One fort: its fort file, its knights' keeps, the Guest's keep it hands out when it has one, and
+ *  the count of its royals and of the guests it received, under the fort's name. `holders` are everyone its slab names a keep for, and `itsOwnRow` the row of the file
  *  the profile holds when this fort's slab makes that file, or null. */
 function fortBlock(fortName, holders, stored, itsOwnRow, actions) {
   const block = element("div", "saved-fort");
@@ -196,14 +198,15 @@ function fortBlock(fortName, holders, stored, itsOwnRow, actions) {
     ...(ownType === type ? [itsOwnRow] : []),
     ...madeKeepRows(holders.filter((holder) => holder.type === type), stored, actions),
   ];
-  const countOf = (type) => holders.filter((holder) => holder.type === type).length;
+  // The row of the Guest's keep is a file to hand out and nobody's own, so it is not counted as a guest.
+  const countOf = (type) => holders.filter((holder) => holder.type === type && !holder.made).length;
 
   block.appendChild(element("h4", null, "Fort file"));
   const fortRows = rowsOf("Champion");
   block.appendChild(fortRows.length > 0 ? rowList(fortRows) : element("p", "muted", "The slab names no Champion, so it makes no fort file."));
 
   block.appendChild(element("h4", null, "Keeps"));
-  const keepRows = rowsOf("Knight");
+  const keepRows = [...rowsOf("Knight"), ...rowsOf("Guest")];
   block.appendChild(keepRows.length > 0 ? rowList(keepRows) : element("p", "muted", "The slab names no knight to make a keep for."));
 
   block.appendChild(element("p", null, `Royals — ${countOf("Royal")} & Guests — ${countOf("Guest")}`));

@@ -38,7 +38,7 @@ contracts (`docs/questionnaire.md`, `docs/generator.md`, `docs/importers.md`, `d
 `docs/assistant-workspace.md`, `docs/fork-knife-chain.md`, `docs/fortress.md`) are still shipped as
 design documents; none of them is built.
 
-**Not built yet on the face:** category slabs, Royal's, Guest's and Public keeps, real dates and
+**Not built yet on the face:** category slabs, a Guest's keep coming back, a Public keep, real dates and
 seasons, and defaults for an empty tab other than `Operations`.
 
 ## What is web-specific, and stays here

@@ -13,7 +13,7 @@ import { slabKey, slabOfText, slabText, storedSavedSlabText, storedSlabText } fr
 import { takeChanges } from '../src/lib/keeps/take-changes.js';
 import { createProfile, loadSettings, saveSettings } from '../src/lib/shared/user-settings.js';
 import { readSlab } from '../src/lib/slab/read-slab.js';
-import { buildSlabFile, inventedTabs, inventedTabsMoved, inventedTabsWithStars, rowsOf } from './slab_fixture.mjs';
+import { buildSlabFile, inventedTabs, inventedTabsMoved, inventedTabsWithStars, rowsOf, withAGuestsKeep } from './slab_fixture.mjs';
 
 const PROFILE = 'vale-fort';
 const JUNIPER = Object.freeze({ type: 'Knight', person: 'JV' });
@@ -215,6 +215,19 @@ test('a row changed in the slab since the keep was handed out is rejected', asyn
   assert.equal(reasonOf(questions.asked.sorted, /row 4/), 'Row 4 of the slab’s Tasks tab is not as it was when this change was made.');
   assert.equal(outcome.taken.length, 2);
   assert.equal((await tasksOfSlab()).includes('Pack the gym bag'), true);
+});
+
+test('a keep that comes back naming a guest Guest is rejected: only the Champion names the row of the Guest\'s keep', async () => {
+  const tabs = withAGuestsKeep(inventedTabs());
+  rowsOf(tabs, 'Friends&Family')[2][17] = 'CR';
+  const keeps = await championsProfile(tabs);
+  const keep = inItsFile(keeps.JV);
+  rowOf(keep, 'Friends&Family', 6).Name = 'guest';
+  const sorted = sortKnightsChanges(await profilesSlab(), keep, 'JV', 'FortKnight');
+  assert.deepEqual(sorted.map((entry) => [entry.status, entry.reason]), [['rejected', 'The name Guest is the row of the Guest’s keep, which only the fort’s Champion names.']]);
+  // Replace pressed on a knight's row with the Guest's keep chosen says whose file it is without a code.
+  const outcome = await take(keeps.GS, answering());
+  assert.deepEqual([outcome.status, outcome.reason], ['refused', 'That file is the Guest’s keep, and Replace was pressed on JV’s keep.']);
 });
 
 test('a change to Code, Keep, Responsibility or a formula, to a row not theirs, an added Work row, a removed Friends&Family row and a task renamed to someone not theirs are each rejected with a reason', async () => {

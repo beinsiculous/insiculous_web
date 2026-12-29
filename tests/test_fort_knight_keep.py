@@ -19,11 +19,12 @@ def source_uri(*parts):
 
 
 MAKE_EVERY_KEEP = STDIN_PRELUDE + f"""
-import {{ buildSlabFile, inventedTabsMoved, inventedTabsWithStars, rowsOf }} from {source_uri("tests", "slab_fixture.mjs")};
+import {{ buildSlabFile, inventedTabsMoved, inventedTabsWithStars, rowsOf, withAGuestsKeep }} from {source_uri("tests", "slab_fixture.mjs")};
 import {{ readSlab }} from {source_uri("src", "lib", "slab", "read-slab.js")};
 import {{ chisel }} from {source_uri("src", "lib", "slab", "chisel.js")};
 import {{ keepHolders, makeKeep }} from {source_uri("src", "lib", "keeps", "make-keep.js")};
 const tabs = inputs.moved ? inventedTabsMoved() : inventedTabsWithStars();
+if (inputs.handsOutAGuestsKeep) withAGuestsKeep(tabs);
 for (const emptied of inputs.emptyTabs) rowsOf(tabs, emptied).length = 1;
 for (const [tab, column] of inputs.markedForEveryKeep ?? []) rowsOf(tabs, tab)[0][column] += "@";
 const slab = await readSlab(buildSlabFile(tabs));
@@ -44,10 +45,10 @@ class FortKnightKeepSchemaTest(unittest.TestCase):
         cls.stone_schema = json.loads((schema_directory / "stone.schema.json").read_text(encoding="utf-8"))
 
     def stone_schema_for(self, keep):
-        """The stone schema as a keep of this type meets it. In a Knight's keep another person's task or
-        event carries only the columns the fort marked for every keep, so the headers a whole row must
-        have are not required of it."""
-        if not isinstance(keep, dict) or keep.get("meta", {}).get("type") != "Knight":
+        """The stone schema as a keep of this type meets it. In a Knight's keep and in the Guest's
+        another person's task or event carries only the columns the fort marked for every keep, so the
+        headers a whole row must have are not required of it."""
+        if not isinstance(keep, dict) or keep.get("meta", {}).get("type") not in ("Knight", "Guest"):
             return self.stone_schema
         schema = copy.deepcopy(self.stone_schema)
         for tab in TABS_WITH_REQUIRED_HEADERS:
@@ -70,6 +71,13 @@ class FortKnightKeepSchemaTest(unittest.TestCase):
         self.assertEqual([keep["meta"]["type"] for keep in keeps], ["Champion", "Knight", "Knight"])
         for keep in keeps:
             self.assertEqual(self.problems(keep), [], keep["meta"]["person"])
+
+    def test_the_guests_keep_conforms_and_hands_nothing_out(self):
+        keeps = run_node(MAKE_EVERY_KEEP, {"emptyTabs": [], "handsOutAGuestsKeep": True, "markedForEveryKeep": [["Tasks", 3]]})
+        self.assertEqual([keep["meta"]["type"] for keep in keeps], ["Champion", "Knight", "Knight", "Guest"])
+        guests = keeps[-1]
+        self.assertEqual(self.problems(guests), [])
+        self.assertFalse(any("handedOut" in stone for stone in guests["stones"]))
 
     def test_keeps_made_from_a_slab_that_marks_columns_for_every_keep_conform(self):
         keeps = run_node(MAKE_EVERY_KEEP, {"emptyTabs": [], "markedForEveryKeep": [["Tasks", 3], ["Friends&Family", 16], ["Meals", 1]]})

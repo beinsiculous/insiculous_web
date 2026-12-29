@@ -13,7 +13,7 @@ import { shownValue } from '../src/lib/keeps/shown-value.js';
 import { createProfile, loadSettings, saveSettings } from '../src/lib/shared/user-settings.js';
 import { chisel } from '../src/lib/slab/chisel.js';
 import { readSlab } from '../src/lib/slab/read-slab.js';
-import { INVENTED_STARRED_HEADERS, buildSlabFile, inventedTabs, inventedTabsMoved, inventedTabsWithStars, rowsOf } from './slab_fixture.mjs';
+import { INVENTED_STARRED_HEADERS, buildSlabFile, inventedTabs, inventedTabsMoved, inventedTabsWithStars, rowsOf, withAGuestsKeep } from './slab_fixture.mjs';
 
 const PROFILE = 'juniper';
 
@@ -200,6 +200,17 @@ test('a cell of a kind the page did not check is still held to what the keep was
   assert.equal(result.ok, false);
   assert.match(result.reason, /Day Key/);
   assert.equal(result.editIndex, 0, 'with no edit to the cell at fault, the refusal goes to the row\'s first');
+});
+
+test('a knight gives nobody the name Guest, which is the row of the Guest\'s keep', async () => {
+  const tabs = withAGuestsKeep(inventedTabs());
+  rowsOf(tabs, 'Friends&Family')[2][17] = 'CR';
+  const keep = await keepFor('JV', tabs);
+  const rows = keep.stones.find((stone) => stone.meta.stone === 'folk-knowledge').tabs['Friends&Family'];
+  const place = rows.findIndex((row) => row.Code === 'CR');
+  const naming = (value) => withKnightsEdits(keep, [{ kind: 'set', tab: 'Friends&Family', rowIndex: place, rowNumber: 6, header: 'Name', value }]);
+  for (const name of ['Guest', ' guest ', 'GUEST!']) assert.deepEqual([naming(name).ok, naming(name).reason], [false, 'The name Guest is the row of the Guest’s keep, which only the fort’s Champion names.'], name);
+  assert.equal(naming('Cousin Rae').ok, true);
 });
 
 test('a run of digits too long for a number is refused in a number cell and is text in a blank one', async () => {

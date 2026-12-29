@@ -13,13 +13,18 @@
 //
 // What a knight sends back is a request. The Champion's side works out again, from its own slab,
 // which rows are the knight's; the checks here only keep a knight from saving what would be refused.
-import { DAYS_IN_A_FORTNIGHT } from "../slab/contract.js";
+import { DAYS_IN_A_FORTNIGHT, NAME_HEADER } from "../slab/contract.js";
+import { namesTheGuestsKeep } from "../slab/guests-row.js";
 import { FIXED_TYPE_OF_TAB } from "../slab/tab-types.js";
 import { normalizeName, peopleNamed } from "../slab/normalize.js";
 import { changesBetween } from "./changes.js";
 import { dayWordsOf, kindOfColumn, kindOfValue } from "./editable-tab.js";
 import { codesOf, headerThatSaysWhose, isOneOfTheirRows, knightsPeople } from "./knights-rows.js";
 import { headersOfRows, readKeep, rowsOfType } from "./read-keep.js";
+
+/** Why a knight's change may not give a person the name Guest: with a `Keep` cell that says Guest,
+ *  that row would become the Guest's keep the fort hands out. */
+export const WHY_NO_KNIGHT_NAMES_A_ROW_GUEST = "The name Guest is the row of the Guest’s keep, which only the fort’s Champion names.";
 
 /** The tabs a knight adds rows to and removes rows from. */
 export const TABS_A_KNIGHT_ADDS_TO = Object.freeze(["Events", "Tasks"]);
@@ -51,9 +56,12 @@ function hasSomeonesRows(stone, tab) {
 }
 
 /** Whether a keep has rows its holder changes on the options page of the stone `stoneKey`: a
- *  Champion changes every stone of the slab, and anyone else the stones that hold rows of their own. */
+ *  Champion changes every stone of the slab, a knight the stones that hold rows of their own, and a
+ *  guest none. */
 export function hasRowsToChange(keep, stoneKey) {
   if (keep.meta.type === "Champion") return true;
+  // The Guest's keep is the one every guest is handed, so no row of it is one guest's to change.
+  if (keep.meta.type === "Guest") return false;
   const stone = keep.stones.find((candidate) => candidate.meta.stone === stoneKey);
   return stone !== undefined && Object.keys(stone.tabs).some((tab) => hasSomeonesRows(stone, tab));
 }
@@ -298,6 +306,7 @@ export function withKnightsEdits(keep, edits) {
     if (edit.kind !== "set") throw new KeepRefusal("That is not a change a keep takes.");
     if (!headersOfRows(rows, stone.headers?.[tab] ?? []).includes(edit.header)) throw new KeepRefusal(`The ${tab} tab has no ${edit.header} column.`);
     if (stone.types[tab] === "people" && HEADERS_ONLY_A_CHAMPION_CHANGES.includes(edit.header)) throw new KeepRefusal(`${edit.header} is changed by your fort’s Champion.`);
+    if (stone.types[tab] === "people" && edit.header === NAME_HEADER && namesTheGuestsKeep(edit.value)) throw new KeepRefusal(WHY_NO_KNIGHT_NAMES_A_ROW_GUEST, edit.header);
     if (stone.formulas[tab][place].includes(edit.header)) throw new KeepRefusal(`${edit.header} holds a formula, which is changed in the spreadsheet.`);
     row[edit.header] = cellFor(edit.header, edit.value, row[edit.header], rows);
     touch(row, edit.header, editIndex);
