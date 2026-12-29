@@ -21,6 +21,9 @@ import { PLAYER_COLORS } from '../shared/player-code.js';
 import { REMOTE_ACTION, normalizeRoomCode } from './protocol.js';
 import { bindFloatingStickElement } from './touch-stick.js';
 
+import { bindSwipes } from './swipe.js';
+
+const STEERING_KEY = 'beinsiculous.party-room.bratdog-steering';
 const TOUCH_STYLE_STORAGE_KEY = 'beinsiculous.party-room.touch-style';
 
 function resolveDefaultStorage() {
@@ -31,17 +34,17 @@ function resolveDefaultStorage() {
   }
 }
 
-function readPreferredTouchStyle(storage) {
+function readPreferredTouchStyle(storage, key = TOUCH_STYLE_STORAGE_KEY, fallback = 'sticks') {
   try {
-    return storage?.getItem?.(TOUCH_STYLE_STORAGE_KEY) === 'dpads' ? 'dpads' : 'sticks';
+    return storage?.getItem?.(key) === 'dpads' ? 'dpads' : fallback;
   } catch {
-    return 'sticks';
+    return fallback;
   }
 }
 
-function writePreferredTouchStyle(storage, style) {
+function writePreferredTouchStyle(storage, style, key = TOUCH_STYLE_STORAGE_KEY) {
   try {
-    storage?.setItem?.(TOUCH_STYLE_STORAGE_KEY, style);
+    storage?.setItem?.(key, style);
   } catch {
     // Private browsing or blocked storage keeps the preference in memory.
   }
@@ -113,10 +116,12 @@ export function mountJoinController(root, options = {}) {
   let ownIdentity = null;
   let isPickingLetters = false;
   let activeButtonsByBit = new Map();
-  let stickBinders = [];
+  let gestureBinders = [];
   let activeControllerDescriptor = null;
   let analogAimSupported = false;
   let privateAnalogAim = null;
+  let bratdog = false;
+  let steering = readPreferredTouchStyle(storage, STEERING_KEY, 'swipes');
   let preferredTouchStyle = readPreferredTouchStyle(storage);
 
   /** Pointers pressed on the directions, which steer until they lift or everything is let go. */
@@ -128,11 +133,11 @@ export function mountJoinController(root, options = {}) {
   /** Touch pointerdowns waiting for their matching touchstart identifier. */
   const pendingTouchPointers = [];
 
-  function disposeStickBinders() {
-    for (const binder of stickBinders) {
+  function disposeGestureBinders() {
+    for (const binder of gestureBinders) {
       binder.destroy();
     }
-    stickBinders = [];
+    gestureBinders = [];
     for (const cleanup of aimAssistCleanups) {
       cleanup();
     }
@@ -153,7 +158,7 @@ export function mountJoinController(root, options = {}) {
     padButtonPointers.clear();
     touchIdByPointerId.clear();
     pendingTouchPointers.length = 0;
-    for (const binder of stickBinders) {
+    for (const binder of gestureBinders) {
       binder.reset();
     }
     combiner.clearAll();
@@ -236,6 +241,12 @@ export function mountJoinController(root, options = {}) {
 
   function syncSticksButton(resolved) {
     if (!sticksButton) return;
+    if (bratdog) {
+      sticksButton.hidden = false;
+      sticksButton.setAttribute('aria-pressed', String(steering === 'swipes'));
+      sticksButton.textContent = steering === 'swipes' ? 'Swipe: On' : 'Swipe: Off (D-pad)';
+      return;
+    }
     const available = Boolean(resolved.supportsTwinSticks && analogAimSupported);
     sticksButton.hidden = !available;
     const sticksOn = available && preferredTouchStyle === 'sticks';
@@ -608,6 +619,12 @@ export function mountJoinController(root, options = {}) {
     puck.setAttribute('aria-hidden', 'true');
 
     stick.append(label, well, puck);
+    addAssistButtons(stick, controls, role);
+    bindStick(stick, role);
+    return stick;
+  }
+
+  function addAssistButtons(stick, controls, role) {
     // Keep semantic directional buttons inside each stick (visually hidden until focused)
     // so keyboard, switch, and screen-reader users can move and aim without toggling modes.
     for (const control of controls) {
@@ -630,6 +647,9 @@ export function mountJoinController(root, options = {}) {
       }
       stick.append(button);
     }
+  }
+
+  function bindStick(stick, role) {
     const binder = bindFloatingStickElement(stick, {
       windowTarget,
       latchEngagement: role === 'aim',
@@ -646,22 +666,48 @@ export function mountJoinController(root, options = {}) {
         publishCurrentInput(interrupted && role === 'aim');
       },
     });
-    stickBinders.push(binder);
-    return stick;
+    gestureBinders.push(binder);
+  }
+
+  function createSwipeElement(controls) {
+    const surface = documentTarget.createElement('div');
+    surface.className = 'pad-stick pad-swipe';
+    surface.setAttribute('role', 'group');
+    surface.setAttribute('aria-label', 'Swipe to steer');
+    const label = documentTarget.createElement('span');
+    label.setAttribute('aria-hidden', 'true');
+    label.textContent = 'Swipe';
+    surface.append(label);
+    addAssistButtons(surface, controls, 'move');
+    const video = root.querySelector('#game-view-video');
+    const resetLabel = () => {
+      surface.dataset.active = "false";
+      label.textContent = "Swipe";
+    };
+    gestureBinders.push(bindSwipes([surface, video].filter(Boolean), windowTarget, (pointerId, mask) => {
+      if (mask) combiner.pressPointer(pointerId, mask);
+      else combiner.releasePointer(pointerId);
+      surface.dataset.active = String(Boolean(mask));
+      label.textContent = controls.find(control => control.bit === mask)?.label ?? 'Swipe';
+      publishCurrentInput();
+    }, resetLabel));
+    return surface;
   }
 
   function renderControllerPad(controllerDescriptor) {
     activeControllerDescriptor = controllerDescriptor;
-    disposeStickBinders();
+    disposeGestureBinders();
     const resolved = resolveControllerLayout(controllerDescriptor);
     const useSticks = Boolean(resolved.supportsTwinSticks && analogAimSupported && preferredTouchStyle === 'sticks');
     activeButtonsByBit = new Map();
     controllerPad.replaceChildren();
     controllerPad.dataset.layout = resolved.layout;
-    controllerPad.dataset.style = useSticks ? 'sticks' : 'dpads';
+    controllerPad.dataset.style = bratdog ? steering : useSticks ? 'sticks' : 'dpads';
     syncSticksButton(resolved);
 
-    if (useSticks) {
+    if (controllerPad.dataset.style === 'swipes') {
+      controllerPad.append(createSwipeElement(resolved.directions));
+    } else if (useSticks) {
       controllerPad.append(
         createStickElement({
           role: 'move',
@@ -735,12 +781,22 @@ export function mountJoinController(root, options = {}) {
 
     if (keyboardHint) {
       keyboardHint.textContent = resolved.keyboardHint;
+      if (controllerPad.dataset.style === 'swipes') {
+        const hint = documentTarget.createElement('span');
+        hint.className = 'swipe-hint';
+        hint.textContent = 'Swipe to steer. Change direction without lifting to turn a corner. ';
+        const pictureHint = documentTarget.createElement('span');
+        pictureHint.className = 'swipe-picture-hint';
+        pictureHint.textContent = 'You can swipe on the picture too. ';
+        keyboardHint.replaceChildren(hint, pictureHint, resolved.keyboardHint);
+      }
     }
   }
 
   function showJoinView({ focusInput = true } = {}) {
-    disposeStickBinders();
+    disposeGestureBinders();
     activeControllerDescriptor = null;
+    bratdog = false;
     analogAimSupported = false;
     privateAnalogAim = null;
     gameView.reset();
@@ -758,6 +814,7 @@ export function mountJoinController(root, options = {}) {
   function showControllerView(state) {
     joinPanel.hidden = true;
     controllerPanel.hidden = false;
+    bratdog = state.game === 'bratdog';
     analogAimSupported = privateAnalogAim ?? (state.controller?.analogAim === true);
     applySeatIdentity(state.seat);
     if (gameTitle) {
@@ -898,7 +955,7 @@ export function mountJoinController(root, options = {}) {
       },
       onPrivate(envelope) {
         if (session !== activeSession) return;
-        if (typeof envelope.data?.analogAim === 'boolean') {
+        if (!bratdog && typeof envelope.data?.analogAim === 'boolean') {
           privateAnalogAim = envelope.data.analogAim;
           if (envelope.data.analogAim !== analogAimSupported) {
             const previousStyle = controllerPad.dataset.style;
@@ -1014,14 +1071,20 @@ export function mountJoinController(root, options = {}) {
   }
 
   sticksButton?.addEventListener('click', (event) => {
-    if (!activeControllerDescriptor || !analogAimSupported) return;
+    if (!activeControllerDescriptor || (!bratdog && !analogAimSupported)) return;
     clearInputs();
     syncPressedVisuals(0);
     session?.releaseAllInputs?.();
-    preferredTouchStyle = preferredTouchStyle === 'sticks' ? 'dpads' : 'sticks';
-    writePreferredTouchStyle(storage, preferredTouchStyle);
+    if (bratdog) {
+      steering = steering === 'swipes' ? 'dpads' : 'swipes';
+      writePreferredTouchStyle(storage, steering, STEERING_KEY);
+      announceStatus(steering === 'swipes' ? 'Swipe enabled.' : 'D-pad enabled.');
+    } else {
+      preferredTouchStyle = preferredTouchStyle === 'sticks' ? 'dpads' : 'sticks';
+      writePreferredTouchStyle(storage, preferredTouchStyle);
+      announceStatus(preferredTouchStyle === 'sticks' ? 'Twin Sticks enabled.' : 'D-Pads enabled.');
+    }
     renderControllerPad(activeControllerDescriptor);
-    announceStatus(preferredTouchStyle === 'sticks' ? 'Twin Sticks enabled.' : 'D-Pads enabled.');
     if (event.detail > 0) controllerPad.focus({ preventScroll: true });
   });
 
@@ -1178,7 +1241,7 @@ export function mountJoinController(root, options = {}) {
         removePendingTouchPointer(finger);
         thumbs.delete(finger);
         padButtonPointers.delete(finger);
-        for (const binder of stickBinders) binder.releasePointer(finger);
+        for (const binder of gestureBinders) binder.releasePointer(finger);
         for (const releaseAimPointer of aimAssistReleasePointers) releaseAimPointer(finger);
         combiner.releasePointer(finger);
         if (held & ~combiner.currentState().actionMask) {
@@ -1229,7 +1292,7 @@ export function mountJoinController(root, options = {}) {
   return {
     joinRoom,
     destroy() {
-      disposeStickBinders();
+      disposeGestureBinders();
       clearAllPulseTimers();
       windowTarget?.removeEventListener?.('keydown', handleKeyDown);
       windowTarget?.removeEventListener?.('keyup', handleKeyUp);
