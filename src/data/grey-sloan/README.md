@@ -19,7 +19,7 @@ the column.
 | `connection-kinds.csv` | a kind of connection, whether a row of that kind carries a count, and whether the kind makes two people family (family is drawn heaviest on the graph) |
 | `connections.csv` | two doctors and a kind; a count where the kind takes one; an episode and a note if wanted. One row draws on both profiles |
 | `patient-notes.csv` | something that happened to a doctor as a patient which the wiki does not list |
-| `cases-by-hand.csv` | a case the wiki does not list, such as Station 19's: one row for each doctor on it |
+| `cases-by-hand.csv` | a case the wiki does not list, such as Station 19's: one row for each doctor on it, with the department the doctor worked it for |
 | `song-links.csv` | a link for a song, which wins over the one looked up |
 
 ## Kept by the data step

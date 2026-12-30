@@ -65,7 +65,7 @@ def all_cases(episodes, mined, cases_by_hand):
     for row in cases_by_hand:
         case = by_hand[row["episode"]["order"]].setdefault(row["patient"], {
             "patient": row["patient"], "patientLinks": [], "diagnoses": [], "treatments": [], "doctors": [], "byHand": True})
-        case["doctors"].append({"name": row["doctor"], "written": row["doctor"], "role": row["role"]})
+        case["doctors"].append({"name": row["doctor"], "written": row["doctor"], "role": "", "department": row["department"]})
     cases = []
     for episode in episodes:
         for case in (mined.get(episode["key"], {}).get("cases") or []):
@@ -84,6 +84,12 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
         raise Refusal("roles.csv has no row for: %s. Add each with its specialty, or with none, and say whether it names the case"
                       % "; ".join("'%s'" % role for role in unknown_roles))
 
+    departments = {specialty for specialties, _ in roles.values() for specialty in specialties}
+    for row in cases_by_hand:
+        if row["department"] and row["department"] not in departments:
+            raise Refusal("cases-by-hand.csv, row %d, column Department: '%s' is not a department the pages know. Pick one of: %s"
+                          % (row["row"], row["department"], ", ".join(sorted(departments))))
+
     credited = collections.Counter(name for case in cases for name in {doctor["name"] for doctor in case["doctors"] if doctor["name"]})
     for row in cases_by_hand:
         if row["doctor"] not in people and not building.get(row["doctor"]):
@@ -99,7 +105,8 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
         slugs[name] = slug
 
     for case in cases:
-        named = sorted({specialty for doctor in case["doctors"] if roles[doctor["role"]][1] for specialty in roles[doctor["role"]][0]})
+        named = sorted({specialty for doctor in case["doctors"] if roles[doctor["role"]][1] for specialty in roles[doctor["role"]][0]}
+                       | {doctor["department"] for doctor in case["doctors"] if doctor.get("department")})
         case["specialties"] = named or [UNSPECIFIED]
     by_order = {episode["order"]: episode for episode in episodes}
     titles = {episode["order"]: episode_title(episode, [page["title"] for page in mined.get(episode["key"], {}).get("pages", [])])

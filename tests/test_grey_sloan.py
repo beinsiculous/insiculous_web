@@ -282,13 +282,19 @@ class Assemble(unittest.TestCase):
         self.assertEqual(episodes[0]["songs"][0]["link"], "https://example.org/mine")
 
     def test_a_case_typed_by_hand_counts_like_a_mined_one(self):
-        by_hand = [{"row": 2, "episode": self.index.find("S19 1x1"), "patient": "A firefighter", "doctor": "Ben Quill", "role": "paramedic"},
-                   {"row": 3, "episode": self.index.find("S19 1x1"), "patient": "A firefighter", "doctor": "Ada Stone", "role": "neurosurgeon"}]
+        by_hand = [{"row": 2, "episode": self.index.find("S19 1x1"), "patient": "A firefighter", "doctor": "Ben Quill", "department": ""},
+                   {"row": 3, "episode": self.index.find("S19 1x1"), "patient": "A firefighter", "doctor": "Ada Stone", "department": "Neurosurgery"}]
         episodes, doctors, about = self.build(cases_by_hand=by_hand)
         self.assertEqual(about["cases"], 4)
         self.assertEqual(episodes[2]["cases"][0]["specialties"], ["Neurosurgery"])
         ben = next(doctor for doctor in doctors if doctor["wikiTitle"] == "Ben Quill")
         self.assertEqual(ben["shows"], [{"show": "Grey’s Anatomy", "count": 1}, {"show": "Station 19", "count": 1}])
+
+    def test_a_department_the_pages_do_not_know_is_refused_with_the_ones_they_do(self):
+        by_hand = [{"row": 2, "episode": self.index.find("S19 1x1"), "patient": "A firefighter", "doctor": "Ada Stone", "department": "Cardiology"}]
+        with self.assertRaises(tables.Refusal) as caught:
+            self.build(cases_by_hand=by_hand)
+        self.assertIn("row 2, column Department: 'Cardiology' is not a department the pages know. Pick one of: Anesthesiology, General Surgery, Neurosurgery", str(caught.exception))
 
     def test_a_role_the_table_does_not_know_stops_the_build(self):
         with self.assertRaises(tables.Refusal) as caught:

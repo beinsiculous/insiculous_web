@@ -217,10 +217,12 @@ def read_patient_notes(path, index):
 
 
 def read_cases_by_hand(path, index):
-    """Cases the wiki does not list, such as Station 19's: one row for each doctor on a case."""
+    """Cases the wiki does not list, such as Station 19's: one row for each doctor on a case, with the
+    department the doctor worked it for, or none (a firefighter's rescue). M picks a department; the wiki's
+    wording of roles is not hers to learn."""
     return [{"row": row["row"], "episode": episode_cell(path, row, "Episode", index, required=True), "patient": need(path, row, "Patient"),
-             "doctor": need(path, row, "Doctor"), "role": need(path, row, "Role").lower()}
-            for row in read_table(path, ("Episode", "Patient", "Doctor", "Role"), optional=True)]
+             "doctor": need(path, row, "Doctor"), "department": row["Department"]}
+            for row in read_table(path, ("Episode", "Patient", "Doctor", "Department"), optional=True)]
 
 
 def read_song_links(path, index):
