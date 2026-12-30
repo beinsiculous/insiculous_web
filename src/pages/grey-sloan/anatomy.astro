@@ -1,5 +1,4 @@
 ---
-import '../../styles/grey-sloan.css';
 import GreySloanPage from '../../components/GreySloanPage.astro';
 import { about, doctors, doctorPath, episodeAnchor, longDate, televisionYears } from '../../lib/grey-sloan/data';
 import type { TelevisionYear } from '../../lib/grey-sloan/data';
@@ -109,7 +108,7 @@ const showCounts = (year: TelevisionYear) => [...year.shows].map(([show, count])
 
 <style>
   .year {
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--gs-rule);
   }
 
   .year > summary {
@@ -129,14 +128,13 @@ const showCounts = (year: TelevisionYear) => [...year.shows].map(([show, count])
   }
 
   .holds {
-    color: var(--text-dim);
+    color: var(--gs-muted);
   }
 
   .episode {
-    /* The header is sticky, so an episode scrolled to by its address would sit under it. */
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 1rem;
     margin-left: 0.75rem;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--gs-rule);
   }
 
   .episode > summary {
@@ -152,13 +150,12 @@ const showCounts = (year: TelevisionYear) => [...year.shows].map(([show, count])
 
   .when,
   .which {
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    color: var(--text-dim);
+    font-size: 0.9rem;
+    color: var(--gs-muted);
   }
 
   .title {
-    color: var(--text-bright);
+    color: var(--gs-ink);
   }
 
   .inside {
@@ -180,6 +177,6 @@ const showCounts = (year: TelevisionYear) => [...year.shows].map(([show, count])
   }
 
   .specialties {
-    color: var(--text-dim);
+    color: var(--gs-muted);
   }
 </style>

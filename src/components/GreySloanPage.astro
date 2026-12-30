@@ -1,7 +1,9 @@
 ---
-// The frame of every Grey Sloan page: hidden from search engines, the spoiler sentence first
-// (any of these pages can be the one somebody types), and where the facts come from last.
-import BaseLayout from '../layouts/BaseLayout.astro';
+// The whole document of every Grey Sloan page. It is not the studio's layout on purpose: these
+// pages carry none of Be Insiculous's header, footer, colours or type, and link nowhere on the
+// site but each other. Hidden from search engines, the spoiler sentence first (any of these pages
+// can be the one somebody types), and where the facts come from last.
+import '../styles/grey-sloan.css';
 import { about, episodeNumberOfKey, longDate, ANATOMY_PATH, SITE_ROOT } from '../lib/grey-sloan/data';
 
 interface Props {
@@ -12,54 +14,36 @@ interface Props {
 const { title, description } = Astro.props;
 const last = about.spoilerThrough;
 const here = Astro.url.pathname;
+// Drawn here so the tab shows no studio picture: a white cross on the page's blue.
+const icon =
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231d4f91'/%3E%3Cpath d='M6.5 3h3v3.5H13v3H9.5V13h-3V9.5H3v-3h3.5z' fill='%23fff'/%3E%3C/svg%3E";
 ---
 
-<BaseLayout title={`${title} — Grey Sloan`} description={description} noindex={true}>
-  <p class="spoilers" role="note">
-    <strong>Spoiler central.</strong> These pages give away everything through “{last.title}” ({episodeNumberOfKey(last.key)}), which aired {longDate(last.airDate)}.
-  </p>
-  <nav class="grey-sloan-pages" aria-label="Grey Sloan">
-    <a href={SITE_ROOT} aria-current={here === SITE_ROOT ? 'page' : undefined}>Doctors</a>
-    <a href={ANATOMY_PATH} aria-current={here === ANATOMY_PATH ? 'page' : undefined}>Episodes</a>
-  </nav>
-  <slot />
-  <p class="source">
-    An unofficial fan page, not affiliated with ABC or Disney. Cases, songs and credits are from the <a href="https://greysanatomy.fandom.com/" rel="noopener noreferrer">Grey’s Anatomy Universe Wiki</a>, as read on {longDate(about.minedOn)}, and are offered as its text is, under <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener noreferrer">CC BY-SA</a>. A count here is what the wiki’s editors recorded, not everything seen on screen.
-  </p>
-</BaseLayout>
-
-<style>
-  .spoilers {
-    border: 1px solid var(--accent-dim);
-    border-radius: 0.5rem;
-    padding: 0.75rem 1rem;
-    margin: 0 0 1rem;
-    background: var(--surface-raised);
-  }
-
-  .grey-sloan-pages {
-    display: flex;
-    gap: 1.25rem;
-    margin-bottom: 2rem;
-    font-family: var(--font-mono);
-  }
-
-  .grey-sloan-pages a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-  }
-
-  .grey-sloan-pages a[aria-current='page'] {
-    color: var(--text-bright);
-    text-decoration: underline;
-  }
-
-  .source {
-    margin-top: 3rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
-    font-size: 0.85rem;
-    color: var(--text-dim);
-  }
-</style>
+<html lang="en" class="grey-sloan">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={description} />
+    <link rel="icon" href={icon} />
+    <title>{title} — Grey Sloan</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <nav class="grey-sloan-pages" aria-label="Grey Sloan">
+      <a href={SITE_ROOT} aria-current={here === SITE_ROOT ? 'page' : undefined}>Doctors</a>
+      <a href={ANATOMY_PATH} aria-current={here === ANATOMY_PATH ? 'page' : undefined}>Episodes</a>
+    </nav>
+    <main id="main" tabindex="-1">
+      <p class="spoilers" role="note">
+        <strong>Spoiler central.</strong> These pages give away everything through “{last.title}” ({episodeNumberOfKey(last.key)}), which aired {longDate(last.airDate)}.
+      </p>
+      <slot />
+    </main>
+    <footer>
+      <p class="source">
+        An unofficial fan page, not affiliated with ABC or Disney. Cases, songs and credits are from the <a href="https://greysanatomy.fandom.com/" rel="noopener noreferrer">Grey’s Anatomy Universe Wiki</a>, as read on {longDate(about.minedOn)}, and are offered as its text is, under <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener noreferrer">CC BY-SA</a>. A count here is what the wiki’s editors recorded, not everything seen on screen.
+      </p>
+    </footer>
+  </body>
+</html>

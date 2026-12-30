@@ -1,4 +1,143 @@
-/* Shared by the Grey Sloan pages. A table narrows by stacking its rows: each cell becomes a line
+/* Everything the Grey Sloan pages wear. They load none of the studio's styles, so this file is the
+   whole look: white, one blue, and a serif the studio uses nowhere. Every pair of colours here
+   clears 7:1 on white. */
+.grey-sloan {
+  --gs-blue: #1d4f91;
+  --gs-ink: #14263d;
+  --gs-muted: #4a5b6e;
+  --gs-rule: #c9d9ea;
+  --gs-tint: #eaf2fb;
+  color-scheme: light;
+  background: #fff;
+}
+
+.grey-sloan *,
+.grey-sloan *::before,
+.grey-sloan *::after {
+  box-sizing: border-box;
+}
+
+.grey-sloan body {
+  margin: 0;
+  background: #fff;
+  color: var(--gs-ink);
+  font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+.grey-sloan main,
+.grey-sloan footer,
+.grey-sloan-pages {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.grey-sloan main {
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+  min-height: 70vh;
+}
+
+.grey-sloan main:focus {
+  outline: none;
+}
+
+.grey-sloan h1,
+.grey-sloan h2,
+.grey-sloan h3 {
+  color: var(--gs-blue);
+  font-weight: normal;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.grey-sloan h1 {
+  font-size: 2rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.grey-sloan h2 {
+  font-size: 1.4rem;
+  margin: 2rem 0 0.75rem;
+}
+
+.grey-sloan h3 {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.grey-sloan a {
+  color: var(--gs-blue);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.grey-sloan a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.grey-sloan :focus-visible {
+  outline: 3px solid var(--gs-blue);
+  outline-offset: 2px;
+}
+
+.grey-sloan .skip-link {
+  position: absolute;
+  left: -100rem;
+  background: #fff;
+  padding: 0.75rem 1rem;
+}
+
+.grey-sloan .skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+  z-index: 1;
+}
+
+.grey-sloan-pages {
+  display: flex;
+  gap: 1.5rem;
+  border-bottom: 2px solid var(--gs-blue);
+  padding-top: 0.5rem;
+}
+
+.grey-sloan-pages a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.06em;
+  font-size: 1.1rem;
+}
+
+.grey-sloan-pages a[aria-current='page'] {
+  font-weight: bold;
+  box-shadow: inset 0 -4px 0 var(--gs-blue);
+}
+
+.grey-sloan .spoilers {
+  border-left: 4px solid var(--gs-blue);
+  padding: 0.75rem 1rem;
+  margin: 0 0 1rem;
+  background: var(--gs-tint);
+}
+
+.grey-sloan .source {
+  margin: 0 0 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--gs-rule);
+  font-size: 0.9rem;
+  color: var(--gs-muted);
+}
+
+.grey-sloan summary {
+  cursor: pointer;
+}
+
+/* A table narrows by stacking its rows: each cell becomes a line
    that carries its column's name, so nothing scrolls sideways on a phone. Long medical words break. */
 .grey-sloan-table {
   width: 100%;
@@ -8,7 +147,7 @@
 
 .grey-sloan-table caption {
   text-align: left;
-  color: var(--text-dim);
+  color: var(--gs-muted);
   padding-bottom: 0.5rem;
 }
 
@@ -17,7 +156,7 @@
   text-align: left;
   vertical-align: top;
   padding: 0.4rem 0.75rem 0.4rem 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--gs-rule);
 }
 
 .grey-sloan-table .number {
@@ -47,7 +186,7 @@
 
   .grey-sloan-table tr {
     padding: 0.5rem 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--gs-rule);
   }
 
   .grey-sloan-table th,
@@ -60,7 +199,7 @@
 
   .grey-sloan-table td[data-label]::before {
     content: attr(data-label) ': ';
-    color: var(--text-dim);
+    color: var(--gs-muted);
   }
 }
 
@@ -69,7 +208,7 @@
 }
 
 .grey-sloan-facts dt {
-  color: var(--text-dim);
+  color: var(--gs-muted);
   margin-top: 0.5rem;
 }
 
@@ -78,5 +217,5 @@
 }
 
 .not-recorded {
-  color: var(--text-dim);
+  color: var(--gs-muted);
 }
