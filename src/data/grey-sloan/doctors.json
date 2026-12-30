@@ -5,6 +5,7 @@
     "diagnoses": [
      "Pregnancy"
     ],
+    "doctors": [],
     "episodeKey": "GA 2x8",
     "episodeTitle": "Let It Be",
     "order": 16,
@@ -15,6 +16,14 @@
     "diagnoses": [
      "Pregnancy",
      "Braxton-Hicks contractions"
+    ],
+    "doctors": [
+     {
+      "name": "Addison Forbes Montgomery",
+      "role": "ob/gyn",
+      "slug": "addison-forbes-montgomery",
+      "wikiTitle": "Addison Forbes Montgomery"
+     }
     ],
     "episodeKey": "GA 2x14",
     "episodeTitle": "Tell Me Sweet Little Lies",
@@ -28,6 +37,20 @@
     "diagnoses": [
      "Pregnancy"
     ],
+    "doctors": [
+     {
+      "name": "Addison Forbes Montgomery",
+      "role": "ob/gyn",
+      "slug": "addison-forbes-montgomery",
+      "wikiTitle": "Addison Forbes Montgomery"
+     },
+     {
+      "name": "George O’Malley",
+      "role": "surgical intern",
+      "slug": "george-o-malley",
+      "wikiTitle": "George O'Malley"
+     }
+    ],
     "episodeKey": "GA 2x16",
     "episodeTitle": "It’s the End of the World",
     "order": 24,
@@ -37,6 +60,20 @@
    {
     "diagnoses": [
      "Pregnancy"
+    ],
+    "doctors": [
+     {
+      "name": "Addison Forbes Montgomery",
+      "role": "ob/gyn",
+      "slug": "addison-forbes-montgomery",
+      "wikiTitle": "Addison Forbes Montgomery"
+     },
+     {
+      "name": "George O’Malley",
+      "role": "surgical intern",
+      "slug": "george-o-malley",
+      "wikiTitle": "George O'Malley"
+     }
     ],
     "episodeKey": "GA 2x17",
     "episodeTitle": "As We Know It",
@@ -49,6 +86,14 @@
    {
     "diagnoses": [
      "Emotional trauma"
+    ],
+    "doctors": [
+     {
+      "name": "Andrew Perkins",
+      "role": "psychiatrist",
+      "slug": "andrew-perkins",
+      "wikiTitle": "Andrew Perkins"
+     }
     ],
     "episodeKey": "GA 7x1",
     "episodeTitle": "With You I’m Born Again",
@@ -63,6 +108,7 @@
      "Infection",
      "Sand flea bites"
     ],
+    "doctors": [],
     "episodeKey": "GA 9x11",
     "episodeTitle": "The End is the Beginning is the End",
     "order": 289,
@@ -73,6 +119,7 @@
     "diagnoses": [
      "Carrier for MRSA USA600"
     ],
+    "doctors": [],
     "episodeKey": "GA 9x21",
     "episodeTitle": "Sleeping Monster",
     "order": 300,
@@ -81,6 +128,7 @@
    },
    {
     "diagnoses": [],
+    "doctors": [],
     "episodeKey": "GA 9x22",
     "episodeTitle": "Do You Believe in Magic",
     "order": 301,
@@ -90,6 +138,14 @@
    {
     "diagnoses": [
      "Obsessive-Compulsive Disorder"
+    ],
+    "doctors": [
+     {
+      "name": "Dr. Alma",
+      "role": "occupational therapist",
+      "slug": "dr-alma",
+      "wikiTitle": "Dr. Alma"
+     }
     ],
     "episodeKey": "GA 10x11",
     "episodeTitle": "Man on the Moon",
@@ -102,6 +158,7 @@
    },
    {
     "diagnoses": [],
+    "doctors": [],
     "episodeKey": "GA 11x6",
     "episodeTitle": "Don’t Let’s Start",
     "order": 333,
@@ -113,6 +170,32 @@
    {
     "diagnoses": [
      "Myocardial infarction"
+    ],
+    "doctors": [
+     {
+      "name": "Larry Maxwell",
+      "role": "cardiothoracic surgeon",
+      "slug": null,
+      "wikiTitle": "Larry Maxwell"
+     },
+     {
+      "name": "Maggie Pierce",
+      "role": "cardiothoracic surgeon",
+      "slug": "maggie-pierce",
+      "wikiTitle": "Maggie Pierce"
+     },
+     {
+      "name": "Rich Gregory",
+      "role": "psychiatrist",
+      "slug": null,
+      "wikiTitle": "Rich Gregory"
+     },
+     {
+      "name": "Intern Stuart",
+      "role": "intern",
+      "slug": null,
+      "wikiTitle": "Intern Stuart"
+     }
     ],
     "episodeKey": "GA 14x11",
     "episodeTitle": "(Don’t Fear) the Reaper",
@@ -130,6 +213,14 @@
     "diagnoses": [
      "Pregnancy"
     ],
+    "doctors": [
+     {
+      "name": "Maggie Pierce",
+      "role": "cardiothoracic surgeon",
+      "slug": "maggie-pierce",
+      "wikiTitle": "Maggie Pierce"
+     }
+    ],
     "episodeKey": "GA 16x4",
     "episodeTitle": "It’s Raining Men",
     "order": 479,
@@ -140,6 +231,14 @@
     "diagnoses": [
      "Miscarriage"
     ],
+    "doctors": [
+     {
+      "name": "Carina DeLuca",
+      "role": "ob/gyn",
+      "slug": "carina-deluca",
+      "wikiTitle": "Carina DeLuca"
+     }
+    ],
     "episodeKey": "GA 16x9",
     "episodeTitle": "Let’s All Go to the Bar",
     "order": 484,
@@ -149,6 +248,26 @@
    {
     "diagnoses": [
      "Sprained ankle"
+    ],
+    "doctors": [
+     {
+      "name": "Nico Kim",
+      "role": "orthopedic surgeon",
+      "slug": "nico-kim",
+      "wikiTitle": "Nico Kim"
+     },
+     {
+      "name": "Andrew DeLuca",
+      "role": "general surgeon",
+      "slug": "andrew-deluca",
+      "wikiTitle": "Andrew DeLuca"
+     },
+     {
+      "name": "Levi Schmitt",
+      "role": "surgical resident",
+      "slug": "levi-schmitt",
+      "wikiTitle": "Levi Schmitt"
+     }
     ],
     "episodeKey": "GA 17x2",
     "episodeTitle": "The Center Won’t Hold",
@@ -161,6 +280,14 @@
    {
     "diagnoses": [
      "Panic attack"
+    ],
+    "doctors": [
+     {
+      "name": "Maggie Pierce",
+      "role": "cardiothoracic surgeon",
+      "slug": "maggie-pierce",
+      "wikiTitle": "Maggie Pierce"
+     }
     ],
     "episodeKey": "GA 18x15",
     "episodeTitle": "Put It to the Test",
@@ -402,6 +529,14 @@
     "diagnoses": [
      "Acute alcohol poisoning"
     ],
+    "doctors": [
+     {
+      "name": "Izzie Stevens",
+      "role": "surgical intern",
+      "slug": "izzie-stevens",
+      "wikiTitle": "Izzie Stevens"
+     }
+    ],
     "episodeKey": "GA 2x6",
     "episodeTitle": "Into You Like a Train",
     "order": 14,
@@ -412,6 +547,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     }
+    ],
     "episodeKey": "GA 2x14",
     "episodeTitle": "Tell Me Sweet Little Lies",
     "order": 22,
@@ -421,6 +564,26 @@
    {
     "diagnoses": [
      "Appendicitis"
+    ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical intern",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     },
+     {
+      "name": "George O’Malley",
+      "role": "surgical intern",
+      "slug": "george-o-malley",
+      "wikiTitle": "George O'Malley"
+     }
     ],
     "episodeKey": "GA 3x4",
     "episodeTitle": "What I Am",
@@ -435,6 +598,38 @@
      "Hypothermia",
      "Asystole"
     ],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Preston Burke",
+      "role": "cardiothoracic surgeon",
+      "slug": "preston-burke",
+      "wikiTitle": "Preston Burke"
+     },
+     {
+      "name": "Addison Forbes Montgomery",
+      "role": "ob/gyn",
+      "slug": "addison-forbes-montgomery",
+      "wikiTitle": "Addison Forbes Montgomery"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     }
+    ],
     "episodeKey": "GA 3x16",
     "episodeTitle": "Drowning on Dry Land",
     "order": 51,
@@ -447,6 +642,26 @@
     "diagnoses": [
      "Hypothermia",
      "Asystole"
+    ],
+    "doctors": [
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Preston Burke",
+      "role": "cardiothoracic surgeon",
+      "slug": "preston-burke",
+      "wikiTitle": "Preston Burke"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     }
     ],
     "episodeKey": "GA 3x17",
     "episodeTitle": "Some Kind of Miracle",
@@ -462,6 +677,14 @@
     "diagnoses": [
      "Cuts"
     ],
+    "doctors": [
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     }
+    ],
     "episodeKey": "GA 4x10",
     "episodeTitle": "Crash Into Me, Part 2",
     "order": 78,
@@ -472,6 +695,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Katharine Wyatt",
+      "role": "psychiatrist",
+      "slug": "katharine-wyatt",
+      "wikiTitle": "Katharine Wyatt"
+     }
+    ],
     "episodeKey": "GA 4x12",
     "episodeTitle": "Where the Wild Things Are",
     "order": 80,
@@ -482,6 +713,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Katharine Wyatt",
+      "role": "psychiatrist",
+      "slug": "katharine-wyatt",
+      "wikiTitle": "Katharine Wyatt"
+     }
+    ],
     "episodeKey": "GA 4x13",
     "episodeTitle": "Piece of My Heart",
     "order": 81,
@@ -492,6 +731,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Katharine Wyatt",
+      "role": "psychiatrist",
+      "slug": "katharine-wyatt",
+      "wikiTitle": "Katharine Wyatt"
+     }
+    ],
     "episodeKey": "GA 4x14",
     "episodeTitle": "The Becoming",
     "order": 82,
@@ -502,6 +749,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Katharine Wyatt",
+      "role": "psychiatrist",
+      "slug": "katharine-wyatt",
+      "wikiTitle": "Katharine Wyatt"
+     }
+    ],
     "episodeKey": "GA 4x15",
     "episodeTitle": "Losing My Mind",
     "order": 83,
@@ -512,6 +767,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Katharine Wyatt",
+      "role": "psychiatrist",
+      "slug": "katharine-wyatt",
+      "wikiTitle": "Katharine Wyatt"
+     }
+    ],
     "episodeKey": "GA 4x16",
     "episodeTitle": "Freedom",
     "order": 84,
@@ -522,6 +785,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Katharine Wyatt",
+      "role": "psychiatrist",
+      "slug": "katharine-wyatt",
+      "wikiTitle": "Katharine Wyatt"
+     }
+    ],
     "episodeKey": "GA 4x16",
     "episodeTitle": "Freedom",
     "order": 84,
@@ -532,6 +803,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Katharine Wyatt",
+      "role": "psychiatrist",
+      "slug": "katharine-wyatt",
+      "wikiTitle": "Katharine Wyatt"
+     }
+    ],
     "episodeKey": "GA 5x3",
     "episodeTitle": "Here Comes the Flood",
     "order": 88,
@@ -542,6 +821,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     }
+    ],
     "episodeKey": "GA 6x4",
     "episodeTitle": "Tainted Obligation",
     "order": 134,
@@ -552,6 +839,7 @@
     "diagnoses": [
      "Pregnancy"
     ],
+    "doctors": [],
     "episodeKey": "GA 6x23",
     "episodeTitle": "Sanctuary",
     "order": 175,
@@ -563,6 +851,7 @@
      "Pregnancy",
      "Miscarriage"
     ],
+    "doctors": [],
     "episodeKey": "GA 6x24",
     "episodeTitle": "Death and All His Friends",
     "order": 176,
@@ -573,6 +862,20 @@
     "diagnoses": [
      "Miscarriage",
      "Emotional trauma"
+    ],
+    "doctors": [
+     {
+      "name": "Unnamed OB/GYN",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Unnamed OB/GYN"
+     },
+     {
+      "name": "Andrew Perkins",
+      "role": "psychiatrist",
+      "slug": "andrew-perkins",
+      "wikiTitle": "Andrew Perkins"
+     }
     ],
     "episodeKey": "GA 7x1",
     "episodeTitle": "With You I’m Born Again",
@@ -588,6 +891,14 @@
     "diagnoses": [
      "Emotional trauma"
     ],
+    "doctors": [
+     {
+      "name": "Andrew Perkins",
+      "role": "psychiatrist",
+      "slug": "andrew-perkins",
+      "wikiTitle": "Andrew Perkins"
+     }
+    ],
     "episodeKey": "GA 7x2",
     "episodeTitle": "Shock to the System",
     "order": 179,
@@ -600,6 +911,20 @@
     "diagnoses": [
      "Hostile uterus"
     ],
+    "doctors": [
+     {
+      "name": "Dr. Keating",
+      "role": "ob/gyn",
+      "slug": null,
+      "wikiTitle": "Dr. Keating"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     }
+    ],
     "episodeKey": "GA 7x4",
     "episodeTitle": "Can’t Fight Biology",
     "order": 183,
@@ -610,6 +935,7 @@
     "diagnoses": [
      "Infertility"
     ],
+    "doctors": [],
     "episodeKey": "GA 7x15",
     "episodeTitle": "Golden Hour",
     "order": 204,
@@ -622,6 +948,20 @@
     "diagnoses": [
      "Blurred vision"
     ],
+    "doctors": [
+     {
+      "name": "Lucy Fields",
+      "role": "ob/gyn",
+      "slug": "lucy-fields",
+      "wikiTitle": "Lucy Fields"
+     },
+     {
+      "name": "Dr. Metzger",
+      "role": "ophthalmologist",
+      "slug": null,
+      "wikiTitle": "Dr. Metzger"
+     }
+    ],
     "episodeKey": "GA 7x16",
     "episodeTitle": "Not Responsible",
     "order": 206,
@@ -631,6 +971,14 @@
    {
     "diagnoses": [
      "Facial laceration"
+    ],
+    "doctors": [
+     {
+      "name": "Alex Karev",
+      "role": "surgical resident",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     }
     ],
     "episodeKey": "GA 8x10",
     "episodeTitle": "Suddenly",
@@ -644,6 +992,14 @@
     "diagnoses": [
      "Gastroenteritis"
     ],
+    "doctors": [
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     }
+    ],
     "episodeKey": "GA 8x21",
     "episodeTitle": "Moment of Truth",
     "order": 260,
@@ -656,6 +1012,7 @@
     "diagnoses": [
      "Virus"
     ],
+    "doctors": [],
     "episodeKey": "GA 8x22",
     "episodeTitle": "Let the Bad Times Roll",
     "order": 262,
@@ -668,6 +1025,7 @@
      "Scalp laceration",
      "Leg wound"
     ],
+    "doctors": [],
     "episodeKey": "GA 8x24",
     "episodeTitle": "Flight",
     "order": 266,
@@ -679,6 +1037,14 @@
    {
     "diagnoses": [
      "Scalp laceration"
+    ],
+    "doctors": [
+     {
+      "name": "Dr. Krieger",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Dr. Krieger"
+     }
     ],
     "episodeKey": "GA 9x2",
     "episodeTitle": "Remember the Time",
@@ -692,6 +1058,14 @@
     "diagnoses": [
      "Pregnancy"
     ],
+    "doctors": [
+     {
+      "name": "Dr. Simpson",
+      "role": "ob/gyn",
+      "slug": null,
+      "wikiTitle": "Dr. Simpson"
+     }
+    ],
     "episodeKey": "GA 9x9",
     "episodeTitle": "Run, Baby, Run",
     "order": 284,
@@ -702,6 +1076,7 @@
     "diagnoses": [
      "Pregnancy"
     ],
+    "doctors": [],
     "episodeKey": "GA 9x18",
     "episodeTitle": "Idle Hands",
     "order": 297,
@@ -712,6 +1087,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     }
+    ],
     "episodeKey": "GA 9x19",
     "episodeTitle": "Can’t Fight This Feeling",
     "order": 298,
@@ -722,6 +1105,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     }
+    ],
     "episodeKey": "GA 9x20",
     "episodeTitle": "She’s Killing Me",
     "order": 299,
@@ -730,6 +1121,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Connie Ryan",
+      "role": "ob/gyn",
+      "slug": "connie-ryan",
+      "wikiTitle": "Connie Ryan"
+     }
+    ],
     "episodeKey": "GA 9x23",
     "episodeTitle": "Readiness is All",
     "order": 302,
@@ -742,6 +1141,32 @@
      "Face presentation",
      "Disseminated intravascular coagulation",
      "Splenic bleed"
+    ],
+    "doctors": [
+     {
+      "name": "Connie Ryan",
+      "role": "ob/gyn",
+      "slug": "connie-ryan",
+      "wikiTitle": "Connie Ryan"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Shane Ross",
+      "role": "surgical intern",
+      "slug": "shane-ross",
+      "wikiTitle": "Shane Ross"
+     },
+     {
+      "name": "Heather Brooks",
+      "role": "surgical intern",
+      "slug": "heather-brooks",
+      "wikiTitle": "Heather Brooks"
+     }
     ],
     "episodeKey": "GA 9x24",
     "episodeTitle": "Perfect Storm",
@@ -760,6 +1185,7 @@
      "Pregnancy",
      "Placental abruption"
     ],
+    "doctors": [],
     "episodeKey": "GA 11x22",
     "episodeTitle": "She’s Leaving Home",
     "order": 349,
@@ -771,6 +1197,14 @@
    {
     "diagnoses": [
      "Laceration"
+    ],
+    "doctors": [
+     {
+      "name": "Alex Karev",
+      "role": "pediatric surgeon",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     }
     ],
     "episodeKey": "GA 12x5",
     "episodeTitle": "Guess Who’s Coming to Dinner",
@@ -796,6 +1230,74 @@
      "Traumatic larynx injury",
      "Panic attack"
     ],
+    "doctors": [
+     {
+      "name": "April Kepner",
+      "role": "trauma surgeon",
+      "slug": "april-kepner",
+      "wikiTitle": "April Kepner"
+     },
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     },
+     {
+      "name": "Maggie Pierce",
+      "role": "cardiothoracic surgeon",
+      "slug": "maggie-pierce",
+      "wikiTitle": "Maggie Pierce"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "pediatric surgeon",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     },
+     {
+      "name": "Jackson Avery",
+      "role": "plastic surgeon and ent",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     },
+     {
+      "name": "Ben Warren",
+      "role": "surgical resident",
+      "slug": "ben-warren",
+      "wikiTitle": "Ben Warren"
+     },
+     {
+      "name": "Stephanie Edwards",
+      "role": "surgical resident",
+      "slug": "stephanie-edwards",
+      "wikiTitle": "Stephanie Edwards"
+     },
+     {
+      "name": "Penelope Blake",
+      "role": "surgical resident",
+      "slug": "penelope-blake",
+      "wikiTitle": "Penelope Blake"
+     },
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgeon",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     },
+     {
+      "name": "Jo Wilson",
+      "role": "surgical resident",
+      "slug": "jo-wilson",
+      "wikiTitle": "Jo Wilson"
+     }
+    ],
     "episodeKey": "GA 12x9",
     "episodeTitle": "The Sound of Silence",
     "order": 360,
@@ -815,6 +1317,14 @@
     "diagnoses": [
      "Emotional trauma"
     ],
+    "doctors": [
+     {
+      "name": "Walter Carr",
+      "role": "",
+      "slug": "walter-carr",
+      "wikiTitle": "Walter Carr"
+     }
+    ],
     "episodeKey": "GA 12x10",
     "episodeTitle": "All I Want is You",
     "order": 361,
@@ -827,6 +1337,7 @@
     "diagnoses": [
      "Bruised fingers"
     ],
+    "doctors": [],
     "episodeKey": "GA 14x20",
     "episodeTitle": "Judgment Day",
     "order": 424,
@@ -835,6 +1346,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Cormac Hayes",
+      "role": "pediatric surgeon",
+      "slug": "cormac-hayes",
+      "wikiTitle": "Cormac Hayes"
+     }
+    ],
     "episodeKey": "GA 17x2",
     "episodeTitle": "The Center Won’t Hold",
     "order": 515,
@@ -844,6 +1363,32 @@
    {
     "diagnoses": [
      "Covid-19"
+    ],
+    "doctors": [
+     {
+      "name": "Teddy Altman",
+      "role": "cardiothoracic surgeon",
+      "slug": "teddy-altman",
+      "wikiTitle": "Teddy Altman"
+     },
+     {
+      "name": "Andrew DeLuca",
+      "role": "general surgeon",
+      "slug": "andrew-deluca",
+      "wikiTitle": "Andrew DeLuca"
+     },
+     {
+      "name": "Maggie Pierce",
+      "role": "cardiothoracic surgeon",
+      "slug": "maggie-pierce",
+      "wikiTitle": "Maggie Pierce"
+     },
+     {
+      "name": "Mabel Tseng",
+      "role": "surgical resident",
+      "slug": "mabel-tseng",
+      "wikiTitle": "Mabel Tseng"
+     }
     ],
     "episodeKey": "GA 17x3",
     "episodeTitle": "My Happy Ending",
@@ -857,6 +1402,26 @@
     "diagnoses": [
      "COVID-19"
     ],
+    "doctors": [
+     {
+      "name": "Teddy Altman",
+      "role": "cardiothoracic surgeon",
+      "slug": "teddy-altman",
+      "wikiTitle": "Teddy Altman"
+     },
+     {
+      "name": "Andrew DeLuca",
+      "role": "general surgeon",
+      "slug": "andrew-deluca",
+      "wikiTitle": "Andrew DeLuca"
+     },
+     {
+      "name": "Dr. Kuo",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Dr. Kuo"
+     }
+    ],
     "episodeKey": "GA 17x4",
     "episodeTitle": "You’ll Never Walk Alone",
     "order": 519,
@@ -869,6 +1434,20 @@
     "diagnoses": [
      "COVID-19"
     ],
+    "doctors": [
+     {
+      "name": "Teddy Altman",
+      "role": "cardiothoracic surgeon",
+      "slug": "teddy-altman",
+      "wikiTitle": "Teddy Altman"
+     },
+     {
+      "name": "Andrew DeLuca",
+      "role": "general surgeon",
+      "slug": "andrew-deluca",
+      "wikiTitle": "Andrew DeLuca"
+     }
+    ],
     "episodeKey": "GA 17x5",
     "episodeTitle": "Fight the Power",
     "order": 521,
@@ -880,6 +1459,20 @@
    {
     "diagnoses": [
      "COVID-19"
+    ],
+    "doctors": [
+     {
+      "name": "Teddy Altman",
+      "role": "cardiothoracic surgeon",
+      "slug": "teddy-altman",
+      "wikiTitle": "Teddy Altman"
+     },
+     {
+      "name": "Andrew DeLuca",
+      "role": "general surgeon",
+      "slug": "andrew-deluca",
+      "wikiTitle": "Andrew DeLuca"
+     }
     ],
     "episodeKey": "GA 17x6",
     "episodeTitle": "No Time for Despair",
@@ -894,6 +1487,14 @@
     "diagnoses": [
      "COVID-19"
     ],
+    "doctors": [
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     }
+    ],
     "episodeKey": "GA 17x7",
     "episodeTitle": "Helplessly Hoping",
     "order": 525,
@@ -904,6 +1505,20 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Teddy Altman",
+      "role": "cardiothoracic surgeon",
+      "slug": "teddy-altman",
+      "wikiTitle": "Teddy Altman"
+     },
+     {
+      "name": "Cormac Hayes",
+      "role": "pediatric surgeon, acting as a general surgeon",
+      "slug": "cormac-hayes",
+      "wikiTitle": "Cormac Hayes"
+     }
+    ],
     "episodeKey": "GA 17x8",
     "episodeTitle": "It’s All Too Much",
     "order": 527,
@@ -914,6 +1529,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     }
+    ],
     "episodeKey": "GA 17x9",
     "episodeTitle": "In My Life",
     "order": 529,
@@ -924,6 +1547,26 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Jackson Avery",
+      "role": "plastic surgeon",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     },
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     },
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     }
+    ],
     "episodeKey": "GA 17x10",
     "episodeTitle": "Breathe",
     "order": 531,
@@ -936,6 +1579,20 @@
     "diagnoses": [
      "COVID-19"
     ],
+    "doctors": [
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Taryn Helm",
+      "role": "surgical resident",
+      "slug": "taryn-helm",
+      "wikiTitle": "Taryn Helm"
+     }
+    ],
     "episodeKey": "GA 17x11",
     "episodeTitle": "Sorry Doesn’t Always Make It Right",
     "order": 533,
@@ -945,6 +1602,26 @@
    {
     "diagnoses": [
      "COVID-19"
+    ],
+    "doctors": [
+     {
+      "name": "Teddy Altman",
+      "role": "cardiothoracic surgeon",
+      "slug": "teddy-altman",
+      "wikiTitle": "Teddy Altman"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Levi Schmitt",
+      "role": "surgical resident",
+      "slug": "levi-schmitt",
+      "wikiTitle": "Levi Schmitt"
+     }
     ],
     "episodeKey": "GA 17x12",
     "episodeTitle": "Sign O' the Times",
@@ -960,6 +1637,20 @@
      "Filling defect",
      "Clot"
     ],
+    "doctors": [
+     {
+      "name": "Teddy Altman",
+      "role": "cardiothoracic surgeon",
+      "slug": "teddy-altman",
+      "wikiTitle": "Teddy Altman"
+     },
+     {
+      "name": "Winston Ndugu",
+      "role": "cardiothoracic surgeon",
+      "slug": "winston-ndugu",
+      "wikiTitle": "Winston Ndugu"
+     }
+    ],
     "episodeKey": "GA 17x13",
     "episodeTitle": "Good as Hell",
     "order": 537,
@@ -970,6 +1661,26 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Maggie Pierce",
+      "role": "cardiothoracic surgeon",
+      "slug": "maggie-pierce",
+      "wikiTitle": "Maggie Pierce"
+     },
+     {
+      "name": "Teddy Altman",
+      "role": "cardiothoracic surgeon",
+      "slug": "teddy-altman",
+      "wikiTitle": "Teddy Altman"
+     },
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     }
+    ],
     "episodeKey": "GA 17x15",
     "episodeTitle": "Tradition",
     "order": 541,
@@ -1265,6 +1976,7 @@
   "asPatient": [
    {
     "diagnoses": [],
+    "doctors": [],
     "episodeKey": "GA 3x14",
     "episodeTitle": "Wishin' and Hopin'",
     "order": 49,
@@ -1274,6 +1986,14 @@
    {
     "diagnoses": [
      "Scalp laceration"
+    ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "surgical resident",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     }
     ],
     "episodeKey": "GA 4x2",
     "episodeTitle": "Love/Addiction",
@@ -1287,6 +2007,14 @@
     "diagnoses": [
      "Tick"
     ],
+    "doctors": [
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     }
+    ],
     "episodeKey": "GA 6x4",
     "episodeTitle": "Tainted Obligation",
     "order": 134,
@@ -1299,6 +2027,20 @@
     "diagnoses": [
      "Gunshot wound"
     ],
+    "doctors": [
+     {
+      "name": "Mark Sloan",
+      "role": "plastic surgeon",
+      "slug": "mark-sloan",
+      "wikiTitle": "Mark Sloan"
+     },
+     {
+      "name": "Lexie Grey",
+      "role": "surgical resident",
+      "slug": "lexie-grey",
+      "wikiTitle": "Lexie Grey"
+     }
+    ],
     "episodeKey": "GA 6x23",
     "episodeTitle": "Sanctuary",
     "order": 175,
@@ -1310,6 +2052,26 @@
    {
     "diagnoses": [
      "Gunshot wound"
+    ],
+    "doctors": [
+     {
+      "name": "Teddy Altman",
+      "role": "cardiothoracic surgeon",
+      "slug": "teddy-altman",
+      "wikiTitle": "Teddy Altman"
+     },
+     {
+      "name": "Mark Sloan",
+      "role": "plastic surgeon",
+      "slug": "mark-sloan",
+      "wikiTitle": "Mark Sloan"
+     },
+     {
+      "name": "Lexie Grey",
+      "role": "surgical resident",
+      "slug": "lexie-grey",
+      "wikiTitle": "Lexie Grey"
+     }
     ],
     "episodeKey": "GA 6x24",
     "episodeTitle": "Death and All His Friends",
@@ -1326,6 +2088,20 @@
      "Remnant bullet",
      "Emotional trauma"
     ],
+    "doctors": [
+     {
+      "name": "Teddy Altman",
+      "role": "cardiothoracic surgeon",
+      "slug": "teddy-altman",
+      "wikiTitle": "Teddy Altman"
+     },
+     {
+      "name": "Andrew Perkins",
+      "role": "psychiatrist",
+      "slug": "andrew-perkins",
+      "wikiTitle": "Andrew Perkins"
+     }
+    ],
     "episodeKey": "GA 7x1",
     "episodeTitle": "With You I’m Born Again",
     "order": 177,
@@ -1339,6 +2115,14 @@
     "diagnoses": [
      "Remnant bullet"
     ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     }
+    ],
     "episodeKey": "GA 7x2",
     "episodeTitle": "Shock to the System",
     "order": 179,
@@ -1350,6 +2134,20 @@
    {
     "diagnoses": [
      "Arrhythmia"
+    ],
+    "doctors": [
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgeon",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     }
     ],
     "episodeKey": "GA 8x2",
     "episodeTitle": "She’s Gone",
@@ -1609,6 +2407,14 @@
     "diagnoses": [
      "Leg laceration"
     ],
+    "doctors": [
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     }
+    ],
     "episodeKey": "GA 5x1",
     "episodeTitle": "Dream a Little Dream of Me",
     "order": 85,
@@ -1621,6 +2427,14 @@
     "diagnoses": [
      "PTSD"
     ],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     }
+    ],
     "episodeKey": "GA 5x19",
     "episodeTitle": "Elevator Love Letter",
     "order": 121,
@@ -1630,6 +2444,14 @@
    {
     "diagnoses": [
      "PTSD"
+    ],
+    "doctors": [
+     {
+      "name": "Katharine Wyatt",
+      "role": "psychiatrist",
+      "slug": "katharine-wyatt",
+      "wikiTitle": "Katharine Wyatt"
+     }
     ],
     "episodeKey": "GA 5x20",
     "episodeTitle": "Sweet Surrender",
@@ -1643,6 +2465,14 @@
     "diagnoses": [
      "PTSD"
     ],
+    "doctors": [
+     {
+      "name": "Katharine Wyatt",
+      "role": "psychiatrist",
+      "slug": "katharine-wyatt",
+      "wikiTitle": "Katharine Wyatt"
+     }
+    ],
     "episodeKey": "GA 5x22",
     "episodeTitle": "What a Difference a Day Makes",
     "order": 127,
@@ -1654,6 +2484,14 @@
    {
     "diagnoses": [
      "PTSD"
+    ],
+    "doctors": [
+     {
+      "name": "Katharine Wyatt",
+      "role": "psychiatrist",
+      "slug": "katharine-wyatt",
+      "wikiTitle": "Katharine Wyatt"
+     }
     ],
     "episodeKey": "GA 5x23",
     "episodeTitle": "Here’s to Future Days",
@@ -1667,6 +2505,14 @@
     "diagnoses": [
      "PTSD"
     ],
+    "doctors": [
+     {
+      "name": "Katharine Wyatt",
+      "role": "psychiatrist",
+      "slug": "katharine-wyatt",
+      "wikiTitle": "Katharine Wyatt"
+     }
+    ],
     "episodeKey": "GA 6x2",
     "episodeTitle": "Goodbye",
     "order": 131,
@@ -1678,6 +2524,20 @@
    {
     "diagnoses": [
      "Gunshot wound"
+    ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "surgical resident",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "April Kepner",
+      "role": "surgical resident",
+      "slug": "april-kepner",
+      "wikiTitle": "April Kepner"
+     }
     ],
     "episodeKey": "GA 6x24",
     "episodeTitle": "Death and All His Friends",
@@ -1692,6 +2552,14 @@
     "diagnoses": [
      "Hand laceration"
     ],
+    "doctors": [
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     }
+    ],
     "episodeKey": "GA 8x13",
     "episodeTitle": "If/Then",
     "order": 245,
@@ -1702,6 +2570,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Unnamed therapist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Unnamed therapist"
+     }
+    ],
     "episodeKey": "GA 8x15",
     "episodeTitle": "Have You Seen Me Lately?",
     "order": 249,
@@ -1714,6 +2590,14 @@
     "diagnoses": [
      "Alcohol poisoning"
     ],
+    "doctors": [
+     {
+      "name": "Stephanie Edwards",
+      "role": "trauma surgeon",
+      "slug": "stephanie-edwards",
+      "wikiTitle": "Stephanie Edwards"
+     }
+    ],
     "episodeKey": "GA 10x17",
     "episodeTitle": "Do You Know?",
     "order": 320,
@@ -1724,6 +2608,7 @@
     "diagnoses": [
      "Lacerations"
     ],
+    "doctors": [],
     "episodeKey": "GA 13x12",
     "episodeTitle": "None of Your Business",
     "order": 387,
@@ -1735,6 +2620,20 @@
    {
     "diagnoses": [
      "Influenza"
+    ],
+    "doctors": [
+     {
+      "name": "Andrew DeLuca",
+      "role": "surgical resident",
+      "slug": "andrew-deluca",
+      "wikiTitle": "Andrew DeLuca"
+     },
+     {
+      "name": "Levi Schmitt",
+      "role": "surgical intern",
+      "slug": "levi-schmitt",
+      "wikiTitle": "Levi Schmitt"
+     }
     ],
     "episodeKey": "GA 15x10",
     "episodeTitle": "Help, I’m Alive",
@@ -1749,6 +2648,7 @@
     "diagnoses": [
      "PTSD"
     ],
+    "doctors": [],
     "episodeKey": "GA 15x22",
     "episodeTitle": "Head Over High Heels",
     "order": 468,
@@ -1765,6 +2665,32 @@
      "L1 burst fracture",
      "Grade I splenic laceration"
     ],
+    "doctors": [
+     {
+      "name": "Atticus Lincoln",
+      "role": "orthopedic surgeon",
+      "slug": "atticus-lincoln",
+      "wikiTitle": "Atticus Lincoln"
+     },
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     },
+     {
+      "name": "Nico Kim",
+      "role": "orthopedic surgeon",
+      "slug": "nico-kim",
+      "wikiTitle": "Nico Kim"
+     },
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     }
+    ],
     "episodeKey": "GA 18x9",
     "episodeTitle": "No Time to Die",
     "order": 563,
@@ -1780,6 +2706,7 @@
      "Facial lacerations and contusions",
      "L1 burst fracture"
     ],
+    "doctors": [],
     "episodeKey": "GA 18x10",
     "episodeTitle": "Living In a House Divided",
     "order": 565,
@@ -1791,6 +2718,20 @@
    {
     "diagnoses": [
      "Cerebrospinal fluid leak"
+    ],
+    "doctors": [
+     {
+      "name": "Atticus Lincoln",
+      "role": "orthopedic surgeon",
+      "slug": "atticus-lincoln",
+      "wikiTitle": "Atticus Lincoln"
+     },
+     {
+      "name": "Tom Koracick",
+      "role": "neurosurgeon",
+      "slug": "tom-koracick",
+      "wikiTitle": "Tom Koracick"
+     }
     ],
     "episodeKey": "GA 18x11",
     "episodeTitle": "Legacy",
@@ -1806,6 +2747,7 @@
      "Tibial plateau fracture",
      "Femur fracture"
     ],
+    "doctors": [],
     "episodeKey": "GA 18x13",
     "episodeTitle": "Put the Squeeze On Me",
     "order": 571,
@@ -1818,6 +2760,14 @@
     "diagnoses": [
      "Spinal fracture"
     ],
+    "doctors": [
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     }
+    ],
     "episodeKey": "GA 18x14",
     "episodeTitle": "Road Trippin'",
     "order": 573,
@@ -1826,6 +2776,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Robin",
+      "role": "family therapist",
+      "slug": null,
+      "wikiTitle": "Robin (I'll Cover You)"
+     }
+    ],
     "episodeKey": "GA 18x17",
     "episodeTitle": "I’ll Cover You",
     "order": 579,
@@ -2031,6 +2989,7 @@
     "diagnoses": [
      "Pregnancy"
     ],
+    "doctors": [],
     "episodeKey": "GA 1x7",
     "episodeTitle": "The Self-Destruct Button",
     "order": 6,
@@ -2041,6 +3000,7 @@
     "diagnoses": [
      "Pregnancy"
     ],
+    "doctors": [],
     "episodeKey": "GA 1x8",
     "episodeTitle": "Save Me",
     "order": 7,
@@ -2051,6 +3011,7 @@
     "diagnoses": [
      "Pregnancy"
     ],
+    "doctors": [],
     "episodeKey": "GA 2x1",
     "episodeTitle": "Raindrops Keep Falling On My Head",
     "order": 9,
@@ -2060,6 +3021,20 @@
    {
     "diagnoses": [
      "Ectopic pregnancy"
+    ],
+    "doctors": [
+     {
+      "name": "Addison Forbes Montgomery",
+      "role": "fetal surgeon",
+      "slug": "addison-forbes-montgomery",
+      "wikiTitle": "Addison Forbes Montgomery"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     }
     ],
     "episodeKey": "GA 2x3",
     "episodeTitle": "Make Me Lose Control",
@@ -2071,6 +3046,38 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Addison Forbes Montgomery",
+      "role": "fetal surgeon",
+      "slug": "addison-forbes-montgomery",
+      "wikiTitle": "Addison Forbes Montgomery"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "surgical intern",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Izzie Stevens",
+      "role": "surgical intern",
+      "slug": "izzie-stevens",
+      "wikiTitle": "Izzie Stevens"
+     },
+     {
+      "name": "George O’Malley",
+      "role": "surgical intern",
+      "slug": "george-o-malley",
+      "wikiTitle": "George O'Malley"
+     }
+    ],
     "episodeKey": "GA 2x4",
     "episodeTitle": "Deny, Deny, Deny",
     "order": 12,
@@ -2081,6 +3088,7 @@
     "diagnoses": [
      "Stab injury"
     ],
+    "doctors": [],
     "episodeKey": "GA 5x1",
     "episodeTitle": "Dream a Little Dream of Me",
     "order": 85,
@@ -2090,6 +3098,32 @@
    {
     "diagnoses": [
      "Stab injury"
+    ],
+    "doctors": [
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "surgical resident",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Dani Mandvi",
+      "role": "surgical intern",
+      "slug": "dani-mandvi",
+      "wikiTitle": "Dani Mandvi"
+     },
+     {
+      "name": "Steve Mostow",
+      "role": "surgical intern",
+      "slug": "steve-mostow",
+      "wikiTitle": "Steve Mostow"
+     }
     ],
     "episodeKey": "GA 5x1",
     "episodeTitle": "Dream a Little Dream of Me",
@@ -2105,6 +3139,14 @@
     "diagnoses": [
      "Arm laceration"
     ],
+    "doctors": [
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     }
+    ],
     "episodeKey": "GA 5x17",
     "episodeTitle": "I Will Follow You Into the Dark",
     "order": 117,
@@ -2117,6 +3159,20 @@
     "diagnoses": [
      "Burn"
     ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "surgical resident",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Lexie Grey",
+      "role": "surgical resident",
+      "slug": "lexie-grey",
+      "wikiTitle": "Lexie Grey"
+     }
+    ],
     "episodeKey": "GA 6x13",
     "episodeTitle": "State of Love and Trust",
     "order": 154,
@@ -2128,6 +3184,14 @@
    {
     "diagnoses": [
      "Emotional trauma"
+    ],
+    "doctors": [
+     {
+      "name": "Andrew Perkins",
+      "role": "psychiatrist",
+      "slug": "andrew-perkins",
+      "wikiTitle": "Andrew Perkins"
+     }
     ],
     "episodeKey": "GA 7x1",
     "episodeTitle": "With You I’m Born Again",
@@ -2142,6 +3206,14 @@
     "diagnoses": [
      "Pregnancy"
     ],
+    "doctors": [
+     {
+      "name": "Lucy Fields",
+      "role": "ob/gyn",
+      "slug": "lucy-fields",
+      "wikiTitle": "Lucy Fields"
+     }
+    ],
     "episodeKey": "GA 7x22",
     "episodeTitle": "Unaccompanied Minor",
     "order": 219,
@@ -2151,6 +3223,14 @@
    {
     "diagnoses": [
      "Unwanted Pregnancy"
+    ],
+    "doctors": [
+     {
+      "name": "Unnamed doctor",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Unnamed doctor"
+     }
     ],
     "episodeKey": "GA 8x2",
     "episodeTitle": "She’s Gone",
@@ -2162,6 +3242,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Unnamed therapist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Unnamed therapist"
+     }
+    ],
     "episodeKey": "GA 8x15",
     "episodeTitle": "Have You Seen Me Lately?",
     "order": 249,
@@ -2173,6 +3261,14 @@
    {
     "diagnoses": [
      "Dislocated shoulder"
+    ],
+    "doctors": [
+     {
+      "name": "Mark Sloan",
+      "role": "plastic surgeon",
+      "slug": "mark-sloan",
+      "wikiTitle": "Mark Sloan"
+     }
     ],
     "episodeKey": "GA 8x24",
     "episodeTitle": "Flight",
@@ -2190,6 +3286,14 @@
      "Dehydration",
      "Exposure"
     ],
+    "doctors": [
+     {
+      "name": "Dr. Krieger",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Dr. Krieger"
+     }
+    ],
     "episodeKey": "GA 9x2",
     "episodeTitle": "Remember the Time",
     "order": 270,
@@ -2202,6 +3306,7 @@
     "diagnoses": [
      "Pregnancy"
     ],
+    "doctors": [],
     "episodeKey": "GA 10x17",
     "episodeTitle": "Do You Know?",
     "order": 320,
@@ -2393,6 +3498,14 @@
     "diagnoses": [
      "Marital troubles"
     ],
+    "doctors": [
+     {
+      "name": "Dr. Saltzman",
+      "role": "marriage counselor",
+      "slug": null,
+      "wikiTitle": "Dr. Saltzman"
+     }
+    ],
     "episodeKey": "GA 2x7",
     "episodeTitle": "Something to Talk About",
     "order": 15,
@@ -2403,6 +3516,7 @@
    },
    {
     "diagnoses": [],
+    "doctors": [],
     "episodeKey": "GA 3x14",
     "episodeTitle": "Wishin' and Hopin'",
     "order": 49,
@@ -2414,6 +3528,14 @@
    {
     "diagnoses": [
      "Hand laceration"
+    ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "surgical resident",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     }
     ],
     "episodeKey": "GA 5x1",
     "episodeTitle": "Dream a Little Dream of Me",
@@ -2427,6 +3549,7 @@
     "diagnoses": [
      "Gunshot wound"
     ],
+    "doctors": [],
     "episodeKey": "GA 6x23",
     "episodeTitle": "Sanctuary",
     "order": 175,
@@ -2437,6 +3560,26 @@
     "diagnoses": [
      "Gunshot wound",
      "Hematoma"
+    ],
+    "doctors": [
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     },
+     {
+      "name": "Jackson Avery",
+      "role": "surgical resident",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     },
+     {
+      "name": "April Kepner",
+      "role": "surgical resident",
+      "slug": "april-kepner",
+      "wikiTitle": "April Kepner"
+     }
     ],
     "episodeKey": "GA 6x24",
     "episodeTitle": "Death and All His Friends",
@@ -2451,6 +3594,14 @@
     "diagnoses": [
      "Emotional trauma"
     ],
+    "doctors": [
+     {
+      "name": "Andrew Perkins",
+      "role": "psychiatrist",
+      "slug": "andrew-perkins",
+      "wikiTitle": "Andrew Perkins"
+     }
+    ],
     "episodeKey": "GA 7x1",
     "episodeTitle": "With You I’m Born Again",
     "order": 177,
@@ -2464,6 +3615,14 @@
      "Broken hand bones",
      "Laceration"
     ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "surgical resident",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     }
+    ],
     "episodeKey": "GA 8x24",
     "episodeTitle": "Flight",
     "order": 266,
@@ -2475,6 +3634,14 @@
    {
     "diagnoses": [
      "Numbness"
+    ],
+    "doctors": [
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgeon",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     }
     ],
     "episodeKey": "GA 9x1",
     "episodeTitle": "Going, Going, Gone",
@@ -2488,6 +3655,20 @@
      "Crushed joint",
      "Broken bones",
      "Nerve damage"
+    ],
+    "doctors": [
+     {
+      "name": "Dr. Schacter",
+      "role": "neurosurgeon",
+      "slug": "dr-schacter",
+      "wikiTitle": "Dr. Schacter"
+     },
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgeon",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     }
     ],
     "episodeKey": "GA 9x2",
     "episodeTitle": "Remember the Time",
@@ -2503,6 +3684,20 @@
     "diagnoses": [
      "Median Nerve Injury"
     ],
+    "doctors": [
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgeon",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     },
+     {
+      "name": "Jackson Avery",
+      "role": "plastic surgeon",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     }
+    ],
     "episodeKey": "GA 9x7",
     "episodeTitle": "I Was Made for Lovin' You",
     "order": 280,
@@ -2512,6 +3707,26 @@
    {
     "diagnoses": [
      "Median nerve injury"
+    ],
+    "doctors": [
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgeon",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     },
+     {
+      "name": "Jackson Avery",
+      "role": "plastic surgeon",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     },
+     {
+      "name": "Shane Ross",
+      "role": "surgical intern",
+      "slug": "shane-ross",
+      "wikiTitle": "Shane Ross"
+     }
     ],
     "episodeKey": "GA 9x8",
     "episodeTitle": "Love Turns You Upside Down",
@@ -2525,6 +3740,32 @@
     "diagnoses": [
      "Median Nerve Injury"
     ],
+    "doctors": [
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgeon",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     },
+     {
+      "name": "Jackson Avery",
+      "role": "plastic surgeon",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     },
+     {
+      "name": "Stephanie Edwards",
+      "role": "surgical intern",
+      "slug": "stephanie-edwards",
+      "wikiTitle": "Stephanie Edwards"
+     },
+     {
+      "name": "Shane Ross",
+      "role": "surgical intern",
+      "slug": "shane-ross",
+      "wikiTitle": "Shane Ross"
+     }
+    ],
     "episodeKey": "GA 9x9",
     "episodeTitle": "Run, Baby, Run",
     "order": 284,
@@ -2535,6 +3776,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgeon",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     }
+    ],
     "episodeKey": "GA 9x10",
     "episodeTitle": "Things We Said Today",
     "order": 287,
@@ -2543,6 +3792,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgeon",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     }
+    ],
     "episodeKey": "GA 9x11",
     "episodeTitle": "The End is the Beginning is the End",
     "order": 289,
@@ -2553,6 +3810,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     }
+    ],
     "episodeKey": "GA 9x20",
     "episodeTitle": "She’s Killing Me",
     "order": 299,
@@ -2565,6 +3830,7 @@
     "diagnoses": [
      "GI Virus"
     ],
+    "doctors": [],
     "episodeKey": "GA 10x18",
     "episodeTitle": "You Be Illin'",
     "order": 321,
@@ -2582,6 +3848,32 @@
      "Flail chest",
      "Grade II splenic laceration",
      "Hemothorax"
+    ],
+    "doctors": [
+     {
+      "name": "Toby",
+      "role": "emergency medicine physician",
+      "slug": null,
+      "wikiTitle": "Toby (How to Save a Life)"
+     },
+     {
+      "name": "Penelope Blake",
+      "role": "surgical resident",
+      "slug": "penelope-blake",
+      "wikiTitle": "Penelope Blake"
+     },
+     {
+      "name": "Paul Castello",
+      "role": "trauma surgeon",
+      "slug": null,
+      "wikiTitle": "Paul Castello"
+     },
+     {
+      "name": "Dr. Cohn",
+      "role": "neurosurgeon",
+      "slug": null,
+      "wikiTitle": "Dr. Cohn"
+     }
     ],
     "episodeKey": "GA 11x21",
     "episodeTitle": "How to Save a Life",
@@ -2853,6 +4145,26 @@
     "diagnoses": [
      "Tumor"
     ],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "surgical intern",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     }
+    ],
     "episodeKey": "GA 1x9",
     "episodeTitle": "Who’s Zoomin' Who?",
     "order": 8,
@@ -2863,6 +4175,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     }
+    ],
     "episodeKey": "GA 2x1",
     "episodeTitle": "Raindrops Keep Falling On My Head",
     "order": 9,
@@ -2871,6 +4191,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     }
+    ],
     "episodeKey": "GA 2x2",
     "episodeTitle": "Enough is Enough",
     "order": 10,
@@ -2881,6 +4209,20 @@
     "diagnoses": [
      "Anxiety attack"
     ],
+    "doctors": [
+     {
+      "name": "Izzie Stevens",
+      "role": "surgical intern",
+      "slug": "izzie-stevens",
+      "wikiTitle": "Izzie Stevens"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "surgical intern",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     }
+    ],
     "episodeKey": "GA 2x17",
     "episodeTitle": "As We Know It",
     "order": 25,
@@ -2889,6 +4231,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Addison Forbes Montgomery",
+      "role": "ob/gyn",
+      "slug": "addison-forbes-montgomery",
+      "wikiTitle": "Addison Forbes Montgomery"
+     }
+    ],
     "episodeKey": "GA 3x14",
     "episodeTitle": "Wishin' and Hopin'",
     "order": 49,
@@ -2902,6 +4252,20 @@
      "Sprained ankle",
      "Ankle laceration"
     ],
+    "doctors": [
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgeon",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     },
+     {
+      "name": "Hank McKee",
+      "role": "intern",
+      "slug": null,
+      "wikiTitle": "Hank McKee"
+     }
+    ],
     "episodeKey": "GA 6x2",
     "episodeTitle": "Goodbye",
     "order": 131,
@@ -2914,6 +4278,7 @@
     "diagnoses": [
      "Alcoholism"
     ],
+    "doctors": [],
     "episodeKey": "GA 6x13",
     "episodeTitle": "State of Love and Trust",
     "order": 154,
@@ -2925,6 +4290,14 @@
    {
     "diagnoses": [
      "Burn"
+    ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "surgical resident",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     }
     ],
     "episodeKey": "GA 8x16",
     "episodeTitle": "If Only You Were Lonely",
@@ -2938,6 +4311,14 @@
     "diagnoses": [
      "Chest pain"
     ],
+    "doctors": [
+     {
+      "name": "Kan Mattoo",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Kan Mattoo"
+     }
+    ],
     "episodeKey": "GA 9x14",
     "episodeTitle": "The Face of Change",
     "order": 293,
@@ -2948,6 +4329,7 @@
     "diagnoses": [
      "Electrocution"
     ],
+    "doctors": [],
     "episodeKey": "GA 9x24",
     "episodeTitle": "Perfect Storm",
     "order": 303,
@@ -2958,6 +4340,20 @@
     "diagnoses": [
      "Electrocution",
      "Heart failure"
+    ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "cardiothoracic surgeon",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     }
     ],
     "episodeKey": "GA 10x1",
     "episodeTitle": "Seal Our Fate",
@@ -2972,6 +4368,20 @@
      "Cardiogenic shock",
      "Necrotic tissue"
     ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     }
+    ],
     "episodeKey": "GA 10x2",
     "episodeTitle": "I Want You With Me",
     "order": 305,
@@ -2983,6 +4393,20 @@
    {
     "diagnoses": [
      "Starving"
+    ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Shane Ross",
+      "role": "surgical intern",
+      "slug": "shane-ross",
+      "wikiTitle": "Shane Ross"
+     }
     ],
     "episodeKey": "GA 10x3",
     "episodeTitle": "Everybody’s Crying Mercy",
@@ -2997,6 +4421,14 @@
     "diagnoses": [
      "Atelectasis"
     ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     }
+    ],
     "episodeKey": "GA 10x4",
     "episodeTitle": "Puttin' on the Ritz",
     "order": 307,
@@ -3009,6 +4441,26 @@
     "diagnoses": [
      "Elevated white blood cell count",
      "Pancreatic leak"
+    ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Shane Ross",
+      "role": "surgical intern",
+      "slug": "shane-ross",
+      "wikiTitle": "Shane Ross"
+     },
+     {
+      "name": "Leah Murphy",
+      "role": "surgical intern",
+      "slug": "leah-murphy",
+      "wikiTitle": "Leah Murphy"
+     }
     ],
     "episodeKey": "GA 10x5",
     "episodeTitle": "I Bet It Stung",
@@ -3023,6 +4475,20 @@
     "diagnoses": [
      "Pancreatic Pseudocyst"
     ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Jo Wilson",
+      "role": "surgical resident",
+      "slug": "jo-wilson",
+      "wikiTitle": "Jo Wilson"
+     }
+    ],
     "episodeKey": "GA 10x6",
     "episodeTitle": "Map of You",
     "order": 309,
@@ -3032,6 +4498,26 @@
    {
     "diagnoses": [
      "Pancreatic pseudocyst"
+    ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Jo Wilson",
+      "role": "surgical resident",
+      "slug": "jo-wilson",
+      "wikiTitle": "Jo Wilson"
+     }
     ],
     "episodeKey": "GA 10x7",
     "episodeTitle": "Thriller",
@@ -3043,6 +4529,20 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "April Kepner",
+      "role": "trauma surgeon",
+      "slug": "april-kepner",
+      "wikiTitle": "April Kepner"
+     }
+    ],
     "episodeKey": "GA 10x8",
     "episodeTitle": "Two Against One",
     "order": 311,
@@ -3056,6 +4556,32 @@
      "Broken Rib",
      "Contusions"
     ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgeon",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     },
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Jo Wilson",
+      "role": "surgical resident",
+      "slug": "jo-wilson",
+      "wikiTitle": "Jo Wilson"
+     }
+    ],
     "episodeKey": "GA 10x10",
     "episodeTitle": "Somebody That I Used To Know",
     "order": 313,
@@ -3066,6 +4592,7 @@
     "diagnoses": [
      "GI Virus"
     ],
+    "doctors": [],
     "episodeKey": "GA 10x18",
     "episodeTitle": "You Be Illin'",
     "order": 321,
@@ -3074,6 +4601,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Maggie Pierce",
+      "role": "cardiothoracic surgeon",
+      "slug": "maggie-pierce",
+      "wikiTitle": "Maggie Pierce"
+     }
+    ],
     "episodeKey": "GA 16x19",
     "episodeTitle": "Love of My Life",
     "order": 504,
@@ -3082,6 +4617,62 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Tom Koracick",
+      "role": "neurosurgeon",
+      "slug": "tom-koracick",
+      "wikiTitle": "Tom Koracick"
+     },
+     {
+      "name": "Teddy Altman",
+      "role": "cardiothoracic surgeon",
+      "slug": "teddy-altman",
+      "wikiTitle": "Teddy Altman"
+     },
+     {
+      "name": "Maggie Pierce",
+      "role": "cardiothoracic surgeon",
+      "slug": "maggie-pierce",
+      "wikiTitle": "Maggie Pierce"
+     },
+     {
+      "name": "Jackson Avery",
+      "role": "plastic surgeon",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     },
+     {
+      "name": "Levi Schmitt",
+      "role": "surgical resident",
+      "slug": "levi-schmitt",
+      "wikiTitle": "Levi Schmitt"
+     },
+     {
+      "name": "Taryn Helm",
+      "role": "surgical resident",
+      "slug": "taryn-helm",
+      "wikiTitle": "Taryn Helm"
+     }
+    ],
     "episodeKey": "GA 16x20",
     "episodeTitle": "Sing It Again",
     "order": 506,
@@ -3091,6 +4682,68 @@
    {
     "diagnoses": [
      "Cobalt poisoning"
+    ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Atticus Lincoln",
+      "role": "orthopedic surgeon",
+      "slug": "atticus-lincoln",
+      "wikiTitle": "Atticus Lincoln"
+     },
+     {
+      "name": "Tom Koracick",
+      "role": "neurosurgeon",
+      "slug": "tom-koracick",
+      "wikiTitle": "Tom Koracick"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Teddy Altman",
+      "role": "cardiothoracic surgeon",
+      "slug": "teddy-altman",
+      "wikiTitle": "Teddy Altman"
+     },
+     {
+      "name": "Maggie Pierce",
+      "role": "cardiothoracic surgeon",
+      "slug": "maggie-pierce",
+      "wikiTitle": "Maggie Pierce"
+     },
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     },
+     {
+      "name": "Levi Schmitt",
+      "role": "surgical resident",
+      "slug": "levi-schmitt",
+      "wikiTitle": "Levi Schmitt"
+     },
+     {
+      "name": "Taryn Helm",
+      "role": "surgical resident",
+      "slug": "taryn-helm",
+      "wikiTitle": "Taryn Helm"
+     },
+     {
+      "name": "Andrew DeLuca",
+      "role": "surgical resident",
+      "slug": "andrew-deluca",
+      "wikiTitle": "Andrew DeLuca"
+     }
     ],
     "episodeKey": "GA 16x21",
     "episodeTitle": "Put on a Happy Face",
@@ -3102,6 +4755,20 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "David Hamilton",
+      "role": "surgeon",
+      "slug": null,
+      "wikiTitle": "David Hamilton"
+     },
+     {
+      "name": "Kai Bartley",
+      "role": "neuroscientist",
+      "slug": null,
+      "wikiTitle": "Kai Bartley"
+     }
+    ],
     "episodeKey": "GA 18x15",
     "episodeTitle": "Put It to the Test",
     "order": 575,
@@ -3336,6 +5003,14 @@
     "diagnoses": [
      "Broken nose"
     ],
+    "doctors": [
+     {
+      "name": "Mark Sloan",
+      "role": "plastic surgeon",
+      "slug": "mark-sloan",
+      "wikiTitle": "Mark Sloan"
+     }
+    ],
     "episodeKey": "GA 5x9",
     "episodeTitle": "In the Midnight Hour",
     "order": 98,
@@ -3345,6 +5020,14 @@
    {
     "diagnoses": [
      "Chicken pox"
+    ],
+    "doctors": [
+     {
+      "name": "Lexie Grey",
+      "role": "surgical resident",
+      "slug": "lexie-grey",
+      "wikiTitle": "Lexie Grey"
+     }
     ],
     "episodeKey": "GA 6x12",
     "episodeTitle": "I Like You So Much Better When You’re Naked",
@@ -3356,6 +5039,14 @@
     "diagnoses": [
      "Pregnancy"
     ],
+    "doctors": [
+     {
+      "name": "Lucy Fields",
+      "role": "ob/gyn",
+      "slug": "lucy-fields",
+      "wikiTitle": "Lucy Fields"
+     }
+    ],
     "episodeKey": "GA 7x13",
     "episodeTitle": "Don’t Deceive Me (Please Don’t Go)",
     "order": 200,
@@ -3365,6 +5056,14 @@
    {
     "diagnoses": [
      "Pregnancy"
+    ],
+    "doctors": [
+     {
+      "name": "Lucy Fields",
+      "role": "ob/gyn",
+      "slug": "lucy-fields",
+      "wikiTitle": "Lucy Fields"
+     }
     ],
     "episodeKey": "GA 7x16",
     "episodeTitle": "Not Responsible",
@@ -3378,6 +5077,14 @@
    {
     "diagnoses": [
      "Pregnancy"
+    ],
+    "doctors": [
+     {
+      "name": "Lucy Fields",
+      "role": "ob/gyn",
+      "slug": "lucy-fields",
+      "wikiTitle": "Lucy Fields"
+     }
     ],
     "episodeKey": "GA 7x17",
     "episodeTitle": "This Is How We Do It",
@@ -3399,6 +5106,86 @@
      "Flash pulmonary edema",
      "Abdominal compartment syndrome"
     ],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     },
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Teddy Altman",
+      "role": "cardiothoracic surgeon",
+      "slug": "teddy-altman",
+      "wikiTitle": "Teddy Altman"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "surgical resident",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "surgical resident",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     },
+     {
+      "name": "April Kepner",
+      "role": "surgical resident",
+      "slug": "april-kepner",
+      "wikiTitle": "April Kepner"
+     },
+     {
+      "name": "Lexie Grey",
+      "role": "surgical resident",
+      "slug": "lexie-grey",
+      "wikiTitle": "Lexie Grey"
+     },
+     {
+      "name": "Lucy Fields",
+      "role": "perinatologist",
+      "slug": "lucy-fields",
+      "wikiTitle": "Lucy Fields"
+     },
+     {
+      "name": "Addison Forbes Montgomery",
+      "role": "fetal surgeon",
+      "slug": "addison-forbes-montgomery",
+      "wikiTitle": "Addison Forbes Montgomery"
+     },
+     {
+      "name": "Jackson Avery",
+      "role": "surgical resident",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     }
+    ],
     "episodeKey": "GA 7x18",
     "episodeTitle": "Song Beneath the Song",
     "order": 211,
@@ -3416,6 +5203,20 @@
      "Traumatic brain injury",
      "Abdominal wound dehiscence with a small evisceration"
     ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     }
+    ],
     "episodeKey": "GA 7x19",
     "episodeTitle": "It’s A Long Way Back",
     "order": 213,
@@ -3429,6 +5230,7 @@
     "diagnoses": [
      "Adhesions"
     ],
+    "doctors": [],
     "episodeKey": "GA 10x23",
     "episodeTitle": "Everything I Try to Do, Nothing Seems to Turn Out Right",
     "order": 326,
@@ -3605,6 +5407,14 @@
     "diagnoses": [
      "Emotional trauma"
     ],
+    "doctors": [
+     {
+      "name": "Andrew Perkins",
+      "role": "psychiatrist",
+      "slug": "andrew-perkins",
+      "wikiTitle": "Andrew Perkins"
+     }
+    ],
     "episodeKey": "GA 7x1",
     "episodeTitle": "With You I’m Born Again",
     "order": 177,
@@ -3616,6 +5426,14 @@
    {
     "diagnoses": [
      "Dislocated shoulder"
+    ],
+    "doctors": [
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgeon",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     }
     ],
     "episodeKey": "GA 9x24",
     "episodeTitle": "Perfect Storm",
@@ -3630,6 +5448,14 @@
     "diagnoses": [
      "Knee injury"
     ],
+    "doctors": [
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     }
+    ],
     "episodeKey": "GA 10x15",
     "episodeTitle": "Throwing it All Away",
     "order": 318,
@@ -3640,6 +5466,7 @@
     "diagnoses": [
      "Hand Injury"
     ],
+    "doctors": [],
     "episodeKey": "GA 10x17",
     "episodeTitle": "Do You Know?",
     "order": 320,
@@ -3653,6 +5480,7 @@
      "Hand Injury",
      "Seizures"
     ],
+    "doctors": [],
     "episodeKey": "GA 10x17",
     "episodeTitle": "Do You Know?",
     "order": 320,
@@ -3665,6 +5493,7 @@
     "diagnoses": [
      "GI Virus"
     ],
+    "doctors": [],
     "episodeKey": "GA 10x18",
     "episodeTitle": "You Be Illin'",
     "order": 321,
@@ -3674,6 +5503,14 @@
    {
     "diagnoses": [
      "Arm laceration"
+    ],
+    "doctors": [
+     {
+      "name": "Ben Warren",
+      "role": "surgical resident",
+      "slug": "ben-warren",
+      "wikiTitle": "Ben Warren"
+     }
     ],
     "episodeKey": "GA 12x11",
     "episodeTitle": "Unbreak My Heart",
@@ -3687,6 +5524,14 @@
     "diagnoses": [
      "Smoke inhalation"
     ],
+    "doctors": [
+     {
+      "name": "April Kepner",
+      "role": "trauma surgeon",
+      "slug": "april-kepner",
+      "wikiTitle": "April Kepner"
+     }
+    ],
     "episodeKey": "GA 13x24",
     "episodeTitle": "Ring of Fire",
     "order": 399,
@@ -3698,6 +5543,14 @@
    {
     "diagnoses": [
      "Hand laceration"
+    ],
+    "doctors": [
+     {
+      "name": "Robert Avery",
+      "role": "surgeon",
+      "slug": null,
+      "wikiTitle": "Robert Avery"
+     }
     ],
     "episodeKey": "GA 17x14",
     "episodeTitle": "Look Up Child",
@@ -3908,6 +5761,14 @@
     "diagnoses": [
      "Facial laceration"
     ],
+    "doctors": [
+     {
+      "name": "Alex Karev",
+      "role": "surgical resident",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     }
+    ],
     "episodeKey": "GA 7x18",
     "episodeTitle": "Song Beneath the Song",
     "order": 211,
@@ -3922,6 +5783,14 @@
      "Facial lacerations",
      "Shock"
     ],
+    "doctors": [
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     }
+    ],
     "episodeKey": "GA 8x24",
     "episodeTitle": "Flight",
     "order": 266,
@@ -3935,6 +5804,32 @@
      "Broken femur",
      "Soft-Tissue Infection",
      "Sepsis"
+    ],
+    "doctors": [
+     {
+      "name": "Dr. Krieger",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Dr. Krieger"
+     },
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgeon",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     },
+     {
+      "name": "Dr. Carlson",
+      "role": "orthopedic surgeon",
+      "slug": null,
+      "wikiTitle": "Dr. Carlson"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     }
     ],
     "episodeKey": "GA 9x2",
     "episodeTitle": "Remember the Time",
@@ -3951,6 +5846,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "David Moore",
+      "role": "prosthetist",
+      "slug": "david-moore",
+      "wikiTitle": "David Moore"
+     }
+    ],
     "episodeKey": "GA 9x4",
     "episodeTitle": "I Saw Her Standing There",
     "order": 274,
@@ -3962,6 +5865,14 @@
    {
     "diagnoses": [
      "Phantom limb pain"
+    ],
+    "doctors": [
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     }
     ],
     "episodeKey": "GA 9x12",
     "episodeTitle": "Walking on a Dream",
@@ -3976,6 +5887,14 @@
     "diagnoses": [
      "Miscarriage"
     ],
+    "doctors": [
+     {
+      "name": "Unnamed OB/GYN",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Unnamed OB/GYN"
+     }
+    ],
     "episodeKey": "GA 10x9",
     "episodeTitle": "Sorry Seems to Be the Hardest Word",
     "order": 312,
@@ -3987,6 +5906,20 @@
      "Broken prosthetic",
      "Neck soreness",
      "Blister"
+    ],
+    "doctors": [
+     {
+      "name": "Jo Wilson",
+      "role": "surgical resident",
+      "slug": "jo-wilson",
+      "wikiTitle": "Jo Wilson"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     }
     ],
     "episodeKey": "GA 10x15",
     "episodeTitle": "Throwing it All Away",
@@ -4000,6 +5933,7 @@
     "diagnoses": [
      "GI Virus"
     ],
+    "doctors": [],
     "episodeKey": "GA 10x18",
     "episodeTitle": "You Be Illin'",
     "order": 321,
@@ -4196,6 +6130,7 @@
     "diagnoses": [
      "Stress Hives"
     ],
+    "doctors": [],
     "episodeKey": "GA 10x23",
     "episodeTitle": "Everything I Try to Do, Nothing Seems to Turn Out Right",
     "order": 326,
@@ -4205,6 +6140,14 @@
    {
     "diagnoses": [
      "Major depressive episode"
+    ],
+    "doctors": [
+     {
+      "name": "Michelle",
+      "role": "psychiatrist",
+      "slug": null,
+      "wikiTitle": "Michelle (Nothing Left to Cling To)"
+     }
     ],
     "episodeKey": "GA 16x1",
     "episodeTitle": "Nothing Left to Cling To",
@@ -4218,6 +6161,14 @@
     "diagnoses": [
      "PTSD"
     ],
+    "doctors": [
+     {
+      "name": "Carly Davis",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Carly Davis"
+     }
+    ],
     "episodeKey": "GA 16x5",
     "episodeTitle": "Breathe Again",
     "order": 480,
@@ -4230,6 +6181,14 @@
     "diagnoses": [
      "Sprained wrist"
     ],
+    "doctors": [
+     {
+      "name": "Atticus Lincoln",
+      "role": "orthopedic surgeon",
+      "slug": "atticus-lincoln",
+      "wikiTitle": "Atticus Lincoln"
+     }
+    ],
     "episodeKey": "GA 19x4",
     "episodeTitle": "Haunted",
     "order": 591,
@@ -4240,6 +6199,7 @@
    },
    {
     "diagnoses": [],
+    "doctors": [],
     "episodeKey": "GA 20x5",
     "episodeTitle": "Never Felt So Alone",
     "order": 630,
@@ -4249,6 +6209,14 @@
    {
     "diagnoses": [
      "Pregnancy"
+    ],
+    "doctors": [
+     {
+      "name": "Levi Schmitt",
+      "role": "surgical resident",
+      "slug": "levi-schmitt",
+      "wikiTitle": "Levi Schmitt"
+     }
     ],
     "episodeKey": "GA 20x10",
     "episodeTitle": "Burn It Down",
@@ -4260,6 +6228,14 @@
     "diagnoses": [
      "Pregnancy"
     ],
+    "doctors": [
+     {
+      "name": "Carina DeLuca",
+      "role": "ob/gyn",
+      "slug": "carina-deluca",
+      "wikiTitle": "Carina DeLuca"
+     }
+    ],
     "episodeKey": "GA 21x4",
     "episodeTitle": "This One’s for the Girls",
     "order": 645,
@@ -4269,6 +6245,14 @@
    {
     "diagnoses": [
      "Pregnancy"
+    ],
+    "doctors": [
+     {
+      "name": "Carina DeLuca",
+      "role": "ob/gyn",
+      "slug": "carina-deluca",
+      "wikiTitle": "Carina DeLuca"
+     }
     ],
     "episodeKey": "GA 21x5",
     "episodeTitle": "You Make My Heart Explode",
@@ -4280,6 +6264,26 @@
     "diagnoses": [
      "Pregnancy",
      "Cervical insufficiency"
+    ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Scott Marcus",
+      "role": "ob/gyn resident",
+      "slug": "scott-marcus",
+      "wikiTitle": "Scott Marcus"
+     },
+     {
+      "name": "Ben Warren",
+      "role": "surgical resident",
+      "slug": "ben-warren",
+      "wikiTitle": "Ben Warren"
+     }
     ],
     "episodeKey": "GA 21x9",
     "episodeTitle": "Hit the Floor",
@@ -4515,6 +6519,14 @@
     "diagnoses": [
      "Marital troubles"
     ],
+    "doctors": [
+     {
+      "name": "Dr. Saltzman",
+      "role": "marriage counselor",
+      "slug": null,
+      "wikiTitle": "Dr. Saltzman"
+     }
+    ],
     "episodeKey": "GA 2x7",
     "episodeTitle": "Something to Talk About",
     "order": 15,
@@ -4526,6 +6538,14 @@
    {
     "diagnoses": [
      "Poison oak"
+    ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     }
     ],
     "episodeKey": "GA 2x19",
     "episodeTitle": "What Have I Done to Deserve This?",
@@ -4539,6 +6559,7 @@
    },
    {
     "diagnoses": [],
+    "doctors": [],
     "episodeKey": "GA 3x14",
     "episodeTitle": "Wishin' and Hopin'",
     "order": 49,
@@ -4551,6 +6572,14 @@
     "diagnoses": [
      "Infertility"
     ],
+    "doctors": [
+     {
+      "name": "Naomi Bennett",
+      "role": "reproductive endocrinologist",
+      "slug": null,
+      "wikiTitle": "Naomi Bennett"
+     }
+    ],
     "episodeKey": "GA 3x22",
     "episodeTitle": "The Other Side of This Life",
     "order": 57,
@@ -4559,6 +6588,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Pete Wilder",
+      "role": "alternative medicine specialist",
+      "slug": null,
+      "wikiTitle": "Pete Wilder"
+     }
+    ],
     "episodeKey": "GA 3x22",
     "episodeTitle": "The Other Side of This Life",
     "order": 57,
@@ -4571,6 +6608,7 @@
     "diagnoses": [
      "Knee injury"
     ],
+    "doctors": [],
     "episodeKey": "PP 2x3",
     "episodeTitle": "Nothing to Talk About",
     "order": 90,
@@ -4583,6 +6621,7 @@
     "diagnoses": [
      "Scalp laceration"
     ],
+    "doctors": [],
     "episodeKey": "PP 3x7",
     "episodeTitle": "The Hard Part",
     "order": 145,
@@ -4591,6 +6630,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Sheldon Wallace",
+      "role": "psychiatrist",
+      "slug": null,
+      "wikiTitle": "Sheldon Wallace"
+     }
+    ],
     "episodeKey": "PP 3x10",
     "episodeTitle": "Blowups",
     "order": 149,
@@ -4603,6 +6650,7 @@
     "diagnoses": [
      "Cold"
     ],
+    "doctors": [],
     "episodeKey": "PP 3x18",
     "episodeTitle": "Pulling the Plug",
     "order": 165,
@@ -4611,6 +6659,7 @@
    },
    {
     "diagnoses": [],
+    "doctors": [],
     "episodeKey": "PP 4x17",
     "episodeTitle": "A Step Too Far",
     "order": 210,
@@ -4622,6 +6671,14 @@
    {
     "diagnoses": [
      "Depression"
+    ],
+    "doctors": [
+     {
+      "name": "Psychiatrist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Psychiatrist"
+     }
     ],
     "episodeKey": "PP 4x22",
     "episodeTitle": "...To Change the Things I Can",
@@ -4635,6 +6692,20 @@
     "diagnoses": [
      "Infertility"
     ],
+    "doctors": [
+     {
+      "name": "Psychologist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Psychologist"
+     },
+     {
+      "name": "Jake Reilly",
+      "role": "reproductive endocrinologist",
+      "slug": null,
+      "wikiTitle": "Jake Reilly"
+     }
+    ],
     "episodeKey": "PP 5x1",
     "episodeTitle": "God Laughs",
     "order": 224,
@@ -4645,6 +6716,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Therapist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Therapist"
+     }
+    ],
     "episodeKey": "PP 5x2",
     "episodeTitle": "Breaking the Rules",
     "order": 226,
@@ -4655,6 +6734,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Therapist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Therapist"
+     }
+    ],
     "episodeKey": "PP 5x3",
     "episodeTitle": "Deal With It",
     "order": 228,
@@ -4665,6 +6752,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Therapist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Therapist"
+     }
+    ],
     "episodeKey": "PP 5x4",
     "episodeTitle": "Remember Me",
     "order": 230,
@@ -4677,6 +6772,26 @@
     "diagnoses": [
      "Infertility"
     ],
+    "doctors": [
+     {
+      "name": "Therapist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Therapist"
+     },
+     {
+      "name": "Unnamed reproductive endocrinologist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Unnamed reproductive endocrinologist"
+     },
+     {
+      "name": "Jake Reilly",
+      "role": "reproductive endocrinologist",
+      "slug": null,
+      "wikiTitle": "Jake Reilly"
+     }
+    ],
     "episodeKey": "PP 5x5",
     "episodeTitle": "Step One",
     "order": 232,
@@ -4688,6 +6803,20 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Therapist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Therapist"
+     },
+     {
+      "name": "Jake Reilly",
+      "role": "reproductive endocrinologist",
+      "slug": null,
+      "wikiTitle": "Jake Reilly"
+     }
+    ],
     "episodeKey": "PP 5x6",
     "episodeTitle": "If I Hadn’t Forgotten...",
     "order": 234,
@@ -4699,6 +6828,20 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Therapist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Therapist"
+     },
+     {
+      "name": "Jake Reilly",
+      "role": "reproductive endocrinologist",
+      "slug": null,
+      "wikiTitle": "Jake Reilly"
+     }
+    ],
     "episodeKey": "PP 5x7",
     "episodeTitle": "Don’t Stop 'Till You Get Enough",
     "order": 236,
@@ -4710,6 +6853,20 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Therapist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Therapist"
+     },
+     {
+      "name": "Jake Reilly",
+      "role": "reproductive endocrinologist",
+      "slug": null,
+      "wikiTitle": "Jake Reilly"
+     }
+    ],
     "episodeKey": "PP 5x9",
     "episodeTitle": "The Breaking Point",
     "order": 238,
@@ -4722,6 +6879,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Therapist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Therapist"
+     }
+    ],
     "episodeKey": "PP 5x10",
     "episodeTitle": "Are You My Mother?",
     "order": 240,
@@ -4732,6 +6897,20 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Therapist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Therapist"
+     },
+     {
+      "name": "Jake Reilly",
+      "role": "reproductive endocrinologist",
+      "slug": null,
+      "wikiTitle": "Jake Reilly"
+     }
+    ],
     "episodeKey": "PP 5x11",
     "episodeTitle": "The Standing Eight Count",
     "order": 242,
@@ -4742,6 +6921,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Therapist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Therapist"
+     }
+    ],
     "episodeKey": "PP 5x12",
     "episodeTitle": "Losing Battles",
     "order": 244,
@@ -4752,6 +6939,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Therapist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Therapist"
+     }
+    ],
     "episodeKey": "PP 5x13",
     "episodeTitle": "The Time Has Come",
     "order": 246,
@@ -4762,6 +6957,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Therapist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Therapist"
+     }
+    ],
     "episodeKey": "PP 5x14",
     "episodeTitle": "Too Much",
     "order": 248,
@@ -4772,6 +6975,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Therapist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Therapist"
+     }
+    ],
     "episodeKey": "PP 5x15",
     "episodeTitle": "You Break My Heart",
     "order": 250,
@@ -4782,6 +6993,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Therapist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Therapist"
+     }
+    ],
     "episodeKey": "PP 5x16",
     "episodeTitle": "Andromeda",
     "order": 252,
@@ -4792,6 +7011,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Therapist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Therapist"
+     }
+    ],
     "episodeKey": "PP 5x17",
     "episodeTitle": "The Letting Go",
     "order": 254,
@@ -4802,6 +7029,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Therapist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Therapist"
+     }
+    ],
     "episodeKey": "PP 5x18",
     "episodeTitle": "It Was Inevitable",
     "order": 257,
@@ -4812,6 +7047,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Therapist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Therapist"
+     }
+    ],
     "episodeKey": "PP 5x19",
     "episodeTitle": "And Then There Was One",
     "order": 259,
@@ -4822,6 +7065,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Therapist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Therapist"
+     }
+    ],
     "episodeKey": "PP 5x20",
     "episodeTitle": "True Colors",
     "order": 261,
@@ -4832,6 +7083,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Therapist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Therapist"
+     }
+    ],
     "episodeKey": "PP 5x21",
     "episodeTitle": "Drifting Back",
     "order": 263,
@@ -4842,6 +7101,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Therapist",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Therapist"
+     }
+    ],
     "episodeKey": "PP 5x22",
     "episodeTitle": "Gone, Baby, Gone",
     "order": 265,
@@ -4852,6 +7119,20 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Benson Kwan",
+      "role": "surgical intern",
+      "slug": "benson-kwan",
+      "wikiTitle": "Benson Kwan"
+     }
+    ],
     "episodeKey": "GA 19x11",
     "episodeTitle": "Training Day",
     "order": 605,
@@ -4861,6 +7142,26 @@
    {
     "diagnoses": [
      "Dislocated shoulder"
+    ],
+    "doctors": [
+     {
+      "name": "Atticus Lincoln",
+      "role": "orthopedic surgeon",
+      "slug": "atticus-lincoln",
+      "wikiTitle": "Atticus Lincoln"
+     },
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     },
+     {
+      "name": "Simone Griffith",
+      "role": "surgical intern",
+      "slug": "simone-griffith",
+      "wikiTitle": "Simone Griffith"
+     }
     ],
     "episodeKey": "GA 19x12",
     "episodeTitle": "Pick Yourself Up",
@@ -5165,6 +7466,14 @@
     "diagnoses": [
      "Hand laceration"
     ],
+    "doctors": [
+     {
+      "name": "Sheldon Wallace",
+      "role": "psychiatrist",
+      "slug": null,
+      "wikiTitle": "Sheldon Wallace"
+     }
+    ],
     "episodeKey": "PP 5x1",
     "episodeTitle": "God Laughs",
     "order": 224,
@@ -5176,6 +7485,14 @@
    {
     "diagnoses": [
      "Drug addiction"
+    ],
+    "doctors": [
+     {
+      "name": "Dr. Dave",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Dr. Dave"
+     }
     ],
     "episodeKey": "PP 5x9",
     "episodeTitle": "The Breaking Point",
@@ -5190,6 +7507,7 @@
     "diagnoses": [
      "Pregnancy"
     ],
+    "doctors": [],
     "episodeKey": "PP 5x16",
     "episodeTitle": "Andromeda",
     "order": 252,
@@ -5199,6 +7517,20 @@
    {
     "diagnoses": [
      "Pregnancy"
+    ],
+    "doctors": [
+     {
+      "name": "Addison Forbes Montgomery",
+      "role": "ob/gyn",
+      "slug": "addison-forbes-montgomery",
+      "wikiTitle": "Addison Forbes Montgomery"
+     },
+     {
+      "name": "Jake Reilly",
+      "role": "reproductive endocrinologist",
+      "slug": null,
+      "wikiTitle": "Jake Reilly"
+     }
     ],
     "episodeKey": "PP 5x19",
     "episodeTitle": "And Then There Was One",
@@ -5212,6 +7544,14 @@
     "diagnoses": [
      "Pregnancy"
     ],
+    "doctors": [
+     {
+      "name": "Jake Reilly",
+      "role": "reproductive endocrinologist",
+      "slug": null,
+      "wikiTitle": "Jake Reilly"
+     }
+    ],
     "episodeKey": "PP 5x20",
     "episodeTitle": "True Colors",
     "order": 261,
@@ -5223,6 +7563,14 @@
    {
     "diagnoses": [
      "Pregnancy"
+    ],
+    "doctors": [
+     {
+      "name": "Jake Reilly",
+      "role": "reproductive endocrinologist",
+      "slug": null,
+      "wikiTitle": "Jake Reilly"
+     }
     ],
     "episodeKey": "PP 5x22",
     "episodeTitle": "Gone, Baby, Gone",
@@ -5236,6 +7584,14 @@
     "diagnoses": [
      "Benign grade I meningioma"
     ],
+    "doctors": [
+     {
+      "name": "Tom Koracick",
+      "role": "neurosurgeon",
+      "slug": "tom-koracick",
+      "wikiTitle": "Tom Koracick"
+     }
+    ],
     "episodeKey": "GA 14x3",
     "episodeTitle": "Go Big or Go Home",
     "order": 402,
@@ -5246,6 +7602,20 @@
     "diagnoses": [
      "Benign grade I meningioma",
      "Retrograde amnesia"
+    ],
+    "doctors": [
+     {
+      "name": "Tom Koracick",
+      "role": "neurosurgeon",
+      "slug": "tom-koracick",
+      "wikiTitle": "Tom Koracick"
+     },
+     {
+      "name": "Andrew DeLuca",
+      "role": "surgical intern",
+      "slug": "andrew-deluca",
+      "wikiTitle": "Andrew DeLuca"
+     }
     ],
     "episodeKey": "GA 14x4",
     "episodeTitle": "Ain’t That a Kick in the Head",
@@ -5259,6 +7629,14 @@
     "diagnoses": [
      "Pregnancy"
     ],
+    "doctors": [
+     {
+      "name": "Carina DeLuca",
+      "role": "ob/gyn",
+      "slug": "carina-deluca",
+      "wikiTitle": "Carina DeLuca"
+     }
+    ],
     "episodeKey": "GA 16x9",
     "episodeTitle": "Let’s All Go to the Bar",
     "order": 484,
@@ -5270,6 +7648,7 @@
      "Pregnancy",
      "Braxton-Hicks"
     ],
+    "doctors": [],
     "episodeKey": "GA 16x20",
     "episodeTitle": "Sing It Again",
     "order": 506,
@@ -5279,6 +7658,14 @@
    {
     "diagnoses": [
      "Pregnancy"
+    ],
+    "doctors": [
+     {
+      "name": "Carina DeLuca",
+      "role": "ob/gyn",
+      "slug": "carina-deluca",
+      "wikiTitle": "Carina DeLuca"
+     }
     ],
     "episodeKey": "GA 16x21",
     "episodeTitle": "Put on a Happy Face",
@@ -5539,6 +7926,14 @@
     "diagnoses": [
      "Emotional trauma"
     ],
+    "doctors": [
+     {
+      "name": "Andrew Perkins",
+      "role": "psychiatrist",
+      "slug": "andrew-perkins",
+      "wikiTitle": "Andrew Perkins"
+     }
+    ],
     "episodeKey": "GA 7x1",
     "episodeTitle": "With You I’m Born Again",
     "order": 177,
@@ -5550,6 +7945,7 @@
    },
    {
     "diagnoses": [],
+    "doctors": [],
     "episodeKey": "GA 9x7",
     "episodeTitle": "I Was Made for Lovin' You",
     "order": 280,
@@ -5559,6 +7955,14 @@
    {
     "diagnoses": [
      "Pregnancy"
+    ],
+    "doctors": [
+     {
+      "name": "Unnamed Obstetrician",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Unnamed Obstetrician"
+     }
     ],
     "episodeKey": "GA 10x22",
     "episodeTitle": "We Are Never Ever Getting Back Together",
@@ -5570,6 +7974,7 @@
     "diagnoses": [
      "Pregnancy"
     ],
+    "doctors": [],
     "episodeKey": "GA 10x23",
     "episodeTitle": "Everything I Try to Do, Nothing Seems to Turn Out Right",
     "order": 326,
@@ -5580,6 +7985,14 @@
     "diagnoses": [
      "Pregnancy"
     ],
+    "doctors": [
+     {
+      "name": "Stephanie Edwards",
+      "role": "surgical resident",
+      "slug": "stephanie-edwards",
+      "wikiTitle": "Stephanie Edwards"
+     }
+    ],
     "episodeKey": "GA 11x8",
     "episodeTitle": "Risk",
     "order": 335,
@@ -5589,6 +8002,14 @@
    {
     "diagnoses": [
      "Pregnancy"
+    ],
+    "doctors": [
+     {
+      "name": "Nicole Herman",
+      "role": "fetal surgeon",
+      "slug": "nicole-herman",
+      "wikiTitle": "Nicole Herman"
+     }
     ],
     "episodeKey": "GA 11x11",
     "episodeTitle": "All I Could Do Was Cry",
@@ -5602,6 +8023,14 @@
     "diagnoses": [
      "Contact dermatitis"
     ],
+    "doctors": [
+     {
+      "name": "Unseen Staff",
+      "role": "infectious diseases physician",
+      "slug": null,
+      "wikiTitle": "Unseen Staff (Grey's Anatomy)"
+     }
+    ],
     "episodeKey": "GA 12x2",
     "episodeTitle": "Walking Tall",
     "order": 353,
@@ -5611,6 +8040,14 @@
    {
     "diagnoses": [
      "Pregnancy"
+    ],
+    "doctors": [
+     {
+      "name": "Arizona Robbins",
+      "role": "fetal surgeon",
+      "slug": "arizona-robbins",
+      "wikiTitle": "Arizona Robbins"
+     }
     ],
     "episodeKey": "GA 12x19",
     "episodeTitle": "It’s Alright, Ma (I’m Only Bleeding)",
@@ -5624,6 +8061,20 @@
     "diagnoses": [
      "Pregnancy"
     ],
+    "doctors": [
+     {
+      "name": "Arizona Robbins",
+      "role": "fetal surgeon",
+      "slug": "arizona-robbins",
+      "wikiTitle": "Arizona Robbins"
+     },
+     {
+      "name": "Penelope Blake",
+      "role": "surgical resident",
+      "slug": "penelope-blake",
+      "wikiTitle": "Penelope Blake"
+     }
+    ],
     "episodeKey": "GA 12x21",
     "episodeTitle": "You’re Gonna Need Someone on Your Side",
     "order": 372,
@@ -5636,6 +8087,26 @@
     "diagnoses": [
      "Pregnancy"
     ],
+    "doctors": [
+     {
+      "name": "Arizona Robbins",
+      "role": "fetal surgeon",
+      "slug": "arizona-robbins",
+      "wikiTitle": "Arizona Robbins"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Ben Warren",
+      "role": "anesthesiologist",
+      "slug": "ben-warren",
+      "wikiTitle": "Ben Warren"
+     }
+    ],
     "episodeKey": "GA 12x24",
     "episodeTitle": "Family Affair",
     "order": 375,
@@ -5646,6 +8117,7 @@
    },
    {
     "diagnoses": [],
+    "doctors": [],
     "episodeKey": "GA 13x2",
     "episodeTitle": "Catastrophe and the Cure",
     "order": 377,
@@ -5656,6 +8128,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Arizona Robbins",
+      "role": "fetal surgeon",
+      "slug": "arizona-robbins",
+      "wikiTitle": "Arizona Robbins"
+     }
+    ],
     "episodeKey": "GA 13x4",
     "episodeTitle": "Falling Slowly",
     "order": 379,
@@ -5666,6 +8146,7 @@
     "diagnoses": [
      "Graze wound"
     ],
+    "doctors": [],
     "episodeKey": "GA 14x6",
     "episodeTitle": "Come on Down to My Boat, Baby",
     "order": 405,
@@ -5676,6 +8157,7 @@
    },
    {
     "diagnoses": [],
+    "doctors": [],
     "episodeKey": "GA 14x13",
     "episodeTitle": "You Really Got a Hold on Me",
     "order": 412,
@@ -5688,6 +8170,62 @@
     "diagnoses": [
      "Hypothermia",
      "Asystole"
+    ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     },
+     {
+      "name": "Maggie Pierce",
+      "role": "cardiothoracic surgeon",
+      "slug": "maggie-pierce",
+      "wikiTitle": "Maggie Pierce"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "pediatric surgeon",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     },
+     {
+      "name": "Levi Schmitt",
+      "role": "surgical intern",
+      "slug": "levi-schmitt",
+      "wikiTitle": "Levi Schmitt"
+     },
+     {
+      "name": "Taryn Helm",
+      "role": "surgical intern",
+      "slug": "taryn-helm",
+      "wikiTitle": "Taryn Helm"
+     },
+     {
+      "name": "Dahlia Qadri",
+      "role": "surgical intern",
+      "slug": "dahlia-qadri",
+      "wikiTitle": "Dahlia Qadri"
+     },
+     {
+      "name": "Casey Parker",
+      "role": "surgical intern",
+      "slug": "casey-parker",
+      "wikiTitle": "Casey Parker"
+     }
     ],
     "episodeKey": "GA 14x23",
     "episodeTitle": "Cold as Ice",
@@ -5882,6 +8420,20 @@
      "Pregnancy",
      "Deep vein thrombosis"
     ],
+    "doctors": [
+     {
+      "name": "Maggie Pierce",
+      "role": "cardiothoracic surgeon",
+      "slug": "maggie-pierce",
+      "wikiTitle": "Maggie Pierce"
+     },
+     {
+      "name": "Casey Parker",
+      "role": "surgical intern",
+      "slug": "casey-parker",
+      "wikiTitle": "Casey Parker"
+     }
+    ],
     "episodeKey": "GA 15x1",
     "episodeTitle": "With a Wonder and a Wild Desire",
     "order": 434,
@@ -5895,6 +8447,7 @@
     "diagnoses": [
      "Pregnancy"
     ],
+    "doctors": [],
     "episodeKey": "GA 15x12",
     "episodeTitle": "Girlfriend in a Coma",
     "order": 452,
@@ -5905,6 +8458,14 @@
     "diagnoses": [
      "Pregnancy",
      "Cervical insufficiency"
+    ],
+    "doctors": [
+     {
+      "name": "Carina DeLuca",
+      "role": "ob/gyn",
+      "slug": "carina-deluca",
+      "wikiTitle": "Carina DeLuca"
+     }
     ],
     "episodeKey": "GA 15x18",
     "episodeTitle": "Add It Up",
@@ -5918,6 +8479,14 @@
     "diagnoses": [
      "Pregnancy"
     ],
+    "doctors": [
+     {
+      "name": "Carina DeLuca",
+      "role": "ob/gyn",
+      "slug": "carina-deluca",
+      "wikiTitle": "Carina DeLuca"
+     }
+    ],
     "episodeKey": "GA 15x25",
     "episodeTitle": "Jump Into the Fog",
     "order": 474,
@@ -5929,6 +8498,20 @@
    {
     "diagnoses": [
      "Dehydration"
+    ],
+    "doctors": [
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     },
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     }
     ],
     "episodeKey": "GA 17x9",
     "episodeTitle": "In My Life",
@@ -5942,6 +8525,14 @@
     "diagnoses": [
      "COVID-19"
     ],
+    "doctors": [
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     }
+    ],
     "episodeKey": "GA 17x17",
     "episodeTitle": "Someone Saved My Life Tonight",
     "order": 545,
@@ -5950,6 +8541,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Robin",
+      "role": "family therapist",
+      "slug": null,
+      "wikiTitle": "Robin (I'll Cover You)"
+     }
+    ],
     "episodeKey": "GA 18x17",
     "episodeTitle": "I’ll Cover You",
     "order": 579,
@@ -5960,6 +8559,7 @@
     "diagnoses": [
      "Tooth pain"
     ],
+    "doctors": [],
     "episodeKey": "GA 19x19",
     "episodeTitle": "Wedding Bell Blues",
     "order": 620,
@@ -5969,6 +8569,26 @@
    {
     "diagnoses": [
      "Ventricular fibrillation"
+    ],
+    "doctors": [
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     },
+     {
+      "name": "Levi Schmitt",
+      "role": "surgical resident",
+      "slug": "levi-schmitt",
+      "wikiTitle": "Levi Schmitt"
+     },
+     {
+      "name": "Mika Yasuda",
+      "role": "surgical intern",
+      "slug": "mika-yasuda",
+      "wikiTitle": "Mika Yasuda"
+     }
     ],
     "episodeKey": "GA 19x20",
     "episodeTitle": "Happily Ever After?",
@@ -5983,6 +8603,32 @@
      "Bacterial endocarditis",
      "Aortic valve insufficiency"
     ],
+    "doctors": [
+     {
+      "name": "Winston Ndugu",
+      "role": "cardiothoracic surgeon",
+      "slug": "winston-ndugu",
+      "wikiTitle": "Winston Ndugu"
+     },
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     },
+     {
+      "name": "Levi Schmitt",
+      "role": "surgical resident",
+      "slug": "levi-schmitt",
+      "wikiTitle": "Levi Schmitt"
+     },
+     {
+      "name": "Mika Yasuda",
+      "role": "surgical intern",
+      "slug": "mika-yasuda",
+      "wikiTitle": "Mika Yasuda"
+     }
+    ],
     "episodeKey": "GA 20x1",
     "episodeTitle": "We’ve Only Just Begun",
     "order": 622,
@@ -5995,6 +8641,20 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Winston Ndugu",
+      "role": "cardiothoracic surgeon",
+      "slug": "winston-ndugu",
+      "wikiTitle": "Winston Ndugu"
+     },
+     {
+      "name": "Mika Yasuda",
+      "role": "surgical intern",
+      "slug": "mika-yasuda",
+      "wikiTitle": "Mika Yasuda"
+     }
+    ],
     "episodeKey": "GA 20x2",
     "episodeTitle": "Keep the Family Close",
     "order": 624,
@@ -6004,6 +8664,14 @@
    {
     "diagnoses": [
      "Sprained ankle"
+    ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     }
     ],
     "episodeKey": "GA 20x3",
     "episodeTitle": "Walk on the Ocean",
@@ -6154,6 +8822,20 @@
      "Facial laceration",
      "Concussion"
     ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Ben Warren",
+      "role": "surgical resident",
+      "slug": "ben-warren",
+      "wikiTitle": "Ben Warren"
+     }
+    ],
     "episodeKey": "GA 11x16",
     "episodeTitle": "Don’t Dream It’s Over",
     "order": 343,
@@ -6164,6 +8846,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgeon",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     }
+    ],
     "episodeKey": "GA 12x1",
     "episodeTitle": "Sledgehammer",
     "order": 352,
@@ -6173,6 +8863,14 @@
    {
     "diagnoses": [
      "Urinary tract infection"
+    ],
+    "doctors": [
+     {
+      "name": "Andrew DeLuca",
+      "role": "surgical intern",
+      "slug": "andrew-deluca",
+      "wikiTitle": "Andrew DeLuca"
+     }
     ],
     "episodeKey": "GA 12x5",
     "episodeTitle": "Guess Who’s Coming to Dinner",
@@ -6186,6 +8884,7 @@
     "diagnoses": [
      "Sprained wrist"
     ],
+    "doctors": [],
     "episodeKey": "GA 18x1",
     "episodeTitle": "Here Comes the Sun",
     "order": 547,
@@ -6198,6 +8897,7 @@
     "diagnoses": [
      "Influenza"
     ],
+    "doctors": [],
     "episodeKey": "GA 18x12",
     "episodeTitle": "The Makings of You",
     "order": 569,
@@ -6377,6 +9077,20 @@
     "diagnoses": [
      "Facial laceration"
     ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "surgical intern",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "surgical intern",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     }
+    ],
     "episodeKey": "GA 2x18",
     "episodeTitle": "Yesterday",
     "order": 26,
@@ -6389,6 +9103,20 @@
     "diagnoses": [
      "Penile fracture"
     ],
+    "doctors": [
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     },
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgery resident",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     }
+    ],
     "episodeKey": "GA 5x13",
     "episodeTitle": "Stairway to Heaven",
     "order": 108,
@@ -6399,6 +9127,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     }
+    ],
     "episodeKey": "GA 5x14",
     "episodeTitle": "Beat Your Heart Out",
     "order": 111,
@@ -6408,6 +9144,14 @@
    {
     "diagnoses": [
      "Bruised hand"
+    ],
+    "doctors": [
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgery resident",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     }
     ],
     "episodeKey": "GA 5x16",
     "episodeTitle": "An Honest Mistake",
@@ -6421,6 +9165,14 @@
     "diagnoses": [
      "Bruised hand"
     ],
+    "doctors": [
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgery resident",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     }
+    ],
     "episodeKey": "GA 5x17",
     "episodeTitle": "I Will Follow You Into the Dark",
     "order": 117,
@@ -6430,6 +9182,20 @@
    {
     "diagnoses": [
      "Cardiac tamponade"
+    ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "surgical resident",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     }
     ],
     "episodeKey": "GA 8x24",
     "episodeTitle": "Flight",
@@ -6443,6 +9209,14 @@
     "diagnoses": [
      "Coma"
     ],
+    "doctors": [
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     }
+    ],
     "episodeKey": "GA 9x1",
     "episodeTitle": "Going, Going, Gone",
     "order": 268,
@@ -6455,6 +9229,14 @@
     "diagnoses": [
      "Cardiac tamponade",
      "Coma"
+    ],
+    "doctors": [
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     }
     ],
     "episodeKey": "GA 9x2",
     "episodeTitle": "Remember the Time",
@@ -6606,6 +9388,32 @@
     "diagnoses": [
      "Takotsubo cardiomyopathy"
     ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Teddy Altman",
+      "role": "cardiothoracic surgeon",
+      "slug": "teddy-altman",
+      "wikiTitle": "Teddy Altman"
+     },
+     {
+      "name": "Atticus Lincoln",
+      "role": "orthopedic surgeon",
+      "slug": "atticus-lincoln",
+      "wikiTitle": "Atticus Lincoln"
+     },
+     {
+      "name": "Nico Kim",
+      "role": "orthopedic surgeon",
+      "slug": "nico-kim",
+      "wikiTitle": "Nico Kim"
+     }
+    ],
     "episodeKey": "GA 16x10",
     "episodeTitle": "Help Me Through the Night",
     "order": 486,
@@ -6614,6 +9422,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Mason Post",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Mason Post"
+     }
+    ],
     "episodeKey": "GA 17x16",
     "episodeTitle": "I’m Still Standing",
     "order": 543,
@@ -6623,6 +9439,20 @@
    {
     "diagnoses": [
      "Degloving injury"
+    ],
+    "doctors": [
+     {
+      "name": "Jordan Wright",
+      "role": "surgical resident",
+      "slug": "jordan-wright-character",
+      "wikiTitle": "Jordan Wright (Character)"
+     },
+     {
+      "name": "Jo Wilson",
+      "role": "ob/gyn resident",
+      "slug": "jo-wilson",
+      "wikiTitle": "Jo Wilson"
+     }
     ],
     "episodeKey": "GA 18x9",
     "episodeTitle": "No Time to Die",
@@ -6788,6 +9618,14 @@
     "diagnoses": [
      "Fainting"
     ],
+    "doctors": [
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     }
+    ],
     "episodeKey": "GA 11x14",
     "episodeTitle": "The Distance",
     "order": 341,
@@ -6797,6 +9635,14 @@
    {
     "diagnoses": [
      "Sickle-Cell Anemia"
+    ],
+    "doctors": [
+     {
+      "name": "Unseen Staff",
+      "role": "pediatric hematologist",
+      "slug": null,
+      "wikiTitle": "Unseen Staff (Grey's Anatomy)"
+     }
     ],
     "episodeKey": "GA 12x4",
     "episodeTitle": "Old Time Rock and Roll",
@@ -6810,6 +9656,26 @@
     "diagnoses": [
      "Burns"
     ],
+    "doctors": [
+     {
+      "name": "Jackson Avery",
+      "role": "plastic surgeon",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     },
+     {
+      "name": "April Kepner",
+      "role": "trauma surgeon",
+      "slug": "april-kepner",
+      "wikiTitle": "April Kepner"
+     },
+     {
+      "name": "Andrew DeLuca",
+      "role": "surgical intern",
+      "slug": "andrew-deluca",
+      "wikiTitle": "Andrew DeLuca"
+     }
+    ],
     "episodeKey": "GA 13x24",
     "episodeTitle": "Ring of Fire",
     "order": 399,
@@ -6822,6 +9688,7 @@
     "diagnoses": [
      "Severe burns"
     ],
+    "doctors": [],
     "episodeKey": "GA 14x1",
     "episodeTitle": "Break Down the House",
     "order": 400,
@@ -6950,6 +9817,20 @@
     "diagnoses": [
      "Syphilis"
     ],
+    "doctors": [
+     {
+      "name": "Alex Karev",
+      "role": "surgical intern",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "surgical intern",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     }
+    ],
     "episodeKey": "GA 1x9",
     "episodeTitle": "Who’s Zoomin' Who?",
     "order": 8,
@@ -6962,6 +9843,14 @@
     "diagnoses": [
      "Dislocated shoulder"
     ],
+    "doctors": [
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgery resident",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     }
+    ],
     "episodeKey": "GA 2x19",
     "episodeTitle": "What Have I Done to Deserve This?",
     "order": 27,
@@ -6972,6 +9861,7 @@
    },
    {
     "diagnoses": [],
+    "doctors": [],
     "episodeKey": "GA 3x14",
     "episodeTitle": "Wishin' and Hopin'",
     "order": 49,
@@ -6989,6 +9879,44 @@
      "Crush injuries",
      "Re-bleed"
     ],
+    "doctors": [
+     {
+      "name": "Mark Sloan",
+      "role": "plastic surgeon",
+      "slug": "mark-sloan",
+      "wikiTitle": "Mark Sloan"
+     },
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     },
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgery resident",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "surgical resident",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Lexie Grey",
+      "role": "surgical intern",
+      "slug": "lexie-grey",
+      "wikiTitle": "Lexie Grey"
+     }
+    ],
     "episodeKey": "GA 5x24",
     "episodeTitle": "Now or Never",
     "order": 129,
@@ -7005,6 +9933,32 @@
    {
     "diagnoses": [
      "Brain death"
+    ],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "surgical resident",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     }
     ],
     "episodeKey": "GA 6x1",
     "episodeTitle": "Good Mourning",
@@ -7165,6 +10119,20 @@
     "diagnoses": [
      "Allergic reaction"
     ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "George O’Malley",
+      "role": "surgical intern",
+      "slug": "george-o-malley",
+      "wikiTitle": "George O'Malley"
+     }
+    ],
     "episodeKey": "GA 4x11",
     "episodeTitle": "Lay Your Hands on Me",
     "order": 79,
@@ -7177,6 +10145,7 @@
     "diagnoses": [
      "Amputated fingertip"
     ],
+    "doctors": [],
     "episodeKey": "GA 6x10",
     "episodeTitle": "Holidaze",
     "order": 146,
@@ -7189,6 +10158,14 @@
     "diagnoses": [
      "Severe sleep deprivation",
      "PTSD"
+    ],
+    "doctors": [
+     {
+      "name": "Andrew Perkins",
+      "role": "psychiatrist",
+      "slug": "andrew-perkins",
+      "wikiTitle": "Andrew Perkins"
+     }
     ],
     "episodeKey": "GA 7x1",
     "episodeTitle": "With You I’m Born Again",
@@ -7205,6 +10182,32 @@
     "diagnoses": [
      "Cocaine overdose"
     ],
+    "doctors": [
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     },
+     {
+      "name": "Jackson Avery",
+      "role": "surgical resident",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "surgical resident",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     }
+    ],
     "episodeKey": "GA 8x13",
     "episodeTitle": "If/Then",
     "order": 245,
@@ -7220,6 +10223,7 @@
      "Hemothorax",
      "Tachycardia"
     ],
+    "doctors": [],
     "episodeKey": "GA 8x24",
     "episodeTitle": "Flight",
     "order": 266,
@@ -7405,6 +10409,14 @@
     "diagnoses": [
      "Anemia"
     ],
+    "doctors": [
+     {
+      "name": "Sadie Harris",
+      "role": "surgical intern",
+      "slug": "sadie-harris",
+      "wikiTitle": "Sadie Harris"
+     }
+    ],
     "episodeKey": "GA 5x14",
     "episodeTitle": "Beat Your Heart Out",
     "order": 111,
@@ -7415,6 +10427,14 @@
     "diagnoses": [
      "Mole",
      "Cancer"
+    ],
+    "doctors": [
+     {
+      "name": "Daisy Pepman",
+      "role": "dermatology resident",
+      "slug": "daisy-pepman",
+      "wikiTitle": "Daisy Pepman"
+     }
     ],
     "episodeKey": "GA 5x16",
     "episodeTitle": "An Honest Mistake",
@@ -7431,6 +10451,74 @@
      "Skin mets",
      "Brain met"
     ],
+    "doctors": [
+     {
+      "name": "Lexie Grey",
+      "role": "surgical intern",
+      "slug": "lexie-grey",
+      "wikiTitle": "Lexie Grey"
+     },
+     {
+      "name": "Ryan Spalding",
+      "role": "surgical intern",
+      "slug": "ryan-spalding",
+      "wikiTitle": "Ryan Spalding"
+     },
+     {
+      "name": "Lucy",
+      "role": "surgical intern",
+      "slug": "lucy",
+      "wikiTitle": "Lucy"
+     },
+     {
+      "name": "Laura",
+      "role": "surgical intern",
+      "slug": "laura",
+      "wikiTitle": "Laura"
+     },
+     {
+      "name": "Claire",
+      "role": "surgical intern",
+      "slug": "claire-intern",
+      "wikiTitle": "Claire (Intern)"
+     },
+     {
+      "name": "Dani Mandvi",
+      "role": "surgical intern",
+      "slug": "dani-mandvi",
+      "wikiTitle": "Dani Mandvi"
+     },
+     {
+      "name": "Pierce Halley",
+      "role": "surgical intern",
+      "slug": "pierce-halley",
+      "wikiTitle": "Pierce Halley"
+     },
+     {
+      "name": "Steve Mostow",
+      "role": "surgical intern",
+      "slug": "steve-mostow",
+      "wikiTitle": "Steve Mostow"
+     },
+     {
+      "name": "Leo Byrider",
+      "role": "surgical intern",
+      "slug": "leo-byrider",
+      "wikiTitle": "Leo Byrider"
+     },
+     {
+      "name": "Graciella Guzman",
+      "role": "surgical intern",
+      "slug": "graciella-guzman",
+      "wikiTitle": "Graciella Guzman"
+     },
+     {
+      "name": "Megan Nowland",
+      "role": "surgical intern",
+      "slug": "megan-nowland",
+      "wikiTitle": "Megan Nowland"
+     }
+    ],
     "episodeKey": "GA 5x17",
     "episodeTitle": "I Will Follow You Into the Dark",
     "order": 117,
@@ -7444,6 +10532,26 @@
      "Skin mets",
      "Brain met"
     ],
+    "doctors": [
+     {
+      "name": "Rebecca Swender",
+      "role": "surgical oncologist",
+      "slug": "rebecca-swender",
+      "wikiTitle": "Rebecca Swender"
+     },
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     }
+    ],
     "episodeKey": "GA 5x18",
     "episodeTitle": "Stand By Me",
     "order": 119,
@@ -7456,6 +10564,32 @@
      "Liver mets",
      "Skin mets",
      "Brain met"
+    ],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Rebecca Swender",
+      "role": "surgical oncologist",
+      "slug": "rebecca-swender",
+      "wikiTitle": "Rebecca Swender"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     }
     ],
     "episodeKey": "GA 5x19",
     "episodeTitle": "Elevator Love Letter",
@@ -7472,6 +10606,20 @@
     "diagnoses": [
      "Stage IV metastatic melanoma"
     ],
+    "doctors": [
+     {
+      "name": "Rebecca Swender",
+      "role": "surgical oncologist",
+      "slug": "rebecca-swender",
+      "wikiTitle": "Rebecca Swender"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     }
+    ],
     "episodeKey": "GA 5x20",
     "episodeTitle": "Sweet Surrender",
     "order": 123,
@@ -7484,6 +10632,14 @@
    {
     "diagnoses": [
      "Stage IV metastatic melanoma"
+    ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     }
     ],
     "episodeKey": "GA 5x21",
     "episodeTitle": "No Good at Saying Sorry (One More Chance)",
@@ -7498,6 +10654,20 @@
      "Stage IV metastatic melanoma",
      "Brain tumor"
     ],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     }
+    ],
     "episodeKey": "GA 5x22",
     "episodeTitle": "What a Difference a Day Makes",
     "order": 127,
@@ -7508,6 +10678,32 @@
     "diagnoses": [
      "Stage IV metastatic melanoma",
      "Brain tumor"
+    ],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Rebecca Swender",
+      "role": "surgical oncologist",
+      "slug": "rebecca-swender",
+      "wikiTitle": "Rebecca Swender"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "surgical resident",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     }
     ],
     "episodeKey": "GA 5x23",
     "episodeTitle": "Here’s to Future Days",
@@ -7522,6 +10718,32 @@
      "Stage IV metastatic melanoma",
      "Hyperkalemia"
     ],
+    "doctors": [
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     }
+    ],
     "episodeKey": "GA 5x24",
     "episodeTitle": "Now or Never",
     "order": 129,
@@ -7531,6 +10753,26 @@
    {
     "diagnoses": [
      "Stage IV metastatic melanoma"
+    ],
+    "doctors": [
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     }
     ],
     "episodeKey": "GA 6x1",
     "episodeTitle": "Good Mourning",
@@ -7544,6 +10786,20 @@
     "diagnoses": [
      "Stage IV metastatic melanoma"
     ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "E. Gendall",
+      "role": "oncology resident",
+      "slug": "e-gendall",
+      "wikiTitle": "E. Gendall"
+     }
+    ],
     "episodeKey": "GA 6x2",
     "episodeTitle": "Goodbye",
     "order": 131,
@@ -7556,6 +10812,7 @@
     "diagnoses": [
      "Stage IV metastatic melanoma"
     ],
+    "doctors": [],
     "episodeKey": "GA 6x3",
     "episodeTitle": "I Always Feel Like Somebody’s Watchin' Me",
     "order": 132,
@@ -7566,6 +10823,7 @@
    },
    {
     "diagnoses": [],
+    "doctors": [],
     "episodeKey": "GA 6x12",
     "episodeTitle": "I Like You So Much Better When You’re Naked",
     "order": 152,
@@ -7713,6 +10971,14 @@
     "diagnoses": [
      "Hornet sting"
     ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     }
+    ],
     "episodeKey": "GA 11x22",
     "episodeTitle": "She’s Leaving Home",
     "order": 349,
@@ -7723,6 +10989,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Atticus Lincoln",
+      "role": "orthopedic surgeon",
+      "slug": "atticus-lincoln",
+      "wikiTitle": "Atticus Lincoln"
+     }
+    ],
     "episodeKey": "GA 20x4",
     "episodeTitle": "Baby Can I Hold You",
     "order": 628,
@@ -7917,6 +11191,38 @@
      "Fractured septum",
      "Clavicle fracture"
     ],
+    "doctors": [
+     {
+      "name": "Jackson Avery",
+      "role": "plastic surgeon",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     },
+     {
+      "name": "Nathan Riggs",
+      "role": "cardiothoracic surgeon",
+      "slug": "nathan-riggs",
+      "wikiTitle": "Nathan Riggs"
+     },
+     {
+      "name": "Ben Warren",
+      "role": "anesthesiologist",
+      "slug": "ben-warren",
+      "wikiTitle": "Ben Warren"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "pediatric surgeon acting as a general surgeon",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     },
+     {
+      "name": "Isaac Cross",
+      "role": "surgical intern",
+      "slug": "isaac-cross",
+      "wikiTitle": "Isaac Cross"
+     }
+    ],
     "episodeKey": "GA 13x1",
     "episodeTitle": "Undo",
     "order": 376,
@@ -7931,6 +11237,26 @@
     "diagnoses": [
      "Grade-3 concussion"
     ],
+    "doctors": [
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     },
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Levi Schmitt",
+      "role": "surgical intern",
+      "slug": "levi-schmitt",
+      "wikiTitle": "Levi Schmitt"
+     }
+    ],
     "episodeKey": "GA 14x14",
     "episodeTitle": "Games People Play",
     "order": 413,
@@ -7940,6 +11266,20 @@
    {
     "diagnoses": [
      "Frostbite"
+    ],
+    "doctors": [
+     {
+      "name": "Jackson Avery",
+      "role": "plastic surgeon",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     },
+     {
+      "name": "Blake Simms",
+      "role": "surgical resident",
+      "slug": "blake-simms",
+      "wikiTitle": "Blake Simms"
+     }
     ],
     "episodeKey": "GA 16x15",
     "episodeTitle": "Snowblind",
@@ -7952,6 +11292,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Cynthia Cole",
+      "role": "psychiatrist",
+      "slug": "cynthia-cole",
+      "wikiTitle": "Cynthia Cole"
+     }
+    ],
     "episodeKey": "GA 16x17",
     "episodeTitle": "Life on Mars?",
     "order": 500,
@@ -7963,6 +11311,14 @@
    {
     "diagnoses": [
      "Bipolar disorder"
+    ],
+    "doctors": [
+     {
+      "name": "Cynthia Cole",
+      "role": "psychiatrist",
+      "slug": "cynthia-cole",
+      "wikiTitle": "Cynthia Cole"
+     }
     ],
     "episodeKey": "GA 17x1",
     "episodeTitle": "All Tomorrow’s Parties",
@@ -7976,6 +11332,32 @@
      "Hemothorax",
      "Cardiac tamponade",
      "DIC"
+    ],
+    "doctors": [
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     },
+     {
+      "name": "Teddy Altman",
+      "role": "cardiothoracic surgeon",
+      "slug": "teddy-altman",
+      "wikiTitle": "Teddy Altman"
+     },
+     {
+      "name": "Levi Schmitt",
+      "role": "surgical resident",
+      "slug": "levi-schmitt",
+      "wikiTitle": "Levi Schmitt"
+     },
+     {
+      "name": "Reza Khan",
+      "role": "surgical intern",
+      "slug": "reza-khan",
+      "wikiTitle": "Reza Khan"
+     }
     ],
     "episodeKey": "GA 17x7",
     "episodeTitle": "Helplessly Hoping",
@@ -8285,6 +11667,14 @@
     "diagnoses": [
      "Strained rotator cuff"
     ],
+    "doctors": [
+     {
+      "name": "Nico Kim",
+      "role": "orthopedic surgeon",
+      "slug": "nico-kim",
+      "wikiTitle": "Nico Kim"
+     }
+    ],
     "episodeKey": "GA 18x1",
     "episodeTitle": "Here Comes the Sun",
     "order": 547,
@@ -8426,6 +11816,14 @@
     "diagnoses": [
      "Gunshot wound"
     ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     }
+    ],
     "episodeKey": "GA 2x25",
     "episodeTitle": "17 Seconds",
     "order": 33,
@@ -8438,6 +11836,26 @@
      "Brachial plexus injury",
      "Collapsed lung",
      "Pseudoaneurysm"
+    ],
+    "doctors": [
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     }
     ],
     "episodeKey": "GA 2x26",
     "episodeTitle": "Deterioration of the Fight or Flight Response",
@@ -8452,6 +11870,14 @@
      "Gunshot wound",
      "Brachial plexus injury"
     ],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     }
+    ],
     "episodeKey": "GA 2x27",
     "episodeTitle": "Losing My Religion",
     "order": 35,
@@ -8464,6 +11890,14 @@
     "diagnoses": [
      "Brachial plexus injury"
     ],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     }
+    ],
     "episodeKey": "GA 3x2",
     "episodeTitle": "I Am a Tree",
     "order": 37,
@@ -8474,6 +11908,7 @@
     "diagnoses": [
      "Brachial plexus injury"
     ],
+    "doctors": [],
     "episodeKey": "GA 3x3",
     "episodeTitle": "Sometimes a Fantasy",
     "order": 38,
@@ -8486,6 +11921,14 @@
     "diagnoses": [
      "Brachial plexus injury",
      "Tremor"
+    ],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     }
     ],
     "episodeKey": "GA 3x4",
     "episodeTitle": "What I Am",
@@ -8500,6 +11943,14 @@
      "Tremor",
      "Compressive hematoma to brachial plexus"
     ],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     }
+    ],
     "episodeKey": "GA 3x10",
     "episodeTitle": "Don’t Stand So Close to Me",
     "order": 45,
@@ -8508,6 +11959,20 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "surgical intern",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     }
+    ],
     "episodeKey": "GA 3x11",
     "episodeTitle": "Six Days, Part 1",
     "order": 46,
@@ -8516,6 +11981,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     }
+    ],
     "episodeKey": "GA 3x12",
     "episodeTitle": "Six Days, Part 2",
     "order": 47,
@@ -8524,6 +11997,7 @@
    },
    {
     "diagnoses": [],
+    "doctors": [],
     "episodeKey": "GA 3x14",
     "episodeTitle": "Wishin' and Hopin'",
     "order": 49,
@@ -8653,6 +12127,44 @@
      "IVC injury",
      "Retrohepatic hematoma"
     ],
+    "doctors": [
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Atticus Lincoln",
+      "role": "orthopedic surgeon",
+      "slug": "atticus-lincoln",
+      "wikiTitle": "Atticus Lincoln"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Nico Kim",
+      "role": "orthopedic surgeon",
+      "slug": "nico-kim",
+      "wikiTitle": "Nico Kim"
+     },
+     {
+      "name": "Levi Schmitt",
+      "role": "surgical resident",
+      "slug": "levi-schmitt",
+      "wikiTitle": "Levi Schmitt"
+     }
+    ],
     "episodeKey": "GA 16x10",
     "episodeTitle": "Help Me Through the Night",
     "order": 486,
@@ -8666,6 +12178,20 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Andrew DeLuca",
+      "role": "surgical resident",
+      "slug": "andrew-deluca",
+      "wikiTitle": "Andrew DeLuca"
+     }
+    ],
     "episodeKey": "GA 16x11",
     "episodeTitle": "A Hard Pill to Swallow",
     "order": 488,
@@ -8887,6 +12413,14 @@
     "diagnoses": [
      "Facial Lacerations"
     ],
+    "doctors": [
+     {
+      "name": "Cristina Yang",
+      "role": "cardiothoracic surgeon",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     }
+    ],
     "episodeKey": "GA 10x13",
     "episodeTitle": "Take It Back",
     "order": 316,
@@ -9002,6 +12536,14 @@
     "diagnoses": [
      "Syncope"
     ],
+    "doctors": [
+     {
+      "name": "Lucas Adams",
+      "role": "surgical intern",
+      "slug": "lucas-adams",
+      "wikiTitle": "Lucas Adams"
+     }
+    ],
     "episodeKey": "GA 19x10",
     "episodeTitle": "Sisters Are Doin' It for Themselves",
     "order": 603,
@@ -9012,6 +12554,14 @@
     "diagnoses": [
      "Head laceration"
     ],
+    "doctors": [
+     {
+      "name": "Mika Yasuda",
+      "role": "surgical intern",
+      "slug": "mika-yasuda",
+      "wikiTitle": "Mika Yasuda"
+     }
+    ],
     "episodeKey": "GA 19x11",
     "episodeTitle": "Training Day",
     "order": 605,
@@ -9021,6 +12571,20 @@
    {
     "diagnoses": [
      "Head injury"
+    ],
+    "doctors": [
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     },
+     {
+      "name": "Jules Millin",
+      "role": "surgical intern",
+      "slug": "jules-millin",
+      "wikiTitle": "Jules Millin"
+     }
     ],
     "episodeKey": "GA 19x12",
     "episodeTitle": "Pick Yourself Up",
@@ -9269,6 +12833,20 @@
     "diagnoses": [
      "Bite"
     ],
+    "doctors": [
+     {
+      "name": "Jo Wilson",
+      "role": "surgical resident",
+      "slug": "jo-wilson",
+      "wikiTitle": "Jo Wilson"
+     },
+     {
+      "name": "Stephanie Edwards",
+      "role": "surgical resident",
+      "slug": "stephanie-edwards",
+      "wikiTitle": "Stephanie Edwards"
+     }
+    ],
     "episodeKey": "GA 10x7",
     "episodeTitle": "Thriller",
     "order": 310,
@@ -9282,6 +12860,7 @@
     "diagnoses": [
      "GI Virus"
     ],
+    "doctors": [],
     "episodeKey": "GA 10x18",
     "episodeTitle": "You Be Illin'",
     "order": 321,
@@ -9390,6 +12969,14 @@
     "diagnoses": [
      "Facial laceration"
     ],
+    "doctors": [
+     {
+      "name": "Mika Yasuda",
+      "role": "surgical intern",
+      "slug": "mika-yasuda",
+      "wikiTitle": "Mika Yasuda"
+     }
+    ],
     "episodeKey": "GA 19x20",
     "episodeTitle": "Happily Ever After?",
     "order": 621,
@@ -9400,6 +12987,14 @@
     "diagnoses": [
      "Graze wound",
      "Panic attack"
+    ],
+    "doctors": [
+     {
+      "name": "Ben Warren",
+      "role": "surgical resident",
+      "slug": "ben-warren",
+      "wikiTitle": "Ben Warren"
+     }
     ],
     "episodeKey": "GA 21x9",
     "episodeTitle": "Hit the Floor",
@@ -9600,6 +13195,32 @@
      "Diaphragmatic rupture",
      "Hepatic herniation"
     ],
+    "doctors": [
+     {
+      "name": "Teddy Altman",
+      "role": "cardiothoracic surgeon",
+      "slug": "teddy-altman",
+      "wikiTitle": "Teddy Altman"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     },
+     {
+      "name": "Winston Ndugu",
+      "role": "cardiothoracic surgeon",
+      "slug": "winston-ndugu",
+      "wikiTitle": "Winston Ndugu"
+     }
+    ],
     "episodeKey": "GA 21x7",
     "episodeTitle": "If You Leave",
     "order": 648,
@@ -9719,6 +13340,7 @@
     "diagnoses": [
      "Hand laceration"
     ],
+    "doctors": [],
     "episodeKey": "GA 13x20",
     "episodeTitle": "In the Air Tonight",
     "order": 395,
@@ -9731,6 +13353,7 @@
     "diagnoses": [
      "Smoke inhalation"
     ],
+    "doctors": [],
     "episodeKey": "GA 13x24",
     "episodeTitle": "Ring of Fire",
     "order": 399,
@@ -9841,6 +13464,14 @@
   "asPatient": [
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Katharine Wyatt",
+      "role": "psychiatrist",
+      "slug": "katharine-wyatt",
+      "wikiTitle": "Katharine Wyatt"
+     }
+    ],
     "episodeKey": "GA 4x15",
     "episodeTitle": "Losing My Mind",
     "order": 83,
@@ -10070,6 +13701,7 @@
     "diagnoses": [
      "Brain tumor"
     ],
+    "doctors": [],
     "episodeKey": "GA 11x6",
     "episodeTitle": "Don’t Let’s Start",
     "order": 333,
@@ -10081,6 +13713,7 @@
      "Brain Tumor",
      "Migraine"
     ],
+    "doctors": [],
     "episodeKey": "GA 11x7",
     "episodeTitle": "Could We Start Again, Please?",
     "order": 334,
@@ -10094,6 +13727,20 @@
     "diagnoses": [
      "Astrocytoma"
     ],
+    "doctors": [
+     {
+      "name": "Unseen Staff",
+      "role": "neurosurgeon",
+      "slug": null,
+      "wikiTitle": "Unseen Staff (Grey's Anatomy)"
+     },
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     }
+    ],
     "episodeKey": "GA 11x8",
     "episodeTitle": "Risk",
     "order": 335,
@@ -10103,6 +13750,14 @@
    {
     "diagnoses": [
      "Astrocytoma"
+    ],
+    "doctors": [
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     }
     ],
     "episodeKey": "GA 11x9",
     "episodeTitle": "Where Do We Go From Here",
@@ -10114,6 +13769,26 @@
     "diagnoses": [
      "Astrocytoma"
     ],
+    "doctors": [
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     },
+     {
+      "name": "Stephanie Edwards",
+      "role": "surgical resident",
+      "slug": "stephanie-edwards",
+      "wikiTitle": "Stephanie Edwards"
+     },
+     {
+      "name": "Dr. Wall",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Dr. Wall"
+     }
+    ],
     "episodeKey": "GA 11x10",
     "episodeTitle": "The Bed’s Too Big Without You",
     "order": 337,
@@ -10124,6 +13799,20 @@
     "diagnoses": [
      "Brain tumor"
     ],
+    "doctors": [
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     },
+     {
+      "name": "Stephanie Edwards",
+      "role": "surgical resident",
+      "slug": "stephanie-edwards",
+      "wikiTitle": "Stephanie Edwards"
+     }
+    ],
     "episodeKey": "GA 11x12",
     "episodeTitle": "The Great Pretender",
     "order": 339,
@@ -10133,6 +13822,14 @@
    {
     "diagnoses": [
      "Grade IV Astrocytoma"
+    ],
+    "doctors": [
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     }
     ],
     "episodeKey": "GA 11x13",
     "episodeTitle": "Staring at the End",
@@ -10149,6 +13846,26 @@
      "Stroke",
      "Blindness"
     ],
+    "doctors": [
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Stephanie Edwards",
+      "role": "surgical resident",
+      "slug": "stephanie-edwards",
+      "wikiTitle": "Stephanie Edwards"
+     }
+    ],
     "episodeKey": "GA 11x14",
     "episodeTitle": "The Distance",
     "order": 341,
@@ -10159,6 +13876,7 @@
    },
    {
     "diagnoses": [],
+    "doctors": [],
     "episodeKey": "GA 11x15",
     "episodeTitle": "I Feel the Earth Move",
     "order": 342,
@@ -10168,6 +13886,20 @@
    {
     "diagnoses": [
      "CSF leak"
+    ],
+    "doctors": [
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     },
+     {
+      "name": "Andrew DeLuca",
+      "role": "surgical resident",
+      "slug": "andrew-deluca",
+      "wikiTitle": "Andrew DeLuca"
+     }
     ],
     "episodeKey": "GA 14x23",
     "episodeTitle": "Cold as Ice",
@@ -10251,6 +13983,7 @@
     "diagnoses": [
      "Electrocution"
     ],
+    "doctors": [],
     "episodeKey": "GA 16x2",
     "episodeTitle": "Back in the Saddle",
     "order": 477,
@@ -10263,6 +13996,7 @@
     "diagnoses": [
      "Covid-19"
     ],
+    "doctors": [],
     "episodeKey": "GA 17x3",
     "episodeTitle": "My Happy Ending",
     "order": 517,
@@ -10273,6 +14007,7 @@
     "diagnoses": [
      "COVID-19"
     ],
+    "doctors": [],
     "episodeKey": "GA 17x4",
     "episodeTitle": "You’ll Never Walk Alone",
     "order": 519,
@@ -10284,6 +14019,38 @@
      "COVID-19",
      "Seizure",
      "Hypoxemia"
+    ],
+    "doctors": [
+     {
+      "name": "Teddy Altman",
+      "role": "cardiothoracic surgeon",
+      "slug": "teddy-altman",
+      "wikiTitle": "Teddy Altman"
+     },
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     },
+     {
+      "name": "Maggie Pierce",
+      "role": "cardiothoracic surgeon",
+      "slug": "maggie-pierce",
+      "wikiTitle": "Maggie Pierce"
+     },
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     },
+     {
+      "name": "Taryn Helm",
+      "role": "surgical resident",
+      "slug": "taryn-helm",
+      "wikiTitle": "Taryn Helm"
+     }
     ],
     "episodeKey": "GA 17x5",
     "episodeTitle": "Fight the Power",
@@ -10297,6 +14064,14 @@
     "diagnoses": [
      "COVID-19"
     ],
+    "doctors": [
+     {
+      "name": "Maggie Pierce",
+      "role": "cardiothoracic surgeon",
+      "slug": "maggie-pierce",
+      "wikiTitle": "Maggie Pierce"
+     }
+    ],
     "episodeKey": "GA 17x6",
     "episodeTitle": "No Time for Despair",
     "order": 523,
@@ -10308,6 +14083,14 @@
    {
     "diagnoses": [
      "COVID-19"
+    ],
+    "doctors": [
+     {
+      "name": "Teddy Altman",
+      "role": "cardiothoracic surgeon",
+      "slug": "teddy-altman",
+      "wikiTitle": "Teddy Altman"
+     }
     ],
     "episodeKey": "GA 17x7",
     "episodeTitle": "Helplessly Hoping",
@@ -10408,6 +14191,14 @@
     "diagnoses": [
      "Scalp laceration"
     ],
+    "doctors": [
+     {
+      "name": "Jackson Avery",
+      "role": "plastic surgeon",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     }
+    ],
     "episodeKey": "GA 17x12",
     "episodeTitle": "Sign O' the Times",
     "order": 535,
@@ -10419,6 +14210,14 @@
    {
     "diagnoses": [
      "Scalp laceration"
+    ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     }
     ],
     "episodeKey": "GA 18x9",
     "episodeTitle": "No Time to Die",
@@ -10616,6 +14415,14 @@
     "diagnoses": [
      "Foreign Object"
     ],
+    "doctors": [
+     {
+      "name": "Leah Murphy",
+      "role": "surgical intern",
+      "slug": "leah-murphy",
+      "wikiTitle": "Leah Murphy"
+     }
+    ],
     "episodeKey": "GA 9x18",
     "episodeTitle": "Idle Hands",
     "order": 297,
@@ -10626,6 +14433,7 @@
     "diagnoses": [
      "Facial laceration"
     ],
+    "doctors": [],
     "episodeKey": "GA 9x22",
     "episodeTitle": "Do You Believe in Magic",
     "order": 301,
@@ -10639,6 +14447,14 @@
      "Massive head trauma",
      "Electrocution",
      "Subdural bleed"
+    ],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     }
     ],
     "episodeKey": "GA 10x1",
     "episodeTitle": "Seal Our Fate",
@@ -10654,6 +14470,20 @@
     "diagnoses": [
      "Electrocution",
      "Brain swelling"
+    ],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Shane Ross",
+      "role": "surgical intern",
+      "slug": "shane-ross",
+      "wikiTitle": "Shane Ross"
+     }
     ],
     "episodeKey": "GA 10x2",
     "episodeTitle": "I Want You With Me",
@@ -10849,6 +14679,14 @@
     "diagnoses": [
      "Renal vein thrombosis"
     ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     }
+    ],
     "episodeKey": "GA 14x17",
     "episodeTitle": "One Day Like This",
     "order": 418,
@@ -10966,6 +14804,20 @@
      "Scalp hematoma",
      "Temporal lobe contusion"
     ],
+    "doctors": [
+     {
+      "name": "Teddy Altman",
+      "role": "cardiothoracic surgeon",
+      "slug": "teddy-altman",
+      "wikiTitle": "Teddy Altman"
+     },
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     }
+    ],
     "episodeKey": "GA 16x10",
     "episodeTitle": "Help Me Through the Night",
     "order": 486,
@@ -10974,6 +14826,20 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Andrew DeLuca",
+      "role": "surgical resident",
+      "slug": "andrew-deluca",
+      "wikiTitle": "Andrew DeLuca"
+     }
+    ],
     "episodeKey": "GA 16x11",
     "episodeTitle": "A Hard Pill to Swallow",
     "order": 488,
@@ -11073,6 +14939,20 @@
     "diagnoses": [
      "Grade 3 Chondrosarcoma"
     ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Tom Koracick",
+      "role": "neurosurgeon",
+      "slug": "tom-koracick",
+      "wikiTitle": "Tom Koracick"
+     }
+    ],
     "episodeKey": "GA 15x7",
     "episodeTitle": "Anybody Have a Map?",
     "order": 445,
@@ -11082,6 +14962,20 @@
    {
     "diagnoses": [
      "Grade III chondrosarcoma"
+    ],
+    "doctors": [
+     {
+      "name": "Tom Koracick",
+      "role": "neurosurgeon",
+      "slug": "tom-koracick",
+      "wikiTitle": "Tom Koracick"
+     },
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     }
     ],
     "episodeKey": "GA 15x11",
     "episodeTitle": "The Winner Takes It All",
@@ -11095,6 +14989,7 @@
     "diagnoses": [
      "Chondrosarcoma"
     ],
+    "doctors": [],
     "episodeKey": "GA 18x17",
     "episodeTitle": "I’ll Cover You",
     "order": 579,
@@ -11105,6 +15000,7 @@
     "diagnoses": [
      "Chondrosarcoma"
     ],
+    "doctors": [],
     "episodeKey": "GA 18x18",
     "episodeTitle": "Stronger Than Hate",
     "order": 581,
@@ -11116,6 +15012,14 @@
    {
     "diagnoses": [
      "Chondrosarcoma"
+    ],
+    "doctors": [
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     }
     ],
     "episodeKey": "GA 18x20",
     "episodeTitle": "You Are the Blood",
@@ -11129,6 +15033,14 @@
     "diagnoses": [
      "Chondrosarcoma"
     ],
+    "doctors": [
+     {
+      "name": "Tom Koracick",
+      "role": "neurosurgeon",
+      "slug": "tom-koracick",
+      "wikiTitle": "Tom Koracick"
+     }
+    ],
     "episodeKey": "GA 19x5",
     "episodeTitle": "When I Get to the Border",
     "order": 593,
@@ -11137,6 +15049,7 @@
    },
    {
     "diagnoses": [],
+    "doctors": [],
     "episodeKey": "GA 19x15",
     "episodeTitle": "Mama Who Bore Me",
     "order": 612,
@@ -11147,6 +15060,14 @@
     "diagnoses": [
      "Chondrosarcoma",
      "Subacute Budd Chiari syndrome"
+    ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     }
     ],
     "episodeKey": "GA 21x1",
     "episodeTitle": "If Walls Could Talk",
@@ -11160,6 +15081,20 @@
     "diagnoses": [
      "Budd-Chiari Syndrome"
     ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     }
+    ],
     "episodeKey": "GA 21x2",
     "episodeTitle": "Take Me to Church",
     "order": 643,
@@ -11169,6 +15104,20 @@
    {
     "diagnoses": [
      "Esophageal hemorrhage"
+    ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     }
     ],
     "episodeKey": "GA 21x3",
     "episodeTitle": "I Can See Clearly Now",
@@ -11181,6 +15130,7 @@
    },
    {
     "diagnoses": [],
+    "doctors": [],
     "episodeKey": "GA 21x4",
     "episodeTitle": "This One’s for the Girls",
     "order": 645,
@@ -11489,6 +15439,14 @@
     "diagnoses": [
      "Hand injury"
     ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "surgical resident",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     }
+    ],
     "episodeKey": "GA 5x18",
     "episodeTitle": "Stand By Me",
     "order": 119,
@@ -11591,6 +15549,26 @@
    {
     "diagnoses": [
      "Abdominal tuberculosis"
+    ],
+    "doctors": [
+     {
+      "name": "April Kepner",
+      "role": "trauma surgeon",
+      "slug": "april-kepner",
+      "wikiTitle": "April Kepner"
+     },
+     {
+      "name": "Stephanie Edwards",
+      "role": "surgical resident",
+      "slug": "stephanie-edwards",
+      "wikiTitle": "Stephanie Edwards"
+     },
+     {
+      "name": "Andrew DeLuca",
+      "role": "surgical intern",
+      "slug": "andrew-deluca",
+      "wikiTitle": "Andrew DeLuca"
+     }
     ],
     "episodeKey": "GA 13x19",
     "episodeTitle": "What’s Inside",
@@ -11826,6 +15804,7 @@
     "diagnoses": [
      "Gunshot wound"
     ],
+    "doctors": [],
     "episodeKey": "GA 6x23",
     "episodeTitle": "Sanctuary",
     "order": 175,
@@ -11994,6 +15973,14 @@
     "diagnoses": [
      "Facial lacerations",
      "Facial contusions"
+    ],
+    "doctors": [
+     {
+      "name": "Ben Warren",
+      "role": "surgical resident",
+      "slug": "ben-warren",
+      "wikiTitle": "Ben Warren"
+     }
     ],
     "episodeKey": "GA 16x10",
     "episodeTitle": "Help Me Through the Night",
@@ -12183,6 +16170,14 @@
      "Fainting",
      "Scalp laceration"
     ],
+    "doctors": [
+     {
+      "name": "Alex Karev",
+      "role": "surgical resident",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     }
+    ],
     "episodeKey": "GA 6x6",
     "episodeTitle": "I Saw What I Saw",
     "order": 138,
@@ -12195,6 +16190,14 @@
     "diagnoses": [
      "Gunshot wound"
     ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     }
+    ],
     "episodeKey": "GA 6x23",
     "episodeTitle": "Sanctuary",
     "order": 175,
@@ -12206,6 +16209,14 @@
    {
     "diagnoses": [
      "Gunshot wound"
+    ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     }
     ],
     "episodeKey": "GA 6x24",
     "episodeTitle": "Death and All His Friends",
@@ -12632,6 +16643,38 @@
     "diagnoses": [
      "Severe hemorrhaging"
     ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "surgical resident",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     },
+     {
+      "name": "Lexie Grey",
+      "role": "surgical intern",
+      "slug": "lexie-grey",
+      "wikiTitle": "Lexie Grey"
+     },
+     {
+      "name": "Ryan Spalding",
+      "role": "surgical intern",
+      "slug": "ryan-spalding",
+      "wikiTitle": "Ryan Spalding"
+     }
+    ],
     "episodeKey": "GA 5x9",
     "episodeTitle": "In the Midnight Hour",
     "order": 98,
@@ -12947,6 +16990,32 @@
      "Type III Le Fort Fracture",
      "CSF leak"
     ],
+    "doctors": [
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     },
+     {
+      "name": "Jackson Avery",
+      "role": "plastic surgeon",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     },
+     {
+      "name": "Tom Koracick",
+      "role": "neurosurgeon",
+      "slug": "tom-koracick",
+      "wikiTitle": "Tom Koracick"
+     },
+     {
+      "name": "Hannah Brody",
+      "role": "surgical resident",
+      "slug": "hannah-brody",
+      "wikiTitle": "Hannah Brody"
+     }
+    ],
     "episodeKey": "GA 16x10",
     "episodeTitle": "Help Me Through the Night",
     "order": 486,
@@ -12958,6 +17027,20 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Andrew DeLuca",
+      "role": "surgical resident",
+      "slug": "andrew-deluca",
+      "wikiTitle": "Andrew DeLuca"
+     }
+    ],
     "episodeKey": "GA 16x11",
     "episodeTitle": "A Hard Pill to Swallow",
     "order": 488,
@@ -13267,6 +17350,20 @@
     "diagnoses": [
      "Pregnancy"
     ],
+    "doctors": [
+     {
+      "name": "Unnamed OB",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Unnamed OB"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "surgical resident",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     }
+    ],
     "episodeKey": "GA 5x18",
     "episodeTitle": "Stand By Me",
     "order": 119,
@@ -13435,6 +17532,14 @@
    {
     "diagnoses": [
      "Black eye"
+    ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "surgical resident",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     }
     ],
     "episodeKey": "GA 5x18",
     "episodeTitle": "Stand By Me",
@@ -13645,6 +17750,26 @@
     "diagnoses": [
      "Arm laceration"
     ],
+    "doctors": [
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Casey Parker",
+      "role": "surgical intern",
+      "slug": "casey-parker",
+      "wikiTitle": "Casey Parker"
+     },
+     {
+      "name": "Dahlia Qadri",
+      "role": "surgical intern",
+      "slug": "dahlia-qadri",
+      "wikiTitle": "Dahlia Qadri"
+     }
+    ],
     "episodeKey": "GA 14x20",
     "episodeTitle": "Judgment Day",
     "order": 424,
@@ -13656,6 +17781,14 @@
    {
     "diagnoses": [
      "Facial burns"
+    ],
+    "doctors": [
+     {
+      "name": "Andrew DeLuca",
+      "role": "surgical resident",
+      "slug": "andrew-deluca",
+      "wikiTitle": "Andrew DeLuca"
+     }
     ],
     "episodeKey": "GA 15x1",
     "episodeTitle": "With a Wonder and a Wild Desire",
@@ -13993,6 +18126,32 @@
     "diagnoses": [
      "Frozen abdomen"
     ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Jackson Avery",
+      "role": "plastic surgeon",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     }
+    ],
     "episodeKey": "GA 14x1",
     "episodeTitle": "Break Down the House",
     "order": 400,
@@ -14005,6 +18164,44 @@
     "diagnoses": [
      "Open abdomen"
     ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Jackson Avery",
+      "role": "plastic surgeon",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     },
+     {
+      "name": "Teddy Altman",
+      "role": "cardiothoracic surgeon",
+      "slug": "teddy-altman",
+      "wikiTitle": "Teddy Altman"
+     },
+     {
+      "name": "Jo Wilson",
+      "role": "surgical resident",
+      "slug": "jo-wilson",
+      "wikiTitle": "Jo Wilson"
+     }
+    ],
     "episodeKey": "GA 14x2",
     "episodeTitle": "Get Off on the Pain",
     "order": 401,
@@ -14015,6 +18212,14 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Jackson Avery",
+      "role": "plastic surgeon",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     }
+    ],
     "episodeKey": "GA 14x3",
     "episodeTitle": "Go Big or Go Home",
     "order": 402,
@@ -14024,6 +18229,14 @@
    {
     "diagnoses": [
      "Cellulitis"
+    ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     }
     ],
     "episodeKey": "GA 14x4",
     "episodeTitle": "Ain’t That a Kick in the Head",
@@ -14664,6 +18877,7 @@
     "diagnoses": [
      "Alzheimer’s Disease"
     ],
+    "doctors": [],
     "episodeKey": "GA 1x1",
     "episodeTitle": "A Hard Day’s Night",
     "order": 0,
@@ -14676,6 +18890,7 @@
     "diagnoses": [
      "Alzheimer’s Disease"
     ],
+    "doctors": [],
     "episodeKey": "GA 1x4",
     "episodeTitle": "No Man’s Land",
     "order": 3,
@@ -14688,6 +18903,7 @@
     "diagnoses": [
      "Alzheimer’s Disease"
     ],
+    "doctors": [],
     "episodeKey": "GA 1x5",
     "episodeTitle": "Shake Your Groove Thing",
     "order": 4,
@@ -14698,6 +18914,7 @@
     "diagnoses": [
      "Alzheimer’s disease"
     ],
+    "doctors": [],
     "episodeKey": "GA 1x9",
     "episodeTitle": "Who’s Zoomin' Who?",
     "order": 8,
@@ -14709,6 +18926,38 @@
      "Alzheimer’s disease",
      "Diverticulitis",
      "Benign liver mass"
+    ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Preston Burke",
+      "role": "cardiothoracic surgeon",
+      "slug": "preston-burke",
+      "wikiTitle": "Preston Burke"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical intern",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     },
+     {
+      "name": "George O’Malley",
+      "role": "surgical intern",
+      "slug": "george-o-malley",
+      "wikiTitle": "George O'Malley"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "surgical intern",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     }
     ],
     "episodeKey": "GA 2x3",
     "episodeTitle": "Make Me Lose Control",
@@ -14723,6 +18972,32 @@
      "Alzheimer’s Disease",
      "Benign liver tumor"
     ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "surgical intern",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     },
+     {
+      "name": "George O’Malley",
+      "role": "surgical intern",
+      "slug": "george-o-malley",
+      "wikiTitle": "George O'Malley"
+     },
+     {
+      "name": "Izzie Stevens",
+      "role": "surgical intern",
+      "slug": "izzie-stevens",
+      "wikiTitle": "Izzie Stevens"
+     }
+    ],
     "episodeKey": "GA 2x4",
     "episodeTitle": "Deny, Deny, Deny",
     "order": 12,
@@ -14734,6 +19009,14 @@
    {
     "diagnoses": [
      "Alzheimer’s Disease"
+    ],
+    "doctors": [
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     }
     ],
     "episodeKey": "GA 2x5",
     "episodeTitle": "Bring the Pain",
@@ -14747,6 +19030,14 @@
     "diagnoses": [
      "Alzheimer’s disease"
     ],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     }
+    ],
     "episodeKey": "GA 2x13",
     "episodeTitle": "Begin the Begin",
     "order": 21,
@@ -14759,6 +19050,7 @@
     "diagnoses": [
      "Alzheimer’s disease"
     ],
+    "doctors": [],
     "episodeKey": "GA 2x15",
     "episodeTitle": "Break on Through",
     "order": 23,
@@ -14771,6 +19063,7 @@
     "diagnoses": [
      "Alzheimer’s disease"
     ],
+    "doctors": [],
     "episodeKey": "GA 2x18",
     "episodeTitle": "Yesterday",
     "order": 26,
@@ -14783,6 +19076,7 @@
     "diagnoses": [
      "Alzheimer’s Disease"
     ],
+    "doctors": [],
     "episodeKey": "GA 3x8",
     "episodeTitle": "Staring at the Sun",
     "order": 43,
@@ -14795,6 +19089,7 @@
     "diagnoses": [
      "Alzheimer’s disease"
     ],
+    "doctors": [],
     "episodeKey": "GA 3x10",
     "episodeTitle": "Don’t Stand So Close to Me",
     "order": 45,
@@ -14809,6 +19104,26 @@
      "Arrhythmias",
      "Coronary artery disease"
     ],
+    "doctors": [
+     {
+      "name": "Preston Burke",
+      "role": "cardiothoracic surgeon",
+      "slug": "preston-burke",
+      "wikiTitle": "Preston Burke"
+     },
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical intern",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     }
+    ],
     "episodeKey": "GA 3x14",
     "episodeTitle": "Wishin' and Hopin'",
     "order": 49,
@@ -14822,6 +19137,7 @@
     "diagnoses": [
      "Alzheimer’s disease"
     ],
+    "doctors": [],
     "episodeKey": "GA 3x15",
     "episodeTitle": "Walk on Water",
     "order": 50,
@@ -14832,6 +19148,7 @@
     "diagnoses": [
      "Alzheimer’s disease"
     ],
+    "doctors": [],
     "episodeKey": "GA 3x16",
     "episodeTitle": "Drowning on Dry Land",
     "order": 51,
@@ -14840,6 +19157,20 @@
    },
    {
     "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Mark Sloan",
+      "role": "plastic surgeon",
+      "slug": "mark-sloan",
+      "wikiTitle": "Mark Sloan"
+     },
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     }
+    ],
     "episodeKey": "GA 3x17",
     "episodeTitle": "Some Kind of Miracle",
     "order": 52,
@@ -14854,6 +19185,7 @@
      "Pregnancy",
      "Suicide Attempt"
     ],
+    "doctors": [],
     "episodeKey": "GA 11x1",
     "episodeTitle": "I Must Have Lost It on the Wind",
     "order": 328,
@@ -14867,6 +19199,7 @@
     "diagnoses": [
      "Wrist lacerations"
     ],
+    "doctors": [],
     "episodeKey": "GA 11x4",
     "episodeTitle": "Only Mama Knows",
     "order": 331,
@@ -14988,6 +19321,20 @@
      "Temporal bone fracture",
      "Epidural hemorrhage",
      "Torn dura"
+    ],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Heather Brooks",
+      "role": "surgical intern",
+      "slug": "heather-brooks",
+      "wikiTitle": "Heather Brooks"
+     }
     ],
     "episodeKey": "GA 9x23",
     "episodeTitle": "Readiness is All",
@@ -15185,6 +19532,20 @@
    {
     "diagnoses": [
      "Stroke"
+    ],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "surgical resident",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     }
     ],
     "episodeKey": "GA 4x5",
     "episodeTitle": "Haunt You Every Day",
@@ -15561,6 +19922,7 @@
   "asPatient": [
    {
     "diagnoses": [],
+    "doctors": [],
     "episodeKey": "GA 21x11",
     "episodeTitle": "I Still Haven’t Found What I’m Looking For",
     "order": 652,
@@ -17375,6 +21737,14 @@
     "diagnoses": [
      "Coronary thrombosis"
     ],
+    "doctors": [
+     {
+      "name": "Alex Karev",
+      "role": "surgical resident",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     }
+    ],
     "episodeKey": "GA 5x11",
     "episodeTitle": "Wish You Were Here",
     "order": 104,
@@ -17604,6 +21974,26 @@
     "diagnoses": [
      "Coronary artery dissection",
      "Myocardial infarction"
+    ],
+    "doctors": [
+     {
+      "name": "Teddy Altman",
+      "role": "cardiothoracic surgeon",
+      "slug": "teddy-altman",
+      "wikiTitle": "Teddy Altman"
+     },
+     {
+      "name": "Arizona Robbins",
+      "role": "pediatric surgeon",
+      "slug": "arizona-robbins",
+      "wikiTitle": "Arizona Robbins"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "surgical resident",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     }
     ],
     "episodeKey": "GA 8x15",
     "episodeTitle": "Have You Seen Me Lately?",
@@ -17963,6 +22353,44 @@
    {
     "diagnoses": [
      "Clot"
+    ],
+    "doctors": [
+     {
+      "name": "Maggie Pierce",
+      "role": "cardiothoracic surgeon",
+      "slug": "maggie-pierce",
+      "wikiTitle": "Maggie Pierce"
+     },
+     {
+      "name": "Nathan Riggs",
+      "role": "cardiothoracic surgeon",
+      "slug": "nathan-riggs",
+      "wikiTitle": "Nathan Riggs"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Jo Wilson",
+      "role": "surgical resident",
+      "slug": "jo-wilson",
+      "wikiTitle": "Jo Wilson"
+     },
+     {
+      "name": "Ben Warren",
+      "role": "surgical resident",
+      "slug": "ben-warren",
+      "wikiTitle": "Ben Warren"
+     },
+     {
+      "name": "Hannah Brody",
+      "role": "surgical intern",
+      "slug": "hannah-brody",
+      "wikiTitle": "Hannah Brody"
+     }
     ],
     "episodeKey": "GA 14x3",
     "episodeTitle": "Go Big or Go Home",

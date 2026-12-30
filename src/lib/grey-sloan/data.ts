@@ -23,7 +23,8 @@ export interface Doctor {
   shows: { show: string; count: number }[];
   specialties: { specialty: string; count: number }[];
   firstCase: Where & { patient: string; specialties: string[] };
-  asPatient: (Where & { patient: string; diagnoses: string[]; treatments: string[] })[];
+  /** Each time the doctor was a patient, with the doctors on that case. slug is null for one with no profile. */
+  asPatient: (Where & { patient: string; diagnoses: string[]; treatments: string[]; doctors: { wikiTitle: string; name: string; slug: string | null; role: string }[] })[];
   patientNotes: (Partial<Where> & { what: string })[];
   schools: { school: string; whatFor: string }[];
   connections: (Partial<Where> & { kind: string; family: boolean; count: number | null; note: string; with: { name: string; slug: string } })[];

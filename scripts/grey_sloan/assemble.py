@@ -137,8 +137,14 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
                 doctor["firstCase"] = dict(where(case["order"]), patient=case["patient"], specialties=case["specialties"])
         for name in set(case["patientLinks"]):
             if name in doctors:
-                doctors[name]["asPatient"].append(dict(where(case["order"]), patient=case["patient"],
-                                                       diagnoses=case["diagnoses"], treatments=case["treatments"]))
+                treated_by = []
+                for credit in case["doctors"]:
+                    # A doctor the wiki names without a page has only the words it wrote.
+                    title = credit["name"] or credit["written"]
+                    if title and title != name and title not in [seen["wikiTitle"] for seen in treated_by]:
+                        treated_by.append({"wikiTitle": title, "name": display_name(title), "slug": slugs.get(title), "role": credit["role"]})
+                doctors[name]["asPatient"].append(dict(where(case["order"]), patient=case["patient"], diagnoses=case["diagnoses"],
+                                                       treatments=case["treatments"], doctors=treated_by))
 
     for row in schools:
         if row["Doctor"] not in doctors:

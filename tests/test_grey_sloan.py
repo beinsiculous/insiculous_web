@@ -311,6 +311,13 @@ class Assemble(unittest.TestCase):
             self.build(titles_by_hand=[{"row": 7, "doctor": "Ada Stones", "title": "Chief", "episode": None}])
         self.assertIn("titles.csv, row 7, column Doctor", str(caught.exception))
 
+    def test_a_time_as_a_patient_names_the_doctors_on_that_case_and_never_the_patient(self):
+        _, doctors, _ = self.build()
+        for doctor in doctors:
+            for entry in doctor["asPatient"]:
+                self.assertNotIn(doctor["wikiTitle"], [treating["wikiTitle"] for treating in entry["doctors"]])
+                self.assertEqual(len(entry["doctors"]), len({treating["wikiTitle"] for treating in entry["doctors"]}))
+
     def test_a_role_the_table_does_not_know_stops_the_build(self):
         with self.assertRaises(tables.Refusal) as caught:
             self.build(roles={"neurosurgeon": (["Neurosurgery"], True)})

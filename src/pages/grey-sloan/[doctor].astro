@@ -17,6 +17,17 @@ const { doctor } = Astro.props;
 const shows = doctor.shows.map((entry) => `${entry.count} in ${entry.show}`).join(', ');
 const kinds = [...new Set(doctor.connections.map((connection) => connection.kind))];
 const firstCase = doctor.firstCase;
+
+/** Everyone who treated this doctor, most often first, then in the order they first did. */
+const timesTreatedBy = new Map<string, { name: string; slug: string | null; times: number }>();
+for (const entry of doctor.asPatient) {
+  for (const treating of entry.doctors) {
+    const known = timesTreatedBy.get(treating.wikiTitle) ?? { name: treating.name, slug: treating.slug, times: 0 };
+    known.times += 1;
+    timesTreatedBy.set(treating.wikiTitle, known);
+  }
+}
+const ownDoctors = [...timesTreatedBy.values()].sort((first, second) => second.times - first.times);
 ---
 
 <GreySloanPage title={doctor.name} description={`${doctor.name}: cases by specialty, first case, time as a patient, school and connections.`}>
@@ -101,6 +112,21 @@ const firstCase = doctor.firstCase;
 
   <h2>As a patient</h2>
   {
+    ownDoctors.length > 0 && (
+      <Fragment>
+        <h3>{doctor.name}’s doctors</h3>
+        <ul class="grey-sloan-facts">
+          {ownDoctors.map((treating) => (
+            <li>
+              {treating.slug ? <a href={doctorPath(treating.slug)}>{treating.name}</a> : treating.name}: {treating.times === 1 ? 'once' : `${treating.times} times`}
+            </li>
+          ))}
+        </ul>
+        <h3>Each time</h3>
+      </Fragment>
+    )
+  }
+  {
     doctor.asPatient.length === 0 && doctor.patientNotes.length === 0 ? (
       <p class="not-recorded">Never listed as a patient.</p>
     ) : (
@@ -108,6 +134,15 @@ const firstCase = doctor.firstCase;
         {doctor.asPatient.map((entry) => (
           <li>
             <a href={episodePath(entry.episodeKey)}>“{entry.episodeTitle}”</a> ({episodeNumberOfKey(entry.episodeKey)}){entry.diagnoses.length > 0 && <span>: {entry.diagnoses.join(', ')}</span>}{entry.treatments.length > 0 && <span>. Treated with {entry.treatments.join(', ')}</span>}
+            {entry.doctors.length > 0 && (
+              <span class="grey-sloan-treated-by">
+                {' '}Doctors:{' '}
+                {entry.doctors.map((treating, index) => (
+                  <Fragment>{index > 0 && ', '}{treating.slug ? <a href={doctorPath(treating.slug)}>{treating.name}</a> : treating.name}</Fragment>
+                ))}
+                .
+              </span>
+            )}
           </li>
         ))}
         {doctor.patientNotes.map((note) => (
