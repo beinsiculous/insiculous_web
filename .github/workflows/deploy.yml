@@ -40,7 +40,9 @@ jobs:
     # font package, which killed a deploy at the old limit while wrangler was still queued behind it).
     # The durable fix is to stop apt-installing on every run — a Playwright container image, or
     # dropping --with-deps — but that changes what the gate runs on, so it is its own change.
-    timeout-minutes: 30
+    # 45, not 30: by 2026-12-30 the browser gates alone took about 27 minutes on a good run, and three
+    # deploys that day were cut off in the last test step with every gate before it green.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
         with:
