@@ -144,8 +144,8 @@ a slab, a stone or a keep. Its format is in `docs/keep-format.md`.
 
 - **Every task and event a page lists by day has a box**: on the Overview, a day's page and the
   `Tasks` and `Events` tabs, today's rows and all fourteen days alike. The circles on a day's card
-  and the tallies on the strips say how many are left of how many (`2 of 5`), from the one list
-  the page draws (`listOn` in `src/lib/keeps/fortnight-plan.js`). A done row is struck through
+  say how many are left (`2`) and the tallies on the strips how many are left of how many
+  (`2 of 5`), from the one list the page draws (`listOn` in `src/lib/keeps/fortnight-plan.js`). A done row is struck through
   and says *done*. A check changes its own row where it stands, so focus stays on the box.
 - **A check holds on to its row by what the row says on the screen** (`rowMark`): replace the
   slab and every row that still reads the same is still checked. A cell kept off the screen is

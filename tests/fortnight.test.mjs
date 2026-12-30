@@ -676,7 +676,7 @@ test("every count comes from the list that is drawn, and a task with no line is 
   openPage(mossWith(plan, [["Tasks", 2]]));
   const { container } = drawPage(champion, { shownKey: 2 });
   assert.equal(boxesIn(container).length, 2);
-  assert.equal(withClass(container, "fortnight-count-number")[0].textContent, "1 of 2");
+  assert.equal(withClass(container, "fortnight-count-number")[0].textContent, "1");
   const tile = withClass(container, "fortnight-cell")[1];
   assert.equal(withClass(tile, "fortnight-tally")[0].textContent, "0 events, 1 of 2 tasks");
   assert.equal(withClass(tile, "visually-hidden").map((node) => node.textContent).join(""), "Monday, December 21, Day 2: no events, 1 of 2 tasks left");
@@ -766,7 +766,7 @@ test("a check changes its own row and its counts where they stand", async () => 
   assert.equal(status.textContent, "Checked off: Water the tomatoes (AV)");
   assert.deepEqual([box.checked, word.hidden, word.textContent], [true, false, "done"]);
   assert.deepEqual(markedNames(container), ["LI"]);
-  assert.equal(withClass(container, "fortnight-count-number")[0].textContent, "0 of 1");
+  assert.equal(withClass(container, "fortnight-count-number")[0].textContent, "0");
   assert.equal(withClass(container, "fortnight-tally")[4].textContent, "0 events, 0 of 1 task");
   assert.equal(document.activeElement, box);
   const after = container.descendants();
@@ -792,7 +792,7 @@ test("a check the browser will not store is put back and said", async () => {
   await press(box, true);
   assert.equal(box.checked, false);
   assert.match(status.textContent, /would not store that/);
-  assert.equal(withClass(container, "fortnight-count-number")[0].textContent, "1 of 1");
+  assert.equal(withClass(container, "fortnight-count-number")[0].textContent, "1");
 });
 
 test("a change from another tab sets the boxes and moves no focus, and a stopped controller hears nothing", async () => {
@@ -973,7 +973,7 @@ test("a reset sets the boxes and counts on the page, and a browser that will not
   await settled();
   assert.equal(box.checked, false);
   assert.deepEqual(markedNames(container), []);
-  assert.equal(withClass(container, "fortnight-count-number")[0].textContent, "1 of 1");
+  assert.equal(withClass(container, "fortnight-count-number")[0].textContent, "1");
 });
 
 test("a reset is refused when the moss is no longer the one its pop-up listed", async () => {
@@ -1089,7 +1089,7 @@ test("a temporary one is drawn on its day on every path, says it is temporary, a
   assert.deepEqual(boxesIn(day.container).map(boxName), ["Water the tomatoes (AV)", "Post the parcel temporary", ...events]);
   assert.equal(withTag(day.container, "table").length, 0, "a day with only temporary events has no table");
   assert.deepEqual(withClass(day.container, "fortnight-task-group").map((group) => withTag(group, "h4")[0].textContent), ["Garden"], "both tasks stand under Garden, the one subject");
-  assert.deepEqual(withClass(day.container, "fortnight-count-number").map((node) => node.textContent), ["2 of 2", "3 of 3"]);
+  assert.deepEqual(withClass(day.container, "fortnight-count-number").map((node) => node.textContent), ["2", "3"]);
   assert.equal(withClass(day.container, "fortnight-tally")[4].textContent, "3 of 3 events, 2 of 2 tasks");
 
   const agenda = drawPage(champion);
@@ -1110,7 +1110,7 @@ test("a temporary one is drawn on its day on every path, says it is temporary, a
   assert.equal(agenda.status.textContent, "Checked off: Post the parcel");
   assert.equal(temporaryNow()[0].done, true);
   assert.deepEqual(markedNames(agenda.container), ["LI"]);
-  assert.equal(withClass(agenda.container, "fortnight-count-number")[0].textContent, "1 of 2");
+  assert.equal(withClass(agenda.container, "fortnight-count-number")[0].textContent, "1");
   await press(box, false);
   assert.equal(temporaryNow()[0].done, false);
   localStorage.refuses = true;
@@ -1211,7 +1211,7 @@ test("one dated in a later fortnight, or with a mistyped year, is under Dated ou
     const { container } = drawPage(champion, { shownKey });
     assert.deepEqual(withClass(container, "moss-outside").map((section) => section.children[0].textContent), ["Dated outside these fourteen days", "Dated outside these fourteen days"]);
     assert.deepEqual(outsideOf(container), [["Post the parcel (Garden), Tuesday, January 5, 2027 temporary"], ["14:30 to 15:00 Dentist, Wednesday, December 24, 2206 temporary"]]);
-    assert.equal(withClass(container, "fortnight-count-number")[0].textContent, "1 of 1", "it is in no day's count");
+    assert.equal(withClass(container, "fortnight-count-number")[0].textContent, "1", "it is in no day's count");
     assert.ok(buttonStarting(container, "Change the temporary event 14:30 to 15:00 Dentist, Wednesday, December 24, 2206") !== undefined);
   }
   const { container, plan } = drawPage(champion, { now: new Date(2027, 0, 5, 9), shownKey: 3 });

@@ -238,6 +238,14 @@ export function mossOnPage({ profileId, plan, status, redraw, previous = null })
     });
   }
 
+  /** How many of a day's list are left, as the bare number a day's circle shows. */
+  function leftFor(tab, dayKey) {
+    const node = element("span", "moss-count");
+    return keepTrue(node, () => {
+      node.textContent = String(leftNow(tab, dayKey).left);
+    });
+  }
+
   /** The same count as a phrase: `2 of 5 tasks left`. */
   function countInWordsFor(tab, dayKey) {
     const node = element("span");
@@ -407,7 +415,7 @@ export function mossOnPage({ profileId, plan, status, redraw, previous = null })
 
   const { addButton, outsideSection, temporaryItem, temporaryList } = temporary;
   return {
-    checkbox, dayOf, doneWord, doneColumn, countFor, countInWordsFor, resetButton, notesAboveLists, stop, view,
+    checkbox, dayOf, doneWord, doneColumn, countFor, leftFor, countInWordsFor, resetButton, notesAboveLists, stop, view,
     addButton, outsideSection, temporaryItem, temporaryList,
     isTheHeadingOf: (tab, heading) => { view.headings.set(tab, heading); },
     isOnAllDays: (tab) => view.onAllDays.has(tab),

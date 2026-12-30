@@ -171,7 +171,7 @@ function drawDayCard(plan, day, level, lists, idOnThisPage, moss) {
 
   const counts = element("p", "fortnight-counts");
   for (const list of lists) {
-    const link = countLink(moss === null ? String(list.entries.length) : moss.countFor(list.tab, dayKey), list.tab, list.id);
+    const link = countLink(moss === null ? String(list.entries.length) : moss.leftFor(list.tab, dayKey), list.tab, list.id);
     if (moss !== null) link.appendChild(element("span", "visually-hidden", " left to check off"));
     counts.appendChild(link);
   }
