@@ -1,0 +1,82 @@
+/* Shared by the Grey Sloan pages. A table narrows by stacking its rows: each cell becomes a line
+   that carries its column's name, so nothing scrolls sideways on a phone. Long medical words break. */
+.grey-sloan-table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow-wrap: anywhere;
+}
+
+.grey-sloan-table caption {
+  text-align: left;
+  color: var(--text-dim);
+  padding-bottom: 0.5rem;
+}
+
+.grey-sloan-table th,
+.grey-sloan-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.4rem 0.75rem 0.4rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.grey-sloan-table .number {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 40rem) {
+  /* The caption too: left as a table's caption inside a block it has no width, one letter a line. */
+  .grey-sloan-table,
+  .grey-sloan-table caption,
+  .grey-sloan-table tbody,
+  .grey-sloan-table tr,
+  .grey-sloan-table th,
+  .grey-sloan-table td {
+    display: block;
+  }
+
+  .grey-sloan-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .grey-sloan-table tr {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .grey-sloan-table th,
+  .grey-sloan-table td,
+  .grey-sloan-table .number {
+    border: 0;
+    padding: 0.1rem 0;
+    text-align: left;
+  }
+
+  .grey-sloan-table td[data-label]::before {
+    content: attr(data-label) ': ';
+    color: var(--text-dim);
+  }
+}
+
+.grey-sloan-facts {
+  overflow-wrap: anywhere;
+}
+
+.grey-sloan-facts dt {
+  color: var(--text-dim);
+  margin-top: 0.5rem;
+}
+
+.grey-sloan-facts dd {
+  margin: 0;
+}
+
+.not-recorded {
+  color: var(--text-dim);
+}

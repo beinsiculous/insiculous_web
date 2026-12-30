@@ -16,16 +16,20 @@ function walk(dir, onFile) {
   }
 }
 
+/** The hidden fan pages. By ruling they run under no gate, so no gate's route list holds them. */
+export const UNGATED_ROUTE = "/grey-sloan/";
+
 /**
- * Every route the built site serves: each index.html, plus standalone pages like 404.html. A
- * bundle's own HTML, such as the shell a page places, is a file of its bundle, not a route.
+ * Every route the built site serves and the browser gates walk: each index.html, plus standalone
+ * pages like 404.html. A bundle's own HTML, such as the shell a page places, is a file of its
+ * bundle, not a route. The pages under UNGATED_ROUTE are left out.
  */
 export function distRoutes(dist) {
   const routes = [];
   walk(dist, (path) => {
     if (extname(path) !== ".html") return;
     const rel = path.slice(dist.length).replaceAll("\\", "/");
-    if (isBundleFile(rel)) return;
+    if (isBundleFile(rel) || rel.startsWith(UNGATED_ROUTE)) return;
     routes.push(rel.endsWith("/index.html") ? rel.slice(0, -"index.html".length) : rel);
   });
   routes.sort();

@@ -1,0 +1,136 @@
+// What the Grey Sloan pages draw, read from the JSON the data step commits
+// (scripts/grey_sloan_data.py build). Read as files at build time and not imported, so the type
+// checker never has to infer megabytes of cases. Nothing here runs in a browser.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+const DIRECTORY = resolve('src/data/grey-sloan');
+
+export interface Where {
+  episodeKey: string;
+  episodeTitle: string;
+  order: number;
+}
+
+export interface Doctor {
+  slug: string;
+  name: string;
+  wikiTitle: string;
+  role: string;
+  caseCount: number;
+  shows: { show: string; count: number }[];
+  specialties: { specialty: string; count: number }[];
+  firstCase: Where & { patient: string; specialties: string[] };
+  asPatient: (Where & { patient: string; diagnoses: string[]; treatments: string[] })[];
+  patientNotes: (Partial<Where> & { what: string })[];
+  schools: { school: string; whatFor: string }[];
+  connections: (Partial<Where> & { kind: string; count: number | null; note: string; with: { name: string; slug: string } })[];
+}
+
+export interface PatientCase {
+  patient: string;
+  patientDoctors: string[];
+  diagnoses: string[];
+  treatments: string[];
+  specialties: string[];
+  byHand: boolean;
+  doctors: { name: string; slug: string | null; role: string }[];
+}
+
+export interface Episode {
+  order: number;
+  key: string;
+  show: string;
+  tag: string;
+  season: number;
+  episode: string;
+  airDate: string;
+  title: string;
+  director: string;
+  writer: string;
+  televisionYear: string;
+  wikiPages: string[];
+  listsCases: boolean;
+  cases: PatientCase[];
+  songs: { song: string; performer: string; link: string | null }[];
+}
+
+export interface About {
+  spoilerThrough: { key: string; title: string; show: string; airDate: string };
+  episodes: number;
+  cases: number;
+  doctors: number;
+  songs: number;
+  songsWithLink: number;
+  minedOn: string;
+}
+
+export interface TelevisionYear {
+  name: string;
+  episodes: Episode[];
+  shows: Map<string, number>;
+}
+
+function read<Shape>(name: string, looksRight: (value: any) => boolean): Shape {
+  const value = JSON.parse(readFileSync(resolve(DIRECTORY, name), 'utf8'));
+  if (!looksRight(value)) {
+    throw new Error(`src/data/grey-sloan/${name} is not what the pages expect. Run: python3 scripts/grey_sloan_data.py build`);
+  }
+  return value;
+}
+
+const isList = (value: any, ...keys: string[]) => Array.isArray(value) && value.length > 0 && keys.every((key) => key in value[0]);
+
+export const episodes = read<Episode[]>('episodes.json', (value) => isList(value, 'key', 'title', 'televisionYear', 'cases', 'songs'));
+export const doctors = read<Doctor[]>('doctors.json', (value) => isList(value, 'slug', 'name', 'caseCount', 'specialties', 'asPatient'));
+export const about = read<About>('about.json', (value) => Boolean(value?.spoilerThrough?.title));
+
+export const SITE_ROOT = '/grey-sloan/';
+export const ANATOMY_PATH = '/grey-sloan/anatomy/';
+
+/** The address of a doctor's profile. */
+export function doctorPath(slug: string) {
+  return `${SITE_ROOT}${slug}/`;
+}
+
+/** The id an episode carries on the Anatomy page, from its key: 'GA 6x24' is 'episode-ga-6x24'. */
+export function episodeAnchor(episodeKey: string) {
+  return `episode-${episodeKey.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+}
+
+export function episodePath(episodeKey: string) {
+  return `${ANATOMY_PATH}#${episodeAnchor(episodeKey)}`;
+}
+
+/** 'Grey’s Anatomy 6x24', from an episode or anything carrying its key. */
+export function episodeNumber(episode: Episode) {
+  return `${episode.show} ${episode.season}x${episode.episode}`;
+}
+
+const SHOW_OF_TAG = Object.fromEntries(episodes.map((episode) => [episode.tag, episode.show]));
+
+/** 'Grey’s Anatomy 6x24' from a key such as 'GA 6x24'. */
+export function episodeNumberOfKey(episodeKey: string) {
+  const [tag, number] = episodeKey.split(' ');
+  return `${SHOW_OF_TAG[tag] ?? tag} ${number}`;
+}
+
+/** An ISO date as the sheet writes it: 'March 27, 2005'. */
+export function longDate(isoDate: string) {
+  return new Date(`${isoDate}T00:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+}
+
+/** The episodes in watch order, grouped into television years, each with how many of each show it holds. */
+export function televisionYears() {
+  const years: TelevisionYear[] = [];
+  for (const episode of episodes) {
+    let year = years.at(-1);
+    if (!year || year.name !== episode.televisionYear) {
+      year = { name: episode.televisionYear, episodes: [], shows: new Map() };
+      years.push(year);
+    }
+    year.episodes.push(episode);
+    year.shows.set(episode.show, (year.shows.get(episode.show) ?? 0) + 1);
+  }
+  return years;
+}

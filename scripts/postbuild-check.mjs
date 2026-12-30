@@ -44,12 +44,16 @@
 //     it loads are of one release.
 // 13. Every built rule that stops text being selected says so for an iPhone as well: its browsers read
 //     only -webkit-user-select, and a build aimed at newer browsers strips it from correct source.
+// 14. /grey-sloan/ is hidden: every page of it says noindex, no sitemap or feed names it, and no page
+//     outside it links into it. Checks 4 to 6 skip those pages, which by ruling run under no gate;
+//     this one is not a gate on them but the promise that nothing leads to them.
 
 import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { gameAssets } from './lib/game-assets.mjs';
 import { findGluedBoundaries, findStraightApostrophes } from './lib/prose-check.mjs';
 import { findRedirectProblems } from './lib/redirects-check.mjs';
+import { UNGATED_ROUTE } from './lib/serve-dist.mjs';
 import {
   bundleKind, checkBuiltBundles, isBundleFile, MANIFEST, parseVersions, readBundles,
 } from './lib/bundle-versions.mjs';
@@ -179,6 +183,7 @@ if (existsSync(DIST) && existsSync(CONTENT_GAMES)) {
 if (existsSync(DIST)) {
   walk(DIST, (path) => {
     if (!path.endsWith('.html') || isBundleFile(path.slice(DIST.length))) return;
+    if (path.slice(DIST.length).replaceAll('\\', '/').startsWith(UNGATED_ROUTE)) return;
     const html = readFileSync(path, 'utf8');
 
     for (const meta of html.matchAll(/<meta\b[^>]*\bname="midi-evil-bundle"[^>]*>/g)) {
@@ -378,6 +383,27 @@ if (existsSync(DIST)) {
       if (/[{;\s]user-select:\s*none/.test(rule) && !/-webkit-user-select:\s*none/.test(rule)) {
         errors.push(`${path}: user-select: none without -webkit-user-select: none, which is all an iPhone reads: ${rule.slice(0, 120)}`);
       }
+    }
+  });
+}
+
+// 14. Nothing leads to the hidden pages.
+if (existsSync(DIST)) {
+  const hiddenLink = new RegExp(`(?:href|src|action)="(?:https?://[^"/]*)?${UNGATED_ROUTE.slice(0, -1)}[/"?#]`);
+  walk(DIST, (path) => {
+    const relativePath = path.slice(DIST.length).replaceAll('\\', '/');
+    if (isBundleFile(relativePath)) return;
+    const isHidden = relativePath.startsWith(UNGATED_ROUTE);
+    if (/\.(xml|txt)$/.test(path) && readFileSync(path, 'utf8').includes(UNGATED_ROUTE)) {
+      errors.push(`${path}: names ${UNGATED_ROUTE}, which no sitemap, feed or robots file may.`);
+    }
+    if (!path.endsWith('.html')) return;
+    const html = readFileSync(path, 'utf8');
+    if (isHidden && !/<meta name="robots" content="noindex, nofollow"/.test(html)) {
+      errors.push(`${path}: a page under ${UNGATED_ROUTE} must say noindex.`);
+    }
+    if (!isHidden && hiddenLink.test(html)) {
+      errors.push(`${path}: links into ${UNGATED_ROUTE}, which nothing outside it may.`);
     }
   });
 }

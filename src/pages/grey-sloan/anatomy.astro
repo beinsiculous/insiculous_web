@@ -1,0 +1,185 @@
+---
+import '../../styles/grey-sloan.css';
+import GreySloanPage from '../../components/GreySloanPage.astro';
+import { about, doctors, doctorPath, episodeAnchor, longDate, televisionYears } from '../../lib/grey-sloan/data';
+import type { TelevisionYear } from '../../lib/grey-sloan/data';
+
+const doctorOfSlug = new Map(doctors.map((doctor) => [doctor.slug, doctor]));
+
+const years = televisionYears();
+const showCounts = (year: TelevisionYear) => [...year.shows].map(([show, count]) => `${show} ${count}`).join(', ');
+---
+
+<GreySloanPage title="The episodes" description="Every episode of Grey’s Anatomy, Private Practice and Station 19 in watch order, with its cases and its songs.">
+  <h1>Grey Sloan: the episodes</h1>
+  <p>
+    All {about.episodes} episodes of Grey’s Anatomy, Private Practice and Station 19 in the order to watch them, a television year at a time. Open a year, then an episode, for who made it, its cases and its songs. A song’s name is a link to it on Apple Music where one was found.
+  </p>
+
+  {
+    years.map((year) => (
+      <details class="year">
+        <summary>
+          <h2>{year.name}</h2>
+          <span class="holds">{year.episodes.length} episodes: {showCounts(year)}</span>
+        </summary>
+        {year.episodes.map((episode) => (
+          <details class="episode" id={episodeAnchor(episode.key)}>
+            <summary>
+              <span class="when">{longDate(episode.airDate)}</span>
+              <span class="which">{episode.show} {episode.season}x{episode.episode}</span>
+              <span class="title">“{episode.title}”</span>
+            </summary>
+            <div class="inside">
+              <p>Directed by {episode.director}. Written by {episode.writer}.</p>
+              <h3>Cases</h3>
+              {!episode.listsCases && <p class="not-recorded">The wiki lists no cases for this episode.</p>}
+              {episode.listsCases && episode.cases.length === 0 && <p class="not-recorded">No cases.</p>}
+              {episode.cases.length > 0 && (
+                <ul class="cases">
+                  {episode.cases.map((patientCase) => (
+                    <li>
+                      <strong>{patientCase.patient}</strong> <span class="specialties">({patientCase.specialties.join(', ')})</span>
+                      {patientCase.patientDoctors.map((slug) => (
+                        <Fragment> <a href={doctorPath(slug)}>{doctorOfSlug.get(slug)?.name}’s profile</a></Fragment>
+                      ))}
+                      <dl class="grey-sloan-facts">
+                        {patientCase.doctors.length > 0 && (
+                          <Fragment>
+                            <dt>Doctors</dt>
+                            <dd>
+                              {patientCase.doctors.map((doctor, index) => (
+                                <Fragment>{index > 0 && ', '}{doctor.slug ? <a href={doctorPath(doctor.slug)}>{doctor.name}</a> : doctor.name}{doctor.role && ` (${doctor.role})`}</Fragment>
+                              ))}
+                            </dd>
+                          </Fragment>
+                        )}
+                        {patientCase.diagnoses.length > 0 && (
+                          <Fragment>
+                            <dt>Diagnosis</dt>
+                            <dd>{patientCase.diagnoses.join(', ')}</dd>
+                          </Fragment>
+                        )}
+                        {patientCase.treatments.length > 0 && (
+                          <Fragment>
+                            <dt>Treatment</dt>
+                            <dd>{patientCase.treatments.join(', ')}</dd>
+                          </Fragment>
+                        )}
+                      </dl>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              <h3>Songs</h3>
+              {episode.songs.length === 0 ? (
+                <p class="not-recorded">None listed.</p>
+              ) : (
+                <ul>
+                  {episode.songs.map((song) => (
+                    <li>
+                      {song.link ? <a href={song.link} rel="noopener noreferrer">“{song.song}”</a> : <span>“{song.song}”</span>}{song.performer && ` by ${song.performer}`}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </details>
+        ))}
+      </details>
+    ))
+  }
+</GreySloanPage>
+
+<script>
+  // A link from a profile lands on an episode that sits inside two closed boxes. Not every browser
+  // opens them for the address's own sake, so this does; without it the page still reads, by hand.
+  function openToTheEpisodeNamed() {
+    const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    if (!(target instanceof HTMLDetailsElement)) return;
+    for (let box: Element | null = target; box; box = box.parentElement) {
+      if (box instanceof HTMLDetailsElement) box.open = true;
+    }
+    target.scrollIntoView();
+    target.querySelector('summary')?.focus();
+  }
+  openToTheEpisodeNamed();
+  addEventListener('hashchange', openToTheEpisodeNamed);
+</script>
+
+<style>
+  .year {
+    border-top: 1px solid var(--border);
+  }
+
+  .year > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 1rem;
+    min-height: 44px;
+    padding: 0.75rem 0;
+    cursor: pointer;
+  }
+
+  .year > summary h2 {
+    display: inline;
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .holds {
+    color: var(--text-dim);
+  }
+
+  .episode {
+    /* The header is sticky, so an episode scrolled to by its address would sit under it. */
+    scroll-margin-top: 5rem;
+    margin-left: 0.75rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .episode > summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 1rem;
+    min-height: 44px;
+    align-items: center;
+    padding: 0.4rem 0;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+
+  .when,
+  .which {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text-dim);
+  }
+
+  .title {
+    color: var(--text-bright);
+  }
+
+  .inside {
+    padding: 0 0 1rem 0.75rem;
+    overflow-wrap: anywhere;
+  }
+
+  .inside h3 {
+    font-size: 1rem;
+    margin: 1rem 0 0.25rem;
+  }
+
+  .cases {
+    padding-left: 1.1rem;
+  }
+
+  .cases li {
+    margin-bottom: 0.75rem;
+  }
+
+  .specialties {
+    color: var(--text-dim);
+  }
+</style>

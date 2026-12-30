@@ -14,9 +14,10 @@ export default defineConfig({
     // the preview window is only ever reached from the editor that opens it, /join/ is an
     // interactive party-room controller reached by room code or QR link, and /achievements/
     // is a redirect stub for a board that moved into /profile/ — keep them out of the
-    // sitemap so crawlers see only real content.
+    // sitemap so crawlers see only real content. /grey-sloan/ is hidden: nothing links to it and
+    // nothing lists it, which scripts/postbuild-check.mjs check 14 holds.
     sitemap({
-      filter: (page) => !/\/(fortknight|profile|achievements|join|playground\/preview)\//.test(page),
+      filter: (page) => !/\/(fortknight|profile|achievements|join|playground\/preview|grey-sloan)\//.test(page),
     }),
   ],
 });

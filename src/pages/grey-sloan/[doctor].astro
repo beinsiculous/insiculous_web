@@ -1,0 +1,103 @@
+---
+import '../../styles/grey-sloan.css';
+import GreySloanPage from '../../components/GreySloanPage.astro';
+import { doctors, doctorPath, episodePath, episodeNumberOfKey } from '../../lib/grey-sloan/data';
+import type { Doctor } from '../../lib/grey-sloan/data';
+
+interface Props {
+  doctor: Doctor;
+}
+
+export function getStaticPaths() {
+  return doctors.map((doctor) => ({ params: { doctor: doctor.slug }, props: { doctor } }));
+}
+
+const { doctor } = Astro.props;
+const shows = doctor.shows.map((entry) => `${entry.count} in ${entry.show}`).join(', ');
+const kinds = [...new Set(doctor.connections.map((connection) => connection.kind))];
+const firstCase = doctor.firstCase;
+---
+
+<GreySloanPage title={doctor.name} description={`${doctor.name}: cases by specialty, first case, time as a patient, school and connections.`}>
+  <h1>{doctor.name}</h1>
+  <p>
+    {doctor.role && <span>Last credited as {doctor.role}. </span>}{doctor.caseCount === 1 ? '1 case' : `${doctor.caseCount.toLocaleString('en-US')} cases`}: {shows}.
+  </p>
+
+  <h2>Cases by specialty</h2>
+  <table class="grey-sloan-table">
+    <caption>A case with attendings of two specialties counts under both, so these can add up to more than the cases.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Specialty</th>
+        <th scope="col" class="number">Cases</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        doctor.specialties.map((entry) => (
+          <tr>
+            <th scope="row">{entry.specialty}</th>
+            <td data-label="Cases" class="number">{entry.count}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+
+  <h2>First case</h2>
+  <p>
+    {firstCase.patient}, {firstCase.specialties.join(' and ')}, in <a href={episodePath(firstCase.episodeKey)}>“{firstCase.episodeTitle}”</a> ({episodeNumberOfKey(firstCase.episodeKey)}).
+  </p>
+
+  <h2>As a patient</h2>
+  {
+    doctor.asPatient.length === 0 && doctor.patientNotes.length === 0 ? (
+      <p class="not-recorded">Never listed as a patient.</p>
+    ) : (
+      <ul class="grey-sloan-facts">
+        {doctor.asPatient.map((entry) => (
+          <li>
+            <a href={episodePath(entry.episodeKey)}>“{entry.episodeTitle}”</a> ({episodeNumberOfKey(entry.episodeKey)}){entry.diagnoses.length > 0 && <span>: {entry.diagnoses.join(', ')}</span>}{entry.treatments.length > 0 && <span>. Treated with {entry.treatments.join(', ')}</span>}
+          </li>
+        ))}
+        {doctor.patientNotes.map((note) => (
+          <li>
+            {note.episodeKey && <span><a href={episodePath(note.episodeKey)}>“{note.episodeTitle}”</a> ({episodeNumberOfKey(note.episodeKey)}): </span>}{note.what}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  <h2>School</h2>
+  {
+    doctor.schools.length === 0 ? (
+      <p class="not-recorded">Not recorded yet.</p>
+    ) : (
+      <ul class="grey-sloan-facts">
+        {doctor.schools.map((entry) => <li>{entry.school}{entry.whatFor && <span>, {entry.whatFor}</span>}</li>)}
+      </ul>
+    )
+  }
+
+  <h2>Connections</h2>
+  {
+    kinds.length === 0 ? (
+      <p class="not-recorded">Not recorded yet.</p>
+    ) : (
+      kinds.map((kind) => (
+        <section>
+          <h3>{kind}</h3>
+          <ul class="grey-sloan-facts">
+            {doctor.connections.filter((connection) => connection.kind === kind).map((connection) => (
+              <li>
+                <a href={doctorPath(connection.with.slug)}>{connection.with.name}</a>{connection.count && <span>, {connection.count} {connection.count === 1 ? 'time' : 'times'}</span>}{connection.episodeKey && <span>, <a href={episodePath(connection.episodeKey)}>“{connection.episodeTitle}”</a></span>}{connection.note && <span>. {connection.note}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    )
+  }
+</GreySloanPage>
