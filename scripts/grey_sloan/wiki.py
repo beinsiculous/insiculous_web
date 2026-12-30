@@ -66,10 +66,28 @@ class Cache:
         os.replace(path + ".tmp", path)
 
 
-def fetch_pages(titles, cache, section=None, refresh=False, say=None):
+def current_revisions(titles):
+    """title asked -> the number of the page's latest revision, or None for a page the wiki does not have."""
+    latest = {}
+    for start in range(0, len(titles), TITLES_PER_REQUEST):
+        chunk = titles[start:start + TITLES_PER_REQUEST]
+        query = ask({"action": "query", "titles": "|".join(chunk), "redirects": "1", "prop": "revisions", "rvprop": "ids"}).get("query", {})
+        hops = {hop["from"]: hop["to"] for hop in query.get("normalized", []) + query.get("redirects", [])}
+        found = {page["title"]: page["revisions"][0]["revid"] for page in query.get("pages", []) if page.get("revisions")}
+        for asked in chunk:
+            title = asked
+            for _ in range(5):
+                title = hops.get(title, title)
+            latest[asked] = found.get(title)
+        time.sleep(SECONDS_BETWEEN_REQUESTS)
+    return latest
+
+
+def fetch_pages(titles, cache, section=None, refresh=False, changed_only=False, say=None):
     """title asked -> {title, revid, fetched, text}, or None for a page the wiki does not have.
     Redirects are followed, so 'title' is the page's own. A page already cached is not asked for again
-    unless refresh is set; a missing page is never cached."""
+    unless refresh is set, or changed_only is set and the wiki has a newer revision of it than the cache.
+    A missing page is never cached."""
     pages, wanted = {}, []
     for asked in titles:
         cached = None if refresh else cache.read(asked, section)
@@ -77,6 +95,14 @@ def fetch_pages(titles, cache, section=None, refresh=False, say=None):
             pages[asked] = cached
         else:
             wanted.append(asked)
+    if changed_only:
+        latest = current_revisions(sorted(pages))
+        stale = sorted(asked for asked in pages if latest[asked] != pages[asked]["revid"])
+        for asked in stale:
+            del pages[asked]
+        wanted += stale
+        if say:
+            say("  changed on the wiki: %s" % (", ".join(stale) or "nothing"))
     today = datetime.date.today().isoformat()
     for start in range(0, len(wanted), TITLES_PER_REQUEST):
         chunk = wanted[start:start + TITLES_PER_REQUEST]

@@ -6,7 +6,7 @@ import unittest
 
 from tests.helpers import REPOSITORY_ROOT  # noqa: F401  (makes scripts/ importable)
 
-from grey_sloan import apple, assemble, tables, wikitext
+from grey_sloan import apple, assemble, tables, wiki, wikitext
 
 EPISODE_PAGE = """{{Episode Season 3 (GA)
 |episode = 4
@@ -282,6 +282,39 @@ class Assemble(unittest.TestCase):
             self.build(schools=[{"row": 5, "Doctor": "Ada Stones", "School": "Somewhere", "What For": ""}])
         self.assertIn("schools.csv, row 5, column Doctor", str(caught.exception))
         self.assertIn("Did you mean Ada Stone?", str(caught.exception))
+
+
+class Wiki(unittest.TestCase):
+    """The wiki is never asked in a test: its answers here are invented."""
+
+    def setUp(self):
+        self.asked = []
+        self.real_ask, self.real_pause = wiki.ask, wiki.SECONDS_BETWEEN_REQUESTS
+        wiki.SECONDS_BETWEEN_REQUESTS = 0
+        self.latest = {"Old Page": 7, "Same Page": 3}
+
+        def answer(parameters):
+            self.asked.append(parameters)
+            titles = parameters["titles"].split("|")
+            if parameters["rvprop"] == "ids":
+                return {"query": {"pages": [{"title": title, "revisions": [{"revid": self.latest[title]}]} for title in titles]}}
+            return {"query": {"pages": [{"title": title, "revisions": [{"revid": self.latest[title], "slots": {"main": {"content": "new words"}}}]}
+                                        for title in titles]}}
+        wiki.ask = answer
+
+    def tearDown(self):
+        wiki.ask, wiki.SECONDS_BETWEEN_REQUESTS = self.real_ask, self.real_pause
+
+    def test_changed_only_reads_again_just_the_pages_with_a_newer_revision(self):
+        with tempfile.TemporaryDirectory() as directory:
+            cache = wiki.Cache(directory)
+            cache.write("Old Page", None, {"title": "Old Page", "revid": 6, "fetched": "2026-01-01", "text": "old words"})
+            cache.write("Same Page", None, {"title": "Same Page", "revid": 3, "fetched": "2026-01-01", "text": "kept words"})
+            pages = wiki.fetch_pages(["Old Page", "Same Page"], cache, changed_only=True)
+            self.assertEqual((pages["Old Page"]["revid"], pages["Old Page"]["text"]), (7, "new words"))
+            self.assertEqual(pages["Same Page"]["text"], "kept words")
+            self.assertEqual([parameters["titles"] for parameters in self.asked if parameters["rvprop"] != "ids"], ["Old Page"])
+            self.assertEqual(cache.read("Old Page", None)["revid"], 7)
 
 
 class Apple(unittest.TestCase):

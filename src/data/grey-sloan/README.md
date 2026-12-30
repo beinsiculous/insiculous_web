@@ -33,6 +33,7 @@ revision read; `apple-links.json` is each song's Apple Music page, or that none 
 ```
 python3 scripts/grey_sloan_data.py find     # after new rows in episodes.csv: name their wiki pages
 python3 scripts/grey_sloan_data.py mine     # read the wiki (--refresh reads every page again)
+python3 scripts/grey_sloan_data.py mine --changed   # read again only the pages the wiki has changed; the weekly check
 python3 scripts/grey_sloan_data.py songs    # look up songs not yet looked up; slow
 python3 scripts/grey_sloan_data.py pictures # ask where each person's picture is; run again when one breaks
 python3 scripts/grey_sloan_data.py build    # after any change to a file here

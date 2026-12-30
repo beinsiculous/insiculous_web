@@ -2,7 +2,7 @@
 """The Grey Sloan data step, run by hand. Never part of a build: a deploy must not wait on the wiki.
 
     python3 scripts/grey_sloan_data.py find      # name the wiki page of each episode that has none yet
-    python3 scripts/grey_sloan_data.py mine      # read every episode's cases and songs from the wiki (--refresh reads all again)
+    python3 scripts/grey_sloan_data.py mine      # read every episode's cases and songs from the wiki (--refresh reads all again, --changed only what the wiki has changed)
     python3 scripts/grey_sloan_data.py songs     # look up Apple Music links for songs not yet looked up (slow: about twenty a minute)
     python3 scripts/grey_sloan_data.py pictures  # ask the wiki where each credited person's picture is (run again when one breaks)
     python3 scripts/grey_sloan_data.py build     # M's files and the mined data, into the JSON the pages draw
@@ -83,7 +83,7 @@ def mine(arguments):
     known = tables.read_wiki_pages(os.path.join(DATA, "wiki-pages.csv"))
     cache = wiki.Cache(CACHE)
     titles = sorted({title for titles in known.values() for title in titles})
-    pages = wiki.fetch_pages(titles, cache, refresh=arguments.refresh, say=wiki.progress)
+    pages = wiki.fetch_pages(titles, cache, refresh=arguments.refresh, changed_only=arguments.changed, say=wiki.progress)
     mined, unnamed = {}, []
     for episode in episodes:
         named = known.get((episode["Show"], episode["Season"], episode["Episode"]))
@@ -105,7 +105,7 @@ def mine(arguments):
     linked = sorted({name for record in mined.values() for case in (record["cases"] or [])
                      for name in [doctor["name"] for doctor in case["doctors"] if doctor["name"]] + case["patientLinks"]})
     credited = {doctor["name"] for record in mined.values() for case in (record["cases"] or []) for doctor in case["doctors"] if doctor["name"]}
-    people_pages = wiki.fetch_pages(sorted(credited), cache, section=0, refresh=arguments.refresh, say=wiki.progress)
+    people_pages = wiki.fetch_pages(sorted(credited), cache, section=0, refresh=arguments.refresh, changed_only=arguments.changed, say=wiki.progress)
     own_title = {name: page["title"] for name, page in people_pages.items() if page}
     own_title.update(resolve_titles([name for name in linked if name not in own_title], cache, arguments.refresh))
     people = {}
@@ -223,6 +223,7 @@ def main():
     steps.add_parser("find").set_defaults(run=find)
     mining = steps.add_parser("mine")
     mining.add_argument("--refresh", action="store_true", help="read every page again instead of trusting the cache")
+    mining.add_argument("--changed", action="store_true", help="read again only the pages the wiki has a newer revision of")
     mining.set_defaults(run=mine)
     looking = steps.add_parser("songs")
     looking.add_argument("--limit", type=int, default=0, help="look up at most this many")
