@@ -95,7 +95,7 @@ def fetch_pages(titles, cache, section=None, refresh=False, changed_only=False, 
             pages[asked] = cached
         else:
             wanted.append(asked)
-    if changed_only:
+    if changed_only and pages:
         latest = current_revisions(sorted(pages))
         stale = sorted(asked for asked in pages if latest[asked] != pages[asked]["revid"])
         for asked in stale:
