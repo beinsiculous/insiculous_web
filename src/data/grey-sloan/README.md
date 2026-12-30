@@ -1,0 +1,41 @@
+# Grey Sloan data
+
+What `/grey-sloan/` draws. The plan and M's rulings are in the working set, at
+`coordination/grey-sloan/plan.md`. Nothing here is read by a page yet.
+
+## Typed by hand: `by-hand/`
+
+CSV files, which any spreadsheet opens and saves. The first row of each is its header and must
+stay as it is. A doctor is written as the fan wiki titles their page (`Addison Forbes
+Montgomery`, not `Addison Montgomery`); an episode is written like `GA 6x24`, `PP 2x3` or
+`S19 1x1`. A row the reader cannot take is refused in a sentence naming the file, the row and
+the column.
+
+| file | what a row is |
+|---|---|
+| `episodes.csv` | M's episode sheet, exported. Its row order is the watch order |
+| `building.csv` | a doctor, and yes or no: did they work in the building. Only for doctors the wiki's own page leaves in doubt |
+| `schools.csv` | a doctor, a school, and what for |
+| `connection-kinds.csv` | a kind of connection, and whether a row of that kind carries a count |
+| `connections.csv` | two doctors and a kind; a count where the kind takes one; an episode and a note if wanted. One row draws on both profiles |
+| `patient-notes.csv` | something that happened to a doctor as a patient which the wiki does not list |
+| `cases-by-hand.csv` | a case the wiki does not list, such as Station 19's: one row for each doctor on it |
+| `song-links.csv` | a link for a song, which wins over the one looked up |
+
+## Kept by the data step
+
+`roles.csv` says which specialty each role the wiki writes stands for, and whether a doctor in
+that role names the case's specialty (an attending does, a resident does not). `wiki-pages.csv`
+names the wiki page of each episode. `mined.json` is what the wiki's pages said, with the
+revision read; `apple-links.json` is each song's Apple Music page, or that none matched.
+`episodes.json`, `doctors.json` and `about.json` are what the pages draw.
+
+```
+python3 scripts/grey_sloan_data.py find     # after new rows in episodes.csv: name their wiki pages
+python3 scripts/grey_sloan_data.py mine     # read the wiki (--refresh reads every page again)
+python3 scripts/grey_sloan_data.py songs    # look up songs not yet looked up; slow
+python3 scripts/grey_sloan_data.py build    # after any change to a file here
+```
+
+The cases, songs and people are from the [Grey's Anatomy Universe Wiki](https://greysanatomy.fandom.com/)
+and are offered, as its text is, under CC BY-SA.

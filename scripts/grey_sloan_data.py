@@ -1,0 +1,226 @@
+#!/usr/bin/env python3
+"""The Grey Sloan data step, run by hand. Never part of a build: a deploy must not wait on the wiki.
+
+    python3 scripts/grey_sloan_data.py find      # name the wiki page of each episode that has none yet
+    python3 scripts/grey_sloan_data.py mine      # read every episode's cases and songs from the wiki (--refresh reads all again)
+    python3 scripts/grey_sloan_data.py songs     # look up Apple Music links for songs not yet looked up (slow: about twenty a minute)
+    python3 scripts/grey_sloan_data.py build     # M's files and the mined data, into the JSON the pages draw
+"""
+import argparse
+import datetime
+import json
+import os
+import re
+import sys
+import time
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from grey_sloan import apple, assemble, tables, wiki, wikitext  # noqa: E402
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "src", "data", "grey-sloan")
+BY_HAND = os.path.join(DATA, "by-hand")
+CACHE = os.path.join(ROOT, ".cache", "grey-sloan")
+BUILDING_NAMES = ("Grey Sloan Memorial", "Seattle Grace")
+
+
+def write_json(name, value):
+    path = os.path.join(DATA, name)
+    with open(path + ".tmp", "w", encoding="utf-8") as handle:
+        json.dump(value, handle, ensure_ascii=False, indent=1, sort_keys=True)
+        handle.write("\n")
+    os.replace(path + ".tmp", path)
+
+
+def read_json(name, otherwise):
+    try:
+        with open(os.path.join(DATA, name), encoding="utf-8") as handle:
+            return json.load(handle)
+    except OSError:
+        return otherwise
+
+
+def page_is_episode(page, episode):
+    identity = page and wikitext.episode_identity(page["text"])
+    return bool(identity) and identity[0] == episode["tag"] and identity[1] == episode["Season"]
+
+
+def find(arguments):
+    """Names the wiki page of each episode wiki-pages.csv does not have: by the sheet's title, then by the wiki's search."""
+    episodes = tables.read_episodes(os.path.join(BY_HAND, "episodes.csv"))
+    path = os.path.join(DATA, "wiki-pages.csv")
+    known = tables.read_wiki_pages(path)
+    cache = wiki.Cache(CACHE)
+    missing = [episode for episode in episodes if (episode["Show"], episode["Season"], episode["Episode"]) not in known]
+    candidates = {episode["order"]: [episode["title"], "%s (%s)" % (episode["title"], episode["Show"]), "%s (%s)" % (episode["title"], episode["tag"])]
+                  for episode in missing}
+    pages = wiki.fetch_pages(sorted({title for titles in candidates.values() for title in titles}), cache, say=wiki.progress)
+    for episode in missing:
+        chosen = [pages[title]["title"] for title in candidates[episode["order"]] if page_is_episode(pages.get(title), episode)][:1]
+        if not chosen:
+            offered = wiki.search_titles(re.sub(r"\s*\(Part \d\)", "", episode["title"]))
+            found = wiki.fetch_pages(offered, cache)
+            matches = [found[title] for title in offered if page_is_episode(found.get(title), episode)]
+            for number in episode["numbers"]:
+                for page in matches:
+                    written = re.findall(r"\d+", wikitext.episode_identity(page["text"])[2])
+                    if written[:1] == [str(number)] and page["title"] not in chosen:
+                        chosen.append(page["title"])
+                        break
+        if chosen:
+            known[(episode["Show"], episode["Season"], episode["Episode"])] = chosen
+        else:
+            print("no wiki page found for %s, %s" % (episode["key"], episode["title"]))
+    tables.write_wiki_pages(path, episodes, known)
+    print("%d of %d episodes have a wiki page named" % (sum(1 for episode in episodes if (episode["Show"], episode["Season"], episode["Episode"]) in known), len(episodes)))
+
+
+def mine(arguments):
+    """Reads each episode's page into mined.json: its cases, its songs, and which revision of the page said so."""
+    episodes = tables.read_episodes(os.path.join(BY_HAND, "episodes.csv"))
+    known = tables.read_wiki_pages(os.path.join(DATA, "wiki-pages.csv"))
+    cache = wiki.Cache(CACHE)
+    titles = sorted({title for titles in known.values() for title in titles})
+    pages = wiki.fetch_pages(titles, cache, refresh=arguments.refresh, say=wiki.progress)
+    mined, unnamed = {}, []
+    for episode in episodes:
+        named = known.get((episode["Show"], episode["Season"], episode["Episode"]))
+        if not named:
+            unnamed.append(episode["key"])
+            continue
+        record = {"pages": [], "cases": None, "songs": []}
+        for title in named:
+            page = pages.get(title)
+            if not page_is_episode(page, episode):
+                raise SystemExit("%s: the wiki page '%s' is missing or is not that episode. Fix its row in wiki-pages.csv." % (episode["key"], title))
+            record["pages"].append({"title": page["title"], "revid": page["revid"], "fetched": page["fetched"]})
+            cases = wikitext.medical_notes(page["text"])
+            if cases is not None:
+                record["cases"] = (record["cases"] or []) + cases
+            record["songs"] += wikitext.music(page["text"])
+        mined[episode["key"]] = record
+
+    linked = sorted({name for record in mined.values() for case in (record["cases"] or [])
+                     for name in [doctor["name"] for doctor in case["doctors"] if doctor["name"]] + case["patientLinks"]})
+    credited = {doctor["name"] for record in mined.values() for case in (record["cases"] or []) for doctor in case["doctors"] if doctor["name"]}
+    people_pages = wiki.fetch_pages(sorted(credited), cache, section=0, refresh=arguments.refresh, say=wiki.progress)
+    own_title = {name: page["title"] for name, page in people_pages.items() if page}
+    own_title.update(resolve_titles([name for name in linked if name not in own_title], cache, arguments.refresh))
+    people = {}
+    for name in credited:
+        page = people_pages.get(name)
+        if page:
+            workplace = wikitext.infobox_field(page["text"], "workplace")
+            people[page["title"]] = {"worksInBuilding": any(building in workplace for building in BUILDING_NAMES)}
+    for record in mined.values():
+        for case in record["cases"] or []:
+            case["patientLinks"] = [own_title.get(name, name) for name in case["patientLinks"]]
+            for doctor in case["doctors"]:
+                if doctor["name"]:
+                    doctor["name"] = own_title.get(doctor["name"], doctor["name"])
+    write_json("mined.json", {"minedOn": datetime.date.today().isoformat(), "episodes": mined, "people": people})
+    print("%d episodes mined, %d cases, %d songs, %d people credited" % (
+        len(mined), sum(len(record["cases"] or []) for record in mined.values()),
+        sum(len(record["songs"]) for record in mined.values()), len(people)))
+    if unnamed:
+        print("no wiki page is named for: %s. Run find." % ", ".join(unnamed))
+
+
+def resolve_titles(names, cache, refresh):
+    """name as linked -> the page's own title, following redirects, without reading the pages."""
+    path = os.path.join(CACHE, "resolved-titles.json")
+    try:
+        resolved = {} if refresh else json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError):
+        resolved = {}
+    wanted = [name for name in names if name not in resolved]
+    for start in range(0, len(wanted), 50):
+        chunk = wanted[start:start + 50]
+        answer = wiki.ask({"action": "query", "titles": "|".join(chunk), "redirects": "1"})
+        hops = {hop["from"]: hop["to"] for hop in answer["query"].get("normalized", []) + answer["query"].get("redirects", [])}
+        for name in chunk:
+            title = name
+            for _ in range(5):
+                title = hops.get(title, title)
+            resolved[name] = title
+        time.sleep(0.5)
+    with open(path + ".tmp", "w", encoding="utf-8") as handle:
+        json.dump(resolved, handle)
+    os.replace(path + ".tmp", path)
+    return {name: resolved[name] for name in names}
+
+
+def songs(arguments):
+    """Looks up each song not yet looked up. An answer of 'no match' is kept too, so it is not asked again."""
+    mined = read_json("mined.json", None)
+    if mined is None:
+        raise SystemExit("there is no mined.json yet. Run mine first.")
+    links = read_json("apple-links.json", {})
+    wanted = []
+    for record in mined["episodes"].values():
+        for song in record["songs"]:
+            key = assemble.song_key(song)
+            if key not in links and key not in [seen[0] for seen in wanted]:
+                wanted.append((key, song))
+    wanted = wanted[:arguments.limit] if arguments.limit else wanted
+    print("%d songs to look up" % len(wanted))
+    for count, (key, song) in enumerate(wanted, start=1):
+        try:
+            links[key] = apple.matching_link(song["song"], song["performer"], apple.look_up(song["song"], song["performer"]))
+        except (OSError, ValueError) as problem:
+            print("stopped at '%s': Apple could not be read (%s). Run songs again to go on." % (song["song"], problem))
+            break
+        if count % 20 == 0 or count == len(wanted):
+            write_json("apple-links.json", links)
+            wiki.progress("  %d of %d" % (count, len(wanted)))
+        time.sleep(apple.SECONDS_BETWEEN_LOOKUPS)
+    write_json("apple-links.json", links)
+    print("%d songs looked up so far, %d with a link" % (len(links), sum(1 for link in links.values() if link)))
+
+
+def build(arguments):
+    episodes = tables.read_episodes(os.path.join(BY_HAND, "episodes.csv"))
+    index = tables.EpisodeIndex(episodes)
+    mined = read_json("mined.json", None)
+    if mined is None:
+        raise SystemExit("there is no mined.json yet. Run mine first.")
+    kinds = tables.read_connection_kinds(os.path.join(BY_HAND, "connection-kinds.csv"))
+    episodes_out, doctors, about = assemble.build(
+        episodes, mined["episodes"], mined["people"],
+        roles=tables.read_roles(os.path.join(DATA, "roles.csv")),
+        building=tables.read_building(os.path.join(BY_HAND, "building.csv")),
+        schools=tables.read_schools(os.path.join(BY_HAND, "schools.csv")),
+        connections=tables.read_connections(os.path.join(BY_HAND, "connections.csv"), kinds, index),
+        patient_notes=tables.read_patient_notes(os.path.join(BY_HAND, "patient-notes.csv"), index),
+        cases_by_hand=tables.read_cases_by_hand(os.path.join(BY_HAND, "cases-by-hand.csv"), index),
+        song_links=tables.read_song_links(os.path.join(BY_HAND, "song-links.csv"), index),
+        apple_links=read_json("apple-links.json", {}))
+    about["minedOn"] = mined["minedOn"]
+    about["connectionKinds"] = sorted(kinds)
+    write_json("episodes.json", episodes_out)
+    write_json("doctors.json", doctors)
+    write_json("about.json", about)
+    print("%(episodes)d episodes, %(cases)d cases, %(doctors)d doctors, %(songs)d songs (%(songsWithLink)d with a link)" % about)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    steps = parser.add_subparsers(dest="step", required=True)
+    steps.add_parser("find").set_defaults(run=find)
+    mining = steps.add_parser("mine")
+    mining.add_argument("--refresh", action="store_true", help="read every page again instead of trusting the cache")
+    mining.set_defaults(run=mine)
+    looking = steps.add_parser("songs")
+    looking.add_argument("--limit", type=int, default=0, help="look up at most this many")
+    looking.set_defaults(run=songs)
+    steps.add_parser("build").set_defaults(run=build)
+    arguments = parser.parse_args()
+    try:
+        arguments.run(arguments)
+    except (tables.Refusal, wiki.FetchFailed) as problem:
+        raise SystemExit(str(problem))
+
+
+if __name__ == "__main__":
+    main()

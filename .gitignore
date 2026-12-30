@@ -38,3 +38,6 @@ shots/
 
 # JetBrains IDE project files, one person's setup
 .idea/
+
+# pages read from the fan wiki by scripts/grey_sloan_data.py: a cache, rebuilt by running it
+.cache/

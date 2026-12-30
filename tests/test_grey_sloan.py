@@ -1,0 +1,294 @@
+"""The Grey Sloan data step, on an invented episode page and invented files. No page of the wiki and
+no row of M's is copied here: the worked examples the plan promised live in this file alone."""
+import os
+import tempfile
+import unittest
+
+from tests.helpers import REPOSITORY_ROOT  # noqa: F401  (makes scripts/ importable)
+
+from grey_sloan import apple, assemble, tables, wikitext
+
+EPISODE_PAGE = """{{Episode Season 3 (GA)
+|episode = 4
+|image = none.jpg
+}}
+==Short Summary==
+Not read.
+
+==Medical Notes==
+===[[Nora Vale]]===
+*'''Diagnosis:'''
+**Broken wrist
+**[[Alzheimer's disease|Alzheimer's]]<ref>said in the hallway</ref>
+
+*'''Doctors:'''
+**[[Ada Stone]] ''(neurosurgeon)''
+**[[Calliope Reed|Callie]] ''(surgical resident)''
+**[[Pete (Season 6)|Pete]] ''(surgical intern)''
+**Dr. Warner ''(anesthesiologist)''
+**Unnamed nurse
+
+*'''Treatment:'''
+**Cast
+
+Nora fell. This sentence is the wiki's prose and is never read.
+
+===[[Ada Stone]] and [[Ben Quill]]===
+*'''Diagnosis:'''
+**Smoke inhalation
+
+*'''Doctors:'''
+
+*'''Treatment:'''
+**Oxygen
+
+===Timeline Two===
+====Unnamed Patient====
+*'''Doctors:'''
+**[[Ben_Quill]] ''(pediatric surgeon, [[general_surgery#notes|acting as a general surgeon]])''
+
+==Music==
+{| class="wikitable"
+|-
+! scope="col"|Song
+! scope="col"|Performer
+! scope="col"|Scene
+|-
+|align="center"|"First Light"
+|align="center"|[[The Lanterns]]
+| style="text-align:left;"|
+*Somebody walks in.
+|-
+| style="text-align:center;"|
+"Don't Wait"
+| style="text-align:center;"|Mara Finch feat. Oro
+|
+*Somebody walks out.
+|}
+
+==Notes and Trivia==
+===Not a case===
+"""
+
+EPISODES = '''Air Date,Show,Season,Episode,Title,Directed by,Written by
+"October 12, 2006",Grey's Anatomy,3,4,"""What a Day, Really""",Someone,"One & Two"
+"October 12, 2006",Private Practice,1,1 & 2,"""Hello""",Someone,Else
+"March 1, 2018",Station 19,1,1,"""Stuck""",Someone,Else
+'''
+
+
+def write(directory, name, text, encoding="utf-8"):
+    path = os.path.join(directory, name)
+    with open(path, "w", encoding=encoding, newline="") as handle:
+        handle.write(text)
+    return path
+
+
+class Wikitext(unittest.TestCase):
+    def setUp(self):
+        self.cases = wikitext.medical_notes(EPISODE_PAGE)
+
+    def test_a_case_is_a_patient_heading_and_nothing_under_another_section_is(self):
+        self.assertEqual([case["patient"] for case in self.cases], ["Nora Vale", "Ada Stone and Ben Quill", "Unnamed Patient (Timeline Two)"])
+
+    def test_doctors_carry_the_page_title_and_the_role_whatever_the_link_shows(self):
+        doctors = self.cases[0]["doctors"]
+        self.assertEqual([doctor["name"] for doctor in doctors], ["Ada Stone", "Calliope Reed", "Pete (Season 6)", None, None])
+        self.assertEqual([doctor["role"] for doctor in doctors], ["neurosurgeon", "surgical resident", "surgical intern", "anesthesiologist", ""])
+        self.assertEqual(doctors[3]["written"], "Dr. Warner")
+
+    def test_a_role_with_a_link_in_it_and_an_underscored_name(self):
+        doctor = self.cases[2]["doctors"][0]
+        self.assertEqual((doctor["name"], doctor["role"]), ("Ben Quill", "pediatric surgeon, acting as a general surgeon"))
+
+    def test_diagnoses_and_treatments_are_plain_and_the_prose_is_left_out(self):
+        self.assertEqual(self.cases[0]["diagnoses"], ["Broken wrist", "Alzheimer's"])
+        self.assertEqual(self.cases[0]["treatments"], ["Cast"])
+
+    def test_a_heading_naming_two_doctors_links_both(self):
+        self.assertEqual(self.cases[1]["patientLinks"], ["Ada Stone", "Ben Quill"])
+        self.assertEqual(self.cases[1]["doctors"], [])
+
+    def test_no_medical_notes_is_not_the_same_as_none_listed(self):
+        self.assertIsNone(wikitext.medical_notes("==Music==\nnothing"))
+        self.assertEqual(wikitext.medical_notes("==Medical Notes==\nNone this week.\n==Music==\n"), [])
+
+    def test_songs_in_the_tables_order_with_a_cell_that_opens_on_an_empty_line(self):
+        self.assertEqual(wikitext.music(EPISODE_PAGE), [{"song": "First Light", "performer": "The Lanterns"},
+                                                        {"song": "Don't Wait", "performer": "Mara Finch feat. Oro"}])
+
+    def test_which_episode_a_page_is(self):
+        self.assertEqual(wikitext.episode_identity(EPISODE_PAGE), ("GA", "3", "4"))
+        self.assertIsNone(wikitext.episode_identity("{{Attending Infobox\n|name = Ada Stone"))
+
+    def test_an_infobox_field(self):
+        box = "{{Attending Infobox\n|name = Ada Stone\n|workplace = [[Seattle Grace Hospital]]<br>[[Elsewhere]]\n|status = Alive\n}}"
+        self.assertIn("Seattle Grace", wikitext.infobox_field(box, "workplace"))
+        self.assertEqual(wikitext.infobox_field(box, "school"), "")
+
+
+class Tables(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.mkdtemp()
+        self.episodes = tables.read_episodes(write(self.directory, "episodes.csv", EPISODES))
+        self.index = tables.EpisodeIndex(self.episodes)
+
+    def refused(self, call):
+        with self.assertRaises(tables.Refusal) as caught:
+            call()
+        return str(caught.exception)
+
+    def test_the_sheet_keeps_its_order_and_reads_a_comma_a_quote_and_a_double_episode(self):
+        self.assertEqual([episode["key"] for episode in self.episodes], ["GA 3x4", "PP 1x1", "S19 1x1"])
+        self.assertEqual(self.episodes[0]["title"], "What a Day, Really")
+        self.assertEqual(self.episodes[0]["airDate"], "2006-10-12")
+        self.assertEqual(self.episodes[1]["numbers"], [1, 2])
+
+    def test_a_file_saved_by_excel_reads_the_same(self):
+        path = write(self.directory, "excel.csv", EPISODES.replace("\n", "\r\n"), encoding="utf-8-sig")
+        self.assertEqual(len(tables.read_episodes(path)), 3)
+
+    def test_a_show_that_is_not_one_of_the_three_is_refused_with_its_row(self):
+        message = self.refused(lambda: tables.read_episodes(write(self.directory, "episodes.csv", EPISODES.replace("Grey's Anatomy", "Greys Anatomy"))))
+        self.assertIn("episodes.csv, row 2, column Show", message)
+
+    def test_a_repeated_episode_and_an_unreadable_date_are_refused(self):
+        twice = EPISODES + '"March 8, 2018",Station 19,1,1,"""Again""",Someone,Else\n'
+        self.assertIn("already on row 4", self.refused(lambda: tables.read_episodes(write(self.directory, "episodes.csv", twice))))
+        undated = EPISODES.replace("March 1, 2018", "sometime in March")
+        self.assertIn("column Air Date", self.refused(lambda: tables.read_episodes(write(self.directory, "episodes.csv", undated))))
+
+    def test_an_episode_is_found_however_the_show_is_written(self):
+        for written in ("GA 3x4", "Grey's Anatomy 3x4", "ga 3x4"):
+            self.assertEqual(self.index.find(written)["key"], "GA 3x4")
+        self.assertEqual(self.index.find("PP 1x2")["key"], "PP 1x1")
+        self.assertIsNone(self.index.find("GA 99x1"))
+
+    def connections(self, rows):
+        path = write(self.directory, "connections.csv", "Doctor,Other Doctor,Kind,Count,Episode,Note\n" + rows)
+        return tables.read_connections(path, {"Married": False, "Kissed": True}, self.index)
+
+    def test_connections_as_typed(self):
+        rows = self.connections('Ada Stone,Ben Quill,Married,,GA 3x4,"At the lake, ""quietly"""\nAda Stone,Ben Quill,Kissed,3,,\n')
+        self.assertEqual(rows[0]["note"], 'At the lake, "quietly"')
+        self.assertEqual(rows[0]["episode"]["key"], "GA 3x4")
+        self.assertEqual((rows[1]["count"], rows[1]["episode"]), (3, None))
+
+    def test_connections_refused(self):
+        self.assertIn("connected to themselves", self.refused(lambda: self.connections("Ada Stone,Ada Stone,Married,,,\n")))
+        self.assertIn("not a kind", self.refused(lambda: self.connections("Ada Stone,Ben Quill,Maried,,,\n")))
+        self.assertIn("already down as Married on row 2", self.refused(lambda: self.connections("Ada Stone,Ben Quill,Married,,,\nBen Quill,Ada Stone,Married,,,\n")))
+        self.assertIn("whole number above zero", self.refused(lambda: self.connections("Ada Stone,Ben Quill,Kissed,,,\n")))
+        self.assertIn("takes no count", self.refused(lambda: self.connections("Ada Stone,Ben Quill,Married,2,,\n")))
+        self.assertIn("not an episode in episodes.csv", self.refused(lambda: self.connections("Ada Stone,Ben Quill,Married,,GA 40x1,\n")))
+
+    def test_a_wrong_header_and_a_missing_optional_file(self):
+        path = write(self.directory, "schools.csv", "Doctor,College\n")
+        self.assertIn("the first row must be exactly: Doctor, School, What For", self.refused(lambda: tables.read_schools(path)))
+        self.assertEqual(tables.read_schools(os.path.join(self.directory, "absent.csv")), [])
+
+    def test_roles(self):
+        path = write(self.directory, "roles.csv", "Role,Specialty,Names The Case\nNeurosurgeon,Neurosurgery,yes\nsurgical resident,,no\nboth,One; Two,yes\n")
+        self.assertEqual(tables.read_roles(path), {"neurosurgeon": (["Neurosurgery"], True), "surgical resident": ([], False), "both": (["One", "Two"], True)})
+        path = write(self.directory, "roles.csv", "Role,Specialty,Names The Case\nneurosurgeon,,yes\n")
+        self.assertIn("needs a specialty", self.refused(lambda: tables.read_roles(path)))
+
+
+class Assemble(unittest.TestCase):
+    ROLES = {"neurosurgeon": (["Neurosurgery"], True), "surgical resident": ([], False), "surgical intern": ([], False),
+             "anesthesiologist": (["Anesthesiology"], True), "pediatric surgeon, acting as a general surgeon": (["General Surgery"], True),
+             "paramedic": ([], False)}
+    PEOPLE = {"Ada Stone": {"worksInBuilding": True}, "Calliope Reed": {"worksInBuilding": True},
+              "Pete (Season 6)": {"worksInBuilding": False}, "Ben Quill": {"worksInBuilding": False}}
+
+    def setUp(self):
+        directory = tempfile.mkdtemp()
+        self.episodes = tables.read_episodes(write(directory, "episodes.csv", EPISODES))
+        self.index = tables.EpisodeIndex(self.episodes)
+        self.mined = {"GA 3x4": {"pages": [{"title": "What a Day Really (Grey's Anatomy)", "revid": 1, "fetched": "2026-12-29"}],
+                                 "cases": wikitext.medical_notes(EPISODE_PAGE), "songs": wikitext.music(EPISODE_PAGE)}}
+
+    def build(self, **changes):
+        inputs = dict(roles=self.ROLES, building={"Ben Quill": True}, schools=[], connections=[], patient_notes=[], cases_by_hand=[],
+                      song_links={}, apple_links={"first light | the lanterns": "https://music.apple.com/first"})
+        inputs.update(changes)
+        return assemble.build(self.episodes, self.mined, self.PEOPLE, **inputs)
+
+    def test_a_profile_is_for_a_credited_doctor_of_the_building_and_ms_answer_wins(self):
+        _, doctors, about = self.build()
+        self.assertEqual([doctor["wikiTitle"] for doctor in doctors], ["Ada Stone", "Ben Quill", "Calliope Reed"])
+        self.assertEqual(about["doctors"], 3)
+        _, doctors, _ = self.build(building={"Ada Stone": False})
+        self.assertEqual([doctor["wikiTitle"] for doctor in doctors], ["Calliope Reed"])
+
+    def test_a_cases_specialty_comes_from_who_names_it_and_the_resident_worked_that_case(self):
+        episodes, doctors, _ = self.build()
+        self.assertEqual([case["specialties"] for case in episodes[0]["cases"]], [["Anesthesiology", "Neurosurgery"], ["Unspecified"], ["General Surgery"]])
+        resident = next(doctor for doctor in doctors if doctor["wikiTitle"] == "Calliope Reed")
+        self.assertEqual(resident["caseCount"], 1)
+        self.assertEqual(resident["specialties"], [{"specialty": "Anesthesiology", "count": 1}, {"specialty": "Neurosurgery", "count": 1}])
+        self.assertEqual(resident["firstCase"]["patient"], "Nora Vale")
+        self.assertEqual(resident["firstCase"]["episodeKey"], "GA 3x4")
+        self.assertEqual(resident["role"], "surgical resident")
+
+    def test_a_doctor_as_the_patient_is_on_their_profile_and_linked_from_the_case(self):
+        episodes, doctors, _ = self.build()
+        ada = next(doctor for doctor in doctors if doctor["wikiTitle"] == "Ada Stone")
+        self.assertEqual([(entry["patient"], entry["diagnoses"]) for entry in ada["asPatient"]], [("Ada Stone and Ben Quill", ["Smoke inhalation"])])
+        self.assertEqual(episodes[0]["cases"][1]["patientDoctors"], ["ada-stone", "ben-quill"])
+
+    def test_the_title_is_the_wikis_the_year_is_a_television_year_and_apostrophes_are_curled(self):
+        episodes, _, about = self.build()
+        self.assertEqual(episodes[0]["title"], "What a Day Really")
+        self.assertEqual(episodes[1]["title"], "Hello")
+        self.assertEqual([episode["televisionYear"] for episode in episodes], ["2006 to 2007", "2006 to 2007", "2017 to 2018"])
+        self.assertEqual(episodes[0]["cases"][0]["diagnoses"][1], "Alzheimer’s")
+        self.assertEqual(episodes[0]["songs"][1]["song"], "Don’t Wait")
+        self.assertEqual(about["spoilerThrough"]["key"], "S19 1x1")
+
+    def test_a_song_link_is_ms_before_apples_and_absent_otherwise(self):
+        episodes, _, _ = self.build()
+        self.assertEqual([song["link"] for song in episodes[0]["songs"]], ["https://music.apple.com/first", None])
+        episodes, _, _ = self.build(song_links={(0, "first light"): "https://example.org/mine"})
+        self.assertEqual(episodes[0]["songs"][0]["link"], "https://example.org/mine")
+
+    def test_a_case_typed_by_hand_counts_like_a_mined_one(self):
+        by_hand = [{"row": 2, "episode": self.index.find("S19 1x1"), "patient": "A firefighter", "doctor": "Ben Quill", "role": "paramedic"},
+                   {"row": 3, "episode": self.index.find("S19 1x1"), "patient": "A firefighter", "doctor": "Ada Stone", "role": "neurosurgeon"}]
+        episodes, doctors, about = self.build(cases_by_hand=by_hand)
+        self.assertEqual(about["cases"], 4)
+        self.assertEqual(episodes[2]["cases"][0]["specialties"], ["Neurosurgery"])
+        ben = next(doctor for doctor in doctors if doctor["wikiTitle"] == "Ben Quill")
+        self.assertEqual(ben["shows"], [{"show": "Grey’s Anatomy", "count": 1}, {"show": "Station 19", "count": 1}])
+
+    def test_a_role_the_table_does_not_know_stops_the_build(self):
+        with self.assertRaises(tables.Refusal) as caught:
+            self.build(roles={"neurosurgeon": (["Neurosurgery"], True)})
+        self.assertIn("'surgical intern'", str(caught.exception))
+
+    def test_a_connection_is_drawn_on_both_profiles_from_one_row(self):
+        row = {"row": 2, "doctors": ["Ada Stone", "Ben Quill"], "kind": "Married", "count": None, "episode": None, "note": ""}
+        _, doctors, _ = self.build(connections=[row])
+        drawn = {doctor["wikiTitle"]: [connection["with"]["slug"] for connection in doctor["connections"]] for doctor in doctors}
+        self.assertEqual(drawn, {"Ada Stone": ["ben-quill"], "Ben Quill": ["ada-stone"], "Calliope Reed": []})
+
+    def test_a_name_with_no_profile_is_refused_with_the_row_and_a_guess(self):
+        with self.assertRaises(tables.Refusal) as caught:
+            self.build(schools=[{"row": 5, "Doctor": "Ada Stones", "School": "Somewhere", "What For": ""}])
+        self.assertIn("schools.csv, row 5, column Doctor", str(caught.exception))
+        self.assertIn("Did you mean Ada Stone?", str(caught.exception))
+
+
+class Apple(unittest.TestCase):
+    RESULTS = [{"trackName": "First Light", "artistName": "Someone Else", "trackViewUrl": "https://music.apple.com/wrong?uo=4"},
+               {"trackName": "First Light (Remastered)", "artistName": "The Lanterns", "trackViewUrl": "https://music.apple.com/right?i=7&uo=4"}]
+
+    def test_the_title_and_the_performer_must_both_agree(self):
+        self.assertEqual(apple.matching_link("First Light", "The Lanterns", self.RESULTS), "https://music.apple.com/right?i=7")
+        self.assertIsNone(apple.matching_link("First Light", "Nobody Known", self.RESULTS))
+        self.assertIsNone(apple.matching_link("Another Song", "The Lanterns", self.RESULTS))
+        self.assertIsNone(apple.matching_link("First Light", "", self.RESULTS))
+
+
+if __name__ == "__main__":
+    unittest.main()

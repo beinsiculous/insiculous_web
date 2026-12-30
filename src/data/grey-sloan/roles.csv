@@ -1,0 +1,86 @@
+Role,Specialty,Names The Case
+alternative medicine practitioner,Alternative Medicine,yes
+alternative medicine specialist,Alternative Medicine,yes
+anesthesiologist,Anesthesiology,yes
+anesthesiology,Anesthesiology,yes
+cardiothocric surgeon,Cardiothoracic Surgery,yes
+cardiothoracic surgeon,Cardiothoracic Surgery,yes
+cardiothoracic surgery resident,Cardiothoracic Surgery,no
+chief of staff,,no
+craniofacial surgeon,Craniofacial Surgery,yes
+critical care medicine,Critical Care,yes
+dermatology resident,Dermatology,no
+diagnostician,Diagnostics,yes
+emergency medicine physician,Emergency Medicine,yes
+endocrinologist,Endocrinology,yes
+ent,Otolaryngology,yes
+ent surgeon,Otolaryngology,yes
+ent/plastic surgeon,Otolaryngology; Plastic Surgery,yes
+er doctor,Emergency Medicine,yes
+er resident,Emergency Medicine,no
+family doctor,Family Medicine,yes
+family therapist,,no
+fetal and neonatal surgeon,Fetal Surgery; Neonatal Surgery,yes
+fetal surgeon,Fetal Surgery,yes
+"fetal surgeon, acting as a burn specialist",Burns,yes
+general surgeon,General Surgery,yes
+infectious disease resident,Infectious Disease,no
+infectious disease specialist,Infectious Disease,yes
+infectious diseases physician,Infectious Disease,yes
+intern,,no
+internist,Internal Medicine,yes
+marriage counselor,,no
+maternal-fetal surgeon,Fetal Surgery,yes
+medical geneticist,Medical Genetics,yes
+medical geneticist and ob/gyn surgeon,Medical Genetics; OB/GYN,yes
+neonatal surgeon,Neonatal Surgery,yes
+neonatologist,Neonatology,yes
+nephrologist,Nephrology,yes
+neurologist,Neurology,yes
+neuroscientist,,no
+neurosurgeon,Neurosurgery,yes
+neurosurgery resident,Neurosurgery,no
+ob/gyn,OB/GYN,yes
+ob/gyn and fetal surgeon,OB/GYN; Fetal Surgery,yes
+ob/gyn and medical geneticist,OB/GYN; Medical Genetics,yes
+ob/gyn intern,OB/GYN,no
+ob/gyn resident,OB/GYN,no
+occupational therapist,,no
+oncologist,Oncology,yes
+oncology resident,Oncology,no
+ophthalmologist,Ophthalmology,yes
+orthopedic surgeon,Orthopedic Surgery,yes
+orthopedic surgery resident,Orthopedic Surgery,no
+otolaryngologist,Otolaryngology,yes
+pathologist,Pathology,yes
+pathology resident,Pathology,no
+pediatric dentist,Pediatric Dentistry,yes
+pediatric hematologist,Pediatric Hematology,yes
+pediatric surgeon,Pediatric Surgery,yes
+pediatric surgeon acting as a general surgeon,General Surgery,yes
+"pediatric surgeon, acting as a clinic doctor",Clinic,yes
+"pediatric surgeon, acting as a general surgeon",General Surgery,yes
+"pediatric surgeon, acting as clinic doctor",Clinic,yes
+"pediatric surgeon, acting as general surgeon",General Surgery,yes
+pediatric surgery,Pediatric Surgery,yes
+pediatrician,Pediatrics,yes
+perinatologist,Perinatology,yes
+plastic surgeon,Plastic Surgery,yes
+plastic surgeon and ent,Plastic Surgery; Otolaryngology,yes
+"plastic surgeon, acting as a general surgeon",General Surgery,yes
+prosthetist,,no
+psychiatric resident,Psychiatry,no
+psychiatrist,Psychiatry,yes
+psychiatry resident,Psychiatry,no
+reproductive endocrinologist,Reproductive Endocrinology,yes
+sexologist,Sexology,yes
+sports medicine,Sports Medicine,yes
+student midwife,,no
+surgeon,General Surgery,yes
+surgical intern,,no
+surgical oncologist,Surgical Oncology,yes
+surgical resident,,no
+transplant surgeon,Transplant Surgery,yes
+trauma surgeon,Trauma Surgery,yes
+"trauma surgeon, acting as a general surgeon",General Surgery,yes
+urologist,Urology,yes

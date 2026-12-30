@@ -1,0 +1,184 @@
+"""From the mined cases and M's files to what the pages draw. No network and no files: pure functions."""
+import collections
+import difflib
+import re
+import unicodedata
+
+from grey_sloan.tables import Refusal, SHOW_NAMES
+
+UNSPECIFIED = "Unspecified"
+NOT_DISPLAY_TEXT = {"slug", "wikiTitle", "key", "episodeKey", "link", "wikiPages", "airDate", "tag"}
+
+
+def curl(text):
+    """A straight apostrophe between letters, curled, as the site's prose has it."""
+    return re.sub(r"(?<=\w)'(?=\w)", "’", text)
+
+
+def curled(value, key=None):
+    """Every display string in a structure, curled. Keys that are addresses or identities are left alone."""
+    if key in NOT_DISPLAY_TEXT:
+        return value
+    if isinstance(value, str):
+        return curl(value)
+    if isinstance(value, list):
+        return [curled(item) for item in value]
+    if isinstance(value, dict):
+        return {name: curled(item, name) for name, item in value.items()}
+    return value
+
+
+def slug_of(title):
+    plain = unicodedata.normalize("NFKD", title).encode("ascii", "ignore").decode("ascii").lower()
+    return re.sub(r"[^a-z0-9]+", "-", plain).strip("-")
+
+
+def display_name(title):
+    """A wiki page title without the bracketed note the wiki adds to tell two pages apart."""
+    return re.sub(r"\s*\([^()]*\)$", "", title)
+
+
+def episode_title(episode, wiki_pages):
+    """The wiki's spelling of the title, which M ruled is the right one; the sheet's where no page is known."""
+    if not wiki_pages:
+        return episode["title"]
+    title = re.sub(r"\s*\((?:Grey's Anatomy|Private Practice|Station 19)\)$", "", wiki_pages[0])
+    return re.sub(r",? Part 1$", "", title) if len(wiki_pages) > 1 else title
+
+
+def television_year(air_date):
+    """September to August, as 'YYYY to YYYY'."""
+    year, month = int(air_date[:4]), int(air_date[5:7])
+    start = year if month >= 9 else year - 1
+    return "%d to %d" % (start, start + 1)
+
+
+def unknown_name(file_name, row, column, name, known):
+    near = difflib.get_close_matches(name, known, n=3, cutoff=0.6)
+    hint = " Did you mean %s?" % " or ".join(near) if near else ""
+    return Refusal("%s, row %d, column %s: '%s' has no profile. A profile goes by the wiki's page title.%s" % (file_name, row, column, name, hint))
+
+
+def all_cases(episodes, mined, cases_by_hand):
+    """Every case in watch order: the wiki's as it lists them, then the ones typed by hand for that episode."""
+    by_hand = collections.defaultdict(dict)
+    for row in cases_by_hand:
+        case = by_hand[row["episode"]["order"]].setdefault(row["patient"], {
+            "patient": row["patient"], "patientLinks": [], "diagnoses": [], "treatments": [], "doctors": [], "byHand": True})
+        case["doctors"].append({"name": row["doctor"], "written": row["doctor"], "role": row["role"]})
+    cases = []
+    for episode in episodes:
+        for case in (mined.get(episode["key"], {}).get("cases") or []):
+            cases.append(dict(case, order=episode["order"], byHand=False))
+        for case in by_hand[episode["order"]].values():
+            cases.append(dict(case, order=episode["order"]))
+    return cases
+
+
+def build(episodes, mined, people, roles, building, schools, connections, patient_notes, cases_by_hand, song_links, apple_links):
+    """(episodes for the Anatomy page, doctors for the profiles, about). Raises Refusal."""
+    cases = all_cases(episodes, mined, cases_by_hand)
+    roles = dict(roles, **{"": ([], False)})  # a doctor the wiki gives no role names no case
+    unknown_roles = sorted({doctor["role"] for case in cases for doctor in case["doctors"]} - set(roles))
+    if unknown_roles:
+        raise Refusal("roles.csv has no row for: %s. Add each with its specialty, or with none, and say whether it names the case"
+                      % "; ".join("'%s'" % role for role in unknown_roles))
+
+    credited = collections.Counter(name for case in cases for name in {doctor["name"] for doctor in case["doctors"] if doctor["name"]})
+    for row in cases_by_hand:
+        if row["doctor"] not in people and not building.get(row["doctor"]):
+            raise Refusal("cases-by-hand.csv, row %d, column Doctor: the wiki credits no case to '%s'. If the name is the wiki's "
+                          "page title, add it to building.csv with yes" % (row["row"], row["doctor"]))
+    profiled = sorted(name for name in credited
+                      if building.get(name, people.get(name, {}).get("worksInBuilding", False)))
+    slugs = {}
+    for name in profiled:
+        slug = slug_of(name)
+        if slug in slugs.values():
+            raise Refusal("two doctors would share the address /grey-sloan/%s/: '%s' is one of them" % (slug, name))
+        slugs[name] = slug
+
+    for case in cases:
+        named = sorted({specialty for doctor in case["doctors"] if roles[doctor["role"]][1] for specialty in roles[doctor["role"]][0]})
+        case["specialties"] = named or [UNSPECIFIED]
+    by_order = {episode["order"]: episode for episode in episodes}
+    titles = {episode["order"]: episode_title(episode, [page["title"] for page in mined.get(episode["key"], {}).get("pages", [])])
+              for episode in episodes}
+
+    def where(order):
+        return {"episodeKey": by_order[order]["key"], "order": order, "episodeTitle": titles[order]}
+
+    doctors = {name: {"slug": slugs[name], "name": display_name(name), "wikiTitle": name, "role": "", "caseCount": 0,
+                      "shows": collections.Counter(), "specialties": collections.Counter(), "firstCase": None,
+                      "asPatient": [], "patientNotes": [], "schools": [], "connections": []} for name in profiled}
+    for case in cases:
+        tag = by_order[case["order"]]["tag"]
+        for name in {doctor["name"] for doctor in case["doctors"]}:
+            if name not in doctors:
+                continue
+            doctor = doctors[name]
+            doctor["caseCount"] += 1
+            doctor["shows"][SHOW_NAMES[tag]] += 1
+            doctor["specialties"].update(case["specialties"])
+            doctor["role"] = next(credit["role"] for credit in case["doctors"] if credit["name"] == name) or doctor["role"]
+            if doctor["firstCase"] is None:
+                doctor["firstCase"] = dict(where(case["order"]), patient=case["patient"], specialties=case["specialties"])
+        for name in set(case["patientLinks"]):
+            if name in doctors:
+                doctors[name]["asPatient"].append(dict(where(case["order"]), patient=case["patient"],
+                                                       diagnoses=case["diagnoses"], treatments=case["treatments"]))
+
+    for row in schools:
+        if row["Doctor"] not in doctors:
+            raise unknown_name("schools.csv", row["row"], "Doctor", row["Doctor"], profiled)
+        doctors[row["Doctor"]]["schools"].append({"school": row["School"], "whatFor": row["What For"]})
+    for row in patient_notes:
+        if row["doctor"] not in doctors:
+            raise unknown_name("patient-notes.csv", row["row"], "Doctor", row["doctor"], profiled)
+        doctors[row["doctor"]]["patientNotes"].append(dict(where(row["episode"]["order"]) if row["episode"] else {}, what=row["what"]))
+    for row in connections:
+        for column, name in zip(("Doctor", "Other Doctor"), row["doctors"]):
+            if name not in doctors:
+                raise unknown_name("connections.csv", row["row"], column, name, profiled)
+        for name, other in (row["doctors"], row["doctors"][::-1]):
+            doctors[name]["connections"].append(dict(where(row["episode"]["order"]) if row["episode"] else {}, kind=row["kind"], count=row["count"],
+                                                     note=row["note"], **{"with": {"name": display_name(other), "slug": slugs[other]}}))
+
+    doctors_out = []
+    for name in sorted(profiled, key=lambda name: (-doctors[name]["caseCount"], name)):
+        doctor = doctors[name]
+        doctor["shows"] = [{"show": show, "count": doctor["shows"][show]} for show in SHOW_NAMES.values() if doctor["shows"][show]]
+        doctor["specialties"] = [{"specialty": specialty, "count": count}
+                                 for specialty, count in sorted(doctor["specialties"].items(), key=lambda item: (-item[1], item[0]))]
+        doctors_out.append(doctor)
+
+    cases_of = collections.defaultdict(list)
+    for case in cases:
+        cases_of[case["order"]].append({
+            "patient": case["patient"], "patientDoctors": [slugs[name] for name in case["patientLinks"] if name in slugs],
+            "diagnoses": case["diagnoses"], "treatments": case["treatments"], "specialties": case["specialties"], "byHand": case["byHand"],
+            "doctors": [{"name": display_name(doctor["name"]) if doctor["name"] else doctor["written"], "slug": slugs.get(doctor["name"]),
+                         "role": doctor["role"]} for doctor in case["doctors"]]})
+    episodes_out = []
+    for episode in episodes:
+        record = mined.get(episode["key"], {})
+        songs = []
+        for song in record.get("songs", []):
+            link = song_links.get((episode["order"], song["song"].lower())) or apple_links.get(song_key(song))
+            songs.append({"song": song["song"], "performer": song["performer"], "link": link})
+        episodes_out.append({
+            "order": episode["order"], "key": episode["key"], "show": episode["Show"], "tag": episode["tag"], "season": episode["season"],
+            "episode": episode["Episode"], "airDate": episode["airDate"], "title": titles[episode["order"]],
+            "director": episode["Directed by"], "writer": episode["Written by"], "televisionYear": television_year(episode["airDate"]),
+            "wikiPages": [page["title"] for page in record.get("pages", [])], "listsCases": record.get("cases") is not None or bool(cases_of[episode["order"]]),
+            "cases": cases_of[episode["order"]], "songs": songs})
+    last = episodes_out[-1]
+    about = {"spoilerThrough": {"key": last["key"], "title": last["title"], "show": last["show"], "airDate": last["airDate"]},
+             "episodes": len(episodes_out), "cases": len(cases), "doctors": len(doctors_out),
+             "songs": sum(len(episode["songs"]) for episode in episodes_out),
+             "songsWithLink": sum(1 for episode in episodes_out for song in episode["songs"] if song["link"])}
+    return curled(episodes_out), curled(doctors_out), curled(about)
+
+
+def song_key(song):
+    return "%s | %s" % (song["song"].lower(), song["performer"].lower())
