@@ -1,0 +1,75 @@
+---
+/**
+ * A doctor's stat block: a hexagon with one corner for each of six specialties, filled out to how the
+ * doctor's cases in each compare with the building's best. The same numbers are in the table of cases
+ * under it and in this picture's own description, so nothing is said by the shape alone.
+ */
+import { statsOf } from '../lib/grey-sloan/stats';
+import type { Doctor } from '../lib/grey-sloan/data';
+
+interface Props {
+  doctor: Doctor;
+}
+const { doctor } = Astro.props;
+const stats = statsOf(doctor);
+
+const WIDTH = 420;
+const HEIGHT = 330;
+const CENTRE = { x: WIDTH / 2, y: HEIGHT / 2 };
+const RADIUS = 96;
+const LABEL_RADIUS = RADIUS + 14;
+const LINE_HEIGHT = 15;
+
+/** The corner for stat number index, the first at the top and the rest clockwise, at a share of the radius. */
+function corner(index: number, share: number, radius = RADIUS) {
+  const angle = (Math.PI * 2 * index) / stats.length - Math.PI / 2;
+  return { x: CENTRE.x + Math.cos(angle) * radius * share, y: CENTRE.y + Math.sin(angle) * radius * share };
+}
+const points = (share: (index: number) => number) =>
+  stats.map((_, index) => corner(index, share(index))).map(({ x, y }) => `${x.toFixed(1)},${y.toFixed(1)}`).join(' ');
+
+/** A long specialty on two lines, broken at the space nearest its middle. */
+function lines(specialty: string): string[] {
+  if (specialty.length <= 14 || !specialty.includes(' ')) return [specialty];
+  const words = specialty.split(' ');
+  let best = 1;
+  for (let cut = 1; cut < words.length; cut++) {
+    const lopsided = (at: number) => Math.abs(words.slice(0, at).join(' ').length - words.slice(at).join(' ').length);
+    if (lopsided(cut) < lopsided(best)) best = cut;
+  }
+  return [words.slice(0, best).join(' '), words.slice(best).join(' ')];
+}
+
+const labels = stats.map((stat, index) => {
+  const at = corner(index, 1, LABEL_RADIUS);
+  const sideways = at.x - CENTRE.x;
+  const words = [...lines(stat.specialty), String(stat.count)];
+  const above = at.y < CENTRE.y - 1;
+  const level = Math.abs(sideways) > 1;
+  // Text above the hexagon grows upward from its corner, text below grows downward, text at the sides is centred on it.
+  const top = level ? at.y - ((words.length - 1) * LINE_HEIGHT) / 2 + 4 : above ? at.y - (words.length - 1) * LINE_HEIGHT - 2 : at.y + 12;
+  return { x: at.x, top, words, anchor: !level ? 'middle' : sideways > 0 ? 'start' : 'end' };
+});
+
+const described = `${doctor.name}’s cases by specialty: ${stats.map((stat) => `${stat.specialty} ${stat.count}`).join(', ')}.`;
+---
+
+<figure class="grey-sloan-stats">
+  <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={described}>
+    <polygon class="edge" points={points(() => 1)}></polygon>
+    <polygon class="half" points={points(() => 0.5)}></polygon>
+    {stats.map((_, index) => <line class="spoke" x1={CENTRE.x} y1={CENTRE.y} x2={corner(index, 1).x.toFixed(1)} y2={corner(index, 1).y.toFixed(1)} />)}
+    <polygon class="shape" points={points((index) => Math.max(stats[index].reach, 0.04))}></polygon>
+    {stats.map((_, index) => <circle class="corner" cx={corner(index, 1).x.toFixed(1)} cy={corner(index, 1).y.toFixed(1)} r="4" />)}
+    {
+      labels.map((label) => (
+        <text x={label.x.toFixed(1)} y={label.top.toFixed(1)} text-anchor={label.anchor}>
+          {label.words.map((word, line) => (
+            <tspan x={label.x.toFixed(1)} dy={line === 0 ? 0 : LINE_HEIGHT} class={line === label.words.length - 1 ? 'count' : undefined}>{word}</tspan>
+          ))}
+        </text>
+      ))
+    }
+  </svg>
+  <figcaption>Each corner is a specialty and the number is {doctor.name}’s cases in it. The edge is the doctor with the most cases in that specialty in the building.</figcaption>
+</figure>

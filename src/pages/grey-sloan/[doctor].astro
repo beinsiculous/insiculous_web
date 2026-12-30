@@ -2,6 +2,7 @@
 import GreySloanPage from '../../components/GreySloanPage.astro';
 import GreySloanPortrait from '../../components/GreySloanPortrait.astro';
 import GreySloanRing from '../../components/GreySloanRing.astro';
+import GreySloanStats from '../../components/GreySloanStats.astro';
 import { doctors, doctorPath, episodePath, episodeNumberOfKey, GRAPH_PATH } from '../../lib/grey-sloan/data';
 import type { Doctor } from '../../lib/grey-sloan/data';
 
@@ -85,6 +86,7 @@ const ownDoctors = [...timesTreatedBy.values()].sort((first, second) => second.t
   }
 
   <h2>Cases by specialty</h2>
+  <GreySloanStats doctor={doctor} />
   <table class="grey-sloan-table">
     <caption>A case with attendings of two specialties counts under both, so these can add up to more than the cases.</caption>
     <thead>

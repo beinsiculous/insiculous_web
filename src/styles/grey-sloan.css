@@ -500,3 +500,56 @@
   font-variant-caps: small-caps;
   letter-spacing: 0.04em;
 }
+
+.grey-sloan-stats {
+  margin: 1rem 0 1.5rem;
+  max-width: 30rem;
+}
+
+.grey-sloan-stats svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--gs-blue);
+  border-radius: 0.5rem;
+}
+
+.grey-sloan-stats .edge {
+  fill: rgb(255 255 255 / 0.08);
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.grey-sloan-stats .half,
+.grey-sloan-stats .spoke {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.3);
+  stroke-width: 1;
+}
+
+.grey-sloan-stats .shape {
+  fill: rgb(255 255 255 / 0.72);
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.grey-sloan-stats .corner {
+  fill: #fff;
+}
+
+.grey-sloan-stats text {
+  fill: #fff;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.grey-sloan-stats .count {
+  font-weight: normal;
+}
+
+.grey-sloan-stats figcaption {
+  margin-top: 0.4rem;
+  color: var(--gs-muted);
+  font-size: 0.9rem;
+}
