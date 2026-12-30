@@ -493,3 +493,10 @@
   columns: 16rem;
   padding-left: 1.1rem;
 }
+
+.grey-sloan-letters {
+  margin: 0.15rem 0 0;
+  color: var(--gs-muted);
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+}

@@ -118,7 +118,8 @@ def mine(arguments):
         if page:
             workplace = wikitext.infobox_field(page["text"], "workplace")
             people[page["title"]] = {"worksInBuilding": any(building in workplace for building in BUILDING_NAMES),
-                                     "family": [dict(relative, name=own_title.get(relative["name"], relative["name"])) for relative in relatives[name]]}
+                                     "family": [dict(relative, name=own_title.get(relative["name"], relative["name"])) for relative in relatives[name]],
+                                     "positions": wikitext.positions(page["text"])}
     for record in mined.values():
         record["cast"] = list(dict.fromkeys(own_title.get(character, character) for character in record["cast"]))
         for case in record["cases"] or []:
@@ -214,7 +215,8 @@ def build(arguments):
         cases_by_hand=tables.read_cases_by_hand(os.path.join(BY_HAND, "cases-by-hand.csv"), index),
         song_links=tables.read_song_links(os.path.join(BY_HAND, "song-links.csv"), index),
         apple_links=read_json("apple-links.json", {}),
-        pictures=read_json("pictures.json", {}))
+        pictures=read_json("pictures.json", {}),
+        titles_by_hand=tables.read_titles(os.path.join(BY_HAND, "titles.csv"), index))
     about["minedOn"] = mined["minedOn"]
     about["connectionKinds"] = sorted(kinds)
     write_json("episodes.json", episodes_out)

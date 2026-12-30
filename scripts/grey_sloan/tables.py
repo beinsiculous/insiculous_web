@@ -210,6 +210,13 @@ def read_connections(path, kinds, index):
     return connections
 
 
+def read_titles(path, index):
+    """A title M adds to a doctor's profile that the wiki's page does not list: chief resident, double board certified."""
+    return [{"row": row["row"], "doctor": need(path, row, "Doctor"), "title": need(path, row, "Title"),
+             "episode": episode_cell(path, row, "Episode", index, required=False)}
+            for row in read_table(path, ("Doctor", "Title", "Episode"), optional=True)]
+
+
 def read_patient_notes(path, index):
     return [{"row": row["row"], "doctor": need(path, row, "Doctor"), "what": need(path, row, "What Happened"),
              "episode": episode_cell(path, row, "Episode", index, required=False)}

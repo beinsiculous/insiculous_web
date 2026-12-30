@@ -171,3 +171,22 @@ def family(text):
             if name and name not in [relative["name"] for relative in relatives]:
                 relatives.append({"name": name, "relation": said.group(1).strip() if said else kind, "kind": kind})
     return relatives
+
+
+def positions(text):
+    """{"letters": 'M.D., F.A.C.S.', "current": [...], "former": [...]} from a character's infobox: the letters after
+    the name, and the jobs the page lists under its Current and Former headings. A page with no headings has only
+    current ones."""
+    value = re.sub(r"<ref[^>/]*/>|<ref[^>]*>.*?</ref>", "", infobox_field(text, "job"), flags=re.DOTALL)
+    held = {"letters": plain(infobox_field(text, "title")), "current": [], "former": []}
+    group = "current"
+    for piece in re.split(r"<br\s*/?>|\n", value):
+        piece = piece.strip().lstrip("*").strip()
+        heading = re.match(r"'''\s*(\w+)[^']*'''", piece)
+        if heading:
+            group = "former" if heading.group(1).lower().startswith("former") else "current"
+            piece = piece[heading.end():].strip()
+        job = plain(piece)
+        if job and job not in held[group]:
+            held[group].append(job)
+    return held

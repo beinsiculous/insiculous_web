@@ -171,6 +171,29 @@
   ],
   "caseCount": 463,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 163,
+    "episodeKey": "GA 1x1",
+    "episodeTitle": "A Hard Day’s Night",
+    "order": 0,
+    "role": "surgical resident"
+   },
+   {
+    "count": 298,
+    "episodeKey": "GA 2x10",
+    "episodeTitle": "Much too Much",
+    "order": 18,
+    "role": "general surgeon"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 6x15",
+    "episodeTitle": "The Time Warp",
+    "order": 158,
+    "role": "surgical intern"
+   }
+  ],
   "episodeCount": 472,
   "family": [
    {
@@ -252,6 +275,17 @@
   "name": "Miranda Bailey",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/88/23x04-5.jpg/revision/latest?cb=20261102192216",
+  "positions": {
+   "current": [
+    "Attending General Surgeon"
+   ],
+   "former": [
+    "Director of the Residency Program",
+    "Chief of Surgery",
+    "Board Member"
+   ],
+   "letters": "M.D., F.A.C.S., G.S."
+  },
   "role": "general surgeon",
   "schools": [],
   "shows": [
@@ -359,6 +393,7 @@
     "specialty": "Sports Medicine"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Miranda Bailey"
  },
  {
@@ -944,6 +979,36 @@
   ],
   "caseCount": 416,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 77,
+    "episodeKey": "GA 1x1",
+    "episodeTitle": "A Hard Day’s Night",
+    "order": 0,
+    "role": "surgical intern"
+   },
+   {
+    "count": 142,
+    "episodeKey": "GA 4x1",
+    "episodeTitle": "A Change is Gonna Come",
+    "order": 61,
+    "role": "surgical resident"
+   },
+   {
+    "count": 2,
+    "episodeKey": "GA 8x6",
+    "episodeTitle": "Poker Face",
+    "order": 229,
+    "role": "ob/gyn resident"
+   },
+   {
+    "count": 195,
+    "episodeKey": "GA 9x1",
+    "episodeTitle": "Going, Going, Gone",
+    "order": 268,
+    "role": "general surgeon"
+   }
+  ],
   "episodeCount": 447,
   "family": [
    {
@@ -1085,6 +1150,19 @@
   "name": "Meredith Grey",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
+  "positions": {
+   "current": [
+    "Attending General Surgeon",
+    "Board Director"
+   ],
+   "former": [
+    "Chief of Surgery",
+    "Director of the Residency Program",
+    "Head of General Surgery",
+    "Lab Director"
+   ],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "general surgeon",
   "schools": [],
   "shows": [
@@ -1180,6 +1258,7 @@
     "specialty": "Perinatology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Meredith Grey"
  },
  {
@@ -1281,6 +1360,64 @@
   ],
   "caseCount": 364,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 82,
+    "episodeKey": "GA 1x1",
+    "episodeTitle": "A Hard Day’s Night",
+    "order": 0,
+    "role": "surgical intern"
+   },
+   {
+    "count": 131,
+    "episodeKey": "GA 4x1",
+    "episodeTitle": "A Change is Gonna Come",
+    "order": 61,
+    "role": "surgical resident"
+   },
+   {
+    "count": 139,
+    "episodeKey": "GA 9x2",
+    "episodeTitle": "Remember the Time",
+    "order": 270,
+    "role": "pediatric surgeon"
+   },
+   {
+    "count": 4,
+    "episodeKey": "GA 10x1",
+    "episodeTitle": "Seal Our Fate",
+    "order": 304,
+    "role": "pediatric surgeon, acting as a general surgeon"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 13x1",
+    "episodeTitle": "Undo",
+    "order": 376,
+    "role": "pediatric surgeon acting as a general surgeon"
+   },
+   {
+    "count": 3,
+    "episodeKey": "GA 13x4",
+    "episodeTitle": "Falling Slowly",
+    "order": 379,
+    "role": "pediatric surgeon, acting as clinic doctor"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 13x6",
+    "episodeTitle": "Roar",
+    "order": 381,
+    "role": "pediatric surgeon, acting as a clinic doctor"
+   },
+   {
+    "count": 2,
+    "episodeKey": "GA 15x3",
+    "episodeTitle": "Gut Feeling",
+    "order": 436,
+    "role": "pediatric surgeon, acting as general surgeon"
+   }
+  ],
   "episodeCount": 356,
   "family": [
    {
@@ -1356,6 +1493,18 @@
   "name": "Alex Karev",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/78/16x08-10.jpg/revision/latest?cb=20191029200256",
+  "positions": {
+   "current": [
+    "Attending Pediatric Surgeon"
+   ],
+   "former": [
+    "Chief of Staff",
+    "Chief of Surgery",
+    "Interim Chief of Surgery",
+    "Head of Pediatric Surgery"
+   ],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "pediatric surgeon",
   "schools": [],
   "shows": [
@@ -1451,6 +1600,7 @@
     "specialty": "Sports Medicine"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Alex Karev"
  },
  {
@@ -1685,6 +1835,36 @@
   ],
   "caseCount": 311,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 308,
+    "episodeKey": "GA 5x1",
+    "episodeTitle": "Dream a Little Dream of Me",
+    "order": 85,
+    "role": "trauma surgeon"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 5x18",
+    "episodeTitle": "Stand By Me",
+    "order": 119,
+    "role": "surgical resident"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 10x1",
+    "episodeTitle": "Seal Our Fate",
+    "order": 304,
+    "role": "neurosurgeon"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 18x3",
+    "episodeTitle": "Hotter Than Hell",
+    "order": 551,
+    "role": "trauma surgeon, acting as a general surgeon"
+   }
+  ],
   "episodeCount": 370,
   "family": [
    {
@@ -1756,6 +1936,17 @@
   "name": "Owen Hunt",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e1/22x17-2.jpg/revision/latest?cb=20260426090509",
+  "positions": {
+   "current": [
+    "Attending Trauma Surgeon"
+   ],
+   "former": [
+    "Head of Trauma Surgery",
+    "Chief of Surgery",
+    "Board Member"
+   ],
+   "letters": "*M.D., F.A.C.S. *Major (inactive)"
+  },
   "role": "trauma surgeon",
   "schools": [],
   "shows": [
@@ -1831,6 +2022,7 @@
     "specialty": "Urology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Owen Hunt"
  },
  {
@@ -2021,6 +2213,29 @@
   ],
   "caseCount": 292,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 79,
+    "episodeKey": "GA 1x1",
+    "episodeTitle": "A Hard Day’s Night",
+    "order": 0,
+    "role": "surgical intern"
+   },
+   {
+    "count": 149,
+    "episodeKey": "GA 4x1",
+    "episodeTitle": "A Change is Gonna Come",
+    "order": 61,
+    "role": "surgical resident"
+   },
+   {
+    "count": 64,
+    "episodeKey": "GA 9x1",
+    "episodeTitle": "Going, Going, Gone",
+    "order": 268,
+    "role": "cardiothoracic surgeon"
+   }
+  ],
   "episodeCount": 219,
   "family": [
    {
@@ -2078,6 +2293,18 @@
   "name": "Cristina Yang",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/89/10x22-15.jpg/revision/latest?cb=20140516210948",
+  "positions": {
+   "current": [
+    "Director of Cardiothoracic Surgery",
+    "Chief Medical Officer",
+    "Attending Cardiothoracic Surgeon"
+   ],
+   "former": [
+    "Board Director",
+    "Bartender"
+   ],
+   "letters": "M.D., Ph.D."
+  },
   "role": "cardiothoracic surgeon",
   "schools": [],
   "shows": [
@@ -2157,6 +2384,7 @@
     "specialty": "Perinatology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Cristina Yang"
  },
  {
@@ -2371,6 +2599,15 @@
   ],
   "caseCount": 281,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 281,
+    "episodeKey": "GA 1x1",
+    "episodeTitle": "A Hard Day’s Night",
+    "order": 0,
+    "role": "neurosurgeon"
+   }
+  ],
   "episodeCount": 250,
   "family": [
    {
@@ -2512,6 +2749,18 @@
   "name": "Derek Shepherd",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/11x21-4.jpg/revision/latest?cb=20150423224437",
+  "positions": {
+   "current": [
+    "Attending Neurosurgeon",
+    "Board Director"
+   ],
+   "former": [
+    "Chief of Surgery",
+    "Head of Neurosurgery",
+    "Director of The Brain Mapping Initiative"
+   ],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "neurosurgeon",
   "schools": [],
   "shows": [
@@ -2595,6 +2844,7 @@
     "specialty": "Perinatology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Derek Shepherd"
  },
  {
@@ -2863,6 +3113,22 @@
   ],
   "caseCount": 280,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 277,
+    "episodeKey": "GA 1x1",
+    "episodeTitle": "A Hard Day’s Night",
+    "order": 0,
+    "role": "general surgeon"
+   },
+   {
+    "count": 3,
+    "episodeKey": "GA 6x15",
+    "episodeTitle": "The Time Warp",
+    "order": 158,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 452,
   "family": [
    {
@@ -2950,6 +3216,18 @@
   "name": "Richard Webber",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/95/23x03-2.jpg/revision/latest?cb=20261024022900",
+  "positions": {
+   "current": [
+    "Attending General Surgeon",
+    "Chief Medical Officer",
+    "Board Member"
+   ],
+   "former": [
+    "Chief of Surgery",
+    "Director of the Residency Program"
+   ],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "general surgeon",
   "schools": [],
   "shows": [
@@ -3049,6 +3327,7 @@
     "specialty": "Surgical Oncology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Richard Webber"
  },
  {
@@ -3159,6 +3438,36 @@
   ],
   "caseCount": 229,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 70,
+    "episodeKey": "GA 2x19",
+    "episodeTitle": "What Have I Done to Deserve This?",
+    "order": 27,
+    "role": "orthopedic surgery resident"
+   },
+   {
+    "count": 156,
+    "episodeKey": "GA 6x2",
+    "episodeTitle": "Goodbye",
+    "order": 131,
+    "role": "orthopedic surgeon"
+   },
+   {
+    "count": 2,
+    "episodeKey": "GA 8x13",
+    "episodeTitle": "If/Then",
+    "order": 245,
+    "role": "cardiothoracic surgeon"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 10x19",
+    "episodeTitle": "I’m Winning",
+    "order": 322,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 238,
   "family": [
    {
@@ -3210,6 +3519,16 @@
   "name": "Callie Torres",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d2/12x13-12.jpg/revision/latest?cb=20160413120341",
+  "positions": {
+   "current": [
+    "Attending Orthopedic Surgeon"
+   ],
+   "former": [
+    "Head of Orthopedic Surgery",
+    "Board Director"
+   ],
+   "letters": "M.D."
+  },
   "role": "orthopedic surgeon",
   "schools": [],
   "shows": [
@@ -3277,6 +3596,7 @@
     "specialty": "Surgical Oncology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Callie Torres"
  },
  {
@@ -3390,6 +3710,57 @@
   ],
   "caseCount": 228,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 65,
+    "episodeKey": "GA 6x5",
+    "episodeTitle": "Invasion",
+    "order": 136,
+    "role": "surgical resident"
+   },
+   {
+    "count": 153,
+    "episodeKey": "GA 9x1",
+    "episodeTitle": "Going, Going, Gone",
+    "order": 268,
+    "role": "plastic surgeon"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 11x17",
+    "episodeTitle": "With or Without You",
+    "order": 344,
+    "role": "otolaryngologist"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 11x25",
+    "episodeTitle": "You’re My Home",
+    "order": 351,
+    "role": "plastic surgeon, acting as a general surgeon"
+   },
+   {
+    "count": 6,
+    "episodeKey": "GA 12x2",
+    "episodeTitle": "Walking Tall",
+    "order": 353,
+    "role": "ent"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 12x9",
+    "episodeTitle": "The Sound of Silence",
+    "order": 360,
+    "role": "plastic surgeon and ent"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 13x16",
+    "episodeTitle": "Who Is He (And What Is He To You)?",
+    "order": 391,
+    "role": "ent surgeon"
+   }
+  ],
   "episodeCount": 282,
   "family": [
    {
@@ -3447,6 +3818,16 @@
   "name": "Jackson Avery",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/79/19x05-8.jpg/revision/latest?cb=20221026020738",
+  "positions": {
+   "current": [
+    "Board Chairman"
+   ],
+   "former": [
+    "Head of Plastic Surgery",
+    "Attending ENT"
+   ],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "plastic surgeon",
   "schools": [],
   "shows": [
@@ -3518,6 +3899,7 @@
     "specialty": "Perinatology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Jackson Avery"
  },
  {
@@ -3627,6 +4009,43 @@
   ],
   "caseCount": 216,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 132,
+    "episodeKey": "GA 5x11",
+    "episodeTitle": "Wish You Were Here",
+    "order": 104,
+    "role": "pediatric surgeon"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 10x1",
+    "episodeTitle": "Seal Our Fate",
+    "order": 304,
+    "role": "pediatric surgeon, acting as a general surgeon"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 10x24",
+    "episodeTitle": "Fear (of the Unknown)",
+    "order": 327,
+    "role": "pediatric surgery"
+   },
+   {
+    "count": 81,
+    "episodeKey": "GA 11x4",
+    "episodeTitle": "Only Mama Knows",
+    "order": 331,
+    "role": "fetal surgeon"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 12x8",
+    "episodeTitle": "Things We Lost in the Fire",
+    "order": 359,
+    "role": "fetal surgeon, acting as a burn specialist"
+   }
+  ],
   "episodeCount": 228,
   "family": [
    {
@@ -3672,6 +4091,19 @@
   "name": "Arizona Robbins",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3b/20x04-3.jpg/revision/latest?cb=20240330123312",
+  "positions": {
+   "current": [
+    "Attending Fetal Surgeon",
+    "Attending Pediatric Surgeon",
+    "Founder"
+   ],
+   "former": [
+    "Board Director",
+    "Head of Pediatric Surgery",
+    "Head of Fetal Surgery"
+   ],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "fetal surgeon",
   "schools": [],
   "shows": [
@@ -3755,6 +4187,7 @@
     "specialty": "Sports Medicine"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Arizona Robbins"
  },
  {
@@ -3859,6 +4292,50 @@
   ],
   "caseCount": 213,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 26,
+    "episodeKey": "GA 9x1",
+    "episodeTitle": "Going, Going, Gone",
+    "order": 268,
+    "role": "surgical intern"
+   },
+   {
+    "count": 100,
+    "episodeKey": "GA 10x6",
+    "episodeTitle": "Map of You",
+    "order": 309,
+    "role": "surgical resident"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 10x17",
+    "episodeTitle": "Do You Know?",
+    "order": 320,
+    "role": "pediatric surgeon"
+   },
+   {
+    "count": 38,
+    "episodeKey": "GA 15x5",
+    "episodeTitle": "Everyday Angel",
+    "order": 441,
+    "role": "general surgeon"
+   },
+   {
+    "count": 47,
+    "episodeKey": "GA 17x15",
+    "episodeTitle": "Tradition",
+    "order": 541,
+    "role": "ob/gyn resident"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 18x2",
+    "episodeTitle": "Some Kind of Tomorrow",
+    "order": 549,
+    "role": "ob/gyn"
+   }
+  ],
   "episodeCount": 273,
   "family": [
    {
@@ -3934,6 +4411,14 @@
   "name": "Jo Wilson",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b5/JoWilsonS22-2.jpg/revision/latest?cb=20251008202340",
+  "positions": {
+   "current": [
+    "OB/GYN Resident",
+    "Attending General Surgeon"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "ob/gyn resident",
   "schools": [],
   "shows": [
@@ -4021,6 +4506,7 @@
     "specialty": "Sports Medicine"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Jo Wilson"
  },
  {
@@ -4388,6 +4874,71 @@
   ],
   "caseCount": 212,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 36,
+    "episodeKey": "GA 2x1",
+    "episodeTitle": "Raindrops Keep Falling On My Head",
+    "order": 9,
+    "role": "fetal surgeon"
+   },
+   {
+    "count": 28,
+    "episodeKey": "GA 2x3",
+    "episodeTitle": "Make Me Lose Control",
+    "order": 11,
+    "role": "neonatal surgeon"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 2x4",
+    "episodeTitle": "Deny, Deny, Deny",
+    "order": 12,
+    "role": "medical geneticist and ob/gyn surgeon"
+   },
+   {
+    "count": 135,
+    "episodeKey": "GA 2x6",
+    "episodeTitle": "Into You Like a Train",
+    "order": 14,
+    "role": "ob/gyn"
+   },
+   {
+    "count": 2,
+    "episodeKey": "GA 2x13",
+    "episodeTitle": "Begin the Begin",
+    "order": 21,
+    "role": "ob/gyn and medical geneticist"
+   },
+   {
+    "count": 4,
+    "episodeKey": "GA 3x1",
+    "episodeTitle": "Time Has Come Today",
+    "order": 36,
+    "role": "ob/gyn and fetal surgeon"
+   },
+   {
+    "count": 4,
+    "episodeKey": "GA 3x3",
+    "episodeTitle": "Sometimes a Fantasy",
+    "order": 38,
+    "role": "medical geneticist"
+   },
+   {
+    "count": 1,
+    "episodeKey": "PP 4x3",
+    "episodeTitle": "Playing God",
+    "order": 182,
+    "role": "ob/gyn resident"
+   },
+   {
+    "count": 1,
+    "episodeKey": "PP 6x10",
+    "episodeTitle": "Georgia on My Mind",
+    "order": 285,
+    "role": "fetal and neonatal surgeon"
+   }
+  ],
   "episodeCount": 177,
   "family": [
    {
@@ -4475,6 +5026,21 @@
   "name": "Addison Forbes Montgomery",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c3/22x10-3.jpg/revision/latest?cb=20260126212839",
+  "positions": {
+   "current": [
+    "Attending OB/GYN",
+    "Attending Perinatologist",
+    "Attending Fetal Surgeon",
+    "Attending Neonatal Surgeon",
+    "Attending Medical Geneticist",
+    "Director"
+   ],
+   "former": [
+    "Head of OB/GYN",
+    "Head of Neonatal Surgery"
+   ],
+   "letters": "M.D., F.A.C.S., F.A.C.O.G."
+  },
   "role": "neonatal surgeon",
   "schools": [],
   "shows": [
@@ -4590,6 +5156,7 @@
     "specialty": "Unspecified"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Addison Forbes Montgomery"
  },
  {
@@ -4724,6 +5291,15 @@
   ],
   "caseCount": 212,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 212,
+    "episodeKey": "PP 3x19",
+    "episodeTitle": "Eyes Wide Open",
+    "order": 167,
+    "role": "neurosurgeon"
+   }
+  ],
   "episodeCount": 300,
   "family": [
    {
@@ -4850,6 +5426,15 @@
   "name": "Amelia Shepherd",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5b/23x01-11.jpg/revision/latest?cb=20261006001257",
+  "positions": {
+   "current": [
+    "Head of Neurosurgery"
+   ],
+   "former": [
+    "Teaching Fellow"
+   ],
+   "letters": "M.D., F.A.A.N.S., F.A.C.S."
+  },
   "role": "neurosurgeon",
   "schools": [],
   "shows": [
@@ -4945,6 +5530,7 @@
     "specialty": "Transplant Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Amelia Shepherd"
  },
  {
@@ -5114,6 +5700,29 @@
   ],
   "caseCount": 172,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 46,
+    "episodeKey": "GA 6x5",
+    "episodeTitle": "Invasion",
+    "order": 136,
+    "role": "surgical resident"
+   },
+   {
+    "count": 3,
+    "episodeKey": "GA 9x3",
+    "episodeTitle": "Love the One You’re With",
+    "order": 272,
+    "role": "general surgeon"
+   },
+   {
+    "count": 123,
+    "episodeKey": "GA 9x5",
+    "episodeTitle": "Beautiful Doom",
+    "order": 275,
+    "role": "trauma surgeon"
+   }
+  ],
   "episodeCount": 204,
   "family": [
    {
@@ -5183,6 +5792,15 @@
   "name": "April Kepner",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9b/17x14-7.jpg/revision/latest?cb=20210420165943",
+  "positions": {
+   "current": [
+    "Attending Trauma Surgeon"
+   ],
+   "former": [
+    "Interim Head of General Surgery"
+   ],
+   "letters": "*M.D., F.A.C.S. *Captain (inactive)"
+  },
   "role": "trauma surgeon",
   "schools": [],
   "shows": [
@@ -5254,6 +5872,7 @@
     "specialty": "Surgical Oncology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "April Kepner"
  },
  {
@@ -5397,6 +6016,22 @@
   ],
   "caseCount": 161,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 157,
+    "episodeKey": "GA 6x9",
+    "episodeTitle": "New History",
+    "order": 144,
+    "role": "cardiothoracic surgeon"
+   },
+   {
+    "count": 4,
+    "episodeKey": "GA 16x6",
+    "episodeTitle": "Whistlin' Past the Graveyard",
+    "order": 481,
+    "role": "trauma surgeon"
+   }
+  ],
   "episodeCount": 201,
   "family": [
    {
@@ -5436,6 +6071,20 @@
   "name": "Teddy Altman",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/64/22x08-2.jpg/revision/latest?cb=20260110160204",
+  "positions": {
+   "current": [
+    "Chief Innovation Officer"
+   ],
+   "former": [
+    "Chief of Surgery",
+    "Attending Cardiothoracic Surgeon",
+    "Co-Head of Cardiothoracic Surgery",
+    "Chief of Staff",
+    "Head of Cardiothoracic Surgery",
+    "Head of Trauma Surgery"
+   ],
+   "letters": "*M.D., F.A.C.S. *Major (inactive)"
+  },
   "role": "cardiothoracic surgeon",
   "schools": [],
   "shows": [
@@ -5495,6 +6144,7 @@
     "specialty": "Transplant Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Teddy Altman"
  },
  {
@@ -5557,6 +6207,15 @@
   ],
   "caseCount": 150,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 150,
+    "episodeKey": "GA 10x24",
+    "episodeTitle": "Fear (of the Unknown)",
+    "order": 327,
+    "role": "cardiothoracic surgeon"
+   }
+  ],
   "episodeCount": 205,
   "family": [
    {
@@ -5633,6 +6292,15 @@
   "name": "Maggie Pierce",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/22/22x02-6.jpg/revision/latest?cb=20251017061922",
+  "positions": {
+   "current": [
+    "Attending Cardiothoracic Surgeon"
+   ],
+   "former": [
+    "Head of Cardiothoracic Surgery"
+   ],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "cardiothoracic surgeon",
   "schools": [],
   "shows": [
@@ -5700,6 +6368,7 @@
     "specialty": "Urology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Maggie Pierce"
  },
  {
@@ -5798,6 +6467,29 @@
   ],
   "caseCount": 135,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 127,
+    "episodeKey": "GA 2x18",
+    "episodeTitle": "Yesterday",
+    "order": 26,
+    "role": "plastic surgeon"
+   },
+   {
+    "count": 2,
+    "episodeKey": "GA 4x9",
+    "episodeTitle": "Crash Into Me, Part 1",
+    "order": 76,
+    "role": "ent/plastic surgeon"
+   },
+   {
+    "count": 6,
+    "episodeKey": "GA 5x3",
+    "episodeTitle": "Here Comes the Flood",
+    "order": 88,
+    "role": "otolaryngologist"
+   }
+  ],
   "episodeCount": 140,
   "family": [
    {
@@ -5826,6 +6518,14 @@
   "name": "Mark Sloan",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7a/9x02-20.jpg/revision/latest?cb=20160413120146",
+  "positions": {
+   "current": [
+    "Head of Plastic Surgery",
+    "Attending Otolaryngologist"
+   ],
+   "former": [],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "plastic surgeon",
   "schools": [],
   "shows": [
@@ -5897,6 +6597,7 @@
     "specialty": "Urology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Mark Sloan"
  },
  {
@@ -5934,6 +6635,29 @@
   ],
   "caseCount": 129,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 40,
+    "episodeKey": "GA 14x7",
+    "episodeTitle": "Who Lives, Who Dies, Who Tells Your Story",
+    "order": 406,
+    "role": "surgical intern"
+   },
+   {
+    "count": 88,
+    "episodeKey": "GA 16x2",
+    "episodeTitle": "Back in the Saddle",
+    "order": 477,
+    "role": "surgical resident"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 19x1",
+    "episodeTitle": "Everything Has Changed",
+    "order": 585,
+    "role": "ob/gyn resident"
+   }
+  ],
   "episodeCount": 141,
   "family": [
    {
@@ -5981,6 +6705,13 @@
   "name": "Levi Schmitt",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8e/20x03-11.jpg/revision/latest?cb=20240321015447",
+  "positions": {
+   "current": [],
+   "former": [
+    "Surgical Resident"
+   ],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -6048,6 +6779,7 @@
     "specialty": "Otolaryngology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Levi Schmitt"
  },
  {
@@ -6101,6 +6833,29 @@
   ],
   "caseCount": 119,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 31,
+    "episodeKey": "GA 9x3",
+    "episodeTitle": "Love the One You’re With",
+    "order": 272,
+    "role": "surgical intern"
+   },
+   {
+    "count": 87,
+    "episodeKey": "GA 10x6",
+    "episodeTitle": "Map of You",
+    "order": 309,
+    "role": "surgical resident"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 10x17",
+    "episodeTitle": "Do You Know?",
+    "order": 320,
+    "role": "trauma surgeon"
+   }
+  ],
   "episodeCount": 118,
   "family": [],
   "firstCase": {
@@ -6116,6 +6871,13 @@
   "name": "Stephanie Edwards",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e3/13x13-6.jpg/revision/latest?cb=20170131001309",
+  "positions": {
+   "current": [],
+   "former": [
+    "Surgical Resident"
+   ],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -6179,6 +6941,7 @@
     "specialty": "Otolaryngology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Stephanie Edwards"
  },
  {
@@ -6254,6 +7017,22 @@
   ],
   "caseCount": 109,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 95,
+    "episodeKey": "GA 1x1",
+    "episodeTitle": "A Hard Day’s Night",
+    "order": 0,
+    "role": "surgical intern"
+   },
+   {
+    "count": 14,
+    "episodeKey": "GA 5x5",
+    "episodeTitle": "There’s No 'I' in Team",
+    "order": 91,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 102,
   "family": [
    {
@@ -6311,6 +7090,13 @@
   "name": "George O’Malley",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/52/5x24-2.jpg/revision/latest?cb=20180402134446",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "*M.D. *Captain"
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -6370,6 +7156,7 @@
     "specialty": "Urology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "George O'Malley"
  },
  {
@@ -6442,6 +7229,22 @@
   ],
   "caseCount": 108,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 41,
+    "episodeKey": "GA 4x1",
+    "episodeTitle": "A Change is Gonna Come",
+    "order": 61,
+    "role": "surgical intern"
+   },
+   {
+    "count": 67,
+    "episodeKey": "GA 6x2",
+    "episodeTitle": "Goodbye",
+    "order": 131,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 115,
   "family": [
    {
@@ -6511,6 +7314,13 @@
   "name": "Lexie Grey",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c5/8x18-26.jpg/revision/latest?cb=20180408070752",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -6586,6 +7396,7 @@
     "specialty": "Surgical Oncology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Lexie Grey"
  },
  {
@@ -6764,6 +7575,22 @@
   ],
   "caseCount": 105,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 68,
+    "episodeKey": "GA 1x1",
+    "episodeTitle": "A Hard Day’s Night",
+    "order": 0,
+    "role": "surgical intern"
+   },
+   {
+    "count": 37,
+    "episodeKey": "GA 4x1",
+    "episodeTitle": "A Change is Gonna Come",
+    "order": 61,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 118,
   "family": [
    {
@@ -6809,6 +7636,15 @@
   "name": "Izzie Stevens",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/35/6x12-18.jpg/revision/latest?cb=20180403085425",
+  "positions": {
+   "current": [
+    "Attending Surgical Oncologist"
+   ],
+   "former": [
+    "Clinic Director"
+   ],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -6868,6 +7704,7 @@
     "specialty": "Urology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Izzie Stevens"
  },
  {
@@ -6895,6 +7732,22 @@
   ],
   "caseCount": 96,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 18,
+    "episodeKey": "GA 6x13",
+    "episodeTitle": "State of Love and Trust",
+    "order": 154,
+    "role": "anesthesiologist"
+   },
+   {
+    "count": 78,
+    "episodeKey": "GA 10x13",
+    "episodeTitle": "Take It Back",
+    "order": 316,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 280,
   "family": [
    {
@@ -6965,6 +7818,16 @@
   "name": "Ben Warren",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/69/22x16-7.jpg/revision/latest?cb=20260328183845",
+  "positions": {
+   "current": [
+    "Plastic Surgery Fellow"
+   ],
+   "former": [
+    "Attending Anesthesiologist",
+    "Firefighter"
+   ],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -7040,6 +7903,7 @@
     "specialty": "Urology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Ben Warren"
  },
  {
@@ -7128,6 +7992,29 @@
   ],
   "caseCount": 92,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 35,
+    "episodeKey": "GA 11x24",
+    "episodeTitle": "Time Stops",
+    "order": 350,
+    "role": "surgical intern"
+   },
+   {
+    "count": 48,
+    "episodeKey": "GA 13x5",
+    "episodeTitle": "Both Sides Now",
+    "order": 380,
+    "role": "surgical resident"
+   },
+   {
+    "count": 9,
+    "episodeKey": "GA 17x1",
+    "episodeTitle": "All Tomorrow’s Parties",
+    "order": 514,
+    "role": "general surgeon"
+   }
+  ],
   "episodeCount": 140,
   "family": [
    {
@@ -7186,6 +8073,13 @@
   "name": "Andrew DeLuca",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e1/17x09-15.jpg/revision/latest?cb=20210326103633",
+  "positions": {
+   "current": [
+    "Attending General Surgeon"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "general surgeon",
   "schools": [],
   "shows": [
@@ -7253,12 +8147,22 @@
     "specialty": "Psychiatry"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Andrew DeLuca"
  },
  {
   "asPatient": [],
   "caseCount": 83,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 83,
+    "episodeKey": "GA 15x1",
+    "episodeTitle": "With a Wonder and a Wild Desire",
+    "order": 434,
+    "role": "orthopedic surgeon"
+   }
+  ],
   "episodeCount": 126,
   "family": [
    {
@@ -7318,6 +8222,13 @@
   "name": "Atticus Lincoln",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c3/23x07-8.jpg/revision/latest?cb=20261228201813",
+  "positions": {
+   "current": [
+    "Head of Orthopedic Surgery"
+   ],
+   "former": [],
+   "letters": "M.D., F.A.A.O.S."
+  },
   "role": "orthopedic surgeon",
   "schools": [],
   "shows": [
@@ -7365,6 +8276,7 @@
     "specialty": "Otolaryngology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Atticus Lincoln"
  },
  {
@@ -7384,6 +8296,29 @@
   ],
   "caseCount": 80,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 78,
+    "episodeKey": "GA 17x8",
+    "episodeTitle": "It’s All Too Much",
+    "order": 527,
+    "role": "cardiothoracic surgeon"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 19x10",
+    "episodeTitle": "Sisters Are Doin' It for Themselves",
+    "order": 603,
+    "role": "cardiothocric surgeon"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 21x15",
+    "episodeTitle": "Bust Your Windows",
+    "order": 656,
+    "role": "general surgeon"
+   }
+  ],
   "episodeCount": 87,
   "family": [
    {
@@ -7423,6 +8358,14 @@
   "name": "Winston Ndugu",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4e/23x03-5.jpg/revision/latest?cb=20261024022904",
+  "positions": {
+   "current": [
+    "Head of Cardiothoracic Surgery",
+    "Director of the Residency Program"
+   ],
+   "former": [],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "cardiothoracic surgeon",
   "schools": [],
   "shows": [
@@ -7474,6 +8417,7 @@
     "specialty": "Nephrology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Winston Ndugu"
  },
  {
@@ -7591,6 +8535,15 @@
   ],
   "caseCount": 77,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 77,
+    "episodeKey": "GA 1x1",
+    "episodeTitle": "A Hard Day’s Night",
+    "order": 0,
+    "role": "cardiothoracic surgeon"
+   }
+  ],
   "episodeCount": 61,
   "family": [
    {
@@ -7630,6 +8583,17 @@
   "name": "Preston Burke",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7f/10x22-19.jpg/revision/latest?cb=20140516211645",
+  "positions": {
+   "current": [
+    "Attending Cardiothoracic Surgeon"
+   ],
+   "former": [
+    "Head of Cardiothoracic Surgery",
+    "Director of Cardiothoracic Surgery",
+    "Chief Medical Officer"
+   ],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "cardiothoracic surgeon",
   "schools": [],
   "shows": [
@@ -7677,6 +8641,7 @@
     "specialty": "Urology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Preston Burke"
  },
  {
@@ -7712,6 +8677,22 @@
   ],
   "caseCount": 68,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 27,
+    "episodeKey": "GA 14x7",
+    "episodeTitle": "Who Lives, Who Dies, Who Tells Your Story",
+    "order": 406,
+    "role": "surgical intern"
+   },
+   {
+    "count": 40,
+    "episodeKey": "GA 16x2",
+    "episodeTitle": "Back in the Saddle",
+    "order": 477,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 103,
   "family": [],
   "firstCase": {
@@ -7727,6 +8708,15 @@
   "name": "Taryn Helm",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/88/22x06-3.jpg/revision/latest?cb=20251111210047",
+  "positions": {
+   "current": [
+    "Attending General Surgeon"
+   ],
+   "former": [
+    "Bartender"
+   ],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -7790,12 +8780,29 @@
     "specialty": "Urology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Taryn Helm"
  },
  {
   "asPatient": [],
   "caseCount": 59,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 58,
+    "episodeKey": "GA 19x1",
+    "episodeTitle": "Everything Has Changed",
+    "order": 585,
+    "role": "surgical intern"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 21x18",
+    "episodeTitle": "How Do I Live",
+    "order": 659,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 48,
   "family": [
    {
@@ -7817,6 +8824,13 @@
   "name": "Jules Millin",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/74/23x05-5.jpg/revision/latest?cb=20261109084435",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -7864,6 +8878,7 @@
     "specialty": "Fetal Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Jules Millin"
  },
  {
@@ -7883,6 +8898,29 @@
   ],
   "caseCount": 58,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 31,
+    "episodeKey": "GA 9x1",
+    "episodeTitle": "Going, Going, Gone",
+    "order": 268,
+    "role": "surgical intern"
+   },
+   {
+    "count": 26,
+    "episodeKey": "GA 10x6",
+    "episodeTitle": "Map of You",
+    "order": 309,
+    "role": "surgical resident"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 10x17",
+    "episodeTitle": "Do You Know?",
+    "order": 320,
+    "role": "cardiothoracic surgeon"
+   }
+  ],
   "episodeCount": 46,
   "family": [],
   "firstCase": {
@@ -7897,6 +8935,13 @@
   "name": "Shane Ross",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9f/10x06-12.jpg/revision/latest?cb=20131008031724",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -7948,6 +8993,7 @@
     "specialty": "OB/GYN"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Shane Ross"
  },
  {
@@ -7985,6 +9031,22 @@
   ],
   "caseCount": 56,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 55,
+    "episodeKey": "GA 19x1",
+    "episodeTitle": "Everything Has Changed",
+    "order": 585,
+    "role": "surgical intern"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 21x1",
+    "episodeTitle": "If Walls Could Talk",
+    "order": 642,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 49,
   "family": [
    {
@@ -8012,6 +9074,13 @@
   "name": "Benson Kwan",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3e/23x05-7.jpg/revision/latest?cb=20261109084438",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -8067,12 +9136,29 @@
     "specialty": "Urology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Benson Kwan"
  },
  {
   "asPatient": [],
   "caseCount": 56,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 55,
+    "episodeKey": "GA 19x1",
+    "episodeTitle": "Everything Has Changed",
+    "order": 585,
+    "role": "surgical intern"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 21x1",
+    "episodeTitle": "If Walls Could Talk",
+    "order": 642,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 48,
   "family": [
    {
@@ -8112,6 +9198,13 @@
   "name": "Simone Griffith",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/86/23x02-5.jpg/revision/latest?cb=20261017033202",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -8167,6 +9260,7 @@
     "specialty": "Fetal Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Simone Griffith"
  },
  {
@@ -8199,6 +9293,22 @@
   ],
   "caseCount": 52,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 25,
+    "episodeKey": "GA 9x8",
+    "episodeTitle": "Love Turns You Upside Down",
+    "order": 282,
+    "role": "surgical intern"
+   },
+   {
+    "count": 25,
+    "episodeKey": "GA 10x7",
+    "episodeTitle": "Thriller",
+    "order": 310,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 46,
   "family": [],
   "firstCase": {
@@ -8213,6 +9323,13 @@
   "name": "Leah Murphy",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e0/13x07-13.jpg/revision/latest?cb=20161026030523",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -8264,6 +9381,7 @@
     "specialty": "Fetal Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Leah Murphy"
  },
  {
@@ -8295,6 +9413,22 @@
   ],
   "caseCount": 48,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 47,
+    "episodeKey": "GA 19x1",
+    "episodeTitle": "Everything Has Changed",
+    "order": 585,
+    "role": "surgical intern"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 21x1",
+    "episodeTitle": "If Walls Could Talk",
+    "order": 642,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 49,
   "family": [
    {
@@ -8388,6 +9522,13 @@
   "name": "Lucas Adams",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/ff/23x04-3.jpg/revision/latest?cb=20261102192215",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -8447,6 +9588,7 @@
     "specialty": "OB/GYN"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Lucas Adams"
  },
  {
@@ -8469,6 +9611,29 @@
   ],
   "caseCount": 43,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 41,
+    "episodeKey": "GA 19x1",
+    "episodeTitle": "Everything Has Changed",
+    "order": 585,
+    "role": "surgical intern"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 20x2",
+    "episodeTitle": "Keep the Family Close",
+    "order": 624,
+    "role": "cardiothoracic surgeon"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 21x1",
+    "episodeTitle": "If Walls Could Talk",
+    "order": 642,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 38,
   "family": [
    {
@@ -8490,6 +9655,14 @@
   "name": "Mika Yasuda",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1b/21x04-4.jpg/revision/latest?cb=20241011233032",
+  "positions": {
+   "current": [],
+   "former": [
+    "Surgical Intern",
+    "Bartender"
+   ],
+   "letters": "M.D."
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -8537,6 +9710,7 @@
     "specialty": "Fetal Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Mika Yasuda"
  },
  {
@@ -8568,6 +9742,15 @@
   ],
   "caseCount": 43,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 43,
+    "episodeKey": "GA 12x7",
+    "episodeTitle": "Something Against You",
+    "order": 358,
+    "role": "cardiothoracic surgeon"
+   }
+  ],
   "episodeCount": 48,
   "family": [
    {
@@ -8589,6 +9772,13 @@
   "name": "Nathan Riggs",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/40/14x01-2.jpg/revision/latest?cb=20170911191756",
+  "positions": {
+   "current": [
+    "Attending Cardiothoracic Surgeon"
+   ],
+   "former": [],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "cardiothoracic surgeon",
   "schools": [],
   "shows": [
@@ -8644,6 +9834,7 @@
     "specialty": "Psychiatry"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Nathan Riggs"
  },
  {
@@ -8661,6 +9852,15 @@
   ],
   "caseCount": 37,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 37,
+    "episodeKey": "GA 2x25",
+    "episodeTitle": "17 Seconds",
+    "order": 33,
+    "role": "cardiothoracic surgeon"
+   }
+  ],
   "episodeCount": 23,
   "family": [],
   "firstCase": {
@@ -8675,6 +9875,15 @@
   "name": "Erica Hahn",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4a/5x01-29.jpg/revision/latest?cb=20140924120705",
+  "positions": {
+   "current": [
+    "Attending Cardiothoracic Surgeon"
+   ],
+   "former": [
+    "Head of Cardiothoracic Surgery"
+   ],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "cardiothoracic surgeon",
   "schools": [],
   "shows": [
@@ -8710,12 +9919,22 @@
     "specialty": "Trauma Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Erica Hahn"
  },
  {
   "asPatient": [],
   "caseCount": 33,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 33,
+    "episodeKey": "GA 14x8",
+    "episodeTitle": "Out of Nowhere",
+    "order": 407,
+    "role": "ob/gyn"
+   }
+  ],
   "episodeCount": 122,
   "family": [
    {
@@ -8792,6 +10011,13 @@
   "name": "Carina DeLuca",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ad/S197x07-62.jpg/revision/latest?cb=20240511113139",
+  "positions": {
+   "current": [
+    "Attending OB/GYN"
+   ],
+   "former": [],
+   "letters": "M.D., F.A.C.O.G."
+  },
   "role": "ob/gyn",
   "schools": [],
   "shows": [
@@ -8835,6 +10061,7 @@
     "specialty": "Neurosurgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Carina DeLuca"
  },
  {
@@ -8953,6 +10180,15 @@
   ],
   "caseCount": 32,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 32,
+    "episodeKey": "GA 11x1",
+    "episodeTitle": "I Must Have Lost It on the Wind",
+    "order": 328,
+    "role": "fetal surgeon"
+   }
+  ],
   "episodeCount": 15,
   "family": [],
   "firstCase": {
@@ -8968,6 +10204,13 @@
   "name": "Nicole Herman",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e6/14x23-9.jpg/revision/latest?cb=20180511221954",
+  "positions": {
+   "current": [],
+   "former": [
+    "Head of Fetal Surgery"
+   ],
+   "letters": "M.D., F.A.C.O.G."
+  },
   "role": "fetal surgeon",
   "schools": [],
   "shows": [
@@ -8999,6 +10242,7 @@
     "specialty": "Trauma Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Nicole Herman"
  },
  {
@@ -9076,6 +10320,15 @@
   ],
   "caseCount": 30,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 30,
+    "episodeKey": "GA 14x3",
+    "episodeTitle": "Go Big or Go Home",
+    "order": 402,
+    "role": "neurosurgeon"
+   }
+  ],
   "episodeCount": 65,
   "family": [
    {
@@ -9097,6 +10350,16 @@
   "name": "Tom Koracick",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/58/19x05-12.jpg/revision/latest?cb=20221026020838",
+  "positions": {
+   "current": [
+    "Attending Neurosurgeon"
+   ],
+   "former": [
+    "Chief Medical Officer",
+    "Head of Neurosurgery"
+   ],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "neurosurgeon",
   "schools": [],
   "shows": [
@@ -9136,6 +10399,7 @@
     "specialty": "Trauma Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Tom Koracick"
  },
  {
@@ -9165,6 +10429,22 @@
   ],
   "caseCount": 28,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 27,
+    "episodeKey": "GA 16x9",
+    "episodeTitle": "Let’s All Go to the Bar",
+    "order": 484,
+    "role": "pediatric surgeon"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 17x8",
+    "episodeTitle": "It’s All Too Much",
+    "order": 527,
+    "role": "pediatric surgeon, acting as a general surgeon"
+   }
+  ],
   "episodeCount": 36,
   "family": [
    {
@@ -9205,6 +10485,15 @@
   "name": "Cormac Hayes",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/89/18x09-12.jpg/revision/latest?cb=20220225041022",
+  "positions": {
+   "current": [
+    "Attending Pediatric Surgeon"
+   ],
+   "former": [
+    "Head of Pediatric Surgery"
+   ],
+   "letters": "M.D. F.A.C.S."
+  },
   "role": "pediatric surgeon",
   "schools": [],
   "shows": [
@@ -9240,12 +10529,22 @@
     "specialty": "OB/GYN"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Cormac Hayes"
  },
  {
   "asPatient": [],
   "caseCount": 25,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 25,
+    "episodeKey": "GA 15x1",
+    "episodeTitle": "With a Wonder and a Wild Desire",
+    "order": 434,
+    "role": "orthopedic surgeon"
+   }
+  ],
   "episodeCount": 47,
   "family": [],
   "firstCase": {
@@ -9262,6 +10561,13 @@
   "name": "Nico Kim",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f3/20x03-29.jpg/revision/latest?cb=20240329122003",
+  "positions": {
+   "current": [
+    "Attending Orthopedic Surgeon"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "orthopedic surgeon",
   "schools": [],
   "shows": [
@@ -9301,6 +10607,7 @@
     "specialty": "Pediatric Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Nico Kim"
  },
  {
@@ -9359,6 +10666,22 @@
   ],
   "caseCount": 23,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 22,
+    "episodeKey": "GA 9x4",
+    "episodeTitle": "I Saw Her Standing There",
+    "order": 274,
+    "role": "surgical intern"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 9x8",
+    "episodeTitle": "Love Turns You Upside Down",
+    "order": 282,
+    "role": "general surgeon"
+   }
+  ],
   "episodeCount": 22,
   "family": [
    {
@@ -9380,6 +10703,13 @@
   "name": "Heather Brooks",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5c/10x01HeatherBrooks.png/revision/latest?cb=20130928174225",
+  "positions": {
+   "current": [
+    "Surgical Intern"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -9427,12 +10757,29 @@
     "specialty": "Unspecified"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Heather Brooks"
  },
  {
   "asPatient": [],
   "caseCount": 22,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 20,
+    "episodeKey": "GA 14x8",
+    "episodeTitle": "Out of Nowhere",
+    "order": 407,
+    "role": "surgical intern"
+   },
+   {
+    "count": 2,
+    "episodeKey": "GA 16x2",
+    "episodeTitle": "Back in the Saddle",
+    "order": 477,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 27,
   "family": [],
   "firstCase": {
@@ -9447,6 +10794,13 @@
   "name": "Dahlia Qadri",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5a/15x22-18.jpg/revision/latest?cb=20190412014701",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -9486,6 +10840,7 @@
     "specialty": "Plastic Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Dahlia Qadri"
  },
  {
@@ -9506,6 +10861,22 @@
   ],
   "caseCount": 21,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 17,
+    "episodeKey": "GA 14x17",
+    "episodeTitle": "One Day Like This",
+    "order": 418,
+    "role": "transplant surgeon"
+   },
+   {
+    "count": 4,
+    "episodeKey": "GA 18x17",
+    "episodeTitle": "I’ll Cover You",
+    "order": 579,
+    "role": "general surgeon"
+   }
+  ],
   "episodeCount": 42,
   "family": [
    {
@@ -9545,6 +10916,15 @@
   "name": "Nick Marsh",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c3/NickMarshS22-2.jpg/revision/latest?cb=20251008210228",
+  "positions": {
+   "current": [
+    "Attending Transplant Surgeon"
+   ],
+   "former": [
+    "Director of the Residency Program"
+   ],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "transplant surgeon",
   "schools": [],
   "shows": [
@@ -9576,6 +10956,7 @@
     "specialty": "Neurosurgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Nick Marsh"
  },
  {
@@ -9604,6 +10985,22 @@
   ],
   "caseCount": 18,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 14,
+    "episodeKey": "GA 14x8",
+    "episodeTitle": "Out of Nowhere",
+    "order": 407,
+    "role": "surgical intern"
+   },
+   {
+    "count": 4,
+    "episodeKey": "GA 16x3",
+    "episodeTitle": "Reunited",
+    "order": 478,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 30,
   "family": [],
   "firstCase": {
@@ -9619,6 +11016,15 @@
   "name": "Casey Parker",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/27/S193x01-19.jpg/revision/latest?cb=20200111042837",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [
+    "Air Force"
+   ],
+   "letters": "*M.D. *Lieutenant (inactive)"
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -9658,6 +11064,7 @@
     "specialty": "Orthopedic Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Casey Parker"
  },
  {
@@ -9783,6 +11190,15 @@
   ],
   "caseCount": 18,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 18,
+    "episodeKey": "GA 8x5",
+    "episodeTitle": "Loss, Love and Legacy",
+    "order": 227,
+    "role": "urologist"
+   }
+  ],
   "episodeCount": 98,
   "family": [
    {
@@ -9859,6 +11275,14 @@
   "name": "Catherine Fox",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/56/23x01-13.jpg/revision/latest?cb=20261006001253",
+  "positions": {
+   "current": [
+    "Attending Urologist",
+    "Board Chairman"
+   ],
+   "former": [],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "urologist",
   "schools": [],
   "shows": [
@@ -9890,12 +11314,22 @@
     "specialty": "Cardiothoracic Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Catherine Fox"
  },
  {
   "asPatient": [],
   "caseCount": 16,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 16,
+    "episodeKey": "GA 20x3",
+    "episodeTitle": "Walk on the Ocean",
+    "order": 626,
+    "role": "pediatric surgeon"
+   }
+  ],
   "episodeCount": 12,
   "family": [
    {
@@ -9918,6 +11352,13 @@
   "name": "Monica Beltran",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/57/21x16-6.jpg/revision/latest?cb=20250423174644",
+  "positions": {
+   "current": [
+    "Attending Pediatric Surgeon"
+   ],
+   "former": [],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "pediatric surgeon",
   "schools": [],
   "shows": [
@@ -9945,12 +11386,22 @@
     "specialty": "Orthopedic Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Monica Beltran"
  },
  {
   "asPatient": [],
   "caseCount": 16,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 16,
+    "episodeKey": "GA 11x21",
+    "episodeTitle": "How to Save a Life",
+    "order": 348,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 20,
   "family": [],
   "firstCase": {
@@ -9967,6 +11418,13 @@
   "name": "Penelope Blake",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e2/12x21-3.jpg/revision/latest?cb=20160411224119",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -10022,6 +11480,7 @@
     "specialty": "Otolaryngology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Penelope Blake"
  },
  {
@@ -10041,6 +11500,22 @@
   ],
   "caseCount": 16,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 12,
+    "episodeKey": "GA 4x1",
+    "episodeTitle": "A Change is Gonna Come",
+    "order": 61,
+    "role": "surgical intern"
+   },
+   {
+    "count": 4,
+    "episodeKey": "GA 6x3",
+    "episodeTitle": "I Always Feel Like Somebody’s Watchin' Me",
+    "order": 132,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 36,
   "family": [
    {
@@ -10062,6 +11537,13 @@
   "name": "Steve Mostow",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/76/5x08-4.jpg/revision/latest?cb=20180402072017",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -10101,6 +11583,7 @@
     "specialty": "Orthopedic Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Steve Mostow"
  },
  {
@@ -10120,6 +11603,15 @@
   ],
   "caseCount": 14,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 14,
+    "episodeKey": "GA 11x24",
+    "episodeTitle": "Time Stops",
+    "order": 350,
+    "role": "surgical intern"
+   }
+  ],
   "episodeCount": 19,
   "family": [],
   "firstCase": {
@@ -10135,6 +11627,13 @@
   "name": "Isaac Cross",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/18/12x04-28.jpg/revision/latest?cb=20151002230124",
+  "positions": {
+   "current": [
+    "Surgical Intern"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -10186,12 +11685,22 @@
     "specialty": "Otolaryngology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Isaac Cross"
  },
  {
   "asPatient": [],
   "caseCount": 12,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 12,
+    "episodeKey": "GA 4x12",
+    "episodeTitle": "Where the Wild Things Are",
+    "order": 80,
+    "role": "psychiatrist"
+   }
+  ],
   "episodeCount": 10,
   "family": [],
   "firstCase": {
@@ -10206,6 +11715,13 @@
   "name": "Katharine Wyatt",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/cc/4x13-3.jpg/revision/latest?cb=20171015072623",
+  "positions": {
+   "current": [
+    "Attending Psychiatrist"
+   ],
+   "former": [],
+   "letters": "M.D., Ph.D."
+  },
   "role": "psychiatrist",
   "schools": [],
   "shows": [
@@ -10221,12 +11737,22 @@
     "specialty": "Psychiatry"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Katharine Wyatt"
  },
  {
   "asPatient": [],
   "caseCount": 12,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 12,
+    "episodeKey": "GA 16x15",
+    "episodeTitle": "Snowblind",
+    "order": 496,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 23,
   "family": [],
   "firstCase": {
@@ -10241,6 +11767,13 @@
   "name": "Mabel Tseng",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/01/18x13MabelTseng.png/revision/latest?cb=20230330151541",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -10284,6 +11817,7 @@
     "specialty": "Unspecified"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Mabel Tseng"
  },
  {
@@ -10301,6 +11835,15 @@
   ],
   "caseCount": 12,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 12,
+    "episodeKey": "GA 6x5",
+    "episodeTitle": "Invasion",
+    "order": 136,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 11,
   "family": [],
   "firstCase": {
@@ -10316,6 +11859,13 @@
   "name": "Reed Adamson",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a8/6x05-9.jpg/revision/latest?cb=20180402174929",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -10363,12 +11913,22 @@
     "specialty": "Pediatric Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Reed Adamson"
  },
  {
   "asPatient": [],
   "caseCount": 12,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 12,
+    "episodeKey": "GA 17x1",
+    "episodeTitle": "All Tomorrow’s Parties",
+    "order": 514,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 20,
   "family": [],
   "firstCase": {
@@ -10383,6 +11943,13 @@
   "name": "Zander Perez",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d3/ZanderPerezIB.jpg/revision/latest?cb=20211217080741",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -10418,6 +11985,7 @@
     "specialty": "Transplant Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Zander Perez"
  },
  {
@@ -10436,6 +12004,22 @@
   ],
   "caseCount": 11,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 7,
+    "episodeKey": "GA 12x4",
+    "episodeTitle": "Old Time Rock and Roll",
+    "order": 355,
+    "role": "surgical intern"
+   },
+   {
+    "count": 4,
+    "episodeKey": "GA 16x9",
+    "episodeTitle": "Let’s All Go to the Bar",
+    "order": 484,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 20,
   "family": [],
   "firstCase": {
@@ -10450,6 +12034,13 @@
   "name": "Hannah Brody",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4e/16x13-35.jpg/revision/latest?cb=20200201085340",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -10489,12 +12080,29 @@
     "specialty": "Trauma Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Hannah Brody"
  },
  {
   "asPatient": [],
   "caseCount": 11,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 8,
+    "episodeKey": "GA 7x13",
+    "episodeTitle": "Don’t Deceive Me (Please Don’t Go)",
+    "order": 200,
+    "role": "ob/gyn"
+   },
+   {
+    "count": 3,
+    "episodeKey": "GA 7x14",
+    "episodeTitle": "P.Y.T. (Pretty Young Thing)",
+    "order": 202,
+    "role": "perinatologist"
+   }
+  ],
   "episodeCount": 8,
   "family": [],
   "firstCase": {
@@ -10509,6 +12117,15 @@
   "name": "Lucy Fields",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/43/7x21-6.png/revision/latest?cb=20130421140420",
+  "positions": {
+   "current": [
+    "Attending OB/GYN",
+    "Maternal-Fetal Medicine Fellow",
+    "Director"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "ob/gyn",
   "schools": [],
   "shows": [
@@ -10556,6 +12173,7 @@
     "specialty": "Trauma Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Lucy Fields"
  },
  {
@@ -10601,6 +12219,15 @@
   ],
   "caseCount": 10,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 10,
+    "episodeKey": "GA 6x5",
+    "episodeTitle": "Invasion",
+    "order": 136,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 14,
   "family": [],
   "firstCase": {
@@ -10615,6 +12242,13 @@
   "name": "Charles Percy",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/33/6x23CharlesPercy.png/revision/latest?cb=20130716104401",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -10658,12 +12292,22 @@
     "specialty": "Pediatric Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Charles Percy"
  },
  {
   "asPatient": [],
   "caseCount": 9,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 9,
+    "episodeKey": "GA 7x1",
+    "episodeTitle": "With You I’m Born Again",
+    "order": 177,
+    "role": "psychiatrist"
+   }
+  ],
   "episodeCount": 7,
   "family": [],
   "firstCase": {
@@ -10679,6 +12323,14 @@
   "name": "Andrew Perkins",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4a/7x22AndrewPerkins.png/revision/latest?cb=20130712213352",
+  "positions": {
+   "current": [
+    "Trauma Counselor",
+    "Attending Psychiatrist"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "psychiatrist",
   "schools": [],
   "shows": [
@@ -10698,12 +12350,29 @@
     "specialty": "Cardiothoracic Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Andrew Perkins"
  },
  {
   "asPatient": [],
   "caseCount": 9,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 8,
+    "episodeKey": "GA 4x1",
+    "episodeTitle": "A Change is Gonna Come",
+    "order": 61,
+    "role": "surgical intern"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 6x23",
+    "episodeTitle": "Sanctuary",
+    "order": 175,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 24,
   "family": [],
   "firstCase": {
@@ -10718,6 +12387,13 @@
   "name": "Graciella Guzman",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/29/6x05GraciellaGuzman.png/revision/latest?cb=20130506181827",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -10753,12 +12429,22 @@
     "specialty": "Plastic Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Graciella Guzman"
  },
  {
   "asPatient": [],
   "caseCount": 8,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 8,
+    "episodeKey": "GA 5x17",
+    "episodeTitle": "I Will Follow You Into the Dark",
+    "order": 117,
+    "role": "neurosurgeon"
+   }
+  ],
   "episodeCount": 7,
   "family": [],
   "firstCase": {
@@ -10773,6 +12459,13 @@
   "name": "Jim Nelson",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3c/6x18JimNelson.png/revision/latest?cb=20130828100518",
+  "positions": {
+   "current": [
+    "Attending Neurosurgeon"
+   ],
+   "former": [],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "neurosurgeon",
   "schools": [],
   "shows": [
@@ -10792,12 +12485,22 @@
     "specialty": "Orthopedic Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Jim Nelson"
  },
  {
   "asPatient": [],
   "caseCount": 8,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 8,
+    "episodeKey": "GA 18x7",
+    "episodeTitle": "Today Was a Fairytale",
+    "order": 559,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 9,
   "family": [],
   "firstCase": {
@@ -10812,6 +12515,13 @@
   "name": "Jordan Wright",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/91/18x10-11.jpg/revision/latest?cb=20220301220710",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -10847,12 +12557,22 @@
     "specialty": "Unspecified"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Jordan Wright (Character)"
  },
  {
   "asPatient": [],
   "caseCount": 8,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 8,
+    "episodeKey": "GA 7x8",
+    "episodeTitle": "Something’s Gotta Give",
+    "order": 191,
+    "role": "pediatric surgeon"
+   }
+  ],
   "episodeCount": 8,
   "family": [],
   "firstCase": {
@@ -10867,6 +12587,15 @@
   "name": "Robert Stark",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ef/7x08-15.jpg/revision/latest?cb=20180404103240",
+  "positions": {
+   "current": [
+    "Attending Pediatric Surgeon"
+   ],
+   "former": [
+    "Head of Pediatric Surgery"
+   ],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "pediatric surgeon",
   "schools": [],
   "shows": [
@@ -10894,6 +12623,7 @@
     "specialty": "Trauma Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Robert Stark"
  },
  {
@@ -10916,6 +12646,15 @@
   ],
   "caseCount": 8,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 8,
+    "episodeKey": "GA 5x8",
+    "episodeTitle": "These Ties That Bind",
+    "order": 96,
+    "role": "surgical intern"
+   }
+  ],
   "episodeCount": 8,
   "family": [],
   "firstCase": {
@@ -10932,6 +12671,13 @@
   "name": "Sadie Harris",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d7/5x08-13.jpg/revision/latest?cb=20180402072516",
+  "positions": {
+   "current": [],
+   "former": [
+    "Surgical Intern"
+   ],
+   "letters": "M.D."
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -10967,12 +12713,29 @@
     "specialty": "Pediatric Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Sadie Harris"
  },
  {
   "asPatient": [],
   "caseCount": 7,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 5,
+    "episodeKey": "GA 17x5",
+    "episodeTitle": "Fight the Power",
+    "order": 521,
+    "role": "surgical intern"
+   },
+   {
+    "count": 2,
+    "episodeKey": "GA 18x4",
+    "episodeTitle": "With a Little Help From My Friends",
+    "order": 553,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 8,
   "family": [],
   "firstCase": {
@@ -10987,6 +12750,15 @@
   "name": "Reza Khan",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/17x03RezaKhan.png/revision/latest?cb=20201129141526",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [
+    "Vascular Surgeon"
+   ],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -11014,12 +12786,22 @@
     "specialty": "Trauma Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Reza Khan"
  },
  {
   "asPatient": [],
   "caseCount": 7,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 7,
+    "episodeKey": "GA 5x6",
+    "episodeTitle": "Life During Wartime",
+    "order": 93,
+    "role": "surgical intern"
+   }
+  ],
   "episodeCount": 14,
   "family": [],
   "firstCase": {
@@ -11034,6 +12816,13 @@
   "name": "Ryan Spalding",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/77/6x05Ryan.png/revision/latest?cb=20130506180709",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -11053,12 +12842,29 @@
     "specialty": "General Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Ryan Spalding"
  },
  {
   "asPatient": [],
   "caseCount": 7,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 3,
+    "episodeKey": "GA 17x10",
+    "episodeTitle": "Breathe",
+    "order": 531,
+    "role": "surgical intern"
+   },
+   {
+    "count": 4,
+    "episodeKey": "GA 18x1",
+    "episodeTitle": "Here Comes the Sun",
+    "order": 547,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 11,
   "family": [
    {
@@ -11080,6 +12886,13 @@
   "name": "Sara Ortiz",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/6e/18x02-16.jpg/revision/latest?cb=20211008053930",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -11123,6 +12936,7 @@
     "specialty": "Trauma Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Sara Ortiz"
  },
  {
@@ -11153,6 +12967,15 @@
   ],
   "caseCount": 6,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 6,
+    "episodeKey": "GA 16x2",
+    "episodeTitle": "Back in the Saddle",
+    "order": 477,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 10,
   "family": [
    {
@@ -11174,6 +12997,13 @@
   "name": "Blake Simms",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/07/16x13-38.jpg/revision/latest?cb=20200201085427",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -11209,12 +13039,36 @@
     "specialty": "Trauma Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Blake Simms"
  },
  {
   "asPatient": [],
   "caseCount": 6,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 13x9",
+    "episodeTitle": "You Haven’t Done Nothin'",
+    "order": 384,
+    "role": "surgeon"
+   },
+   {
+    "count": 3,
+    "episodeKey": "GA 13x11",
+    "episodeTitle": "Jukebox Hero",
+    "order": 386,
+    "role": "sports medicine"
+   },
+   {
+    "count": 2,
+    "episodeKey": "GA 13x13",
+    "episodeTitle": "It Only Gets Much Worse",
+    "order": 388,
+    "role": "orthopedic surgeon"
+   }
+  ],
   "episodeCount": 11,
   "family": [],
   "firstCase": {
@@ -11230,6 +13084,17 @@
   "name": "Eliza Minnick",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5f/13x14-4.jpg/revision/latest?cb=20170211000438",
+  "positions": {
+   "current": [
+    "Attending Sports Medicine Orthopedic Surgeon",
+    "Education Consultant"
+   ],
+   "former": [
+    "Director of the Residency Program",
+    "Curriculum Director"
+   ],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "sports medicine",
   "schools": [],
   "shows": [
@@ -11265,12 +13130,22 @@
     "specialty": "Neurosurgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Eliza Minnick"
  },
  {
   "asPatient": [],
   "caseCount": 6,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 6,
+    "episodeKey": "GA 11x5",
+    "episodeTitle": "Bend & Break",
+    "order": 332,
+    "role": "ob/gyn resident"
+   }
+  ],
   "episodeCount": 3,
   "family": [],
   "firstCase": {
@@ -11285,6 +13160,13 @@
   "name": "Graham Maddox",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/09/11x08GrahamMaddox.png/revision/latest?cb=20141204181659",
+  "positions": {
+   "current": [
+    "OB/GYN Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "ob/gyn resident",
   "schools": [],
   "shows": [
@@ -11308,12 +13190,22 @@
     "specialty": "Trauma Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Graham Maddox"
  },
  {
   "asPatient": [],
   "caseCount": 6,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 6,
+    "episodeKey": "GA 4x1",
+    "episodeTitle": "A Change is Gonna Come",
+    "order": 61,
+    "role": "surgical intern"
+   }
+  ],
   "episodeCount": 19,
   "family": [],
   "firstCase": {
@@ -11328,6 +13220,13 @@
   "name": "Laura",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/6d/511InternLaura.png/revision/latest?cb=20220517140358",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D"
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -11359,6 +13258,7 @@
     "specialty": "Trauma Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Laura"
  },
  {
@@ -11378,6 +13278,15 @@
   ],
   "caseCount": 6,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 6,
+    "episodeKey": "GA 4x1",
+    "episodeTitle": "A Change is Gonna Come",
+    "order": 61,
+    "role": "surgical intern"
+   }
+  ],
   "episodeCount": 26,
   "family": [
    {
@@ -11399,6 +13308,13 @@
   "name": "Megan Nowland",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/02/6x13MeganMostow.png/revision/latest?cb=20130822074543",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -11430,12 +13346,22 @@
     "specialty": "General Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Megan Nowland"
  },
  {
   "asPatient": [],
   "caseCount": 6,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 6,
+    "episodeKey": "GA 11x24",
+    "episodeTitle": "Time Stops",
+    "order": 350,
+    "role": "surgical intern"
+   }
+  ],
   "episodeCount": 6,
   "family": [],
   "firstCase": {
@@ -11451,6 +13377,13 @@
   "name": "Mitchell Spencer",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/31/12x04-29.jpg/revision/latest?cb=20151002230125",
+  "positions": {
+   "current": [
+    "Surgical Intern"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -11494,6 +13427,7 @@
     "specialty": "Psychiatry"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Mitchell Spencer"
  },
  {
@@ -11513,6 +13447,15 @@
   ],
   "caseCount": 6,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 6,
+    "episodeKey": "GA 4x1",
+    "episodeTitle": "A Change is Gonna Come",
+    "order": 61,
+    "role": "surgical intern"
+   }
+  ],
   "episodeCount": 22,
   "family": [],
   "firstCase": {
@@ -11527,6 +13470,13 @@
   "name": "Pierce Halley",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ad/505InternPierce.png/revision/latest?cb=20220517140916",
+  "positions": {
+   "current": [],
+   "former": [
+    "Surgical Resident"
+   ],
+   "letters": "M.D."
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -11546,12 +13496,29 @@
     "specialty": "General Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Pierce Halley"
  },
  {
   "asPatient": [],
   "caseCount": 6,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 4,
+    "episodeKey": "GA 1x8",
+    "episodeTitle": "Save Me",
+    "order": 7,
+    "role": "psychiatrist"
+   },
+   {
+    "count": 2,
+    "episodeKey": "GA 2x7",
+    "episodeTitle": "Something to Talk About",
+    "order": 15,
+    "role": "psychiatric resident"
+   }
+  ],
   "episodeCount": 8,
   "family": [],
   "firstCase": {
@@ -11566,6 +13533,13 @@
   "name": "Raj Sen",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/93/13x14RajSen.png/revision/latest?cb=20170302145233",
+  "positions": {
+   "current": [
+    "Attending Psychiatrist"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "psychiatrist",
   "schools": [],
   "shows": [
@@ -11601,12 +13575,22 @@
     "specialty": "Plastic Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Raj Sen"
  },
  {
   "asPatient": [],
   "caseCount": 6,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 6,
+    "episodeKey": "GA 5x18",
+    "episodeTitle": "Stand By Me",
+    "order": 119,
+    "role": "surgical oncologist"
+   }
+  ],
   "episodeCount": 5,
   "family": [],
   "firstCase": {
@@ -11622,6 +13606,13 @@
   "name": "Rebecca Swender",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/89/5x23-6.jpg/revision/latest?cb=20180402130243",
+  "positions": {
+   "current": [
+    "Attending Surgical Oncologist"
+   ],
+   "former": [],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "surgical oncologist",
   "schools": [],
   "shows": [
@@ -11645,6 +13636,7 @@
     "specialty": "General Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Rebecca Swender"
  },
  {
@@ -11674,6 +13666,15 @@
   ],
   "caseCount": 6,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 6,
+    "episodeKey": "GA 14x7",
+    "episodeTitle": "Who Lives, Who Dies, Who Tells Your Story",
+    "order": 406,
+    "role": "surgical intern"
+   }
+  ],
   "episodeCount": 16,
   "family": [
    {
@@ -11696,6 +13697,13 @@
   "name": "Vikram Roy",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f4/15x03-54.jpg/revision/latest?cb=20181005191013",
+  "positions": {
+   "current": [],
+   "former": [
+    "Surgical Intern"
+   ],
+   "letters": "M.D."
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -11727,12 +13735,29 @@
     "specialty": "Cardiothoracic Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Vikram Roy"
  },
  {
   "asPatient": [],
   "caseCount": 5,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 3,
+    "episodeKey": "GA 17x12",
+    "episodeTitle": "Sign O' the Times",
+    "order": 535,
+    "role": "surgical intern"
+   },
+   {
+    "count": 2,
+    "episodeKey": "GA 18x3",
+    "episodeTitle": "Hotter Than Hell",
+    "order": 551,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 8,
   "family": [],
   "firstCase": {
@@ -11747,6 +13772,13 @@
   "name": "James Chee",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ce/17x12-8.jpg/revision/latest?cb=20210401000753",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -11778,12 +13810,22 @@
     "specialty": "Unspecified"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "James Chee"
  },
  {
   "asPatient": [],
   "caseCount": 5,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 5,
+    "episodeKey": "GA 9x6",
+    "episodeTitle": "Second Opinion",
+    "order": 277,
+    "role": "cardiothoracic surgeon"
+   }
+  ],
   "episodeCount": 4,
   "family": [],
   "firstCase": {
@@ -11798,6 +13840,15 @@
   "name": "Jeff Russell",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ac/9x18-14.jpg/revision/latest?cb=20130717123925",
+  "positions": {
+   "current": [
+    "Attending Cardiothoracic Surgeon"
+   ],
+   "former": [
+    "Head of Cardiothoracic Surgery"
+   ],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "cardiothoracic surgeon",
   "schools": [],
   "shows": [
@@ -11817,12 +13868,22 @@
     "specialty": "Pediatric Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Jeff Russell"
  },
  {
   "asPatient": [],
   "caseCount": 5,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 5,
+    "episodeKey": "GA 2x15",
+    "episodeTitle": "Break on Through",
+    "order": 23,
+    "role": "er resident"
+   }
+  ],
   "episodeCount": 10,
   "family": [],
   "firstCase": {
@@ -11837,6 +13898,13 @@
   "name": "Jeremy Bennett",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a1/404ERResident.png/revision/latest?cb=20220514140428",
+  "positions": {
+   "current": [
+    "Emergency Medicine Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "er resident",
   "schools": [],
   "shows": [
@@ -11856,12 +13924,22 @@
     "specialty": "Cardiothoracic Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Jeremy Bennett"
  },
  {
   "asPatient": [],
   "caseCount": 5,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 5,
+    "episodeKey": "GA 4x1",
+    "episodeTitle": "A Change is Gonna Come",
+    "order": 61,
+    "role": "surgical intern"
+   }
+  ],
   "episodeCount": 19,
   "family": [],
   "firstCase": {
@@ -11876,6 +13954,13 @@
   "name": "Leo Byrider",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/18/518InternLeo.png/revision/latest?cb=20220517140734",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -11899,6 +13984,7 @@
     "specialty": "Trauma Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Leo Byrider"
  },
  {
@@ -11950,6 +14036,15 @@
   ],
   "caseCount": 5,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 5,
+    "episodeKey": "GA 14x5",
+    "episodeTitle": "Danger Zone",
+    "order": 404,
+    "role": "trauma surgeon"
+   }
+  ],
   "episodeCount": 17,
   "family": [
    {
@@ -12001,6 +14096,13 @@
   "name": "Megan Hunt",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a6/18x06-5.jpg/revision/latest?cb=20211110201927",
+  "positions": {
+   "current": [
+    "Attending Trauma Surgeon"
+   ],
+   "former": [],
+   "letters": "*M.D. *Lieutenant (inactive)"
+  },
   "role": "trauma surgeon",
   "schools": [],
   "shows": [
@@ -12036,12 +14138,22 @@
     "specialty": "Urology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Megan Hunt"
  },
  {
   "asPatient": [],
   "caseCount": 4,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 4,
+    "episodeKey": "GA 4x1",
+    "episodeTitle": "A Change is Gonna Come",
+    "order": 61,
+    "role": "surgical intern"
+   }
+  ],
   "episodeCount": 16,
   "family": [],
   "firstCase": {
@@ -12056,6 +14168,13 @@
   "name": "Claire",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/86/505InternClaire.png/revision/latest?cb=20220517141115",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -12071,12 +14190,22 @@
     "specialty": "Unspecified"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Claire (Intern)"
  },
  {
   "asPatient": [],
   "caseCount": 4,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 4,
+    "episodeKey": "GA 4x1",
+    "episodeTitle": "A Change is Gonna Come",
+    "order": 61,
+    "role": "surgical intern"
+   }
+  ],
   "episodeCount": 18,
   "family": [],
   "firstCase": {
@@ -12091,6 +14220,13 @@
   "name": "Dani Mandvi",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b2/515InternDani.png/revision/latest?cb=20220517140525",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -12114,12 +14250,22 @@
     "specialty": "Trauma Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Dani Mandvi"
  },
  {
   "asPatient": [],
   "caseCount": 4,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 4,
+    "episodeKey": "GA 4x1",
+    "episodeTitle": "A Change is Gonna Come",
+    "order": 61,
+    "role": "surgical intern"
+   }
+  ],
   "episodeCount": 9,
   "family": [],
   "firstCase": {
@@ -12134,6 +14280,13 @@
   "name": "Lucy",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c7/401InternLucy.png/revision/latest?cb=20220521111722",
+  "positions": {
+   "current": [
+    "Surgical Intern"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -12161,12 +14314,22 @@
     "specialty": "Unspecified"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Lucy"
  },
  {
   "asPatient": [],
   "caseCount": 4,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 4,
+    "episodeKey": "GA 14x8",
+    "episodeTitle": "Out of Nowhere",
+    "order": 407,
+    "role": "surgical intern"
+   }
+  ],
   "episodeCount": 12,
   "family": [],
   "firstCase": {
@@ -12182,6 +14345,13 @@
   "name": "Sam Bello",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7d/14x19-3.jpg/revision/latest?cb=20180402231432",
+  "positions": {
+   "current": [
+    "Surgical Intern"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -12209,12 +14379,29 @@
     "specialty": "Trauma Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Sam Bello"
  },
  {
   "asPatient": [],
   "caseCount": 4,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 3,
+    "episodeKey": "GA 2x15",
+    "episodeTitle": "Break on Through",
+    "order": 23,
+    "role": "surgical resident"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 21x1",
+    "episodeTitle": "If Walls Could Talk",
+    "order": 642,
+    "role": "general surgeon"
+   }
+  ],
   "episodeCount": 11,
   "family": [],
   "firstCase": {
@@ -12229,6 +14416,15 @@
   "name": "Sydney Heron",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f7/SydneyHeronIB.jpeg/revision/latest?cb=20240929081026",
+  "positions": {
+   "current": [
+    "Attending General Surgeon"
+   ],
+   "former": [
+    "Director of the Residency Program"
+   ],
+   "letters": "M.D."
+  },
   "role": "general surgeon",
   "schools": [],
   "shows": [
@@ -12252,12 +14448,22 @@
     "specialty": "Neurosurgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Sydney Heron"
  },
  {
   "asPatient": [],
   "caseCount": 3,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 3,
+    "episodeKey": "GA 9x23",
+    "episodeTitle": "Readiness is All",
+    "order": 302,
+    "role": "ob/gyn"
+   }
+  ],
   "episodeCount": 2,
   "family": [],
   "firstCase": {
@@ -12272,6 +14478,13 @@
   "name": "Connie Ryan",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a2/9x23Connie.png/revision/latest?cb=20130514165247",
+  "positions": {
+   "current": [
+    "Attending OB/GYN"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "ob/gyn",
   "schools": [],
   "shows": [
@@ -12291,12 +14504,29 @@
     "specialty": "General Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Connie Ryan"
  },
  {
   "asPatient": [],
   "caseCount": 3,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 2,
+    "episodeKey": "GA 16x4",
+    "episodeTitle": "It’s Raining Men",
+    "order": 479,
+    "role": "surgical resident"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 16x6",
+    "episodeTitle": "Whistlin' Past the Graveyard",
+    "order": 481,
+    "role": "surgical intern"
+   }
+  ],
   "episodeCount": 3,
   "family": [],
   "firstCase": {
@@ -12312,6 +14542,13 @@
   "name": "Doug Miller",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a6/16x04-4.jpg/revision/latest?cb=20191001071553",
+  "positions": {
+   "current": [
+    "Surgical Intern"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -12339,12 +14576,29 @@
     "specialty": "Unspecified"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Doug Miller"
  },
  {
   "asPatient": [],
   "caseCount": 3,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 1x2",
+    "episodeTitle": "The First Cut Is the Deepest",
+    "order": 1,
+    "role": "ob/gyn intern"
+   },
+   {
+    "count": 2,
+    "episodeKey": "GA 6x3",
+    "episodeTitle": "I Always Feel Like Somebody’s Watchin' Me",
+    "order": 132,
+    "role": "ob/gyn"
+   }
+  ],
   "episodeCount": 3,
   "family": [],
   "firstCase": {
@@ -12359,6 +14613,13 @@
   "name": "Elizabeth Chen",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f6/6x11ElizabethChen.png/revision/latest?cb=20130728083719",
+  "positions": {
+   "current": [
+    "Attending OB/GYN"
+   ],
+   "former": [],
+   "letters": "M.D., F.A.C.O.G."
+  },
   "role": "ob/gyn",
   "schools": [],
   "shows": [
@@ -12394,6 +14655,7 @@
     "specialty": "Plastic Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Elizabeth Chen"
  },
  {
@@ -12616,6 +14878,22 @@
   ],
   "caseCount": 3,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 2,
+    "episodeKey": "GA 6x15",
+    "episodeTitle": "The Time Warp",
+    "order": 158,
+    "role": "surgical resident"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 8x13",
+    "episodeTitle": "If/Then",
+    "order": 245,
+    "role": "general surgeon"
+   }
+  ],
   "episodeCount": 30,
   "family": [
    {
@@ -12673,6 +14951,14 @@
   "name": "Ellis Grey",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/52/EllisGreyIB.png/revision/latest?cb=20140712184607",
+  "positions": {
+   "current": [
+    "Attending General Surgeon",
+    "Author"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -12692,6 +14978,7 @@
     "specialty": "Unspecified"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Ellis Grey"
  },
  {
@@ -12713,6 +15000,15 @@
   ],
   "caseCount": 3,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 3,
+    "episodeKey": "GA 9x18",
+    "episodeTitle": "Idle Hands",
+    "order": 297,
+    "role": "ob/gyn resident"
+   }
+  ],
   "episodeCount": 7,
   "family": [],
   "firstCase": {
@@ -12727,6 +15023,13 @@
   "name": "Jason Myers",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/eb/JasonMyersIB.png/revision/latest?cb=20131027133042",
+  "positions": {
+   "current": [
+    "OB/GYN Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "ob/gyn resident",
   "schools": [],
   "shows": [
@@ -12754,12 +15057,22 @@
     "specialty": "Trauma Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Jason Myers"
  },
  {
   "asPatient": [],
   "caseCount": 3,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 3,
+    "episodeKey": "GA 18x1",
+    "episodeTitle": "Here Comes the Sun",
+    "order": 547,
+    "role": "plastic surgeon"
+   }
+  ],
   "episodeCount": 5,
   "family": [],
   "firstCase": {
@@ -12775,6 +15088,16 @@
   "name": "Michelle Lin",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c1/18x10-10.jpg/revision/latest?cb=20220301220608",
+  "positions": {
+   "current": [
+    "Head of Plastic Surgery",
+    "Attending ENT"
+   ],
+   "former": [
+    "Assistant Head of Plastic Surgery"
+   ],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "plastic surgeon",
   "schools": [],
   "shows": [
@@ -12802,12 +15125,22 @@
     "specialty": "Trauma Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Michelle Lin"
  },
  {
   "asPatient": [],
   "caseCount": 3,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 3,
+    "episodeKey": "GA 4x1",
+    "episodeTitle": "A Change is Gonna Come",
+    "order": 61,
+    "role": "surgical intern"
+   }
+  ],
   "episodeCount": 4,
   "family": [],
   "firstCase": {
@@ -12822,6 +15155,13 @@
   "name": "Mitch",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/68/403InternMitch.png/revision/latest?cb=20201117162315",
+  "positions": {
+   "current": [
+    "Surgical Intern"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -12837,6 +15177,7 @@
     "specialty": "Unspecified"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Mitch"
  },
  {
@@ -12856,6 +15197,15 @@
   ],
   "caseCount": 3,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 3,
+    "episodeKey": "GA 4x3",
+    "episodeTitle": "Let the Truth Sting",
+    "order": 65,
+    "role": "surgical intern"
+   }
+  ],
   "episodeCount": 3,
   "family": [],
   "firstCase": {
@@ -12870,6 +15220,16 @@
   "name": "Norman Shales",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a2/4x04-6.jpg/revision/latest?cb=20180331180519",
+  "positions": {
+   "current": [
+    "Psychiatry Intern"
+   ],
+   "former": [
+    "Surgical Intern",
+    "Pharmacist"
+   ],
+   "letters": "*M.D. *Pharm.D."
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -12893,12 +15253,22 @@
     "specialty": "Psychiatry"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Norman Shales"
  },
  {
   "asPatient": [],
   "caseCount": 3,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 3,
+    "episodeKey": "GA 5x8",
+    "episodeTitle": "These Ties That Bind",
+    "order": 96,
+    "role": "cardiothoracic surgeon"
+   }
+  ],
   "episodeCount": 3,
   "family": [],
   "firstCase": {
@@ -12913,6 +15283,13 @@
   "name": "Virginia Dixon",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d4/5x10-14.jpg/revision/latest?cb=20180401115500",
+  "positions": {
+   "current": [
+    "Attending Cardiothoracic Surgeon"
+   ],
+   "former": [],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "cardiothoracic surgeon",
   "schools": [],
   "shows": [
@@ -12940,12 +15317,22 @@
     "specialty": "Trauma Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Virginia Dixon"
  },
  {
   "asPatient": [],
   "caseCount": 2,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 2,
+    "episodeKey": "GA 17x10",
+    "episodeTitle": "Breathe",
+    "order": 531,
+    "role": "surgical intern"
+   }
+  ],
   "episodeCount": 3,
   "family": [
    {
@@ -12968,6 +15355,13 @@
   "name": "Alma Ortiz",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b8/17x11AlmaOrtiz.png/revision/latest?cb=20210411075049",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -12991,12 +15385,22 @@
     "specialty": "Unspecified"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Alma Ortiz"
  },
  {
   "asPatient": [],
   "caseCount": 2,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 2,
+    "episodeKey": "GA 11x24",
+    "episodeTitle": "Time Stops",
+    "order": 350,
+    "role": "surgical intern"
+   }
+  ],
   "episodeCount": 2,
   "family": [],
   "firstCase": {
@@ -13012,6 +15416,13 @@
   "name": "Audrey Shaw",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/85/11x24-33.jpg/revision/latest?cb=20150515230551",
+  "positions": {
+   "current": [
+    "Surgical Intern"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -13035,12 +15446,22 @@
     "specialty": "Neurosurgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Audrey Shaw"
  },
  {
   "asPatient": [],
   "caseCount": 2,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 2,
+    "episodeKey": "GA 16x17",
+    "episodeTitle": "Life on Mars?",
+    "order": 500,
+    "role": "psychiatrist"
+   }
+  ],
   "episodeCount": 2,
   "family": [],
   "firstCase": {
@@ -13055,6 +15476,13 @@
   "name": "Cynthia Cole",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d7/16x17-19.jpg/revision/latest?cb=20200228044242",
+  "positions": {
+   "current": [
+    "Attending Psychiatrist"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "psychiatrist",
   "schools": [],
   "shows": [
@@ -13070,12 +15498,22 @@
     "specialty": "Psychiatry"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Cynthia Cole"
  },
  {
   "asPatient": [],
   "caseCount": 2,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 2,
+    "episodeKey": "GA 5x4",
+    "episodeTitle": "Brave New World",
+    "order": 89,
+    "role": "dermatology resident"
+   }
+  ],
   "episodeCount": 2,
   "family": [],
   "firstCase": {
@@ -13090,6 +15528,13 @@
   "name": "Daisy Pepman",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f8/5x04-55.jpg/revision/latest?cb=20141108150742",
+  "positions": {
+   "current": [
+    "Dermatology Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "dermatology resident",
   "schools": [],
   "shows": [
@@ -13109,6 +15554,7 @@
     "specialty": "Unspecified"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Daisy Pepman"
  },
  {
@@ -13124,6 +15570,15 @@
   ],
   "caseCount": 2,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 2,
+    "episodeKey": "GA 20x4",
+    "episodeTitle": "Baby Can I Hold You",
+    "order": 628,
+    "role": "cardiothoracic surgeon"
+   }
+  ],
   "episodeCount": 4,
   "family": [
    {
@@ -13146,6 +15601,13 @@
   "name": "David Beckman",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ed/21x06DavidBeckman.png/revision/latest?cb=20250219224901",
+  "positions": {
+   "current": [
+    "Attending Cardiothoracic Surgeon"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "cardiothoracic surgeon",
   "schools": [],
   "shows": [
@@ -13165,12 +15627,22 @@
     "specialty": "General Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "David Beckman"
  },
  {
   "asPatient": [],
   "caseCount": 2,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 2,
+    "episodeKey": "GA 7x7",
+    "episodeTitle": "That’s Me Trying",
+    "order": 189,
+    "role": "cardiothoracic surgeon"
+   }
+  ],
   "episodeCount": 2,
   "family": [],
   "firstCase": {
@@ -13185,6 +15657,13 @@
   "name": "Dr. McQueen",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e1/812Dr.McQueen.png/revision/latest?cb=20130709043322",
+  "positions": {
+   "current": [
+    "Cardiothoracic Surgery Fellow"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "cardiothoracic surgeon",
   "schools": [],
   "shows": [
@@ -13200,12 +15679,22 @@
     "specialty": "Cardiothoracic Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Dr. McQueen"
  },
  {
   "asPatient": [],
   "caseCount": 2,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 2,
+    "episodeKey": "GA 2x6",
+    "episodeTitle": "Into You Like a Train",
+    "order": 14,
+    "role": "anesthesiologist"
+   }
+  ],
   "episodeCount": 3,
   "family": [],
   "firstCase": {
@@ -13222,6 +15711,13 @@
   "name": "Dr. Milton",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c5/6x15Anesthesiologist.png/revision/latest?cb=20130822135736",
+  "positions": {
+   "current": [
+    "Attending Anesthesiologist"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "anesthesiologist",
   "schools": [],
   "shows": [
@@ -13245,12 +15741,22 @@
     "specialty": "Neurosurgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Dr. Milton"
  },
  {
   "asPatient": [],
   "caseCount": 2,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 2,
+    "episodeKey": "GA 9x2",
+    "episodeTitle": "Remember the Time",
+    "order": 270,
+    "role": "neurosurgeon"
+   }
+  ],
   "episodeCount": 2,
   "family": [],
   "firstCase": {
@@ -13265,6 +15771,13 @@
   "name": "Dr. Ramsey",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/6a/9x02DrRamsey.png/revision/latest?cb=20130311092403",
+  "positions": {
+   "current": [
+    "Attending Neurosurgeon"
+   ],
+   "former": [],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "neurosurgeon",
   "schools": [],
   "shows": [
@@ -13280,12 +15793,29 @@
     "specialty": "Neurosurgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Dr. Ramsey"
  },
  {
   "asPatient": [],
   "caseCount": 2,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 1x7",
+    "episodeTitle": "The Self-Destruct Button",
+    "order": 6,
+    "role": "anesthesiology"
+   },
+   {
+    "count": 1,
+    "episodeKey": "GA 1x7",
+    "episodeTitle": "The Self-Destruct Button",
+    "order": 6,
+    "role": "anesthesiologist"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -13301,6 +15831,13 @@
   "name": "Dr. Taylor",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2f/107Dr.Taylor.png/revision/latest?cb=20220514111314",
+  "positions": {
+   "current": [
+    "Attending Anesthesiologist"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "anesthesiologist",
   "schools": [],
   "shows": [
@@ -13320,12 +15857,22 @@
     "specialty": "Neurosurgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Dr. Taylor"
  },
  {
   "asPatient": [],
   "caseCount": 2,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 2,
+    "episodeKey": "GA 5x20",
+    "episodeTitle": "Sweet Surrender",
+    "order": 123,
+    "role": "psychiatry resident"
+   }
+  ],
   "episodeCount": 2,
   "family": [],
   "firstCase": {
@@ -13341,6 +15888,13 @@
   "name": "Kevin Fisher",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/07/6x22DrKevin.png/revision/latest?cb=20130828140642",
+  "positions": {
+   "current": [
+    "Psychiatry Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "psychiatry resident",
   "schools": [],
   "shows": [
@@ -13364,12 +15918,22 @@
     "specialty": "Trauma Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Kevin Fisher"
  },
  {
   "asPatient": [],
   "caseCount": 2,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 2,
+    "episodeKey": "GA 8x1",
+    "episodeTitle": "Free Falling",
+    "order": 221,
+    "role": "surgical intern"
+   }
+  ],
   "episodeCount": 3,
   "family": [],
   "firstCase": {
@@ -13384,6 +15948,13 @@
   "name": "Logan",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/815InternLogan.png/revision/latest?cb=20130721044153",
+  "positions": {
+   "current": [
+    "Surgical Intern"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -13403,12 +15974,22 @@
     "specialty": "General Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Logan"
  },
  {
   "asPatient": [],
   "caseCount": 2,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 2,
+    "episodeKey": "GA 21x9",
+    "episodeTitle": "Hit the Floor",
+    "order": 650,
+    "role": "ob/gyn resident"
+   }
+  ],
   "episodeCount": 2,
   "family": [],
   "firstCase": {
@@ -13423,6 +16004,13 @@
   "name": "Scott Marcus",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/85/21x13-7.jpg/revision/latest?cb=20250329133854",
+  "positions": {
+   "current": [
+    "OB/GYN Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "ob/gyn resident",
   "schools": [],
   "shows": [
@@ -13442,12 +16030,14 @@
     "specialty": "OB/GYN"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Scott Marcus"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [],
   "episodeCount": 5,
   "family": [],
   "firstCase": {
@@ -13464,6 +16054,15 @@
   "name": "Alana Cahill",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/00/9x15-25.jpg/revision/latest?cb=20130717143229",
+  "positions": {
+   "current": [
+    "Physician’s Advisor"
+   ],
+   "former": [
+    "Surgeon"
+   ],
+   "letters": "M.D."
+  },
   "role": "",
   "schools": [],
   "shows": [
@@ -13487,12 +16086,22 @@
     "specialty": "Trauma Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Alana Cahill"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 18x2",
+    "episodeTitle": "Some Kind of Tomorrow",
+    "order": 549,
+    "role": "nephrologist"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -13508,6 +16117,13 @@
   "name": "Alicia Krause",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a6/18x02AliciaKrause.png/revision/latest?cb=20211025193456",
+  "positions": {
+   "current": [
+    "Attending Nephrologist"
+   ],
+   "former": [],
+   "letters": "M.D., F.A.S.N."
+  },
   "role": "nephrologist",
   "schools": [],
   "shows": [
@@ -13527,12 +16143,22 @@
     "specialty": "Nephrology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Alicia Krause"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 2x14",
+    "episodeTitle": "Tell Me Sweet Little Lies",
+    "order": 22,
+    "role": "infectious disease resident"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -13547,6 +16173,13 @@
   "name": "Amir",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8a/214IDResidentAmir.png/revision/latest?cb=20201117162031",
+  "positions": {
+   "current": [
+    "Infectious Disease Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "infectious disease resident",
   "schools": [],
   "shows": [
@@ -13562,12 +16195,22 @@
     "specialty": "Unspecified"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Amir"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 9x4",
+    "episodeTitle": "I Saw Her Standing There",
+    "order": 274,
+    "role": "prosthetist"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -13582,6 +16225,13 @@
   "name": "David Moore",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ad/9x04DavidMoore.png/revision/latest?cb=20130519073403",
+  "positions": {
+   "current": [
+    "Prosthetist"
+   ],
+   "former": [],
+   "letters": ""
+  },
   "role": "prosthetist",
   "schools": [],
   "shows": [
@@ -13597,12 +16247,22 @@
     "specialty": "Unspecified"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "David Moore"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 10x11",
+    "episodeTitle": "Man on the Moon",
+    "order": 314,
+    "role": "occupational therapist"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -13617,6 +16277,13 @@
   "name": "Dr. Alma",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/39/10x11DrAlma.png/revision/latest?cb=20131210192102",
+  "positions": {
+   "current": [
+    "Occupational Therapist"
+   ],
+   "former": [],
+   "letters": "Ph.D."
+  },
   "role": "occupational therapist",
   "schools": [],
   "shows": [
@@ -13632,12 +16299,14 @@
     "specialty": "Unspecified"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Dr. Alma"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -13652,6 +16321,13 @@
   "name": "Dr. Barrett",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8f/9x09DrBarrett.png/revision/latest?cb=20130428084226",
+  "positions": {
+   "current": [
+    "ER Attending"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "",
   "schools": [],
   "shows": [
@@ -13667,12 +16343,14 @@
     "specialty": "General Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Dr. Barrett"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -13687,6 +16365,13 @@
   "name": "Dr. Domner",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ac/202Dr.Domner.png/revision/latest?cb=20220515134326",
+  "positions": {
+   "current": [
+    "Attending Surgeon"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "",
   "schools": [],
   "shows": [
@@ -13702,12 +16387,22 @@
     "specialty": "Cardiothoracic Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Dr. Domner"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 3x21",
+    "episodeTitle": "Desire",
+    "order": 56,
+    "role": "urologist"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -13724,6 +16419,13 @@
   "name": "Dr. Fischer",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/ba/321Dr.Fischer.png/revision/latest?cb=20130422042433",
+  "positions": {
+   "current": [
+    "Attending Urologist"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "urologist",
   "schools": [],
   "shows": [
@@ -13747,12 +16449,22 @@
     "specialty": "Urology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Dr. Fischer"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 9x19",
+    "episodeTitle": "Can’t Fight This Feeling",
+    "order": 298,
+    "role": "psychiatrist"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -13768,6 +16480,13 @@
   "name": "Dr. Goyle",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/83/9x19DrGoyle.png/revision/latest?cb=20130330103234",
+  "positions": {
+   "current": [
+    "Attending Psychiatrist"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "psychiatrist",
   "schools": [],
   "shows": [
@@ -13787,12 +16506,22 @@
     "specialty": "Psychiatry"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Dr. Goyle"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 2x6",
+    "episodeTitle": "Into You Like a Train",
+    "order": 14,
+    "role": "ob/gyn resident"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -13807,6 +16536,13 @@
   "name": "Dr. Hoffman",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/69/206Dr.Hoffman.png/revision/latest?cb=20220515172558",
+  "positions": {
+   "current": [
+    "OB/GYN Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "ob/gyn resident",
   "schools": [],
   "shows": [
@@ -13822,12 +16558,22 @@
     "specialty": "OB/GYN"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Dr. Hoffman"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 13x15",
+    "episodeTitle": "Civil War",
+    "order": 390,
+    "role": "ob/gyn"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -13844,6 +16590,13 @@
   "name": "Dr. Hundley",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1f/13x15DrHundley.png/revision/latest?cb=20170312083053",
+  "positions": {
+   "current": [
+    "Attending OB/GYN"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "ob/gyn",
   "schools": [],
   "shows": [
@@ -13867,12 +16620,22 @@
     "specialty": "Pediatric Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Dr. Hundley"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 1x9",
+    "episodeTitle": "Who’s Zoomin' Who?",
+    "order": 8,
+    "role": "ob/gyn"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -13888,6 +16651,13 @@
   "name": "Dr. Knox",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c3/109Dr.Knox.png/revision/latest?cb=20220524170006",
+  "positions": {
+   "current": [
+    "Attending Gynecological Surgeon"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "ob/gyn",
   "schools": [],
   "shows": [
@@ -13907,12 +16677,22 @@
     "specialty": "OB/GYN"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Dr. Knox (OB/GYN)"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 1x4",
+    "episodeTitle": "No Man’s Land",
+    "order": 3,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -13928,6 +16708,13 @@
   "name": "Dr. Pinosky",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/81/Dr_Pinoski.jpg/revision/latest?cb=20220618222848",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": ""
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -13947,12 +16734,22 @@
     "specialty": "General Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Dr. Pinosky"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 8x14",
+    "episodeTitle": "All You Need is Love",
+    "order": 247,
+    "role": "pathology resident"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -13968,6 +16765,13 @@
   "name": "Dr. Russell",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/60/814Dr.Russell.png/revision/latest?cb=20220518170802",
+  "positions": {
+   "current": [
+    "Pathology Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "pathology resident",
   "schools": [],
   "shows": [
@@ -13987,12 +16791,22 @@
     "specialty": "Neurosurgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Dr. Russell"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 6x15",
+    "episodeTitle": "The Time Warp",
+    "order": 158,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -14007,6 +16821,13 @@
   "name": "Dr. Russell",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/68/6x15DrRussell.png/revision/latest?cb=20130822135617",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -14022,12 +16843,22 @@
     "specialty": "General Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Dr. Russell (The Time Warp)"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 9x2",
+    "episodeTitle": "Remember the Time",
+    "order": 270,
+    "role": "neurosurgeon"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -14043,6 +16874,13 @@
   "name": "Dr. Schacter",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/6d/9x02DrSchacter.png/revision/latest?cb=20130311092831",
+  "positions": {
+   "current": [
+    "Attending Neurosurgeon"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "neurosurgeon",
   "schools": [],
   "shows": [
@@ -14062,12 +16900,22 @@
     "specialty": "Orthopedic Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Dr. Schacter"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 12x13",
+    "episodeTitle": "All Eyez on Me",
+    "order": 364,
+    "role": "psychiatrist"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -14083,6 +16931,13 @@
   "name": "Dr. Siegel",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e7/12x13DrSiegel.png/revision/latest?cb=20160312134822",
+  "positions": {
+   "current": [
+    "Attending Psychiatrist"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "psychiatrist",
   "schools": [],
   "shows": [
@@ -14102,12 +16957,22 @@
     "specialty": "Psychiatry"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Dr. Siegel"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 8x14",
+    "episodeTitle": "All You Need is Love",
+    "order": 247,
+    "role": "ob/gyn resident"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -14123,6 +16988,13 @@
   "name": "Dr. Thompson",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/85/814Dr.Thompson.png/revision/latest?cb=20220518171137",
+  "positions": {
+   "current": [
+    "OB/GYN Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "ob/gyn resident",
   "schools": [],
   "shows": [
@@ -14142,12 +17014,22 @@
     "specialty": "Neurosurgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Dr. Thompson"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 6x2",
+    "episodeTitle": "Goodbye",
+    "order": 131,
+    "role": "oncology resident"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -14162,6 +17044,13 @@
   "name": "E. Gendall",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/97/6x02OncologyResident.png/revision/latest?cb=20130505084815",
+  "positions": {
+   "current": [
+    "Oncology Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "oncology resident",
   "schools": [],
   "shows": [
@@ -14177,12 +17066,22 @@
     "specialty": "General Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "E. Gendall"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 19x15",
+    "episodeTitle": "Mama Who Bore Me",
+    "order": 612,
+    "role": "ent"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -14197,6 +17096,13 @@
   "name": "Elena Chavez",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7a/19x15ElenaChavez.png/revision/latest?cb=20230415070251",
+  "positions": {
+   "current": [
+    "Attending ENT"
+   ],
+   "former": [],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "ent",
   "schools": [],
   "shows": [
@@ -14212,12 +17118,22 @@
     "specialty": "Otolaryngology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Elena Chavez"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 19x1",
+    "episodeTitle": "Everything Has Changed",
+    "order": 585,
+    "role": "anesthesiologist"
+   }
+  ],
   "episodeCount": 51,
   "family": [],
   "firstCase": {
@@ -14233,6 +17149,13 @@
   "name": "Gerald Knox",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7b/22x17GeraldKnox.png/revision/latest?cb=20260509055400",
+  "positions": {
+   "current": [
+    "Attending Anesthesiologist"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "anesthesiologist",
   "schools": [],
   "shows": [
@@ -14252,12 +17175,22 @@
     "specialty": "Cardiothoracic Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Gerald Knox"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 1x4",
+    "episodeTitle": "No Man’s Land",
+    "order": 3,
+    "role": "urologist"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -14272,6 +17205,13 @@
   "name": "Harry Victor",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/20/104Dr.HarryVictor.png/revision/latest?cb=20220514095332",
+  "positions": {
+   "current": [
+    "Attending Urologist"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "urologist",
   "schools": [],
   "shows": [
@@ -14287,12 +17227,22 @@
     "specialty": "Urology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Harry Victor"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 8x20",
+    "episodeTitle": "The Girl with No Name",
+    "order": 258,
+    "role": "psychiatrist"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -14313,6 +17263,13 @@
   "name": "Helen Fincher",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5a/HelenFincher_8x20.png/revision/latest?cb=20130808082227",
+  "positions": {
+   "current": [
+    "Attending Psychiatrist"
+   ],
+   "former": [],
+   "letters": "M.D., Ph.D."
+  },
   "role": "psychiatrist",
   "schools": [],
   "shows": [
@@ -14352,12 +17309,22 @@
     "specialty": "Trauma Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Helen Fincher"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 7x7",
+    "episodeTitle": "That’s Me Trying",
+    "order": 189,
+    "role": "pathologist"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -14373,6 +17340,13 @@
   "name": "Jennifer Stanley",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e7/7x07JenniferStanley.png/revision/latest?cb=20130828172154",
+  "positions": {
+   "current": [
+    "Head of Pathology"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "pathologist",
   "schools": [],
   "shows": [
@@ -14392,6 +17366,7 @@
     "specialty": "Pathology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Jennifer Stanley"
  },
  {
@@ -14409,6 +17384,15 @@
   ],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 5x11",
+    "episodeTitle": "Wish You Were Here",
+    "order": 104,
+    "role": "pediatric surgeon"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -14423,6 +17407,13 @@
   "name": "Jordan Kenley",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/31/511JordanKenley.png/revision/latest?cb=20201116183142",
+  "positions": {
+   "current": [
+    "Head of Pediatric Surgery"
+   ],
+   "former": [],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "pediatric surgeon",
   "schools": [],
   "shows": [
@@ -14438,12 +17429,22 @@
     "specialty": "Pediatric Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Jordan Kenley"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 6x15",
+    "episodeTitle": "The Time Warp",
+    "order": 158,
+    "role": "general surgeon"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -14458,6 +17459,13 @@
   "name": "L. Gracie",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3c/6x15DrGracie.png/revision/latest?cb=20130822134935",
+  "positions": {
+   "current": [
+    "Attending General Surgeon"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "general surgeon",
   "schools": [],
   "shows": [
@@ -14473,12 +17481,22 @@
     "specialty": "General Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "L. Gracie"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 13x17",
+    "episodeTitle": "Till I Hear It From You",
+    "order": 392,
+    "role": "surgical oncologist"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -14494,6 +17512,13 @@
   "name": "Lynne Cohen",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fa/13x17LynneCohen.png/revision/latest?cb=20170324185723",
+  "positions": {
+   "current": [
+    "Attending Surgical Oncologist"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical oncologist",
   "schools": [],
   "shows": [
@@ -14513,12 +17538,22 @@
     "specialty": "Surgical Oncology"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Lynne Cohen"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 5x16",
+    "episodeTitle": "An Honest Mistake",
+    "order": 115,
+    "role": "general surgeon"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -14534,6 +17569,13 @@
   "name": "Margaret Campbell",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/32/5x16-15.jpg/revision/latest?cb=20180401133239",
+  "positions": {
+   "current": [],
+   "former": [
+    "Attending General Surgeon"
+   ],
+   "letters": "M.D., F.A.C.S."
+  },
   "role": "general surgeon",
   "schools": [],
   "shows": [
@@ -14553,6 +17595,7 @@
     "specialty": "Trauma Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Margaret Campbell"
  },
  {
@@ -14573,6 +17616,15 @@
   ],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 8x15",
+    "episodeTitle": "Have You Seen Me Lately?",
+    "order": 249,
+    "role": "surgical intern"
+   }
+  ],
   "episodeCount": 5,
   "family": [
    {
@@ -14594,6 +17646,13 @@
   "name": "Morgan Peterson",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f9/8x18-21.jpg/revision/latest?cb=20210627113150",
+  "positions": {
+   "current": [
+    "Surgical Intern"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical intern",
   "schools": [],
   "shows": [
@@ -14609,12 +17668,22 @@
     "specialty": "Pediatric Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Morgan Peterson"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 6x15",
+    "episodeTitle": "The Time Warp",
+    "order": 158,
+    "role": "surgical resident"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -14629,6 +17698,13 @@
   "name": "Nicole Baylow",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/80/6x15-4.jpg/revision/latest?cb=20180403111233",
+  "positions": {
+   "current": [
+    "Surgical Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "surgical resident",
   "schools": [],
   "shows": [
@@ -14644,12 +17720,22 @@
     "specialty": "General Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Nicole Baylow"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 12x22",
+    "episodeTitle": "Mama Tried",
+    "order": 373,
+    "role": "ob/gyn"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -14669,6 +17755,13 @@
   "name": "Norman Russo",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d0/12x22DrRusso.png/revision/latest?cb=20160506051918",
+  "positions": {
+   "current": [
+    "Attending OB/GYN"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "ob/gyn",
   "schools": [],
   "shows": [
@@ -14704,12 +17797,22 @@
     "specialty": "Trauma Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Norman Russo"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 1x2",
+    "episodeTitle": "The First Cut Is the Deepest",
+    "order": 1,
+    "role": "ob/gyn resident"
+   }
+  ],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -14724,6 +17827,13 @@
   "name": "Paul Kay",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5f/102DrPaulKay.png/revision/latest?cb=20220512151815",
+  "positions": {
+   "current": [
+    "OB/GYN Resident"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "ob/gyn resident",
   "schools": [],
   "shows": [
@@ -14739,12 +17849,22 @@
     "specialty": "Cardiothoracic Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Paul Kay"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [
+   {
+    "count": 1,
+    "episodeKey": "GA 7x11",
+    "episodeTitle": "Disarm",
+    "order": 197,
+    "role": "general surgeon"
+   }
+  ],
   "episodeCount": 2,
   "family": [],
   "firstCase": {
@@ -14761,6 +17881,13 @@
   "name": "Surgeon Dave",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a2/6x01Surgeon2.png/revision/latest?cb=20130505072617",
+  "positions": {
+   "current": [
+    "Attending General Surgeon"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "general surgeon",
   "schools": [],
   "shows": [
@@ -14784,12 +17911,14 @@
     "specialty": "Pediatric Surgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Surgeon Dave"
  },
  {
   "asPatient": [],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [],
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -14804,6 +17933,13 @@
   "name": "Vincent Orsen",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ed/202Dr.Orsen.png/revision/latest?cb=20220515134134",
+  "positions": {
+   "current": [
+    "Attending Surgeon"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "",
   "schools": [],
   "shows": [
@@ -14819,6 +17955,7 @@
     "specialty": "Neurosurgery"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Vincent Orsen"
  },
  {
@@ -14838,6 +17975,7 @@
   ],
   "caseCount": 1,
   "connections": [],
+  "creditedAs": [],
   "episodeCount": 2,
   "family": [],
   "firstCase": {
@@ -14852,6 +17990,13 @@
   "name": "Walter Carr",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0f/12x10Therapist.png/revision/latest?cb=20160221151248",
+  "positions": {
+   "current": [
+    "Attending Psychiatrist"
+   ],
+   "former": [],
+   "letters": "M.D."
+  },
   "role": "",
   "schools": [],
   "shows": [
@@ -14867,6 +18012,7 @@
     "specialty": "Unspecified"
    }
   ],
+  "titlesByHand": [],
   "wikiTitle": "Walter Carr"
  }
 ]

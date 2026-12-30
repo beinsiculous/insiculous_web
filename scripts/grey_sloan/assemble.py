@@ -75,7 +75,7 @@ def all_cases(episodes, mined, cases_by_hand):
     return cases
 
 
-def build(episodes, mined, people, roles, building, schools, connections, patient_notes, cases_by_hand, song_links, apple_links, pictures=None):
+def build(episodes, mined, people, roles, building, schools, connections, patient_notes, cases_by_hand, song_links, apple_links, pictures=None, titles_by_hand=()):
     """(episodes for the Anatomy page, doctors for the profiles, about). Raises Refusal."""
     cases = all_cases(episodes, mined, cases_by_hand)
     roles = dict(roles, **{"": ([], False)})  # a doctor the wiki gives no role names no case
@@ -117,7 +117,8 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
 
     doctors = {name: {"slug": slugs[name], "name": display_name(name), "wikiTitle": name, "picture": (pictures or {}).get(name), "role": "", "caseCount": 0,
                       "shows": collections.Counter(), "specialties": collections.Counter(), "firstCase": None,
-                      "asPatient": [], "patientNotes": [], "schools": [], "connections": [], "family": [], "episodeCount": 0}
+                      "asPatient": [], "patientNotes": [], "schools": [], "connections": [], "family": [], "episodeCount": 0,
+                      "positions": people.get(name, {}).get("positions", {"letters": "", "current": [], "former": []}), "creditedAs": {}, "titlesByHand": []}
                for name in profiled}
     for case in cases:
         tag = by_order[case["order"]]["tag"]
@@ -128,7 +129,10 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
             doctor["caseCount"] += 1
             doctor["shows"][SHOW_NAMES[tag]] += 1
             doctor["specialties"].update(case["specialties"])
-            doctor["role"] = next(credit["role"] for credit in case["doctors"] if credit["name"] == name) or doctor["role"]
+            credited_as = next(credit["role"] for credit in case["doctors"] if credit["name"] == name)
+            doctor["role"] = credited_as or doctor["role"]
+            if credited_as:
+                doctor["creditedAs"].setdefault(credited_as, dict(where(case["order"]), role=credited_as, count=0))["count"] += 1
             if doctor["firstCase"] is None:
                 doctor["firstCase"] = dict(where(case["order"]), patient=case["patient"], specialties=case["specialties"])
         for name in set(case["patientLinks"]):
@@ -140,6 +144,10 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
         if row["Doctor"] not in doctors:
             raise unknown_name("schools.csv", row["row"], "Doctor", row["Doctor"], profiled)
         doctors[row["Doctor"]]["schools"].append({"school": row["School"], "whatFor": row["What For"]})
+    for row in titles_by_hand:
+        if row["doctor"] not in doctors:
+            raise unknown_name("titles.csv", row["row"], "Doctor", row["doctor"], profiled)
+        doctors[row["doctor"]]["titlesByHand"].append(dict(where(row["episode"]["order"]) if row["episode"] else {}, title=row["title"]))
     for row in patient_notes:
         if row["doctor"] not in doctors:
             raise unknown_name("patient-notes.csv", row["row"], "Doctor", row["doctor"], profiled)
@@ -181,6 +189,7 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
     for name in sorted(profiled, key=lambda name: (-doctors[name]["caseCount"], name)):
         doctor = doctors[name]
         doctor["shows"] = [{"show": show, "count": doctor["shows"][show]} for show in SHOW_NAMES.values() if doctor["shows"][show]]
+        doctor["creditedAs"] = list(doctor["creditedAs"].values())
         doctor["specialties"] = [{"specialty": specialty, "count": count}
                                  for specialty, count in sorted(doctor["specialties"].items(), key=lambda item: (-item[1], item[0]))]
         doctors_out.append(doctor)

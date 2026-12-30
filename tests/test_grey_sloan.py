@@ -138,6 +138,13 @@ class Wikitext(unittest.TestCase):
                                                 {"name": "Cy Quill", "relation": "child", "kind": "child"}])
 
 
+    def test_positions_are_the_letters_and_the_jobs_under_current_and_former(self):
+        box = "{{Attending Infobox\n|title = M.D., [[Fellow|F.A.C.S.]]\n|job = '''Current''' <br>\n*[[Attending]] [[General Surgery|General Surgeon]]\n*Board Director<br>\n'''Former'''<br>[[Chief of Surgery]]<br>Lab Director<ref>said once</ref>\n|status = Alive\n}}"
+        self.assertEqual(wikitext.positions(box), {"letters": "M.D., F.A.C.S.", "current": ["Attending General Surgeon", "Board Director"],
+                                                   "former": ["Chief of Surgery", "Lab Director"]})
+        self.assertEqual(wikitext.positions("{{Box\n|job = *Head of [[Plastic Surgery]]\n}}"), {"letters": "", "current": ["Head of Plastic Surgery"], "former": []})
+
+
 class Tables(unittest.TestCase):
     def setUp(self):
         self.directory = tempfile.mkdtemp()
@@ -295,6 +302,14 @@ class Assemble(unittest.TestCase):
         with self.assertRaises(tables.Refusal) as caught:
             self.build(cases_by_hand=by_hand)
         self.assertIn("row 2, column Department: 'Cardiology' is not a department the pages know. Pick one of: Anesthesiology, General Surgery, Neurosurgery", str(caught.exception))
+
+    def test_a_title_typed_by_hand_lands_on_the_profile_with_its_episode(self):
+        _, doctors, _ = self.build(titles_by_hand=[{"row": 2, "doctor": "Ada Stone", "title": "Chief resident", "episode": self.index.find("GA 3x4")}])
+        ada = next(doctor for doctor in doctors if doctor["wikiTitle"] == "Ada Stone")
+        self.assertEqual([(held["title"], held["episodeKey"]) for held in ada["titlesByHand"]], [("Chief resident", "GA 3x4")])
+        with self.assertRaises(tables.Refusal) as caught:
+            self.build(titles_by_hand=[{"row": 7, "doctor": "Ada Stones", "title": "Chief", "episode": None}])
+        self.assertIn("titles.csv, row 7, column Doctor", str(caught.exception))
 
     def test_a_role_the_table_does_not_know_stops_the_build(self):
         with self.assertRaises(tables.Refusal) as caught:

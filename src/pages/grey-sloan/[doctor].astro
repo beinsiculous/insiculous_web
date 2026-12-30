@@ -22,11 +22,56 @@ const firstCase = doctor.firstCase;
 <GreySloanPage title={doctor.name} description={`${doctor.name}: cases by specialty, first case, time as a patient, school and connections.`}>
   <div class="grey-sloan-named grey-sloan-profile-top">
     <GreySloanPortrait picture={doctor.picture} size={144} />
-    <h1>{doctor.name}</h1>
+    <div>
+      <h1>{doctor.name}</h1>
+      {doctor.positions.letters && <p class="grey-sloan-letters">{doctor.positions.letters}</p>}
+    </div>
   </div>
   <p>
     {doctor.role && <span>Last credited as {doctor.role}. </span>}{doctor.caseCount === 1 ? '1 case' : `${doctor.caseCount.toLocaleString('en-US')} cases`}: {shows}. In {doctor.episodeCount === 1 ? '1 episode' : `${doctor.episodeCount.toLocaleString('en-US')} episodes`}.
   </p>
+
+  {
+    (doctor.positions.current.length > 0 || doctor.positions.former.length > 0 || doctor.creditedAs.length > 0 || doctor.titlesByHand.length > 0) && (
+      <section>
+        <h2>Titles</h2>
+        {doctor.positions.current.length > 0 && (
+          <Fragment>
+            <h3>{doctor.positions.former.length > 0 ? 'Now' : 'Held'}</h3>
+            <ul class="grey-sloan-facts">{doctor.positions.current.map((job) => <li>{job}</li>)}</ul>
+          </Fragment>
+        )}
+        {doctor.positions.former.length > 0 && (
+          <Fragment>
+            <h3>Before</h3>
+            <ul class="grey-sloan-facts">{doctor.positions.former.map((job) => <li>{job}</li>)}</ul>
+          </Fragment>
+        )}
+        {doctor.titlesByHand.length > 0 && (
+          <Fragment>
+            <h3>Also</h3>
+            <ul class="grey-sloan-facts">
+              {doctor.titlesByHand.map((held) => (
+                <li>{held.title}{held.episodeKey && <span>, from <a href={episodePath(held.episodeKey)}>“{held.episodeTitle}”</a> ({episodeNumberOfKey(held.episodeKey)})</span>}</li>
+              ))}
+            </ul>
+          </Fragment>
+        )}
+        {doctor.creditedAs.length > 0 && (
+          <Fragment>
+            <h3>Credited on cases as</h3>
+            <ul class="grey-sloan-facts">
+              {doctor.creditedAs.map((credit) => (
+                <li>
+                  {credit.role}, from <a href={episodePath(credit.episodeKey)}>“{credit.episodeTitle}”</a> ({episodeNumberOfKey(credit.episodeKey)}): {credit.count === 1 ? '1 case' : `${credit.count} cases`}
+                </li>
+              ))}
+            </ul>
+          </Fragment>
+        )}
+      </section>
+    )
+  }
 
   <h2>Cases by specialty</h2>
   <table class="grey-sloan-table">

@@ -29,6 +29,12 @@ export interface Doctor {
   connections: (Partial<Where> & { kind: string; family: boolean; count: number | null; note: string; with: { name: string; slug: string } })[];
   /** Whoever the wiki's pages make this doctor's family, closest first. slug is null for someone with no profile. */
   family: { name: string; slug: string | null; relation: string; close: boolean }[];
+  /** The letters after the name and the jobs held, as the wiki's page for the doctor lists them. */
+  positions: { letters: string; current: string[]; former: string[] };
+  /** Titles M added by hand that the wiki's page does not list. */
+  titlesByHand: (Partial<Where> & { title: string })[];
+  /** Each role the wiki credits the doctor in on a case, in the order first held, with where it was first held. */
+  creditedAs: (Where & { role: string; count: number })[];
   /** Episodes the doctor is in: in the cast, credited on a case, or a patient. */
   episodeCount: number;
 }

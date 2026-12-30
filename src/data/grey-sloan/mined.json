@@ -115256,10 +115256,34 @@
      "relation": "cat"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending OB/GYN",
+     "Attending Perinatologist",
+     "Attending Fetal Surgeon",
+     "Attending Neonatal Surgeon",
+     "Attending Medical Geneticist",
+     "Director"
+    ],
+    "former": [
+     "Head of OB/GYN",
+     "Head of Neonatal Surgery"
+    ],
+    "letters": "M.D., F.A.C.S., F.A.C.O.G."
+   },
    "worksInBuilding": true
   },
   "Alana Cahill": {
    "family": [],
+   "positions": {
+    "current": [
+     "Physician's Advisor"
+    ],
+    "former": [
+     "Surgeon"
+    ],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Alex Karev": {
@@ -115315,10 +115339,29 @@
      "relation": "stepmother"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Pediatric Surgeon"
+    ],
+    "former": [
+     "Chief of Staff",
+     "Chief of Surgery",
+     "Interim Chief of Surgery",
+     "Head of Pediatric Surgery"
+    ],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Alicia Krause": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Nephrologist"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.S.N."
+   },
    "worksInBuilding": true
   },
   "Alma Ortiz": {
@@ -115329,10 +115372,22 @@
      "relation": "child"
     }
    ],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Amara West": {
    "family": [],
+   "positions": {
+    "current": [],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Amelia Shepherd": {
@@ -115428,14 +115483,37 @@
      "relation": "nephew"
     }
    ],
+   "positions": {
+    "current": [
+     "Head of Neurosurgery"
+    ],
+    "former": [
+     "Teaching Fellow"
+    ],
+    "letters": "M.D., F.A.A.N.S., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Amir": {
    "family": [],
+   "positions": {
+    "current": [
+     "Infectious Disease Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Anderson": {
    "family": [],
+   "positions": {
+    "current": [
+     "ER Physician"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Andrew DeLuca": {
@@ -115476,10 +115554,25 @@
      "relation": "niece"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending General Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Andrew Perkins": {
    "family": [],
+   "positions": {
+    "current": [
+     "Trauma Counselor",
+     "Attending Psychiatrist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "April Kepner": {
@@ -115530,6 +115623,15 @@
      "relation": "child"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Trauma Surgeon"
+    ],
+    "former": [
+     "Interim Head of General Surgery"
+    ],
+    "letters": "*M.D., F.A.C.S. *Captain (inactive)"
+   },
    "worksInBuilding": true
   },
   "Archer Montgomery": {
@@ -115565,6 +115667,14 @@
      "relation": "stepmother"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Neurologist",
+     "Author"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Arizona Robbins": {
@@ -115595,6 +115705,19 @@
      "relation": "child"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Fetal Surgeon",
+     "Attending Pediatric Surgeon",
+     "Founder"
+    ],
+    "former": [
+     "Board Director",
+     "Head of Pediatric Surgery",
+     "Head of Fetal Surgery"
+    ],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Atticus Lincoln": {
@@ -115635,10 +115758,24 @@
      "relation": "child"
     }
    ],
+   "positions": {
+    "current": [
+     "Head of Orthopedic Surgery"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.A.O.S."
+   },
    "worksInBuilding": true
   },
   "Audrey Shaw": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Intern"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Ben Warren": {
@@ -115689,6 +115826,16 @@
      "relation": "mother-in-law"
     }
    ],
+   "positions": {
+    "current": [
+     "Plastic Surgery Fellow"
+    ],
+    "former": [
+     "Attending Anesthesiologist",
+     "Firefighter"
+    ],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Benson Kwan": {
@@ -115704,6 +115851,13 @@
      "relation": "parent"
     }
    ],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Blake Simms": {
@@ -115714,18 +115868,44 @@
      "relation": "grandparent"
     }
    ],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Bob Richardson": {
    "family": [],
+   "positions": {
+    "current": [
+     "Remote Physician"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Boise Memorial Hospital": {
    "family": [],
+   "positions": {
+    "current": [],
+    "former": [],
+    "letters": ""
+   },
    "worksInBuilding": false
   },
   "Brian Reynolds": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Oncologist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Callie Torres": {
@@ -115761,6 +115941,16 @@
      "relation": "child"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Orthopedic Surgeon"
+    ],
+    "former": [
+     "Head of Orthopedic Surgery",
+     "Board Director"
+    ],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Carina DeLuca": {
@@ -115816,14 +116006,37 @@
      "relation": "father-in-law"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending OB/GYN"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.O.G."
+   },
    "worksInBuilding": true
   },
   "Carly Davis": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Psychiatrist"
+    ],
+    "former": [],
+    "letters": ""
+   },
    "worksInBuilding": false
   },
   "Casey Parker": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [
+     "Air Force"
+    ],
+    "letters": "*M.D. *Lieutenant (inactive)"
+   },
    "worksInBuilding": true
   },
   "Cass Beckman": {
@@ -115834,6 +116047,13 @@
      "relation": "husband"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Trauma Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": false
   },
   "Catherine Fox": {
@@ -115889,14 +116109,36 @@
      "relation": "ex-father-in-law"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Urologist",
+     "Board Chairman"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Cecil Taylor": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Intern"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Charles Percy": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Charlotte King": {
@@ -115962,18 +116204,48 @@
      "relation": "mother-in-law"
     }
    ],
+   "positions": {
+    "current": [
+     "Chief of Staff",
+     "Sexologist",
+     "Attending Urologist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Claire (Intern)": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Colin Marlow": {
    "family": [],
+   "positions": {
+    "current": [
+     "Professor of Cardiothoracic Surgery"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Connie Ryan": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending OB/GYN"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Cooper Freedman": {
@@ -116034,6 +116306,13 @@
      "relation": "mother-in-law"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Pediatrician"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.A.P."
+   },
    "worksInBuilding": false
   },
   "Cormac Hayes": {
@@ -116059,10 +116338,26 @@
      "relation": "sister-in-law"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Pediatric Surgeon"
+    ],
+    "former": [
+     "Head of Pediatric Surgery"
+    ],
+    "letters": "M.D. F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Craig Thomas": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Cardiothoracic Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": false
   },
   "Cristina Yang": {
@@ -116103,30 +116398,85 @@
      "relation": "godson"
     }
    ],
+   "positions": {
+    "current": [
+     "Director of Cardiothoracic Surgery",
+     "Chief Medical Officer",
+     "Attending Cardiothoracic Surgeon"
+    ],
+    "former": [
+     "Board Director",
+     "Bartender"
+    ],
+    "letters": "M.D., Ph.D."
+   },
    "worksInBuilding": true
   },
   "Cynthia Cole": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Psychiatrist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Dahlia Qadri": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Daisy Pepman": {
    "family": [],
+   "positions": {
+    "current": [
+     "Dermatology Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Dan Mooney": {
    "family": [],
+   "positions": {
+    "current": [
+     "Colonel",
+     "Attending Surgeon"
+    ],
+    "former": [],
+    "letters": "*M.D. *Colonel"
+   },
    "worksInBuilding": false
   },
   "Dani Mandvi": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Darren Parker": {
    "family": [],
+   "positions": {
+    "current": [
+     "Head of Cardiothoracic Surgery"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": false
   },
   "David Beckman": {
@@ -116137,14 +116487,36 @@
      "relation": "wife"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Cardiothoracic Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "David Hamilton": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending General Surgeon",
+     "Founder"
+    ],
+    "former": [],
+    "letters": "M.D. F.A.C.S."
+   },
    "worksInBuilding": false
   },
   "David Moore": {
    "family": [],
+   "positions": {
+    "current": [
+     "Prosthetist"
+    ],
+    "former": [],
+    "letters": ""
+   },
    "worksInBuilding": true
   },
   "Dell Parker": {
@@ -116170,6 +116542,15 @@
      "relation": "family"
     }
    ],
+   "positions": {
+    "current": [
+     "Nurse",
+     "Midwife",
+     "Receptionist"
+    ],
+    "former": [],
+    "letters": "R.N."
+   },
    "worksInBuilding": false
   },
   "Derek Shepherd": {
@@ -116280,190 +116661,529 @@
      "relation": "stepmother-in-law"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Neurosurgeon",
+     "Board Director"
+    ],
+    "former": [
+     "Chief of Surgery",
+     "Head of Neurosurgery",
+     "Director of The Brain Mapping Initiative"
+    ],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Diane Knight": {
    "family": [],
+   "positions": {
+    "current": [
+     "Therapist"
+    ],
+    "former": [],
+    "letters": ""
+   },
    "worksInBuilding": false
   },
   "Dominique Eldredge": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Emergency Medicine Physician"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Doug Miller": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Intern"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Dr. Alma": {
    "family": [],
+   "positions": {
+    "current": [
+     "Occupational Therapist"
+    ],
+    "former": [],
+    "letters": "Ph.D."
+   },
    "worksInBuilding": true
   },
   "Dr. Barksdale": {
    "family": [],
+   "positions": {
+    "current": [
+     "Neurosurgery Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Dr. Barrett": {
    "family": [],
+   "positions": {
+    "current": [
+     "ER Attending"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Dr. Berman": {
    "family": [],
+   "positions": {
+    "current": [
+     "Doctor"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Dr. Campbell": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Cardiothoracic Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Dr. Chesney": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Cardiothoracic Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Dr. Cohn": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Neurosurgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Dr. Dave": {
    "family": [],
+   "positions": {
+    "current": [
+     "Therapist"
+    ],
+    "former": [],
+    "letters": ""
+   },
    "worksInBuilding": false
   },
   "Dr. Domner": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Dr. Fischer": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Urologist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Dr. Gibson": {
    "family": [],
+   "positions": {
+    "current": [
+     "Doctor"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Dr. Goyle": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Psychiatrist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Dr. Hoffman": {
    "family": [],
+   "positions": {
+    "current": [
+     "OB/GYN Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Dr. Hundley": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending OB/GYN"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Dr. James": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Neurosurgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Dr. Keating": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending OB/GYN"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Dr. Knox (OB/GYN)": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Gynecological Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Dr. Krieger": {
    "family": [],
+   "positions": {
+    "current": [
+     "Chief of Surgery",
+     "Attending Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": false
   },
   "Dr. Marks": {
    "family": [],
+   "positions": {
+    "current": [
+     "Doctor"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Dr. Mason": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Cardiothoracic Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Dr. McQueen": {
    "family": [],
+   "positions": {
+    "current": [
+     "Cardiothoracic Surgery Fellow"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Dr. Milton": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Anesthesiologist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Dr. Oslow": {
    "family": [],
+   "positions": {
+    "current": [
+     "Team Doctor"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Dr. Park": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Cardiothoracic Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Dr. Pinosky": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": ""
+   },
    "worksInBuilding": true
   },
   "Dr. Ramsey": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Neurosurgeon"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Dr. Russell": {
    "family": [],
+   "positions": {
+    "current": [
+     "Pathology Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Dr. Russell (The Time Warp)": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Dr. Saltzman": {
    "family": [],
+   "positions": {
+    "current": [
+     "Couples counselor"
+    ],
+    "former": [],
+    "letters": ""
+   },
    "worksInBuilding": false
   },
   "Dr. Schacter": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Neurosurgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Dr. Shagrin": {
    "family": [],
+   "positions": {
+    "current": [
+     "Family Medicine Doctor"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Dr. Siegel": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Psychiatrist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Dr. Simcox": {
    "family": [],
+   "positions": {
+    "current": [
+     "Doctor"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Dr. Simpson": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending OB/GYN"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.O.G."
+   },
    "worksInBuilding": false
   },
   "Dr. Taylor": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Anesthesiologist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Dr. Thompson": {
    "family": [],
+   "positions": {
+    "current": [
+     "OB/GYN Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Dr. Warren": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Cardiothoracic Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Dr. Whitehouse": {
    "family": [],
+   "positions": {
+    "current": [
+     "Couples counselor"
+    ],
+    "former": [],
+    "letters": ""
+   },
    "worksInBuilding": false
   },
   "E. Gendall": {
    "family": [],
+   "positions": {
+    "current": [
+     "Oncology Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Elena Chavez": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending ENT"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Eliza Minnick": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Sports Medicine Orthopedic Surgeon",
+     "Education Consultant"
+    ],
+    "former": [
+     "Director of the Residency Program",
+     "Curriculum Director"
+    ],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Elizabeth Chen": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending OB/GYN"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.O.G."
+   },
    "worksInBuilding": true
   },
   "Ellen Sicher": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Psychiatrist"
+    ],
+    "former": [],
+    "letters": ""
+   },
    "worksInBuilding": false
   },
   "Ellis Grey": {
@@ -116499,22 +117219,60 @@
      "relation": "son-in-law"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending General Surgeon",
+     "Author"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Emily Vaughn": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Trauma Surgeon"
+    ],
+    "former": [],
+    "letters": "*M.D., F.A.C.S. *Captain"
+   },
    "worksInBuilding": false
   },
   "Emma Marling": {
    "family": [],
+   "positions": {
+    "current": [
+     "Head of Maternal-Fetal Medicine"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Eric Rodriguez": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Oncologist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Erica Hahn": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Cardiothoracic Surgeon"
+    ],
+    "former": [
+     "Head of Cardiothoracic Surgery"
+    ],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Evynn Moore": {
@@ -116525,6 +117283,13 @@
      "relation": "wife"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Urologist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Gabriel Fife": {
@@ -116535,6 +117300,13 @@
      "relation": "ex-fiancée"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Medical Geneticist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "George O'Malley": {
@@ -116575,42 +117347,112 @@
      "relation": "cousin"
     }
    ],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "*M.D. *Captain"
+   },
    "worksInBuilding": true
   },
   "Gerald Knox": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Anesthesiologist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Geraldine Ginsberg": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Neurosurgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Graciella Guzman": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Graham Maddox": {
    "family": [],
+   "positions": {
+    "current": [
+     "OB/GYN Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Hank McKee": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Intern"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Hannah Brody": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Harold Allen": {
    "family": [],
+   "positions": {
+    "current": [
+     "Doctor"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Harrison Peters": {
    "family": [],
+   "positions": {
+    "current": [
+     "Pediatric Dentist"
+    ],
+    "former": [],
+    "letters": "D.D.S."
+   },
    "worksInBuilding": false
   },
   "Harry Victor": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Urologist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Heather Brooks": {
@@ -116621,18 +117463,46 @@
      "relation": "parent"
     }
    ],
+   "positions": {
+    "current": [
+     "Surgical Intern"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Helen Fincher": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Psychiatrist"
+    ],
+    "former": [],
+    "letters": "M.D., Ph.D."
+   },
    "worksInBuilding": true
   },
   "Intern Stuart": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Intern"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Isaac Cross": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Intern"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Izzie Stevens": {
@@ -116663,6 +117533,15 @@
      "relation": "child"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Surgical Oncologist"
+    ],
+    "former": [
+     "Clinic Director"
+    ],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Jackson Avery": {
@@ -116703,6 +117582,16 @@
      "relation": "stepfather"
     }
    ],
+   "positions": {
+    "current": [
+     "Board Chairman"
+    ],
+    "former": [
+     "Head of Plastic Surgery",
+     "Attending ENT"
+    ],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Jake Reilly": {
@@ -116743,10 +117632,26 @@
      "relation": "brother in-law"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Reproductive Endocrinologist and Infertility Specialist",
+     "Attending OB/GYN",
+     "Attending General Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.O.G."
+   },
    "worksInBuilding": false
   },
   "James Chee": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "James Peterson": {
@@ -116767,30 +117672,81 @@
      "relation": "parent"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Emergency Medicine Physician"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "James Shulman": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Pediatrician"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Jason Myers": {
    "family": [],
+   "positions": {
+    "current": [
+     "OB/GYN Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Jeff Russell": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Cardiothoracic Surgeon"
+    ],
+    "former": [
+     "Head of Cardiothoracic Surgery"
+    ],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Jennifer Stanley": {
    "family": [],
+   "positions": {
+    "current": [
+     "Head of Pathology"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Jeremy Bennett": {
    "family": [],
+   "positions": {
+    "current": [
+     "Emergency Medicine Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Jim Nelson": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Neurosurgeon"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Jo Wilson": {
@@ -116846,30 +117802,80 @@
      "relation": "mother-in-law"
     }
    ],
+   "positions": {
+    "current": [
+     "OB/GYN Resident",
+     "Attending General Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Joe Hoffman": {
    "family": [],
+   "positions": {
+    "current": [
+     "Doctor"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Jonathan Evett": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Neurosurgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Jordan Kenley": {
    "family": [],
+   "positions": {
+    "current": [
+     "Head of Pediatric Surgery"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Jordan Wagner": {
    "family": [],
+   "positions": {
+    "current": [
+     "Doctor"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Jordan Wright (Character)": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Joseph Chase": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending General Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Jules Millin": {
@@ -116880,62 +117886,169 @@
      "relation": "sibling"
     }
    ],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Julia Canner": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Ophthalmologist",
+     "Attending Vitreo-retinal surgeon"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": false
   },
   "Kai Bartley": {
    "family": [],
+   "positions": {
+    "current": [
+     "Neuroscientist"
+    ],
+    "former": [],
+    "letters": "Ph.D."
+   },
    "worksInBuilding": false
   },
   "Kan Mattoo": {
    "family": [],
+   "positions": {
+    "current": [
+     "Doctor"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Katharine Wyatt": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Psychiatrist"
+    ],
+    "former": [],
+    "letters": "M.D., Ph.D."
+   },
    "worksInBuilding": true
   },
   "Kevin Fisher": {
    "family": [],
+   "positions": {
+    "current": [
+     "Psychiatry Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "L. Gracie": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending General Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Larry Cannon": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Psychiatrist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Larry Maxwell": {
    "family": [],
+   "positions": {
+    "current": [
+     "Chief of Surgery",
+     "Attending Cardiothoracic Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Laura": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D"
+   },
    "worksInBuilding": true
   },
   "Lauren Boswell": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Craniofacial Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": false
   },
   "Lauren Riley": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Internist"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.P."
+   },
    "worksInBuilding": false
   },
   "Leah Murphy": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Lee Kang": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Leo Byrider": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Levi Schmitt": {
@@ -116966,6 +118079,13 @@
      "relation": "goddaughter"
     }
    ],
+   "positions": {
+    "current": [],
+    "former": [
+     "Surgical Resident"
+    ],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Lexie Grey": {
@@ -117016,14 +118136,35 @@
      "relation": "niece"
     }
    ],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Lieutenant Rieser": {
    "family": [],
+   "positions": {
+    "current": [
+     "Doctor"
+    ],
+    "former": [],
+    "letters": "*M.D. *Lieutenant"
+   },
    "worksInBuilding": false
   },
   "Logan": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Intern"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Lucas Adams": {
@@ -117094,22 +118235,59 @@
      "relation": "cousin"
     }
    ],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Lucy": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Intern"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Lucy Fields": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending OB/GYN",
+     "Maternal-Fetal Medicine Fellow",
+     "Director"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Lynne Cohen": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Surgical Oncologist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Mabel Tseng": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Maggie Pierce": {
@@ -117165,10 +118343,26 @@
      "relation": "brother-in-law"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Cardiothoracic Surgeon"
+    ],
+    "former": [
+     "Head of Cardiothoracic Surgery"
+    ],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Margaret Campbell": {
    "family": [],
+   "positions": {
+    "current": [],
+    "former": [
+     "Attending General Surgeon"
+    ],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Mark Sloan": {
@@ -117184,14 +118378,36 @@
      "relation": "with Callie and Arizona"
     }
    ],
+   "positions": {
+    "current": [
+     "Head of Plastic Surgery",
+     "Attending Otolaryngologist"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Marshall Stone": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Intern"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Mason Post": {
    "family": [],
+   "positions": {
+    "current": [
+     "Doctor"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Megan Hunt": {
@@ -117227,6 +118443,13 @@
      "relation": "niece"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Trauma Surgeon"
+    ],
+    "former": [],
+    "letters": "*M.D. *Lieutenant (inactive)"
+   },
    "worksInBuilding": false
   },
   "Megan Nowland": {
@@ -117237,6 +118460,13 @@
      "relation": "ex-husband"
     }
    ],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Meredith Grey": {
@@ -117347,14 +118577,44 @@
      "relation": "nephew"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending General Surgeon",
+     "Board Director"
+    ],
+    "former": [
+     "Chief of Surgery",
+     "Director of the Residency Program",
+     "Head of General Surgery",
+     "Lab Director"
+    ],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Michelle (Nothing Left to Cling To)": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Psychiatrist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Michelle Lin": {
    "family": [],
+   "positions": {
+    "current": [
+     "Head of Plastic Surgery",
+     "Attending ENT"
+    ],
+    "former": [
+     "Assistant Head of Plastic Surgery"
+    ],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Mika Yasuda": {
@@ -117365,6 +118625,14 @@
      "relation": "sibling"
     }
    ],
+   "positions": {
+    "current": [],
+    "former": [
+     "Surgical Intern",
+     "Bartender"
+    ],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Miranda Bailey": {
@@ -117425,14 +118693,39 @@
      "relation": "mother-in-law"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending General Surgeon"
+    ],
+    "former": [
+     "Director of the Residency Program",
+     "Chief of Surgery",
+     "Board Member"
+    ],
+    "letters": "M.D., F.A.C.S., G.S."
+   },
    "worksInBuilding": true
   },
   "Mitch": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Intern"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Mitchell Spencer": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Intern"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Monica Beltran": {
@@ -117443,6 +118736,13 @@
      "relation": "ex-wife"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Pediatric Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Morgan Peterson": {
@@ -117453,6 +118753,13 @@
      "relation": "child"
     }
    ],
+   "positions": {
+    "current": [
+     "Surgical Intern"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Nancy Shepherd": {
@@ -117523,6 +118830,13 @@
      "relation": "family"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending OB/GYN"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Naomi Bennett": {
@@ -117573,6 +118887,13 @@
      "relation": "father-in-law"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Reproductive Endocrinologist and Infertility Specialist"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.O.G."
+   },
    "worksInBuilding": false
   },
   "Nathan Riggs": {
@@ -117583,6 +118904,13 @@
      "relation": "ex-fiancée"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Cardiothoracic Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Nick Marsh": {
@@ -117608,18 +118936,48 @@
      "relation": "nephew"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Transplant Surgeon"
+    ],
+    "former": [
+     "Director of the Residency Program"
+    ],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Nico Kim": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Orthopedic Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Nicole Baylow": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Nicole Herman": {
    "family": [],
+   "positions": {
+    "current": [],
+    "former": [
+     "Head of Fetal Surgery"
+    ],
+    "letters": "M.D., F.A.C.O.G."
+   },
    "worksInBuilding": true
   },
   "Noah Barnes": {
@@ -117630,18 +118988,49 @@
      "relation": "wife"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Cardiothoracic Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Norman Russo": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending OB/GYN"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Norman Shales": {
    "family": [],
+   "positions": {
+    "current": [
+     "Psychiatry Intern"
+    ],
+    "former": [
+     "Surgical Intern",
+     "Pharmacist"
+    ],
+    "letters": "*M.D. *Pharm.D."
+   },
    "worksInBuilding": true
   },
   "Oliver Lebackes": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Pediatric Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Owen Hunt": {
@@ -117692,14 +119081,39 @@
      "relation": "nephew"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Trauma Surgeon"
+    ],
+    "former": [
+     "Head of Trauma Surgery",
+     "Chief of Surgery",
+     "Board Member"
+    ],
+    "letters": "*M.D., F.A.C.S. *Major (inactive)"
+   },
    "worksInBuilding": true
   },
   "Paul Castello": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Trauma Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Paul Kay": {
    "family": [],
+   "positions": {
+    "current": [
+     "OB/GYN Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Paul Stadler": {
@@ -117715,10 +119129,24 @@
      "relation": "ex-fiancée"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending General Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D., Ph.D., F.A.C.S."
+   },
    "worksInBuilding": false
   },
   "Penelope Blake": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Pete Wilder": {
@@ -117749,14 +119177,38 @@
      "relation": "child"
     }
    ],
+   "positions": {
+    "current": [
+     "Alternative Medicine Specialist",
+     "Attending Critical Care Physician",
+     "Attending Infectious Disease Specialist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Pierce Halley": {
    "family": [],
+   "positions": {
+    "current": [],
+    "former": [
+     "Surgical Resident"
+    ],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Polly Preston": {
    "family": [],
+   "positions": {
+    "current": [
+     "Chief Resident",
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Preston Burke": {
@@ -117782,26 +119234,74 @@
      "relation": "parent"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Cardiothoracic Surgeon"
+    ],
+    "former": [
+     "Head of Cardiothoracic Surgery",
+     "Director of Cardiothoracic Surgery",
+     "Chief Medical Officer"
+    ],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Raj Sen": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Psychiatrist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Rebecca Swender": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Surgical Oncologist"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Reed Adamson": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Reza Khan": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [
+     "Vascular Surgeon"
+    ],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Rich Gregory": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Psychiatrist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Richard Webber": {
@@ -117867,6 +119367,18 @@
      "relation": "stepgranddaughter"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending General Surgeon",
+     "Chief Medical Officer",
+     "Board Member"
+    ],
+    "former": [
+     "Chief of Surgery",
+     "Director of the Residency Program"
+    ],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Robert Avery": {
@@ -117897,26 +119409,73 @@
      "relation": "grandchild"
     }
    ],
+   "positions": {
+    "current": [
+     "Owner",
+     "Bartender"
+    ],
+    "former": [
+     "Attending Surgeon"
+    ],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Robert Stark": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Pediatric Surgeon"
+    ],
+    "former": [
+     "Head of Pediatric Surgery"
+    ],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Robin (I'll Cover You)": {
    "family": [],
+   "positions": {
+    "current": [
+     "Family Counselor"
+    ],
+    "former": [],
+    "letters": ""
+   },
    "worksInBuilding": false
   },
   "Ryan Spalding": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Sadie Harris": {
    "family": [],
+   "positions": {
+    "current": [],
+    "former": [
+     "Surgical Intern"
+    ],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Sam Bello": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Intern"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Sam Bennett": {
@@ -117962,6 +119521,15 @@
      "relation": "stepdaughter"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Cardiothoracic Surgeon",
+     "Attending Internist",
+     "Author"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Sara Ortiz": {
@@ -117972,22 +119540,57 @@
      "relation": "parent"
     }
    ],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Scott Barker": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Pediatric Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Scott Hanson": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Oncologist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Scott Marcus": {
    "family": [],
+   "positions": {
+    "current": [
+     "OB/GYN Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Shane Ross": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Sheldon Wallace": {
@@ -117998,6 +119601,13 @@
      "relation": "ex-wife"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Psychiatrist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Simone Griffith": {
@@ -118023,14 +119633,36 @@
      "relation": "grandparent"
     }
    ],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Stephanie Edwards": {
    "family": [],
+   "positions": {
+    "current": [],
+    "former": [
+     "Surgical Resident"
+    ],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Steve Corridan": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Surgeon",
+     "Chief of Surgery"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": false
   },
   "Steve Mostow": {
@@ -118041,18 +119673,50 @@
      "relation": "ex-wife"
     }
    ],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Surgeon Dave": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending General Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Sydney Heron": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending General Surgeon"
+    ],
+    "former": [
+     "Director of the Residency Program"
+    ],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Taryn Helm": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending General Surgeon"
+    ],
+    "former": [
+     "Bartender"
+    ],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Teddy Altman": {
@@ -118078,14 +119742,42 @@
      "relation": "child"
     }
    ],
+   "positions": {
+    "current": [
+     "Chief Innovation Officer"
+    ],
+    "former": [
+     "Chief of Surgery",
+     "Attending Cardiothoracic Surgeon",
+     "Co-Head of Cardiothoracic Surgery",
+     "Chief of Staff",
+     "Head of Cardiothoracic Surgery",
+     "Head of Trauma Surgery"
+    ],
+    "letters": "*M.D., F.A.C.S. *Major (inactive)"
+   },
    "worksInBuilding": true
   },
   "Thomas Evans": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Cardiothoracic Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Toby (How to Save a Life)": {
    "family": [],
+   "positions": {
+    "current": [
+     "Emergency Medicine Physician"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Tom Koracick": {
@@ -118096,18 +119788,48 @@
      "relation": "ex-wife"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Neurosurgeon"
+    ],
+    "former": [
+     "Chief Medical Officer",
+     "Head of Neurosurgery"
+    ],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Tracy McConnell": {
    "family": [],
+   "positions": {
+    "current": [
+     "Head of Cardiothoracic Surgery"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Unseen Staff (Grey's Anatomy)": {
    "family": [],
+   "positions": {
+    "current": [],
+    "former": [],
+    "letters": ""
+   },
    "worksInBuilding": false
   },
   "Vanessa Hoyt": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Perinatologist",
+     "Attending Neonatologist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Vikram Roy": {
@@ -118118,10 +119840,24 @@
      "relation": "sibling"
     }
    ],
+   "positions": {
+    "current": [],
+    "former": [
+     "Surgical Intern"
+    ],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Vincent Orsen": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "Violet Turner": {
@@ -118147,18 +119883,47 @@
      "relation": "brother-in-law"
     }
    ],
+   "positions": {
+    "current": [
+     "Attending Psychiatrist",
+     "Author"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Virginia Dixon": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Cardiothoracic Surgeon"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": false
   },
   "Walter Carr": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Psychiatrist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   },
   "William Thorpe": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Surgical Oncologist"
+    ],
+    "former": [],
+    "letters": "*M.D., F.A.C.S. *Major"
+   },
    "worksInBuilding": false
   },
   "Winston Ndugu": {
@@ -118184,14 +119949,36 @@
      "relation": "grandparent"
     }
    ],
+   "positions": {
+    "current": [
+     "Head of Cardiothoracic Surgery",
+     "Director of the Residency Program"
+    ],
+    "former": [],
+    "letters": "M.D., F.A.C.S."
+   },
    "worksInBuilding": true
   },
   "Wyatt Lockhart": {
    "family": [],
+   "positions": {
+    "current": [
+     "Attending Oncologist"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": false
   },
   "Zander Perez": {
    "family": [],
+   "positions": {
+    "current": [
+     "Surgical Resident"
+    ],
+    "former": [],
+    "letters": "M.D."
+   },
    "worksInBuilding": true
   }
  }
