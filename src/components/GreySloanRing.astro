@@ -1,0 +1,54 @@
+---
+// One doctor's corner of the graph, drawn as M sketched it: the doctor in the middle and the people
+// around them in a ring, each joined by a line. The ring is a list, so a screen reader hears the same
+// facts as a list of links; the middle picture and the lines add nothing to it and are hidden from it.
+import GreySloanPortrait from './GreySloanPortrait.astro';
+import { doctorPath } from '../lib/grey-sloan/data';
+import type { Doctor } from '../lib/grey-sloan/data';
+import { colleaguesOf, tieInWords } from '../lib/grey-sloan/graph';
+
+interface Props {
+  doctor: Doctor;
+}
+
+const AROUND = 8;
+const RADIUS = 39;
+const { doctor } = Astro.props;
+const colleagues = colleaguesOf(doctor.slug, AROUND).map((colleague, index, all) => {
+  const angle = (index / all.length) * 2 * Math.PI - Math.PI / 2;
+  return { ...colleague, x: 50 + RADIUS * Math.cos(angle), y: 50 + RADIUS * Math.sin(angle) };
+});
+---
+
+{
+  colleagues.length > 0 && (
+    <div class="grey-sloan-ring">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {colleagues.map((colleague) => (
+          <line
+            x1="50"
+            y1="50"
+            x2={colleague.x.toFixed(2)}
+            y2={colleague.y.toFixed(2)}
+            class={colleague.kinds.length > 0 ? 'connected' : 'worked'}
+            stroke-width={(1 + Math.sqrt(colleague.cases) / 2.5).toFixed(1)}
+          />
+        ))}
+      </svg>
+      <div class="middle" aria-hidden="true">
+        <GreySloanPortrait picture={doctor.picture} size={96} />
+      </div>
+      <ul>
+        {colleagues.map((colleague) => (
+          <li style={`left: ${colleague.x.toFixed(2)}%; top: ${colleague.y.toFixed(2)}%`}>
+            <a href={doctorPath(colleague.doctor.slug)}>
+              <GreySloanPortrait picture={colleague.doctor.picture} size={56} />
+              <span class="who">{colleague.doctor.name}</span>
+              <span class="how">{tieInWords(colleague.cases, colleague.kinds)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}

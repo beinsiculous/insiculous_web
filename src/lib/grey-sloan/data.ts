@@ -89,6 +89,7 @@ export const about = read<About>('about.json', (value) => Boolean(value?.spoiler
 
 export const SITE_ROOT = '/grey-sloan/';
 export const ANATOMY_PATH = '/grey-sloan/anatomy/';
+export const GRAPH_PATH = '/grey-sloan/graph/';
 
 /** The address of a doctor's profile. */
 export function doctorPath(slug: string) {

@@ -1,7 +1,8 @@
 ---
 import GreySloanPage from '../../components/GreySloanPage.astro';
 import GreySloanPortrait from '../../components/GreySloanPortrait.astro';
-import { doctors, doctorPath, episodePath, episodeNumberOfKey } from '../../lib/grey-sloan/data';
+import GreySloanRing from '../../components/GreySloanRing.astro';
+import { doctors, doctorPath, episodePath, episodeNumberOfKey, GRAPH_PATH } from '../../lib/grey-sloan/data';
 import type { Doctor } from '../../lib/grey-sloan/data';
 
 interface Props {
@@ -85,9 +86,11 @@ const firstCase = doctor.firstCase;
   }
 
   <h2>Connections</h2>
+  <GreySloanRing doctor={doctor} />
+  <p><a href={`${GRAPH_PATH}#${doctor.slug}`}>See {doctor.name} in the whole graph</a></p>
   {
     kinds.length === 0 ? (
-      <p class="not-recorded">Not recorded yet.</p>
+      <p class="not-recorded">Marriages, friendships and the rest are not recorded yet; the ring shows who {doctor.name} worked the most cases with.</p>
     ) : (
       kinds.map((kind) => (
         <section>

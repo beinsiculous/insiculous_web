@@ -4,7 +4,7 @@
 // site but each other. Hidden from search engines, the spoiler sentence first (any of these pages
 // can be the one somebody types), and where the facts come from last.
 import '../styles/grey-sloan.css';
-import { about, episodeNumberOfKey, longDate, ANATOMY_PATH, SITE_ROOT } from '../lib/grey-sloan/data';
+import { about, episodeNumberOfKey, longDate, ANATOMY_PATH, GRAPH_PATH, SITE_ROOT } from '../lib/grey-sloan/data';
 
 interface Props {
   title: string;
@@ -33,6 +33,7 @@ const icon =
     <nav class="grey-sloan-pages" aria-label="Grey Sloan">
       <a href={SITE_ROOT} aria-current={here === SITE_ROOT ? 'page' : undefined}>Doctors</a>
       <a href={ANATOMY_PATH} aria-current={here === ANATOMY_PATH ? 'page' : undefined}>Episodes</a>
+      <a href={GRAPH_PATH} aria-current={here === GRAPH_PATH ? 'page' : undefined}>Graph</a>
     </nav>
     <main id="main" tabindex="-1">
       <p class="spoilers" role="note">
