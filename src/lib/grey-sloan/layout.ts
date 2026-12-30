@@ -22,6 +22,8 @@ const REPULSION = 42000;
 const CLOSEST_COMFORTABLE = 96;
 const PULL_TO_THE_MIDDLE = 0.012;
 const FRICTION = 0.62;
+/** No dot moves further than this in one moment, so a doctor tied to a hundred others cannot be flung out. */
+const FASTEST = 30;
 
 /** The spring between two doctors. A connection M typed counts as twenty cases, so the connected sit close. */
 export function springOf(a: number, b: number, cases: number, connected: boolean): Spring {
@@ -62,6 +64,13 @@ export function tick(bodies: Body[], springs: Spring[], heat: number): void {
       other.vy += pushY;
     }
   }
+  // A doctor tied to many is pulled by each of them a little, not by all of them at full strength: without
+  // this the main cast, tied to nearly everyone, collapses into one spot and throws the rest outward.
+  const tiesOf = new Array<number>(bodies.length).fill(0);
+  for (const spring of springs) {
+    tiesOf[spring.a] += 1;
+    tiesOf[spring.b] += 1;
+  }
   for (const spring of springs) {
     const one = bodies[spring.a];
     const other = bodies[spring.b];
@@ -70,7 +79,8 @@ export function tick(bodies: Body[], springs: Spring[], heat: number): void {
     const distance = Math.hypot(deltaX, deltaY) || 1;
     const closeness = Math.log(1 + spring.weight);
     const restLength = Math.max(150, 400 - 52 * closeness);
-    const pull = (distance - restLength) * 0.012 * closeness * heat;
+    const shared = 1 + Math.max(tiesOf[spring.a], tiesOf[spring.b]) / 10;
+    const pull = ((distance - restLength) * 0.012 * closeness * heat) / shared;
     one.vx += (deltaX / distance) * pull;
     one.vy += (deltaY / distance) * pull;
     other.vx -= (deltaX / distance) * pull;
@@ -84,6 +94,11 @@ export function tick(bodies: Body[], springs: Spring[], heat: number): void {
     }
     body.vx = (body.vx - body.x * PULL_TO_THE_MIDDLE * heat) * FRICTION;
     body.vy = (body.vy - body.y * PULL_TO_THE_MIDDLE * heat) * FRICTION;
+    const speed = Math.hypot(body.vx, body.vy);
+    if (speed > FASTEST) {
+      body.vx *= FASTEST / speed;
+      body.vy *= FASTEST / speed;
+    }
     body.x += body.vx;
     body.y += body.vy;
   }

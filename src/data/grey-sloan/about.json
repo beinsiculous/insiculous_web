@@ -6,13 +6,15 @@
   "In a relationship",
   "Kissed",
   "Married",
+  "Parent and child",
   "Roommates",
   "Same intern class",
-  "Shared child"
+  "Shared child",
+  "Siblings"
  ],
  "doctors": 143,
  "episodes": 660,
- "minedOn": "2026-12-29",
+ "minedOn": "2026-12-30",
  "songs": 2797,
  "songsWithLink": 2228,
  "spoilerThrough": {

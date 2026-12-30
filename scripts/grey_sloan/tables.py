@@ -176,12 +176,13 @@ def read_schools(path):
 
 
 def read_connection_kinds(path):
-    """kind -> whether a row of that kind carries a count."""
+    """kind -> {count: whether a row of that kind carries a count, family: whether the kind makes two people family}."""
     kinds = {}
-    for row in read_table(path, ("Kind", "Takes A Count"), optional=True):
-        if row["Takes A Count"].lower() not in YES_NO:
-            refuse(path, row["row"], "Takes A Count", "write yes or no")
-        kinds[need(path, row, "Kind")] = YES_NO[row["Takes A Count"].lower()]
+    for row in read_table(path, ("Kind", "Takes A Count", "Family"), optional=True):
+        for column in ("Takes A Count", "Family"):
+            if row[column].lower() not in YES_NO:
+                refuse(path, row["row"], column, "write yes or no")
+        kinds[need(path, row, "Kind")] = {"count": YES_NO[row["Takes A Count"].lower()], "family": YES_NO[row["Family"].lower()]}
     return kinds
 
 
@@ -194,7 +195,7 @@ def read_connections(path, kinds, index):
         if kind not in kinds:
             refuse(path, row["row"], "Kind", "'%s' is not a kind in connection-kinds.csv; add it there first, or fix the spelling" % kind)
         count = None
-        if kinds[kind]:
+        if kinds[kind]["count"]:
             if not row["Count"].isdigit() or int(row["Count"]) < 1:
                 refuse(path, row["row"], "Count", "a %s needs a whole number above zero" % kind)
             count = int(row["Count"])
@@ -204,7 +205,7 @@ def read_connections(path, kinds, index):
         if pair in seen:
             refuse(path, row["row"], "Kind", "%s and %s are already down as %s on row %d" % (first, second, kind, seen[pair]))
         seen[pair] = row["row"]
-        connections.append({"row": row["row"], "doctors": [first, second], "kind": kind, "count": count,
+        connections.append({"row": row["row"], "doctors": [first, second], "kind": kind, "family": kinds[kind]["family"], "count": count,
                             "episode": episode_cell(path, row, "Episode", index, required=False), "note": row["Note"]})
     return connections
 

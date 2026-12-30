@@ -90,7 +90,7 @@ def mine(arguments):
         if not named:
             unnamed.append(episode["key"])
             continue
-        record = {"pages": [], "cases": None, "songs": []}
+        record = {"pages": [], "cases": None, "songs": [], "cast": []}
         for title in named:
             page = pages.get(title)
             if not page_is_episode(page, episode):
@@ -100,12 +100,16 @@ def mine(arguments):
             if cases is not None:
                 record["cases"] = (record["cases"] or []) + cases
             record["songs"] += wikitext.music(page["text"])
+            record["cast"] += [character for character in wikitext.cast(page["text"]) if character not in record["cast"]]
         mined[episode["key"]] = record
 
     linked = sorted({name for record in mined.values() for case in (record["cases"] or [])
                      for name in [doctor["name"] for doctor in case["doctors"] if doctor["name"]] + case["patientLinks"]})
     credited = {doctor["name"] for record in mined.values() for case in (record["cases"] or []) for doctor in case["doctors"] if doctor["name"]}
     people_pages = wiki.fetch_pages(sorted(credited), cache, section=0, refresh=arguments.refresh, changed_only=arguments.changed, say=wiki.progress)
+    relatives = {name: wikitext.family(page["text"]) for name, page in people_pages.items() if page}
+    linked = sorted(set(linked) | {character for record in mined.values() for character in record["cast"]}
+                    | {relative["name"] for listed in relatives.values() for relative in listed})
     own_title = {name: page["title"] for name, page in people_pages.items() if page}
     own_title.update(resolve_titles([name for name in linked if name not in own_title], cache, arguments.refresh))
     people = {}
@@ -113,8 +117,10 @@ def mine(arguments):
         page = people_pages.get(name)
         if page:
             workplace = wikitext.infobox_field(page["text"], "workplace")
-            people[page["title"]] = {"worksInBuilding": any(building in workplace for building in BUILDING_NAMES)}
+            people[page["title"]] = {"worksInBuilding": any(building in workplace for building in BUILDING_NAMES),
+                                     "family": [dict(relative, name=own_title.get(relative["name"], relative["name"])) for relative in relatives[name]]}
     for record in mined.values():
+        record["cast"] = list(dict.fromkeys(own_title.get(character, character) for character in record["cast"]))
         for case in record["cases"] or []:
             case["patientLinks"] = [own_title.get(name, name) for name in case["patientLinks"]]
             for doctor in case["doctors"]:
@@ -186,9 +192,10 @@ def pictures(arguments):
     mined = read_json("mined.json", None)
     if mined is None:
         raise SystemExit("there is no mined.json yet. Run mine first.")
-    found = wiki.page_pictures(sorted(mined["people"]), say=wiki.progress)
+    wanted = sorted(set(mined["people"]) | {relative["name"] for person in mined["people"].values() for relative in person.get("family", [])})
+    found = wiki.page_pictures(wanted, say=wiki.progress)
     write_json("pictures.json", found)
-    print("%d of %d people have a picture on the wiki" % (len(found), len(mined["people"])))
+    print("%d of %d people and their families have a picture on the wiki" % (len(found), len(wanted)))
 
 
 def build(arguments):

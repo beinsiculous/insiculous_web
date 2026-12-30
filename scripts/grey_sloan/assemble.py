@@ -110,7 +110,8 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
 
     doctors = {name: {"slug": slugs[name], "name": display_name(name), "wikiTitle": name, "picture": (pictures or {}).get(name), "role": "", "caseCount": 0,
                       "shows": collections.Counter(), "specialties": collections.Counter(), "firstCase": None,
-                      "asPatient": [], "patientNotes": [], "schools": [], "connections": []} for name in profiled}
+                      "asPatient": [], "patientNotes": [], "schools": [], "connections": [], "family": [], "episodeCount": 0}
+               for name in profiled}
     for case in cases:
         tag = by_order[case["order"]]["tag"]
         for name in {doctor["name"] for doctor in case["doctors"]}:
@@ -141,8 +142,33 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
             if name not in doctors:
                 raise unknown_name("connections.csv", row["row"], column, name, profiled)
         for name, other in (row["doctors"], row["doctors"][::-1]):
-            doctors[name]["connections"].append(dict(where(row["episode"]["order"]) if row["episode"] else {}, kind=row["kind"], count=row["count"],
+            doctors[name]["connections"].append(dict(where(row["episode"]["order"]) if row["episode"] else {}, kind=row["kind"],
+                                                     family=row.get("family", False), count=row["count"],
                                                      note=row["note"], **{"with": {"name": display_name(other), "slug": slugs[other]}}))
+
+    # Family is whoever the wiki's page for a doctor lists, and whoever lists the doctor: a parent's page names a
+    # child the child's page may not name back. The doctor's own page gives the relation's word when it has one.
+    inverse = {"partner": "partner", "sibling": "sibling", "parent": "child", "child": "parent",
+               "grandparent": "grandchild", "grandchild": "grandparent", "family": "family"}
+    for name in profiled:
+        listed = [dict(relative) for relative in people.get(name, {}).get("family", [])]
+        for other in sorted(people):
+            for relative in people[other].get("family", []):
+                if relative["name"] == name and other != name and other not in [mine["name"] for mine in listed]:
+                    listed.append({"name": other, "relation": inverse[relative["kind"]], "kind": inverse[relative["kind"]]})
+        doctors[name]["family"] = [{"name": display_name(relative["name"]), "slug": slugs.get(relative["name"]), "relation": relative["relation"],
+                                    "close": relative["kind"] in ("partner", "sibling", "parent", "child"), "picture": (pictures or {}).get(relative["name"])} for relative in listed if relative["name"] != name]
+
+    in_episode = {}
+    for episode in episodes:
+        present = set(mined.get(episode["key"], {}).get("cast", []))
+        in_episode[episode["order"]] = {name for name in present if name in doctors}
+    for case in cases:
+        in_episode[case["order"]] |= {doctor["name"] for doctor in case["doctors"] if doctor["name"] in doctors}
+        in_episode[case["order"]] |= {name for name in case["patientLinks"] if name in doctors}
+    for present in in_episode.values():
+        for name in present:
+            doctors[name]["episodeCount"] += 1
 
     doctors_out = []
     for name in sorted(profiled, key=lambda name: (-doctors[name]["caseCount"], name)):
@@ -171,6 +197,7 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
             "episode": episode["Episode"], "airDate": episode["airDate"], "title": titles[episode["order"]],
             "director": episode["Directed by"], "writer": episode["Written by"], "televisionYear": television_year(episode["airDate"]),
             "wikiPages": [page["title"] for page in record.get("pages", [])], "listsCases": record.get("cases") is not None or bool(cases_of[episode["order"]]),
+            "cast": sorted(slugs[name] for name in in_episode[episode["order"]]),
             "cases": cases_of[episode["order"]], "songs": songs})
     last = episodes_out[-1]
     about = {"spoilerThrough": {"key": last["key"], "title": last["title"], "show": last["show"], "airDate": last["airDate"]},

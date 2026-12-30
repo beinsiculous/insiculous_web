@@ -16,7 +16,7 @@ the column.
 | `episodes.csv` | M's episode sheet, exported. Its row order is the watch order |
 | `building.csv` | a doctor, and yes or no: did they work in the building. Only for doctors the wiki's own page leaves in doubt |
 | `schools.csv` | a doctor, a school, and what for |
-| `connection-kinds.csv` | a kind of connection, and whether a row of that kind carries a count |
+| `connection-kinds.csv` | a kind of connection, whether a row of that kind carries a count, and whether the kind makes two people family (family is drawn heaviest on the graph) |
 | `connections.csv` | two doctors and a kind; a count where the kind takes one; an episode and a note if wanted. One row draws on both profiles |
 | `patient-notes.csv` | something that happened to a doctor as a patient which the wiki does not list |
 | `cases-by-hand.csv` | a case the wiki does not list, such as Station 19's: one row for each doctor on it |

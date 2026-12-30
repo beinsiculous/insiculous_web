@@ -134,3 +134,40 @@ def infobox_field(text, name):
     """The raw value of one infobox field, or an empty string."""
     found = re.search(r"\|\s*" + re.escape(name) + r"\s*=(.*?)(?=\n\|\s*[\w ]+?\s*=|\n\}\})", text, flags=re.DOTALL)
     return found.group(1).strip() if found else ""
+
+
+CAST_LINE = re.compile(r"^\*+.*?\bas\b(.*)$")
+# An infobox's family fields, closest first, each with the word used when the page gives the person no relation of their own.
+FAMILY_FIELDS = (("marital", "partner"), ("siblings", "sibling"), ("biosiblings", "sibling"), ("parents", "parent"),
+                 ("bioparents", "parent"), ("children", "child"), ("grandparents", "grandparent"),
+                 ("grandchildren", "grandchild"), ("other family", "family"))
+FAMILY_LINE = re.compile(r"^\*?\s*\[\[([^\]|#]*)[^\]]*\]\](.*)$")
+
+
+def cast(text):
+    """The characters an episode's Cast section says someone appears as, each once, in the page's order."""
+    characters = []
+    for line in top_sections(text).get("Cast", "").splitlines():
+        found = CAST_LINE.match(line.strip())
+        for link in LINK.finditer(found.group(1)) if found else ():
+            title = page_title(link.group(1))
+            if title and title not in characters:
+                characters.append(title)
+    return characters
+
+
+def family(text):
+    """[{name, relation, kind}] from a character's infobox: 'Derek Shepherd', 'husband', 'partner'. Only a line that
+    opens with a link names a person; 'Miscarriage (with [[Derek]])' does not make Derek a child. A person the
+    page lists twice keeps the first, closer, mention."""
+    relatives = []
+    for field, kind in FAMILY_FIELDS:
+        for line in infobox_field(text, field).splitlines():
+            found = FAMILY_LINE.match(line.strip())
+            if not found:
+                continue
+            name = page_title(found.group(1))
+            said = re.search(r"\(([^)]*)\)", plain(found.group(2)))
+            if name and name not in [relative["name"] for relative in relatives]:
+                relatives.append({"name": name, "relation": said.group(1).strip() if said else kind, "kind": kind})
+    return relatives

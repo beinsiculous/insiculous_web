@@ -1,9 +1,11 @@
-Kind,Takes A Count
-Married,no
-Shared child,no
-Hooked up,no
-In a relationship,no
-Best friends,no
-Roommates,no
-Same intern class,no
-Kissed,yes
+Kind,Takes A Count,Family
+Married,no,yes
+Shared child,no,yes
+Siblings,no,yes
+Parent and child,no,yes
+Hooked up,no,no
+In a relationship,no,no
+Best friends,no,no
+Roommates,no,no
+Same intern class,no,no
+Kissed,yes,no

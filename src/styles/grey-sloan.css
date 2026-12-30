@@ -250,7 +250,7 @@
   width: 100%;
   max-width: 34rem;
   aspect-ratio: 1;
-  margin: 1rem auto 3.5rem;
+  margin: 1rem auto 5rem;
 }
 
 .grey-sloan-ring svg,
@@ -272,15 +272,49 @@
   vector-effect: non-scaling-stroke;
 }
 
-/* A connection M typed is drawn in ink; cases worked together in the pale rule, or in blue around a picked doctor. */
-.grey-sloan-ring line.connected,
-.grey-sloan-graph line.connected {
+/* Family is the heavy ink line, always drawn. A connection M typed is solid blue. Episodes together are the
+   pale rule, or a soft blue around a picked doctor. */
+.grey-sloan-ring line.family,
+.grey-sloan-graph line.family {
   stroke: var(--gs-ink);
 }
 
-.grey-sloan-graph.one-picked line.worked {
+.grey-sloan-ring line {
+  stroke-width: 2px;
+}
+
+.grey-sloan-ring line.family {
+  stroke-width: 5px;
+}
+
+.grey-sloan-graph line.connected {
   stroke: var(--gs-blue);
-  opacity: 0.5;
+}
+
+.grey-sloan-graph.one-picked line.together {
+  stroke: var(--gs-blue);
+  opacity: 0.45;
+}
+
+.grey-sloan-ring li.family img {
+  border-color: var(--gs-ink);
+  border-width: 4px;
+}
+
+.grey-sloan-ring li.family .how,
+.grey-sloan-graph-about li.family {
+  color: var(--gs-ink);
+  font-weight: bold;
+}
+
+.grey-sloan-ring .no-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.grey-sloan-ring .no-profile .who {
+  text-decoration: none;
 }
 
 .grey-sloan-ring .middle {

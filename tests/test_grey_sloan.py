@@ -127,6 +127,17 @@ class Wikitext(unittest.TestCase):
         self.assertEqual(wikitext.infobox_field(box, "school"), "")
 
 
+    def test_the_cast_is_each_character_someone_appears_as(self):
+        page = "==Cast==\n===Main Cast===\n*[[An Actor]] as [[Ada Stone|Dr. Ada Stone]]\n*[[Two Actors]] as [[Ben Quill]] and [[Ada Stone]]\n*A note\n==Music==\n*[[Nobody]] as [[Not Cast]]\n"
+        self.assertEqual(wikitext.cast(page), ["Ada Stone", "Ben Quill"])
+        self.assertEqual(wikitext.cast("==Music==\nnothing"), [])
+
+    def test_family_is_whoever_an_infobox_line_opens_with(self):
+        box = "{{Attending Infobox\n|marital = *[[Ben Quill]] † ''(husband)''\n|children = *Miscarriage ''(with [[Ben Quill|Ben]])''\n*[[Cy Quill]]\n|other family = *[[Ben Quill]] ''(cousin)''\n*An uncle\n}}"
+        self.assertEqual(wikitext.family(box), [{"name": "Ben Quill", "relation": "husband", "kind": "partner"},
+                                                {"name": "Cy Quill", "relation": "child", "kind": "child"}])
+
+
 class Tables(unittest.TestCase):
     def setUp(self):
         self.directory = tempfile.mkdtemp()
@@ -166,7 +177,7 @@ class Tables(unittest.TestCase):
 
     def connections(self, rows):
         path = write(self.directory, "connections.csv", "Doctor,Other Doctor,Kind,Count,Episode,Note\n" + rows)
-        return tables.read_connections(path, {"Married": False, "Kissed": True}, self.index)
+        return tables.read_connections(path, {"Married": {"count": False, "family": True}, "Kissed": {"count": True, "family": False}}, self.index)
 
     def test_connections_as_typed(self):
         rows = self.connections('Ada Stone,Ben Quill,Married,,GA 3x4,"At the lake, ""quietly"""\nAda Stone,Ben Quill,Kissed,3,,\n')
@@ -218,6 +229,19 @@ class Assemble(unittest.TestCase):
         _, doctors, _ = self.build(pictures={"Ada Stone": "https://wiki.example/images/a/ada.jpg/revision/latest?cb=1"})
         self.assertEqual([doctor["picture"] for doctor in doctors],
                          ["https://wiki.example/images/a/ada.jpg/revision/latest?cb=1", None, None])
+
+    def test_family_reads_both_ways_and_an_episode_holds_its_cast_and_its_credited(self):
+        self.mined["GA 3x4"]["cast"] = ["Ben Quill", "Someone With No Profile"]
+        people = dict(self.PEOPLE, **{"Ada Stone": {"worksInBuilding": True, "family": [
+            {"name": "Ben Quill", "relation": "son", "kind": "child"}, {"name": "Cy Quill", "relation": "grandson", "kind": "grandchild"}]}})
+        episodes, doctors, _ = assemble.build(self.episodes, self.mined, people, roles=self.ROLES, building={"Ben Quill": True}, schools=[],
+                                              connections=[], patient_notes=[], cases_by_hand=[], song_links={}, apple_links={})
+        family = {doctor["wikiTitle"]: [(relative["name"], relative["slug"], relative["relation"]) for relative in doctor["family"]] for doctor in doctors}
+        self.assertEqual(family["Ada Stone"], [("Ben Quill", "ben-quill", "son"), ("Cy Quill", None, "grandson")])
+        self.assertEqual(family["Ben Quill"], [("Ada Stone", "ada-stone", "parent")])
+        self.assertIn("ben-quill", episodes[0]["cast"])
+        self.assertIn("ada-stone", episodes[0]["cast"])
+        self.assertEqual({doctor["wikiTitle"]: doctor["episodeCount"] for doctor in doctors}["Ben Quill"], 1)
 
     def test_a_profile_is_for_a_credited_doctor_of_the_building_and_ms_answer_wins(self):
         _, doctors, about = self.build()

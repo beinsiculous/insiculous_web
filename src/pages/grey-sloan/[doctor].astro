@@ -25,7 +25,7 @@ const firstCase = doctor.firstCase;
     <h1>{doctor.name}</h1>
   </div>
   <p>
-    {doctor.role && <span>Last credited as {doctor.role}. </span>}{doctor.caseCount === 1 ? '1 case' : `${doctor.caseCount.toLocaleString('en-US')} cases`}: {shows}.
+    {doctor.role && <span>Last credited as {doctor.role}. </span>}{doctor.caseCount === 1 ? '1 case' : `${doctor.caseCount.toLocaleString('en-US')} cases`}: {shows}. In {doctor.episodeCount === 1 ? '1 episode' : `${doctor.episodeCount.toLocaleString('en-US')} episodes`}.
   </p>
 
   <h2>Cases by specialty</h2>
@@ -89,8 +89,20 @@ const firstCase = doctor.firstCase;
   <GreySloanRing doctor={doctor} />
   <p><a href={`${GRAPH_PATH}#${doctor.slug}`}>See {doctor.name} in the whole graph</a></p>
   {
+    doctor.family.length > 0 && (
+      <section>
+        <h3>Family</h3>
+        <ul class="grey-sloan-facts">
+          {doctor.family.map((relative) => (
+            <li>{relative.slug ? <a href={doctorPath(relative.slug)}>{relative.name}</a> : relative.name}, {relative.relation}</li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+  {
     kinds.length === 0 ? (
-      <p class="not-recorded">Marriages, friendships and the rest are not recorded yet; the ring shows who {doctor.name} worked the most cases with.</p>
+      <p class="not-recorded">Friendships, flings and the rest are not recorded yet. The ring shows close family first, then who {doctor.name} shares the most episodes with.</p>
     ) : (
       kinds.map((kind) => (
         <section>

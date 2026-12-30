@@ -1,18 +1,24 @@
 ---
-// Every doctor as a dot and every pair who worked a case together as a line, laid out at build time so
+// Every doctor as a dot and a line between two who are family or in episodes together, laid out at build time so
 // the page arrives settled. The script lets a visitor move about it, drag a dot and pick one out; with
 // no script it is still a picture of links that scrolls inside its frame.
 import GreySloanPage from '../../components/GreySloanPage.astro';
 import GreySloanPortrait from '../../components/GreySloanPortrait.astro';
 import { doctors, doctorPath } from '../../lib/grey-sloan/data';
-import { ties } from '../../lib/grey-sloan/graph';
+import { ties, isFamily } from '../../lib/grey-sloan/graph';
 import { settled, springOf } from '../../lib/grey-sloan/layout';
 
-const SHOWN_FROM = 5;
+const SHOWN_FROM = 40;
+// A pair in a single episode together is not drawn at all: there are thousands, and none says much.
+const DRAWN_FROM = 2;
 const MARGIN = 120;
 const indexOf = new Map(doctors.map((doctor, index) => [doctor.slug, index]));
-const pairs = ties.map((tie) => ({ a: indexOf.get(tie.a)!, b: indexOf.get(tie.b)!, cases: tie.cases, kinds: tie.kinds }));
-const bodies = settled(doctors.length, pairs.map((pair) => springOf(pair.a, pair.b, pair.cases, pair.kinds.length > 0)));
+const pairs = ties
+  .filter((tie) => tie.episodes >= DRAWN_FROM || isFamily(tie) || tie.kinds.length > 0)
+  .map((tie) => ({ ...tie, a: indexOf.get(tie.a)!, b: indexOf.get(tie.b)!, family: isFamily(tie), always: isFamily(tie) || tie.kinds.length > 0 }));
+const bodies = settled(doctors.length, pairs.map((pair) => springOf(pair.a, pair.b, pair.episodes, pair.always)));
+const lineClass = (pair: (typeof pairs)[number]) => (pair.family ? 'family' : pair.kinds.length > 0 ? 'connected' : 'together');
+const lineWidth = (pair: (typeof pairs)[number]) => ((pair.family ? 3 : 1) + Math.sqrt(pair.episodes) / 4).toFixed(1);
 const left = Math.min(...bodies.map((body) => body.x)) - MARGIN;
 const top = Math.min(...bodies.map((body) => body.y)) - MARGIN;
 const width = Math.ceil(Math.max(...bodies.map((body) => body.x)) + MARGIN - left);
@@ -22,15 +28,15 @@ const forTheScript = {
   top,
   shownFrom: SHOWN_FROM,
   doctors: doctors.map((doctor, index) => ({ name: doctor.name, path: doctorPath(doctor.slug), slug: doctor.slug, x: bodies[index].x, y: bodies[index].y })),
-  ties: pairs.map((pair) => [pair.a, pair.b, pair.cases, pair.kinds]),
+  ties: pairs.map((pair) => [pair.a, pair.b, pair.episodes, pair.bToA, pair.aToB, pair.kinds]),
 };
-const mostCases = pairs[0]?.cases ?? 1;
+const mostEpisodes = pairs[0]?.episodes ?? 1;
 ---
 
-<GreySloanPage title="The graph" description="Every doctor of the building as a dot, joined to the doctors they worked cases with.">
+<GreySloanPage title="The graph" description="Every doctor of the building as a dot, joined to their family and to the doctors they share episodes with.">
   <h1>Grey Sloan: the graph</h1>
   <p>
-    A dot for each of the {doctors.length} doctors, and a line between two who are credited on the same case: the thicker the line, the more cases together. Tap a doctor to see who they are tied to, drag one to pull the web about, and pinch or use the buttons to move in and out.
+    A dot for each of the {doctors.length} doctors. A heavy dark line joins family: the married, siblings, parents and children. A pale line joins two who are in episodes together, thicker for more of them. Tap a doctor to see who they are tied to, drag one to pull the web about, and pinch or use the buttons to move in and out.
   </p>
 
   <div class="grey-sloan-graph-controls">
@@ -42,8 +48,8 @@ const mostCases = pairs[0]?.cases ?? 1;
       {doctors.map((doctor) => <option value={doctor.name} />)}
     </datalist>
     <label>
-      <span>Lines from <output id="graph-from-said">{SHOWN_FROM} cases</output> together</span>
-      <input type="range" id="graph-from" min="1" max={Math.min(60, mostCases)} value={SHOWN_FROM} />
+      <span>Lines from <output id="graph-from-said">{SHOWN_FROM} episodes</output> together</span>
+      <input type="range" id="graph-from" min="1" max={Math.min(300, mostEpisodes)} value={SHOWN_FROM} />
     </label>
     <span class="zoom">
       <button type="button" id="graph-out" aria-label="Move out">−</button>
@@ -61,9 +67,9 @@ const mostCases = pairs[0]?.cases ?? 1;
             y1={(bodies[pair.a].y - top).toFixed(1)}
             x2={(bodies[pair.b].x - left).toFixed(1)}
             y2={(bodies[pair.b].y - top).toFixed(1)}
-            class={pair.kinds.length > 0 ? 'connected' : 'worked'}
-            stroke-width={(1 + Math.sqrt(pair.cases) / 1.6).toFixed(1)}
-            style={pair.kinds.length === 0 && pair.cases < SHOWN_FROM ? 'display: none' : undefined}
+            class={lineClass(pair)}
+            stroke-width={lineWidth(pair)}
+            style={!pair.always && pair.episodes < SHOWN_FROM ? 'display: none' : undefined}
           />
         ))}
       </svg>
@@ -89,7 +95,8 @@ const mostCases = pairs[0]?.cases ?? 1;
     top: number;
     shownFrom: number;
     doctors: { name: string; path: string; slug: string; x: number; y: number }[];
-    ties: [number, number, number, string[]][];
+    /** a, b, episodes together, what b is to a, what a is to b, M's other connections. */
+    ties: [number, number, number, string[], string[], string[]][];
   }
 
   const drawn: Drawn = JSON.parse(document.getElementById('graph-data')!.textContent!);
@@ -102,7 +109,8 @@ const mostCases = pairs[0]?.cases ?? 1;
   const fromSaid = document.getElementById('graph-from-said')!;
   const find = document.getElementById('graph-find') as HTMLInputElement;
   const bodies: Body[] = drawn.doctors.map((doctor) => ({ x: doctor.x, y: doctor.y, vx: 0, vy: 0, pinned: false }));
-  const springs = drawn.ties.map(([a, b, cases, kinds]) => springOf(a, b, cases, kinds.length > 0));
+  const always = (tie: Drawn['ties'][number]) => tie[3].length + tie[4].length + tie[5].length > 0;
+  const springs = drawn.ties.map((tie) => springOf(tie[0], tie[1], tie[2], always(tie)));
   const stillness = matchMedia('(prefers-reduced-motion: reduce)');
 
   let scale = 1;
@@ -116,7 +124,7 @@ const mostCases = pairs[0]?.cases ?? 1;
 
   // ---- what is drawn ----
 
-  const tieShows = (index: number) => drawn.ties[index][3].length > 0 || drawn.ties[index][2] >= shownFrom;
+  const tieShows = (index: number) => always(drawn.ties[index]) || drawn.ties[index][2] >= shownFrom;
 
   function drawLinesAndDots() {
     const around = new Set<number>();
@@ -165,19 +173,21 @@ const mostCases = pairs[0]?.cases ?? 1;
     const tied = drawn.ties
       .map((tie, index) => ({ tie, index }))
       .filter(({ tie, index }) => (tie[0] === picked || tie[1] === picked) && tieShows(index))
-      .map(({ tie }) => ({ other: tie[0] === picked ? tie[1] : tie[0], cases: tie[2], kinds: tie[3] }));
+      .map(({ tie }) => ({ other: tie[0] === picked ? tie[1] : tie[0], together: tie[2], family: tie[0] === picked ? tie[3] : tie[4], kinds: tie[5] }))
+      .sort((one, other) => Number(other.family.length > 0) - Number(one.family.length > 0));
     const list = document.createElement('ul');
-    for (const { other, cases, kinds } of tied) {
+    for (const { other, together, family, kinds } of tied) {
       const item = document.createElement('li');
       const link = document.createElement('a');
       link.href = `#${drawn.doctors[other].slug}`;
       link.textContent = drawn.doctors[other].name;
-      const together = cases === 0 ? [] : [cases === 1 ? '1 case together' : `${cases} cases together`];
-      item.append(link, `: ${[...kinds, ...together].join(', ')}`);
+      const inEpisodes = together === 0 ? [] : [together === 1 ? '1 episode together' : `${together} episodes together`];
+      if (family.length > 0) item.className = 'family';
+      item.append(link, `: ${[...family, ...kinds, ...inEpisodes].join(', ')}`);
       list.append(item);
     }
     const count = document.createElement('p');
-    count.textContent = tied.length === 0 ? 'No lines at this setting. Lower “Lines from” to see more.' : `Tied to ${tied.length} at this setting, most cases together first:`;
+    count.textContent = tied.length === 0 ? 'No lines at this setting. Lower “Lines from” to see more.' : `Tied to ${tied.length} at this setting, family first, then most episodes together:`;
     about.append(heading, actions, count, list);
   }
 
@@ -338,7 +348,7 @@ const mostCases = pairs[0]?.cases ?? 1;
 
   fromSlider.addEventListener('input', () => {
     shownFrom = Number(fromSlider.value);
-    fromSaid.textContent = shownFrom === 1 ? '1 case' : `${shownFrom} cases`;
+    fromSaid.textContent = shownFrom === 1 ? '1 episode' : `${shownFrom} episodes`;
     drawLinesAndDots();
     place();
     tellAbout();
