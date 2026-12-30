@@ -426,7 +426,12 @@ const foldAnOptionsPanel = () => {
   const folded = document.getElementById(toggles[0].getAttribute("aria-controls"));
   if (toggles[0].getAttribute("aria-expanded") !== "false" || folded.getBoundingClientRect().height !== 0) return "folding a panel left its rows on the page";
   for (const row of document.querySelectorAll("#optionsBody section li:first-child > details.row-editor-row")) row.open = true;
-  if (document.getElementById("optionsMenus").hidden || document.querySelectorAll("#optionsMenus a").length !== 8) return "the page did not list the eight other options menus";
+  // Health! is its stone's only tab, so that stone's options page has nothing to change and is not
+  // listed. Shopping! leaves Events and Tasks on theirs, which stays listed.
+  const shown = [...document.querySelectorAll("#optionsMenus li:not([hidden]) a")].map((link) => link.textContent);
+  if (document.getElementById("optionsMenus").hidden || shown.length !== 7) return `the page listed ${shown.length} other options menus, not the seven that have a tab to change`;
+  if (shown.includes("Health options")) return "the page listed the options of a stone whose only tab is hidden";
+  if (location.pathname.includes("/hidden/") && !shown.includes("Shopping, Events and Tasks options")) return "the page did not list the options of a stone with one tab hidden and two not";
   return true;
 };
 

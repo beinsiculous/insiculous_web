@@ -310,8 +310,9 @@ Hidden options page and not on its stone's** (M, 2026-12-28): `/fortknight/hidde
 own page says in a sentence which of its tabs went there. Hidden is no stone: it has no page but
 this one and its way back is the Overview. Each tab's panel folds to its heading with the button at
 its top right and stays folded through a save, and a refusal unfolds every panel so its cell can
-take the focus. Under the Save panel every options page lists the others, Hidden last
-(`optionsMenus()`). An input's kind
+take the focus. Under the Save panel every options page lists the others by their categories, Hidden last
+(`optionsMenus()`), leaving out a stone whose every tab is marked, since its page has nothing to
+change (M, 2026-12-29): one tab still on the screen keeps it listed. An input's kind
 comes from the shape of the value, a cell that takes one of a few values is a dropdown (a day key,
 said with its weekday on the events and tasks tabs, as `1 Sunday`, and written as the key alone
 (M, 2026-12-28; `choiceWords`), a

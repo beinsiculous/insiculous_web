@@ -87,7 +87,7 @@ const otherMenus = optionsMenus().filter((menu) => menu.key !== stone.key);
   <nav class="panel" id="optionsMenus" aria-labelledby="optionsMenusHeading" hidden>
     <h2 id="optionsMenusHeading">Other options</h2>
     <ul class="options-menus" role="list">
-      {otherMenus.map((menu) => <li data-menu={menu.key}><a href={facePath("fortknight", menu.path)}>{menu.label} options</a></li>)}
+      {otherMenus.map((menu) => <li data-menu={menu.key} data-tabs={JSON.stringify(menu.tabs)}><a href={facePath("fortknight", menu.path)}>{menu.label} options</a></li>)}
     </ul>
   </nav>
 </FaceLayout>
@@ -304,12 +304,22 @@ const otherMenus = optionsMenus().filter((menu) => menu.key !== stone.key);
       && Object.keys(carried.tabs).some((tab) => hasSomeonesRows(keep, carried, tab) && (carried.starredTabs ?? []).includes(tab)));
   }
 
-  /** List the other options menus: all of them for a Champion, who changes every tab, and for
-   *  anyone else the ones that hold rows of theirs. With none to list, the list is not shown. */
+  /** Whether a stone's options page has no tab left to change: the slab marks every one of them
+   *  with !, so they are all on the Hidden menu. A stone with one tab still on the screen keeps its
+   *  page. Never true of the Hidden menu, which has no tabs of its own. */
+  function everyTabIsHidden(keep, tabs) {
+    const hiddenTabs = keep.stones.flatMap((carried) => carried.starredTabs ?? []);
+    return tabs.length > 0 && tabs.every((tab) => hiddenTabs.includes(tab));
+  }
+
+  /** List the other options menus: for a Champion, who changes every tab, each one with a tab that
+   *  is not on the Hidden menu, and for anyone else the ones among those that hold rows of theirs.
+   *  With none to list, the list is not shown. */
   function showTheOtherMenus(keep) {
     let listed = 0;
     for (const item of menus.querySelectorAll("li[data-menu]")) {
-      item.hidden = keep.meta.type !== "Champion" && !hasRowsToChangeOn(keep, item.dataset.menu);
+      item.hidden = everyTabIsHidden(keep, JSON.parse(item.dataset.tabs))
+        || (keep.meta.type !== "Champion" && !hasRowsToChangeOn(keep, item.dataset.menu));
       if (!item.hidden) listed += 1;
     }
     menus.hidden = listed === 0;
