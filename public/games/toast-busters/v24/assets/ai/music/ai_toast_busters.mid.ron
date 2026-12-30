@@ -141,5 +141,5 @@
         author: "Original AI composition and MIDI Evil synthesis for Be Insiculous, 2026",
         license: "CC0-1.0",
     )),
-    midi_fingerprint: Some(6611976514603306761),
+    midi_fingerprint: Some(18264535364124256606),
 )

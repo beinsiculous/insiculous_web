@@ -98,7 +98,7 @@ class ServedBundleContractTests(unittest.TestCase):
         expected = {
             "tong/v26": "29b1696fea45d0e3707bbfd6b97f22f2ae7487e34cc8500eb1bbf2d6c5d3f9ae",
             "food-pyramid/v16": "ffe5d764f233590e7acf664521bb5277ad3c9a14853fc874079408e37999e04a",
-            "toast-busters/v23": "610da059261bda03e72fe524cb0a50e26ae7bd41ce2b0c328c9d47cc14073bcb",
+            "toast-busters/v24": "8a3ff7fee7ece85f80949a0c58587ae7db5a71409074cb7f3e7c704a5a5b1bbe",
             "bratdog/v25": "4344037672a41e1dc7a9c1a0ed595af8e3e737720bacecb71d1cc126699a95c9",
             "meatieroids/v21": "e2df40c6d91ea18bb93c592fb2e7e68c2c639e976f7bf3e2204a87d8beba4787",
             "chicken-coop/v24": "095537c246f4ec7943347bafa8216a1de55374de9b84605535ddd4857f47df9b",

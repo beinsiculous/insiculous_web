@@ -1,9 +1,9 @@
 Files: ai_toast_busters.sf2
 Copyright: Original AI synthesis for Be Insiculous, 2026
 License: CC0-1.0
-Source: ../../music-source/ (editable ru_d2.evil project, original synth patches, and MIDI Evil's built-in synthesized chiptune kit)
+Source: ../../music-source/ (editable ru_d2.evil project, original synth patches, and the original synthesized ru_d2_drums.evilkit)
 No third-party recording or SoundFont samples.
-SHA256: 4dd102c1510c8146d4d48bda508660ad3cfa364edca9dadd05712b20175497af
+SHA256: f20a0368a0e1971188af008f2e2ede89ed398ae8fc25c1c31e4d95c353e1f43b
 
 To the extent possible under law, the authors waive all copyright and related
 or neighboring rights to this work under CC0 1.0 Universal.
