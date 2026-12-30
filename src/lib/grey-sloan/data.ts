@@ -28,7 +28,7 @@ export interface Doctor {
   schools: { school: string; whatFor: string }[];
   connections: (Partial<Where> & { kind: string; family: boolean; count: number | null; note: string; with: { name: string; slug: string } })[];
   /** Whoever the wiki's pages make this doctor's family, closest first. slug is null for someone with no profile. */
-  family: { name: string; slug: string | null; relation: string; close: boolean; picture: string | null }[];
+  family: { name: string; slug: string | null; relation: string; close: boolean }[];
   /** Episodes the doctor is in: in the cast, credited on a case, or a patient. */
   episodeCount: number;
 }

@@ -157,7 +157,7 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
                 if relative["name"] == name and other != name and other not in [mine["name"] for mine in listed]:
                     listed.append({"name": other, "relation": inverse[relative["kind"]], "kind": inverse[relative["kind"]]})
         doctors[name]["family"] = [{"name": display_name(relative["name"]), "slug": slugs.get(relative["name"]), "relation": relative["relation"],
-                                    "close": relative["kind"] in ("partner", "sibling", "parent", "child"), "picture": (pictures or {}).get(relative["name"])} for relative in listed if relative["name"] != name]
+                                    "close": relative["kind"] in ("partner", "sibling", "parent", "child")} for relative in listed if relative["name"] != name]
 
     in_episode = {}
     for episode in episodes:

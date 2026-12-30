@@ -19,8 +19,7 @@ export interface Tie {
 /** Someone drawn beside a doctor: on the profile's ring, or in a list. */
 export interface Beside {
   name: string;
-  /** null for family with no profile, who are drawn but lead nowhere. */
-  slug: string | null;
+  slug: string;
   picture: string | null;
   words: string;
   family: boolean;
@@ -73,7 +72,8 @@ export function tieInWords(episodesTogether: number, labels: string[]): string {
   return [...labels, ...together].join(', ');
 }
 
-/** The people on one doctor's ring: close family first, as many as closeFamily allows, then whoever M connected
+/** The doctors on one doctor's ring (M: doctors only, so family with no profile is left to the profile's Family
+ *  list): close family first, as many as closeFamily allows, then whoever M connected
  *  them to, then those they share the most episodes with, up to the limit. */
 export function besideOf(doctor: Doctor, limit: number, closeFamily: number): Beside[] {
   const mine = ties.filter((tie) => tie.a === doctor.slug || tie.b === doctor.slug);
@@ -83,13 +83,13 @@ export function besideOf(doctor: Doctor, limit: number, closeFamily: number): Be
     return tieInWords(tie?.episodes ?? 0, [...lead, ...(tie?.kinds ?? [])]);
   };
   const family: Beside[] = doctor.family
-    .filter((relative) => relative.close)
+    .filter((relative) => relative.close && relative.slug && BY_SLUG.has(relative.slug))
     .slice(0, closeFamily)
     .map((relative) => ({
       name: relative.name,
-      slug: relative.slug,
-      picture: relative.picture,
-      words: relative.slug ? wordsFor(relative.slug, [relative.relation]) : relative.relation,
+      slug: relative.slug!,
+      picture: BY_SLUG.get(relative.slug!)!.picture,
+      words: wordsFor(relative.slug!, [relative.relation]),
       family: true,
     }));
   const taken = new Set(family.map((beside) => beside.slug));

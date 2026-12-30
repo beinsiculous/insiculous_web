@@ -192,10 +192,9 @@ def pictures(arguments):
     mined = read_json("mined.json", None)
     if mined is None:
         raise SystemExit("there is no mined.json yet. Run mine first.")
-    wanted = sorted(set(mined["people"]) | {relative["name"] for person in mined["people"].values() for relative in person.get("family", [])})
-    found = wiki.page_pictures(wanted, say=wiki.progress)
+    found = wiki.page_pictures(sorted(mined["people"]), say=wiki.progress)
     write_json("pictures.json", found)
-    print("%d of %d people and their families have a picture on the wiki" % (len(found), len(wanted)))
+    print("%d of %d people have a picture on the wiki" % (len(found), len(mined["people"])))
 
 
 def build(arguments):

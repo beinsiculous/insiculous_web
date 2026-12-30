@@ -176,77 +176,66 @@
    {
     "close": true,
     "name": "Tucker Jones",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e9/409TuckerJones.png/revision/latest?cb=20130428005254",
     "relation": "ex-husband",
     "slug": null
    },
    {
     "close": true,
     "name": "Ben Warren",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/69/22x16-7.jpg/revision/latest?cb=20260328183845",
     "relation": "husband",
     "slug": "ben-warren"
    },
    {
     "close": true,
     "name": "William Bailey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/24/14x11WilliamBailey.png/revision/latest?cb=20180202093746",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Elena Bailey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a6/14x11ElenaBailey.png/revision/latest?cb=20180202094324",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "William George Bailey Jones",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5b/S193x14EditWilliamGeorgeBaileyJones.png/revision/latest?cb=20200915204741",
     "relation": "child",
     "slug": null
    },
    {
     "close": true,
     "name": "Joseph Warren",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/12/16x15-50.jpg/revision/latest?cb=20200228210009",
     "relation": "child",
     "slug": null
    },
    {
     "close": true,
     "name": "Pruitt Arike Miller-Warren",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/59/20x02-20.jpg/revision/latest?cb=20240308021226",
     "relation": "child",
     "slug": null
    },
    {
     "close": false,
     "name": "Claire",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e4/9x09ElenaClaire.png/revision/latest?cb=20130428084151",
     "relation": "family",
     "slug": null
    },
    {
     "close": false,
     "name": "Rosalind Warren",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/33/S194x05RosalindWarren.png/revision/latest?cb=20210414181546",
     "relation": "sister-in-law",
     "slug": null
    },
    {
     "close": false,
     "name": "Mr. Warren",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/90/9x10MrWarren.png/revision/latest?cb=20130331101713",
     "relation": "father-in-law",
     "slug": null
    },
    {
     "close": false,
     "name": "Mrs. Warren",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ee/S194x14MrsWarren.png/revision/latest?cb=20210627152131",
     "relation": "mother-in-law",
     "slug": null
    }
@@ -960,147 +949,126 @@
    {
     "close": true,
     "name": "Derek Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/11x21-4.jpg/revision/latest?cb=20150423224437",
     "relation": "husband",
     "slug": "derek-shepherd"
    },
    {
     "close": true,
     "name": "Nick Marsh",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c3/NickMarshS22-2.jpg/revision/latest?cb=20251008210228",
     "relation": "fiancé",
     "slug": "nick-marsh"
    },
    {
     "close": true,
     "name": "Lexie Grey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c5/8x18-26.jpg/revision/latest?cb=20180408070752",
     "relation": "half-sister",
     "slug": "lexie-grey"
    },
    {
     "close": true,
     "name": "Molly Grey-Thompson",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/19/324MollyThompson.png/revision/latest?cb=20201120171638",
     "relation": "half-sister",
     "slug": null
    },
    {
     "close": true,
     "name": "Maggie Pierce",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/22/22x02-6.jpg/revision/latest?cb=20251017061922",
     "relation": "half-sister",
     "slug": "maggie-pierce"
    },
    {
     "close": true,
     "name": "Ellis Grey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/52/EllisGreyIB.png/revision/latest?cb=20140712184607",
     "relation": "parent",
     "slug": "ellis-grey"
    },
    {
     "close": true,
     "name": "Thatcher Grey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ee/15x11-6.jpg/revision/latest?cb=20190123025238",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Zola Grey Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c2/19x03-5.jpg/revision/latest?cb=20221012110429",
     "relation": "child",
     "slug": null
    },
    {
     "close": true,
     "name": "Derek Bailey Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/45/DerekBaileyShepherd.jpg/revision/latest?cb=20210815085827",
     "relation": "child",
     "slug": null
    },
    {
     "close": true,
     "name": "Ellis Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/46/EllisShepherdIB.png/revision/latest?cb=20210525194135",
     "relation": "child",
     "slug": null
    },
    {
     "close": false,
     "name": "Susan Grey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/86/3x20-9.jpg/revision/latest?cb=20140215092514",
     "relation": "stepmother",
     "slug": null
    },
    {
     "close": false,
     "name": "Carolyn Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/43/15x21CarolynShepherd.png/revision/latest?cb=20190414161030",
     "relation": "mother-in-law",
     "slug": null
    },
    {
     "close": false,
     "name": "Mr. Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/ba/PP5x08Mr.Shepherd.png/revision/latest?cb=20200831193923",
     "relation": "father-in-law",
     "slug": null
    },
    {
     "close": false,
     "name": "Nancy Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ec/15x21-12.jpg/revision/latest?cb=20190404010925",
     "relation": "sister-in-law",
     "slug": null
    },
    {
     "close": false,
     "name": "Kathleen Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/45/15x21-8.jpg/revision/latest?cb=20190404010921",
     "relation": "sister-in-law",
     "slug": null
    },
    {
     "close": false,
     "name": "Amelia Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5b/23x01-11.jpg/revision/latest?cb=20261006001257",
     "relation": "sister-in-law",
     "slug": "amelia-shepherd"
    },
    {
     "close": false,
     "name": "Liz Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b1/9x09-7.jpg/revision/latest?cb=20130719103336",
     "relation": "sister-in-law",
     "slug": null
    },
    {
     "close": false,
     "name": "Laura Grey-Thompson",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c6/3x11LauraGreyThompson.png/revision/latest?cb=20150221165623",
     "relation": "niece",
     "slug": null
    },
    {
     "close": false,
     "name": "Christopher Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a5/PP522BabyShepherd.png/revision/latest?cb=20131110173134",
     "relation": "nephew",
     "slug": null
    },
    {
     "close": false,
     "name": "Scout Derek Shepherd Lincoln",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/cd/21x17-44.jpg/revision/latest?cb=20250509200828",
     "relation": "nephew",
     "slug": null
    },
    {
     "close": false,
     "name": "Lucas Adams",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/ff/23x04-3.jpg/revision/latest?cb=20261102192215",
     "relation": "nephew",
     "slug": "lucas-adams"
    }
@@ -1318,70 +1286,60 @@
    {
     "close": true,
     "name": "Izzie Stevens",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/35/6x12-18.jpg/revision/latest?cb=20180403085425",
     "relation": "ex-wife; reconciled",
     "slug": "izzie-stevens"
    },
    {
     "close": true,
     "name": "Jo Wilson",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b5/JoWilsonS22-2.jpg/revision/latest?cb=20251008202340",
     "relation": "ex-wife",
     "slug": "jo-wilson"
    },
    {
     "close": true,
     "name": "Aaron Karev",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e4/6x19-22.jpg/revision/latest?cb=20180403125118",
     "relation": "sibling",
     "slug": null
    },
    {
     "close": true,
     "name": "Amber Karev",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/78/11x04-1.jpg/revision/latest?cb=20141001011938",
     "relation": "sibling",
     "slug": null
    },
    {
     "close": true,
     "name": "Nicky Evans",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/aa/NaomiNickyJamesEvans.png/revision/latest?cb=20140122145032",
     "relation": "half-brother",
     "slug": null
    },
    {
     "close": true,
     "name": "Helen Karev",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9f/15x15-26.jpg/revision/latest?cb=20190301234128",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "James Evans",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e4/10x13-6.jpg/revision/latest?cb=20140210234151",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Alexis Stevens",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d6/16x16AlexisStevens.png/revision/latest?cb=20200307084216",
     "relation": "child",
     "slug": null
    },
    {
     "close": true,
     "name": "Eli Stevens",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/be/16x16EliStevens.png/revision/latest?cb=20200307084442",
     "relation": "child",
     "slug": null
    },
    {
     "close": false,
     "name": "Naomi Evans",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/61/10x13NaomiEvans.png/revision/latest?cb=20140228194117",
     "relation": "stepmother",
     "slug": null
    }
@@ -1732,63 +1690,54 @@
    {
     "close": true,
     "name": "Beth Whitman",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e5/515BethWhitman.png/revision/latest?cb=20210511223028",
     "relation": "ex-fiancée",
     "slug": null
    },
    {
     "close": true,
     "name": "Cristina Yang",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/89/10x22-15.jpg/revision/latest?cb=20140516210948",
     "relation": "ex-wife",
     "slug": "cristina-yang"
    },
    {
     "close": true,
     "name": "Amelia Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5b/23x01-11.jpg/revision/latest?cb=20261006001257",
     "relation": "ex-wife",
     "slug": "amelia-shepherd"
    },
    {
     "close": true,
     "name": "Teddy Altman",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/64/22x08-2.jpg/revision/latest?cb=20260110160204",
     "relation": "ex-wife",
     "slug": "teddy-altman"
    },
    {
     "close": true,
     "name": "Megan Hunt",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a6/18x06-5.jpg/revision/latest?cb=20211110201927",
     "relation": "sibling",
     "slug": "megan-hunt"
    },
    {
     "close": true,
     "name": "Evelyn Hunt",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/28/16x21EvelynHunt.png/revision/latest?cb=20200411144901",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Leo Hunt",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/97/18x01LeoHunt.png/revision/latest?cb=20211002064935",
     "relation": "child",
     "slug": null
    },
    {
     "close": true,
     "name": "Allison Hunt",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/40/22x16AllisonHunt.png/revision/latest?cb=20260406172737",
     "relation": "child",
     "slug": null
    },
    {
     "close": false,
     "name": "Farouk Shami Hunt",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/bd/18x06-12.jpg/revision/latest?cb=20211110201937",
     "relation": "nephew",
     "slug": null
    }
@@ -2077,49 +2026,42 @@
    {
     "close": true,
     "name": "Preston Burke",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7f/10x22-19.jpg/revision/latest?cb=20140516211645",
     "relation": "ex-fiancé",
     "slug": "preston-burke"
    },
    {
     "close": true,
     "name": "Owen Hunt",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e1/22x17-2.jpg/revision/latest?cb=20260426090509",
     "relation": "ex-husband",
     "slug": "owen-hunt"
    },
    {
     "close": true,
     "name": "Helen Rubenstein",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c0/3x25-23.jpg/revision/latest?cb=20150401153226",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Saul Rubenstein",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7c/Noimage.png/revision/latest?cb=20090825162148",
     "relation": "stepfather",
     "slug": null
    },
    {
     "close": false,
     "name": "Zola Grey Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c2/19x03-5.jpg/revision/latest?cb=20221012110429",
     "relation": "goddaughter",
     "slug": null
    },
    {
     "close": false,
     "name": "Sofia Robbin Sloan Torres",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4f/12x16SofiaTorresIB.png/revision/latest?cb=20160410194601",
     "relation": "goddaughter",
     "slug": null
    },
    {
     "close": false,
     "name": "Derek Bailey Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/45/DerekBaileyShepherd.jpg/revision/latest?cb=20210815085827",
     "relation": "godson",
     "slug": null
    }
@@ -2434,147 +2376,126 @@
    {
     "close": true,
     "name": "Addison Forbes Montgomery",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c3/22x10-3.jpg/revision/latest?cb=20260126212839",
     "relation": "ex-wife",
     "slug": "addison-forbes-montgomery"
    },
    {
     "close": true,
     "name": "Meredith Grey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
     "relation": "wife",
     "slug": "meredith-grey"
    },
    {
     "close": true,
     "name": "Nancy Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ec/15x21-12.jpg/revision/latest?cb=20190404010925",
     "relation": "sibling",
     "slug": null
    },
    {
     "close": true,
     "name": "Kathleen Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/45/15x21-8.jpg/revision/latest?cb=20190404010921",
     "relation": "sibling",
     "slug": null
    },
    {
     "close": true,
     "name": "Liz Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b1/9x09-7.jpg/revision/latest?cb=20130719103336",
     "relation": "sibling",
     "slug": null
    },
    {
     "close": true,
     "name": "Amelia Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5b/23x01-11.jpg/revision/latest?cb=20261006001257",
     "relation": "sibling",
     "slug": "amelia-shepherd"
    },
    {
     "close": true,
     "name": "Mr. Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/ba/PP5x08Mr.Shepherd.png/revision/latest?cb=20200831193923",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Carolyn Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/43/15x21CarolynShepherd.png/revision/latest?cb=20190414161030",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Zola Grey Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c2/19x03-5.jpg/revision/latest?cb=20221012110429",
     "relation": "child",
     "slug": null
    },
    {
     "close": true,
     "name": "Derek Bailey Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/45/DerekBaileyShepherd.jpg/revision/latest?cb=20210815085827",
     "relation": "child",
     "slug": null
    },
    {
     "close": true,
     "name": "Ellis Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/46/EllisShepherdIB.png/revision/latest?cb=20210525194135",
     "relation": "child",
     "slug": null
    },
    {
     "close": false,
     "name": "Christopher Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a5/PP522BabyShepherd.png/revision/latest?cb=20131110173134",
     "relation": "nephew",
     "slug": null
    },
    {
     "close": false,
     "name": "Scout Derek Shepherd Lincoln",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/cd/21x17-44.jpg/revision/latest?cb=20250509200828",
     "relation": "nephew",
     "slug": null
    },
    {
     "close": false,
     "name": "Lucas Adams",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/ff/23x04-3.jpg/revision/latest?cb=20261102192215",
     "relation": "nephew",
     "slug": "lucas-adams"
    },
    {
     "close": false,
     "name": "Ellis Grey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/52/EllisGreyIB.png/revision/latest?cb=20140712184607",
     "relation": "mother-in-law",
     "slug": "ellis-grey"
    },
    {
     "close": false,
     "name": "Thatcher Grey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ee/15x11-6.jpg/revision/latest?cb=20190123025238",
     "relation": "father-in-law",
     "slug": null
    },
    {
     "close": false,
     "name": "Maggie Pierce",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/22/22x02-6.jpg/revision/latest?cb=20251017061922",
     "relation": "sister-in-law",
     "slug": "maggie-pierce"
    },
    {
     "close": false,
     "name": "Lexie Grey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c5/8x18-26.jpg/revision/latest?cb=20180408070752",
     "relation": "sister-in-law",
     "slug": "lexie-grey"
    },
    {
     "close": false,
     "name": "Molly Grey-Thompson",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/19/324MollyThompson.png/revision/latest?cb=20201120171638",
     "relation": "sister-in-law",
     "slug": null
    },
    {
     "close": false,
     "name": "Laura Grey-Thompson",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c6/3x11LauraGreyThompson.png/revision/latest?cb=20150221165623",
     "relation": "niece",
     "slug": null
    },
    {
     "close": false,
     "name": "Susan Grey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/86/3x20-9.jpg/revision/latest?cb=20140215092514",
     "relation": "stepmother-in-law",
     "slug": null
    }
@@ -2947,84 +2868,72 @@
    {
     "close": true,
     "name": "Adele Webber",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/54/8x20-1.jpg/revision/latest?cb=20181021082213",
     "relation": "wife",
     "slug": null
    },
    {
     "close": true,
     "name": "Catherine Fox",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/56/23x01-13.jpg/revision/latest?cb=20261006001253",
     "relation": "wife",
     "slug": "catherine-fox"
    },
    {
     "close": true,
     "name": "Chris Webber",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/bd/16x07-18.jpg/revision/latest?cb=20191022215714",
     "relation": "sibling",
     "slug": null
    },
    {
     "close": true,
     "name": "Gail Webber",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/95/13x08GailWebber.png/revision/latest?cb=20161112142243",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Charles Webber",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/aa/22x09CharlesWebber.png/revision/latest?cb=20260123204939",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Maggie Pierce",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/22/22x02-6.jpg/revision/latest?cb=20251017061922",
     "relation": "child",
     "slug": "maggie-pierce"
    },
    {
     "close": false,
     "name": "Sabrina Webber",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9b/16x07-20.jpg/revision/latest?cb=20191110005804",
     "relation": "niece",
     "slug": null
    },
    {
     "close": false,
     "name": "Arlene Travis",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/17/4x04-8.jpg/revision/latest?cb=20180331180534",
     "relation": "sister-in-law",
     "slug": null
    },
    {
     "close": false,
     "name": "Camille Travis",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3b/4x04-10.jpg/revision/latest?cb=20180331180612",
     "relation": "niece",
     "slug": null
    },
    {
     "close": false,
     "name": "Jackson Avery",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/79/19x05-8.jpg/revision/latest?cb=20221026020738",
     "relation": "stepson",
     "slug": "jackson-avery"
    },
    {
     "close": false,
     "name": "Samuel Norbert Avery",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a9/11x11SamuelAvery.png/revision/latest?cb=20150213060246",
     "relation": "stepgrandson",
     "slug": null
    },
    {
     "close": false,
     "name": "Harriet Kepner-Avery",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/40/19x05HarrietKepnerAvery.png/revision/latest?cb=20221108093639",
     "relation": "stepgranddaughter",
     "slug": null
    }
@@ -3255,42 +3164,36 @@
    {
     "close": true,
     "name": "Arizona Robbins",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3b/20x04-3.jpg/revision/latest?cb=20240330123312",
     "relation": "ex-wife",
     "slug": "arizona-robbins"
    },
    {
     "close": true,
     "name": "George O’Malley",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/52/5x24-2.jpg/revision/latest?cb=20180402134446",
     "relation": "ex-husband",
     "slug": "george-o-malley"
    },
    {
     "close": true,
     "name": "Aria Torres",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7c/Noimage.png/revision/latest?cb=20090825162148",
     "relation": "half-sister",
     "slug": null
    },
    {
     "close": true,
     "name": "Carlos Torres",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/70/10x09-23.jpg/revision/latest?cb=20131106234445",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Lucia Torres",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/83/720LuciaTorres.png/revision/latest?cb=20130821211346",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Sofia Robbin Sloan Torres",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4f/12x16SofiaTorresIB.png/revision/latest?cb=20160410194601",
     "relation": "child",
     "slug": null
    }
@@ -3492,49 +3395,42 @@
    {
     "close": true,
     "name": "April Kepner",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9b/17x14-7.jpg/revision/latest?cb=20210420165943",
     "relation": "ex-wife; reconciled",
     "slug": "april-kepner"
    },
    {
     "close": true,
     "name": "Catherine Fox",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/56/23x01-13.jpg/revision/latest?cb=20261006001253",
     "relation": "parent",
     "slug": "catherine-fox"
    },
    {
     "close": true,
     "name": "Robert Avery",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/60/13x16-17.jpg/revision/latest?cb=20170317043219",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Samuel Norbert Avery",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a9/11x11SamuelAvery.png/revision/latest?cb=20150213060246",
     "relation": "child",
     "slug": null
    },
    {
     "close": true,
     "name": "Harriet Kepner-Avery",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/40/19x05HarrietKepnerAvery.png/revision/latest?cb=20221108093639",
     "relation": "child",
     "slug": null
    },
    {
     "close": false,
     "name": "Harper Avery",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/df/14x03HarperAvery.png/revision/latest?cb=20171006092046",
     "relation": "grandparent",
     "slug": null
    },
    {
     "close": false,
     "name": "Richard Webber",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/95/23x03-2.jpg/revision/latest?cb=20261024022900",
     "relation": "stepfather",
     "slug": "richard-webber"
    }
@@ -3736,35 +3632,30 @@
    {
     "close": true,
     "name": "Callie Torres",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d2/12x13-12.jpg/revision/latest?cb=20160413120341",
     "relation": "ex-wife",
     "slug": "callie-torres"
    },
    {
     "close": true,
     "name": "Timothy Robbins",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fd/1callizonahands.jpg/revision/latest?cb=20090623142528",
     "relation": "sibling",
     "slug": null
    },
    {
     "close": true,
     "name": "Daniel Robbins",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f8/720DanielRobbins.png/revision/latest?cb=20211226110049",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Barbara Robbins",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/32/720BarbaraRobbins.png/revision/latest?cb=20220521114251",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Sofia Robbin Sloan Torres",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4f/12x16SofiaTorresIB.png/revision/latest?cb=20160410194601",
     "relation": "child",
     "slug": null
    }
@@ -3973,70 +3864,60 @@
    {
     "close": true,
     "name": "Atticus Lincoln",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c3/23x07-8.jpg/revision/latest?cb=20261228201813",
     "relation": "husband",
     "slug": "atticus-lincoln"
    },
    {
     "close": true,
     "name": "Alex Karev",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/78/16x08-10.jpg/revision/latest?cb=20191029200256",
     "relation": "ex-husband",
     "slug": "alex-karev"
    },
    {
     "close": true,
     "name": "Paul Stadler",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/14x09-12.jpg/revision/latest?cb=20180329212303",
     "relation": "husband; separated",
     "slug": null
    },
    {
     "close": true,
     "name": "Vicki Ann Rudin",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e7/15x19-19.jpg/revision/latest?cb=20190322170851",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Luna Wilson",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/19x15LunaWilson.png/revision/latest?cb=20230415070309",
     "relation": "child",
     "slug": null
    },
    {
     "close": true,
     "name": "Peyton Lincoln",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5d/22x10PeytonLincoln.png/revision/latest?cb=20260410101710",
     "relation": "child",
     "slug": null
    },
    {
     "close": true,
     "name": "Hattie Lincoln",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8a/22x07HattieLincoln.png/revision/latest?cb=20260407125236",
     "relation": "child",
     "slug": null
    },
    {
     "close": true,
     "name": "Scout Derek Shepherd Lincoln",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/cd/21x17-44.jpg/revision/latest?cb=20250509200828",
     "relation": "step-son",
     "slug": null
    },
    {
     "close": false,
     "name": "Eric Lincoln",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7d/21x17EricLincoln.png/revision/latest?cb=20250715145130",
     "relation": "father-in-law",
     "slug": null
    },
    {
     "close": false,
     "name": "Maureen Lincoln",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/bf/21x17MaureenLincoln.png/revision/latest?cb=20250715145158",
     "relation": "mother-in-law",
     "slug": null
    }
@@ -4512,84 +4393,72 @@
    {
     "close": true,
     "name": "Derek Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/11x21-4.jpg/revision/latest?cb=20150423224437",
     "relation": "ex-husband",
     "slug": "derek-shepherd"
    },
    {
     "close": true,
     "name": "Jake Reilly",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/da/PP6x03-9.jpg/revision/latest?cb=20140905182937",
     "relation": "husband, separated",
     "slug": null
    },
    {
     "close": true,
     "name": "Archer Montgomery",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/59/PP2x14-23.jpg/revision/latest?cb=20140904173909",
     "relation": "sibling",
     "slug": null
    },
    {
     "close": true,
     "name": "Bizzy Forbes",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f2/PP4x12-30.jpg/revision/latest?cb=20150307011846",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "\"The Captain\" Montgomery",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1c/PP4x14-13.jpg/revision/latest?cb=20150310145717",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Henry Montgomery",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/52/PP6x07HenryMontgomery.jpg/revision/latest?cb=20181117132253",
     "relation": "child",
     "slug": null
    },
    {
     "close": false,
     "name": "Amelia Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5b/23x01-11.jpg/revision/latest?cb=20261006001257",
     "relation": "ex-sister-in-law",
     "slug": "amelia-shepherd"
    },
    {
     "close": false,
     "name": "Christopher Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a5/PP522BabyShepherd.png/revision/latest?cb=20131110173134",
     "relation": "godson",
     "slug": null
    },
    {
     "close": false,
     "name": "Susan Grant",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/55/PP3x10-14.jpg/revision/latest?cb=20140905165537",
     "relation": "stepmother",
     "slug": null
    },
    {
     "close": false,
     "name": "Angela Reilly",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/03/PP6x07-6.jpg/revision/latest?cb=20150216013206",
     "relation": "step-daughter",
     "slug": null
    },
    {
     "close": false,
     "name": "Maya Bennett",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fe/PP3x12-25.jpg/revision/latest?cb=20140905171630",
     "relation": "goddaughter",
     "slug": null
    },
    {
     "close": false,
     "name": "Milo",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/09/PP3x11-8.jpg/revision/latest?cb=20140905170607",
     "relation": "cat",
     "slug": null
    }
@@ -4860,126 +4729,108 @@
    {
     "close": true,
     "name": "Ryan Kerrigan",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/83/PP5x07RyanKerrigan.png/revision/latest?cb=20140126215925",
     "relation": "fiancé",
     "slug": null
    },
    {
     "close": true,
     "name": "James Peterson",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/35/PP6x12-16.jpg/revision/latest?cb=20150215214017",
     "relation": "ex-fiancé",
     "slug": null
    },
    {
     "close": true,
     "name": "Owen Hunt",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e1/22x17-2.jpg/revision/latest?cb=20260426090509",
     "relation": "ex-husband",
     "slug": "owen-hunt"
    },
    {
     "close": true,
     "name": "Derek Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/11x21-4.jpg/revision/latest?cb=20150423224437",
     "relation": "sibling",
     "slug": "derek-shepherd"
    },
    {
     "close": true,
     "name": "Kathleen Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/45/15x21-8.jpg/revision/latest?cb=20190404010921",
     "relation": "sibling",
     "slug": null
    },
    {
     "close": true,
     "name": "Liz Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b1/9x09-7.jpg/revision/latest?cb=20130719103336",
     "relation": "sibling",
     "slug": null
    },
    {
     "close": true,
     "name": "Nancy Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ec/15x21-12.jpg/revision/latest?cb=20190404010925",
     "relation": "sibling",
     "slug": null
    },
    {
     "close": true,
     "name": "Carolyn Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/43/15x21CarolynShepherd.png/revision/latest?cb=20190414161030",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Mr. Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/ba/PP5x08Mr.Shepherd.png/revision/latest?cb=20200831193923",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Christopher Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a5/PP522BabyShepherd.png/revision/latest?cb=20131110173134",
     "relation": "child",
     "slug": null
    },
    {
     "close": true,
     "name": "Scout Derek Shepherd Lincoln",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/cd/21x17-44.jpg/revision/latest?cb=20250509200828",
     "relation": "child",
     "slug": null
    },
    {
     "close": false,
     "name": "Meredith Grey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
     "relation": "sister-in-law",
     "slug": "meredith-grey"
    },
    {
     "close": false,
     "name": "Addison Forbes Montgomery",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c3/22x10-3.jpg/revision/latest?cb=20260126212839",
     "relation": "ex-sister-in-law",
     "slug": "addison-forbes-montgomery"
    },
    {
     "close": false,
     "name": "Zola Grey Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c2/19x03-5.jpg/revision/latest?cb=20221012110429",
     "relation": "niece",
     "slug": null
    },
    {
     "close": false,
     "name": "Ellis Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/46/EllisShepherdIB.png/revision/latest?cb=20210525194135",
     "relation": "niece",
     "slug": null
    },
    {
     "close": false,
     "name": "Derek Bailey Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/45/DerekBaileyShepherd.jpg/revision/latest?cb=20210815085827",
     "relation": "nephew",
     "slug": null
    },
    {
     "close": false,
     "name": "Henry Montgomery",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/52/PP6x07HenryMontgomery.jpg/revision/latest?cb=20181117132253",
     "relation": "godson",
     "slug": null
    },
    {
     "close": false,
     "name": "Lucas Adams",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/ff/23x04-3.jpg/revision/latest?cb=20261102192215",
     "relation": "nephew",
     "slug": "lucas-adams"
    }
@@ -5268,63 +5119,54 @@
    {
     "close": true,
     "name": "Matthew Taylor",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d0/14x24-23.jpg/revision/latest?cb=20180518185605",
     "relation": "ex-husband",
     "slug": null
    },
    {
     "close": true,
     "name": "Jackson Avery",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/79/19x05-8.jpg/revision/latest?cb=20221026020738",
     "relation": "ex-husband; reconciled",
     "slug": "jackson-avery"
    },
    {
     "close": true,
     "name": "Libby Kepner",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/55/LibbyKepnerIB.png/revision/latest?cb=20160503031956",
     "relation": "sibling",
     "slug": null
    },
    {
     "close": true,
     "name": "Kimmie Kepner",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d4/KimmyKepnerIB.png/revision/latest?cb=20160503031936",
     "relation": "sibling",
     "slug": null
    },
    {
     "close": true,
     "name": "Alice Kepner",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/56/AliceKepnerIB.png/revision/latest?cb=20160503032007",
     "relation": "sibling",
     "slug": null
    },
    {
     "close": true,
     "name": "Joe Kepner",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fc/Joe_Kepner.jpg/revision/latest?cb=20140306153127",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Karen Kepner",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ab/11x06-9.jpg/revision/latest?cb=20141025031631",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Samuel Norbert Avery",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a9/11x11SamuelAvery.png/revision/latest?cb=20150213060246",
     "relation": "child",
     "slug": null
    },
    {
     "close": true,
     "name": "Harriet Kepner-Avery",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/40/19x05HarrietKepnerAvery.png/revision/latest?cb=20221108093639",
     "relation": "child",
     "slug": null
    }
@@ -5560,28 +5402,24 @@
    {
     "close": true,
     "name": "Henry Burton",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/17/8x07-19.jpg/revision/latest?cb=20131002193204",
     "relation": "husband",
     "slug": null
    },
    {
     "close": true,
     "name": "Owen Hunt",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e1/22x17-2.jpg/revision/latest?cb=20260426090509",
     "relation": "ex-husband",
     "slug": "owen-hunt"
    },
    {
     "close": true,
     "name": "Allison Hunt",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/40/22x16AllisonHunt.png/revision/latest?cb=20260406172737",
     "relation": "child",
     "slug": null
    },
    {
     "close": true,
     "name": "Leo Hunt",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/97/18x01LeoHunt.png/revision/latest?cb=20211002064935",
     "relation": "child",
     "slug": null
    }
@@ -5724,70 +5562,60 @@
    {
     "close": true,
     "name": "Winston Ndugu",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4e/23x03-5.jpg/revision/latest?cb=20261024022904",
     "relation": "ex-husband",
     "slug": "winston-ndugu"
    },
    {
     "close": true,
     "name": "Meredith Grey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
     "relation": "half-sister",
     "slug": "meredith-grey"
    },
    {
     "close": true,
     "name": "Diane Pierce",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/11/13x12-12.jpg/revision/latest?cb=20170210232926",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Bill Pierce",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/cb/BillPierce.jpeg/revision/latest?cb=20210605093054",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Ellis Grey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/52/EllisGreyIB.png/revision/latest?cb=20140712184607",
     "relation": "parent",
     "slug": "ellis-grey"
    },
    {
     "close": true,
     "name": "Richard Webber",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/95/23x03-2.jpg/revision/latest?cb=20261024022900",
     "relation": "parent",
     "slug": "richard-webber"
    },
    {
     "close": false,
     "name": "Zola Grey Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c2/19x03-5.jpg/revision/latest?cb=20221012110429",
     "relation": "niece",
     "slug": null
    },
    {
     "close": false,
     "name": "Derek Bailey Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/45/DerekBaileyShepherd.jpg/revision/latest?cb=20210815085827",
     "relation": "nephew",
     "slug": null
    },
    {
     "close": false,
     "name": "Ellis Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/46/EllisShepherdIB.png/revision/latest?cb=20210525194135",
     "relation": "niece",
     "slug": null
    },
    {
     "close": false,
     "name": "Derek Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/11x21-4.jpg/revision/latest?cb=20150423224437",
     "relation": "brother-in-law",
     "slug": "derek-shepherd"
    }
@@ -5975,14 +5803,12 @@
    {
     "close": true,
     "name": "Sloan Riley",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d5/6x10-19.jpg/revision/latest?cb=20180403080634",
     "relation": "with Samantha Riley",
     "slug": null
    },
    {
     "close": true,
     "name": "Sofia Robbin Sloan Torres",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4f/12x16SofiaTorresIB.png/revision/latest?cb=20160410194601",
     "relation": "with Callie and Arizona",
     "slug": null
    }
@@ -6113,35 +5939,30 @@
    {
     "close": true,
     "name": "Myrna Schmitt",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0b/18x06-19.jpg/revision/latest?cb=20211110201945",
     "relation": "parent",
     "slug": null
    },
    {
     "close": false,
     "name": "Saul",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b4/16x12Saul.png/revision/latest?cb=20200207125143",
     "relation": "uncle",
     "slug": null
    },
    {
     "close": false,
     "name": "Gertie",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ac/16x12Gertie.png/revision/latest?cb=20200207124835",
     "relation": "aunt",
     "slug": null
    },
    {
     "close": false,
     "name": "Peyton Lincoln",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5d/22x10PeytonLincoln.png/revision/latest?cb=20260410101710",
     "relation": "goddaughter",
     "slug": null
    },
    {
     "close": false,
     "name": "Hattie Lincoln",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8a/22x07HattieLincoln.png/revision/latest?cb=20260407125236",
     "relation": "goddaughter",
     "slug": null
    }
@@ -6438,49 +6259,42 @@
    {
     "close": true,
     "name": "Callie Torres",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d2/12x13-12.jpg/revision/latest?cb=20160413120341",
     "relation": "ex-wife",
     "slug": "callie-torres"
    },
    {
     "close": true,
     "name": "Ronny O’Malley",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ac/312RonnyO%27Malley.png/revision/latest?cb=20220512145901",
     "relation": "sibling",
     "slug": null
    },
    {
     "close": true,
     "name": "Jerry O’Malley",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/18/312JerryO%27Malley.png/revision/latest?cb=20220512150109",
     "relation": "sibling",
     "slug": null
    },
    {
     "close": true,
     "name": "Harold O’Malley",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/6d/308HaroldO%27Malley.png/revision/latest?cb=20201117164627",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Louise O’Malley",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f8/8x08-20.jpg/revision/latest?cb=20131002200822",
     "relation": "parent",
     "slug": null
    },
    {
     "close": false,
     "name": "Jim O’Malley",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/57/311UncleJim.png/revision/latest?cb=20220615164641",
     "relation": "uncle",
     "slug": null
    },
    {
     "close": false,
     "name": "Joe O’Malley",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/09/311CousinJoe.png/revision/latest?cb=20220615164856",
     "relation": "cousin",
     "slug": null
    }
@@ -6633,63 +6447,54 @@
    {
     "close": true,
     "name": "Molly Grey-Thompson",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/19/324MollyThompson.png/revision/latest?cb=20201120171638",
     "relation": "sibling",
     "slug": null
    },
    {
     "close": true,
     "name": "Meredith Grey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
     "relation": "half-sister",
     "slug": "meredith-grey"
    },
    {
     "close": true,
     "name": "Thatcher Grey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ee/15x11-6.jpg/revision/latest?cb=20190123025238",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Susan Grey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/86/3x20-9.jpg/revision/latest?cb=20140215092514",
     "relation": "parent",
     "slug": null
    },
    {
     "close": false,
     "name": "Derek Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/11x21-4.jpg/revision/latest?cb=20150423224437",
     "relation": "brother-in-law",
     "slug": "derek-shepherd"
    },
    {
     "close": false,
     "name": "Laura Grey-Thompson",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c6/3x11LauraGreyThompson.png/revision/latest?cb=20150221165623",
     "relation": "niece",
     "slug": null
    },
    {
     "close": false,
     "name": "Zola Grey Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c2/19x03-5.jpg/revision/latest?cb=20221012110429",
     "relation": "niece",
     "slug": null
    },
    {
     "close": false,
     "name": "Derek Bailey Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/45/DerekBaileyShepherd.jpg/revision/latest?cb=20210815085827",
     "relation": "nephew",
     "slug": null
    },
    {
     "close": false,
     "name": "Ellis Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/46/EllisShepherdIB.png/revision/latest?cb=20210525194135",
     "relation": "niece",
     "slug": null
    }
@@ -6964,35 +6769,30 @@
    {
     "close": true,
     "name": "Alex Karev",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/78/16x08-10.jpg/revision/latest?cb=20191029200256",
     "relation": "ex-husband; reconciled",
     "slug": "alex-karev"
    },
    {
     "close": true,
     "name": "Denny Duquette, Jr.",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/54/5x22-84.jpg/revision/latest?cb=20180402114927",
     "relation": "fiancé",
     "slug": null
    },
    {
     "close": true,
     "name": "Robbie Stevens",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/57/5x21-4.jpg/revision/latest?cb=20180402101924",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Alexis Stevens",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d6/16x16AlexisStevens.png/revision/latest?cb=20200307084216",
     "relation": "child",
     "slug": null
    },
    {
     "close": true,
     "name": "Eli Stevens",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/be/16x16EliStevens.png/revision/latest?cb=20200307084442",
     "relation": "child",
     "slug": null
    }
@@ -7100,63 +6900,54 @@
    {
     "close": true,
     "name": "Miranda Bailey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/88/23x04-5.jpg/revision/latest?cb=20261102192216",
     "relation": "wife",
     "slug": "miranda-bailey"
    },
    {
     "close": true,
     "name": "Rosalind Warren",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/33/S194x05RosalindWarren.png/revision/latest?cb=20210414181546",
     "relation": "sibling",
     "slug": null
    },
    {
     "close": true,
     "name": "Mr. Warren",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/90/9x10MrWarren.png/revision/latest?cb=20130331101713",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Mrs. Warren",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ee/S194x14MrsWarren.png/revision/latest?cb=20210627152131",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "William George Bailey Jones",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5b/S193x14EditWilliamGeorgeBaileyJones.png/revision/latest?cb=20200915204741",
     "relation": "stepson",
     "slug": null
    },
    {
     "close": true,
     "name": "Joseph Warren",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/12/16x15-50.jpg/revision/latest?cb=20200228210009",
     "relation": "child",
     "slug": null
    },
    {
     "close": true,
     "name": "Pruitt Arike Miller-Warren",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/59/20x02-20.jpg/revision/latest?cb=20240308021226",
     "relation": "child",
     "slug": null
    },
    {
     "close": false,
     "name": "William Bailey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/24/14x11WilliamBailey.png/revision/latest?cb=20180202093746",
     "relation": "father-in-law",
     "slug": null
    },
    {
     "close": false,
     "name": "Elena Bailey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a6/14x11ElenaBailey.png/revision/latest?cb=20180202094324",
     "relation": "mother-in-law",
     "slug": null
    }
@@ -7342,49 +7133,42 @@
    {
     "close": true,
     "name": "Carina DeLuca",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ad/S197x07-62.jpg/revision/latest?cb=20240511113139",
     "relation": "sibling",
     "slug": "carina-deluca"
    },
    {
     "close": true,
     "name": "Lucia DeLuca",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c6/17x07LuciaDeLuca.png/revision/latest?cb=20210319190201",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Vincenzo DeLuca",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/04/15x17-28.jpg/revision/latest?cb=20190309194045",
     "relation": "parent",
     "slug": null
    },
    {
     "close": false,
     "name": "Maya Bishop",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e5/S197x09-45.jpg/revision/latest?cb=20240522031002",
     "relation": "sister-in-law",
     "slug": null
    },
    {
     "close": false,
     "name": "Liam DeLuca-Bishop",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b1/S197x05-29.jpg/revision/latest?cb=20240412041259",
     "relation": "nephew",
     "slug": null
    },
    {
     "close": false,
     "name": "Andrea DeLuca-Bishop",
-    "picture": null,
     "relation": "niece",
     "slug": null
    },
    {
     "close": false,
     "name": "Gianna DeLuca-Bishop",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b8/S197x19GiannaDeLucaBishop.png/revision/latest?cb=20240907172829",
     "relation": "niece",
     "slug": null
    }
@@ -7480,49 +7264,42 @@
    {
     "close": true,
     "name": "Jo Wilson",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b5/JoWilsonS22-2.jpg/revision/latest?cb=20251008202340",
     "relation": "wife",
     "slug": "jo-wilson"
    },
    {
     "close": true,
     "name": "Eric Lincoln",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7d/21x17EricLincoln.png/revision/latest?cb=20250715145130",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Maureen Lincoln",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/bf/21x17MaureenLincoln.png/revision/latest?cb=20250715145158",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Scout Derek Shepherd Lincoln",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/cd/21x17-44.jpg/revision/latest?cb=20250509200828",
     "relation": "child",
     "slug": null
    },
    {
     "close": true,
     "name": "Luna Wilson",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/19x15LunaWilson.png/revision/latest?cb=20230415070309",
     "relation": "step-daughter",
     "slug": null
    },
    {
     "close": true,
     "name": "Peyton Lincoln",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5d/22x10PeytonLincoln.png/revision/latest?cb=20260410101710",
     "relation": "child",
     "slug": null
    },
    {
     "close": true,
     "name": "Hattie Lincoln",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8a/22x07HattieLincoln.png/revision/latest?cb=20260407125236",
     "relation": "child",
     "slug": null
    }
@@ -7612,28 +7389,24 @@
    {
     "close": true,
     "name": "Maggie Pierce",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/22/22x02-6.jpg/revision/latest?cb=20251017061922",
     "relation": "ex-wife",
     "slug": "maggie-pierce"
    },
    {
     "close": true,
     "name": "Wendell Ndugu",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7d/18x18-17.jpg/revision/latest?cb=20220519225127",
     "relation": "sibling",
     "slug": null
    },
    {
     "close": true,
     "name": "Clifford Ndugu",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7e/17x04CliffordNdugu.png/revision/latest?cb=20201206214047",
     "relation": "parent",
     "slug": null
    },
    {
     "close": false,
     "name": "Antoinette Ndugu",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e0/17x17-21.jpg/revision/latest?cb=20210605001633",
     "relation": "grandparent",
     "slug": null
    }
@@ -7823,28 +7596,24 @@
    {
     "close": true,
     "name": "Edra Burke",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/56/EdraBurke.png/revision/latest?cb=20141129214858",
     "relation": "wife",
     "slug": null
    },
    {
     "close": true,
     "name": "Cristina Yang",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/89/10x22-15.jpg/revision/latest?cb=20140516210948",
     "relation": "ex-fiancée",
     "slug": "cristina-yang"
    },
    {
     "close": true,
     "name": "Jane Burke",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d6/4x02-12.jpg/revision/latest?cb=20180331174542",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Donald Burke",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/54/302DonaldBurke.png/revision/latest?cb=20220611114654",
     "relation": "parent",
     "slug": null
    }
@@ -8032,7 +7801,6 @@
    {
     "close": true,
     "name": "Doug Millin",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/07/20x04-24.jpg/revision/latest?cb=20240330123318",
     "relation": "sibling",
     "slug": null
    }
@@ -8222,14 +7990,12 @@
    {
     "close": true,
     "name": "Molly Tran",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4c/21x08MollyTran.png/revision/latest?cb=20241124154847",
     "relation": "ex-fiancée",
     "slug": null
    },
    {
     "close": true,
     "name": "Stephen",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/10/23x05-6.jpg/revision/latest?cb=20261109084437",
     "relation": "parent",
     "slug": null
    }
@@ -8312,28 +8078,24 @@
    {
     "close": true,
     "name": "Trey Delgado",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/97/19x09-17.jpg/revision/latest?cb=20230310051634",
     "relation": "ex-fiancé",
     "slug": null
    },
    {
     "close": true,
     "name": "Ebony Griffith",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e7/20x07EbonyGriffith.png/revision/latest?cb=20251011224050",
     "relation": "sibling",
     "slug": null
    },
    {
     "close": true,
     "name": "Dewayne Griffith",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/da/20x07DewayneGriffith.png/revision/latest?cb=20251011224050",
     "relation": "parent",
     "slug": null
    },
    {
     "close": false,
     "name": "Joyce Ward",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c3/19x04-21.jpg/revision/latest?cb=20221026205203",
     "relation": "grandparent",
     "slug": null
    }
@@ -8538,91 +8300,78 @@
    {
     "close": false,
     "name": "Carolyn Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/43/15x21CarolynShepherd.png/revision/latest?cb=20190414161030",
     "relation": "grandparent",
     "slug": null
    },
    {
     "close": false,
     "name": "Mr. Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/ba/PP5x08Mr.Shepherd.png/revision/latest?cb=20200831193923",
     "relation": "grandparent",
     "slug": null
    },
    {
     "close": false,
     "name": "Derek Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/11x21-4.jpg/revision/latest?cb=20150423224437",
     "relation": "uncle",
     "slug": "derek-shepherd"
    },
    {
     "close": false,
     "name": "Amelia Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5b/23x01-11.jpg/revision/latest?cb=20261006001257",
     "relation": "aunt",
     "slug": "amelia-shepherd"
    },
    {
     "close": false,
     "name": "Kathleen Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/45/15x21-8.jpg/revision/latest?cb=20190404010921",
     "relation": "family",
     "slug": null
    },
    {
     "close": false,
     "name": "Liz Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b1/9x09-7.jpg/revision/latest?cb=20130719103336",
     "relation": "family",
     "slug": null
    },
    {
     "close": false,
     "name": "Nancy Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ec/15x21-12.jpg/revision/latest?cb=20190404010925",
     "relation": "family",
     "slug": null
    },
    {
     "close": false,
     "name": "Meredith Grey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
     "relation": "aunt",
     "slug": "meredith-grey"
    },
    {
     "close": false,
     "name": "Christopher Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a5/PP522BabyShepherd.png/revision/latest?cb=20131110173134",
     "relation": "cousin",
     "slug": null
    },
    {
     "close": false,
     "name": "Scout Derek Shepherd Lincoln",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/cd/21x17-44.jpg/revision/latest?cb=20250509200828",
     "relation": "cousin",
     "slug": null
    },
    {
     "close": false,
     "name": "Zola Grey Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c2/19x03-5.jpg/revision/latest?cb=20221012110429",
     "relation": "cousin",
     "slug": null
    },
    {
     "close": false,
     "name": "Derek Bailey Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/45/DerekBaileyShepherd.jpg/revision/latest?cb=20210815085827",
     "relation": "cousin",
     "slug": null
    },
    {
     "close": false,
     "name": "Ellis Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/46/EllisShepherdIB.png/revision/latest?cb=20210525194135",
     "relation": "cousin",
     "slug": null
    }
@@ -8725,7 +8474,6 @@
    {
     "close": true,
     "name": "Chloe Yasuda",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/72/21x04-6.jpg/revision/latest?cb=20241011233020",
     "relation": "sibling",
     "slug": null
    }
@@ -8825,7 +8573,6 @@
    {
     "close": true,
     "name": "Megan Hunt",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a6/18x06-5.jpg/revision/latest?cb=20211110201927",
     "relation": "ex-fiancée",
     "slug": "megan-hunt"
    }
@@ -8974,70 +8721,60 @@
    {
     "close": true,
     "name": "Maya Bishop",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e5/S197x09-45.jpg/revision/latest?cb=20240522031002",
     "relation": "wife",
     "slug": null
    },
    {
     "close": true,
     "name": "Andrew DeLuca",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e1/17x09-15.jpg/revision/latest?cb=20210326103633",
     "relation": "sibling",
     "slug": "andrew-deluca"
    },
    {
     "close": true,
     "name": "Lucia DeLuca",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c6/17x07LuciaDeLuca.png/revision/latest?cb=20210319190201",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Vincenzo DeLuca",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/04/15x17-28.jpg/revision/latest?cb=20190309194045",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Liam DeLuca-Bishop",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b1/S197x05-29.jpg/revision/latest?cb=20240412041259",
     "relation": "child",
     "slug": null
    },
    {
     "close": true,
     "name": "Andrea DeLuca-Bishop",
-    "picture": null,
     "relation": "child",
     "slug": null
    },
    {
     "close": true,
     "name": "Gianna DeLuca-Bishop",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b8/S197x19GiannaDeLucaBishop.png/revision/latest?cb=20240907172829",
     "relation": "child",
     "slug": null
    },
    {
     "close": false,
     "name": "Mason Bishop",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8f/S197x07-28.jpg/revision/latest?cb=20240511112820",
     "relation": "brother-in-law",
     "slug": null
    },
    {
     "close": false,
     "name": "Katherine Bishop",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/68/S193x14KatherineBishop.png/revision/latest?cb=20200509095353",
     "relation": "mother-in-law",
     "slug": null
    },
    {
     "close": false,
     "name": "Lane Bishop",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4c/S193x16LaneBishop.png/revision/latest?cb=20200524152104",
     "relation": "father-in-law",
     "slug": null
    }
@@ -9344,7 +9081,6 @@
    {
     "close": true,
     "name": "Dana Hamilton",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9d/16x20-6.jpg/revision/latest?cb=20200319201334",
     "relation": "ex-wife",
     "slug": null
    }
@@ -9434,28 +9170,24 @@
    {
     "close": true,
     "name": "Abigail Hayes",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e4/16x19AbigailHayes.png/revision/latest?cb=20200329090707",
     "relation": "wife",
     "slug": null
    },
    {
     "close": true,
     "name": "Liam Hayes",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f4/17x12LiamHayes.png/revision/latest?cb=20210418080150",
     "relation": "child",
     "slug": null
    },
    {
     "close": true,
     "name": "Austin Hayes",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/af/17x12AustinHayes.png/revision/latest?cb=20210418080116",
     "relation": "child",
     "slug": null
    },
    {
     "close": false,
     "name": "Irene Davis",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/17x10IreneDavis.png/revision/latest?cb=20210411183247",
     "relation": "sister-in-law",
     "slug": null
    }
@@ -9632,7 +9364,6 @@
    {
     "close": true,
     "name": "Maura Brooks",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/19/10x02MauraBrooks.png/revision/latest?cb=20130929071010",
     "relation": "parent",
     "slug": null
    }
@@ -9780,28 +9511,24 @@
    {
     "close": true,
     "name": "Meredith Grey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
     "relation": "fiancée",
     "slug": "meredith-grey"
    },
    {
     "close": true,
     "name": "Erica Marsh",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e6/22x09-2.jpg/revision/latest?cb=20260121212656",
     "relation": "sibling",
     "slug": null
    },
    {
     "close": false,
     "name": "Charlotte Marsh",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8e/CharlotteMarshIB.png/revision/latest?cb=20220318030812",
     "relation": "niece",
     "slug": null
    },
    {
     "close": false,
     "name": "Miles Marsh",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/90/22x09MilesMarsh.png/revision/latest?cb=20260123204952",
     "relation": "nephew",
     "slug": null
    }
@@ -10061,70 +9788,60 @@
    {
     "close": true,
     "name": "Robert Avery",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/60/13x16-17.jpg/revision/latest?cb=20170317043219",
     "relation": "ex-husband",
     "slug": null
    },
    {
     "close": true,
     "name": "Richard Webber",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/95/23x03-2.jpg/revision/latest?cb=20261024022900",
     "relation": "husband",
     "slug": "richard-webber"
    },
    {
     "close": true,
     "name": "Jackson Avery",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/79/19x05-8.jpg/revision/latest?cb=20221026020738",
     "relation": "child",
     "slug": "jackson-avery"
    },
    {
     "close": false,
     "name": "Samuel Norbert Avery",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a9/11x11SamuelAvery.png/revision/latest?cb=20150213060246",
     "relation": "grandchild",
     "slug": null
    },
    {
     "close": false,
     "name": "Harriet Kepner-Avery",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/40/19x05HarrietKepnerAvery.png/revision/latest?cb=20221108093639",
     "relation": "grandchild",
     "slug": null
    },
    {
     "close": false,
     "name": "Gail Webber",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/95/13x08GailWebber.png/revision/latest?cb=20161112142243",
     "relation": "mother-in-law",
     "slug": null
    },
    {
     "close": false,
     "name": "Charles Webber",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/aa/22x09CharlesWebber.png/revision/latest?cb=20260123204939",
     "relation": "father-in-law",
     "slug": null
    },
    {
     "close": false,
     "name": "Chris Webber",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/bd/16x07-18.jpg/revision/latest?cb=20191022215714",
     "relation": "brother-in-law",
     "slug": null
    },
    {
     "close": false,
     "name": "Sabrina Webber",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9b/16x07-20.jpg/revision/latest?cb=20191110005804",
     "relation": "niece",
     "slug": null
    },
    {
     "close": false,
     "name": "Harper Avery",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/df/14x03HarperAvery.png/revision/latest?cb=20171006092046",
     "relation": "ex-father-in-law",
     "slug": null
    }
@@ -10184,7 +9901,6 @@
    {
     "close": true,
     "name": "Adriana Delgadillo",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ed/21x12AdrianaDelgadillo.png/revision/latest?cb=20250506185806",
     "relation": "ex-wife",
     "slug": null
    }
@@ -10330,7 +10046,6 @@
    {
     "close": true,
     "name": "Megan Nowland",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/02/6x13MeganMostow.png/revision/latest?cb=20130822074543",
     "relation": "ex-wife",
     "slug": "megan-nowland"
    }
@@ -11349,7 +11064,6 @@
    {
     "close": true,
     "name": "Alma Ortiz",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b8/17x11AlmaOrtiz.png/revision/latest?cb=20210411075049",
     "relation": "parent",
     "slug": "alma-ortiz"
    }
@@ -11444,7 +11158,6 @@
    {
     "close": false,
     "name": "Lorraine Simms",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/94/16x10-9.jpg/revision/latest?cb=20200111031438",
     "relation": "grandparent",
     "slug": null
    }
@@ -11670,7 +11383,6 @@
    {
     "close": true,
     "name": "Steve Mostow",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/76/5x08-4.jpg/revision/latest?cb=20180402072017",
     "relation": "ex-husband",
     "slug": "steve-mostow"
    }
@@ -11967,7 +11679,6 @@
    {
     "close": true,
     "name": "Sanjay Roy",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e9/14x22SanjayRoy.png/revision/latest?cb=20180505075921",
     "relation": "sibling",
     "slug": null
    }
@@ -12244,42 +11955,36 @@
    {
     "close": true,
     "name": "Nathan Riggs",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/40/14x01-2.jpg/revision/latest?cb=20170911191756",
     "relation": "ex-fiancé",
     "slug": "nathan-riggs"
    },
    {
     "close": true,
     "name": "Owen Hunt",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e1/22x17-2.jpg/revision/latest?cb=20260426090509",
     "relation": "sibling",
     "slug": "owen-hunt"
    },
    {
     "close": true,
     "name": "Evelyn Hunt",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/28/16x21EvelynHunt.png/revision/latest?cb=20200411144901",
     "relation": "parent",
     "slug": null
    },
    {
     "close": true,
     "name": "Farouk Shami Hunt",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/bd/18x06-12.jpg/revision/latest?cb=20211110201937",
     "relation": "child",
     "slug": null
    },
    {
     "close": false,
     "name": "Leo Hunt",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/97/18x01LeoHunt.png/revision/latest?cb=20211002064935",
     "relation": "nephew",
     "slug": null
    },
    {
     "close": false,
     "name": "Allison Hunt",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/40/22x16AllisonHunt.png/revision/latest?cb=20260406172737",
     "relation": "niece",
     "slug": null
    }
@@ -12916,49 +12621,42 @@
    {
     "close": true,
     "name": "Thatcher Grey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ee/15x11-6.jpg/revision/latest?cb=20190123025238",
     "relation": "ex-husband",
     "slug": null
    },
    {
     "close": true,
     "name": "Meredith Grey",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
     "relation": "child",
     "slug": "meredith-grey"
    },
    {
     "close": false,
     "name": "Zola Grey Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c2/19x03-5.jpg/revision/latest?cb=20221012110429",
     "relation": "grandchild",
     "slug": null
    },
    {
     "close": false,
     "name": "Derek Bailey Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/45/DerekBaileyShepherd.jpg/revision/latest?cb=20210815085827",
     "relation": "grandchild",
     "slug": null
    },
    {
     "close": false,
     "name": "Ellis Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/46/EllisShepherdIB.png/revision/latest?cb=20210525194135",
     "relation": "grandchild",
     "slug": null
    },
    {
     "close": false,
     "name": "Derek Shepherd",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/11x21-4.jpg/revision/latest?cb=20150423224437",
     "relation": "son-in-law",
     "slug": "derek-shepherd"
    },
    {
     "close": true,
     "name": "Maggie Pierce",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/22/22x02-6.jpg/revision/latest?cb=20251017061922",
     "relation": "child",
     "slug": "maggie-pierce"
    }
@@ -13253,7 +12951,6 @@
    {
     "close": true,
     "name": "Sara Ortiz",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/6e/18x02-16.jpg/revision/latest?cb=20211008053930",
     "relation": "child",
     "slug": "sara-ortiz"
    }
@@ -13432,7 +13129,6 @@
    {
     "close": true,
     "name": "Cass Beckman",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ad/22x18-4.jpg/revision/latest?cb=20260502004708",
     "relation": "wife",
     "slug": null
    }
@@ -14882,7 +14578,6 @@
    {
     "close": true,
     "name": "Thomas Peterson",
-    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/eb/821ThomasPeterson.png/revision/latest?cb=20140917054916",
     "relation": "child",
     "slug": null
    }

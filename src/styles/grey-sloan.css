@@ -307,16 +307,6 @@
   font-weight: bold;
 }
 
-.grey-sloan-ring .no-profile {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.grey-sloan-ring .no-profile .who {
-  text-decoration: none;
-}
-
 .grey-sloan-ring .middle {
   position: absolute;
   left: 50%;

@@ -36,19 +36,11 @@ const around = besideOf(doctor, AROUND, CLOSE_FAMILY).map((beside, index, all) =
       <ul>
         {around.map((beside) => (
           <li class={beside.family ? 'family' : undefined} style={`left: ${beside.x.toFixed(2)}%; top: ${beside.y.toFixed(2)}%`}>
-            {beside.slug ? (
-              <a href={doctorPath(beside.slug)}>
-                <GreySloanPortrait picture={beside.picture} size={56} />
-                <span class="who">{beside.name}</span>
-                <span class="how">{beside.words}</span>
-              </a>
-            ) : (
-              <span class="no-profile">
-                <GreySloanPortrait picture={beside.picture} size={56} />
-                <span class="who">{beside.name}</span>
-                <span class="how">{beside.words}</span>
-              </span>
-            )}
+            <a href={doctorPath(beside.slug)}>
+              <GreySloanPortrait picture={beside.picture} size={56} />
+              <span class="who">{beside.name}</span>
+              <span class="how">{beside.words}</span>
+            </a>
           </li>
         ))}
       </ul>
