@@ -214,6 +214,11 @@ class Assemble(unittest.TestCase):
         inputs.update(changes)
         return assemble.build(self.episodes, self.mined, self.PEOPLE, **inputs)
 
+    def test_a_doctor_carries_the_wikis_picture_address_or_none(self):
+        _, doctors, _ = self.build(pictures={"Ada Stone": "https://wiki.example/images/a/ada.jpg/revision/latest?cb=1"})
+        self.assertEqual([doctor["picture"] for doctor in doctors],
+                         ["https://wiki.example/images/a/ada.jpg/revision/latest?cb=1", None, None])
+
     def test_a_profile_is_for_a_credited_doctor_of_the_building_and_ms_answer_wins(self):
         _, doctors, about = self.build()
         self.assertEqual([doctor["wikiTitle"] for doctor in doctors], ["Ada Stone", "Ben Quill", "Calliope Reed"])

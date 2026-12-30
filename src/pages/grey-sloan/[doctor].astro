@@ -1,5 +1,6 @@
 ---
 import GreySloanPage from '../../components/GreySloanPage.astro';
+import GreySloanPortrait from '../../components/GreySloanPortrait.astro';
 import { doctors, doctorPath, episodePath, episodeNumberOfKey } from '../../lib/grey-sloan/data';
 import type { Doctor } from '../../lib/grey-sloan/data';
 
@@ -18,7 +19,10 @@ const firstCase = doctor.firstCase;
 ---
 
 <GreySloanPage title={doctor.name} description={`${doctor.name}: cases by specialty, first case, time as a patient, school and connections.`}>
-  <h1>{doctor.name}</h1>
+  <div class="grey-sloan-named grey-sloan-profile-top">
+    <GreySloanPortrait picture={doctor.picture} size={144} />
+    <h1>{doctor.name}</h1>
+  </div>
   <p>
     {doctor.role && <span>Last credited as {doctor.role}. </span>}{doctor.caseCount === 1 ? '1 case' : `${doctor.caseCount.toLocaleString('en-US')} cases`}: {shows}.
   </p>

@@ -16,6 +16,8 @@ export interface Doctor {
   slug: string;
   name: string;
   wikiTitle: string;
+  /** Where the wiki keeps this doctor's picture, at full size; null when it shows none. */
+  picture: string | null;
   role: string;
   caseCount: number;
   shows: { show: string; count: number }[];
@@ -133,4 +135,10 @@ export function televisionYears() {
     year.shows.set(episode.show, (year.shows.get(episode.show) ?? 0) + 1);
   }
   return years;
+}
+
+/** A doctor's picture as a square of that many pixels, cut from the top of the wiki's so a face stays in it.
+ *  The wiki's server does the cutting; the picture is never copied to this site. */
+export function squarePicture(picture: string, pixels: number): string {
+  return picture.replace('/revision/latest', `/revision/latest/top-crop/width/${pixels}/height/${pixels}`);
 }

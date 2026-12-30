@@ -4,6 +4,7 @@
     python3 scripts/grey_sloan_data.py find      # name the wiki page of each episode that has none yet
     python3 scripts/grey_sloan_data.py mine      # read every episode's cases and songs from the wiki (--refresh reads all again)
     python3 scripts/grey_sloan_data.py songs     # look up Apple Music links for songs not yet looked up (slow: about twenty a minute)
+    python3 scripts/grey_sloan_data.py pictures  # ask the wiki where each credited person's picture is (run again when one breaks)
     python3 scripts/grey_sloan_data.py build     # M's files and the mined data, into the JSON the pages draw
 """
 import argparse
@@ -179,6 +180,17 @@ def songs(arguments):
     print("%d songs looked up so far, %d with a link" % (len(links), sum(1 for link in links.values() if link)))
 
 
+def pictures(arguments):
+    """Writes pictures.json: where the wiki keeps the picture of each person it credits on a case. Only the
+    address is kept. The pictures are ABC's and stay on the wiki's server; none is copied here."""
+    mined = read_json("mined.json", None)
+    if mined is None:
+        raise SystemExit("there is no mined.json yet. Run mine first.")
+    found = wiki.page_pictures(sorted(mined["people"]), say=wiki.progress)
+    write_json("pictures.json", found)
+    print("%d of %d people have a picture on the wiki" % (len(found), len(mined["people"])))
+
+
 def build(arguments):
     episodes = tables.read_episodes(os.path.join(BY_HAND, "episodes.csv"))
     index = tables.EpisodeIndex(episodes)
@@ -195,7 +207,8 @@ def build(arguments):
         patient_notes=tables.read_patient_notes(os.path.join(BY_HAND, "patient-notes.csv"), index),
         cases_by_hand=tables.read_cases_by_hand(os.path.join(BY_HAND, "cases-by-hand.csv"), index),
         song_links=tables.read_song_links(os.path.join(BY_HAND, "song-links.csv"), index),
-        apple_links=read_json("apple-links.json", {}))
+        apple_links=read_json("apple-links.json", {}),
+        pictures=read_json("pictures.json", {}))
     about["minedOn"] = mined["minedOn"]
     about["connectionKinds"] = sorted(kinds)
     write_json("episodes.json", episodes_out)
@@ -214,6 +227,7 @@ def main():
     looking = steps.add_parser("songs")
     looking.add_argument("--limit", type=int, default=0, help="look up at most this many")
     looking.set_defaults(run=songs)
+    steps.add_parser("pictures").set_defaults(run=pictures)
     steps.add_parser("build").set_defaults(run=build)
     arguments = parser.parse_args()
     try:

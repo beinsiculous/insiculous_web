@@ -113,6 +113,21 @@ def fetch_pages(titles, cache, section=None, refresh=False, say=None):
     return pages
 
 
+def page_pictures(titles, say=None):
+    """page title -> the address of the picture the wiki shows for that page. A page with none is left out."""
+    pictures = {}
+    for start in range(0, len(titles), TITLES_PER_REQUEST):
+        answer = ask({"action": "query", "titles": "|".join(titles[start:start + TITLES_PER_REQUEST]),
+                      "prop": "pageimages", "piprop": "original", "pilimit": "max"})
+        for page in answer.get("query", {}).get("pages", []):
+            if page.get("original", {}).get("source"):
+                pictures[page["title"]] = page["original"]["source"]
+        if say:
+            say("  asked about %d of %d pages" % (min(start + TITLES_PER_REQUEST, len(titles)), len(titles)))
+        time.sleep(SECONDS_BETWEEN_REQUESTS)
+    return pictures
+
+
 def search_titles(words, limit=8):
     """Page titles the wiki's own search offers for some words."""
     answer = ask({"action": "query", "list": "search", "srsearch": words, "srlimit": str(limit), "srnamespace": "0"})

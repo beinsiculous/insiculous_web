@@ -219,3 +219,27 @@
 .not-recorded {
   color: var(--gs-muted);
 }
+
+/* The tint shows while a picture loads, and stays if the wiki has since moved it. */
+.grey-sloan-portrait {
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid var(--gs-blue);
+  background: var(--gs-tint);
+  object-fit: cover;
+}
+
+.grey-sloan-named {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.grey-sloan-named h1 {
+  margin: 0;
+}
+
+.grey-sloan-profile-top {
+  gap: 1.25rem;
+  margin: 1.5rem 0 1rem;
+}

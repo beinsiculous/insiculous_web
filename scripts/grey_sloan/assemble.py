@@ -7,7 +7,7 @@ import unicodedata
 from grey_sloan.tables import Refusal, SHOW_NAMES
 
 UNSPECIFIED = "Unspecified"
-NOT_DISPLAY_TEXT = {"slug", "wikiTitle", "key", "episodeKey", "link", "wikiPages", "airDate", "tag"}
+NOT_DISPLAY_TEXT = {"slug", "wikiTitle", "picture", "key", "episodeKey", "link", "wikiPages", "airDate", "tag"}
 
 
 def curl(text):
@@ -75,7 +75,7 @@ def all_cases(episodes, mined, cases_by_hand):
     return cases
 
 
-def build(episodes, mined, people, roles, building, schools, connections, patient_notes, cases_by_hand, song_links, apple_links):
+def build(episodes, mined, people, roles, building, schools, connections, patient_notes, cases_by_hand, song_links, apple_links, pictures=None):
     """(episodes for the Anatomy page, doctors for the profiles, about). Raises Refusal."""
     cases = all_cases(episodes, mined, cases_by_hand)
     roles = dict(roles, **{"": ([], False)})  # a doctor the wiki gives no role names no case
@@ -108,7 +108,7 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
     def where(order):
         return {"episodeKey": by_order[order]["key"], "order": order, "episodeTitle": titles[order]}
 
-    doctors = {name: {"slug": slugs[name], "name": display_name(name), "wikiTitle": name, "role": "", "caseCount": 0,
+    doctors = {name: {"slug": slugs[name], "name": display_name(name), "wikiTitle": name, "picture": (pictures or {}).get(name), "role": "", "caseCount": 0,
                       "shows": collections.Counter(), "specialties": collections.Counter(), "firstCase": None,
                       "asPatient": [], "patientNotes": [], "schools": [], "connections": []} for name in profiled}
     for case in cases:

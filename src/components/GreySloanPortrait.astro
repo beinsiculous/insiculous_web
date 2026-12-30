@@ -1,0 +1,30 @@
+---
+// A doctor's picture in a circle, shown from the wiki's own server. The wiki refuses a picture asked
+// for from another site's page unless the request names no page, which no-referrer sees to; it also
+// keeps these hidden addresses out of the wiki's logs. The name is beside every portrait already,
+// so the picture says nothing new to a screen reader and carries an empty alt.
+import { squarePicture } from '../lib/grey-sloan/data';
+
+interface Props {
+  picture: string | null;
+  /** The side of the circle in CSS pixels; twice as many are asked for, for sharp screens. */
+  size: number;
+}
+
+const { picture, size } = Astro.props;
+---
+
+{
+  picture && (
+    <img
+      class="grey-sloan-portrait"
+      src={squarePicture(picture, size * 2)}
+      alt=""
+      width={size}
+      height={size}
+      loading="lazy"
+      decoding="async"
+      referrerpolicy="no-referrer"
+    />
+  )
+}

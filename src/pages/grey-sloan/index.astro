@@ -1,5 +1,6 @@
 ---
 import GreySloanPage from '../../components/GreySloanPage.astro';
+import GreySloanPortrait from '../../components/GreySloanPortrait.astro';
 import { about, doctors, doctorPath, ANATOMY_PATH } from '../../lib/grey-sloan/data';
 ---
 
@@ -32,7 +33,12 @@ import { about, doctors, doctorPath, ANATOMY_PATH } from '../../lib/grey-sloan/d
       {
         doctors.map((doctor) => (
           <tr>
-            <th scope="row"><a href={doctorPath(doctor.slug)}>{doctor.name}</a></th>
+            <th scope="row">
+              <span class="grey-sloan-named">
+                <GreySloanPortrait picture={doctor.picture} size={48} />
+                <a href={doctorPath(doctor.slug)}>{doctor.name}</a>
+              </span>
+            </th>
             <td data-label="Role">{doctor.role || <span class="not-recorded">not given</span>}</td>
             <td data-label="Cases" class="number">{doctor.caseCount}</td>
             <td data-label="Most often">{doctor.specialties[0].specialty}</td>

@@ -27,13 +27,14 @@ the column.
 `roles.csv` says which specialty each role the wiki writes stands for, and whether a doctor in
 that role names the case's specialty (an attending does, a resident does not). `wiki-pages.csv`
 names the wiki page of each episode. `mined.json` is what the wiki's pages said, with the
-revision read; `apple-links.json` is each song's Apple Music page, or that none matched.
+revision read; `apple-links.json` is each song's Apple Music page, or that none matched; `pictures.json` is where the wiki keeps each person's picture (the address only: the pictures are ABC's and are shown from the wiki's server, never copied here).
 `episodes.json`, `doctors.json` and `about.json` are what the pages draw.
 
 ```
 python3 scripts/grey_sloan_data.py find     # after new rows in episodes.csv: name their wiki pages
 python3 scripts/grey_sloan_data.py mine     # read the wiki (--refresh reads every page again)
 python3 scripts/grey_sloan_data.py songs    # look up songs not yet looked up; slow
+python3 scripts/grey_sloan_data.py pictures # ask where each person's picture is; run again when one breaks
 python3 scripts/grey_sloan_data.py build    # after any change to a file here
 ```
 
