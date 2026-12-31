@@ -18,11 +18,11 @@ const pairs = ties
   .filter((tie) => tie.cases > 0 || isFamily(tie) || tie.kinds.length > 0)
   .map((tie) => ({ ...tie, a: indexOf.get(tie.a)!, b: indexOf.get(tie.b)!, family: isFamily(tie), always: isFamily(tie) || tie.kinds.length > 0 }));
 const bodies = settled(doctors.length, pairs.map((pair) => springOf(pair.a, pair.b, pair.episodes, pair.cases, pair.always)));
-const lineClass = (pair: (typeof pairs)[number]) => (pair.family ? 'family' : pair.kinds.length > 0 ? 'connected' : pair.cases > 0 ? 'cases' : 'together');
+const plainClass = (pair: (typeof pairs)[number]) => (pair.kinds.length > 0 ? 'connected' : pair.cases > 0 ? 'cases' : 'together');
+const lineClass = (pair: (typeof pairs)[number]) => (pair.family ? 'family' : plainClass(pair));
 // Family is the heaviest, then the cases worked together. The count is capped so
 // that no line of colleagues, however many cases, is as heavy as the lightest line of family.
-const lineWidth = (pair: (typeof pairs)[number]) =>
-  ((pair.family ? 6 : 1) + Math.min(4.5, Math.sqrt(pair.cases) / 2.2)).toFixed(1);
+const widthOf = (pair: (typeof pairs)[number], family: boolean) => ((family ? 6 : 1) + Math.min(4.5, Math.sqrt(pair.cases) / 2.2)).toFixed(1);
 const left = Math.min(...bodies.map((body) => body.x)) - MARGIN;
 const top = Math.min(...bodies.map((body) => body.y)) - MARGIN;
 const width = Math.ceil(Math.max(...bodies.map((body) => body.x)) + MARGIN - left);
@@ -65,11 +65,14 @@ const topTen = [...doctors].sort((one, other) => other.caseCount - one.caseCount
       x2: bodies[pair.b].x - left,
       y2: bodies[pair.b].y - top,
       kind: lineClass(pair),
-      width: lineWidth(pair),
+      width: widthOf(pair, pair.family),
+      // What the line is while the family tick box is off: the one two colleagues would have.
+      plain: pair.family ? { kind: plainClass(pair), width: widthOf(pair, false) } : undefined,
       hidden: !pair.always && pair.cases < SHOWN_FROM,
     }))}
     dots={doctors.map((doctor, index) => ({ href: doctorPath(doctor.slug), name: doctor.name, picture: doctor.picture, x: bodies[index].x - left, y: bodies[index].y - top }))}
     slider={{ before: 'Lines from', said: `${SHOWN_FROM} cases`, after: 'together', value: SHOWN_FROM, most: Math.min(100, mostCases) }}
+    familyToggle="Family lines"
   />
   <div class="grey-sloan-graph-about" id="graph-about" aria-live="polite"></div>
   <section class="grey-sloan-top-ten" id="graph-top-ten">
@@ -104,6 +107,7 @@ const topTen = [...doctors].sort((one, other) => other.caseCount - one.caseCount
   const about = document.getElementById('graph-about')!;
   const topTen = document.getElementById('graph-top-ten')!;
   const always = (tie: Drawn['ties'][number]) => tie[3].length + tie[4].length + tie[5].length > 0;
+  const isFamily = (tie: Drawn['ties'][number]) => tie[3].length + tie[4].length > 0;
 
   function tellAbout(picked: number | null, { tieShows, pick }: GraphLooking) {
     about.replaceChildren();
@@ -154,7 +158,7 @@ const topTen = [...doctors].sort((one, other) => other.caseCount - one.caseCount
     top: drawn.top,
     shownFrom: drawn.shownFrom,
     dots: drawn.doctors,
-    ties: drawn.ties.map((tie) => ({ a: tie[0], b: tie[1], measure: tie[6], always: always(tie), spring: springOf(tie[0], tie[1], tie[2], tie[6], always(tie)) })),
+    ties: drawn.ties.map((tie) => ({ a: tie[0], b: tie[1], measure: tie[6], always: always(tie), family: isFamily(tie), alwaysWithoutFamily: tie[5].length > 0, spring: springOf(tie[0], tie[1], tie[2], tie[6], always(tie)) })),
     saidFrom: (shownFrom) => (shownFrom === 1 ? '1 case' : `${shownFrom} cases`),
     tell: tellAbout,
   });

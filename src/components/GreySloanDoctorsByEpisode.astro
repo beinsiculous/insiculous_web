@@ -1,7 +1,7 @@
 ---
 // The episodes a person was a patient in, each with what was wrong, how it was treated and who treated them:
 // a folded title for each, or a plain list where the caller folds the whole of it. A doctor's count is the times they treated this patient across all the episodes given.
-import { doctorPath, episodePath, episodeNumberOfKey } from '../lib/grey-sloan/data';
+import { doctorPath, episodes, episodeNumberOfKey, wikiPath } from '../lib/grey-sloan/data';
 import type { Doctor } from '../lib/grey-sloan/data';
 
 interface Props {
@@ -15,6 +15,8 @@ const timesTreatedBy = new Map<string, number>();
 for (const entry of asPatient) {
   for (const treating of entry.doctors) timesTreatedBy.set(treating.wikiTitle, (timesTreatedBy.get(treating.wikiTitle) ?? 0) + 1);
 }
+/** An episode's number leads to its page on the wiki (M); a two-part episode's to its first part. */
+const wikiPageOf = new Map(episodes.map((episode) => [episode.key, wikiPath(episode.wikiPages[0])]));
 const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 'twice' : `${times} times`);
 ---
 
@@ -26,7 +28,7 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
           <details>
             <summary>“{entry.episodeTitle}”</summary>
             <p>
-              <a href={episodePath(entry.episodeKey)}>({episodeNumberOfKey(entry.episodeKey)})</a>{entry.diagnoses.length > 0 && <span>: {entry.diagnoses.join(', ')}</span>}{entry.treatments.length > 0 && <span>. Treated with {entry.treatments.join(', ')}</span>}
+              <a href={wikiPageOf.get(entry.episodeKey)} rel="noopener noreferrer">({episodeNumberOfKey(entry.episodeKey)})</a>{entry.diagnoses.length > 0 && <span>: {entry.diagnoses.join(', ')}</span>}{entry.treatments.length > 0 && <span>. Treated with {entry.treatments.join(', ')}</span>}
               {entry.doctors.length > 0 && (
                 <span class="grey-sloan-treated-by">
                   {' '}Doctors:{' '}
@@ -46,7 +48,7 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
       {asPatient.map((entry) => (
         <li>
           “{entry.episodeTitle}”{' '}
-          <a href={episodePath(entry.episodeKey)}>({episodeNumberOfKey(entry.episodeKey)})</a>{entry.diagnoses.length > 0 && <span>: {entry.diagnoses.join(', ')}</span>}{entry.treatments.length > 0 && <span>. Treated with {entry.treatments.join(', ')}</span>}
+          <a href={wikiPageOf.get(entry.episodeKey)} rel="noopener noreferrer">({episodeNumberOfKey(entry.episodeKey)})</a>{entry.diagnoses.length > 0 && <span>: {entry.diagnoses.join(', ')}</span>}{entry.treatments.length > 0 && <span>. Treated with {entry.treatments.join(', ')}</span>}
           {entry.doctors.length > 0 && (
             <span class="grey-sloan-treated-by">
               {' '}Doctors:{' '}

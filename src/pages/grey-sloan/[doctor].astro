@@ -234,7 +234,7 @@ const familysDoctors = family.flatMap((relative) => {
         )
       }
     </div>
-    <p class="who">{firstCase.patient}</p>
+    <p class="who">{firstPatients.length === 1 ? <a href={doctorPath(firstPatients[0].slug)}>{firstCase.patient}</a> : firstCase.patient}</p>
     <p class="what">{firstCase.specialties.join(' and ')}</p>
     <p class="where">
       <a href={episodePath(firstCase.episodeKey)}>“{firstCase.episodeTitle}”</a> ({episodeNumberOfKey(firstCase.episodeKey)})
@@ -247,14 +247,19 @@ const familysDoctors = family.flatMap((relative) => {
     {firstCase.outcome === null && <span class="not-recorded">Status unknown</span>}
   </p>
   {
-    firstPatients.length > 0 ? (
+    // One patient's name on the badge is the link to their profile (M); two share a name there, so each has a link here.
+    firstPatients.length > 1 || firstPatientsAreDoctors ? (
       <p class="grey-sloan-outcome">
-        {firstPatientsAreDoctors && <Fragment>{`${firstCase.patient} ${firstPatients.length === 1 ? 'is a doctor' : 'are doctors'} here: `}</Fragment>}{firstPatients.map((patient, index) => (
-          <Fragment>{index > 0 && ' and '}<a href={doctorPath(patient.slug)}>{firstPatients.length === 1 ? firstCase.patient : patient.name}’s profile</a></Fragment>
-        ))}.
+        {firstPatients.length === 1 ? `${firstCase.patient} is a doctor here.` : (
+          <Fragment>
+            {firstPatientsAreDoctors && `${firstCase.patient} are doctors here: `}{firstPatients.map((patient, index) => (
+              <Fragment>{index > 0 && ' and '}<a href={doctorPath(patient.slug)}>{patient.name}’s profile</a></Fragment>
+            ))}.
+          </Fragment>
+        )}
       </p>
     ) : (
-      firstCase.seenAgain.length > 0 && (
+      firstPatients.length === 0 && firstCase.seenAgain.length > 0 && (
         <p class="grey-sloan-outcome">
           Seen again in{' '}
           {firstCase.seenAgain.map((again, index) => (

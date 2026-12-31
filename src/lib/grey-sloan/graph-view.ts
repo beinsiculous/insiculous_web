@@ -12,6 +12,10 @@ export interface GraphTie {
   always: boolean;
   /** What the slider is held against: the line shows from this many. */
   measure: number;
+  /** A line of family, which the family tick box turns back into the line the two would have without it:
+   *  alwaysWithoutFamily says whether that one is drawn wherever the slider is. */
+  family?: boolean;
+  alwaysWithoutFamily?: boolean;
 }
 
 export interface GraphLooking {
@@ -40,6 +44,9 @@ export function graphView(options: GraphOptions): { pickBySlug(slug: string): vo
   const lines = [...world.querySelectorAll<SVGLineElement>('line')];
   const fromSlider = document.getElementById('graph-from') as HTMLInputElement;
   const fromSaid = document.getElementById('graph-from-said')!;
+  /** Only a graph with family in it has the tick box. */
+  const familyBox = document.getElementById('graph-family') as HTMLInputElement | null;
+  const familyWidths = lines.map((line) => line.getAttribute('stroke-width'));
   const bodies: Body[] = options.dots.map((dot) => ({ x: dot.x, y: dot.y, vx: 0, vy: 0, pinned: false }));
   const springs = options.ties.map((tie) => tie.spring);
   const stillness = matchMedia('(prefers-reduced-motion: reduce)');
@@ -55,7 +62,21 @@ export function graphView(options: GraphOptions): { pickBySlug(slug: string): vo
 
   // ---- what is drawn ----
 
-  const tieShows = (index: number) => options.ties[index].always || options.ties[index].measure >= shownFrom;
+  const familyShows = () => familyBox?.checked ?? true;
+  const tieShows = (index: number) => {
+    const tie = options.ties[index];
+    const always = tie.family && !familyShows() ? Boolean(tie.alwaysWithoutFamily) : tie.always;
+    return always || tie.measure >= shownFrom;
+  };
+
+  function drawFamily() {
+    options.ties.forEach((tie, index) => {
+      if (!tie.family) return;
+      lines[index].classList.toggle('family', familyShows());
+      lines[index].classList.toggle(lines[index].dataset.plainKind!, !familyShows());
+      lines[index].setAttribute('stroke-width', familyShows() ? familyWidths[index]! : lines[index].dataset.plainWidth!);
+    });
+  }
 
   function drawLinesAndDots() {
     const around = new Set<number>();
@@ -251,6 +272,13 @@ export function graphView(options: GraphOptions): { pickBySlug(slug: string): vo
     options.tell(picked, looking);
   });
 
+  familyBox?.addEventListener('change', () => {
+    drawFamily();
+    drawLinesAndDots();
+    place();
+    options.tell(picked, looking);
+  });
+
   function pickBySlug(slug: string) {
     const index = options.dots.findIndex((dot) => dot.slug === slug);
     if (index < 0) return;
@@ -267,6 +295,11 @@ export function graphView(options: GraphOptions): { pickBySlug(slug: string): vo
   addEventListener('hashchange', pickFromAddress);
   addEventListener('resize', () => look());
 
+  // A browser keeps a tick box as it was left when the page is loaded again.
+  if (!familyShows()) {
+    drawFamily();
+    drawLinesAndDots();
+  }
   showAll();
   if (location.hash) pickFromAddress();
   return { pickBySlug };

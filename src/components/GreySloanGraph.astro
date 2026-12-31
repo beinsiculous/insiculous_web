@@ -8,13 +8,16 @@ interface Props {
   width: number;
   height: number;
   /** In the order of the ties handed to graphView. */
-  lines: { x1: number; y1: number; x2: number; y2: number; kind: string; width: string; hidden: boolean }[];
+  lines: { x1: number; y1: number; x2: number; y2: number; kind: string; width: string; hidden: boolean; plain?: { kind: string; width: string } }[];
   dots: { href: string; name: string; picture: string | null; x: number; y: number }[];
   /** The slider's sentence, around its value in words: 'Lines from', '40 episodes', 'together'. */
   slider: { before: string; said: string; after: string; value: number; most: number };
+  /** The words of a tick box that turns the lines of family on and off; a line's plain is what it is drawn as
+   *  while they are off. */
+  familyToggle?: string;
 }
 
-const { width, height, lines, dots, slider } = Astro.props;
+const { width, height, lines, dots, slider, familyToggle } = Astro.props;
 ---
 
 <div class="grey-sloan-graph-controls">
@@ -23,6 +26,14 @@ const { width, height, lines, dots, slider } = Astro.props;
     <span>{slider.before} <output id="graph-from-said">{slider.said}</output> {slider.after}</span>
     <input type="range" id="graph-from" min="1" max={slider.most} value={slider.value} />
   </label>
+  {
+    familyToggle && (
+      <label class="tick">
+        <input type="checkbox" id="graph-family" checked />
+        <span>{familyToggle}</span>
+      </label>
+    )
+  }
   <span class="zoom">
     <button type="button" id="graph-out" aria-label="Move out">−</button>
     <button type="button" id="graph-in" aria-label="Move in">+</button>
@@ -44,6 +55,8 @@ const { width, height, lines, dots, slider } = Astro.props;
             y2={line.y2.toFixed(1)}
             class={line.kind}
             stroke-width={line.width}
+            data-plain-kind={line.plain?.kind}
+            data-plain-width={line.plain?.width}
             style={line.hidden ? 'display: none' : undefined}
           />
         ))

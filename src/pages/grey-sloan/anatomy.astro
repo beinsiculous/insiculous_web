@@ -35,6 +35,18 @@ const showCounts = (year: TelevisionYear) => [...year.shows].map(([show, count])
             </summary>
             <div class="inside">
               <p>
+                {episode.wikiPages.length === 1 ? (
+                  <a href={wikiPath(episode.wikiPages[0])} rel="noopener noreferrer">{episode.show} {episode.season}x{episode.episode}</a>
+                ) : (
+                  <Fragment>
+                    {`${episode.show} ${episode.season}x${episode.episode}: `}
+                    {episode.wikiPages.map((wikiPage, index) => (
+                      <Fragment>{index > 0 && ', '}<a href={wikiPath(wikiPage)} rel="noopener noreferrer">{wikiPage}</a></Fragment>
+                    ))}
+                  </Fragment>
+                )}
+              </p>
+              <p>
                 Directed by {creditParts(episode.director).map((part) => (part.wikiTitle ? <a href={wikiPath(part.wikiTitle)} rel="noopener noreferrer">{part.text}</a> : part.text))}. Written by {creditParts(episode.writer).map((part) => (part.wikiTitle ? <a href={wikiPath(part.wikiTitle)} rel="noopener noreferrer">{part.text}</a> : part.text))}.
               </p>
               <h3>Cases</h3>

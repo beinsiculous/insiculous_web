@@ -573,6 +573,20 @@
   }
 }
 
+/* The tick box and its words on one line, with a finger's height to press. */
+.grey-sloan-graph-controls label.tick {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+}
+
+.grey-sloan-graph-controls input[type='checkbox'] {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--gs-blue);
+}
+
 .grey-sloan-graph-controls input[type='range'] {
   min-height: 44px;
   width: 14rem;
