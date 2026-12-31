@@ -394,7 +394,7 @@
   overflow-wrap: anywhere;
 }
 
-.grey-sloan-folded li {
+.grey-sloan-folded > li {
   border-bottom: 1px solid var(--gs-rule);
 }
 

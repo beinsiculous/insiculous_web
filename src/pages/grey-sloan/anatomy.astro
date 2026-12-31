@@ -5,6 +5,9 @@ import { about, profiles, creditParts, wikiPath, doctorPath, episodeAnchor, long
 import type { TelevisionYear } from '../../lib/grey-sloan/data';
 
 const doctorOfSlug = new Map(profiles.map((doctor) => [doctor.slug, doctor]));
+/** A case's credits are headed Surgeons only when every one of them is a surgeon here (M). */
+const creditsHeading = (credited: { slug: string | null }[]) =>
+  credited.every((doctor) => doctor.slug && doctorOfSlug.get(doctor.slug)?.kind === 'surgeon') ? 'Surgeons' : 'Doctors';
 
 const years = televisionYears();
 const showCounts = (year: TelevisionYear) => [...year.shows].map(([show, count]) => `${show} ${count}`).join(', ');
@@ -54,7 +57,7 @@ const showCounts = (year: TelevisionYear) => [...year.shows].map(([show, count])
                       <dl class="grey-sloan-facts">
                         {patientCase.doctors.length > 0 && (
                           <Fragment>
-                            <dt>Surgeons</dt>
+                            <dt>{creditsHeading(patientCase.doctors)}</dt>
                             <dd>
                               {patientCase.doctors.map((doctor, index) => (
                                 <Fragment>{index > 0 && ', '}{doctor.slug ? <a href={doctorPath(doctor.slug)}>{doctor.name}</a> : doctor.name}{doctor.role && ` (${doctor.role})`}</Fragment>

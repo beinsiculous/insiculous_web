@@ -408,7 +408,9 @@
    "order": 0,
    "outcome": "lived",
    "patient": "Mr. Jones",
-   "patientSlug": "mr-jones",
+   "patientSlugs": [
+    "mr-jones"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8b/101Mr.Jones.png/revision/latest?cb=20220512150505",
    "seenAgain": [],
    "specialties": [
@@ -1904,7 +1906,9 @@
    "order": 0,
    "outcome": "lived",
    "patient": "Katie Bryce",
-   "patientSlug": "katie-bryce",
+   "patientSlugs": [
+    "katie-bryce"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/12x12-5.jpg/revision/latest?cb=20160217002713",
    "seenAgain": [
     {
@@ -2467,7 +2471,7 @@
    "order": 0,
    "outcome": null,
    "patient": "Alex’s Patient",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -3193,7 +3197,9 @@
    "order": 85,
    "outcome": "lived",
    "patient": "Michael Breyers",
-   "patientSlug": "michael-breyers",
+   "patientSlugs": [
+    "michael-breyers"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/502MichaelBreyers.png/revision/latest?cb=20220501095505",
    "seenAgain": [],
    "specialties": [
@@ -3722,7 +3728,9 @@
    "order": 0,
    "outcome": "lived",
    "patient": "Katie Bryce",
-   "patientSlug": "katie-bryce",
+   "patientSlugs": [
+    "katie-bryce"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/12x12-5.jpg/revision/latest?cb=20160217002713",
    "seenAgain": [
     {
@@ -4513,7 +4521,9 @@
    "order": 0,
    "outcome": "lived",
    "patient": "Katie Bryce",
-   "patientSlug": "katie-bryce",
+   "patientSlugs": [
+    "katie-bryce"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/12x12-5.jpg/revision/latest?cb=20160217002713",
    "seenAgain": [
     {
@@ -5409,7 +5419,7 @@
    "order": 0,
    "outcome": null,
    "patient": "Alex’s Patient",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -5876,7 +5886,9 @@
    "order": 27,
    "outcome": "has-died",
    "patient": "George O’Malley",
-   "patientSlug": "george-o-malley",
+   "patientSlugs": [
+    "george-o-malley"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/52/5x24-2.jpg/revision/latest?cb=20180402134446",
    "seenAgain": [
     {
@@ -6616,7 +6628,9 @@
    "order": 136,
    "outcome": "lived",
    "patient": "Frank Newsbaum",
-   "patientSlug": "frank-newsbaum",
+   "patientSlugs": [
+    "frank-newsbaum"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/27/6x05FrankNewsbaum.png/revision/latest?cb=20130506180220",
    "seenAgain": [],
    "specialties": [
@@ -7089,7 +7103,9 @@
    "order": 104,
    "outcome": "lived",
    "patient": "Jackson Prescott",
-   "patientSlug": "jackson-prescott",
+   "patientSlugs": [
+    "jackson-prescott"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5c/511JacksonPrescott.png/revision/latest?cb=20220521171755",
    "seenAgain": [
     {
@@ -7520,7 +7536,7 @@
    "order": 268,
    "outcome": null,
    "patient": "Meredith’s Patient",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -8559,7 +8575,9 @@
    "order": 9,
    "outcome": "lived",
    "patient": "Julie Phillips",
-   "patientSlug": "julie-phillips",
+   "patientSlugs": [
+    "julie-phillips"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/93/201JuliePhillips.png/revision/latest?cb=20220515133804",
    "seenAgain": [],
    "specialties": [
@@ -9087,7 +9105,9 @@
    "order": 167,
    "outcome": "lived",
    "patient": "Kayla Lindy",
-   "patientSlug": "kayla-lindy",
+   "patientSlugs": [
+    "kayla-lindy"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/13/PP317KaylaLindy.png/revision/latest?cb=20130923001631",
    "seenAgain": [],
    "specialties": [
@@ -9632,7 +9652,9 @@
    "order": 136,
    "outcome": "lived",
    "patient": "Billy Sheehan",
-   "patientSlug": "billy-sheehan",
+   "patientSlugs": [
+    "billy-sheehan"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/82/6x05BillySheeshan.png/revision/latest?cb=20130506180347",
    "seenAgain": [],
    "specialties": [
@@ -10148,7 +10170,7 @@
    "order": 144,
    "outcome": null,
    "patient": "ER Patient",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -10430,7 +10452,9 @@
    "order": 327,
    "outcome": "lived",
    "patient": "Lincoln McNeil",
-   "patientSlug": "lincoln-mcneil",
+   "patientSlugs": [
+    "lincoln-mcneil"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/23/10x21LinkMcNeil.png/revision/latest?cb=20140502182531",
    "seenAgain": [
     {
@@ -10774,7 +10798,9 @@
    "order": 26,
    "outcome": "died",
    "patient": "Jake Burton",
-   "patientSlug": "jake-burton",
+   "patientSlugs": [
+    "jake-burton"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/85/218JakeBurton.png/revision/latest?cb=20201117170714",
    "seenAgain": [],
    "specialties": [
@@ -11029,7 +11055,9 @@
    "order": 406,
    "outcome": "lived",
    "patient": "Cleo Kim",
-   "patientSlug": "cleo-kim",
+   "patientSlugs": [
+    "cleo-kim"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2f/14x07-55.jpg/revision/latest?cb=20180331105448",
    "seenAgain": [],
    "specialties": [
@@ -11320,7 +11348,9 @@
    "order": 272,
    "outcome": "lived",
    "patient": "Roxie Meyers",
-   "patientSlug": "roxie-meyers",
+   "patientSlugs": [
+    "roxie-meyers"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/77/9x03RoxieMeyers.png/revision/latest?cb=20130518170848",
    "seenAgain": [],
    "specialties": [
@@ -11745,7 +11775,9 @@
    "order": 0,
    "outcome": "died",
    "patient": "Tony Savitch",
-   "patientSlug": "tony-savitch",
+   "patientSlugs": [
+    "tony-savitch"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8b/101TonySavitch.png/revision/latest?cb=20201116180831",
    "seenAgain": [],
    "specialties": [
@@ -12321,7 +12353,9 @@
    "order": 61,
    "outcome": "lived",
    "patient": "Henry Flynn",
-   "patientSlug": "henry-flynn",
+   "patientSlugs": [
+    "henry-flynn"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/401HenryFlyn.png/revision/latest?cb=20220526102219",
    "seenAgain": [],
    "specialties": [
@@ -13100,7 +13134,7 @@
    "order": 0,
    "outcome": null,
    "patient": "Multiple Patients",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -13418,7 +13452,9 @@
    "order": 154,
    "outcome": "lived",
    "patient": "Leslie Wilson",
-   "patientSlug": "leslie-wilson",
+   "patientSlugs": [
+    "leslie-wilson"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/94/6x13LeslieWilson.png/revision/latest?cb=20130822074302",
    "seenAgain": [],
    "specialties": [
@@ -13795,7 +13831,9 @@
    "order": 350,
    "outcome": "lived",
    "patient": "Joan Paulson",
-   "patientSlug": "joan-paulson",
+   "patientSlugs": [
+    "joan-paulson"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1d/11x23JoanPaulson.png/revision/latest?cb=20150516205458",
    "seenAgain": [
     {
@@ -14068,7 +14106,9 @@
    "order": 434,
    "outcome": "has-died",
    "patient": "Nisha Chopri",
-   "patientSlug": "nisha-chopri",
+   "patientSlugs": [
+    "nisha-chopri"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ec/15x01NishaChopri.png/revision/latest?cb=20180930090034",
    "seenAgain": [
     {
@@ -14339,7 +14379,7 @@
    "order": 57,
    "outcome": "lived",
    "patient": "Kathy",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1b/323Kathy.png/revision/latest?cb=20220615171124",
    "seenAgain": [],
    "specialties": [
@@ -14542,7 +14582,9 @@
    "order": 527,
    "outcome": "lived",
    "patient": "Byron Gibbis",
-   "patientSlug": "byron-gibbis",
+   "patientSlugs": [
+    "byron-gibbis"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5f/17x08ByronGibbis.png/revision/latest?cb=20210407095956",
    "seenAgain": [],
    "specialties": [
@@ -14862,7 +14904,9 @@
    "order": 0,
    "outcome": "died",
    "patient": "Tony Savitch",
-   "patientSlug": "tony-savitch",
+   "patientSlugs": [
+    "tony-savitch"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8b/101TonySavitch.png/revision/latest?cb=20201116180831",
    "seenAgain": [],
    "specialties": [
@@ -15162,7 +15206,7 @@
    "order": 57,
    "outcome": "lived",
    "patient": "Doug",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/dc/323Doug.png/revision/latest?cb=20220527183306",
    "seenAgain": [],
    "specialties": [
@@ -15363,7 +15407,9 @@
    "order": 406,
    "outcome": "lived",
    "patient": "Dean Parson",
-   "patientSlug": "dean-parson",
+   "patientSlugs": [
+    "dean-parson"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/aa/14x07DeanParson.png/revision/latest?cb=20171110093144",
    "seenAgain": [],
    "specialties": [
@@ -15568,7 +15614,7 @@
    "order": 585,
    "outcome": null,
    "patient": "Tour Bus Patients",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -15742,7 +15788,7 @@
    "order": 268,
    "outcome": null,
    "patient": "Bailey’s Patient",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -16024,7 +16070,7 @@
    "order": 585,
    "outcome": null,
    "patient": "Tour Bus Patients",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -16207,7 +16253,7 @@
    "order": 585,
    "outcome": null,
    "patient": "Tour Bus Patients",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -16402,7 +16448,9 @@
    "order": 282,
    "outcome": "lived",
    "patient": "Samantha Morgan",
-   "patientSlug": "samantha-morgan",
+   "patientSlugs": [
+    "samantha-morgan"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b2/9x08SamanthaMorgan.png/revision/latest?cb=20140716054317",
    "seenAgain": [],
    "specialties": [
@@ -16741,7 +16789,7 @@
    "order": 585,
    "outcome": null,
    "patient": "Tour Bus Patients",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -16956,7 +17004,7 @@
    "order": 585,
    "outcome": null,
    "patient": "Tour Bus Patients",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -17131,7 +17179,9 @@
    "order": 358,
    "outcome": "lived",
    "patient": "Loretta Brown",
-   "patientSlug": "loretta-brown",
+   "patientSlugs": [
+    "loretta-brown"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/85/12x07LorettaBrown.png/revision/latest?cb=20151116213205",
    "seenAgain": [],
    "specialties": [
@@ -17323,7 +17373,7 @@
    "order": 116,
    "outcome": null,
    "patient": "Couples",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -17442,7 +17492,7 @@
    "order": 33,
    "outcome": null,
    "patient": "Donor #2",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -17651,7 +17701,9 @@
    "order": 57,
    "outcome": "lived",
    "patient": "Addison Forbes Montgomery",
-   "patientSlug": "addison-forbes-montgomery",
+   "patientSlugs": [
+    "addison-forbes-montgomery"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c3/22x10-3.jpg/revision/latest?cb=20260126212839",
    "seenAgain": [
     {
@@ -18474,7 +18526,9 @@
    "order": 407,
    "outcome": "lived",
    "patient": "Peggy Knox",
-   "patientSlug": "peggy-knox",
+   "patientSlugs": [
+    "peggy-knox"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/S196x05PeggyKnox.png/revision/latest?cb=20230409090320",
    "seenAgain": [
     {
@@ -18811,7 +18865,7 @@
    "order": 328,
    "outcome": null,
    "patient": "Neonatal Patient",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -19017,7 +19071,9 @@
    "order": 402,
    "outcome": "lived",
    "patient": "Amelia Shepherd",
-   "patientSlug": "amelia-shepherd",
+   "patientSlugs": [
+    "amelia-shepherd"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5b/23x01-11.jpg/revision/latest?cb=20261006001257",
    "seenAgain": [
     {
@@ -19964,7 +20020,9 @@
    "order": 484,
    "outcome": "lived",
    "patient": "Jamie Caldwell",
-   "patientSlug": "jamie-caldwell",
+   "patientSlugs": [
+    "jamie-caldwell"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/34/16x09JamieCaldwell.png/revision/latest?cb=20191123071829",
    "seenAgain": [],
    "specialties": [
@@ -20110,7 +20168,9 @@
    "order": 224,
    "outcome": "lived",
    "patient": "Addison Forbes Montgomery",
-   "patientSlug": "addison-forbes-montgomery",
+   "patientSlugs": [
+    "addison-forbes-montgomery"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c3/22x10-3.jpg/revision/latest?cb=20260126212839",
    "seenAgain": [
     {
@@ -20424,7 +20484,9 @@
    "order": 434,
    "outcome": "has-died",
    "patient": "Nisha Chopri",
-   "patientSlug": "nisha-chopri",
+   "patientSlugs": [
+    "nisha-chopri"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ec/15x01NishaChopri.png/revision/latest?cb=20180930090034",
    "seenAgain": [
     {
@@ -20613,7 +20675,9 @@
    "order": 274,
    "outcome": "lived",
    "patient": "Rob Mays",
-   "patientSlug": "rob-mays",
+   "patientSlugs": [
+    "rob-mays"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e2/9x04RobMays.png/revision/latest?cb=20130519074628",
    "seenAgain": [],
    "specialties": [
@@ -20815,7 +20879,7 @@
    "order": 407,
    "outcome": null,
    "patient": "MVC Patient",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -21036,7 +21100,7 @@
    "order": 418,
    "outcome": null,
    "patient": "Vicki Greenberg",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -21170,7 +21234,9 @@
    "order": 407,
    "outcome": "lived",
    "patient": "Claude Markham",
-   "patientSlug": "claude-markham",
+   "patientSlugs": [
+    "claude-markham"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a9/14x08ClaudeMarkham.png/revision/latest?cb=20171118091340",
    "seenAgain": [
     {
@@ -21616,7 +21682,9 @@
    "order": 227,
    "outcome": "lived",
    "patient": "Ryan",
-   "patientSlug": "ryan",
+   "patientSlugs": [
+    "ryan"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/66/805Ryan.png/revision/latest?cb=20130705221545",
    "seenAgain": [],
    "specialties": [
@@ -21705,7 +21773,9 @@
    "order": 626,
    "outcome": "lived",
    "patient": "Malan Vasconcellos",
-   "patientSlug": "malan-vasconcellos",
+   "patientSlugs": [
+    "malan-vasconcellos"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/25/20x03MalanVasconcellos.png/revision/latest?cb=20240509070019",
    "seenAgain": [],
    "specialties": [
@@ -21777,7 +21847,9 @@
    "order": 348,
    "outcome": "died",
    "patient": "Derek Shepherd",
-   "patientSlug": "derek-shepherd",
+   "patientSlugs": [
+    "derek-shepherd"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/11x21-4.jpg/revision/latest?cb=20150423224437",
    "seenAgain": [
     {
@@ -21960,7 +22032,9 @@
    "order": 61,
    "outcome": "lived",
    "patient": "Henry Flynn",
-   "patientSlug": "henry-flynn",
+   "patientSlugs": [
+    "henry-flynn"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/401HenryFlyn.png/revision/latest?cb=20220526102219",
    "seenAgain": [],
    "specialties": [
@@ -22263,7 +22337,9 @@
    "order": 350,
    "outcome": "lived",
    "patient": "Joan Paulson",
-   "patientSlug": "joan-paulson",
+   "patientSlugs": [
+    "joan-paulson"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1d/11x23JoanPaulson.png/revision/latest?cb=20150516205458",
    "seenAgain": [
     {
@@ -22459,7 +22535,9 @@
    "order": 80,
    "outcome": "lived",
    "patient": "Meredith Grey",
-   "patientSlug": "meredith-grey",
+   "patientSlugs": [
+    "meredith-grey"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
    "seenAgain": [
     {
@@ -24394,7 +24472,9 @@
    "order": 496,
    "outcome": "lived",
    "patient": "Ava Gutierrez",
-   "patientSlug": "ava-gutierrez",
+   "patientSlugs": [
+    "ava-gutierrez"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/16/16x15AvaGutierrez.png/revision/latest?cb=20200305193631",
    "seenAgain": [],
    "specialties": [
@@ -24493,7 +24573,9 @@
    "order": 136,
    "outcome": "lived",
    "patient": "Michael Goldman",
-   "patientSlug": "michael-goldman",
+   "patientSlugs": [
+    "michael-goldman"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4e/6x05MichaelGoldman.png/revision/latest?cb=20130506181953",
    "seenAgain": [],
    "specialties": [
@@ -24681,7 +24763,7 @@
    "order": 514,
    "outcome": null,
    "patient": "Rashy Man",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -24787,7 +24869,9 @@
    "order": 355,
    "outcome": "lived",
    "patient": "Rachel Bishop",
-   "patientSlug": "rachel-bishop",
+   "patientSlugs": [
+    "rachel-bishop"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/31/12x04RachelBishop.png/revision/latest?cb=20151017113534",
    "seenAgain": [],
    "specialties": [
@@ -24971,7 +25055,9 @@
    "order": 200,
    "outcome": "lived",
    "patient": "Callie Torres",
-   "patientSlug": "callie-torres",
+   "patientSlugs": [
+    "callie-torres"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d2/12x13-12.jpg/revision/latest?cb=20160413120341",
    "seenAgain": [
     {
@@ -25783,7 +25869,9 @@
    "order": 136,
    "outcome": "lived",
    "patient": "Sarah Freemont",
-   "patientSlug": "sarah-freemont",
+   "patientSlugs": [
+    "sarah-freemont"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2d/6x05SarahFreemont.png/revision/latest?cb=20130506180103",
    "seenAgain": [
     {
@@ -25972,7 +26060,9 @@
    "order": 177,
    "outcome": "lived",
    "patient": "Alex Karev",
-   "patientSlug": "alex-karev",
+   "patientSlugs": [
+    "alex-karev"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/78/16x08-10.jpg/revision/latest?cb=20191029200256",
    "seenAgain": [
     {
@@ -27200,7 +27290,7 @@
    "order": 61,
    "outcome": null,
    "patient": "Deer",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -27466,7 +27556,7 @@
    "order": 117,
    "outcome": null,
    "patient": "Neuro Patient",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -27529,7 +27619,9 @@
    "order": 559,
    "outcome": "lived",
    "patient": "Brian Williams",
-   "patientSlug": "brian-williams-today-was-a-fairytale",
+   "patientSlugs": [
+    "brian-williams-today-was-a-fairytale"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d7/18x07BrianWilliams.png/revision/latest?cb=20221020183452",
    "seenAgain": [],
    "specialties": [
@@ -27608,7 +27700,9 @@
    "order": 191,
    "outcome": "lived",
    "patient": "Lisa Collis",
-   "patientSlug": "lisa-collis",
+   "patientSlugs": [
+    "lisa-collis"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8a/7x08LisaCollis.png/revision/latest?cb=20151219164407",
    "seenAgain": [],
    "specialties": [
@@ -27729,7 +27823,9 @@
    "order": 96,
    "outcome": "died",
    "patient": "Timothy Miller",
-   "patientSlug": "timothy-miller",
+   "patientSlugs": [
+    "timothy-miller"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8e/508TimothyMiller.png/revision/latest?cb=20201117171439",
    "seenAgain": [],
    "specialties": [
@@ -28004,7 +28100,9 @@
    "order": 521,
    "outcome": "has-died",
    "patient": "Val Ashton",
-   "patientSlug": "val-ashton",
+   "patientSlugs": [
+    "val-ashton"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f5/17x03ValAshton.png/revision/latest?cb=20201129141555",
    "seenAgain": [
     {
@@ -28160,7 +28258,7 @@
    "order": 93,
    "outcome": null,
    "patient": "George’s Pig (Wilbur)",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -28425,7 +28523,9 @@
    "order": 531,
    "outcome": "lived",
    "patient": "Marcella Diaz",
-   "patientSlug": "marcella-diaz",
+   "patientSlugs": [
+    "marcella-diaz"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/aa/17x10MarcellaDiaz.png/revision/latest?cb=20210411183355",
    "seenAgain": [],
    "specialties": [
@@ -28661,7 +28761,9 @@
    "order": 477,
    "outcome": "lived",
    "patient": "Wade Foltz",
-   "patientSlug": "wade-foltz",
+   "patientSlugs": [
+    "wade-foltz"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/17/16x02WadeFoltz.png/revision/latest?cb=20191004204841",
    "seenAgain": [],
    "specialties": [
@@ -28754,7 +28856,7 @@
    "order": 384,
    "outcome": null,
    "patient": "Arizona’s Patient",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -28846,7 +28948,7 @@
    "order": 143,
    "outcome": "lived",
    "patient": "Curtis and Sally Donovan",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/36/PP306CurtisDonovan.png/revision/latest?cb=20130915174845",
    "seenAgain": [],
    "specialties": [
@@ -28926,7 +29028,9 @@
    "order": 332,
    "outcome": "lived",
    "patient": "Jaclyn Werlein",
-   "patientSlug": "jaclyn-werlein",
+   "patientSlugs": [
+    "jaclyn-werlein"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/25/11x05JaclynWerlein.png/revision/latest?cb=20141025101644",
    "seenAgain": [],
    "specialties": [
@@ -28993,7 +29097,9 @@
    "order": 61,
    "outcome": "lived",
    "patient": "Joey",
-   "patientSlug": "joey",
+   "patientSlugs": [
+    "joey"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/401Joey.png/revision/latest?cb=20220526093016",
    "seenAgain": [],
    "specialties": [
@@ -29290,7 +29396,9 @@
    "order": 61,
    "outcome": "lived",
    "patient": "Nancy Walters",
-   "patientSlug": "nancy-walters",
+   "patientSlugs": [
+    "nancy-walters"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3e/401NancyWalters.png/revision/latest?cb=20220525174051",
    "seenAgain": [],
    "specialties": [
@@ -29552,7 +29660,9 @@
    "order": 350,
    "outcome": "lived",
    "patient": "Joan Paulson",
-   "patientSlug": "joan-paulson",
+   "patientSlugs": [
+    "joan-paulson"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1d/11x23JoanPaulson.png/revision/latest?cb=20150516205458",
    "seenAgain": [
     {
@@ -29761,7 +29871,9 @@
    "order": 61,
    "outcome": "lived",
    "patient": "Joey",
-   "patientSlug": "joey",
+   "patientSlugs": [
+    "joey"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/401Joey.png/revision/latest?cb=20220526093016",
    "seenAgain": [],
    "specialties": [
@@ -30011,7 +30123,9 @@
    "order": 119,
    "outcome": "lived",
    "patient": "Izzie Stevens",
-   "patientSlug": "izzie-stevens",
+   "patientSlugs": [
+    "izzie-stevens"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/35/6x12-18.jpg/revision/latest?cb=20180403085425",
    "seenAgain": [
     {
@@ -30264,7 +30378,9 @@
    "order": 406,
    "outcome": "lived",
    "patient": "Dean Parson",
-   "patientSlug": "dean-parson",
+   "patientSlugs": [
+    "dean-parson"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/aa/14x07DeanParson.png/revision/latest?cb=20171110093144",
    "seenAgain": [],
    "specialties": [
@@ -30427,7 +30543,7 @@
    "order": 535,
    "outcome": null,
    "patient": "Chee’s Patient",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -30579,7 +30695,7 @@
    "order": 277,
    "outcome": null,
    "patient": "Russell’s Patient",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -30644,7 +30760,9 @@
    "order": 23,
    "outcome": "lived",
    "patient": "Claire Solomon",
-   "patientSlug": "claire-solomon",
+   "patientSlugs": [
+    "claire-solomon"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1a/215ClaireSolomon.png/revision/latest?cb=20220518142038",
    "seenAgain": [],
    "specialties": [
@@ -30707,7 +30825,7 @@
    "order": 61,
    "outcome": null,
    "patient": "Deer",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -31129,7 +31247,9 @@
    "order": 404,
    "outcome": "lived",
    "patient": "Tyler Burdeaux",
-   "patientSlug": "tyler-burdeaux",
+   "patientSlugs": [
+    "tyler-burdeaux"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/14x05TylerBurdeaux.png/revision/latest?cb=20171030160437",
    "seenAgain": [],
    "specialties": [
@@ -31213,7 +31333,7 @@
    "order": 61,
    "outcome": null,
    "patient": "Deer",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -31459,7 +31579,9 @@
    "order": 61,
    "outcome": "lived",
    "patient": "Henry Flynn",
-   "patientSlug": "henry-flynn",
+   "patientSlugs": [
+    "henry-flynn"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/401HenryFlyn.png/revision/latest?cb=20220526102219",
    "seenAgain": [],
    "specialties": [
@@ -31713,7 +31835,7 @@
    "order": 186,
    "outcome": null,
    "patient": "Kyla Woods",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -31786,7 +31908,9 @@
    "order": 61,
    "outcome": "lived",
    "patient": "Nancy Walters",
-   "patientSlug": "nancy-walters",
+   "patientSlugs": [
+    "nancy-walters"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3e/401NancyWalters.png/revision/latest?cb=20220525174051",
    "seenAgain": [],
    "specialties": [
@@ -32044,7 +32168,7 @@
    "order": 407,
    "outcome": null,
    "patient": "MVC Patient 2",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -32203,7 +32327,9 @@
    "order": 23,
    "outcome": "lived",
    "patient": "Claire Solomon",
-   "patientSlug": "claire-solomon",
+   "patientSlugs": [
+    "claire-solomon"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1a/215ClaireSolomon.png/revision/latest?cb=20220518142038",
    "seenAgain": [],
    "specialties": [
@@ -32272,7 +32398,9 @@
    "order": 302,
    "outcome": "lived",
    "patient": "Meredith Grey",
-   "patientSlug": "meredith-grey",
+   "patientSlugs": [
+    "meredith-grey"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
    "seenAgain": [
     {
@@ -33618,7 +33746,9 @@
    "order": 479,
    "outcome": "lived",
    "patient": "Len",
-   "patientSlug": "len",
+   "patientSlugs": [
+    "len"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/69/16x04Len.png/revision/latest?cb=20191018150110",
    "seenAgain": [],
    "specialties": [
@@ -33682,7 +33812,9 @@
    "order": 270,
    "outcome": "lived",
    "patient": "Meredith Grey",
-   "patientSlug": "meredith-grey",
+   "patientSlugs": [
+    "meredith-grey"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
    "seenAgain": [
     {
@@ -35134,7 +35266,9 @@
    "order": 1,
    "outcome": "lived",
    "patient": "Bryce Johnson",
-   "patientSlug": "bryce-johnson",
+   "patientSlugs": [
+    "bryce-johnson"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0f/1x02BryceJohnson.png/revision/latest?cb=20220524170313",
    "seenAgain": [],
    "specialties": [
@@ -35617,7 +35751,9 @@
    "order": 158,
    "outcome": "died",
    "patient": "Phillip Nichols",
-   "patientSlug": "phillip-nichols",
+   "patientSlugs": [
+    "phillip-nichols"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a1/6x15PhillipNichols.png/revision/latest?cb=20130822135158",
    "seenAgain": [],
    "specialties": [
@@ -35719,7 +35855,7 @@
    "order": 297,
    "outcome": null,
    "patient": "Jason Myers' Patient",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -35790,7 +35926,9 @@
    "order": 547,
    "outcome": "lived",
    "patient": "Brad DiMarco",
-   "patientSlug": "brad-dimarco",
+   "patientSlugs": [
+    "brad-dimarco"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ca/S195x01BradDiMarco.png/revision/latest?cb=20220811210830",
    "seenAgain": [],
    "specialties": [
@@ -35865,7 +36003,7 @@
    "order": 61,
    "outcome": null,
    "patient": "Deer",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -36138,7 +36276,9 @@
    "order": 65,
    "outcome": "lived",
    "patient": "Hunter Chapman",
-   "patientSlug": "hunter-chapman",
+   "patientSlugs": [
+    "hunter-chapman"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/74/403HunterChapman.png/revision/latest?cb=20220526104954",
    "seenAgain": [],
    "specialties": [
@@ -36395,7 +36535,9 @@
    "order": 96,
    "outcome": "lived",
    "patient": "Clay Bedonie",
-   "patientSlug": "clay-bedonie",
+   "patientSlugs": [
+    "clay-bedonie"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/19/508ClayBedonie.png/revision/latest?cb=20220521183233",
    "seenAgain": [],
    "specialties": [
@@ -36474,7 +36616,9 @@
    "order": 531,
    "outcome": "lived",
    "patient": "Veronica Diaz",
-   "patientSlug": "veronica-diaz",
+   "patientSlugs": [
+    "veronica-diaz"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/98/17x10VeronicaDiaz.png/revision/latest?cb=20210411183456",
    "seenAgain": [],
    "specialties": [
@@ -36619,7 +36763,9 @@
    "order": 350,
    "outcome": "lived",
    "patient": "Joan Paulson",
-   "patientSlug": "joan-paulson",
+   "patientSlugs": [
+    "joan-paulson"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1d/11x23JoanPaulson.png/revision/latest?cb=20150516205458",
    "seenAgain": [
     {
@@ -36787,7 +36933,9 @@
    "order": 500,
    "outcome": "has-died",
    "patient": "Andrew DeLuca",
-   "patientSlug": "andrew-deluca",
+   "patientSlugs": [
+    "andrew-deluca"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e1/17x09-15.jpg/revision/latest?cb=20210326103633",
    "seenAgain": [
     {
@@ -36957,7 +37105,9 @@
    "order": 89,
    "outcome": "lived",
    "patient": "Mrs. Borsokowski",
-   "patientSlug": "mrs-borsokowski",
+   "patientSlugs": [
+    "mrs-borsokowski"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c4/504Mrs.Dorsokowski.png/revision/latest?cb=20220521182818",
    "seenAgain": [],
    "specialties": [
@@ -37038,7 +37188,7 @@
    "order": 628,
    "outcome": null,
    "patient": "Teddy’s Patient",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -37094,7 +37244,9 @@
    "order": 238,
    "outcome": "lived",
    "patient": "Amelia Shepherd",
-   "patientSlug": "amelia-shepherd",
+   "patientSlugs": [
+    "amelia-shepherd"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5b/23x01-11.jpg/revision/latest?cb=20261006001257",
    "seenAgain": [
     {
@@ -38469,7 +38621,9 @@
    "order": 189,
    "outcome": "lived",
    "patient": "Roy Henley",
-   "patientSlug": "roy-henley",
+   "patientSlugs": [
+    "roy-henley"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c4/705RoyHenley.png/revision/latest?cb=20130822031650",
    "seenAgain": [],
    "specialties": [
@@ -38528,7 +38682,7 @@
    "order": 270,
    "outcome": null,
    "patient": "Neuro Patient",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -38587,7 +38741,7 @@
    "order": 221,
    "outcome": null,
    "patient": "Logan’s Patient",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -38681,7 +38835,9 @@
    "order": 650,
    "outcome": "lived",
    "patient": "Jo Wilson",
-   "patientSlug": "jo-wilson",
+   "patientSlugs": [
+    "jo-wilson"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b5/JoWilsonS22-2.jpg/revision/latest?cb=20251008202340",
    "seenAgain": [
     {
@@ -38790,7 +38946,7 @@
    "order": 348,
    "outcome": "lived",
    "patient": "Charlie Abbott",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/11/11x21CharlieAbbott.png/revision/latest?cb=20150427014307",
    "seenAgain": [],
    "specialties": [
@@ -38850,7 +39006,7 @@
    "order": 292,
    "outcome": null,
    "patient": "Logger",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -39061,7 +39217,7 @@
    "order": 110,
    "outcome": "lived",
    "patient": "Jane Williams",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9e/PP214Jane.png/revision/latest?cb=20130908171516",
    "seenAgain": [],
    "specialties": [
@@ -39153,7 +39309,9 @@
    "order": 480,
    "outcome": "lived",
    "patient": "Jo Karev",
-   "patientSlug": "jo-wilson",
+   "patientSlugs": [
+    "jo-wilson"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b5/JoWilsonS22-2.jpg/revision/latest?cb=20251008202340",
    "seenAgain": [
     {
@@ -39875,7 +40033,9 @@
    "order": 575,
    "outcome": "lived",
    "patient": "Richard Webber",
-   "patientSlug": "richard-webber",
+   "patientSlugs": [
+    "richard-webber"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/95/23x03-2.jpg/revision/latest?cb=20261024022900",
    "seenAgain": [
     {
@@ -40201,7 +40361,9 @@
    "order": 274,
    "outcome": "lived",
    "patient": "Arizona Robbins",
-   "patientSlug": "arizona-robbins",
+   "patientSlugs": [
+    "arizona-robbins"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3b/20x04-3.jpg/revision/latest?cb=20240330123312",
    "seenAgain": [
     {
@@ -40971,7 +41133,9 @@
    "order": 314,
    "outcome": "lived",
    "patient": "Miranda Bailey",
-   "patientSlug": "miranda-bailey",
+   "patientSlugs": [
+    "miranda-bailey"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/88/23x04-5.jpg/revision/latest?cb=20261102192216",
    "seenAgain": [
     {
@@ -42353,7 +42517,9 @@
    "order": 284,
    "outcome": "has-died",
    "patient": "Adele Webber",
-   "patientSlug": "adele-webber",
+   "patientSlugs": [
+    "adele-webber"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/54/8x20-1.jpg/revision/latest?cb=20181021082213",
    "seenAgain": [
     {
@@ -42418,7 +42584,9 @@
    "order": 348,
    "outcome": "died",
    "patient": "Derek Shepherd",
-   "patientSlug": "derek-shepherd",
+   "patientSlugs": [
+    "derek-shepherd"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/11x21-4.jpg/revision/latest?cb=20150423224437",
    "seenAgain": [
     {
@@ -42525,7 +42693,9 @@
    "order": 10,
    "outcome": "lived",
    "patient": "Bob Seibert",
-   "patientSlug": "bob-seibert",
+   "patientSlugs": [
+    "bob-seibert"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ce/2x02BobSeibert.png/revision/latest?cb=20160424190215",
    "seenAgain": [],
    "specialties": [
@@ -42584,7 +42754,9 @@
    "order": 56,
    "outcome": "lived",
    "patient": "Lawrence Jennings",
-   "patientSlug": "lawrence-jennings",
+   "patientSlugs": [
+    "lawrence-jennings"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f2/6x08-6.jpg/revision/latest?cb=20180402185708",
    "seenAgain": [
     {
@@ -42694,7 +42866,9 @@
    "order": 14,
    "outcome": "lived",
    "patient": "Jana Watkins",
-   "patientSlug": "jana-watkins",
+   "patientSlugs": [
+    "jana-watkins"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3d/2x06-10.jpg/revision/latest?cb=20140207135317",
    "seenAgain": [],
    "specialties": [
@@ -42753,7 +42927,9 @@
    "order": 390,
    "outcome": "lived",
    "patient": "August Endris",
-   "patientSlug": "august-endris",
+   "patientSlugs": [
+    "august-endris"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9f/13x15AugustEndris.png/revision/latest?cb=20170311153520",
    "seenAgain": [],
    "specialties": [
@@ -42822,7 +42998,9 @@
    "order": 183,
    "outcome": "lived",
    "patient": "Meredith Grey",
-   "patientSlug": "meredith-grey",
+   "patientSlugs": [
+    "meredith-grey"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
    "seenAgain": [
     {
@@ -44482,7 +44660,9 @@
    "order": 8,
    "outcome": "lived",
    "patient": "Bill Adams",
-   "patientSlug": "bill-adams",
+   "patientSlugs": [
+    "bill-adams"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/109BillAdams.png/revision/latest?cb=20220524171402",
    "seenAgain": [],
    "specialties": [
@@ -44538,7 +44718,9 @@
    "order": 490,
    "outcome": "died",
    "patient": "Saul",
-   "patientSlug": "saul",
+   "patientSlugs": [
+    "saul"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b4/16x12Saul.png/revision/latest?cb=20200207125143",
    "seenAgain": [],
    "specialties": [
@@ -44597,7 +44779,9 @@
    "order": 3,
    "outcome": "has-died",
    "patient": "Elizabeth Fallon",
-   "patientSlug": "elizabeth-fallon",
+   "patientSlugs": [
+    "elizabeth-fallon"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/df/3x17-21.jpg/revision/latest?cb=20140208161145",
    "seenAgain": [
     {
@@ -44667,7 +44851,9 @@
    "order": 158,
    "outcome": "died",
    "patient": "Phillip Nichols",
-   "patientSlug": "phillip-nichols",
+   "patientSlugs": [
+    "phillip-nichols"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a1/6x15PhillipNichols.png/revision/latest?cb=20130822135158",
    "seenAgain": [],
    "specialties": [
@@ -44726,7 +44912,10 @@
    "order": 15,
    "outcome": "lived",
    "patient": "Addison and Derek",
-   "patientSlug": "addison-forbes-montgomery",
+   "patientSlugs": [
+    "addison-forbes-montgomery",
+    "derek-shepherd"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c3/22x10-3.jpg/revision/latest?cb=20260126212839",
    "seenAgain": [
     {
@@ -46536,7 +46725,9 @@
    "order": 270,
    "outcome": "has-died",
    "patient": "Derek Shepherd",
-   "patientSlug": "derek-shepherd",
+   "patientSlugs": [
+    "derek-shepherd"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/11x21-4.jpg/revision/latest?cb=20150423224437",
    "seenAgain": [
     {
@@ -46981,7 +47172,9 @@
    "order": 284,
    "outcome": "lived",
    "patient": "Meredith Grey",
-   "patientSlug": "meredith-grey",
+   "patientSlugs": [
+    "meredith-grey"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
    "seenAgain": [
     {
@@ -48386,7 +48579,9 @@
    "order": 247,
    "outcome": "lived",
    "patient": "Janell Barnett",
-   "patientSlug": "janell-barnett",
+   "patientSlugs": [
+    "janell-barnett"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/30/814Janell.png/revision/latest?cb=20220518151340",
    "seenAgain": [],
    "specialties": [
@@ -48450,7 +48645,9 @@
    "order": 131,
    "outcome": "lived",
    "patient": "Izzie Stevens",
-   "patientSlug": "izzie-stevens",
+   "patientSlugs": [
+    "izzie-stevens"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/35/6x12-18.jpg/revision/latest?cb=20180403085425",
    "seenAgain": [
     {
@@ -48595,7 +48792,9 @@
    "order": 612,
    "outcome": "lived",
    "patient": "Luna Wilson",
-   "patientSlug": "luna-wilson",
+   "patientSlugs": [
+    "luna-wilson"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/19x15LunaWilson.png/revision/latest?cb=20230415070309",
    "seenAgain": [
     {
@@ -48670,7 +48869,9 @@
    "order": 131,
    "outcome": "lived",
    "patient": "Richard Webber",
-   "patientSlug": "richard-webber",
+   "patientSlugs": [
+    "richard-webber"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/95/23x03-2.jpg/revision/latest?cb=20261024022900",
    "seenAgain": [
     {
@@ -50475,7 +50676,9 @@
    "order": 3,
    "outcome": "lived",
    "patient": "Rick Humphrey",
-   "patientSlug": "rick-humphrey",
+   "patientSlugs": [
+    "rick-humphrey"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/104RickHumphrey.png/revision/latest?cb=20211226174248",
    "seenAgain": [],
    "specialties": [
@@ -50534,7 +50737,9 @@
    "order": 410,
    "outcome": "lived",
    "patient": "Miranda Bailey",
-   "patientSlug": "miranda-bailey",
+   "patientSlugs": [
+    "miranda-bailey"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/88/23x04-5.jpg/revision/latest?cb=20261102192216",
    "seenAgain": [
     {
@@ -51449,7 +51654,9 @@
    "order": 547,
    "outcome": "lived",
    "patient": "Scout Derek Shepherd Lincoln",
-   "patientSlug": "scout-derek-shepherd-lincoln",
+   "patientSlugs": [
+    "scout-derek-shepherd-lincoln"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/cd/21x17-44.jpg/revision/latest?cb=20250509200828",
    "seenAgain": [
     {
@@ -51618,7 +51825,9 @@
    "order": 104,
    "outcome": "lived",
    "patient": "Jackson Prescott",
-   "patientSlug": "jackson-prescott",
+   "patientSlugs": [
+    "jackson-prescott"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5c/511JacksonPrescott.png/revision/latest?cb=20220521171755",
    "seenAgain": [
     {
@@ -51688,7 +51897,9 @@
    "order": 575,
    "outcome": "lived",
    "patient": "Richard Webber",
-   "patientSlug": "richard-webber",
+   "patientSlugs": [
+    "richard-webber"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/95/23x03-2.jpg/revision/latest?cb=20261024022900",
    "seenAgain": [
     {
@@ -52010,7 +52221,9 @@
    "order": 293,
    "outcome": "lived",
    "patient": "Julio Plantain",
-   "patientSlug": "richard-webber",
+   "patientSlugs": [
+    "richard-webber"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/95/23x03-2.jpg/revision/latest?cb=20261024022900",
    "seenAgain": [
     {
@@ -53405,7 +53618,9 @@
    "order": 158,
    "outcome": "died",
    "patient": "Phillip Nichols",
-   "patientSlug": "phillip-nichols",
+   "patientSlugs": [
+    "phillip-nichols"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a1/6x15PhillipNichols.png/revision/latest?cb=20130822135158",
    "seenAgain": [],
    "specialties": [
@@ -53464,7 +53679,9 @@
    "order": 410,
    "outcome": "lived",
    "patient": "Miranda Bailey",
-   "patientSlug": "miranda-bailey",
+   "patientSlugs": [
+    "miranda-bailey"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/88/23x04-5.jpg/revision/latest?cb=20261102192216",
    "seenAgain": [
     {
@@ -54380,7 +54597,9 @@
    "order": 392,
    "outcome": "has-died",
    "patient": "Diane Pierce",
-   "patientSlug": "diane-pierce",
+   "patientSlugs": [
+    "diane-pierce"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/11/13x12-12.jpg/revision/latest?cb=20170210232926",
    "seenAgain": [
     {
@@ -54460,7 +54679,9 @@
    "order": 115,
    "outcome": "lived",
    "patient": "John Terzian",
-   "patientSlug": "john-terzian",
+   "patientSlugs": [
+    "john-terzian"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1c/5x16-10.jpg/revision/latest?cb=20180401132943",
    "seenAgain": [],
    "specialties": [
@@ -54516,7 +54737,9 @@
    "order": 543,
    "outcome": "lived",
    "patient": "Levi Schmitt",
-   "patientSlug": "levi-schmitt",
+   "patientSlugs": [
+    "levi-schmitt"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8e/20x03-11.jpg/revision/latest?cb=20240321015447",
    "seenAgain": [
     {
@@ -54876,7 +55099,9 @@
    "order": 476,
    "outcome": "lived",
    "patient": "Jo Karev",
-   "patientSlug": "jo-wilson",
+   "patientSlugs": [
+    "jo-wilson"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b5/JoWilsonS22-2.jpg/revision/latest?cb=20251008202340",
    "seenAgain": [
     {
@@ -55503,7 +55728,9 @@
    "order": 249,
    "outcome": "lived",
    "patient": "Chuck",
-   "patientSlug": "chuck",
+   "patientSlugs": [
+    "chuck"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ce/815Chuck.png/revision/latest?cb=20130721044231",
    "seenAgain": [],
    "specialties": [
@@ -55593,7 +55820,9 @@
    "order": 158,
    "outcome": "lived",
    "patient": "Alicia Tatum",
-   "patientSlug": "alicia-tatum",
+   "patientSlugs": [
+    "alicia-tatum"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5e/6x15-1.jpg/revision/latest?cb=20180403111109",
    "seenAgain": [],
    "specialties": [
@@ -55652,7 +55881,9 @@
    "order": 373,
    "outcome": "lived",
    "patient": "Jennifer Parker",
-   "patientSlug": "jennifer-parker",
+   "patientSlugs": [
+    "jennifer-parker"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/89/12x22JenniferParker.png/revision/latest?cb=20160512181141",
    "seenAgain": [],
    "specialties": [
@@ -55787,7 +56018,9 @@
    "order": 348,
    "outcome": "died",
    "patient": "Derek Shepherd",
-   "patientSlug": "derek-shepherd",
+   "patientSlugs": [
+    "derek-shepherd"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/11x21-4.jpg/revision/latest?cb=20150423224437",
    "seenAgain": [
     {
@@ -55902,7 +56135,9 @@
    "order": 1,
    "outcome": "lived",
    "patient": "Bryce Johnson",
-   "patientSlug": "bryce-johnson",
+   "patientSlugs": [
+    "bryce-johnson"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0f/1x02BryceJohnson.png/revision/latest?cb=20220524170313",
    "seenAgain": [],
    "specialties": [
@@ -56032,7 +56267,7 @@
    "order": 408,
    "outcome": "lived",
    "patient": "Judy Kemp",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/52/14x09JudyKemp.png/revision/latest?cb=20180119110247",
    "seenAgain": [
     {
@@ -56102,7 +56337,9 @@
    "order": 410,
    "outcome": "lived",
    "patient": "Miranda Bailey",
-   "patientSlug": "miranda-bailey",
+   "patientSlugs": [
+    "miranda-bailey"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/88/23x04-5.jpg/revision/latest?cb=20261102192216",
    "seenAgain": [
     {
@@ -57053,7 +57290,9 @@
    "order": 539,
    "outcome": "lived",
    "patient": "Jackson Avery",
-   "patientSlug": "jackson-avery",
+   "patientSlugs": [
+    "jackson-avery"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/79/19x05-8.jpg/revision/latest?cb=20221026020738",
    "seenAgain": [
     {
@@ -57146,7 +57385,10 @@
    "order": 579,
    "outcome": "lived",
    "patient": "Teddy Altman and Owen Hunt",
-   "patientSlug": "teddy-altman",
+   "patientSlugs": [
+    "teddy-altman",
+    "owen-hunt"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/64/22x08-2.jpg/revision/latest?cb=20260110160204",
    "seenAgain": [
     {
@@ -57466,7 +57708,7 @@
    "order": 197,
    "outcome": null,
    "patient": "Kelly Keck",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -57527,7 +57769,7 @@
    "order": 10,
    "outcome": null,
    "patient": "Organ Donor",
-   "patientSlug": null,
+   "patientSlugs": [],
    "picture": null,
    "seenAgain": [],
    "specialties": [
@@ -57629,7 +57871,9 @@
    "order": 361,
    "outcome": "lived",
    "patient": "Meredith Grey",
-   "patientSlug": "meredith-grey",
+   "patientSlugs": [
+    "meredith-grey"
+   ],
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
    "seenAgain": [
     {

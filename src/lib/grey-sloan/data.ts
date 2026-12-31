@@ -30,8 +30,9 @@ export interface Doctor {
    *  they are seen in, 'has-died' when the page says only that they are dead, null when no page says. */
   /** null for someone credited on no case. */
   firstCase: null | Where & { patient: string; specialties: string[]; picture: string | null; outcome: 'lived' | 'died' | 'has-died' | null;
-    /** The later episodes the patient is in, earliest first, and the patient's own profile when they are a doctor here. */
-    seenAgain: Where[]; patientSlug: string | null };
+    /** The later episodes the patient is in, earliest first, and the profile of each person the case names as its
+     *  patient who has one: two for a couple treated together. */
+    seenAgain: Where[]; patientSlugs: string[] };
   /** Each time the doctor was a patient, with the doctors on that case. slug is null for one with no profile. */
   asPatient: (Where & { patient: string; diagnoses: string[]; treatments: string[]; doctors: { wikiTitle: string; name: string; slug: string | null; role: string }[] })[];
   patientNotes: (Partial<Where> & { what: string })[];

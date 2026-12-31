@@ -237,7 +237,7 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
             if doctor["firstCase"] is None:
                 doctor["firstCase"] = dict(where(case["order"]), patient=case["patient"], specialties=case["specialties"], picture=patient_picture(case),
                                            outcome=outcome(case), seenAgain=seen_again(case),
-                                           patientSlug=next((slugs[link] for link in case["patientLinks"] if link in slugs), None))
+                                           patientSlugs=list(dict.fromkeys(slugs[link] for link in case["patientLinks"] if link in slugs)))
         for name in set(case["patientLinks"]):
             if name in doctors:
                 treated_by = []

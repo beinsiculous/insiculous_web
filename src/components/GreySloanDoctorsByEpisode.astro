@@ -1,0 +1,63 @@
+---
+// The episodes a person was a patient in, each with what was wrong, how it was treated and who treated them:
+// a folded title for each, or a plain list where the caller folds the whole of it. A doctor's count is the times they treated this patient across all the episodes given.
+import { doctorPath, episodePath, episodeNumberOfKey } from '../lib/grey-sloan/data';
+import type { Doctor } from '../lib/grey-sloan/data';
+
+interface Props {
+  asPatient: Doctor['asPatient'];
+  /** False where the list sits inside something folded already, so each episode is a plain line. */
+  eachFolded?: boolean;
+}
+
+const { asPatient, eachFolded = true } = Astro.props;
+const timesTreatedBy = new Map<string, number>();
+for (const entry of asPatient) {
+  for (const treating of entry.doctors) timesTreatedBy.set(treating.wikiTitle, (timesTreatedBy.get(treating.wikiTitle) ?? 0) + 1);
+}
+const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 'twice' : `${times} times`);
+---
+
+{
+  eachFolded ? (
+    <ul class="grey-sloan-folded">
+      {asPatient.map((entry) => (
+        <li>
+          <details>
+            <summary>“{entry.episodeTitle}”</summary>
+            <p>
+              <a href={episodePath(entry.episodeKey)}>({episodeNumberOfKey(entry.episodeKey)})</a>{entry.diagnoses.length > 0 && <span>: {entry.diagnoses.join(', ')}</span>}{entry.treatments.length > 0 && <span>. Treated with {entry.treatments.join(', ')}</span>}
+              {entry.doctors.length > 0 && (
+                <span class="grey-sloan-treated-by">
+                  {' '}Doctors:{' '}
+                  {entry.doctors.map((treating, index) => (
+                    <Fragment>{index > 0 && ', '}{treating.slug ? <a href={doctorPath(treating.slug)}>{treating.name}</a> : treating.name} ({timesInWords(timesTreatedBy.get(treating.wikiTitle)!)})</Fragment>
+                  ))}
+                  .
+                </span>
+              )}
+            </p>
+          </details>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <ul class="grey-sloan-facts">
+      {asPatient.map((entry) => (
+        <li>
+          “{entry.episodeTitle}”{' '}
+          <a href={episodePath(entry.episodeKey)}>({episodeNumberOfKey(entry.episodeKey)})</a>{entry.diagnoses.length > 0 && <span>: {entry.diagnoses.join(', ')}</span>}{entry.treatments.length > 0 && <span>. Treated with {entry.treatments.join(', ')}</span>}
+          {entry.doctors.length > 0 && (
+            <span class="grey-sloan-treated-by">
+              {' '}Doctors:{' '}
+              {entry.doctors.map((treating, index) => (
+                <Fragment>{index > 0 && ', '}{treating.slug ? <a href={doctorPath(treating.slug)}>{treating.name}</a> : treating.name} ({timesInWords(timesTreatedBy.get(treating.wikiTitle)!)})</Fragment>
+              ))}
+              .
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}

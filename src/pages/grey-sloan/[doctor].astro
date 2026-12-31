@@ -1,4 +1,5 @@
 ---
+import GreySloanDoctorsByEpisode from '../../components/GreySloanDoctorsByEpisode.astro';
 import GreySloanPage from '../../components/GreySloanPage.astro';
 import GreySloanPortrait from '../../components/GreySloanPortrait.astro';
 import GreySloanStats from '../../components/GreySloanStats.astro';
@@ -24,32 +25,17 @@ const shared = casesSharedWith(doctor);
 /** A doctor's name leads to their profile, and a child who has none to the profile of their other parent (M). */
 const familyLink = (relative: (typeof family)[number]) => (relative.slug ? doctorPath(relative.slug) : relative.alsoOf[0] ? doctorPath(relative.alsoOf[0].slug) : null);
 
-/** How many times each doctor treated this one, said beside their name wherever they are credited. */
-const timesTreatedBy = new Map<string, { name: string; slug: string | null; times: number }>();
-for (const entry of doctor.asPatient) {
-  for (const treating of entry.doctors) {
-    const known = timesTreatedBy.get(treating.wikiTitle) ?? { name: treating.name, slug: treating.slug, times: 0 };
-    known.times += 1;
-    timesTreatedBy.set(treating.wikiTitle, known);
-  }
-}
-/** The surgeons whose first case this person was the patient of. */
-const firstPatientOf = surgeons.filter((surgeon) => surgeon.firstCase?.patientSlug === doctor.slug && surgeon.slug !== doctor.slug);
-const kindOfProfile = new Map(profiles.map((profile) => [profile.slug, profile.kind]));
-/** Who treated each of the family who has a profile and was a patient, with how many times. */
 const profileOfSlug = new Map(profiles.map((profile) => [profile.slug, profile]));
+/** The profiles of the first case's patients: one, or both of a couple treated together. */
+const firstPatients = (firstCase?.patientSlugs ?? []).map((slug) => profileOfSlug.get(slug)!);
+const firstPatientsAreDoctors = firstPatients.length > 0 && firstPatients.every((patient) => patient.kind !== 'patient');
+/** The surgeons whose first case this person was the patient of. */
+const firstPatientOf = surgeons.filter((surgeon) => surgeon.firstCase?.patientSlugs.includes(doctor.slug) && surgeon.slug !== doctor.slug);
+/** Each of the family who has a profile and was a patient, with the episodes they were treated in. */
 const familysDoctors = family.flatMap((relative) => {
-  const treating = new Map<string, { name: string; slug: string | null; times: number }>();
-  for (const entry of (relative.slug ? profileOfSlug.get(relative.slug)?.asPatient : undefined) ?? []) {
-    for (const credited of entry.doctors) {
-      const known = treating.get(credited.wikiTitle) ?? { name: credited.name, slug: credited.slug, times: 0 };
-      known.times += 1;
-      treating.set(credited.wikiTitle, known);
-    }
-  }
-  return treating.size > 0 ? [{ relative, treating: [...treating.values()].sort((one, other) => other.times - one.times || one.name.localeCompare(other.name)) }] : [];
+  const asPatient = (relative.slug ? profileOfSlug.get(relative.slug)?.asPatient : undefined) ?? [];
+  return asPatient.length > 0 ? [{ relative, asPatient }] : [];
 });
-const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 'twice' : `${times} times`);
 ---
 
 <GreySloanPage title={doctor.name} description={doctor.kind === 'patient' ? `${doctor.name}: family among the surgeons, and the doctors who treated them.` : `${doctor.name}: cases by specialty, first case, time as a patient, education and connections.`}>
@@ -261,9 +247,11 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
     {firstCase.outcome === null && <span class="not-recorded">Status unknown</span>}
   </p>
   {
-    firstCase.patientSlug ? (
+    firstPatients.length > 0 ? (
       <p class="grey-sloan-outcome">
-        {kindOfProfile.get(firstCase.patientSlug) === 'surgeon' && <Fragment>{firstCase.patient} is a surgeon here: </Fragment>}<a href={doctorPath(firstCase.patientSlug)}>{firstCase.patient}’s profile</a>.
+        {firstPatientsAreDoctors && <Fragment>{`${firstCase.patient} ${firstPatients.length === 1 ? 'is a doctor' : 'are doctors'} here: `}</Fragment>}{firstPatients.map((patient, index) => (
+          <Fragment>{index > 0 && ' and '}<a href={doctorPath(patient.slug)}>{firstPatients.length === 1 ? firstCase.patient : patient.name}’s profile</a></Fragment>
+        ))}.
       </p>
     ) : (
       firstCase.seenAgain.length > 0 && (
@@ -297,31 +285,7 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
   </div>
 
   {(doctor.asPatient.length > 0 || doctor.patientNotes.length > 0) && <h2>{doctor.name}’s doctors</h2>}
-  {
-    doctor.asPatient.length > 0 && (
-      <ul class="grey-sloan-folded">
-        {doctor.asPatient.map((entry) => (
-          <li>
-            <details>
-              <summary>“{entry.episodeTitle}”</summary>
-              <p>
-                <a href={episodePath(entry.episodeKey)}>({episodeNumberOfKey(entry.episodeKey)})</a>{entry.diagnoses.length > 0 && <span>: {entry.diagnoses.join(', ')}</span>}{entry.treatments.length > 0 && <span>. Treated with {entry.treatments.join(', ')}</span>}
-                {entry.doctors.length > 0 && (
-                  <span class="grey-sloan-treated-by">
-                    {' '}Doctors:{' '}
-                    {entry.doctors.map((treating, index) => (
-                      <Fragment>{index > 0 && ', '}{treating.slug ? <a href={doctorPath(treating.slug)}>{treating.name}</a> : treating.name} ({timesInWords(timesTreatedBy.get(treating.wikiTitle)!.times)})</Fragment>
-                    ))}
-                    .
-                  </span>
-                )}
-              </p>
-            </details>
-          </li>
-        ))}
-      </ul>
-    )
-  }
+  {doctor.asPatient.length > 0 && <GreySloanDoctorsByEpisode asPatient={doctor.asPatient} />}
   {
     doctor.patientNotes.length > 0 && (
       <ul class="grey-sloan-facts">
@@ -338,13 +302,13 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
     familysDoctors.length > 0 && (
       <section>
         <h2>{doctor.name}’s family’s doctors</h2>
-        <ul class="grey-sloan-facts">
-          {familysDoctors.map(({ relative, treating }) => (
+        <ul class="grey-sloan-folded">
+          {familysDoctors.map(({ relative, asPatient }) => (
             <li>
-              <a href={doctorPath(relative.slug!)}>{relative.name}</a>, {relative.relation}:{' '}
-              {treating.map((treated, index) => (
-                <Fragment>{index > 0 && ', '}{treated.slug ? <a href={doctorPath(treated.slug)}>{treated.name}</a> : treated.name} ({timesInWords(treated.times)})</Fragment>
-              ))}
+              <details>
+                <summary>{relative.name}, {relative.relation}</summary>
+                <GreySloanDoctorsByEpisode asPatient={asPatient} eachFolded={false} />
+              </details>
             </li>
           ))}
         </ul>
