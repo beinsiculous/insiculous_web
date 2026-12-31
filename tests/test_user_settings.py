@@ -186,7 +186,7 @@ class ProfileNamesTests(unittest.TestCase):
         """
         result = run_node(script, {})
         self.assertEqual(result["lowest"], "humorous-library-poet", "random() -> 0 takes the first of each table")
-        self.assertEqual(result["highest"], "super-stage-visionary", "random() just under 1 takes the last")
+        self.assertEqual(result["highest"], "super-backstage-visionary", "random() just under 1 takes the last")
         for name in result["names"]:
             self.assertRegex(name, self.WEIGHTS_ID_PATTERN, name)
 

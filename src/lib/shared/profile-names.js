@@ -12,17 +12,17 @@ export const ADJECTIVES = Object.freeze([
 ]);
 
 export const NOUNS = Object.freeze([
-  "library", "kitchen", "earth", "forest", "market", "penthouse", "club", "garden", "campus",
-  "cloud", "field", "studio", "at-home", "restaurant", "commute", "couch", "pool-side", "downtown",
+  "library", "kitchen", "earth", "forest", "market", "penthouse", "planet", "garden", "campus",
+  "cloud", "field", "star-system", "at-home", "hungry", "commute", "couch", "pool-side", "downtown",
   "farmhouse", "airport", "community", "intention", "computer", "memory", "office", "committee",
-  "university", "obligation", "diner", "stage",
+  "university", "obligation", "at-peace", "backstage",
 ]);
 
 export const TITLES = Object.freeze([
-  "poet", "champion", "director", "inspector", "trainer", "buyer", "worker", "teacher", "editor",
-  "miner", "winner", "user", "manufacturer", "owner", "player", "member", "manager", "writer",
-  "leader", "employer", "farmer", "secretary", "historian", "artisan", "assistant", "analyst",
-  "professor", "architect", "driver", "visionary",
+  "poet", "champion", "director", "inspector", "trainer", "pilot", "worker", "teacher", "editor",
+  "miner", "winner", "user", "manufacturer", "motivator", "player", "member", "main-character", "writer",
+  "leader", "commander", "farmer", "chief", "historian", "artisan", "assistant", "analyst",
+  "professor", "architect", "royal", "visionary",
 ]);
 
 /** How many rolls before falling back to a suffix; a collision needs the same three words twice. */
