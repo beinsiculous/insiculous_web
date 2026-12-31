@@ -1,5 +1,5 @@
 ---
-// Every doctor as a dot and a line between two who are family, worked a case together or are in episodes together, laid out at build time so
+// Every doctor as a dot and a line between two who are family, connected or worked a case together, laid out at build time so
 // the page arrives settled. The script lets a visitor move about it, drag a dot and pick one out; with
 // no script it is still a picture of links that scrolls inside its frame. It is the top page, and shows
 // no bar of links, no heading and no prose: the doctors' names are its words.
@@ -10,12 +10,12 @@ import { ties, isFamily } from '../../lib/grey-sloan/graph';
 import { settled, springOf } from '../../lib/grey-sloan/layout';
 
 const SHOWN_FROM = 40;
-// A pair in a single episode together is not drawn at all: there are thousands, and none says much.
-const DRAWN_FROM = 2;
 const MARGIN = 120;
 const indexOf = new Map(doctors.map((doctor, index) => [doctor.slug, index]));
 const pairs = ties
-  .filter((tie) => tie.episodes >= DRAWN_FROM || tie.cases > 0 || isFamily(tie) || tie.kinds.length > 0)
+  // Episodes together draw no line and put nobody on a picked doctor's list (M): it takes a case together,
+  // family or a connection. The episodes still say how heavy such a line is and where the slider shows it.
+  .filter((tie) => tie.cases > 0 || isFamily(tie) || tie.kinds.length > 0)
   .map((tie) => ({ ...tie, a: indexOf.get(tie.a)!, b: indexOf.get(tie.b)!, family: isFamily(tie), always: isFamily(tie) || tie.kinds.length > 0 }));
 const bodies = settled(doctors.length, pairs.map((pair) => springOf(pair.a, pair.b, pair.episodes, pair.cases, pair.always)));
 const lineClass = (pair: (typeof pairs)[number]) => (pair.family ? 'family' : pair.kinds.length > 0 ? 'connected' : pair.cases > 0 ? 'cases' : 'together');
@@ -119,16 +119,17 @@ const topTen = [...doctors].sort((one, other) => other.caseCount - one.caseCount
     if (picked === null) return;
     const doctor = drawn.doctors[picked];
     const heading = document.createElement('h2');
-    heading.textContent = doctor.name;
+    // The name is the way to the profile (M): no second link under the counts.
     const profile = document.createElement('a');
     profile.href = doctor.path;
-    profile.textContent = `${doctor.name}’s profile`;
+    profile.textContent = doctor.name;
+    heading.append(profile);
     const everyone = document.createElement('button');
     everyone.type = 'button';
     everyone.textContent = 'Show everyone again';
     everyone.addEventListener('click', () => pick(null));
     const actions = document.createElement('p');
-    actions.append(profile, ' ', everyone);
+    actions.append(everyone);
     const tied = drawn.ties
       .map((tie, index) => ({ tie, index }))
       .filter(({ tie, index }) => (tie[0] === picked || tie[1] === picked) && tieShows(index))
@@ -147,7 +148,7 @@ const topTen = [...doctors].sort((one, other) => other.caseCount - one.caseCount
       list.append(item);
     }
     const count = document.createElement('p');
-    count.textContent = tied.length === 0 ? 'No lines at this setting. Lower “Lines from” to see more.' : `Tied to ${tied.length} at this setting, family first, then most cases together, then most episodes together:`;
+    count.textContent = tied.length === 0 ? 'Nobody with a case together at this setting. Lower “Lines from” to see more.' : `Tied to ${tied.length} at this setting, family first, then most cases together, then most episodes together:`;
     const summary = document.createElement('p');
     doctor.summary.forEach((line, index) => {
       if (index > 0) summary.append(document.createElement('br'));
