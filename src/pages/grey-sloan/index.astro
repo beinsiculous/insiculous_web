@@ -144,7 +144,7 @@ const topTen = [...doctors].sort((one, other) => other.caseCount - one.caseCount
     }
     // Said only when the list is empty, so an empty space under the name is explained.
     const none = document.createElement('p');
-    none.textContent = 'Nobody with a case together at this setting. Lower “Lines from” to see more.';
+    none.textContent = 'Lower cases shared to see more.';
     const summary = document.createElement('p');
     doctor.summary.forEach((line, index) => {
       if (index > 0) summary.append(document.createElement('br'));

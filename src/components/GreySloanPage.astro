@@ -32,7 +32,7 @@ const icon =
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <dialog class="spoilers" id="spoiler-warning" aria-labelledby="spoiler-heading" data-through={last.key}>
-      <h2 id="spoiler-heading">Spoiler central</h2>
+      <h2 id="spoiler-heading">Seriously, spoilers</h2>
       <p>These pages give away everything through “{last.title}” ({episodeNumberOfKey(last.key)}), which aired {longDate(last.airDate)}.</p>
       <form method="dialog">
         <label><input type="checkbox" id="spoiler-warning-seen" /> Don’t show this again until the next episode</label>
@@ -41,7 +41,7 @@ const icon =
     </dialog>
     <noscript>
       <p class="spoilers-said" role="note">
-        <strong>Spoiler central.</strong> These pages give away everything through “{last.title}” ({episodeNumberOfKey(last.key)}), which aired {longDate(last.airDate)}.
+        <strong>Seriously, spoilers.</strong> These pages give away everything through “{last.title}” ({episodeNumberOfKey(last.key)}), which aired {longDate(last.airDate)}.
       </p>
     </noscript>
     <script is:inline>
