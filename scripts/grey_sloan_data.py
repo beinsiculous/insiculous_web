@@ -284,7 +284,8 @@ def build(arguments):
         intern_classes=read_json("interns-mined.json", {"classes": []})["classes"],
         intern_rows=tables.read_intern_classes(os.path.join(BY_HAND, "intern-classes.csv"), index))
     places = assemble.build_locations(read_json("locations-mined.json", {"locations": {}})["locations"],
-                                      tables.read_locations(os.path.join(BY_HAND, "locations.csv"), index), doctors, episodes_out, mined["episodes"])
+                                      tables.read_locations(os.path.join(BY_HAND, "locations.csv"), index),
+                                      [doctor for doctor in doctors if doctor["kind"] == "surgeon"], episodes_out, mined["episodes"])
     about["minedOn"] = mined["minedOn"]
     about["connectionKinds"] = sorted(kinds)
     write_json("episodes.json", episodes_out)

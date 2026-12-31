@@ -5,7 +5,7 @@
 // no bar of links, no heading and no prose: the doctors' names are its words.
 import GreySloanPage from '../../components/GreySloanPage.astro';
 import GreySloanGraph from '../../components/GreySloanGraph.astro';
-import { doctors, doctorPath, SEARCH_PATH } from '../../lib/grey-sloan/data';
+import { doctors, doctorPath } from '../../lib/grey-sloan/data';
 import { ties, isFamily } from '../../lib/grey-sloan/graph';
 import { settled, springOf } from '../../lib/grey-sloan/layout';
 
@@ -53,7 +53,7 @@ const mostEpisodes = pairs[0]?.episodes ?? 1;
 const topTen = [...doctors].sort((one, other) => other.caseCount - one.caseCount || one.name.localeCompare(other.name)).slice(0, 10);
 ---
 
-<GreySloanPage title="The graph" description="Every doctor of the building as a dot, joined to their family and to the doctors they share episodes with.">
+<GreySloanPage title="The graph" description="Every surgeon of the building as a dot, joined to their family and to the surgeons they share cases with.">
   <h1 class="unseen">Grey Sloan: the graph</h1>
 
   <GreySloanGraph
@@ -70,16 +70,10 @@ const topTen = [...doctors].sort((one, other) => other.caseCount - one.caseCount
     }))}
     dots={doctors.map((doctor, index) => ({ href: doctorPath(doctor.slug), name: doctor.name, picture: doctor.picture, x: bodies[index].x - left, y: bodies[index].y - top }))}
     slider={{ before: 'Lines from', said: `${SHOWN_FROM} episodes`, after: 'together', value: SHOWN_FROM, most: Math.min(300, mostEpisodes) }}
-  >
-    <input slot="search" type="search" id="graph-find" placeholder="Search" aria-label="Search" aria-controls="graph-found" autocomplete="off" data-everything={SEARCH_PATH} />
-    <Fragment slot="found">
-      <p class="unseen" id="graph-found-said" role="status"></p>
-      <ul class="grey-sloan-found" id="graph-found"></ul>
-    </Fragment>
-  </GreySloanGraph>
+  />
   <div class="grey-sloan-graph-about" id="graph-about" aria-live="polite"></div>
   <section class="grey-sloan-top-ten" id="graph-top-ten">
-    <h2>Top 10 doctors</h2>
+    <h2>Top 10 surgeons</h2>
     <ol>
       {topTen.map((doctor) => (
         <li>
@@ -96,7 +90,6 @@ const topTen = [...doctors].sort((one, other) => other.caseCount - one.caseCount
   import { springOf } from '../../lib/grey-sloan/layout';
   import { graphView } from '../../lib/grey-sloan/graph-view';
   import type { GraphLooking } from '../../lib/grey-sloan/graph-view';
-  import type { Found } from './search.json';
 
   interface Drawn {
     left: number;
@@ -110,7 +103,6 @@ const topTen = [...doctors].sort((one, other) => other.caseCount - one.caseCount
   const drawn: Drawn = JSON.parse(document.getElementById('graph-data')!.textContent!);
   const about = document.getElementById('graph-about')!;
   const topTen = document.getElementById('graph-top-ten')!;
-  const find = document.getElementById('graph-find') as HTMLInputElement;
   const always = (tie: Drawn['ties'][number]) => tie[3].length + tie[4].length + tie[5].length > 0;
 
   function tellAbout(picked: number | null, { tieShows, pick }: GraphLooking) {
@@ -147,80 +139,16 @@ const topTen = [...doctors].sort((one, other) => other.caseCount - one.caseCount
       item.append(link, `: ${[...family, ...kinds, ...onCases, ...inEpisodes].join(', ')}`);
       list.append(item);
     }
-    const count = document.createElement('p');
-    count.textContent = tied.length === 0 ? 'Nobody with a case together at this setting. Lower “Lines from” to see more.' : `Tied to ${tied.length} at this setting, family first, then most cases together, then most episodes together:`;
+    // Said only when the list is empty, so an empty space under the name is explained.
+    const none = document.createElement('p');
+    none.textContent = 'Nobody with a case together at this setting. Lower “Lines from” to see more.';
     const summary = document.createElement('p');
     doctor.summary.forEach((line, index) => {
       if (index > 0) summary.append(document.createElement('br'));
       summary.append(line);
     });
-    about.append(heading, summary, actions, count, list);
+    about.append(heading, summary, actions, tied.length === 0 ? none : list);
   }
-
-  // ---- the search box ----
-
-  const foundList = document.getElementById('graph-found')!;
-  const foundSaid = document.getElementById('graph-found-said')!;
-  const MOST_SHOWN = 12;
-  let everything: (Found & { plain: string })[] | null = null;
-  let asked = false;
-
-  /** Lower case, with accents dropped and curled quotes straightened, so "omalley" typed plainly finds O’Malley. */
-  const plainOf = (text: string) =>
-    text.normalize('NFD').replace(/\p{M}/gu, '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').toLowerCase();
-
-  async function readEverything() {
-    if (asked) return;
-    asked = true;
-    try {
-      const answer = await fetch(find.dataset.everything!);
-      everything = ((await answer.json()) as Found[]).map((entry) => ({ ...entry, plain: plainOf(entry.text) }));
-      showFound();
-    } catch {
-      asked = false;
-    }
-  }
-
-  function showFound() {
-    const wanted = plainOf(find.value.trim());
-    foundList.replaceChildren();
-    foundSaid.textContent = '';
-    if (!wanted || !everything) return;
-    const matches = everything.filter((entry) => entry.plain.includes(wanted) || entry.plain.replaceAll("'", '').includes(wanted));
-    // What starts with the words typed comes before what only holds them; the list is already doctors first.
-    const ordered = [...matches.filter((entry) => entry.plain.startsWith(wanted)), ...matches.filter((entry) => !entry.plain.startsWith(wanted))];
-    for (const entry of ordered.slice(0, MOST_SHOWN)) {
-      const item = document.createElement('li');
-      const link = document.createElement('a');
-      link.href = entry.href;
-      link.textContent = entry.text;
-      item.append(link, `, ${entry.about}`);
-      foundList.append(item);
-    }
-    foundSaid.textContent = matches.length === 0 ? 'Nothing found.' : matches.length > MOST_SHOWN ? `${MOST_SHOWN} of ${matches.length} found. Type more to narrow it.` : `${matches.length} found.`;
-    if (matches.length === 0) {
-      const none = document.createElement('li');
-      none.textContent = 'Nothing found.';
-      foundList.append(none);
-    }
-  }
-
-  find.addEventListener('focus', readEverything);
-  find.addEventListener('input', () => {
-    readEverything();
-    showFound();
-  });
-  find.addEventListener('keydown', (event) => {
-    if (event.key !== 'Enter') return;
-    foundList.querySelector('a')?.click();
-  });
-  // A doctor found is picked out on the graph, which is this page, so the list has done its work.
-  foundList.addEventListener('click', (event) => {
-    if ((event.target as Element).closest('a[href^="/grey-sloan/#"]')) {
-      find.value = '';
-      showFound();
-    }
-  });
 
   graphView({
     left: drawn.left,

@@ -32,9 +32,11 @@ function countedTies(): Tie[] {
     if (!list.includes(word)) list.push(word);
   };
   for (const episode of episodes) {
-    for (let first = 0; first < episode.cast.length; first += 1) {
-      for (let second = first + 1; second < episode.cast.length; second += 1) {
-        tieOf(episode.cast[first], episode.cast[second]).episodes += 1;
+    // The cast lists everyone with a profile; only the surgeons are on the graph.
+    const cast = episode.cast.filter((slug) => BY_SLUG.has(slug));
+    for (let first = 0; first < cast.length; first += 1) {
+      for (let second = first + 1; second < cast.length; second += 1) {
+        tieOf(cast[first], cast[second]).episodes += 1;
       }
     }
     for (const oneCase of episode.cases) {
@@ -48,7 +50,7 @@ function countedTies(): Tie[] {
   }
   for (const doctor of doctors) {
     for (const relative of doctor.family) {
-      if (!relative.slug || relative.slug === doctor.slug) continue;
+      if (!relative.slug || !BY_SLUG.has(relative.slug) || relative.slug === doctor.slug) continue;
       const tie = tieOf(doctor.slug, relative.slug);
       add(tie.a === doctor.slug ? tie.bToA : tie.aToB, relative.relation);
     }
@@ -79,11 +81,11 @@ export interface FamilyShown {
 /** The wiki says of some children who the other parent is ("with Callie and Arizona") in place of what the child is. */
 const relationOfChild = (relative: Doctor['family'][number]) => (relative.child && relative.relation.startsWith('with ') ? 'child' : relative.relation);
 
-/** The family a profile lists (M: the pages are about the doctors and their patients): the doctors among
- *  them, and a child who is no doctor, who is there to lead to the child's other parents among the doctors. */
+/** The family a profile lists (M: the pages are about the surgeons and their patients): whoever of them has a
+ *  profile, and a child who has none, who is there to lead to the child's other parents among the surgeons. */
 export function familyShown(doctor: Doctor): FamilyShown[] {
   return doctor.family
-    .filter((relative) => (relative.slug && BY_SLUG.has(relative.slug)) || relative.child)
+    .filter((relative) => relative.slug || relative.child)
     .map((relative) => ({
       name: relative.name,
       slug: relative.slug,
@@ -109,7 +111,7 @@ export function classmatesShown(doctor: Doctor, interns: Doctor['internClasses']
     return episodes.some((episode) => Number(episode.airDate.slice(0, 4)) <= lastYear && episode.cast.includes(doctor.slug) && episode.cast.includes(other.slug));
   };
   const joinedLater = interns.some((intern) => intern.slug === doctor.slug && intern.byHand);
-  return interns.filter((intern) => intern.slug === doctor.slug || !(joinedLater || intern.byHand) || !intern.slug || met(BY_SLUG.get(intern.slug)!));
+  return interns.filter((intern) => intern.slug === doctor.slug || !(joinedLater || intern.byHand) || !intern.slug || !BY_SLUG.has(intern.slug) || met(BY_SLUG.get(intern.slug)!));
 }
 
 /** Every doctor this one is credited on a case with, most cases first, then by name. */

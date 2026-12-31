@@ -77,6 +77,11 @@ def all_cases(episodes, mined, cases_by_hand):
 
 CHIEF_RESIDENT = "Chief resident"
 
+# Only a surgeon has a profile (M): a role or a title with surgery in it, or one of the specialties she counts as
+# surgical because they operate. A psychiatrist, an anesthesiologist or a pathologist keeps their cases on the
+# episode pages and has no page or dot of their own.
+SURGICAL = re.compile(r"surg|gyn|obstetric|urolog|plastic|dermatolog|oncolog|prosthet|\bent\b|otolaryng", re.IGNORECASE)
+
 
 def build(episodes, mined, people, roles, building, schools, connections, patient_notes, cases_by_hand, song_links, apple_links, pictures=None, titles_by_hand=(), patients=None,
           intern_classes=(), intern_rows=(), schools_mined=None):
@@ -99,8 +104,45 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
         if row["doctor"] not in people and not building.get(row["doctor"]):
             raise Refusal("cases-by-hand.csv, row %d, column Doctor: the wiki credits no case to '%s'. If the name is the wiki's "
                           "page title, add it to building.csv with yes" % (row["row"], row["doctor"]))
-    profiled = sorted(name for name in credited
-                      if building.get(name, people.get(name, {}).get("worksInBuilding", False)))
+    said_of = collections.defaultdict(set)
+    for case in cases:
+        for doctor in case["doctors"]:
+            said_of[doctor["name"]].update((doctor["role"], doctor.get("department") or ""))
+    for name, person in people.items():
+        said_of[name].update(person.get("positions", {}).get("current", []) + person.get("positions", {}).get("former", []))
+    for row in titles_by_hand:
+        said_of[row["doctor"]].add(row["title"])
+    surgeons = sorted(name for name in credited
+                      if building.get(name, people.get(name, {}).get("worksInBuilding", False))
+                      and any(SURGICAL.search(said) for said in said_of[name]))
+
+    # Family is whoever the wiki's page for someone lists, and whoever lists them: a parent's page names a
+    # child the child's page may not name back. Their own page gives the relation's word when it has one.
+    inverse = {"partner": "partner", "sibling": "sibling", "parent": "child", "child": "parent",
+               "grandparent": "grandchild", "grandchild": "grandparent", "family": "family"}
+
+    def listed_family(name):
+        listed = [dict(relative) for relative in people.get(name, {}).get("family", [])]
+        for other in sorted(people):
+            for relative in people[other].get("family", []):
+                if relative["name"] == name and other != name and other not in [mine["name"] for mine in listed]:
+                    listed.append({"name": other, "relation": inverse[relative["kind"]], "kind": inverse[relative["kind"]]})
+        return [relative for relative in listed if relative["name"] != name]
+
+    # Beside the surgeons, two more kinds of people have a profile and no dot on the graph (M): someone of a
+    # surgeon's family who was a patient, and any doctor who treated a surgeon or one of those patients.
+    was_a_patient = {link for case in cases for link in case["patientLinks"]}
+    family_patients = ({relative["name"] for surgeon in surgeons for relative in listed_family(surgeon)} & was_a_patient) - set(surgeons)
+    treated = set(surgeons) | family_patients
+    # The wiki keeps doctors who are spoken of and never seen on one page, Unseen Staff, which is nobody's profile.
+    their_doctors = {doctor["name"] for case in cases if treated & set(case["patientLinks"]) for doctor in case["doctors"]
+                     if doctor["name"] and not doctor["name"].startswith("Unseen Staff")} - set(surgeons)
+    # A doctor of the building who is no surgeon has a profile too once a surgeon was their doctor (M).
+    of_the_building = {name for name in credited if building.get(name, people.get(name, {}).get("worksInBuilding", False))} - set(surgeons)
+    their_doctors |= {link for case in cases for link in case["patientLinks"]
+                      if link in of_the_building and {doctor["name"] for doctor in case["doctors"]} & set(surgeons)}
+    kind_of = dict({name: "patient" for name in family_patients}, **{name: "doctor" for name in their_doctors}, **{name: "surgeon" for name in surgeons})
+    profiled = sorted(kind_of)
     slugs = {}
     for name in profiled:
         slug = slug_of(name)
@@ -156,7 +198,7 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
             later |= {order for order in seen_in[link] | set(named) if order > case["order"]}
         return [where(order) for order in sorted(later)]
 
-    doctors = {name: {"slug": slugs[name], "name": display_name(name), "wikiTitle": name, "picture": (pictures or {}).get(name), "role": "", "caseCount": 0,
+    doctors = {name: {"slug": slugs[name], "kind": kind_of[name], "name": display_name(name), "wikiTitle": name, "picture": (pictures or {}).get(name), "role": "", "caseCount": 0,
                       "shows": collections.Counter(), "specialties": collections.Counter(), "firstCase": None,
                       "asPatient": [], "patientNotes": [], "schools": [], "connections": [], "family": [], "episodeCount": 0,
                       "positions": people.get(name, {}).get("positions", {"letters": "", "current": [], "former": []}), "creditedAs": {}, "titlesByHand": [],
@@ -280,19 +322,10 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
             if person in doctors and (seasons, person) not in put_in_by_hand and not any("residenc" in entry["whatFor"].lower() for entry in doctors[person]["schools"]):
                 doctors[person]["schools"].append({"school": hospital, "whatFor": "residency"})
 
-    # Family is whoever the wiki's page for a doctor lists, and whoever lists the doctor: a parent's page names a
-    # child the child's page may not name back. The doctor's own page gives the relation's word when it has one.
-    inverse = {"partner": "partner", "sibling": "sibling", "parent": "child", "child": "parent",
-               "grandparent": "grandchild", "grandchild": "grandparent", "family": "family"}
     for name in profiled:
-        listed = [dict(relative) for relative in people.get(name, {}).get("family", [])]
-        for other in sorted(people):
-            for relative in people[other].get("family", []):
-                if relative["name"] == name and other != name and other not in [mine["name"] for mine in listed]:
-                    listed.append({"name": other, "relation": inverse[relative["kind"]], "kind": inverse[relative["kind"]]})
         doctors[name]["family"] = [{"name": display_name(relative["name"]), "slug": slugs.get(relative["name"]), "relation": relative["relation"],
                                     "close": relative["kind"] in ("partner", "sibling", "parent", "child"),
-                                    "child": relative["kind"] == "child"} for relative in listed if relative["name"] != name]
+                                    "child": relative["kind"] == "child"} for relative in listed_family(name)]
 
     in_episode = {}
     for episode in episodes:

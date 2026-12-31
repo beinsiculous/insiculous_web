@@ -19,13 +19,6 @@
    {
     "firstCase": null,
     "kind": "doctor",
-    "name": "Alicia Krause",
-    "seen": [],
-    "slug": "alicia-krause"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
     "name": "Alma Ortiz",
     "seen": [],
     "slug": "alma-ortiz"
@@ -138,13 +131,6 @@
    {
     "firstCase": null,
     "kind": "doctor",
-    "name": "Cynthia Cole",
-    "seen": [],
-    "slug": "cynthia-cole"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
     "name": "Dahlia Qadri",
     "seen": [],
     "slug": "dahlia-qadri"
@@ -166,13 +152,6 @@
    {
     "firstCase": null,
     "kind": "doctor",
-    "name": "Dr. Alma",
-    "seen": [],
-    "slug": "dr-alma"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
     "name": "Dr. Hundley",
     "seen": [],
     "slug": "dr-hundley"
@@ -180,23 +159,9 @@
    {
     "firstCase": null,
     "kind": "doctor",
-    "name": "Dr. Siegel",
-    "seen": [],
-    "slug": "dr-siegel"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
     "name": "Eliza Minnick",
     "seen": [],
     "slug": "eliza-minnick"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Gerald Knox",
-    "seen": [],
-    "slug": "gerald-knox"
    },
    {
     "firstCase": null,
@@ -432,13 +397,6 @@
    {
     "firstCase": null,
     "kind": "doctor",
-    "name": "Raj Sen",
-    "seen": [],
-    "slug": "raj-sen"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
     "name": "Reza Khan",
     "seen": [],
     "slug": "reza-khan"
@@ -523,13 +481,6 @@
    {
     "firstCase": null,
     "kind": "doctor",
-    "name": "Walter Carr",
-    "seen": [],
-    "slug": "walter-carr"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
     "name": "Winston Ndugu",
     "seen": [],
     "slug": "winston-ndugu"
@@ -560,6 +511,17 @@
     },
     "kind": "patient",
     "name": "Jed Lundberg",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 14x3",
+     "episodeTitle": "Go Big or Go Home",
+     "order": 402
+    },
+    "kind": "patient",
+    "name": "Walter Carr",
     "seen": [],
     "slug": null
    }
@@ -1179,13 +1141,6 @@
    {
     "firstCase": null,
     "kind": "doctor",
-    "name": "Dr. Russell",
-    "seen": [],
-    "slug": "dr-russell"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
     "name": "Dr. Schacter",
     "seen": [],
     "slug": "dr-schacter"
@@ -1207,13 +1162,6 @@
    {
     "firstCase": null,
     "kind": "doctor",
-    "name": "Gerald Knox",
-    "seen": [],
-    "slug": "gerald-knox"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
     "name": "Graciella Guzman",
     "seen": [],
     "slug": "graciella-guzman"
@@ -1224,13 +1172,6 @@
     "name": "Heather Brooks",
     "seen": [],
     "slug": "heather-brooks"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Helen Fincher",
-    "seen": [],
-    "slug": "helen-fincher"
    },
    {
     "firstCase": null,
@@ -1263,13 +1204,6 @@
    {
     "firstCase": null,
     "kind": "doctor",
-    "name": "Jennifer Stanley",
-    "seen": [],
-    "slug": "jennifer-stanley"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
     "name": "Jim Nelson",
     "seen": [],
     "slug": "jim-nelson"
@@ -1280,20 +1214,6 @@
     "name": "Jo Wilson",
     "seen": [],
     "slug": "jo-wilson"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Katharine Wyatt",
-    "seen": [],
-    "slug": "katharine-wyatt"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Kevin Fisher",
-    "seen": [],
-    "slug": "kevin-fisher"
    },
    {
     "firstCase": null,
@@ -1486,13 +1406,6 @@
    {
     "firstCase": null,
     "kind": "doctor",
-    "name": "Amir",
-    "seen": [],
-    "slug": "amir"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
     "name": "Arizona Robbins",
     "seen": [],
     "slug": "arizona-robbins"
@@ -1591,13 +1504,6 @@
    {
     "firstCase": null,
     "kind": "doctor",
-    "name": "Jeremy Bennett",
-    "seen": [],
-    "slug": "jeremy-bennett"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
     "name": "Jim Nelson",
     "seen": [],
     "slug": "jim-nelson"
@@ -1608,20 +1514,6 @@
     "name": "Jordan Kenley",
     "seen": [],
     "slug": "jordan-kenley"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Katharine Wyatt",
-    "seen": [],
-    "slug": "katharine-wyatt"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Kevin Fisher",
-    "seen": [],
-    "slug": "kevin-fisher"
    },
    {
     "firstCase": null,
@@ -1692,13 +1584,6 @@
     "name": "Preston Burke",
     "seen": [],
     "slug": "preston-burke"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Raj Sen",
-    "seen": [],
-    "slug": "raj-sen"
    },
    {
     "firstCase": null,
@@ -1789,13 +1674,6 @@
     "name": "Andrew DeLuca",
     "seen": [],
     "slug": "andrew-deluca"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Andrew Perkins",
-    "seen": [],
-    "slug": "andrew-perkins"
    },
    {
     "firstCase": null,

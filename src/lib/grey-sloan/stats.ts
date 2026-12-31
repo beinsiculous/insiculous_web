@@ -3,7 +3,7 @@
  * measured against the doctor with the most cases in that specialty in the building. The other is the
  * doctors they share the most cases with, each measured against whoever shares the most with that doctor.
  */
-import { doctors } from './data';
+import { doctors, profiles } from './data';
 import type { Doctor } from './data';
 import { casesSharedWith } from './graph';
 
@@ -15,7 +15,8 @@ const NOT_A_FIELD = 'Unspecified';
 
 const bestIn = new Map<string, number>();
 const casesIn = new Map<string, number>();
-for (const doctor of doctors) {
+// Measured against everyone with a profile, so a doctor who is no surgeon has a best to be measured against.
+for (const doctor of profiles) {
   for (const { specialty, count } of doctor.specialties) {
     bestIn.set(specialty, Math.max(bestIn.get(specialty) ?? 0, count));
     casesIn.set(specialty, (casesIn.get(specialty) ?? 0) + count);

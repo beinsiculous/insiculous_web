@@ -1,0 +1,76 @@
+---
+// The search box in the bar of every Grey Sloan page, and the list of what it found under the bar. What can be
+// found is fetched when the box is first used, so no page arrives carrying it.
+import { SEARCH_PATH } from '../lib/grey-sloan/data';
+---
+
+<input type="search" id="grey-sloan-find" placeholder="Search" aria-label="Search" aria-controls="grey-sloan-found" autocomplete="off" data-everything={SEARCH_PATH} />
+
+<script>
+  import type { Found } from '../pages/grey-sloan/search.json';
+
+  const find = document.getElementById('grey-sloan-find') as HTMLInputElement;
+  const foundList = document.getElementById('grey-sloan-found')!;
+  const foundSaid = document.getElementById('grey-sloan-found-said')!;
+  const MOST_SHOWN = 12;
+  let everything: (Found & { plain: string })[] | null = null;
+  let asked = false;
+
+  /** Lower case, with accents dropped and curled quotes straightened, so "omalley" typed plainly finds O’Malley. */
+  const plainOf = (text: string) =>
+    text.normalize('NFD').replace(/\p{M}/gu, '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').toLowerCase();
+
+  async function readEverything() {
+    if (asked) return;
+    asked = true;
+    try {
+      const answer = await fetch(find.dataset.everything!);
+      everything = ((await answer.json()) as Found[]).map((entry) => ({ ...entry, plain: plainOf(entry.text) }));
+      showFound();
+    } catch {
+      asked = false;
+    }
+  }
+
+  function showFound() {
+    const wanted = plainOf(find.value.trim());
+    foundList.replaceChildren();
+    foundSaid.textContent = '';
+    if (!wanted || !everything) return;
+    const matches = everything.filter((entry) => entry.plain.includes(wanted) || entry.plain.replaceAll("'", '').includes(wanted));
+    // What starts with the words typed comes before what only holds them; the list is already surgeons first.
+    const ordered = [...matches.filter((entry) => entry.plain.startsWith(wanted)), ...matches.filter((entry) => !entry.plain.startsWith(wanted))];
+    for (const entry of ordered.slice(0, MOST_SHOWN)) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = entry.href;
+      link.textContent = entry.text;
+      item.append(link, `, ${entry.about}`);
+      foundList.append(item);
+    }
+    foundSaid.textContent = matches.length === 0 ? 'Nothing found.' : matches.length > MOST_SHOWN ? `${MOST_SHOWN} of ${matches.length} found. Type more to narrow it.` : `${matches.length} found.`;
+    if (matches.length === 0) {
+      const none = document.createElement('li');
+      none.textContent = 'Nothing found.';
+      foundList.append(none);
+    }
+  }
+
+  find.addEventListener('focus', readEverything);
+  find.addEventListener('input', () => {
+    readEverything();
+    showFound();
+  });
+  find.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return;
+    foundList.querySelector('a')?.click();
+  });
+  // A link to somewhere on the page it is on (a surgeon on the graph, a place on Locations) loads nothing, so
+  // the list is put away by hand once it has done its work.
+  foundList.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a')) {
+      find.value = '';
+      showFound();
+    }
+  });
+</script>

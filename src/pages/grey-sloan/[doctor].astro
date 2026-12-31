@@ -2,7 +2,7 @@
 import GreySloanPage from '../../components/GreySloanPage.astro';
 import GreySloanPortrait from '../../components/GreySloanPortrait.astro';
 import GreySloanStats from '../../components/GreySloanStats.astro';
-import { doctors, doctorPath, episodePath, episodeNumberOfKey, GRAPH_PATH } from '../../lib/grey-sloan/data';
+import { profiles, doctorPath, episodePath, episodeNumberOfKey, GRAPH_PATH } from '../../lib/grey-sloan/data';
 import type { Doctor } from '../../lib/grey-sloan/data';
 import { casesSharedWith, classmatesShown, familyShown } from '../../lib/grey-sloan/graph';
 import { sharedStatsOf, statsOf } from '../../lib/grey-sloan/stats';
@@ -12,7 +12,7 @@ interface Props {
 }
 
 export function getStaticPaths() {
-  return doctors.map((doctor) => ({ params: { doctor: doctor.slug }, props: { doctor } }));
+  return profiles.map((doctor) => ({ params: { doctor: doctor.slug }, props: { doctor } }));
 }
 
 const { doctor } = Astro.props;
@@ -36,16 +36,17 @@ for (const entry of doctor.asPatient) {
 const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 'twice' : `${times} times`);
 ---
 
-<GreySloanPage title={doctor.name} description={`${doctor.name}: cases by specialty, first case, time as a patient, education and connections.`}>
+<GreySloanPage title={doctor.name} description={doctor.kind === 'patient' ? `${doctor.name}: family among the surgeons, and the doctors who treated them.` : `${doctor.name}: cases by specialty, first case, time as a patient, education and connections.`}>
   <div class="grey-sloan-named grey-sloan-profile-top">
     <GreySloanPortrait picture={doctor.picture} size={144} />
     <div>
       <h1>{doctor.name}</h1>
       {doctor.positions.letters && <p class="grey-sloan-letters">{doctor.positions.letters}</p>}
+      {doctor.kind === 'patient' && <p class="grey-sloan-letters">Patient</p>}
     </div>
   </div>
   <p>
-    {doctor.role && <span>Last credited as {doctor.role}. </span>}{doctor.caseCount === 1 ? '1 case' : `${doctor.caseCount.toLocaleString('en-US')} cases`}: {shows}. In {doctor.episodeCount === 1 ? '1 episode' : `${doctor.episodeCount.toLocaleString('en-US')} episodes`}.
+    {doctor.role && <span>Last credited as {doctor.role}. </span>}{doctor.caseCount > 0 && <span>{doctor.caseCount === 1 ? '1 case' : `${doctor.caseCount.toLocaleString('en-US')} cases`}: {shows}. </span>}In {doctor.episodeCount === 1 ? '1 episode' : `${doctor.episodeCount.toLocaleString('en-US')} episodes`}.
   </p>
 
   {
@@ -113,11 +114,9 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
     )
   }
 
-  <h2>Family</h2>
+  {family.length > 0 && <h2>Family</h2>}
   {
-    family.length === 0 ? (
-      <p class="not-recorded">No doctors in the family.</p>
-    ) : (
+    family.length === 0 ? null : (
       <ul class="grey-sloan-facts">
         {family.map((relative) => (
           <li>
@@ -144,6 +143,9 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
     ))
   }
 
+  {
+    doctor.specialties.length > 0 && (
+      <Fragment>
   <h2>Cases by specialty</h2>
   <GreySloanStats stats={statsOf(doctor)} shows={`${doctor.name}’s cases by specialty`} />
   <details class="grey-sloan-see-all">
@@ -168,21 +170,22 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
       </tbody>
     </table>
   </details>
+      </Fragment>
+    )
+  }
 
-  <h2>Cases shared</h2>
+  {shared.length > 0 && <h2>Cases shared</h2>}
   {
-    shared.length === 0 ? (
-      <p class="not-recorded">No case shared with another doctor.</p>
-    ) : (
+    shared.length === 0 ? null : (
       <Fragment>
-        <GreySloanStats stats={sharedStatsOf(doctor)} shows={`The doctors ${doctor.name} shares the most cases with`} />
+        <GreySloanStats stats={sharedStatsOf(doctor)} shows={`The surgeons ${doctor.name} shares the most cases with`} />
         <details class="grey-sloan-see-all">
           <summary>See all</summary>
           <table class="grey-sloan-table">
-            <caption>A case counts once for each doctor credited on it beside {doctor.name}.</caption>
+            <caption>A case counts once for each surgeon credited on it beside {doctor.name}.</caption>
             <thead>
               <tr>
-                <th scope="col">Doctor</th>
+                <th scope="col">Surgeon</th>
                 <th scope="col" class="number">Cases</th>
               </tr>
             </thead>
@@ -202,6 +205,9 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
     )
   }
 
+  {
+    firstCase && (
+      <Fragment>
   <h2>First case</h2>
   <div class="grey-sloan-badge">
     <p class="band">Patient</p>
@@ -231,7 +237,7 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
   {
     firstCase.patientSlug ? (
       <p class="grey-sloan-outcome">
-        {firstCase.patient} is a doctor here: <a href={doctorPath(firstCase.patientSlug)}>{firstCase.patient}’s profile</a>.
+        {firstCase.patient} is a surgeon here: <a href={doctorPath(firstCase.patientSlug)}>{firstCase.patient}’s profile</a>.
       </p>
     ) : (
       firstCase.seenAgain.length > 0 && (
@@ -246,8 +252,11 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
     )
   }
 
-  <h2>{doctor.name}’s doctors</h2>
-  {doctor.asPatient.length === 0 && doctor.patientNotes.length === 0 && <p class="not-recorded">Never listed as a patient.</p>}
+      </Fragment>
+    )
+  }
+
+  {(doctor.asPatient.length > 0 || doctor.patientNotes.length > 0) && <h2>{doctor.name}’s doctors</h2>}
   {
     doctor.asPatient.length > 0 && (
       <ul class="grey-sloan-folded">
@@ -296,5 +305,5 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
     )
   }
 
-  <p><a href={`${GRAPH_PATH}#${doctor.slug}`}>See {doctor.name} in the whole graph</a></p>
+  {doctor.kind === 'surgeon' && <p><a href={`${GRAPH_PATH}#${doctor.slug}`}>See {doctor.name} in the whole graph</a></p>}
 </GreySloanPage>

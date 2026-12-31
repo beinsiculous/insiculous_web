@@ -1,7 +1,7 @@
-// Everything the search box on the graph can find, fetched when the box is first used so the graph
-// itself arrives without it: doctors, places, episodes, patients, songs, and the children two doctors share.
+// Everything the search box in the bar can find, fetched when the box is first used so no page
+// arrives carrying it: surgeons, the doctors and patients with a profile, places, episodes, patients, songs, and the children two doctors share.
 // Each entry is what is matched, what it is, and where it leads.
-import { doctors, episodes, locations, doctorPath, episodePath, episodeNumber, SITE_ROOT, LOCATIONS_PATH } from '../../lib/grey-sloan/data';
+import { doctors, profiles, episodes, locations, doctorPath, episodePath, episodeNumber, SITE_ROOT, LOCATIONS_PATH } from '../../lib/grey-sloan/data';
 import { familyShown } from '../../lib/grey-sloan/graph';
 
 export interface Found {
@@ -11,11 +11,18 @@ export interface Found {
 }
 
 function everything(): Found[] {
-  const found: Found[] = doctors.map((doctor) => ({ text: doctor.name, about: 'doctor', href: `${SITE_ROOT}#${doctor.slug}` }));
+  const found: Found[] = doctors.map((doctor) => ({ text: doctor.name, about: 'surgeon', href: `${SITE_ROOT}#${doctor.slug}` }));
+  // Whoever has a profile and no dot on the graph is found too, and leads to the profile.
+  for (const profile of profiles) {
+    if (profile.kind === 'doctor') found.push({ text: profile.name, about: profile.role ? `doctor, ${profile.role}` : 'doctor', href: doctorPath(profile.slug) });
+    if (profile.kind === 'patient') found.push({ text: profile.name, about: 'patient, family of a surgeon', href: doctorPath(profile.slug) });
+  }
   const firstCaseOf = new Map<string, string[]>();
   for (const doctor of doctors) {
-    const key = `${doctor.firstCase.episodeKey} ${doctor.firstCase.patient}`;
-    firstCaseOf.set(key, [...(firstCaseOf.get(key) ?? []), doctor.name]);
+    if (doctor.firstCase) {
+      const key = `${doctor.firstCase.episodeKey} ${doctor.firstCase.patient}`;
+      firstCaseOf.set(key, [...(firstCaseOf.get(key) ?? []), doctor.name]);
+    }
     for (const relative of familyShown(doctor)) {
       if (relative.slug || relative.alsoOf.length === 0) continue;
       const parents = [doctor.name, ...relative.alsoOf.map((other) => other.name)].sort();

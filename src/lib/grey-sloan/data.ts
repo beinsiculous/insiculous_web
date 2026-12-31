@@ -14,6 +14,9 @@ export interface Where {
 
 export interface Doctor {
   slug: string;
+  /** A surgeon has a dot on the graph. A doctor treated a surgeon or one of a surgeon's family, and a patient is
+   *  one of a surgeon's family who was a patient: both have a profile and no dot. */
+  kind: 'surgeon' | 'doctor' | 'patient';
   name: string;
   wikiTitle: string;
   /** Where the wiki keeps this doctor's picture, at full size; null when it shows none. */
@@ -25,7 +28,8 @@ export interface Doctor {
   /** picture is the patient's, where the case names them with a link to a page of the wiki that shows one.
    *  outcome is what the wiki's page for the patient says became of them: 'died' when this episode is the last
    *  they are seen in, 'has-died' when the page says only that they are dead, null when no page says. */
-  firstCase: Where & { patient: string; specialties: string[]; picture: string | null; outcome: 'lived' | 'died' | 'has-died' | null;
+  /** null for someone credited on no case. */
+  firstCase: null | Where & { patient: string; specialties: string[]; picture: string | null; outcome: 'lived' | 'died' | 'has-died' | null;
     /** The later episodes the patient is in, earliest first, and the patient's own profile when they are a doctor here. */
     seenAgain: Where[]; patientSlug: string | null };
   /** Each time the doctor was a patient, with the doctors on that case. slug is null for one with no profile. */
@@ -122,7 +126,10 @@ function read<Shape>(name: string, looksRight: (value: any) => boolean): Shape {
 const isList = (value: any, ...keys: string[]) => Array.isArray(value) && value.length > 0 && keys.every((key) => key in value[0]);
 
 export const episodes = read<Episode[]>('episodes.json', (value) => isList(value, 'key', 'title', 'televisionYear', 'cases', 'songs'));
-export const doctors = read<Doctor[]>('doctors.json', (value) => isList(value, 'slug', 'name', 'caseCount', 'specialties', 'asPatient'));
+/** Everyone with a profile. */
+export const profiles = read<Doctor[]>('doctors.json', (value) => isList(value, 'slug', 'kind', 'name', 'caseCount', 'specialties', 'asPatient'));
+/** The surgeons: the graph, the lists and the counts are theirs alone. */
+export const doctors = profiles.filter((profile) => profile.kind === 'surgeon');
 export const locations = read<Location[]>('locations.json', (value) => isList(value, 'slug', 'name', 'people'));
 export const about = read<About>('about.json', (value) => Boolean(value?.spoilerThrough?.title));
 

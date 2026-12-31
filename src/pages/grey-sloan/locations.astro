@@ -26,7 +26,8 @@ const namesOf = (shared: string[]) =>
   shared.length <= MOST_NAMED_ON_A_LINE ? shared.join(', ') : `${shared.slice(0, MOST_NAMED_ON_A_LINE).join(', ')} and ${shared.length - MOST_NAMED_ON_A_LINE} more`;
 const whenSeen = (seen: (typeof locations)[number]['people'][number]['seen'][number]) =>
   [seen.episodeKey ? `“${seen.episodeTitle}” (${episodeNumberOfKey(seen.episodeKey)})` : '', seen.note].filter(Boolean).join(': ');
-/** A place's points (M): each doctor is worth their number of cases, and a place is worth its doctors added up. */
+/** A place's points (M): each surgeon is worth their number of cases, and a place is worth its surgeons added up.
+ *  The points order the top ten and are not shown. */
 const casesOf = new Map(allDoctors.map((doctor) => [doctor.slug, doctor.caseCount]));
 const pointsOf = (location: (typeof locations)[number]) => location.people.reduce((points, person) => points + (person.slug ? (casesOf.get(person.slug) ?? 0) : 0), 0);
 const topTen = locations
@@ -42,7 +43,7 @@ const forTheScript = {
 };
 ---
 
-<GreySloanPage title="Locations" description="Every place of the three shows as a dot, joined to the places that have doctors or patients in common with it.">
+<GreySloanPage title="Locations" description="Every place of the three shows as a dot, joined to the places that have surgeons or patients in common with it.">
   <h1>Locations</h1>
 
   <GreySloanGraph
@@ -64,13 +65,12 @@ const forTheScript = {
   <section class="grey-sloan-top-ten" id="place-none">
     <h2>Top 10 locations</h2>
     <ol>
-      {topTen.map(({ location, points }) => (
+      {topTen.map(({ location }) => (
         <li>
-          <a href={`#${location.slug}`}>{location.name}</a>, {points.toLocaleString('en-US')} points
+          <a href={`#${location.slug}`}>{location.name}</a>
         </li>
       ))}
     </ol>
-    <p class="grey-sloan-places-said">A doctor is worth as many points as they have cases, and a location is worth its doctors added up.</p>
   </section>
   <div class="grey-sloan-places" id="places" aria-live="polite">
     {
@@ -82,12 +82,12 @@ const forTheScript = {
           <section id={location.slug} class="grey-sloan-place">
             <h2>{location.name}</h2>
             <p>
-              {location.people.length === 0 ? 'Nobody is down for this place yet.' : `${counted(doctors.length, 'doctor', 'doctors')} and ${counted(patients.length, 'patient', 'patients')}.`}
+              {location.people.length === 0 ? 'Nobody is down for this place yet.' : `${counted(doctors.length, 'surgeon', 'surgeons')} and ${counted(patients.length, 'patient', 'patients')}.`}
               <button type="button" class="every-place">Show every place again</button>
             </p>
             {doctors.length > 0 && (
               <>
-                <h3>Doctors</h3>
+                <h3>Surgeons</h3>
                 <ul>
                   {doctors.map((person) => (
                     <li>
@@ -129,7 +129,7 @@ const forTheScript = {
     }
   </div>
   <p class="grey-sloan-places-said">
-    A doctor or a patient is down for a place when the wiki’s page for that place names them, or when M wrote them there. The wiki does not say who is in each scene, so a place it has no page for has only what M wrote.
+    A surgeon or a patient is down for a place when the wiki’s page for that place names them, or when M wrote them there. The wiki does not say who is in each scene, so a place it has no page for has only what M wrote.
   </p>
 
   <script type="application/json" id="graph-data" set:html={JSON.stringify(forTheScript)} />

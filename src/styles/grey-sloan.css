@@ -28,6 +28,7 @@
 
 .grey-sloan main,
 .grey-sloan footer,
+.grey-sloan-search-found,
 .grey-sloan-pages {
   max-width: 60rem;
   margin: 0 auto;
@@ -98,7 +99,9 @@
 
 .grey-sloan-pages {
   display: flex;
-  gap: 1.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
   border-bottom: 2px solid var(--gs-blue);
   padding-top: 0.5rem;
 }
@@ -498,7 +501,7 @@
   font-weight: bold;
 }
 
-.grey-sloan-graph-controls input::placeholder {
+.grey-sloan-pages input::placeholder {
   color: var(--gs-muted);
   opacity: 1;
 }
@@ -535,16 +538,25 @@
   color: var(--gs-muted);
 }
 
-.grey-sloan-graph-controls input[type='search'] {
+/* The search box is the last thing in the bar of links, pushed to its far end; on a phone it takes a row of its own. */
+.grey-sloan-pages input[type='search'] {
   font: inherit;
   color: var(--gs-ink);
   min-height: 44px;
   width: 14rem;
   max-width: 100%;
+  margin: 0.25rem 0 0.5rem auto;
   padding: 0 0.6rem;
   border: 1px solid var(--gs-blue);
   border-radius: 0.3rem;
   background: #fff;
+}
+
+@media (max-width: 40rem) {
+  .grey-sloan-pages input[type='search'] {
+    width: 100%;
+    margin-left: 0;
+  }
 }
 
 .grey-sloan-graph-controls input[type='range'] {

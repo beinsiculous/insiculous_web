@@ -250,6 +250,24 @@ class Assemble(unittest.TestCase):
         self.assertIn("ada-stone", episodes[0]["cast"])
         self.assertEqual({doctor["wikiTitle"]: doctor["episodeCount"] for doctor in doctors}["Ben Quill"], 1)
 
+    def test_a_surgeons_family_patient_and_whoever_treated_them_have_a_profile_of_their_own_kind(self):
+        case = lambda patient, links, doctor: {"patient": patient, "patientLinks": links, "diagnoses": [], "treatments": [],
+                                               "doctors": [{"name": doctor, "written": doctor, "role": "anesthesiologist"}]}
+        self.mined["GA 3x4"]["cases"] += [case("Dee Stone", ["Dee Stone"], "Eli Marsh"), case("Dee Stone", ["Dee Stone"], "Unseen Staff (Somewhere)"),
+                                          case("A stranger", [], "Fay Lind"), case("A stranger", [], "Gil Roe"), case("Gil Roe", ["Gil Roe"], "Ada Stone")]
+        people = dict(self.PEOPLE, **{"Ada Stone": {"worksInBuilding": True, "family": [{"name": "Dee Stone", "relation": "daughter", "kind": "child"}]},
+                                      "Eli Marsh": {"worksInBuilding": False}, "Fay Lind": {"worksInBuilding": True}, "Gil Roe": {"worksInBuilding": True}})
+        _, doctors, _ = assemble.build(self.episodes, self.mined, people, roles=self.ROLES, building={"Ben Quill": True}, schools=[],
+                                       connections=[], patient_notes=[], cases_by_hand=[], song_links={}, apple_links={})
+        profile = {doctor["wikiTitle"]: doctor for doctor in doctors}
+        self.assertEqual({name: doctor["kind"] for name, doctor in profile.items()},
+                         {"Ada Stone": "surgeon", "Ben Quill": "surgeon", "Calliope Reed": "surgeon", "Dee Stone": "patient", "Eli Marsh": "doctor", "Gil Roe": "doctor"})
+        self.assertEqual([(relative["name"], relative["slug"], relative["relation"]) for relative in profile["Dee Stone"]["family"]], [("Ada Stone", "ada-stone", "parent")])
+        self.assertEqual((profile["Dee Stone"]["caseCount"], profile["Dee Stone"]["firstCase"]), (0, None))
+        self.assertEqual([(doctor["name"], doctor["slug"]) for entry in profile["Dee Stone"]["asPatient"] for doctor in entry["doctors"]],
+                         [("Eli Marsh", "eli-marsh"), ("Unseen Staff", None)])
+        self.assertEqual(profile["Eli Marsh"]["caseCount"], 1)
+
     def test_a_profile_is_for_a_credited_doctor_of_the_building_and_ms_answer_wins(self):
         _, doctors, about = self.build()
         self.assertEqual([doctor["wikiTitle"] for doctor in doctors], ["Ada Stone", "Ben Quill", "Calliope Reed"])
@@ -402,6 +420,14 @@ class InternClasses(unittest.TestCase):
         self.assertEqual(schools["Calliope Reed"], [{"school": "Seattle Grace Hospital", "whatFor": "residency"}])
         self.assertEqual(schools["Ben Quill"], [{"school": "Elsewhere General", "whatFor": "completed his surgical residency"}])
         self.assertEqual(schools["Ada Stone"], [])
+
+    def test_only_a_surgeon_has_a_profile(self):
+        surgical = lambda said: bool(assemble.SURGICAL.search(said))
+        for said in ("surgical intern", "Attending General Surgeon", "ob/gyn resident", "Attending Gynecological Surgeon", "urologist",
+                     "plastic surgeon", "dermatology resident", "ent", "ENT", "oncology resident", "prosthetist"):
+            self.assertTrue(surgical(said), said)
+        for said in ("psychiatrist", "anesthesiologist", "pathologist", "nephrologist", "er resident", "ER Attending", "patient", "resident", ""):
+            self.assertFalse(surgical(said), said)
 
     def test_a_title_of_chief_resident_is_noted_in_the_class(self):
         titled = tables.read_titles(write(tempfile.mkdtemp(), "titles.csv", "Doctor,Title,Episode\nCalliope Reed,Co-chief resident,\n"), self.fixture.index)
