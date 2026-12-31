@@ -394,6 +394,15 @@ class InternClasses(unittest.TestCase):
         self.assertEqual(classes["Ada Stone"][1]["interns"], [{"name": "Ada Stone", "slug": "ada-stone", "byHand": True, "notes": [{"note": "Left the program"}]}])
         self.assertEqual([intern["byHand"] for intern in classes["Ada Stone"][0]["interns"]], [False, False, False, True])
 
+    def test_a_doctor_of_the_wikis_class_trained_in_the_building_unless_the_wiki_names_a_residency(self):
+        mined = {"Elsewhere General": [{"name": "Ben Quill", "what": "completed his surgical residency"}]}
+        rows = tables.read_intern_classes(write(tempfile.mkdtemp(), "intern-classes.csv", "Doctor,Class,Note,Episode\nAda Stone,Season 3,,\n"), self.fixture.index)
+        _, doctors, _ = self.fixture.build(intern_classes=self.classes, intern_rows=rows, schools_mined=mined)
+        schools = {doctor["name"]: doctor["schools"] for doctor in doctors}
+        self.assertEqual(schools["Calliope Reed"], [{"school": "Seattle Grace Hospital", "whatFor": "residency"}])
+        self.assertEqual(schools["Ben Quill"], [{"school": "Elsewhere General", "whatFor": "completed his surgical residency"}])
+        self.assertEqual(schools["Ada Stone"], [])
+
     def test_a_title_of_chief_resident_is_noted_in_the_class(self):
         titled = tables.read_titles(write(tempfile.mkdtemp(), "titles.csv", "Doctor,Title,Episode\nCalliope Reed,Co-chief resident,\n"), self.fixture.index)
         _, doctors, _ = self.fixture.build(intern_classes=self.classes, titles_by_hand=titled)
@@ -425,6 +434,23 @@ class Locations(unittest.TestCase):
 
     def build(self, text=""):
         return {place["name"]: place for place in assemble.build_locations(self.WIKI, self.rows(text), self.doctors, self.episodes, self.mined)}
+
+    def test_a_schools_alumni_are_its_linked_lines_with_what_each_says(self):
+        page = "'''A school'''.\n==Alumni==\n*[[Ada_Stone|Dr. Ada Stone]] graduated with an M.D.{{Source}}, and first in her class.<ref>[[Somewhere]], 1x02</ref>\n*Somebody unnamed\n==Notes==\n*[[Ben Quill]] visited.\n"
+        self.assertEqual(wikitext.alumni(page), [{"name": "Ada Stone", "what": "graduated with an M.D., and first in her class"}])
+        self.assertEqual(wikitext.alumni("==Alumni==\n*[[Ben Quill]] graduated with a Ph.D.\n*[[Ada Stone]] graduated with an M.D.{{Source}}\n"),
+                         [{"name": "Ben Quill", "what": "graduated with a Ph.D."}, {"name": "Ada Stone", "what": "graduated with an M.D."}])
+        self.assertEqual(wikitext.alumni("no such section"), [])
+
+    def test_a_school_is_the_wikis_and_ms_row_for_the_same_school_wins(self):
+        mined = {"Old College": [{"name": "Ada Stone", "what": "graduated with an M.D."}, {"name": "Nobody Here", "what": "graduated"}]}
+        fixture = Assemble()
+        fixture.setUp()
+        ada = lambda doctors: next(doctor for doctor in doctors if doctor["name"] == "Ada Stone")["schools"]
+        self.assertEqual(ada(fixture.build(schools_mined=mined)[1]), [{"school": "Old College", "whatFor": "graduated with an M.D."}])
+        typed = [{"row": 2, "Doctor": "Ada Stone", "School": "old college", "What For": "medical school"}, {"row": 3, "Doctor": "Ada Stone", "School": "New School", "What For": ""}]
+        self.assertEqual(ada(fixture.build(schools_mined=mined, schools=typed)[1]),
+                         [{"school": "old college", "whatFor": "medical school"}, {"school": "New School", "whatFor": ""}])
 
     def test_the_year_someone_died_is_the_last_year_on_the_infoboxs_line(self):
         self.assertEqual(wikitext.year_died("{{Attending Infobox\n|died = [[Timeline#Season 5|June 10 or 11, 2009]]; [[Seattle]]\n|status = Deceased\n}}"), 2009)

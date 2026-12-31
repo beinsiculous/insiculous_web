@@ -36,7 +36,7 @@ for (const entry of doctor.asPatient) {
 const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 'twice' : `${times} times`);
 ---
 
-<GreySloanPage title={doctor.name} description={`${doctor.name}: cases by specialty, first case, time as a patient, school and connections.`}>
+<GreySloanPage title={doctor.name} description={`${doctor.name}: cases by specialty, first case, time as a patient, education and connections.`}>
   <div class="grey-sloan-named grey-sloan-profile-top">
     <GreySloanPortrait picture={doctor.picture} size={144} />
     <div>
@@ -285,14 +285,14 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
     )
   }
 
-  <h2>School</h2>
   {
-    doctor.schools.length === 0 ? (
-      <p class="not-recorded">Not recorded yet.</p>
-    ) : (
-      <ul class="grey-sloan-facts">
-        {doctor.schools.map((entry) => <li>{entry.school}{entry.whatFor && <span>, {entry.whatFor}</span>}</li>)}
-      </ul>
+    doctor.schools.length > 0 && (
+      <section>
+        <h2>Education</h2>
+        <ul class="grey-sloan-facts">
+          {doctor.schools.map((entry) => <li>{entry.school}{entry.whatFor && <span>, {entry.whatFor}</span>}</li>)}
+        </ul>
+      </section>
     )
   }
 

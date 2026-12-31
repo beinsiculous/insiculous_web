@@ -49,6 +49,8 @@ const forTheScript = {
   ties: pairs.map((pair) => [pair.a, pair.b, pair.episodes, pair.bToA, pair.aToB, pair.kinds, pair.cases]),
 };
 const mostEpisodes = pairs[0]?.episodes ?? 1;
+/** Shown under the graph until a doctor is picked: the ten with the most cases. */
+const topTen = [...doctors].sort((one, other) => other.caseCount - one.caseCount || one.name.localeCompare(other.name)).slice(0, 10);
 ---
 
 <GreySloanPage bare title="The graph" description="Every doctor of the building as a dot, joined to their family and to the doctors they share episodes with.">
@@ -76,6 +78,16 @@ const mostEpisodes = pairs[0]?.episodes ?? 1;
     </Fragment>
   </GreySloanGraph>
   <div class="grey-sloan-graph-about" id="graph-about" aria-live="polite"></div>
+  <section class="grey-sloan-top-ten" id="graph-top-ten">
+    <h2>Top 10 doctors</h2>
+    <ol>
+      {topTen.map((doctor) => (
+        <li>
+          <a href={`#${doctor.slug}`}>{doctor.name}</a>, {doctor.caseCount.toLocaleString('en-US')} cases
+        </li>
+      ))}
+    </ol>
+  </section>
 
   <script type="application/json" id="graph-data" set:html={JSON.stringify(forTheScript)} />
 </GreySloanPage>
@@ -97,11 +109,13 @@ const mostEpisodes = pairs[0]?.episodes ?? 1;
 
   const drawn: Drawn = JSON.parse(document.getElementById('graph-data')!.textContent!);
   const about = document.getElementById('graph-about')!;
+  const topTen = document.getElementById('graph-top-ten')!;
   const find = document.getElementById('graph-find') as HTMLInputElement;
   const always = (tie: Drawn['ties'][number]) => tie[3].length + tie[4].length + tie[5].length > 0;
 
   function tellAbout(picked: number | null, { tieShows, pick }: GraphLooking) {
     about.replaceChildren();
+    topTen.hidden = picked !== null;
     if (picked === null) return;
     const doctor = drawn.doctors[picked];
     const heading = document.createElement('h2');

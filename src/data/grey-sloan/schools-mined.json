@@ -1,0 +1,271 @@
+{
+ "minedOn": "2026-12-30",
+ "schools": {
+  "Bowdoin College": [
+   {
+    "name": "Derek Shepherd",
+    "what": "completed his undergraduate degree"
+   }
+  ],
+  "Columbia University College of Physicians and Surgeons": [
+   {
+    "name": "Derek Shepherd",
+    "what": "graduated with an M.D."
+   },
+   {
+    "name": "Addison Forbes Montgomery",
+    "what": "graduated with an M.D."
+   },
+   {
+    "name": "Mark Sloan",
+    "what": "graduated with an M.D."
+   },
+   {
+    "name": "Sam Bennett",
+    "what": "graduated with an M.D."
+   },
+   {
+    "name": "Naomi Bennett",
+    "what": "graduated with an M.D."
+   }
+  ],
+  "Dartmouth College": [
+   {
+    "name": "Meredith Grey",
+    "what": "completed her undergraduate degree"
+   }
+  ],
+  "Duke University School of Medicine": [
+   {
+    "name": "Jake Reilly",
+    "what": "graduated with an M.D."
+   }
+  ],
+  "George Washington University Medical Center": [
+   {
+    "name": "Teddy Altman",
+    "what": "completed her surgical residency"
+   }
+  ],
+  "Harvard Medical School": [
+   {
+    "name": "Lucy Fields",
+    "what": "graduated with an M.D."
+   },
+   {
+    "name": "Lexie Grey",
+    "what": "graduated with an M.D., and aced her psychiatry clerkship"
+   },
+   {
+    "name": "Owen Hunt",
+    "what": "graduated with an M.D."
+   },
+   {
+    "name": "Amelia Shepherd",
+    "what": "graduated top of her class with an M.D."
+   },
+   {
+    "name": "Violet Turner",
+    "what": "graduated with an M.D."
+   },
+   {
+    "name": "Jo Wilson",
+    "what": "graduated top of her class with an M.D."
+   },
+   {
+    "name": "Nathan Riggs",
+    "what": "graduated with an M.D."
+   },
+   {
+    "name": "Megan Hunt",
+    "what": "graduated with an M.D."
+   },
+   {
+    "name": "Toni Wright",
+    "what": "graduated with an M.D."
+   }
+  ],
+  "Johns Hopkins Hospital": [
+   {
+    "name": "Jake Reilly",
+    "what": "completed his OB/GYN and surgical residencies"
+   },
+   {
+    "name": "Arizona Robbins",
+    "what": "completed her surgical residency and she was chief resident of her class"
+   },
+   {
+    "name": "Amelia Shepherd",
+    "what": "completed her surgical residency and her neurosurgery fellowship at Hopkins under Dr. Tom Koracick"
+   }
+  ],
+  "Johns Hopkins Medical School": [
+   {
+    "name": "Preston Burke",
+    "what": "graduated with an M.D. and first in his class"
+   },
+   {
+    "name": "Erica Hahn",
+    "what": "graduated with an M.D. and second in her class"
+   },
+   {
+    "name": "Charlotte King",
+    "what": "graduated with an M.D."
+   },
+   {
+    "name": "Arizona Robbins",
+    "what": "graduated with an M.D."
+   },
+   {
+    "name": "Paul Stadler",
+    "what": "graduated with an M.D."
+   },
+   {
+    "name": "Kai Bartley",
+    "what": "graduated with a Ph.D."
+   }
+  ],
+  "Massachusetts General Hospital": [
+   {
+    "name": "Mara Keaton",
+    "what": "completed her surgical residency"
+   },
+   {
+    "name": "Ellis Grey",
+    "what": "completed her general surgery fellowship"
+   }
+  ],
+  "Mayo Clinic": [
+   {
+    "name": "Teddy Altman",
+    "what": "completed her cardiothoracic surgery fellowship at Jacksonville, Florida"
+   }
+  ],
+  "New York Hospital": [
+   {
+    "name": "Derek Shepherd",
+    "what": "completed his surgical residency"
+   },
+   {
+    "name": "Addison Forbes Montgomery",
+    "what": "completed her surgical and OB/GYN residencies"
+   },
+   {
+    "name": "Mark Sloan",
+    "what": "completed his ENT residency"
+   },
+   {
+    "name": "Sam Bennett",
+    "what": "did a majority of his cardiothoracic surgical residency*, but quit and completed his medical residency"
+   },
+   {
+    "name": "Naomi Bennett",
+    "what": "completed her OB/GYN residency"
+   }
+  ],
+  "Northwestern Memorial Hospital": [
+   {
+    "name": "Owen Hunt",
+    "what": "completed his surgical residency"
+   }
+  ],
+  "Oregon Health & Science University School of Medicine": [
+   {
+    "name": "George O'Malley",
+    "what": "graduated with an M.D."
+   }
+  ],
+  "Seattle Grace Hospital": [
+   {
+    "name": "Richard Webber",
+    "what": "completed his surgical residency"
+   },
+   {
+    "name": "Ellis Grey",
+    "what": "completed her surgical residency"
+   },
+   {
+    "name": "Preston Burke",
+    "what": "completed his cardiothoracic surgical fellowship"
+   },
+   {
+    "name": "Arizona Robbins",
+    "what": "completed her pediatric surgical fellowship"
+   },
+   {
+    "name": "Miranda Bailey",
+    "what": "completed her surgical residency"
+   },
+   {
+    "name": "Callie Torres",
+    "what": "completed her orthopedic surgical residency"
+   }
+  ],
+  "Stanford University School of Medicine": [
+   {
+    "name": "Cristina Yang",
+    "what": "graduated with an M.D. and first in her class"
+   },
+   {
+    "name": "James Peterson",
+    "what": "graduated with an M.D."
+   },
+   {
+    "name": "Sheldon Wallace",
+    "what": "graduated with an M.D."
+   }
+  ],
+  "Tulane University": [
+   {
+    "name": "Preston Burke",
+    "what": ""
+   },
+   {
+    "name": "Bill Adams",
+    "what": ""
+   }
+  ],
+  "USC Medical Center": [
+   {
+    "name": "James Peterson",
+    "what": "completed his emergency medicine residency and critical care fellowship"
+   }
+  ],
+  "University of California, Berkeley": [
+   {
+    "name": "Cristina Yang",
+    "what": "graduated at the top of her class with a Ph.D. in Biochemistry"
+   }
+  ],
+  "University of Iowa": [
+   {
+    "name": "Alex Karev",
+    "what": "matriculated his undergraduate studies"
+   }
+  ],
+  "University of Iowa College of Medicine": [
+   {
+    "name": "Alex Karev",
+    "what": "graduated with an M.D."
+   }
+  ],
+  "University of Texas Southwestern Medical School": [
+   {
+    "name": "Teddy Altman",
+    "what": "graduated with an M.D."
+   }
+  ],
+  "University of Washington School of Medicine": [
+   {
+    "name": "Izzie Stevens",
+    "what": "graduated with an M.D."
+   }
+  ],
+  "Wellesley College": [
+   {
+    "name": "Miranda Bailey",
+    "what": "completed her undergraduate degree"
+   }
+  ]
+ }
+}

@@ -726,6 +726,14 @@
   }
 }
 
+.grey-sloan-top-ten ol {
+  padding-left: 1.6rem;
+}
+
+.grey-sloan-top-ten li {
+  min-height: 2rem;
+}
+
 /* Titles are a quiet block under the name (M: less prominent): small type in the muted ink, its heading no
    bigger than the lists under it. */
 .grey-sloan-titles {

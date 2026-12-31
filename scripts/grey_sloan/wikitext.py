@@ -27,6 +27,27 @@ def plain(text):
     return " ".join(text.split())
 
 
+def alumni(text):
+    """Who a school's or a hospital's page lists under Alumni or Notable Alumni, in its order: each line's person, by
+    page title, and what the line says of them after the name ('graduated with an M.D.', 'completed her surgical
+    residency'). A line that opens with no link names nobody."""
+    listed = section_starting(text, "alumni") or section_starting(text, "notable alumni")
+    if listed is None:
+        return []
+    people = []
+    for line in listed.splitlines():
+        item = re.match(r"^\*\s*(\[\[[^\]]*\]\])(.*)$", line.strip())
+        if not item:
+            continue
+        said = plain(re.sub(r"\{\{[^{}]*\}\}", "", item.group(2)))
+        said = re.sub(r"\s+([.,])", r"\1", said).strip(" ,")
+        # The sentence's full stop goes; the one that ends M.D. or Ph.D. is part of the letters.
+        if said.endswith(".") and not re.search(r"\.[A-Za-z]{1,2}\.$", said):
+            said = said[:-1].rstrip()
+        people.append({"name": page_title(LINK.findall(item.group(1))[0][0]), "what": said})
+    return people
+
+
 def year_died(text):
     """The year a character's infobox says they died in, or None: the last year written in its 'died' line."""
     years = re.findall(r"\b(?:19|20)\d\d\b", plain(infobox_field(text, "died")))

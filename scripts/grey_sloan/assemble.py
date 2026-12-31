@@ -79,7 +79,7 @@ CHIEF_RESIDENT = "Chief resident"
 
 
 def build(episodes, mined, people, roles, building, schools, connections, patient_notes, cases_by_hand, song_links, apple_links, pictures=None, titles_by_hand=(), patients=None,
-          intern_classes=(), intern_rows=()):
+          intern_classes=(), intern_rows=(), schools_mined=None):
     """(episodes for the Anatomy page, doctors for the profiles, about). Raises Refusal."""
     cases = all_cases(episodes, mined, cases_by_hand)
     roles = dict(roles, **{"": ([], False)})  # a doctor the wiki gives no role names no case
@@ -190,10 +190,17 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
                 doctors[name]["asPatient"].append(dict(where(case["order"]), patient=case["patient"], diagnoses=case["diagnoses"],
                                                        treatments=case["treatments"], doctors=treated_by))
 
+    # A school is where the wiki's page for it lists the doctor among its alumni, then whatever M typed; her row for
+    # a school the wiki also has replaces what the wiki says of it.
+    for school in sorted(schools_mined or {}):
+        for person in schools_mined[school]:
+            if person["name"] in doctors:
+                doctors[person["name"]]["schools"].append({"school": school, "whatFor": person["what"]})
     for row in schools:
         if row["Doctor"] not in doctors:
             raise unknown_name("schools.csv", row["row"], "Doctor", row["Doctor"], profiled)
-        doctors[row["Doctor"]]["schools"].append({"school": row["School"], "whatFor": row["What For"]})
+        kept = [entry for entry in doctors[row["Doctor"]]["schools"] if entry["school"].lower() != row["School"].lower()]
+        doctors[row["Doctor"]]["schools"] = kept + [{"school": row["School"], "whatFor": row["What For"]}]
     for row in titles_by_hand:
         if row["doctor"] not in doctors:
             raise unknown_name("titles.csv", row["row"], "Doctor", row["doctor"], profiled)
@@ -259,6 +266,19 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
         for person in members:
             if person in doctors:
                 doctors[person]["internClasses"].append(shown)
+
+    # A doctor in one of the wiki's classes of interns trained in the building, which the wiki's pages for its
+    # hospitals say of only a few. It is named as it was when the class began: Seattle Grace until the merger in
+    # season 6, Seattle Grace Mercy West through season 9, Grey Sloan Memorial since.
+    for seasons, members in classes.items():
+        began = re.search(r"\d+", seasons)
+        if not began:
+            continue
+        hospital = ("Seattle Grace Hospital" if int(began.group()) < 6 else
+                    "Seattle Grace Mercy West Hospital" if int(began.group()) < 10 else "Grey Sloan Memorial Hospital")
+        for person in members:
+            if person in doctors and (seasons, person) not in put_in_by_hand and not any("residenc" in entry["whatFor"].lower() for entry in doctors[person]["schools"]):
+                doctors[person]["schools"].append({"school": hospital, "whatFor": "residency"})
 
     # Family is whoever the wiki's page for a doctor lists, and whoever lists the doctor: a parent's page names a
     # child the child's page may not name back. The doctor's own page gives the relation's word when it has one.

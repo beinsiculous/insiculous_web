@@ -6,6 +6,7 @@
     python3 scripts/grey_sloan_data.py songs     # look up Apple Music links for songs not yet looked up (slow: about twenty a minute)
     python3 scripts/grey_sloan_data.py pictures  # ask the wiki where each credited person's and each patient's picture is (run again when one breaks)
     python3 scripts/grey_sloan_data.py locations # read the wiki's page for each place: who it names, and where its picture is
+    python3 scripts/grey_sloan_data.py schools   # read who the wiki's page for each school or hospital lists as its alumni
     python3 scripts/grey_sloan_data.py interns   # read the wiki's list of each class of interns, and who left it
     python3 scripts/grey_sloan_data.py build     # M's files and the mined data, into the JSON the pages draw
 """
@@ -227,6 +228,23 @@ def locations(arguments):
     print("%d places read from the wiki" % len(linked))
 
 
+def schools(arguments):
+    """Writes schools-mined.json: each page the wiki files under Schools or Locations that lists alumni, a hospital
+    where someone trained included, with what it says of each."""
+    cache = wiki.Cache(CACHE)
+    titles = set()
+    for category in ("Category:Schools", "Category:Locations"):
+        members = wiki.ask({"action": "query", "list": "categorymembers", "cmtitle": category, "cmnamespace": "0", "cmlimit": "500"})
+        titles |= {member["title"] for member in members["query"]["categorymembers"]}
+    titles = sorted(titles)
+    pages = wiki.fetch_pages(titles, cache, refresh=True, say=wiki.progress)
+    listed = {title: wikitext.alumni(page["text"]) for title, page in pages.items() if page}
+    own_title = resolve_titles(sorted({person["name"] for people in listed.values() for person in people}), cache, False)
+    write_json("schools-mined.json", {"minedOn": datetime.date.today().isoformat(), "schools": {
+        title: [dict(person, name=own_title[person["name"]]) for person in people] for title, people in listed.items() if people}})
+    print("%d schools with alumni, %d alumni" % (sum(1 for people in listed.values() if people), sum(len(people) for people in listed.values())))
+
+
 def interns(arguments):
     """Writes interns-mined.json: the classes of interns on the wiki's Internship page, each intern by their page's own title."""
     cache = wiki.Cache(CACHE)
@@ -262,6 +280,7 @@ def build(arguments):
         pictures=read_json("pictures.json", {}),
         patients=mined.get("patients", {}),
         titles_by_hand=tables.read_titles(os.path.join(BY_HAND, "titles.csv"), index),
+        schools_mined=read_json("schools-mined.json", {"schools": {}})["schools"],
         intern_classes=read_json("interns-mined.json", {"classes": []})["classes"],
         intern_rows=tables.read_intern_classes(os.path.join(BY_HAND, "intern-classes.csv"), index))
     places = assemble.build_locations(read_json("locations-mined.json", {"locations": {}})["locations"],
@@ -287,6 +306,7 @@ def main():
     looking.add_argument("--limit", type=int, default=0, help="look up at most this many")
     looking.set_defaults(run=songs)
     steps.add_parser("pictures").set_defaults(run=pictures)
+    steps.add_parser("schools").set_defaults(run=schools)
     steps.add_parser("interns").set_defaults(run=interns)
     placing = steps.add_parser("locations")
     placing.add_argument("--refresh", action="store_true", help="read every page again instead of trusting the cache")

@@ -431,7 +431,16 @@
    "letters": "M.D., F.A.C.S., G.S."
   },
   "role": "general surgeon",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "completed her surgical residency"
+   },
+   {
+    "school": "Wellesley College",
+    "whatFor": "completed her undergraduate degree"
+   }
+  ],
   "shows": [
    {
     "count": 459,
@@ -1990,7 +1999,16 @@
    "letters": "M.D., F.A.C.S."
   },
   "role": "general surgeon",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Dartmouth College",
+    "whatFor": "completed her undergraduate degree"
+   },
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 416,
@@ -2495,7 +2513,20 @@
    "letters": "M.D., F.A.C.S."
   },
   "role": "pediatric surgeon",
-  "schools": [],
+  "schools": [
+   {
+    "school": "University of Iowa",
+    "whatFor": "matriculated his undergraduate studies"
+   },
+   {
+    "school": "University of Iowa College of Medicine",
+    "whatFor": "graduated with an M.D."
+   },
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 363,
@@ -3112,7 +3143,16 @@
    "letters": "*M.D., F.A.C.S. *Major (inactive)"
   },
   "role": "trauma surgeon",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Harvard Medical School",
+    "whatFor": "graduated with an M.D."
+   },
+   {
+    "school": "Northwestern Memorial Hospital",
+    "whatFor": "completed his surgical residency"
+   }
+  ],
   "shows": [
    {
     "count": 311,
@@ -3701,7 +3741,20 @@
    "letters": "M.D., Ph.D."
   },
   "role": "cardiothoracic surgeon",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Stanford University School of Medicine",
+    "whatFor": "graduated with an M.D. and first in her class"
+   },
+   {
+    "school": "University of California, Berkeley",
+    "whatFor": "graduated at the top of her class with a Ph.D. in Biochemistry"
+   },
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 292,
@@ -4382,7 +4435,20 @@
    "letters": "M.D., F.A.C.S."
   },
   "role": "neurosurgeon",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Bowdoin College",
+    "whatFor": "completed his undergraduate degree"
+   },
+   {
+    "school": "Columbia University College of Physicians and Surgeons",
+    "whatFor": "graduated with an M.D."
+   },
+   {
+    "school": "New York Hospital",
+    "whatFor": "completed his surgical residency"
+   }
+  ],
   "shows": [
    {
     "count": 278,
@@ -5242,7 +5308,12 @@
    "letters": "M.D., F.A.C.S."
   },
   "role": "general surgeon",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "completed his surgical residency"
+   }
+  ],
   "shows": [
    {
     "count": 280,
@@ -6061,7 +6132,12 @@
    "letters": "M.D."
   },
   "role": "orthopedic surgeon",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "completed her orthopedic surgical residency"
+   }
+  ],
   "shows": [
    {
     "count": 229,
@@ -6863,7 +6939,20 @@
    "letters": "M.D., F.A.C.S."
   },
   "role": "fetal surgeon",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Johns Hopkins Hospital",
+    "whatFor": "completed her surgical residency and she was chief resident of her class"
+   },
+   {
+    "school": "Johns Hopkins Medical School",
+    "whatFor": "graduated with an M.D."
+   },
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "completed her pediatric surgical fellowship"
+   }
+  ],
   "shows": [
    {
     "count": 216,
@@ -7331,7 +7420,16 @@
    "letters": "M.D."
   },
   "role": "ob/gyn resident",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Harvard Medical School",
+    "whatFor": "graduated top of her class with an M.D."
+   },
+   {
+    "school": "Seattle Grace Mercy West Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 213,
@@ -8268,7 +8366,16 @@
    "letters": "M.D., F.A.C.S., F.A.C.O.G."
   },
   "role": "neonatal surgeon",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Columbia University College of Physicians and Surgeons",
+    "whatFor": "graduated with an M.D."
+   },
+   {
+    "school": "New York Hospital",
+    "whatFor": "completed her surgical and OB/GYN residencies"
+   }
+  ],
   "shows": [
    {
     "count": 88,
@@ -8772,7 +8879,16 @@
    "letters": "M.D., F.A.A.N.S., F.A.C.S."
   },
   "role": "neurosurgeon",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Harvard Medical School",
+    "whatFor": "graduated top of her class with an M.D."
+   },
+   {
+    "school": "Johns Hopkins Hospital",
+    "whatFor": "completed her surgical residency and her neurosurgery fellowship at Hopkins under Dr. Tom Koracick"
+   }
+  ],
   "shows": [
    {
     "count": 176,
@@ -9788,7 +9904,20 @@
    "letters": "*M.D., F.A.C.S. *Major (inactive)"
   },
   "role": "cardiothoracic surgeon",
-  "schools": [],
+  "schools": [
+   {
+    "school": "George Washington University Medical Center",
+    "whatFor": "completed her surgical residency"
+   },
+   {
+    "school": "Mayo Clinic",
+    "whatFor": "completed her cardiothoracic surgery fellowship at Jacksonville, Florida"
+   },
+   {
+    "school": "University of Texas Southwestern Medical School",
+    "whatFor": "graduated with an M.D."
+   }
+  ],
   "shows": [
    {
     "count": 161,
@@ -10373,7 +10502,16 @@
    "letters": "M.D., F.A.C.S."
   },
   "role": "plastic surgeon",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Columbia University College of Physicians and Surgeons",
+    "whatFor": "graduated with an M.D."
+   },
+   {
+    "school": "New York Hospital",
+    "whatFor": "completed his ENT residency"
+   }
+  ],
   "shows": [
    {
     "count": 135,
@@ -10681,7 +10819,12 @@
    "letters": "M.D."
   },
   "role": "surgical resident",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Grey Sloan Memorial Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 129,
@@ -10957,7 +11100,12 @@
    "letters": "M.D."
   },
   "role": "surgical resident",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Seattle Grace Mercy West Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 119,
@@ -11457,7 +11605,16 @@
    "letters": "*M.D. *Captain"
   },
   "role": "surgical resident",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Oregon Health & Science University School of Medicine",
+    "whatFor": "graduated with an M.D."
+   },
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 109,
@@ -11868,7 +12025,16 @@
    "letters": "M.D."
   },
   "role": "surgical resident",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Harvard Medical School",
+    "whatFor": "graduated with an M.D., and aced her psychiatry clerkship"
+   },
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 107,
@@ -12517,7 +12683,16 @@
    "letters": "M.D."
   },
   "role": "surgical resident",
-  "schools": [],
+  "schools": [
+   {
+    "school": "University of Washington School of Medicine",
+    "whatFor": "graduated with an M.D."
+   },
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 105,
@@ -13164,7 +13339,12 @@
    "letters": "M.D."
   },
   "role": "general surgeon",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Grey Sloan Memorial Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 92,
@@ -13809,7 +13989,20 @@
    "letters": "M.D., F.A.C.S."
   },
   "role": "cardiothoracic surgeon",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Johns Hopkins Medical School",
+    "whatFor": "graduated with an M.D. and first in his class"
+   },
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "completed his cardiothoracic surgical fellowship"
+   },
+   {
+    "school": "Tulane University",
+    "whatFor": ""
+   }
+  ],
   "shows": [
    {
     "count": 77,
@@ -14053,7 +14246,12 @@
    "letters": "M.D."
   },
   "role": "surgical resident",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Grey Sloan Memorial Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 68,
@@ -14217,7 +14415,12 @@
    "letters": "M.D."
   },
   "role": "surgical resident",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Grey Sloan Memorial Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 59,
@@ -14409,7 +14612,12 @@
    "letters": "M.D."
   },
   "role": "surgical resident",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Seattle Grace Mercy West Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 58,
@@ -14629,7 +14837,12 @@
    "letters": "M.D."
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Grey Sloan Memorial Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 56,
@@ -14806,7 +15019,12 @@
    "letters": "M.D."
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Grey Sloan Memorial Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 56,
@@ -15019,7 +15237,12 @@
    "letters": "M.D."
   },
   "role": "surgical resident",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Seattle Grace Mercy West Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 52,
@@ -15296,7 +15519,12 @@
    "letters": "M.D."
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Grey Sloan Memorial Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 48,
@@ -15506,7 +15734,12 @@
    "letters": "M.D."
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Grey Sloan Memorial Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 43,
@@ -15631,7 +15864,12 @@
    "letters": "M.D., F.A.C.S."
   },
   "role": "cardiothoracic surgeon",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Harvard Medical School",
+    "whatFor": "graduated with an M.D."
+   }
+  ],
   "shows": [
    {
     "count": 43,
@@ -15750,7 +15988,12 @@
    "letters": "M.D., F.A.C.S."
   },
   "role": "cardiothoracic surgeon",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Johns Hopkins Medical School",
+    "whatFor": "graduated with an M.D. and second in her class"
+   }
+  ],
   "shows": [
    {
     "count": 37,
@@ -17722,7 +17965,12 @@
    "letters": "M.D."
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Seattle Grace Mercy West Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 23,
@@ -17882,7 +18130,12 @@
    "letters": "M.D."
   },
   "role": "surgical resident",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Grey Sloan Memorial Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 22,
@@ -18227,7 +18480,12 @@
    "letters": "*M.D. *Lieutenant (inactive)"
   },
   "role": "surgical resident",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Grey Sloan Memorial Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 18,
@@ -19046,7 +19304,12 @@
    "letters": "M.D."
   },
   "role": "surgical resident",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 16,
@@ -19222,7 +19485,12 @@
    "letters": "M.D."
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Grey Sloan Memorial Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 14,
@@ -21658,7 +21926,12 @@
    "letters": "M.D."
   },
   "role": "surgical resident",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Grey Sloan Memorial Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 11,
@@ -22400,7 +22673,12 @@
    "letters": "M.D."
   },
   "role": "ob/gyn",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Harvard Medical School",
+    "whatFor": "graduated with an M.D."
+   }
+  ],
   "shows": [
    {
     "count": 11,
@@ -24054,7 +24332,12 @@
    "letters": "M.D."
   },
   "role": "surgical resident",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 9,
@@ -24516,7 +24799,12 @@
    "letters": "M.D."
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 8,
@@ -24665,7 +24953,12 @@
    "letters": "M.D."
   },
   "role": "surgical resident",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Grey Sloan Memorial Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 7,
@@ -24857,7 +25150,12 @@
    "letters": "M.D."
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 7,
@@ -24990,7 +25288,12 @@
    "letters": "M.D."
   },
   "role": "surgical resident",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Grey Sloan Memorial Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 7,
@@ -25511,7 +25814,12 @@
    "letters": "M.D"
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 6,
@@ -25742,7 +26050,12 @@
    "letters": "M.D."
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 6,
@@ -25877,7 +26190,12 @@
    "letters": "M.D."
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Grey Sloan Memorial Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 6,
@@ -26106,7 +26424,12 @@
    "letters": "M.D."
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 6,
@@ -26569,7 +26892,12 @@
    "letters": "M.D."
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Grey Sloan Memorial Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 6,
@@ -26706,7 +27034,12 @@
    "letters": "M.D."
   },
   "role": "surgical resident",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Grey Sloan Memorial Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 5,
@@ -27028,7 +27361,12 @@
    "letters": "M.D."
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 5,
@@ -27262,7 +27600,12 @@
    "letters": "*M.D. *Lieutenant (inactive)"
   },
   "role": "trauma surgeon",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Harvard Medical School",
+    "whatFor": "graduated with an M.D."
+   }
+  ],
   "shows": [
    {
     "count": 5,
@@ -27462,7 +27805,12 @@
    "letters": "M.D."
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 4,
@@ -27642,7 +27990,12 @@
    "letters": "M.D."
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 4,
@@ -27830,7 +28183,12 @@
    "letters": "M.D."
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 4,
@@ -27964,7 +28322,12 @@
    "letters": "M.D."
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Grey Sloan Memorial Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 4,
@@ -30004,7 +30367,16 @@
    "letters": "M.D."
   },
   "role": "surgical resident",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Massachusetts General Hospital",
+    "whatFor": "completed her general surgery fellowship"
+   },
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "completed her surgical residency"
+   }
+  ],
   "shows": [
    {
     "count": 3,
@@ -30361,7 +30733,12 @@
    "letters": "M.D."
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 3,
@@ -30571,7 +30948,12 @@
    "letters": "*M.D. *Pharm.D."
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Seattle Grace Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 3,
@@ -30772,7 +31154,12 @@
    "letters": "M.D."
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Grey Sloan Memorial Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 2,
@@ -30899,7 +31286,12 @@
    "letters": "M.D."
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Grey Sloan Memorial Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 2,
@@ -31622,7 +32014,12 @@
    "letters": "M.D."
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Seattle Grace Mercy West Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 2,
@@ -36204,7 +36601,12 @@
    "letters": "M.D."
   },
   "role": "surgical intern",
-  "schools": [],
+  "schools": [
+   {
+    "school": "Seattle Grace Mercy West Hospital",
+    "whatFor": "residency"
+   }
+  ],
   "shows": [
    {
     "count": 1,

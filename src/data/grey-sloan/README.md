@@ -15,7 +15,7 @@ the column.
 |---|---|
 | `episodes.csv` | M's episode sheet, exported. Its row order is the watch order |
 | `building.csv` | a doctor, and yes or no: did they work in the building. Only for doctors the wiki's own page leaves in doubt |
-| `schools.csv` | a doctor, a school, and what for |
+| `schools.csv` | a doctor, a school, and what for: one the wiki's page for the school does not list, or your own words for one it does |
 | `titles.csv` | a title the wiki's page for a doctor does not list (chief resident, double board certified), and the episode it dates from if wanted |
 | `connection-kinds.csv` | a kind of connection, whether a row of that kind carries a count, and whether the kind makes two people family (family is drawn heaviest on the graph) |
 | `connections.csv` | two doctors and a kind; a count where the kind takes one; an episode and a note if wanted. One row draws on both profiles |
@@ -31,6 +31,7 @@ the column.
 that role names the case's specialty (an attending does, a resident does not). `wiki-pages.csv`
 names the wiki page of each episode. `mined.json` is what the wiki's pages said, with the
 revision read; `apple-links.json` is each song's Apple Music page, or that none matched; `pictures.json` is where the wiki keeps each person's picture (the address only: the pictures are ABC's and are shown from the wiki's server, never copied here).
+`schools-mined.json` is each school the wiki has a page for, with the alumni that page lists.
 `interns-mined.json` is each class of interns on the wiki's Internship page, with who quit, was fired or died as an intern.
 `locations-mined.json` is every page the wiki files under Locations, with the pages each links to and where its picture is.
 `episodes.json`, `doctors.json`, `locations.json` and `about.json` are what the pages draw.
@@ -41,6 +42,7 @@ python3 scripts/grey_sloan_data.py mine     # read the wiki (--refresh reads eve
 python3 scripts/grey_sloan_data.py mine --changed   # read again only the pages the wiki has changed; the weekly check
 python3 scripts/grey_sloan_data.py songs    # look up songs not yet looked up; slow
 python3 scripts/grey_sloan_data.py pictures # ask where each person's picture is; run again when one breaks
+python3 scripts/grey_sloan_data.py schools  # read each school's alumni from the wiki
 python3 scripts/grey_sloan_data.py interns  # read the wiki's classes of interns
 python3 scripts/grey_sloan_data.py locations # read the wiki's page for each place (--changed, --refresh as for mine)
 python3 scripts/grey_sloan_data.py build    # after any change to a file here

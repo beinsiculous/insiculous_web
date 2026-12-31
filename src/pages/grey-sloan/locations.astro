@@ -4,7 +4,7 @@
 // and a dot's link leads to its own.
 import GreySloanPage from '../../components/GreySloanPage.astro';
 import GreySloanGraph from '../../components/GreySloanGraph.astro';
-import { locations, doctorPath, episodePath, episodeNumberOfKey } from '../../lib/grey-sloan/data';
+import { doctors as allDoctors, locations, doctorPath, episodePath, episodeNumberOfKey } from '../../lib/grey-sloan/data';
 import { placeTies } from '../../lib/grey-sloan/places';
 import { settled, springOfPlaces } from '../../lib/grey-sloan/layout';
 
@@ -26,6 +26,13 @@ const namesOf = (shared: string[]) =>
   shared.length <= MOST_NAMED_ON_A_LINE ? shared.join(', ') : `${shared.slice(0, MOST_NAMED_ON_A_LINE).join(', ')} and ${shared.length - MOST_NAMED_ON_A_LINE} more`;
 const whenSeen = (seen: (typeof locations)[number]['people'][number]['seen'][number]) =>
   [seen.episodeKey ? `“${seen.episodeTitle}” (${episodeNumberOfKey(seen.episodeKey)})` : '', seen.note].filter(Boolean).join(': ');
+/** A place's points (M): each doctor is worth their number of cases, and a place is worth its doctors added up. */
+const casesOf = new Map(allDoctors.map((doctor) => [doctor.slug, doctor.caseCount]));
+const pointsOf = (location: (typeof locations)[number]) => location.people.reduce((points, person) => points + (person.slug ? (casesOf.get(person.slug) ?? 0) : 0), 0);
+const topTen = locations
+  .map((location) => ({ location, points: pointsOf(location) }))
+  .sort((one, other) => other.points - one.points || one.location.name.localeCompare(other.location.name))
+  .slice(0, 10);
 const forTheScript = {
   left,
   top,
@@ -54,7 +61,17 @@ const forTheScript = {
     slider={{ before: 'Lines from', said: saidFrom(SHOWN_FROM), after: 'in common', value: SHOWN_FROM, most: Math.min(20, mostShared) }}
   />
 
-  <p id="place-none">Pick a place to see who is there.</p>
+  <section class="grey-sloan-top-ten" id="place-none">
+    <h2>Top 10 locations</h2>
+    <ol>
+      {topTen.map(({ location, points }) => (
+        <li>
+          <a href={`#${location.slug}`}>{location.name}</a>, {points.toLocaleString('en-US')} points
+        </li>
+      ))}
+    </ol>
+    <p class="grey-sloan-places-said">A doctor is worth as many points as they have cases, and a location is worth its doctors added up.</p>
+  </section>
   <div class="grey-sloan-places" id="places" aria-live="polite">
     {
       locations.map((location, index) => {
