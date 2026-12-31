@@ -28,7 +28,6 @@ const familyLink = (relative: (typeof family)[number]) => (relative.slug ? docto
 const profileOfSlug = new Map(profiles.map((profile) => [profile.slug, profile]));
 /** The profiles of the first case's patients: one, or both of a couple treated together. */
 const firstPatients = (firstCase?.patientSlugs ?? []).map((slug) => profileOfSlug.get(slug)!);
-const firstPatientsAreDoctors = firstPatients.length > 0 && firstPatients.every((patient) => patient.kind !== 'patient');
 /** The surgeons whose first case this person was the patient of. */
 const firstPatientOf = surgeons.filter((surgeon) => surgeon.firstCase?.patientSlugs.includes(doctor.slug) && surgeon.slug !== doctor.slug);
 /** Each of the family who has a profile and was a patient, with the episodes they were treated in. */
@@ -240,23 +239,22 @@ const familysDoctors = family.flatMap((relative) => {
       <a href={episodePath(firstCase.episodeKey)}>“{firstCase.episodeTitle}”</a> ({episodeNumberOfKey(firstCase.episodeKey)})
     </p>
   </div>
-  <p class="grey-sloan-outcome">
-    {firstCase.outcome === 'lived' && <Fragment>{firstCase.patient} lived.</Fragment>}
-    {firstCase.outcome === 'died' && <Fragment>{firstCase.patient} died.</Fragment>}
-    {firstCase.outcome === 'has-died' && <Fragment>{firstCase.patient} has since died. The wiki does not say whether it was this case.</Fragment>}
-    {firstCase.outcome === null && <span class="not-recorded">Status unknown</span>}
-  </p>
+  {
+    // Only a death is said (M): no news is good news, for a patient who lived and for one the wiki says nothing of.
+    (firstCase.outcome === 'died' || firstCase.outcome === 'has-died') && (
+      <p class="grey-sloan-outcome">
+        {firstCase.outcome === 'died' && <Fragment>{firstCase.patient} died.</Fragment>}
+        {firstCase.outcome === 'has-died' && <Fragment>{firstCase.patient} has since died. The wiki does not say whether it was this case.</Fragment>}
+      </p>
+    )
+  }
   {
     // One patient's name on the badge is the link to their profile (M); two share a name there, so each has a link here.
-    firstPatients.length > 1 || firstPatientsAreDoctors ? (
+    firstPatients.length > 1 ? (
       <p class="grey-sloan-outcome">
-        {firstPatients.length === 1 ? `${firstCase.patient} is a doctor here.` : (
-          <Fragment>
-            {firstPatientsAreDoctors && `${firstCase.patient} are doctors here: `}{firstPatients.map((patient, index) => (
-              <Fragment>{index > 0 && ' and '}<a href={doctorPath(patient.slug)}>{patient.name}’s profile</a></Fragment>
-            ))}.
-          </Fragment>
-        )}
+        {firstPatients.map((patient, index) => (
+          <Fragment>{index > 0 && ' and '}<a href={doctorPath(patient.slug)}>{patient.name}’s profile</a></Fragment>
+        ))}.
       </p>
     ) : (
       firstPatients.length === 0 && firstCase.seenAgain.length > 0 && (
