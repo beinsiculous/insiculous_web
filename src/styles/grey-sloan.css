@@ -615,6 +615,18 @@
   background: var(--gs-tint);
 }
 
+/* How many times a doctor treated a patient, inside a sentence: a button that reads as a link. */
+.grey-sloan button.grey-sloan-other-episodes {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .grey-sloan-graph {
   position: relative;
   height: 70vh;
