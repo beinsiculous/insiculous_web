@@ -53,7 +53,7 @@ const mostEpisodes = pairs[0]?.episodes ?? 1;
 const topTen = [...doctors].sort((one, other) => other.caseCount - one.caseCount || one.name.localeCompare(other.name)).slice(0, 10);
 ---
 
-<GreySloanPage bare title="The graph" description="Every doctor of the building as a dot, joined to their family and to the doctors they share episodes with.">
+<GreySloanPage title="The graph" description="Every doctor of the building as a dot, joined to their family and to the doctors they share episodes with.">
   <h1 class="unseen">Grey Sloan: the graph</h1>
 
   <GreySloanGraph

@@ -9,11 +9,9 @@ import { about, episodeNumberOfKey, longDate, ANATOMY_PATH, GRAPH_PATH, LOCATION
 interface Props {
   title: string;
   description: string;
-  /** The page with nothing above its content: no bar of links to the other pages. */
-  bare?: boolean;
 }
 
-const { title, description, bare = false } = Astro.props;
+const { title, description } = Astro.props;
 const last = about.spoilerThrough;
 const here = Astro.url.pathname;
 // Drawn here so the tab shows no studio picture: a white cross on the page's blue.
@@ -69,15 +67,11 @@ const icon =
         warning.showModal();
       })();
     </script>
-    {
-      !bare && (
-        <nav class="grey-sloan-pages" aria-label="Grey Sloan">
-          <a href={GRAPH_PATH}>Doctors</a>
-          <a href={LOCATIONS_PATH} aria-current={here === LOCATIONS_PATH ? 'page' : undefined}>Locations</a>
-          <a href={ANATOMY_PATH} aria-current={here === ANATOMY_PATH ? 'page' : undefined}>Episodes</a>
-        </nav>
-      )
-    }
+    <nav class="grey-sloan-pages" aria-label="Grey Sloan">
+      <a href={GRAPH_PATH} aria-current={here === GRAPH_PATH ? 'page' : undefined}>Doctors</a>
+      <a href={LOCATIONS_PATH} aria-current={here === LOCATIONS_PATH ? 'page' : undefined}>Locations</a>
+      <a href={ANATOMY_PATH} aria-current={here === ANATOMY_PATH ? 'page' : undefined}>Episodes</a>
+    </nav>
     <main id="main" tabindex="-1">
       <slot />
     </main>
