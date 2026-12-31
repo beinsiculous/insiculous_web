@@ -64,7 +64,7 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
   }
 
   {
-    (doctor.positions.current.length > 0 || doctor.positions.former.length > 0 || doctor.creditedAs.length > 0 || doctor.titlesByHand.length > 0) && (
+    (doctor.positions.current.length > 0 || doctor.positions.former.length > 0 || doctor.titlesByHand.length > 0) && (
       <section class="grey-sloan-titles">
         <h2>Titles</h2>
         {doctor.positions.current.length > 0 && (
@@ -85,18 +85,6 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
             <ul class="grey-sloan-facts">
               {doctor.titlesByHand.map((held) => (
                 <li>{held.title}{held.episodeKey && <span>, from <a href={episodePath(held.episodeKey)}>“{held.episodeTitle}”</a> ({episodeNumberOfKey(held.episodeKey)})</span>}</li>
-              ))}
-            </ul>
-          </Fragment>
-        )}
-        {doctor.creditedAs.length > 0 && (
-          <Fragment>
-            <h3>Credited on cases as</h3>
-            <ul class="grey-sloan-facts">
-              {doctor.creditedAs.map((credit) => (
-                <li>
-                  {credit.role}, from <a href={episodePath(credit.episodeKey)}>“{credit.episodeTitle}”</a> ({episodeNumberOfKey(credit.episodeKey)}): {credit.count === 1 ? '1 case' : `${credit.count} cases`}
-                </li>
               ))}
             </ul>
           </Fragment>
@@ -222,7 +210,7 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
   {
     firstCase && (
       <Fragment>
-  <h2>First case</h2>
+  {doctor.caseCount > 1 && <h2>First case</h2>}
   <div class="grey-sloan-badge">
     <p class="band">Patient</p>
     <div class="photo">
