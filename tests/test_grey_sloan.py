@@ -391,7 +391,8 @@ class InternClasses(unittest.TestCase):
         classes = self.build("Calliope Reed,,Chief resident,GA 3x4\nAda Stone,season 3,,\nAda Stone,Mercy West,Left the program,\n")
         self.assertEqual([listed["seasons"] for listed in classes["Ada Stone"]], ["Season 3", "Mercy West"])
         self.assertEqual(classes["Ada Stone"][0]["interns"][0]["notes"][0]["note"], "Chief resident")
-        self.assertEqual(classes["Ada Stone"][1]["interns"], [{"name": "Ada Stone", "slug": "ada-stone", "notes": [{"note": "Left the program"}]}])
+        self.assertEqual(classes["Ada Stone"][1]["interns"], [{"name": "Ada Stone", "slug": "ada-stone", "byHand": True, "notes": [{"note": "Left the program"}]}])
+        self.assertEqual([intern["byHand"] for intern in classes["Ada Stone"][0]["interns"]], [False, False, False, True])
 
     def test_a_title_of_chief_resident_is_noted_in_the_class(self):
         titled = tables.read_titles(write(tempfile.mkdtemp(), "titles.csv", "Doctor,Title,Episode\nCalliope Reed,Co-chief resident,\n"), self.fixture.index)
@@ -424,6 +425,10 @@ class Locations(unittest.TestCase):
 
     def build(self, text=""):
         return {place["name"]: place for place in assemble.build_locations(self.WIKI, self.rows(text), self.doctors, self.episodes, self.mined)}
+
+    def test_the_year_someone_died_is_the_last_year_on_the_infoboxs_line(self):
+        self.assertEqual(wikitext.year_died("{{Attending Infobox\n|died = [[Timeline#Season 5|June 10 or 11, 2009]]; [[Seattle]]\n|status = Deceased\n}}"), 2009)
+        self.assertIsNone(wikitext.year_died("{{Attending Infobox\n|status = Alive\n}}"))
 
     def test_a_link_is_a_page_title_once_and_never_a_picture_or_a_category(self):
         text = "[[File:House.png|thumb]] [[ada_Stone|Ada]] and [[Ada Stone]] at [[Seattle#History|home]]. [[de:Haus]] [[Category:Locations]]"

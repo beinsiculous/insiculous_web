@@ -97,6 +97,21 @@ export function familyShown(doctor: Doctor): FamilyShown[] {
     }));
 }
 
+/** A doctor's class as their own profile lists it, under Residency class (M: those who joined at the merger were
+ *  never interns with the class, and finished residency with it). The wiki's list of a class is taken as it is (M: "Go
+ *  off that list"). Someone M put in the class joined it later, as the interns of the hospital that merged in did,
+ *  so they and another of the class are on each other's lists only if they share an episode: those interns never
+ *  met the one who had died. An episode aired after the year either died in is no meeting, since the dead come
+ *  back in dreams and flashbacks. */
+export function classmatesShown(doctor: Doctor, interns: Doctor['internClasses'][number]['interns']) {
+  const met = (other: Doctor) => {
+    const lastYear = Math.min(doctor.diedYear ?? Infinity, other.diedYear ?? Infinity);
+    return episodes.some((episode) => Number(episode.airDate.slice(0, 4)) <= lastYear && episode.cast.includes(doctor.slug) && episode.cast.includes(other.slug));
+  };
+  const joinedLater = interns.some((intern) => intern.slug === doctor.slug && intern.byHand);
+  return interns.filter((intern) => intern.slug === doctor.slug || !(joinedLater || intern.byHand) || !intern.slug || met(BY_SLUG.get(intern.slug)!));
+}
+
 /** Every doctor this one is credited on a case with, most cases first, then by name. */
 export function casesSharedWith(doctor: Doctor): { name: string; slug: string; count: number }[] {
   return ties

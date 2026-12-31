@@ -160,7 +160,7 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
                       "shows": collections.Counter(), "specialties": collections.Counter(), "firstCase": None,
                       "asPatient": [], "patientNotes": [], "schools": [], "connections": [], "family": [], "episodeCount": 0,
                       "positions": people.get(name, {}).get("positions", {"letters": "", "current": [], "former": []}), "creditedAs": {}, "titlesByHand": [],
-                      "internClasses": []}
+                      "internClasses": [], "diedYear": people.get(name, {}).get("diedYear")}
                for name in profiled}
     for case in cases:
         tag = by_order[case["order"]]["tag"]
@@ -216,6 +216,7 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
     # left, a title of chief resident from the wiki or from M, and M's own notes.
     classes = collections.OrderedDict()
     noted = collections.defaultdict(list)
+    put_in_by_hand = set()
 
     def note(person, said, at=None):
         if said.lower() not in [seen["note"].lower() for seen in noted[person]]:
@@ -239,7 +240,10 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
         if row["doctor"] not in doctors:
             raise unknown_name("intern-classes.csv", row["row"], "Doctor", row["doctor"], profiled)
         if row["class"]:
-            enrol(class_named.setdefault(row["class"].lower(), row["class"]), row["doctor"], None)
+            seasons = class_named.setdefault(row["class"].lower(), row["class"])
+            if row["doctor"] not in classes.get(seasons, []):
+                put_in_by_hand.add((seasons, row["doctor"]))
+            enrol(seasons, row["doctor"], None)
         elif not any(row["doctor"] in members for members in classes.values()):
             raise Refusal("intern-classes.csv, row %d, column Class: %s is in no class of interns yet, so the note has nowhere to show. "
                           "Write a class: one of %s, or a new one" % (row["row"], row["doctor"], "; ".join(classes) or "your own naming"))
@@ -250,7 +254,8 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
         if any(CHIEF_RESIDENT.lower() in title.lower() for title in held):
             note(name, CHIEF_RESIDENT)
     for seasons, members in classes.items():
-        shown = {"seasons": seasons, "interns": [{"name": display_name(person), "slug": slugs.get(person), "notes": noted[person]} for person in members]}
+        shown = {"seasons": seasons, "interns": [{"name": display_name(person), "slug": slugs.get(person), "notes": noted[person],
+                                                 "byHand": (seasons, person) in put_in_by_hand} for person in members]}
         for person in members:
             if person in doctors:
                 doctors[person]["internClasses"].append(shown)

@@ -121,7 +121,7 @@ def mine(arguments):
             workplace = wikitext.infobox_field(page["text"], "workplace")
             people[page["title"]] = {"worksInBuilding": any(building in workplace for building in BUILDING_NAMES),
                                      "family": [dict(relative, name=own_title.get(relative["name"], relative["name"])) for relative in relatives[name]],
-                                     "positions": wikitext.positions(page["text"])}
+                                     "positions": wikitext.positions(page["text"]), "diedYear": wikitext.year_died(page["text"])}
     for record in mined.values():
         record["cast"] = list(dict.fromkeys(own_title.get(character, character) for character in record["cast"]))
         for case in record["cases"] or []:

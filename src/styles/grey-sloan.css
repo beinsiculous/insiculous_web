@@ -725,3 +725,38 @@
     font-size: 0.85rem;
   }
 }
+
+/* Titles are a quiet block under the name (M: less prominent): small type in the muted ink, its heading no
+   bigger than the lists under it. */
+.grey-sloan-titles {
+  color: var(--gs-muted);
+  font-size: 0.88rem;
+}
+
+.grey-sloan-titles h2 {
+  margin: 1rem 0 0.25rem;
+  color: var(--gs-muted);
+  font-size: 1rem;
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+}
+
+.grey-sloan-titles h3 {
+  margin: 0.5rem 0 0;
+  color: var(--gs-muted);
+  font-size: inherit;
+  font-weight: normal;
+  font-style: italic;
+}
+
+.grey-sloan-titles ul {
+  margin: 0.1rem 0 0;
+}
+
+/* On a phone the name comes first and the picture is centred under it (M). */
+@media (max-width: 40rem) {
+  .grey-sloan-profile-top {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+}

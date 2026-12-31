@@ -27,6 +27,12 @@ def plain(text):
     return " ".join(text.split())
 
 
+def year_died(text):
+    """The year a character's infobox says they died in, or None: the last year written in its 'died' line."""
+    years = re.findall(r"\b(?:19|20)\d\d\b", plain(infobox_field(text, "died")))
+    return int(years[-1]) if years else None
+
+
 def linked_titles(text):
     """Every page the text links to, by title, once each and in the order first linked. A picture, a category
     and a page of another language's wiki are not pages of this one, and their links carry a colon."""

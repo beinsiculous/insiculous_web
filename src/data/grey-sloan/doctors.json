@@ -321,6 +321,7 @@
     "role": "surgical intern"
    }
   ],
+  "diedYear": null,
   "episodeCount": 472,
   "family": [
    {
@@ -1736,6 +1737,7 @@
     "role": "general surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 447,
   "family": [
    {
@@ -1914,29 +1916,58 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Meredith Grey",
       "notes": [],
       "slug": "meredith-grey"
      },
      {
+      "byHand": false,
       "name": "Cristina Yang",
       "notes": [],
       "slug": "cristina-yang"
      },
      {
+      "byHand": false,
       "name": "George O’Malley",
       "notes": [],
       "slug": "george-o-malley"
      },
      {
+      "byHand": false,
       "name": "Izzie Stevens",
       "notes": [],
       "slug": "izzie-stevens"
      },
      {
+      "byHand": false,
       "name": "Alex Karev",
       "notes": [],
       "slug": "alex-karev"
+     },
+     {
+      "byHand": true,
+      "name": "Jackson Avery",
+      "notes": [],
+      "slug": "jackson-avery"
+     },
+     {
+      "byHand": true,
+      "name": "April Kepner",
+      "notes": [],
+      "slug": "april-kepner"
+     },
+     {
+      "byHand": true,
+      "name": "Reed Adamson",
+      "notes": [],
+      "slug": "reed-adamson"
+     },
+     {
+      "byHand": true,
+      "name": "Charles Percy",
+      "notes": [],
+      "slug": "charles-percy"
      }
     ],
     "seasons": "Season 1, 2, and 3"
@@ -2300,6 +2331,7 @@
     "role": "pediatric surgeon, acting as general surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 356,
   "family": [
    {
@@ -2390,29 +2422,58 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Meredith Grey",
       "notes": [],
       "slug": "meredith-grey"
      },
      {
+      "byHand": false,
       "name": "Cristina Yang",
       "notes": [],
       "slug": "cristina-yang"
      },
      {
+      "byHand": false,
       "name": "George O’Malley",
       "notes": [],
       "slug": "george-o-malley"
      },
      {
+      "byHand": false,
       "name": "Izzie Stevens",
       "notes": [],
       "slug": "izzie-stevens"
      },
      {
+      "byHand": false,
       "name": "Alex Karev",
       "notes": [],
       "slug": "alex-karev"
+     },
+     {
+      "byHand": true,
+      "name": "Jackson Avery",
+      "notes": [],
+      "slug": "jackson-avery"
+     },
+     {
+      "byHand": true,
+      "name": "April Kepner",
+      "notes": [],
+      "slug": "april-kepner"
+     },
+     {
+      "byHand": true,
+      "name": "Reed Adamson",
+      "notes": [],
+      "slug": "reed-adamson"
+     },
+     {
+      "byHand": true,
+      "name": "Charles Percy",
+      "notes": [],
+      "slug": "charles-percy"
      }
     ],
     "seasons": "Season 1, 2, and 3"
@@ -2953,6 +3014,7 @@
     "role": "trauma surgeon, acting as a general surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 370,
   "family": [
    {
@@ -3485,6 +3547,7 @@
     "role": "cardiothoracic surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 219,
   "family": [
    {
@@ -3565,29 +3628,58 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Meredith Grey",
       "notes": [],
       "slug": "meredith-grey"
      },
      {
+      "byHand": false,
       "name": "Cristina Yang",
       "notes": [],
       "slug": "cristina-yang"
      },
      {
+      "byHand": false,
       "name": "George O’Malley",
       "notes": [],
       "slug": "george-o-malley"
      },
      {
+      "byHand": false,
       "name": "Izzie Stevens",
       "notes": [],
       "slug": "izzie-stevens"
      },
      {
+      "byHand": false,
       "name": "Alex Karev",
       "notes": [],
       "slug": "alex-karev"
+     },
+     {
+      "byHand": true,
+      "name": "Jackson Avery",
+      "notes": [],
+      "slug": "jackson-avery"
+     },
+     {
+      "byHand": true,
+      "name": "April Kepner",
+      "notes": [],
+      "slug": "april-kepner"
+     },
+     {
+      "byHand": true,
+      "name": "Reed Adamson",
+      "notes": [],
+      "slug": "reed-adamson"
+     },
+     {
+      "byHand": true,
+      "name": "Charles Percy",
+      "notes": [],
+      "slug": "charles-percy"
      }
     ],
     "seasons": "Season 1, 2, and 3"
@@ -4098,6 +4190,7 @@
     "role": "neurosurgeon"
    }
   ],
+  "diedYear": 2015,
   "episodeCount": 250,
   "family": [
    {
@@ -5031,6 +5124,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 452,
   "family": [
    {
@@ -5522,6 +5616,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 238,
   "family": [
    {
@@ -6248,6 +6343,7 @@
     "role": "ent surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 282,
   "family": [
    {
@@ -6313,7 +6409,67 @@
     "Trauma Surgery"
    ]
   },
-  "internClasses": [],
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "byHand": false,
+      "name": "Meredith Grey",
+      "notes": [],
+      "slug": "meredith-grey"
+     },
+     {
+      "byHand": false,
+      "name": "Cristina Yang",
+      "notes": [],
+      "slug": "cristina-yang"
+     },
+     {
+      "byHand": false,
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "byHand": false,
+      "name": "Izzie Stevens",
+      "notes": [],
+      "slug": "izzie-stevens"
+     },
+     {
+      "byHand": false,
+      "name": "Alex Karev",
+      "notes": [],
+      "slug": "alex-karev"
+     },
+     {
+      "byHand": true,
+      "name": "Jackson Avery",
+      "notes": [],
+      "slug": "jackson-avery"
+     },
+     {
+      "byHand": true,
+      "name": "April Kepner",
+      "notes": [],
+      "slug": "april-kepner"
+     },
+     {
+      "byHand": true,
+      "name": "Reed Adamson",
+      "notes": [],
+      "slug": "reed-adamson"
+     },
+     {
+      "byHand": true,
+      "name": "Charles Percy",
+      "notes": [],
+      "slug": "charles-percy"
+     }
+    ],
+    "seasons": "Season 1, 2, and 3"
+   }
+  ],
   "name": "Jackson Avery",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/79/19x05-8.jpg/revision/latest?cb=20221026020738",
@@ -6626,6 +6782,7 @@
     "role": "fetal surgeon, acting as a burn specialist"
    }
   ],
+  "diedYear": null,
   "episodeCount": 228,
   "family": [
    {
@@ -7007,6 +7164,7 @@
     "role": "ob/gyn"
    }
   ],
+  "diedYear": null,
   "episodeCount": 273,
   "family": [
    {
@@ -7097,26 +7255,31 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Jo Wilson",
       "notes": [],
       "slug": "jo-wilson"
      },
      {
+      "byHand": false,
       "name": "Shane Ross",
       "notes": [],
       "slug": "shane-ross"
      },
      {
+      "byHand": false,
       "name": "Leah Murphy",
       "notes": [],
       "slug": "leah-murphy"
      },
      {
+      "byHand": false,
       "name": "Stephanie Edwards",
       "notes": [],
       "slug": "stephanie-edwards"
      },
      {
+      "byHand": false,
       "name": "Heather Brooks",
       "notes": [
        {
@@ -7129,21 +7292,25 @@
       "slug": "heather-brooks"
      },
      {
+      "byHand": false,
       "name": "Susan",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Tina",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Stacey",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Irene",
       "notes": [],
       "slug": null
@@ -7980,6 +8147,7 @@
     "role": "fetal and neonatal surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 177,
   "family": [
    {
@@ -8444,6 +8612,7 @@
     "role": "neurosurgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 300,
   "family": [
    {
@@ -9041,6 +9210,7 @@
     "role": "trauma surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 204,
   "family": [
    {
@@ -9120,7 +9290,67 @@
     "Neurosurgery"
    ]
   },
-  "internClasses": [],
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "byHand": false,
+      "name": "Meredith Grey",
+      "notes": [],
+      "slug": "meredith-grey"
+     },
+     {
+      "byHand": false,
+      "name": "Cristina Yang",
+      "notes": [],
+      "slug": "cristina-yang"
+     },
+     {
+      "byHand": false,
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "byHand": false,
+      "name": "Izzie Stevens",
+      "notes": [],
+      "slug": "izzie-stevens"
+     },
+     {
+      "byHand": false,
+      "name": "Alex Karev",
+      "notes": [],
+      "slug": "alex-karev"
+     },
+     {
+      "byHand": true,
+      "name": "Jackson Avery",
+      "notes": [],
+      "slug": "jackson-avery"
+     },
+     {
+      "byHand": true,
+      "name": "April Kepner",
+      "notes": [],
+      "slug": "april-kepner"
+     },
+     {
+      "byHand": true,
+      "name": "Reed Adamson",
+      "notes": [],
+      "slug": "reed-adamson"
+     },
+     {
+      "byHand": true,
+      "name": "Charles Percy",
+      "notes": [],
+      "slug": "charles-percy"
+     }
+    ],
+    "seasons": "Season 1, 2, and 3"
+   }
+  ],
   "name": "April Kepner",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9b/17x14-7.jpg/revision/latest?cb=20210420165943",
@@ -9494,6 +9724,7 @@
     "role": "trauma surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 201,
   "family": [
    {
@@ -9719,6 +9950,7 @@
     "role": "cardiothoracic surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 205,
   "family": [
    {
@@ -10096,6 +10328,7 @@
     "role": "otolaryngologist"
    }
   ],
+  "diedYear": 2012,
   "episodeCount": 140,
   "family": [
    {
@@ -10319,6 +10552,7 @@
     "role": "ob/gyn resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 141,
   "family": [
    {
@@ -10376,6 +10610,7 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Sam Bello",
       "notes": [
        {
@@ -10388,16 +10623,19 @@
       "slug": "sam-bello"
      },
      {
+      "byHand": false,
       "name": "Levi Schmitt",
       "notes": [],
       "slug": "levi-schmitt"
      },
      {
+      "byHand": false,
       "name": "Casey Parker",
       "notes": [],
       "slug": "casey-parker"
      },
      {
+      "byHand": false,
       "name": "Dahlia Qadri",
       "notes": [
        {
@@ -10410,6 +10648,7 @@
       "slug": "dahlia-qadri"
      },
      {
+      "byHand": false,
       "name": "Vikram Roy",
       "notes": [
        {
@@ -10422,6 +10661,7 @@
       "slug": "vikram-roy"
      },
      {
+      "byHand": false,
       "name": "Taryn Helm",
       "notes": [],
       "slug": "taryn-helm"
@@ -10621,6 +10861,7 @@
     "role": "trauma surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 118,
   "family": [],
   "firstCase": {
@@ -10641,26 +10882,31 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Jo Wilson",
       "notes": [],
       "slug": "jo-wilson"
      },
      {
+      "byHand": false,
       "name": "Shane Ross",
       "notes": [],
       "slug": "shane-ross"
      },
      {
+      "byHand": false,
       "name": "Leah Murphy",
       "notes": [],
       "slug": "leah-murphy"
      },
      {
+      "byHand": false,
       "name": "Stephanie Edwards",
       "notes": [],
       "slug": "stephanie-edwards"
      },
      {
+      "byHand": false,
       "name": "Heather Brooks",
       "notes": [
        {
@@ -10673,21 +10919,25 @@
       "slug": "heather-brooks"
      },
      {
+      "byHand": false,
       "name": "Susan",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Tina",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Stacey",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Irene",
       "notes": [],
       "slug": null
@@ -10948,6 +11198,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": 2009,
   "episodeCount": 102,
   "family": [
    {
@@ -11017,29 +11268,58 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Meredith Grey",
       "notes": [],
       "slug": "meredith-grey"
      },
      {
+      "byHand": false,
       "name": "Cristina Yang",
       "notes": [],
       "slug": "cristina-yang"
      },
      {
+      "byHand": false,
       "name": "George O’Malley",
       "notes": [],
       "slug": "george-o-malley"
      },
      {
+      "byHand": false,
       "name": "Izzie Stevens",
       "notes": [],
       "slug": "izzie-stevens"
      },
      {
+      "byHand": false,
       "name": "Alex Karev",
       "notes": [],
       "slug": "alex-karev"
+     },
+     {
+      "byHand": true,
+      "name": "Jackson Avery",
+      "notes": [],
+      "slug": "jackson-avery"
+     },
+     {
+      "byHand": true,
+      "name": "April Kepner",
+      "notes": [],
+      "slug": "april-kepner"
+     },
+     {
+      "byHand": true,
+      "name": "Reed Adamson",
+      "notes": [],
+      "slug": "reed-adamson"
+     },
+     {
+      "byHand": true,
+      "name": "Charles Percy",
+      "notes": [],
+      "slug": "charles-percy"
      }
     ],
     "seasons": "Season 1, 2, and 3"
@@ -11047,76 +11327,91 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Lexie Grey",
       "notes": [],
       "slug": "lexie-grey"
      },
      {
+      "byHand": false,
       "name": "Steve Mostow",
       "notes": [],
       "slug": "steve-mostow"
      },
      {
+      "byHand": false,
       "name": "Ryan Spalding",
       "notes": [],
       "slug": "ryan-spalding"
      },
      {
+      "byHand": false,
       "name": "Dani Mandvi",
       "notes": [],
       "slug": "dani-mandvi"
      },
      {
+      "byHand": false,
       "name": "Lucy",
       "notes": [],
       "slug": "lucy"
      },
      {
+      "byHand": false,
       "name": "Megan Nowland",
       "notes": [],
       "slug": "megan-nowland"
      },
      {
+      "byHand": false,
       "name": "George O’Malley",
       "notes": [],
       "slug": "george-o-malley"
      },
      {
+      "byHand": false,
       "name": "Claire",
       "notes": [],
       "slug": "claire-intern"
      },
      {
+      "byHand": false,
       "name": "Mitch",
       "notes": [],
       "slug": "mitch"
      },
      {
+      "byHand": false,
       "name": "Leo Byrider",
       "notes": [],
       "slug": "leo-byrider"
      },
      {
+      "byHand": false,
       "name": "Graciella Guzman",
       "notes": [],
       "slug": "graciella-guzman"
      },
      {
+      "byHand": false,
       "name": "Laura",
       "notes": [],
       "slug": "laura"
      },
      {
+      "byHand": false,
       "name": "James",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Pierce Halley",
       "notes": [],
       "slug": "pierce-halley"
      },
      {
+      "byHand": false,
       "name": "Norman Shales",
       "notes": [
        {
@@ -11129,6 +11424,7 @@
       "slug": "norman-shales"
      },
      {
+      "byHand": false,
       "name": "Sadie Harris",
       "notes": [
        {
@@ -11141,6 +11437,7 @@
       "slug": "sadie-harris"
      },
      {
+      "byHand": false,
       "name": "Intern Lisa",
       "notes": [],
       "slug": null
@@ -11357,6 +11654,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": 2012,
   "episodeCount": 115,
   "family": [
    {
@@ -11440,76 +11738,91 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Lexie Grey",
       "notes": [],
       "slug": "lexie-grey"
      },
      {
+      "byHand": false,
       "name": "Steve Mostow",
       "notes": [],
       "slug": "steve-mostow"
      },
      {
+      "byHand": false,
       "name": "Ryan Spalding",
       "notes": [],
       "slug": "ryan-spalding"
      },
      {
+      "byHand": false,
       "name": "Dani Mandvi",
       "notes": [],
       "slug": "dani-mandvi"
      },
      {
+      "byHand": false,
       "name": "Lucy",
       "notes": [],
       "slug": "lucy"
      },
      {
+      "byHand": false,
       "name": "Megan Nowland",
       "notes": [],
       "slug": "megan-nowland"
      },
      {
+      "byHand": false,
       "name": "George O’Malley",
       "notes": [],
       "slug": "george-o-malley"
      },
      {
+      "byHand": false,
       "name": "Claire",
       "notes": [],
       "slug": "claire-intern"
      },
      {
+      "byHand": false,
       "name": "Mitch",
       "notes": [],
       "slug": "mitch"
      },
      {
+      "byHand": false,
       "name": "Leo Byrider",
       "notes": [],
       "slug": "leo-byrider"
      },
      {
+      "byHand": false,
       "name": "Graciella Guzman",
       "notes": [],
       "slug": "graciella-guzman"
      },
      {
+      "byHand": false,
       "name": "Laura",
       "notes": [],
       "slug": "laura"
      },
      {
+      "byHand": false,
       "name": "James",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Pierce Halley",
       "notes": [],
       "slug": "pierce-halley"
      },
      {
+      "byHand": false,
       "name": "Norman Shales",
       "notes": [
        {
@@ -11522,6 +11835,7 @@
       "slug": "norman-shales"
      },
      {
+      "byHand": false,
       "name": "Sadie Harris",
       "notes": [
        {
@@ -11534,6 +11848,7 @@
       "slug": "sadie-harris"
      },
      {
+      "byHand": false,
       "name": "Intern Lisa",
       "notes": [],
       "slug": null
@@ -12076,6 +12391,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 118,
   "family": [
    {
@@ -12131,29 +12447,58 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Meredith Grey",
       "notes": [],
       "slug": "meredith-grey"
      },
      {
+      "byHand": false,
       "name": "Cristina Yang",
       "notes": [],
       "slug": "cristina-yang"
      },
      {
+      "byHand": false,
       "name": "George O’Malley",
       "notes": [],
       "slug": "george-o-malley"
      },
      {
+      "byHand": false,
       "name": "Izzie Stevens",
       "notes": [],
       "slug": "izzie-stevens"
      },
      {
+      "byHand": false,
       "name": "Alex Karev",
       "notes": [],
       "slug": "alex-karev"
+     },
+     {
+      "byHand": true,
+      "name": "Jackson Avery",
+      "notes": [],
+      "slug": "jackson-avery"
+     },
+     {
+      "byHand": true,
+      "name": "April Kepner",
+      "notes": [],
+      "slug": "april-kepner"
+     },
+     {
+      "byHand": true,
+      "name": "Reed Adamson",
+      "notes": [],
+      "slug": "reed-adamson"
+     },
+     {
+      "byHand": true,
+      "name": "Charles Percy",
+      "notes": [],
+      "slug": "charles-percy"
      }
     ],
     "seasons": "Season 1, 2, and 3"
@@ -12290,6 +12635,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 280,
   "family": [
    {
@@ -12679,6 +13025,7 @@
     "role": "general surgeon"
    }
   ],
+  "diedYear": 2020,
   "episodeCount": 140,
   "family": [
    {
@@ -12755,41 +13102,49 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Andrew DeLuca",
       "notes": [],
       "slug": "andrew-deluca"
      },
      {
+      "byHand": false,
       "name": "Isaac Cross",
       "notes": [],
       "slug": "isaac-cross"
      },
      {
+      "byHand": false,
       "name": "Audrey Shaw",
       "notes": [],
       "slug": "audrey-shaw"
      },
      {
+      "byHand": false,
       "name": "Mitchell Spencer",
       "notes": [],
       "slug": "mitchell-spencer"
      },
      {
+      "byHand": false,
       "name": "Hannah Brody",
       "notes": [],
       "slug": "hannah-brody"
      },
      {
+      "byHand": false,
       "name": "Jason Mills",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Jessica Pahlavi",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Intern James",
       "notes": [],
       "slug": null
@@ -12891,6 +13246,7 @@
     "role": "orthopedic surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 126,
   "family": [
    {
@@ -13073,6 +13429,7 @@
     "role": "general surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 87,
   "family": [
    {
@@ -13391,6 +13748,7 @@
     "role": "cardiothoracic surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 61,
   "family": [
    {
@@ -13601,6 +13959,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 103,
   "family": [],
   "firstCase": {
@@ -13621,6 +13980,7 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Sam Bello",
       "notes": [
        {
@@ -13633,16 +13993,19 @@
       "slug": "sam-bello"
      },
      {
+      "byHand": false,
       "name": "Levi Schmitt",
       "notes": [],
       "slug": "levi-schmitt"
      },
      {
+      "byHand": false,
       "name": "Casey Parker",
       "notes": [],
       "slug": "casey-parker"
      },
      {
+      "byHand": false,
       "name": "Dahlia Qadri",
       "notes": [
        {
@@ -13655,6 +14018,7 @@
       "slug": "dahlia-qadri"
      },
      {
+      "byHand": false,
       "name": "Vikram Roy",
       "notes": [
        {
@@ -13667,6 +14031,7 @@
       "slug": "vikram-roy"
      },
      {
+      "byHand": false,
       "name": "Taryn Helm",
       "notes": [],
       "slug": "taryn-helm"
@@ -13773,6 +14138,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 48,
   "family": [
    {
@@ -13800,26 +14166,31 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Lucas Adams",
       "notes": [],
       "slug": "lucas-adams"
      },
      {
+      "byHand": false,
       "name": "Simone Griffith",
       "notes": [],
       "slug": "simone-griffith"
      },
      {
+      "byHand": false,
       "name": "Benson Kwan",
       "notes": [],
       "slug": "benson-kwan"
      },
      {
+      "byHand": false,
       "name": "Jules Millin",
       "notes": [],
       "slug": "jules-millin"
      },
      {
+      "byHand": false,
       "name": "Mika Yasuda",
       "notes": [
        {
@@ -13943,6 +14314,7 @@
     "role": "cardiothoracic surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 46,
   "family": [],
   "firstCase": {
@@ -13962,26 +14334,31 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Jo Wilson",
       "notes": [],
       "slug": "jo-wilson"
      },
      {
+      "byHand": false,
       "name": "Shane Ross",
       "notes": [],
       "slug": "shane-ross"
      },
      {
+      "byHand": false,
       "name": "Leah Murphy",
       "notes": [],
       "slug": "leah-murphy"
      },
      {
+      "byHand": false,
       "name": "Stephanie Edwards",
       "notes": [],
       "slug": "stephanie-edwards"
      },
      {
+      "byHand": false,
       "name": "Heather Brooks",
       "notes": [
        {
@@ -13994,21 +14371,25 @@
       "slug": "heather-brooks"
      },
      {
+      "byHand": false,
       "name": "Susan",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Tina",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Stacey",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Irene",
       "notes": [],
       "slug": null
@@ -14162,6 +14543,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 49,
   "family": [
    {
@@ -14196,26 +14578,31 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Lucas Adams",
       "notes": [],
       "slug": "lucas-adams"
      },
      {
+      "byHand": false,
       "name": "Simone Griffith",
       "notes": [],
       "slug": "simone-griffith"
      },
      {
+      "byHand": false,
       "name": "Benson Kwan",
       "notes": [],
       "slug": "benson-kwan"
      },
      {
+      "byHand": false,
       "name": "Jules Millin",
       "notes": [],
       "slug": "jules-millin"
      },
      {
+      "byHand": false,
       "name": "Mika Yasuda",
       "notes": [
        {
@@ -14319,6 +14706,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 48,
   "family": [
    {
@@ -14367,26 +14755,31 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Lucas Adams",
       "notes": [],
       "slug": "lucas-adams"
      },
      {
+      "byHand": false,
       "name": "Simone Griffith",
       "notes": [],
       "slug": "simone-griffith"
      },
      {
+      "byHand": false,
       "name": "Benson Kwan",
       "notes": [],
       "slug": "benson-kwan"
      },
      {
+      "byHand": false,
       "name": "Jules Millin",
       "notes": [],
       "slug": "jules-millin"
      },
      {
+      "byHand": false,
       "name": "Mika Yasuda",
       "notes": [
        {
@@ -14531,6 +14924,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 46,
   "family": [],
   "firstCase": {
@@ -14550,26 +14944,31 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Jo Wilson",
       "notes": [],
       "slug": "jo-wilson"
      },
      {
+      "byHand": false,
       "name": "Shane Ross",
       "notes": [],
       "slug": "shane-ross"
      },
      {
+      "byHand": false,
       "name": "Leah Murphy",
       "notes": [],
       "slug": "leah-murphy"
      },
      {
+      "byHand": false,
       "name": "Stephanie Edwards",
       "notes": [],
       "slug": "stephanie-edwards"
      },
      {
+      "byHand": false,
       "name": "Heather Brooks",
       "notes": [
        {
@@ -14582,21 +14981,25 @@
       "slug": "heather-brooks"
      },
      {
+      "byHand": false,
       "name": "Susan",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Tina",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Stacey",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Irene",
       "notes": [],
       "slug": null
@@ -14730,6 +15133,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 49,
   "family": [
    {
@@ -14841,26 +15245,31 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Lucas Adams",
       "notes": [],
       "slug": "lucas-adams"
      },
      {
+      "byHand": false,
       "name": "Simone Griffith",
       "notes": [],
       "slug": "simone-griffith"
      },
      {
+      "byHand": false,
       "name": "Benson Kwan",
       "notes": [],
       "slug": "benson-kwan"
      },
      {
+      "byHand": false,
       "name": "Jules Millin",
       "notes": [],
       "slug": "jules-millin"
      },
      {
+      "byHand": false,
       "name": "Mika Yasuda",
       "notes": [
        {
@@ -15017,6 +15426,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 38,
   "family": [
    {
@@ -15044,26 +15454,31 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Lucas Adams",
       "notes": [],
       "slug": "lucas-adams"
      },
      {
+      "byHand": false,
       "name": "Simone Griffith",
       "notes": [],
       "slug": "simone-griffith"
      },
      {
+      "byHand": false,
       "name": "Benson Kwan",
       "notes": [],
       "slug": "benson-kwan"
      },
      {
+      "byHand": false,
       "name": "Jules Millin",
       "notes": [],
       "slug": "jules-millin"
      },
      {
+      "byHand": false,
       "name": "Mika Yasuda",
       "notes": [
        {
@@ -15180,6 +15595,7 @@
     "role": "cardiothoracic surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 48,
   "family": [
    {
@@ -15304,6 +15720,7 @@
     "role": "cardiothoracic surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 23,
   "family": [],
   "firstCase": {
@@ -15383,6 +15800,7 @@
     "role": "ob/gyn"
    }
   ],
+  "diedYear": null,
   "episodeCount": 122,
   "family": [
    {
@@ -15789,6 +16207,7 @@
     "role": "fetal surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 15,
   "family": [],
   "firstCase": {
@@ -15985,6 +16404,7 @@
     "role": "neurosurgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 65,
   "family": [
    {
@@ -16909,6 +17329,7 @@
     "role": "pediatric surgeon, acting as a general surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 36,
   "family": [
    {
@@ -17018,6 +17439,7 @@
     "role": "orthopedic surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 47,
   "family": [],
   "firstCase": {
@@ -17197,6 +17619,7 @@
     "role": "general surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 22,
   "family": [
    {
@@ -17224,26 +17647,31 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Jo Wilson",
       "notes": [],
       "slug": "jo-wilson"
      },
      {
+      "byHand": false,
       "name": "Shane Ross",
       "notes": [],
       "slug": "shane-ross"
      },
      {
+      "byHand": false,
       "name": "Leah Murphy",
       "notes": [],
       "slug": "leah-murphy"
      },
      {
+      "byHand": false,
       "name": "Stephanie Edwards",
       "notes": [],
       "slug": "stephanie-edwards"
      },
      {
+      "byHand": false,
       "name": "Heather Brooks",
       "notes": [
        {
@@ -17256,21 +17684,25 @@
       "slug": "heather-brooks"
      },
      {
+      "byHand": false,
       "name": "Susan",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Tina",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Stacey",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Irene",
       "notes": [],
       "slug": null
@@ -17359,6 +17791,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 27,
   "family": [],
   "firstCase": {
@@ -17378,6 +17811,7 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Sam Bello",
       "notes": [
        {
@@ -17390,16 +17824,19 @@
       "slug": "sam-bello"
      },
      {
+      "byHand": false,
       "name": "Levi Schmitt",
       "notes": [],
       "slug": "levi-schmitt"
      },
      {
+      "byHand": false,
       "name": "Casey Parker",
       "notes": [],
       "slug": "casey-parker"
      },
      {
+      "byHand": false,
       "name": "Dahlia Qadri",
       "notes": [
        {
@@ -17412,6 +17849,7 @@
       "slug": "dahlia-qadri"
      },
      {
+      "byHand": false,
       "name": "Vikram Roy",
       "notes": [
        {
@@ -17424,6 +17862,7 @@
       "slug": "vikram-roy"
      },
      {
+      "byHand": false,
       "name": "Taryn Helm",
       "notes": [],
       "slug": "taryn-helm"
@@ -17526,6 +17965,7 @@
     "role": "general surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 42,
   "family": [
    {
@@ -17687,6 +18127,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 30,
   "family": [],
   "firstCase": {
@@ -17713,6 +18154,7 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Sam Bello",
       "notes": [
        {
@@ -17725,16 +18167,19 @@
       "slug": "sam-bello"
      },
      {
+      "byHand": false,
       "name": "Levi Schmitt",
       "notes": [],
       "slug": "levi-schmitt"
      },
      {
+      "byHand": false,
       "name": "Casey Parker",
       "notes": [],
       "slug": "casey-parker"
      },
      {
+      "byHand": false,
       "name": "Dahlia Qadri",
       "notes": [
        {
@@ -17747,6 +18192,7 @@
       "slug": "dahlia-qadri"
      },
      {
+      "byHand": false,
       "name": "Vikram Roy",
       "notes": [
        {
@@ -17759,6 +18205,7 @@
       "slug": "vikram-roy"
      },
      {
+      "byHand": false,
       "name": "Taryn Helm",
       "notes": [],
       "slug": "taryn-helm"
@@ -18037,6 +18484,7 @@
     "role": "urologist"
    }
   ],
+  "diedYear": null,
   "episodeCount": 98,
   "family": [
    {
@@ -18167,7 +18615,11 @@
     "specialty": "Cardiothoracic Surgery"
    }
   ],
-  "titlesByHand": [],
+  "titlesByHand": [
+   {
+    "title": "Board chairman and founder of the Catherine Fox Foundation"
+   }
+  ],
   "wikiTitle": "Catherine Fox"
  },
  {
@@ -18183,6 +18635,7 @@
     "role": "pediatric surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 12,
   "family": [
    {
@@ -18261,6 +18714,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 20,
   "family": [],
   "firstCase": {
@@ -18434,6 +18888,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 36,
   "family": [
    {
@@ -18461,76 +18916,91 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Lexie Grey",
       "notes": [],
       "slug": "lexie-grey"
      },
      {
+      "byHand": false,
       "name": "Steve Mostow",
       "notes": [],
       "slug": "steve-mostow"
      },
      {
+      "byHand": false,
       "name": "Ryan Spalding",
       "notes": [],
       "slug": "ryan-spalding"
      },
      {
+      "byHand": false,
       "name": "Dani Mandvi",
       "notes": [],
       "slug": "dani-mandvi"
      },
      {
+      "byHand": false,
       "name": "Lucy",
       "notes": [],
       "slug": "lucy"
      },
      {
+      "byHand": false,
       "name": "Megan Nowland",
       "notes": [],
       "slug": "megan-nowland"
      },
      {
+      "byHand": false,
       "name": "George O’Malley",
       "notes": [],
       "slug": "george-o-malley"
      },
      {
+      "byHand": false,
       "name": "Claire",
       "notes": [],
       "slug": "claire-intern"
      },
      {
+      "byHand": false,
       "name": "Mitch",
       "notes": [],
       "slug": "mitch"
      },
      {
+      "byHand": false,
       "name": "Leo Byrider",
       "notes": [],
       "slug": "leo-byrider"
      },
      {
+      "byHand": false,
       "name": "Graciella Guzman",
       "notes": [],
       "slug": "graciella-guzman"
      },
      {
+      "byHand": false,
       "name": "Laura",
       "notes": [],
       "slug": "laura"
      },
      {
+      "byHand": false,
       "name": "James",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Pierce Halley",
       "notes": [],
       "slug": "pierce-halley"
      },
      {
+      "byHand": false,
       "name": "Norman Shales",
       "notes": [
        {
@@ -18543,6 +19013,7 @@
       "slug": "norman-shales"
      },
      {
+      "byHand": false,
       "name": "Sadie Harris",
       "notes": [
        {
@@ -18555,6 +19026,7 @@
       "slug": "sadie-harris"
      },
      {
+      "byHand": false,
       "name": "Intern Lisa",
       "notes": [],
       "slug": null
@@ -18661,6 +19133,7 @@
     "role": "surgical intern"
    }
   ],
+  "diedYear": null,
   "episodeCount": 19,
   "family": [],
   "firstCase": {
@@ -18687,41 +19160,49 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Andrew DeLuca",
       "notes": [],
       "slug": "andrew-deluca"
      },
      {
+      "byHand": false,
       "name": "Isaac Cross",
       "notes": [],
       "slug": "isaac-cross"
      },
      {
+      "byHand": false,
       "name": "Audrey Shaw",
       "notes": [],
       "slug": "audrey-shaw"
      },
      {
+      "byHand": false,
       "name": "Mitchell Spencer",
       "notes": [],
       "slug": "mitchell-spencer"
      },
      {
+      "byHand": false,
       "name": "Hannah Brody",
       "notes": [],
       "slug": "hannah-brody"
      },
      {
+      "byHand": false,
       "name": "Jason Mills",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Jessica Pahlavi",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Intern James",
       "notes": [],
       "slug": null
@@ -18807,6 +19288,7 @@
     "role": "psychiatrist"
    }
   ],
+  "diedYear": null,
   "episodeCount": 10,
   "family": [],
   "firstCase": {
@@ -20740,6 +21222,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 23,
   "family": [],
   "firstCase": {
@@ -20837,6 +21320,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": 2010,
   "episodeCount": 11,
   "family": [],
   "firstCase": {
@@ -20853,7 +21337,67 @@
     "Trauma Surgery"
    ]
   },
-  "internClasses": [],
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "byHand": false,
+      "name": "Meredith Grey",
+      "notes": [],
+      "slug": "meredith-grey"
+     },
+     {
+      "byHand": false,
+      "name": "Cristina Yang",
+      "notes": [],
+      "slug": "cristina-yang"
+     },
+     {
+      "byHand": false,
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "byHand": false,
+      "name": "Izzie Stevens",
+      "notes": [],
+      "slug": "izzie-stevens"
+     },
+     {
+      "byHand": false,
+      "name": "Alex Karev",
+      "notes": [],
+      "slug": "alex-karev"
+     },
+     {
+      "byHand": true,
+      "name": "Jackson Avery",
+      "notes": [],
+      "slug": "jackson-avery"
+     },
+     {
+      "byHand": true,
+      "name": "April Kepner",
+      "notes": [],
+      "slug": "april-kepner"
+     },
+     {
+      "byHand": true,
+      "name": "Reed Adamson",
+      "notes": [],
+      "slug": "reed-adamson"
+     },
+     {
+      "byHand": true,
+      "name": "Charles Percy",
+      "notes": [],
+      "slug": "charles-percy"
+     }
+    ],
+    "seasons": "Season 1, 2, and 3"
+   }
+  ],
   "name": "Reed Adamson",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a8/6x05-9.jpg/revision/latest?cb=20180402174929",
@@ -20927,6 +21471,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 20,
   "family": [],
   "firstCase": {
@@ -21031,6 +21576,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 20,
   "family": [],
   "firstCase": {
@@ -21050,41 +21596,49 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Andrew DeLuca",
       "notes": [],
       "slug": "andrew-deluca"
      },
      {
+      "byHand": false,
       "name": "Isaac Cross",
       "notes": [],
       "slug": "isaac-cross"
      },
      {
+      "byHand": false,
       "name": "Audrey Shaw",
       "notes": [],
       "slug": "audrey-shaw"
      },
      {
+      "byHand": false,
       "name": "Mitchell Spencer",
       "notes": [],
       "slug": "mitchell-spencer"
      },
      {
+      "byHand": false,
       "name": "Hannah Brody",
       "notes": [],
       "slug": "hannah-brody"
      },
      {
+      "byHand": false,
       "name": "Jason Mills",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Jessica Pahlavi",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Intern James",
       "notes": [],
       "slug": null
@@ -21165,6 +21719,7 @@
     "role": "perinatologist"
    }
   ],
+  "diedYear": null,
   "episodeCount": 8,
   "family": [],
   "firstCase": {
@@ -21970,6 +22525,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": 2010,
   "episodeCount": 14,
   "family": [],
   "firstCase": {
@@ -21991,7 +22547,67 @@
     "General Surgery"
    ]
   },
-  "internClasses": [],
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "byHand": false,
+      "name": "Meredith Grey",
+      "notes": [],
+      "slug": "meredith-grey"
+     },
+     {
+      "byHand": false,
+      "name": "Cristina Yang",
+      "notes": [],
+      "slug": "cristina-yang"
+     },
+     {
+      "byHand": false,
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "byHand": false,
+      "name": "Izzie Stevens",
+      "notes": [],
+      "slug": "izzie-stevens"
+     },
+     {
+      "byHand": false,
+      "name": "Alex Karev",
+      "notes": [],
+      "slug": "alex-karev"
+     },
+     {
+      "byHand": true,
+      "name": "Jackson Avery",
+      "notes": [],
+      "slug": "jackson-avery"
+     },
+     {
+      "byHand": true,
+      "name": "April Kepner",
+      "notes": [],
+      "slug": "april-kepner"
+     },
+     {
+      "byHand": true,
+      "name": "Reed Adamson",
+      "notes": [],
+      "slug": "reed-adamson"
+     },
+     {
+      "byHand": true,
+      "name": "Charles Percy",
+      "notes": [],
+      "slug": "charles-percy"
+     }
+    ],
+    "seasons": "Season 1, 2, and 3"
+   }
+  ],
   "name": "Charles Percy",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/33/6x23CharlesPercy.png/revision/latest?cb=20130716104401",
@@ -22061,6 +22677,7 @@
     "role": "psychiatrist"
    }
   ],
+  "diedYear": null,
   "episodeCount": 7,
   "family": [],
   "firstCase": {
@@ -23287,6 +23904,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 24,
   "family": [],
   "firstCase": {
@@ -23306,76 +23924,91 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Lexie Grey",
       "notes": [],
       "slug": "lexie-grey"
      },
      {
+      "byHand": false,
       "name": "Steve Mostow",
       "notes": [],
       "slug": "steve-mostow"
      },
      {
+      "byHand": false,
       "name": "Ryan Spalding",
       "notes": [],
       "slug": "ryan-spalding"
      },
      {
+      "byHand": false,
       "name": "Dani Mandvi",
       "notes": [],
       "slug": "dani-mandvi"
      },
      {
+      "byHand": false,
       "name": "Lucy",
       "notes": [],
       "slug": "lucy"
      },
      {
+      "byHand": false,
       "name": "Megan Nowland",
       "notes": [],
       "slug": "megan-nowland"
      },
      {
+      "byHand": false,
       "name": "George O’Malley",
       "notes": [],
       "slug": "george-o-malley"
      },
      {
+      "byHand": false,
       "name": "Claire",
       "notes": [],
       "slug": "claire-intern"
      },
      {
+      "byHand": false,
       "name": "Mitch",
       "notes": [],
       "slug": "mitch"
      },
      {
+      "byHand": false,
       "name": "Leo Byrider",
       "notes": [],
       "slug": "leo-byrider"
      },
      {
+      "byHand": false,
       "name": "Graciella Guzman",
       "notes": [],
       "slug": "graciella-guzman"
      },
      {
+      "byHand": false,
       "name": "Laura",
       "notes": [],
       "slug": "laura"
      },
      {
+      "byHand": false,
       "name": "James",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Pierce Halley",
       "notes": [],
       "slug": "pierce-halley"
      },
      {
+      "byHand": false,
       "name": "Norman Shales",
       "notes": [
        {
@@ -23388,6 +24021,7 @@
       "slug": "norman-shales"
      },
      {
+      "byHand": false,
       "name": "Sadie Harris",
       "notes": [
        {
@@ -23400,6 +24034,7 @@
       "slug": "sadie-harris"
      },
      {
+      "byHand": false,
       "name": "Intern Lisa",
       "notes": [],
       "slug": null
@@ -23469,6 +24104,7 @@
     "role": "neurosurgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 7,
   "family": [],
   "firstCase": {
@@ -23530,6 +24166,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 9,
   "family": [],
   "firstCase": {
@@ -23607,6 +24244,7 @@
     "role": "pediatric surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 8,
   "family": [],
   "firstCase": {
@@ -23726,6 +24364,7 @@
     "role": "surgical intern"
    }
   ],
+  "diedYear": null,
   "episodeCount": 8,
   "family": [],
   "firstCase": {
@@ -23747,76 +24386,91 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Lexie Grey",
       "notes": [],
       "slug": "lexie-grey"
      },
      {
+      "byHand": false,
       "name": "Steve Mostow",
       "notes": [],
       "slug": "steve-mostow"
      },
      {
+      "byHand": false,
       "name": "Ryan Spalding",
       "notes": [],
       "slug": "ryan-spalding"
      },
      {
+      "byHand": false,
       "name": "Dani Mandvi",
       "notes": [],
       "slug": "dani-mandvi"
      },
      {
+      "byHand": false,
       "name": "Lucy",
       "notes": [],
       "slug": "lucy"
      },
      {
+      "byHand": false,
       "name": "Megan Nowland",
       "notes": [],
       "slug": "megan-nowland"
      },
      {
+      "byHand": false,
       "name": "George O’Malley",
       "notes": [],
       "slug": "george-o-malley"
      },
      {
+      "byHand": false,
       "name": "Claire",
       "notes": [],
       "slug": "claire-intern"
      },
      {
+      "byHand": false,
       "name": "Mitch",
       "notes": [],
       "slug": "mitch"
      },
      {
+      "byHand": false,
       "name": "Leo Byrider",
       "notes": [],
       "slug": "leo-byrider"
      },
      {
+      "byHand": false,
       "name": "Graciella Guzman",
       "notes": [],
       "slug": "graciella-guzman"
      },
      {
+      "byHand": false,
       "name": "Laura",
       "notes": [],
       "slug": "laura"
      },
      {
+      "byHand": false,
       "name": "James",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Pierce Halley",
       "notes": [],
       "slug": "pierce-halley"
      },
      {
+      "byHand": false,
       "name": "Norman Shales",
       "notes": [
        {
@@ -23829,6 +24483,7 @@
       "slug": "norman-shales"
      },
      {
+      "byHand": false,
       "name": "Sadie Harris",
       "notes": [
        {
@@ -23841,6 +24496,7 @@
       "slug": "sadie-harris"
      },
      {
+      "byHand": false,
       "name": "Intern Lisa",
       "notes": [],
       "slug": null
@@ -23917,6 +24573,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 8,
   "family": [],
   "firstCase": {
@@ -23942,26 +24599,31 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Sara Ortiz",
       "notes": [],
       "slug": "sara-ortiz"
      },
      {
+      "byHand": false,
       "name": "Alma Ortiz",
       "notes": [],
       "slug": "alma-ortiz"
      },
      {
+      "byHand": false,
       "name": "James Chee",
       "notes": [],
       "slug": "james-chee"
      },
      {
+      "byHand": false,
       "name": "Reza Khan",
       "notes": [],
       "slug": "reza-khan"
      },
      {
+      "byHand": false,
       "name": "Jensen",
       "notes": [
        {
@@ -23974,6 +24636,7 @@
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Stewart",
       "notes": [
        {
@@ -24044,6 +24707,7 @@
     "role": "surgical intern"
    }
   ],
+  "diedYear": null,
   "episodeCount": 14,
   "family": [],
   "firstCase": {
@@ -24063,76 +24727,91 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Lexie Grey",
       "notes": [],
       "slug": "lexie-grey"
      },
      {
+      "byHand": false,
       "name": "Steve Mostow",
       "notes": [],
       "slug": "steve-mostow"
      },
      {
+      "byHand": false,
       "name": "Ryan Spalding",
       "notes": [],
       "slug": "ryan-spalding"
      },
      {
+      "byHand": false,
       "name": "Dani Mandvi",
       "notes": [],
       "slug": "dani-mandvi"
      },
      {
+      "byHand": false,
       "name": "Lucy",
       "notes": [],
       "slug": "lucy"
      },
      {
+      "byHand": false,
       "name": "Megan Nowland",
       "notes": [],
       "slug": "megan-nowland"
      },
      {
+      "byHand": false,
       "name": "George O’Malley",
       "notes": [],
       "slug": "george-o-malley"
      },
      {
+      "byHand": false,
       "name": "Claire",
       "notes": [],
       "slug": "claire-intern"
      },
      {
+      "byHand": false,
       "name": "Mitch",
       "notes": [],
       "slug": "mitch"
      },
      {
+      "byHand": false,
       "name": "Leo Byrider",
       "notes": [],
       "slug": "leo-byrider"
      },
      {
+      "byHand": false,
       "name": "Graciella Guzman",
       "notes": [],
       "slug": "graciella-guzman"
      },
      {
+      "byHand": false,
       "name": "Laura",
       "notes": [],
       "slug": "laura"
      },
      {
+      "byHand": false,
       "name": "James",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Pierce Halley",
       "notes": [],
       "slug": "pierce-halley"
      },
      {
+      "byHand": false,
       "name": "Norman Shales",
       "notes": [
        {
@@ -24145,6 +24824,7 @@
       "slug": "norman-shales"
      },
      {
+      "byHand": false,
       "name": "Sadie Harris",
       "notes": [
        {
@@ -24157,6 +24837,7 @@
       "slug": "sadie-harris"
      },
      {
+      "byHand": false,
       "name": "Intern Lisa",
       "notes": [],
       "slug": null
@@ -24217,6 +24898,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 11,
   "family": [
    {
@@ -24244,26 +24926,31 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Sara Ortiz",
       "notes": [],
       "slug": "sara-ortiz"
      },
      {
+      "byHand": false,
       "name": "Alma Ortiz",
       "notes": [],
       "slug": "alma-ortiz"
      },
      {
+      "byHand": false,
       "name": "James Chee",
       "notes": [],
       "slug": "james-chee"
      },
      {
+      "byHand": false,
       "name": "Reza Khan",
       "notes": [],
       "slug": "reza-khan"
      },
      {
+      "byHand": false,
       "name": "Jensen",
       "notes": [
        {
@@ -24276,6 +24963,7 @@
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Stewart",
       "notes": [
        {
@@ -24424,6 +25112,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 10,
   "family": [
    {
@@ -24523,6 +25212,7 @@
     "role": "orthopedic surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 11,
   "family": [],
   "firstCase": {
@@ -24605,6 +25295,7 @@
     "role": "ob/gyn resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 3,
   "family": [],
   "firstCase": {
@@ -24670,6 +25361,7 @@
     "role": "surgical intern"
    }
   ],
+  "diedYear": null,
   "episodeCount": 19,
   "family": [],
   "firstCase": {
@@ -24689,76 +25381,91 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Lexie Grey",
       "notes": [],
       "slug": "lexie-grey"
      },
      {
+      "byHand": false,
       "name": "Steve Mostow",
       "notes": [],
       "slug": "steve-mostow"
      },
      {
+      "byHand": false,
       "name": "Ryan Spalding",
       "notes": [],
       "slug": "ryan-spalding"
      },
      {
+      "byHand": false,
       "name": "Dani Mandvi",
       "notes": [],
       "slug": "dani-mandvi"
      },
      {
+      "byHand": false,
       "name": "Lucy",
       "notes": [],
       "slug": "lucy"
      },
      {
+      "byHand": false,
       "name": "Megan Nowland",
       "notes": [],
       "slug": "megan-nowland"
      },
      {
+      "byHand": false,
       "name": "George O’Malley",
       "notes": [],
       "slug": "george-o-malley"
      },
      {
+      "byHand": false,
       "name": "Claire",
       "notes": [],
       "slug": "claire-intern"
      },
      {
+      "byHand": false,
       "name": "Mitch",
       "notes": [],
       "slug": "mitch"
      },
      {
+      "byHand": false,
       "name": "Leo Byrider",
       "notes": [],
       "slug": "leo-byrider"
      },
      {
+      "byHand": false,
       "name": "Graciella Guzman",
       "notes": [],
       "slug": "graciella-guzman"
      },
      {
+      "byHand": false,
       "name": "Laura",
       "notes": [],
       "slug": "laura"
      },
      {
+      "byHand": false,
       "name": "James",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Pierce Halley",
       "notes": [],
       "slug": "pierce-halley"
      },
      {
+      "byHand": false,
       "name": "Norman Shales",
       "notes": [
        {
@@ -24771,6 +25478,7 @@
       "slug": "norman-shales"
      },
      {
+      "byHand": false,
       "name": "Sadie Harris",
       "notes": [
        {
@@ -24783,6 +25491,7 @@
       "slug": "sadie-harris"
      },
      {
+      "byHand": false,
       "name": "Intern Lisa",
       "notes": [],
       "slug": null
@@ -24875,6 +25584,7 @@
     "role": "surgical intern"
    }
   ],
+  "diedYear": null,
   "episodeCount": 26,
   "family": [
    {
@@ -24902,76 +25612,91 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Lexie Grey",
       "notes": [],
       "slug": "lexie-grey"
      },
      {
+      "byHand": false,
       "name": "Steve Mostow",
       "notes": [],
       "slug": "steve-mostow"
      },
      {
+      "byHand": false,
       "name": "Ryan Spalding",
       "notes": [],
       "slug": "ryan-spalding"
      },
      {
+      "byHand": false,
       "name": "Dani Mandvi",
       "notes": [],
       "slug": "dani-mandvi"
      },
      {
+      "byHand": false,
       "name": "Lucy",
       "notes": [],
       "slug": "lucy"
      },
      {
+      "byHand": false,
       "name": "Megan Nowland",
       "notes": [],
       "slug": "megan-nowland"
      },
      {
+      "byHand": false,
       "name": "George O’Malley",
       "notes": [],
       "slug": "george-o-malley"
      },
      {
+      "byHand": false,
       "name": "Claire",
       "notes": [],
       "slug": "claire-intern"
      },
      {
+      "byHand": false,
       "name": "Mitch",
       "notes": [],
       "slug": "mitch"
      },
      {
+      "byHand": false,
       "name": "Leo Byrider",
       "notes": [],
       "slug": "leo-byrider"
      },
      {
+      "byHand": false,
       "name": "Graciella Guzman",
       "notes": [],
       "slug": "graciella-guzman"
      },
      {
+      "byHand": false,
       "name": "Laura",
       "notes": [],
       "slug": "laura"
      },
      {
+      "byHand": false,
       "name": "James",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Pierce Halley",
       "notes": [],
       "slug": "pierce-halley"
      },
      {
+      "byHand": false,
       "name": "Norman Shales",
       "notes": [
        {
@@ -24984,6 +25709,7 @@
       "slug": "norman-shales"
      },
      {
+      "byHand": false,
       "name": "Sadie Harris",
       "notes": [
        {
@@ -24996,6 +25722,7 @@
       "slug": "sadie-harris"
      },
      {
+      "byHand": false,
       "name": "Intern Lisa",
       "notes": [],
       "slug": null
@@ -25061,6 +25788,7 @@
     "role": "surgical intern"
    }
   ],
+  "diedYear": null,
   "episodeCount": 6,
   "family": [],
   "firstCase": {
@@ -25087,41 +25815,49 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Andrew DeLuca",
       "notes": [],
       "slug": "andrew-deluca"
      },
      {
+      "byHand": false,
       "name": "Isaac Cross",
       "notes": [],
       "slug": "isaac-cross"
      },
      {
+      "byHand": false,
       "name": "Audrey Shaw",
       "notes": [],
       "slug": "audrey-shaw"
      },
      {
+      "byHand": false,
       "name": "Mitchell Spencer",
       "notes": [],
       "slug": "mitchell-spencer"
      },
      {
+      "byHand": false,
       "name": "Hannah Brody",
       "notes": [],
       "slug": "hannah-brody"
      },
      {
+      "byHand": false,
       "name": "Jason Mills",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Jessica Pahlavi",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Intern James",
       "notes": [],
       "slug": null
@@ -25220,6 +25956,7 @@
     "role": "surgical intern"
    }
   ],
+  "diedYear": null,
   "episodeCount": 22,
   "family": [],
   "firstCase": {
@@ -25239,76 +25976,91 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Lexie Grey",
       "notes": [],
       "slug": "lexie-grey"
      },
      {
+      "byHand": false,
       "name": "Steve Mostow",
       "notes": [],
       "slug": "steve-mostow"
      },
      {
+      "byHand": false,
       "name": "Ryan Spalding",
       "notes": [],
       "slug": "ryan-spalding"
      },
      {
+      "byHand": false,
       "name": "Dani Mandvi",
       "notes": [],
       "slug": "dani-mandvi"
      },
      {
+      "byHand": false,
       "name": "Lucy",
       "notes": [],
       "slug": "lucy"
      },
      {
+      "byHand": false,
       "name": "Megan Nowland",
       "notes": [],
       "slug": "megan-nowland"
      },
      {
+      "byHand": false,
       "name": "George O’Malley",
       "notes": [],
       "slug": "george-o-malley"
      },
      {
+      "byHand": false,
       "name": "Claire",
       "notes": [],
       "slug": "claire-intern"
      },
      {
+      "byHand": false,
       "name": "Mitch",
       "notes": [],
       "slug": "mitch"
      },
      {
+      "byHand": false,
       "name": "Leo Byrider",
       "notes": [],
       "slug": "leo-byrider"
      },
      {
+      "byHand": false,
       "name": "Graciella Guzman",
       "notes": [],
       "slug": "graciella-guzman"
      },
      {
+      "byHand": false,
       "name": "Laura",
       "notes": [],
       "slug": "laura"
      },
      {
+      "byHand": false,
       "name": "James",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Pierce Halley",
       "notes": [],
       "slug": "pierce-halley"
      },
      {
+      "byHand": false,
       "name": "Norman Shales",
       "notes": [
        {
@@ -25321,6 +26073,7 @@
       "slug": "norman-shales"
      },
      {
+      "byHand": false,
       "name": "Sadie Harris",
       "notes": [
        {
@@ -25333,6 +26086,7 @@
       "slug": "sadie-harris"
      },
      {
+      "byHand": false,
       "name": "Intern Lisa",
       "notes": [],
       "slug": null
@@ -25393,6 +26147,7 @@
     "role": "psychiatric resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 8,
   "family": [],
   "firstCase": {
@@ -25470,6 +26225,7 @@
     "role": "surgical oncologist"
    }
   ],
+  "diedYear": null,
   "episodeCount": 5,
   "family": [],
   "firstCase": {
@@ -25713,6 +26469,7 @@
     "role": "surgical intern"
    }
   ],
+  "diedYear": null,
   "episodeCount": 16,
   "family": [
    {
@@ -25741,6 +26498,7 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Sam Bello",
       "notes": [
        {
@@ -25753,16 +26511,19 @@
       "slug": "sam-bello"
      },
      {
+      "byHand": false,
       "name": "Levi Schmitt",
       "notes": [],
       "slug": "levi-schmitt"
      },
      {
+      "byHand": false,
       "name": "Casey Parker",
       "notes": [],
       "slug": "casey-parker"
      },
      {
+      "byHand": false,
       "name": "Dahlia Qadri",
       "notes": [
        {
@@ -25775,6 +26536,7 @@
       "slug": "dahlia-qadri"
      },
      {
+      "byHand": false,
       "name": "Vikram Roy",
       "notes": [
        {
@@ -25787,6 +26549,7 @@
       "slug": "vikram-roy"
      },
      {
+      "byHand": false,
       "name": "Taryn Helm",
       "notes": [],
       "slug": "taryn-helm"
@@ -25859,6 +26622,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 8,
   "family": [],
   "firstCase": {
@@ -25878,26 +26642,31 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Sara Ortiz",
       "notes": [],
       "slug": "sara-ortiz"
      },
      {
+      "byHand": false,
       "name": "Alma Ortiz",
       "notes": [],
       "slug": "alma-ortiz"
      },
      {
+      "byHand": false,
       "name": "James Chee",
       "notes": [],
       "slug": "james-chee"
      },
      {
+      "byHand": false,
       "name": "Reza Khan",
       "notes": [],
       "slug": "reza-khan"
      },
      {
+      "byHand": false,
       "name": "Jensen",
       "notes": [
        {
@@ -25910,6 +26679,7 @@
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Stewart",
       "notes": [
        {
@@ -25982,6 +26752,7 @@
     "role": "cardiothoracic surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 4,
   "family": [],
   "firstCase": {
@@ -26045,6 +26816,7 @@
     "role": "er resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 10,
   "family": [],
   "firstCase": {
@@ -26106,6 +26878,7 @@
     "role": "surgical intern"
    }
   ],
+  "diedYear": null,
   "episodeCount": 19,
   "family": [],
   "firstCase": {
@@ -26125,76 +26898,91 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Lexie Grey",
       "notes": [],
       "slug": "lexie-grey"
      },
      {
+      "byHand": false,
       "name": "Steve Mostow",
       "notes": [],
       "slug": "steve-mostow"
      },
      {
+      "byHand": false,
       "name": "Ryan Spalding",
       "notes": [],
       "slug": "ryan-spalding"
      },
      {
+      "byHand": false,
       "name": "Dani Mandvi",
       "notes": [],
       "slug": "dani-mandvi"
      },
      {
+      "byHand": false,
       "name": "Lucy",
       "notes": [],
       "slug": "lucy"
      },
      {
+      "byHand": false,
       "name": "Megan Nowland",
       "notes": [],
       "slug": "megan-nowland"
      },
      {
+      "byHand": false,
       "name": "George O’Malley",
       "notes": [],
       "slug": "george-o-malley"
      },
      {
+      "byHand": false,
       "name": "Claire",
       "notes": [],
       "slug": "claire-intern"
      },
      {
+      "byHand": false,
       "name": "Mitch",
       "notes": [],
       "slug": "mitch"
      },
      {
+      "byHand": false,
       "name": "Leo Byrider",
       "notes": [],
       "slug": "leo-byrider"
      },
      {
+      "byHand": false,
       "name": "Graciella Guzman",
       "notes": [],
       "slug": "graciella-guzman"
      },
      {
+      "byHand": false,
       "name": "Laura",
       "notes": [],
       "slug": "laura"
      },
      {
+      "byHand": false,
       "name": "James",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Pierce Halley",
       "notes": [],
       "slug": "pierce-halley"
      },
      {
+      "byHand": false,
       "name": "Norman Shales",
       "notes": [
        {
@@ -26207,6 +26995,7 @@
       "slug": "norman-shales"
      },
      {
+      "byHand": false,
       "name": "Sadie Harris",
       "notes": [
        {
@@ -26219,6 +27008,7 @@
       "slug": "sadie-harris"
      },
      {
+      "byHand": false,
       "name": "Intern Lisa",
       "notes": [],
       "slug": null
@@ -26401,6 +27191,7 @@
     "role": "trauma surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 17,
   "family": [
    {
@@ -26521,6 +27312,7 @@
     "role": "surgical intern"
    }
   ],
+  "diedYear": null,
   "episodeCount": 16,
   "family": [],
   "firstCase": {
@@ -26540,76 +27332,91 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Lexie Grey",
       "notes": [],
       "slug": "lexie-grey"
      },
      {
+      "byHand": false,
       "name": "Steve Mostow",
       "notes": [],
       "slug": "steve-mostow"
      },
      {
+      "byHand": false,
       "name": "Ryan Spalding",
       "notes": [],
       "slug": "ryan-spalding"
      },
      {
+      "byHand": false,
       "name": "Dani Mandvi",
       "notes": [],
       "slug": "dani-mandvi"
      },
      {
+      "byHand": false,
       "name": "Lucy",
       "notes": [],
       "slug": "lucy"
      },
      {
+      "byHand": false,
       "name": "Megan Nowland",
       "notes": [],
       "slug": "megan-nowland"
      },
      {
+      "byHand": false,
       "name": "George O’Malley",
       "notes": [],
       "slug": "george-o-malley"
      },
      {
+      "byHand": false,
       "name": "Claire",
       "notes": [],
       "slug": "claire-intern"
      },
      {
+      "byHand": false,
       "name": "Mitch",
       "notes": [],
       "slug": "mitch"
      },
      {
+      "byHand": false,
       "name": "Leo Byrider",
       "notes": [],
       "slug": "leo-byrider"
      },
      {
+      "byHand": false,
       "name": "Graciella Guzman",
       "notes": [],
       "slug": "graciella-guzman"
      },
      {
+      "byHand": false,
       "name": "Laura",
       "notes": [],
       "slug": "laura"
      },
      {
+      "byHand": false,
       "name": "James",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Pierce Halley",
       "notes": [],
       "slug": "pierce-halley"
      },
      {
+      "byHand": false,
       "name": "Norman Shales",
       "notes": [
        {
@@ -26622,6 +27429,7 @@
       "slug": "norman-shales"
      },
      {
+      "byHand": false,
       "name": "Sadie Harris",
       "notes": [
        {
@@ -26634,6 +27442,7 @@
       "slug": "sadie-harris"
      },
      {
+      "byHand": false,
       "name": "Intern Lisa",
       "notes": [],
       "slug": null
@@ -26683,6 +27492,7 @@
     "role": "surgical intern"
    }
   ],
+  "diedYear": null,
   "episodeCount": 18,
   "family": [],
   "firstCase": {
@@ -26702,76 +27512,91 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Lexie Grey",
       "notes": [],
       "slug": "lexie-grey"
      },
      {
+      "byHand": false,
       "name": "Steve Mostow",
       "notes": [],
       "slug": "steve-mostow"
      },
      {
+      "byHand": false,
       "name": "Ryan Spalding",
       "notes": [],
       "slug": "ryan-spalding"
      },
      {
+      "byHand": false,
       "name": "Dani Mandvi",
       "notes": [],
       "slug": "dani-mandvi"
      },
      {
+      "byHand": false,
       "name": "Lucy",
       "notes": [],
       "slug": "lucy"
      },
      {
+      "byHand": false,
       "name": "Megan Nowland",
       "notes": [],
       "slug": "megan-nowland"
      },
      {
+      "byHand": false,
       "name": "George O’Malley",
       "notes": [],
       "slug": "george-o-malley"
      },
      {
+      "byHand": false,
       "name": "Claire",
       "notes": [],
       "slug": "claire-intern"
      },
      {
+      "byHand": false,
       "name": "Mitch",
       "notes": [],
       "slug": "mitch"
      },
      {
+      "byHand": false,
       "name": "Leo Byrider",
       "notes": [],
       "slug": "leo-byrider"
      },
      {
+      "byHand": false,
       "name": "Graciella Guzman",
       "notes": [],
       "slug": "graciella-guzman"
      },
      {
+      "byHand": false,
       "name": "Laura",
       "notes": [],
       "slug": "laura"
      },
      {
+      "byHand": false,
       "name": "James",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Pierce Halley",
       "notes": [],
       "slug": "pierce-halley"
      },
      {
+      "byHand": false,
       "name": "Norman Shales",
       "notes": [
        {
@@ -26784,6 +27609,7 @@
       "slug": "norman-shales"
      },
      {
+      "byHand": false,
       "name": "Sadie Harris",
       "notes": [
        {
@@ -26796,6 +27622,7 @@
       "slug": "sadie-harris"
      },
      {
+      "byHand": false,
       "name": "Intern Lisa",
       "notes": [],
       "slug": null
@@ -26853,6 +27680,7 @@
     "role": "surgical intern"
    }
   ],
+  "diedYear": null,
   "episodeCount": 9,
   "family": [],
   "firstCase": {
@@ -26872,76 +27700,91 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Lexie Grey",
       "notes": [],
       "slug": "lexie-grey"
      },
      {
+      "byHand": false,
       "name": "Steve Mostow",
       "notes": [],
       "slug": "steve-mostow"
      },
      {
+      "byHand": false,
       "name": "Ryan Spalding",
       "notes": [],
       "slug": "ryan-spalding"
      },
      {
+      "byHand": false,
       "name": "Dani Mandvi",
       "notes": [],
       "slug": "dani-mandvi"
      },
      {
+      "byHand": false,
       "name": "Lucy",
       "notes": [],
       "slug": "lucy"
      },
      {
+      "byHand": false,
       "name": "Megan Nowland",
       "notes": [],
       "slug": "megan-nowland"
      },
      {
+      "byHand": false,
       "name": "George O’Malley",
       "notes": [],
       "slug": "george-o-malley"
      },
      {
+      "byHand": false,
       "name": "Claire",
       "notes": [],
       "slug": "claire-intern"
      },
      {
+      "byHand": false,
       "name": "Mitch",
       "notes": [],
       "slug": "mitch"
      },
      {
+      "byHand": false,
       "name": "Leo Byrider",
       "notes": [],
       "slug": "leo-byrider"
      },
      {
+      "byHand": false,
       "name": "Graciella Guzman",
       "notes": [],
       "slug": "graciella-guzman"
      },
      {
+      "byHand": false,
       "name": "Laura",
       "notes": [],
       "slug": "laura"
      },
      {
+      "byHand": false,
       "name": "James",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Pierce Halley",
       "notes": [],
       "slug": "pierce-halley"
      },
      {
+      "byHand": false,
       "name": "Norman Shales",
       "notes": [
        {
@@ -26954,6 +27797,7 @@
       "slug": "norman-shales"
      },
      {
+      "byHand": false,
       "name": "Sadie Harris",
       "notes": [
        {
@@ -26966,6 +27810,7 @@
       "slug": "sadie-harris"
      },
      {
+      "byHand": false,
       "name": "Intern Lisa",
       "notes": [],
       "slug": null
@@ -27027,6 +27872,7 @@
     "role": "surgical intern"
    }
   ],
+  "diedYear": null,
   "episodeCount": 12,
   "family": [],
   "firstCase": {
@@ -27047,6 +27893,7 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Sam Bello",
       "notes": [
        {
@@ -27059,16 +27906,19 @@
       "slug": "sam-bello"
      },
      {
+      "byHand": false,
       "name": "Levi Schmitt",
       "notes": [],
       "slug": "levi-schmitt"
      },
      {
+      "byHand": false,
       "name": "Casey Parker",
       "notes": [],
       "slug": "casey-parker"
      },
      {
+      "byHand": false,
       "name": "Dahlia Qadri",
       "notes": [
        {
@@ -27081,6 +27931,7 @@
       "slug": "dahlia-qadri"
      },
      {
+      "byHand": false,
       "name": "Vikram Roy",
       "notes": [
        {
@@ -27093,6 +27944,7 @@
       "slug": "vikram-roy"
      },
      {
+      "byHand": false,
       "name": "Taryn Helm",
       "notes": [],
       "slug": "taryn-helm"
@@ -27161,6 +28013,7 @@
     "role": "general surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 11,
   "family": [],
   "firstCase": {
@@ -27228,6 +28081,7 @@
     "role": "ob/gyn"
    }
   ],
+  "diedYear": null,
   "episodeCount": 2,
   "family": [],
   "firstCase": {
@@ -28572,6 +29426,7 @@
     "role": "surgical intern"
    }
   ],
+  "diedYear": null,
   "episodeCount": 3,
   "family": [],
   "firstCase": {
@@ -28649,6 +29504,7 @@
     "role": "ob/gyn"
    }
   ],
+  "diedYear": null,
   "episodeCount": 3,
   "family": [],
   "firstCase": {
@@ -29069,6 +29925,7 @@
     "role": "general surgeon"
    }
   ],
+  "diedYear": 2007,
   "episodeCount": 30,
   "family": [
    {
@@ -29210,6 +30067,7 @@
     "role": "ob/gyn resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 7,
   "family": [],
   "firstCase": {
@@ -29279,6 +30137,7 @@
     "role": "plastic surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 5,
   "family": [],
   "firstCase": {
@@ -29352,6 +30211,7 @@
     "role": "surgical intern"
    }
   ],
+  "diedYear": null,
   "episodeCount": 4,
   "family": [],
   "firstCase": {
@@ -29371,76 +30231,91 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Lexie Grey",
       "notes": [],
       "slug": "lexie-grey"
      },
      {
+      "byHand": false,
       "name": "Steve Mostow",
       "notes": [],
       "slug": "steve-mostow"
      },
      {
+      "byHand": false,
       "name": "Ryan Spalding",
       "notes": [],
       "slug": "ryan-spalding"
      },
      {
+      "byHand": false,
       "name": "Dani Mandvi",
       "notes": [],
       "slug": "dani-mandvi"
      },
      {
+      "byHand": false,
       "name": "Lucy",
       "notes": [],
       "slug": "lucy"
      },
      {
+      "byHand": false,
       "name": "Megan Nowland",
       "notes": [],
       "slug": "megan-nowland"
      },
      {
+      "byHand": false,
       "name": "George O’Malley",
       "notes": [],
       "slug": "george-o-malley"
      },
      {
+      "byHand": false,
       "name": "Claire",
       "notes": [],
       "slug": "claire-intern"
      },
      {
+      "byHand": false,
       "name": "Mitch",
       "notes": [],
       "slug": "mitch"
      },
      {
+      "byHand": false,
       "name": "Leo Byrider",
       "notes": [],
       "slug": "leo-byrider"
      },
      {
+      "byHand": false,
       "name": "Graciella Guzman",
       "notes": [],
       "slug": "graciella-guzman"
      },
      {
+      "byHand": false,
       "name": "Laura",
       "notes": [],
       "slug": "laura"
      },
      {
+      "byHand": false,
       "name": "James",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Pierce Halley",
       "notes": [],
       "slug": "pierce-halley"
      },
      {
+      "byHand": false,
       "name": "Norman Shales",
       "notes": [
        {
@@ -29453,6 +30328,7 @@
       "slug": "norman-shales"
      },
      {
+      "byHand": false,
       "name": "Sadie Harris",
       "notes": [
        {
@@ -29465,6 +30341,7 @@
       "slug": "sadie-harris"
      },
      {
+      "byHand": false,
       "name": "Intern Lisa",
       "notes": [],
       "slug": null
@@ -29541,6 +30418,7 @@
     "role": "surgical intern"
    }
   ],
+  "diedYear": null,
   "episodeCount": 3,
   "family": [],
   "firstCase": {
@@ -29560,76 +30438,91 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Lexie Grey",
       "notes": [],
       "slug": "lexie-grey"
      },
      {
+      "byHand": false,
       "name": "Steve Mostow",
       "notes": [],
       "slug": "steve-mostow"
      },
      {
+      "byHand": false,
       "name": "Ryan Spalding",
       "notes": [],
       "slug": "ryan-spalding"
      },
      {
+      "byHand": false,
       "name": "Dani Mandvi",
       "notes": [],
       "slug": "dani-mandvi"
      },
      {
+      "byHand": false,
       "name": "Lucy",
       "notes": [],
       "slug": "lucy"
      },
      {
+      "byHand": false,
       "name": "Megan Nowland",
       "notes": [],
       "slug": "megan-nowland"
      },
      {
+      "byHand": false,
       "name": "George O’Malley",
       "notes": [],
       "slug": "george-o-malley"
      },
      {
+      "byHand": false,
       "name": "Claire",
       "notes": [],
       "slug": "claire-intern"
      },
      {
+      "byHand": false,
       "name": "Mitch",
       "notes": [],
       "slug": "mitch"
      },
      {
+      "byHand": false,
       "name": "Leo Byrider",
       "notes": [],
       "slug": "leo-byrider"
      },
      {
+      "byHand": false,
       "name": "Graciella Guzman",
       "notes": [],
       "slug": "graciella-guzman"
      },
      {
+      "byHand": false,
       "name": "Laura",
       "notes": [],
       "slug": "laura"
      },
      {
+      "byHand": false,
       "name": "James",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Pierce Halley",
       "notes": [],
       "slug": "pierce-halley"
      },
      {
+      "byHand": false,
       "name": "Norman Shales",
       "notes": [
        {
@@ -29642,6 +30535,7 @@
       "slug": "norman-shales"
      },
      {
+      "byHand": false,
       "name": "Sadie Harris",
       "notes": [
        {
@@ -29654,6 +30548,7 @@
       "slug": "sadie-harris"
      },
      {
+      "byHand": false,
       "name": "Intern Lisa",
       "notes": [],
       "slug": null
@@ -29714,6 +30609,7 @@
     "role": "cardiothoracic surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 3,
   "family": [],
   "firstCase": {
@@ -29783,6 +30679,7 @@
     "role": "surgical intern"
    }
   ],
+  "diedYear": null,
   "episodeCount": 3,
   "family": [
    {
@@ -29811,26 +30708,31 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Sara Ortiz",
       "notes": [],
       "slug": "sara-ortiz"
      },
      {
+      "byHand": false,
       "name": "Alma Ortiz",
       "notes": [],
       "slug": "alma-ortiz"
      },
      {
+      "byHand": false,
       "name": "James Chee",
       "notes": [],
       "slug": "james-chee"
      },
      {
+      "byHand": false,
       "name": "Reza Khan",
       "notes": [],
       "slug": "reza-khan"
      },
      {
+      "byHand": false,
       "name": "Jensen",
       "notes": [
        {
@@ -29843,6 +30745,7 @@
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Stewart",
       "notes": [
        {
@@ -29907,6 +30810,7 @@
     "role": "surgical intern"
    }
   ],
+  "diedYear": null,
   "episodeCount": 2,
   "family": [],
   "firstCase": {
@@ -29933,41 +30837,49 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Andrew DeLuca",
       "notes": [],
       "slug": "andrew-deluca"
      },
      {
+      "byHand": false,
       "name": "Isaac Cross",
       "notes": [],
       "slug": "isaac-cross"
      },
      {
+      "byHand": false,
       "name": "Audrey Shaw",
       "notes": [],
       "slug": "audrey-shaw"
      },
      {
+      "byHand": false,
       "name": "Mitchell Spencer",
       "notes": [],
       "slug": "mitchell-spencer"
      },
      {
+      "byHand": false,
       "name": "Hannah Brody",
       "notes": [],
       "slug": "hannah-brody"
      },
      {
+      "byHand": false,
       "name": "Jason Mills",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Jessica Pahlavi",
       "notes": [],
       "slug": null
      },
      {
+      "byHand": false,
       "name": "Intern James",
       "notes": [],
       "slug": null
@@ -30025,6 +30937,7 @@
     "role": "psychiatrist"
    }
   ],
+  "diedYear": null,
   "episodeCount": 2,
   "family": [],
   "firstCase": {
@@ -30193,6 +31106,7 @@
     "role": "dermatology resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 2,
   "family": [],
   "firstCase": {
@@ -30264,6 +31178,7 @@
     "role": "cardiothoracic surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 4,
   "family": [
    {
@@ -30334,6 +31249,7 @@
     "role": "cardiothoracic surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 2,
   "family": [],
   "firstCase": {
@@ -30391,6 +31307,7 @@
     "role": "anesthesiologist"
    }
   ],
+  "diedYear": null,
   "episodeCount": 3,
   "family": [],
   "firstCase": {
@@ -30464,6 +31381,7 @@
     "role": "neurosurgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 2,
   "family": [],
   "firstCase": {
@@ -30528,6 +31446,7 @@
     "role": "anesthesiologist"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -30590,6 +31509,7 @@
     "role": "psychiatry resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 2,
   "family": [],
   "firstCase": {
@@ -30656,6 +31576,7 @@
     "role": "surgical intern"
    }
   ],
+  "diedYear": null,
   "episodeCount": 3,
   "family": [],
   "firstCase": {
@@ -30675,11 +31596,13 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Logan",
       "notes": [],
       "slug": "logan"
      },
      {
+      "byHand": false,
       "name": "Morgan Peterson",
       "notes": [],
       "slug": "morgan-peterson"
@@ -30733,6 +31656,7 @@
     "role": "ob/gyn resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 2,
   "family": [],
   "firstCase": {
@@ -30832,6 +31756,7 @@
   "caseCount": 1,
   "connections": [],
   "creditedAs": [],
+  "diedYear": null,
   "episodeCount": 5,
   "family": [],
   "firstCase": {
@@ -30901,6 +31826,7 @@
     "role": "nephrologist"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -30969,6 +31895,7 @@
     "role": "infectious disease resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -31026,6 +31953,7 @@
     "role": "prosthetist"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -31794,6 +32722,7 @@
     "role": "occupational therapist"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -33174,6 +34103,7 @@
   "caseCount": 1,
   "connections": [],
   "creditedAs": [],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -33229,6 +34159,7 @@
   "caseCount": 1,
   "connections": [],
   "creditedAs": [],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -33286,6 +34217,7 @@
     "role": "urologist"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -33394,6 +34326,7 @@
     "role": "psychiatrist"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -33456,6 +34389,7 @@
     "role": "ob/gyn resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -33513,6 +34447,7 @@
     "role": "ob/gyn"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -33580,6 +34515,7 @@
     "role": "ob/gyn"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -33642,6 +34578,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -33710,6 +34647,7 @@
     "role": "pathology resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -33772,6 +34710,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -33829,6 +34768,7 @@
     "role": "neurosurgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -34272,6 +35212,7 @@
     "role": "psychiatrist"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -34334,6 +35275,7 @@
     "role": "ob/gyn resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -34396,6 +35338,7 @@
     "role": "oncology resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -34539,6 +35482,7 @@
     "role": "ent"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -34612,6 +35556,7 @@
     "role": "anesthesiologist"
    }
   ],
+  "diedYear": null,
   "episodeCount": 51,
   "family": [],
   "firstCase": {
@@ -34674,6 +35619,7 @@
     "role": "urologist"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -34731,6 +35677,7 @@
     "role": "psychiatrist"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -34818,6 +35765,7 @@
     "role": "pathologist"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -34899,6 +35847,7 @@
     "role": "pediatric surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -34967,6 +35916,7 @@
     "role": "general surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -35024,6 +35974,7 @@
     "role": "surgical oncologist"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -35102,6 +36053,7 @@
     "role": "general surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -35198,6 +36150,7 @@
     "role": "surgical intern"
    }
   ],
+  "diedYear": null,
   "episodeCount": 5,
   "family": [
    {
@@ -35225,11 +36178,13 @@
    {
     "interns": [
      {
+      "byHand": false,
       "name": "Logan",
       "notes": [],
       "slug": "logan"
      },
      {
+      "byHand": false,
       "name": "Morgan Peterson",
       "notes": [],
       "slug": "morgan-peterson"
@@ -35279,6 +36234,7 @@
     "role": "surgical resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -35336,6 +36292,7 @@
     "role": "ob/gyn"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -35418,6 +36375,7 @@
     "role": "ob/gyn resident"
    }
   ],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -35475,6 +36433,7 @@
     "role": "general surgeon"
    }
   ],
+  "diedYear": null,
   "episodeCount": 2,
   "family": [],
   "firstCase": {
@@ -35534,6 +36493,7 @@
   "caseCount": 1,
   "connections": [],
   "creditedAs": [],
+  "diedYear": null,
   "episodeCount": 1,
   "family": [],
   "firstCase": {
@@ -35634,6 +36594,7 @@
   "caseCount": 1,
   "connections": [],
   "creditedAs": [],
+  "diedYear": null,
   "episodeCount": 2,
   "family": [],
   "firstCase": {

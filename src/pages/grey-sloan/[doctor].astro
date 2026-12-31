@@ -4,7 +4,7 @@ import GreySloanPortrait from '../../components/GreySloanPortrait.astro';
 import GreySloanStats from '../../components/GreySloanStats.astro';
 import { doctors, doctorPath, episodePath, episodeNumberOfKey, GRAPH_PATH } from '../../lib/grey-sloan/data';
 import type { Doctor } from '../../lib/grey-sloan/data';
-import { casesSharedWith, familyShown } from '../../lib/grey-sloan/graph';
+import { casesSharedWith, classmatesShown, familyShown } from '../../lib/grey-sloan/graph';
 import { sharedStatsOf, statsOf } from '../../lib/grey-sloan/stats';
 
 interface Props {
@@ -50,7 +50,7 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
 
   {
     (doctor.positions.current.length > 0 || doctor.positions.former.length > 0 || doctor.creditedAs.length > 0 || doctor.titlesByHand.length > 0) && (
-      <section>
+      <section class="grey-sloan-titles">
         <h2>Titles</h2>
         {doctor.positions.current.length > 0 && (
           <Fragment>
@@ -93,12 +93,12 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
   {
     doctor.internClasses.length > 0 && (
       <section>
-        <h2>Intern class</h2>
+        <h2>Residency class</h2>
         {doctor.internClasses.map((internClass) => (
           <Fragment>
             <h3>{internClass.seasons}</h3>
             <ul class="grey-sloan-facts">
-              {internClass.interns.map((intern) => (
+              {classmatesShown(doctor, internClass.interns).map((intern) => (
                 <li>
                   {intern.slug === doctor.slug ? <strong>{intern.name}</strong> : intern.slug ? <a href={doctorPath(intern.slug)}>{intern.name}</a> : intern.name}
                   {intern.notes.map((noted) => (
@@ -111,6 +111,37 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
         ))}
       </section>
     )
+  }
+
+  <h2>Family</h2>
+  {
+    family.length === 0 ? (
+      <p class="not-recorded">No doctors in the family.</p>
+    ) : (
+      <ul class="grey-sloan-facts">
+        {family.map((relative) => (
+          <li>
+            {familyLink(relative) ? <a href={familyLink(relative)}>{relative.name}</a> : relative.name}, {relative.relation}{relative.alsoOf.slice(1).map((other) => (
+              <Fragment>; also <a href={doctorPath(other.slug)}>{other.name}</a>’s {other.relation}</Fragment>
+            ))}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  {
+    kinds.map((kind) => (
+      <section>
+        <h3>{kind}</h3>
+        <ul class="grey-sloan-facts">
+          {doctor.connections.filter((connection) => connection.kind === kind).map((connection) => (
+            <li>
+              <a href={doctorPath(connection.with.slug)}>{connection.with.name}</a>{connection.count && <span>, {connection.count} {connection.count === 1 ? 'time' : 'times'}</span>}{connection.episodeKey && <span>, <a href={episodePath(connection.episodeKey)}>“{connection.episodeTitle}”</a></span>}{connection.note && <span>. {connection.note}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
   }
 
   <h2>Cases by specialty</h2>
@@ -138,6 +169,39 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
     </table>
   </details>
 
+  <h2>Cases shared</h2>
+  {
+    shared.length === 0 ? (
+      <p class="not-recorded">No case shared with another doctor.</p>
+    ) : (
+      <Fragment>
+        <GreySloanStats stats={sharedStatsOf(doctor)} shows={`The doctors ${doctor.name} shares the most cases with`} />
+        <details class="grey-sloan-see-all">
+          <summary>See all</summary>
+          <table class="grey-sloan-table">
+            <caption>A case counts once for each doctor credited on it beside {doctor.name}.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Doctor</th>
+                <th scope="col" class="number">Cases</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                shared.map((other) => (
+                  <tr>
+                    <th scope="row"><a href={doctorPath(other.slug)}>{other.name}</a></th>
+                    <td data-label="Cases" class="number">{other.count}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </details>
+      </Fragment>
+    )
+  }
+
   <h2>First case</h2>
   <div class="grey-sloan-badge">
     <p class="band">Patient</p>
@@ -162,7 +226,7 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
     {firstCase.outcome === 'lived' && <Fragment>{firstCase.patient} lived.</Fragment>}
     {firstCase.outcome === 'died' && <Fragment>{firstCase.patient} died.</Fragment>}
     {firstCase.outcome === 'has-died' && <Fragment>{firstCase.patient} has since died. The wiki does not say whether it was this case.</Fragment>}
-    {firstCase.outcome === null && <span class="not-recorded">The wiki does not say how this case ended.</span>}
+    {firstCase.outcome === null && <span class="not-recorded">Status unknown</span>}
   </p>
   {
     firstCase.patientSlug ? (
@@ -232,68 +296,5 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
     )
   }
 
-  <h2>Family</h2>
-  {
-    family.length === 0 ? (
-      <p class="not-recorded">No doctors in the family.</p>
-    ) : (
-      <ul class="grey-sloan-facts">
-        {family.map((relative) => (
-          <li>
-            {familyLink(relative) ? <a href={familyLink(relative)}>{relative.name}</a> : relative.name}, {relative.relation}{relative.alsoOf.slice(1).map((other) => (
-              <Fragment>; also <a href={doctorPath(other.slug)}>{other.name}</a>’s {other.relation}</Fragment>
-            ))}
-          </li>
-        ))}
-      </ul>
-    )
-  }
-  {
-    kinds.map((kind) => (
-      <section>
-        <h3>{kind}</h3>
-        <ul class="grey-sloan-facts">
-          {doctor.connections.filter((connection) => connection.kind === kind).map((connection) => (
-            <li>
-              <a href={doctorPath(connection.with.slug)}>{connection.with.name}</a>{connection.count && <span>, {connection.count} {connection.count === 1 ? 'time' : 'times'}</span>}{connection.episodeKey && <span>, <a href={episodePath(connection.episodeKey)}>“{connection.episodeTitle}”</a></span>}{connection.note && <span>. {connection.note}</span>}
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))
-  }
-
-  <h2>Cases shared</h2>
-  {
-    shared.length === 0 ? (
-      <p class="not-recorded">No case shared with another doctor.</p>
-    ) : (
-      <Fragment>
-        <GreySloanStats stats={sharedStatsOf(doctor)} shows={`The doctors ${doctor.name} shares the most cases with`} />
-        <details class="grey-sloan-see-all">
-          <summary>See all</summary>
-          <table class="grey-sloan-table">
-            <caption>A case counts once for each doctor credited on it beside {doctor.name}.</caption>
-            <thead>
-              <tr>
-                <th scope="col">Doctor</th>
-                <th scope="col" class="number">Cases</th>
-              </tr>
-            </thead>
-            <tbody>
-              {
-                shared.map((other) => (
-                  <tr>
-                    <th scope="row"><a href={doctorPath(other.slug)}>{other.name}</a></th>
-                    <td data-label="Cases" class="number">{other.count}</td>
-                  </tr>
-                ))
-              }
-            </tbody>
-          </table>
-        </details>
-      </Fragment>
-    )
-  }
   <p><a href={`${GRAPH_PATH}#${doctor.slug}`}>See {doctor.name} in the whole graph</a></p>
 </GreySloanPage>

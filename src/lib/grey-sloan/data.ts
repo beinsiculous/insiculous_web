@@ -41,9 +41,12 @@ export interface Doctor {
   titlesByHand: (Partial<Where> & { title: string })[];
   /** Each role the wiki credits the doctor in on a case, in the order first held, with where it was first held. */
   creditedAs: (Where & { role: string; count: number })[];
+  /** The year the wiki's page says the doctor died in, or null. */
+  diedYear: number | null;
   /** Each class of interns the doctor was in, as the wiki lists it by its seasons or as M named it, with everyone
-   *  in it. slug is null for an intern with no profile; a note is how one left, or chief resident. */
-  internClasses: { seasons: string; interns: { name: string; slug: string | null; notes: (Partial<Where> & { note: string })[] }[] }[];
+   *  in it. slug is null for an intern with no profile; a note is how one left, or chief resident;
+   *  byHand marks one M put in the class, whom the wiki's list of it does not have. */
+  internClasses: { seasons: string; interns: { name: string; slug: string | null; byHand: boolean; notes: (Partial<Where> & { note: string })[] }[] }[];
   /** Episodes the doctor is in: in the cast, credited on a case, or a patient. */
   episodeCount: number;
 }
@@ -125,7 +128,6 @@ export const about = read<About>('about.json', (value) => Boolean(value?.spoiler
 
 export const SITE_ROOT = '/grey-sloan/';
 export const ANATOMY_PATH = '/grey-sloan/anatomy/';
-export const DOCTORS_PATH = '/grey-sloan/doctors/';
 export const LOCATIONS_PATH = '/grey-sloan/locations/';
 export const SEARCH_PATH = '/grey-sloan/search.json';
 /** The graph is the top page. */
