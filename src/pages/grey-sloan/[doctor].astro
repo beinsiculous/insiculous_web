@@ -21,6 +21,8 @@ const kinds = [...new Set(doctor.connections.map((connection) => connection.kind
 const firstCase = doctor.firstCase;
 const family = familyShown(doctor);
 const shared = casesSharedWith(doctor);
+/** A doctor's name leads to their profile, and a child who has none to the profile of their other parent (M). */
+const familyLink = (relative: (typeof family)[number]) => (relative.slug ? doctorPath(relative.slug) : relative.alsoOf[0] ? doctorPath(relative.alsoOf[0].slug) : null);
 
 /** How many times each doctor treated this one, said beside their name wherever they are credited. */
 const timesTreatedBy = new Map<string, { name: string; slug: string | null; times: number }>();
@@ -184,8 +186,8 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
       <ul class="grey-sloan-facts">
         {family.map((relative) => (
           <li>
-            {relative.slug ? <a href={doctorPath(relative.slug)}>{relative.name}</a> : relative.name}, {relative.relation}{relative.alsoOf.map((other) => (
-              <Fragment>; <a href={doctorPath(other.slug)}>{other.name}</a>’s {other.relation}</Fragment>
+            {familyLink(relative) ? <a href={familyLink(relative)}>{relative.name}</a> : relative.name}, {relative.relation}{relative.alsoOf.slice(1).map((other) => (
+              <Fragment>; also <a href={doctorPath(other.slug)}>{other.name}</a>’s {other.relation}</Fragment>
             ))}
           </li>
         ))}
