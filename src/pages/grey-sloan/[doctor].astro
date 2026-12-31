@@ -36,6 +36,19 @@ for (const entry of doctor.asPatient) {
 /** The surgeons whose first case this person was the patient of. */
 const firstPatientOf = surgeons.filter((surgeon) => surgeon.firstCase?.patientSlug === doctor.slug && surgeon.slug !== doctor.slug);
 const kindOfProfile = new Map(profiles.map((profile) => [profile.slug, profile.kind]));
+/** Who treated each of the family who has a profile and was a patient, with how many times. */
+const profileOfSlug = new Map(profiles.map((profile) => [profile.slug, profile]));
+const familysDoctors = family.flatMap((relative) => {
+  const treating = new Map<string, { name: string; slug: string | null; times: number }>();
+  for (const entry of (relative.slug ? profileOfSlug.get(relative.slug)?.asPatient : undefined) ?? []) {
+    for (const credited of entry.doctors) {
+      const known = treating.get(credited.wikiTitle) ?? { name: credited.name, slug: credited.slug, times: 0 };
+      known.times += 1;
+      treating.set(credited.wikiTitle, known);
+    }
+  }
+  return treating.size > 0 ? [{ relative, treating: [...treating.values()].sort((one, other) => other.times - one.times || one.name.localeCompare(other.name)) }] : [];
+});
 const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 'twice' : `${times} times`);
 ---
 
@@ -63,6 +76,8 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
     )
   }
 
+  <div class="grey-sloan-pair">
+    <div>
   {
     (doctor.positions.current.length > 0 || doctor.positions.former.length > 0 || doctor.titlesByHand.length > 0) && (
       <section class="grey-sloan-titles">
@@ -99,7 +114,6 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
         <h2>Residency class</h2>
         {doctor.internClasses.map((internClass) => (
           <Fragment>
-            <h3>{internClass.seasons}</h3>
             <ul class="grey-sloan-facts">
               {classmatesShown(doctor, internClass.interns).map((intern) => (
                 <li>
@@ -115,7 +129,8 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
       </section>
     )
   }
-
+    </div>
+    <div>
   {family.length > 0 && <h2>Family</h2>}
   {
     family.length === 0 ? null : (
@@ -144,7 +159,11 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
       </section>
     ))
   }
+    </div>
+  </div>
 
+  <div class="grey-sloan-pair">
+    <div>
   {
     doctor.specialties.length > 0 && (
       <Fragment>
@@ -175,7 +194,8 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
       </Fragment>
     )
   }
-
+    </div>
+    <div>
   {shared.length > 0 && <h2>Cases shared</h2>}
   {
     shared.length === 0 ? null : (
@@ -206,7 +226,11 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
       </Fragment>
     )
   }
+    </div>
+  </div>
 
+  <div class="grey-sloan-pair">
+    <div>
   {
     firstCase && (
       <Fragment>
@@ -257,6 +281,20 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
       </Fragment>
     )
   }
+    </div>
+    <div>
+  {
+    doctor.schools.length > 0 && (
+      <section>
+        <h2>Education</h2>
+        <ul class="grey-sloan-facts">
+          {doctor.schools.map((entry) => <li>{entry.school}{entry.whatFor && <span>, {entry.whatFor}</span>}</li>)}
+        </ul>
+      </section>
+    )
+  }
+    </div>
+  </div>
 
   {(doctor.asPatient.length > 0 || doctor.patientNotes.length > 0) && <h2>{doctor.name}’s doctors</h2>}
   {
@@ -297,11 +335,18 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
   }
 
   {
-    doctor.schools.length > 0 && (
+    familysDoctors.length > 0 && (
       <section>
-        <h2>Education</h2>
+        <h2>{doctor.name}’s family’s doctors</h2>
         <ul class="grey-sloan-facts">
-          {doctor.schools.map((entry) => <li>{entry.school}{entry.whatFor && <span>, {entry.whatFor}</span>}</li>)}
+          {familysDoctors.map(({ relative, treating }) => (
+            <li>
+              <a href={doctorPath(relative.slug!)}>{relative.name}</a>, {relative.relation}:{' '}
+              {treating.map((treated, index) => (
+                <Fragment>{index > 0 && ', '}{treated.slug ? <a href={doctorPath(treated.slug)}>{treated.name}</a> : treated.name} ({timesInWords(treated.times)})</Fragment>
+              ))}
+            </li>
+          ))}
         </ul>
       </section>
     )

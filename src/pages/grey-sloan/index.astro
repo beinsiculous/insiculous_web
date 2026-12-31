@@ -9,20 +9,20 @@ import { doctors, doctorPath } from '../../lib/grey-sloan/data';
 import { ties, isFamily } from '../../lib/grey-sloan/graph';
 import { settled, springOf } from '../../lib/grey-sloan/layout';
 
-const SHOWN_FROM = 40;
+const SHOWN_FROM = 5;
 const MARGIN = 120;
 const indexOf = new Map(doctors.map((doctor, index) => [doctor.slug, index]));
 const pairs = ties
   // Episodes together draw no line and put nobody on a picked doctor's list (M): it takes a case together,
-  // family or a connection. The episodes still say how heavy such a line is and where the slider shows it.
+  // family or a connection. A line is as heavy as the cases behind it, and the slider shows it by them (M); the episodes only help to place the dots.
   .filter((tie) => tie.cases > 0 || isFamily(tie) || tie.kinds.length > 0)
   .map((tie) => ({ ...tie, a: indexOf.get(tie.a)!, b: indexOf.get(tie.b)!, family: isFamily(tie), always: isFamily(tie) || tie.kinds.length > 0 }));
 const bodies = settled(doctors.length, pairs.map((pair) => springOf(pair.a, pair.b, pair.episodes, pair.cases, pair.always)));
 const lineClass = (pair: (typeof pairs)[number]) => (pair.family ? 'family' : pair.kinds.length > 0 ? 'connected' : pair.cases > 0 ? 'cases' : 'together');
-// Family is the heaviest, then a case worked together, then episodes shared. The two counts are capped so
+// Family is the heaviest, then the cases worked together. The count is capped so
 // that no line of colleagues, however many cases, is as heavy as the lightest line of family.
 const lineWidth = (pair: (typeof pairs)[number]) =>
-  ((pair.family ? 6 : 1) + Math.min(3, Math.sqrt(pair.cases) / 3) + Math.min(1.5, Math.sqrt(pair.episodes) / 14)).toFixed(1);
+  ((pair.family ? 6 : 1) + Math.min(4.5, Math.sqrt(pair.cases) / 2.2)).toFixed(1);
 const left = Math.min(...bodies.map((body) => body.x)) - MARGIN;
 const top = Math.min(...bodies.map((body) => body.y)) - MARGIN;
 const width = Math.ceil(Math.max(...bodies.map((body) => body.x)) + MARGIN - left);
@@ -48,7 +48,7 @@ const forTheScript = {
   doctors: doctors.map((doctor, index) => ({ name: doctor.name, path: doctorPath(doctor.slug), slug: doctor.slug, x: bodies[index].x, y: bodies[index].y, summary: summaryOf(doctor.slug) })),
   ties: pairs.map((pair) => [pair.a, pair.b, pair.episodes, pair.bToA, pair.aToB, pair.kinds, pair.cases]),
 };
-const mostEpisodes = pairs[0]?.episodes ?? 1;
+const mostCases = Math.max(1, ...pairs.map((pair) => pair.cases));
 /** Shown under the graph until a doctor is picked: the ten with the most cases. */
 const topTen = [...doctors].sort((one, other) => other.caseCount - one.caseCount || one.name.localeCompare(other.name)).slice(0, 10);
 ---
@@ -66,10 +66,10 @@ const topTen = [...doctors].sort((one, other) => other.caseCount - one.caseCount
       y2: bodies[pair.b].y - top,
       kind: lineClass(pair),
       width: lineWidth(pair),
-      hidden: !pair.always && pair.episodes < SHOWN_FROM,
+      hidden: !pair.always && pair.cases < SHOWN_FROM,
     }))}
     dots={doctors.map((doctor, index) => ({ href: doctorPath(doctor.slug), name: doctor.name, picture: doctor.picture, x: bodies[index].x - left, y: bodies[index].y - top }))}
-    slider={{ before: 'Lines from', said: `${SHOWN_FROM} episodes`, after: 'together', value: SHOWN_FROM, most: Math.min(300, mostEpisodes) }}
+    slider={{ before: 'Lines from', said: `${SHOWN_FROM} cases`, after: 'together', value: SHOWN_FROM, most: Math.min(100, mostCases) }}
   />
   <div class="grey-sloan-graph-about" id="graph-about" aria-live="polite"></div>
   <section class="grey-sloan-top-ten" id="graph-top-ten">
@@ -125,18 +125,17 @@ const topTen = [...doctors].sort((one, other) => other.caseCount - one.caseCount
     const tied = drawn.ties
       .map((tie, index) => ({ tie, index }))
       .filter(({ tie, index }) => (tie[0] === picked || tie[1] === picked) && tieShows(index))
-      .map(({ tie }) => ({ other: tie[0] === picked ? tie[1] : tie[0], together: tie[2], family: tie[0] === picked ? tie[3] : tie[4], kinds: tie[5], cases: tie[6] }))
+      .map(({ tie }) => ({ other: tie[0] === picked ? tie[1] : tie[0], family: tie[0] === picked ? tie[3] : tie[4], kinds: tie[5], cases: tie[6] }))
       .sort((one, other) => Number(other.family.length > 0) - Number(one.family.length > 0) || other.cases - one.cases);
     const list = document.createElement('ul');
-    for (const { other, together, family, kinds, cases } of tied) {
+    for (const { other, family, kinds, cases } of tied) {
       const item = document.createElement('li');
       const link = document.createElement('a');
       link.href = `#${drawn.doctors[other].slug}`;
       link.textContent = drawn.doctors[other].name;
-      const inEpisodes = together === 0 ? [] : [together === 1 ? '1 episode together' : `${together} episodes together`];
       const onCases = cases === 0 ? [] : [cases === 1 ? '1 case together' : `${cases} cases together`];
       if (family.length > 0) item.className = 'family';
-      item.append(link, `: ${[...family, ...kinds, ...onCases, ...inEpisodes].join(', ')}`);
+      item.append(link, `: ${[...family, ...kinds, ...onCases].join(', ')}`);
       list.append(item);
     }
     // Said only when the list is empty, so an empty space under the name is explained.
@@ -155,8 +154,8 @@ const topTen = [...doctors].sort((one, other) => other.caseCount - one.caseCount
     top: drawn.top,
     shownFrom: drawn.shownFrom,
     dots: drawn.doctors,
-    ties: drawn.ties.map((tie) => ({ a: tie[0], b: tie[1], measure: tie[2], always: always(tie), spring: springOf(tie[0], tie[1], tie[2], tie[6], always(tie)) })),
-    saidFrom: (shownFrom) => (shownFrom === 1 ? '1 episode' : `${shownFrom} episodes`),
+    ties: drawn.ties.map((tie) => ({ a: tie[0], b: tie[1], measure: tie[6], always: always(tie), spring: springOf(tie[0], tie[1], tie[2], tie[6], always(tie)) })),
+    saidFrom: (shownFrom) => (shownFrom === 1 ? '1 case' : `${shownFrom} cases`),
     tell: tellAbout,
   });
 </script>

@@ -21,7 +21,7 @@ the column.
 | `connections.csv` | two doctors and a kind; a count where the kind takes one; an episode and a note if wanted. One row draws on both profiles |
 | `patient-notes.csv` | something that happened to a doctor as a patient which the wiki does not list |
 | `cases-by-hand.csv` | a case the wiki does not list, such as Station 19's: one row for each doctor on it, with the department the doctor worked it for |
-| `intern-classes.csv` | a doctor, and a class of interns to put them in (the wiki's, by its seasons, or a new name), a note such as `Chief resident` or `Left the program`, or both; the episode the note dates from if wanted |
+| `intern-classes.csv` | a doctor, and a class of interns to put them in (the wiki's, by its seasons, or a new name), a note such as `Chief resident` or `Left`, or both; the episode the note dates from if wanted |
 | `locations.csv` | a place, a doctor or a patient who was in it, and the episode and a note if wanted. A place the wiki has no page for (`OR 4`, a stairwell, a conference hotel) is made by its first row; a patient is written as a case names them |
 | `song-links.csv` | a link for a song, which wins over the one looked up |
 

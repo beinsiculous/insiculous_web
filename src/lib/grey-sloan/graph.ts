@@ -81,11 +81,26 @@ export interface FamilyShown {
 /** The wiki says of some children who the other parent is ("with Callie and Arizona") in place of what the child is. */
 const relationOfChild = (relative: Doctor['family'][number]) => (relative.child && relative.relation.startsWith('with ') ? 'child' : relative.relation);
 
+/** Where a relative comes in a profile's family (M): spouses, then children, then siblings, then parents, then
+ *  everyone else, an ex-spouse and an in-law among them. Within one of those the wiki's order stands. */
+function familyRank(relative: Doctor['family'][number]): number {
+  const relation = relative.relation.toLowerCase();
+  if (/^ex-|in-law|grand|god/.test(relation)) return 4;
+  if (/^(wife|husband)/.test(relation)) return 0;
+  if (relative.child || /^step-?(son|daughter|child)/.test(relation)) return 1;
+  if (/sibling|sister|brother/.test(relation)) return 2;
+  if (/parent|mother|father/.test(relation)) return 3;
+  return 4;
+}
+
 /** The family a profile lists (M: the pages are about the surgeons and their patients): whoever of them has a
  *  profile, and a child who has none, who is there to lead to the child's other parents among the surgeons. */
 export function familyShown(doctor: Doctor): FamilyShown[] {
   return doctor.family
     .filter((relative) => relative.slug || relative.child)
+    .map((relative, listed) => ({ relative, listed }))
+    .sort((one, other) => familyRank(one.relative) - familyRank(other.relative) || one.listed - other.listed)
+    .map(({ relative }) => relative)
     .map((relative) => ({
       name: relative.name,
       slug: relative.slug,

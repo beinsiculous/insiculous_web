@@ -552,8 +552,22 @@
   background: #fff;
 }
 
+/* On a phone the three links keep one row, spread across it, and the search box has the row under them: at the
+   wide screen's spacing the third link fell to a row of its own on a narrow phone. */
 @media (max-width: 40rem) {
+  .grey-sloan-pages {
+    justify-content: space-between;
+    gap: 0 0.5rem;
+  }
+
+  .grey-sloan-pages a {
+    letter-spacing: 0.03em;
+    /* Capped by the screen's width, so text set larger on the phone still leaves the three on one row. */
+    font-size: min(1.05rem, 5vw);
+  }
+
   .grey-sloan-pages input[type='search'] {
+    flex: 1 0 100%;
     width: 100%;
     margin-left: 0;
   }
@@ -779,4 +793,21 @@
     flex-direction: column-reverse;
     text-align: center;
   }
+}
+
+/* Two panels of a profile side by side once both of the six-cornered charts fit (M), one under the other
+   before that. A side with nothing in it is taken out, so the other has the whole width. */
+.grey-sloan-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 0 2rem;
+  align-items: start;
+}
+
+.grey-sloan-pair > div {
+  min-width: 0;
+}
+
+.grey-sloan-pair > div:not(:has(*)) {
+  display: none;
 }

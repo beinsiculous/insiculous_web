@@ -1928,55 +1928,91 @@
      {
       "byHand": false,
       "name": "Meredith Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "meredith-grey"
      },
      {
       "byHand": false,
       "name": "Cristina Yang",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "cristina-yang"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Izzie Stevens",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "izzie-stevens"
      },
      {
       "byHand": false,
       "name": "Alex Karev",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "alex-karev"
      },
      {
       "byHand": true,
       "name": "Jackson Avery",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "jackson-avery"
      },
      {
       "byHand": true,
       "name": "April Kepner",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "april-kepner"
      },
      {
       "byHand": true,
       "name": "Reed Adamson",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "reed-adamson"
      },
      {
       "byHand": true,
       "name": "Charles Percy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "charles-percy"
      }
     ],
@@ -2444,55 +2480,91 @@
      {
       "byHand": false,
       "name": "Meredith Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "meredith-grey"
      },
      {
       "byHand": false,
       "name": "Cristina Yang",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "cristina-yang"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Izzie Stevens",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "izzie-stevens"
      },
      {
       "byHand": false,
       "name": "Alex Karev",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "alex-karev"
      },
      {
       "byHand": true,
       "name": "Jackson Avery",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "jackson-avery"
      },
      {
       "byHand": true,
       "name": "April Kepner",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "april-kepner"
      },
      {
       "byHand": true,
       "name": "Reed Adamson",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "reed-adamson"
      },
      {
       "byHand": true,
       "name": "Charles Percy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "charles-percy"
      }
     ],
@@ -3674,55 +3746,91 @@
      {
       "byHand": false,
       "name": "Meredith Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "meredith-grey"
      },
      {
       "byHand": false,
       "name": "Cristina Yang",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "cristina-yang"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Izzie Stevens",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "izzie-stevens"
      },
      {
       "byHand": false,
       "name": "Alex Karev",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "alex-karev"
      },
      {
       "byHand": true,
       "name": "Jackson Avery",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "jackson-avery"
      },
      {
       "byHand": true,
       "name": "April Kepner",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "april-kepner"
      },
      {
       "byHand": true,
       "name": "Reed Adamson",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "reed-adamson"
      },
      {
       "byHand": true,
       "name": "Charles Percy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "charles-percy"
      }
     ],
@@ -5179,7 +5287,18 @@
    }
   ],
   "caseCount": 280,
-  "connections": [],
+  "connections": [
+   {
+    "count": null,
+    "family": true,
+    "kind": "Shared child",
+    "note": "Maggie Pierce",
+    "with": {
+     "name": "Ellis Grey",
+     "slug": "ellis-grey"
+    }
+   }
+  ],
   "creditedAs": [
    {
     "count": 277,
@@ -5663,7 +5782,18 @@
    }
   ],
   "caseCount": 229,
-  "connections": [],
+  "connections": [
+   {
+    "count": null,
+    "family": true,
+    "kind": "Shared child",
+    "note": "Sofia Robbin Sloan Torres",
+    "with": {
+     "name": "Mark Sloan",
+     "slug": "mark-sloan"
+    }
+   }
+  ],
   "creditedAs": [
    {
     "count": 70,
@@ -6499,55 +6629,91 @@
      {
       "byHand": false,
       "name": "Meredith Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "meredith-grey"
      },
      {
       "byHand": false,
       "name": "Cristina Yang",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "cristina-yang"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Izzie Stevens",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "izzie-stevens"
      },
      {
       "byHand": false,
       "name": "Alex Karev",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "alex-karev"
      },
      {
       "byHand": true,
       "name": "Jackson Avery",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "jackson-avery"
      },
      {
       "byHand": true,
       "name": "April Kepner",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "april-kepner"
      },
      {
       "byHand": true,
       "name": "Reed Adamson",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "reed-adamson"
      },
      {
       "byHand": true,
       "name": "Charles Percy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "charles-percy"
      }
     ],
@@ -6829,7 +6995,18 @@
    }
   ],
   "caseCount": 216,
-  "connections": [],
+  "connections": [
+   {
+    "count": null,
+    "family": true,
+    "kind": "Shared child",
+    "note": "Sofia Robbin Sloan Torres",
+    "with": {
+     "name": "Mark Sloan",
+     "slug": "mark-sloan"
+    }
+   }
+  ],
   "creditedAs": [
    {
     "count": 132,
@@ -7356,25 +7533,41 @@
      {
       "byHand": false,
       "name": "Jo Wilson",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "jo-wilson"
      },
      {
       "byHand": false,
       "name": "Shane Ross",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "shane-ross"
      },
      {
       "byHand": false,
       "name": "Leah Murphy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "leah-murphy"
      },
      {
       "byHand": false,
       "name": "Stephanie Edwards",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "stephanie-edwards"
      },
      {
@@ -7393,25 +7586,41 @@
      {
       "byHand": false,
       "name": "Susan",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Tina",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Stacey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Irene",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -8721,7 +8930,18 @@
    }
   ],
   "caseCount": 212,
-  "connections": [],
+  "connections": [
+   {
+    "count": null,
+    "family": true,
+    "kind": "Shared child",
+    "note": "Scout Derek Shepherd Lincoln",
+    "with": {
+     "name": "Atticus Lincoln",
+     "slug": "atticus-lincoln"
+    }
+   }
+  ],
   "creditedAs": [
    {
     "count": 212,
@@ -9425,55 +9645,91 @@
      {
       "byHand": false,
       "name": "Meredith Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "meredith-grey"
      },
      {
       "byHand": false,
       "name": "Cristina Yang",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "cristina-yang"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Izzie Stevens",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "izzie-stevens"
      },
      {
       "byHand": false,
       "name": "Alex Karev",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "alex-karev"
      },
      {
       "byHand": true,
       "name": "Jackson Avery",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "jackson-avery"
      },
      {
       "byHand": true,
       "name": "April Kepner",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "april-kepner"
      },
      {
       "byHand": true,
       "name": "Reed Adamson",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "reed-adamson"
      },
      {
       "byHand": true,
       "name": "Charles Percy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "charles-percy"
      }
     ],
@@ -10449,7 +10705,28 @@
    }
   ],
   "caseCount": 135,
-  "connections": [],
+  "connections": [
+   {
+    "count": null,
+    "family": true,
+    "kind": "Shared child",
+    "note": "Sofia Robbin Sloan Torres",
+    "with": {
+     "name": "Arizona Robbins",
+     "slug": "arizona-robbins"
+    }
+   },
+   {
+    "count": null,
+    "family": true,
+    "kind": "Shared child",
+    "note": "Sofia Robbin Sloan Torres",
+    "with": {
+     "name": "Callie Torres",
+     "slug": "callie-torres"
+    }
+   }
+  ],
   "creditedAs": [
    {
     "count": 127,
@@ -10771,7 +11048,7 @@
        {
         "episodeKey": "GA 14x19",
         "episodeTitle": "Beautiful Dreamer",
-        "note": "Left the program",
+        "note": "Left",
         "order": 422
        }
       ],
@@ -10780,13 +11057,21 @@
      {
       "byHand": false,
       "name": "Levi Schmitt",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "levi-schmitt"
      },
      {
       "byHand": false,
       "name": "Casey Parker",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "casey-parker"
      },
      {
@@ -10796,7 +11081,7 @@
        {
         "episodeKey": "GA 16x3",
         "episodeTitle": "Reunited",
-        "note": "Left the program (fired)",
+        "note": "Fired",
         "order": 478
        }
       ],
@@ -10809,7 +11094,7 @@
        {
         "episodeKey": "GA 15x3",
         "episodeTitle": "Gut Feeling",
-        "note": "Left the program (fired)",
+        "note": "Fired",
         "order": 436
        }
       ],
@@ -10818,7 +11103,11 @@
      {
       "byHand": false,
       "name": "Taryn Helm",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "taryn-helm"
      }
     ],
@@ -11045,25 +11334,41 @@
      {
       "byHand": false,
       "name": "Jo Wilson",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "jo-wilson"
      },
      {
       "byHand": false,
       "name": "Shane Ross",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "shane-ross"
      },
      {
       "byHand": false,
       "name": "Leah Murphy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "leah-murphy"
      },
      {
       "byHand": false,
       "name": "Stephanie Edwards",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "stephanie-edwards"
      },
      {
@@ -11082,25 +11387,41 @@
      {
       "byHand": false,
       "name": "Susan",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Tina",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Stacey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Irene",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -11437,55 +11758,91 @@
      {
       "byHand": false,
       "name": "Meredith Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "meredith-grey"
      },
      {
       "byHand": false,
       "name": "Cristina Yang",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "cristina-yang"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Izzie Stevens",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "izzie-stevens"
      },
      {
       "byHand": false,
       "name": "Alex Karev",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "alex-karev"
      },
      {
       "byHand": true,
       "name": "Jackson Avery",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "jackson-avery"
      },
      {
       "byHand": true,
       "name": "April Kepner",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "april-kepner"
      },
      {
       "byHand": true,
       "name": "Reed Adamson",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "reed-adamson"
      },
      {
       "byHand": true,
       "name": "Charles Percy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "charles-percy"
      }
     ],
@@ -11496,85 +11853,141 @@
      {
       "byHand": false,
       "name": "Lexie Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "lexie-grey"
      },
      {
       "byHand": false,
       "name": "Steve Mostow",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "steve-mostow"
      },
      {
       "byHand": false,
       "name": "Ryan Spalding",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "ryan-spalding"
      },
      {
       "byHand": false,
       "name": "Dani Mandvi",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "dani-mandvi"
      },
      {
       "byHand": false,
       "name": "Lucy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "lucy"
      },
      {
       "byHand": false,
       "name": "Megan Nowland",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "megan-nowland"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Claire",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "claire-intern"
      },
      {
       "byHand": false,
       "name": "Mitch",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "mitch"
      },
      {
       "byHand": false,
       "name": "Leo Byrider",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "leo-byrider"
      },
      {
       "byHand": false,
       "name": "Graciella Guzman",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "graciella-guzman"
      },
      {
       "byHand": false,
       "name": "Laura",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "laura"
      },
      {
       "byHand": false,
       "name": "James",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Pierce Halley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "pierce-halley"
      },
      {
@@ -11584,7 +11997,7 @@
        {
         "episodeKey": "GA 4x5",
         "episodeTitle": "Haunt You Every Day",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 69
        }
       ],
@@ -11597,7 +12010,7 @@
        {
         "episodeKey": "GA 5x15",
         "episodeTitle": "Before and After",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 113
        }
       ],
@@ -11606,7 +12019,11 @@
      {
       "byHand": false,
       "name": "Intern Lisa",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -11917,85 +12334,141 @@
      {
       "byHand": false,
       "name": "Lexie Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "lexie-grey"
      },
      {
       "byHand": false,
       "name": "Steve Mostow",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "steve-mostow"
      },
      {
       "byHand": false,
       "name": "Ryan Spalding",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "ryan-spalding"
      },
      {
       "byHand": false,
       "name": "Dani Mandvi",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "dani-mandvi"
      },
      {
       "byHand": false,
       "name": "Lucy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "lucy"
      },
      {
       "byHand": false,
       "name": "Megan Nowland",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "megan-nowland"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Claire",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "claire-intern"
      },
      {
       "byHand": false,
       "name": "Mitch",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "mitch"
      },
      {
       "byHand": false,
       "name": "Leo Byrider",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "leo-byrider"
      },
      {
       "byHand": false,
       "name": "Graciella Guzman",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "graciella-guzman"
      },
      {
       "byHand": false,
       "name": "Laura",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "laura"
      },
      {
       "byHand": false,
       "name": "James",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Pierce Halley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "pierce-halley"
      },
      {
@@ -12005,7 +12478,7 @@
        {
         "episodeKey": "GA 4x5",
         "episodeTitle": "Haunt You Every Day",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 69
        }
       ],
@@ -12018,7 +12491,7 @@
        {
         "episodeKey": "GA 5x15",
         "episodeTitle": "Before and After",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 113
        }
       ],
@@ -12027,7 +12500,11 @@
      {
       "byHand": false,
       "name": "Intern Lisa",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -12636,55 +13113,91 @@
      {
       "byHand": false,
       "name": "Meredith Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "meredith-grey"
      },
      {
       "byHand": false,
       "name": "Cristina Yang",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "cristina-yang"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Izzie Stevens",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "izzie-stevens"
      },
      {
       "byHand": false,
       "name": "Alex Karev",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "alex-karev"
      },
      {
       "byHand": true,
       "name": "Jackson Avery",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "jackson-avery"
      },
      {
       "byHand": true,
       "name": "April Kepner",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "april-kepner"
      },
      {
       "byHand": true,
       "name": "Reed Adamson",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "reed-adamson"
      },
      {
       "byHand": true,
       "name": "Charles Percy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "charles-percy"
      }
     ],
@@ -13302,49 +13815,84 @@
      {
       "byHand": false,
       "name": "Andrew DeLuca",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       },
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "andrew-deluca"
      },
      {
       "byHand": false,
       "name": "Isaac Cross",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "isaac-cross"
      },
      {
       "byHand": false,
       "name": "Audrey Shaw",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "audrey-shaw"
      },
      {
       "byHand": false,
       "name": "Mitchell Spencer",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "mitchell-spencer"
      },
      {
       "byHand": false,
       "name": "Hannah Brody",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "hannah-brody"
      },
      {
       "byHand": false,
       "name": "Jason Mills",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Jessica Pahlavi",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Intern James",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -13440,7 +13988,18 @@
  {
   "asPatient": [],
   "caseCount": 83,
-  "connections": [],
+  "connections": [
+   {
+    "count": null,
+    "family": true,
+    "kind": "Shared child",
+    "note": "Scout Derek Shepherd Lincoln",
+    "with": {
+     "name": "Amelia Shepherd",
+     "slug": "amelia-shepherd"
+    }
+   }
+  ],
   "creditedAs": [
    {
     "count": 83,
@@ -14822,7 +15381,7 @@
        {
         "episodeKey": "GA 14x19",
         "episodeTitle": "Beautiful Dreamer",
-        "note": "Left the program",
+        "note": "Left",
         "order": 422
        }
       ],
@@ -14831,13 +15390,21 @@
      {
       "byHand": false,
       "name": "Levi Schmitt",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "levi-schmitt"
      },
      {
       "byHand": false,
       "name": "Casey Parker",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "casey-parker"
      },
      {
@@ -14847,7 +15414,7 @@
        {
         "episodeKey": "GA 16x3",
         "episodeTitle": "Reunited",
-        "note": "Left the program (fired)",
+        "note": "Fired",
         "order": 478
        }
       ],
@@ -14860,7 +15427,7 @@
        {
         "episodeKey": "GA 15x3",
         "episodeTitle": "Gut Feeling",
-        "note": "Left the program (fired)",
+        "note": "Fired",
         "order": 436
        }
       ],
@@ -14869,7 +15436,11 @@
      {
       "byHand": false,
       "name": "Taryn Helm",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "taryn-helm"
      }
     ],
@@ -15038,7 +15609,7 @@
        {
         "episodeKey": "GA 21x8",
         "episodeTitle": "Drop It Like It’s Hot",
-        "note": "Left the program",
+        "note": "Left",
         "order": 649
        }
       ],
@@ -15184,25 +15755,41 @@
      {
       "byHand": false,
       "name": "Jo Wilson",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "jo-wilson"
      },
      {
       "byHand": false,
       "name": "Shane Ross",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "shane-ross"
      },
      {
       "byHand": false,
       "name": "Leah Murphy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "leah-murphy"
      },
      {
       "byHand": false,
       "name": "Stephanie Edwards",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "stephanie-edwards"
      },
      {
@@ -15221,25 +15808,41 @@
      {
       "byHand": false,
       "name": "Susan",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Tina",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Stacey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Irene",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -15462,7 +16065,7 @@
        {
         "episodeKey": "GA 21x8",
         "episodeTitle": "Drop It Like It’s Hot",
-        "note": "Left the program",
+        "note": "Left",
         "order": 649
        }
       ],
@@ -15645,7 +16248,7 @@
        {
         "episodeKey": "GA 21x8",
         "episodeTitle": "Drop It Like It’s Hot",
-        "note": "Left the program",
+        "note": "Left",
         "order": 649
        }
       ],
@@ -15812,25 +16415,41 @@
      {
       "byHand": false,
       "name": "Jo Wilson",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "jo-wilson"
      },
      {
       "byHand": false,
       "name": "Shane Ross",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "shane-ross"
      },
      {
       "byHand": false,
       "name": "Leah Murphy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "leah-murphy"
      },
      {
       "byHand": false,
       "name": "Stephanie Edwards",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "stephanie-edwards"
      },
      {
@@ -15849,25 +16468,41 @@
      {
       "byHand": false,
       "name": "Susan",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Tina",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Stacey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Irene",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -16147,7 +16782,7 @@
        {
         "episodeKey": "GA 21x8",
         "episodeTitle": "Drop It Like It’s Hot",
-        "note": "Left the program",
+        "note": "Left",
         "order": 649
        }
       ],
@@ -16362,7 +16997,7 @@
        {
         "episodeKey": "GA 21x8",
         "episodeTitle": "Drop It Like It’s Hot",
-        "note": "Left the program",
+        "note": "Left",
         "order": 649
        }
       ],
@@ -19991,25 +20626,41 @@
      {
       "byHand": false,
       "name": "Jo Wilson",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "jo-wilson"
      },
      {
       "byHand": false,
       "name": "Shane Ross",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "shane-ross"
      },
      {
       "byHand": false,
       "name": "Leah Murphy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "leah-murphy"
      },
      {
       "byHand": false,
       "name": "Stephanie Edwards",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "stephanie-edwards"
      },
      {
@@ -20028,25 +20679,41 @@
      {
       "byHand": false,
       "name": "Susan",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Tina",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Stacey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Irene",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -20165,7 +20832,7 @@
        {
         "episodeKey": "GA 14x19",
         "episodeTitle": "Beautiful Dreamer",
-        "note": "Left the program",
+        "note": "Left",
         "order": 422
        }
       ],
@@ -20174,13 +20841,21 @@
      {
       "byHand": false,
       "name": "Levi Schmitt",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "levi-schmitt"
      },
      {
       "byHand": false,
       "name": "Casey Parker",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "casey-parker"
      },
      {
@@ -20190,7 +20865,7 @@
        {
         "episodeKey": "GA 16x3",
         "episodeTitle": "Reunited",
-        "note": "Left the program (fired)",
+        "note": "Fired",
         "order": 478
        }
       ],
@@ -20203,7 +20878,7 @@
        {
         "episodeKey": "GA 15x3",
         "episodeTitle": "Gut Feeling",
-        "note": "Left the program (fired)",
+        "note": "Fired",
         "order": 436
        }
       ],
@@ -20212,7 +20887,11 @@
      {
       "byHand": false,
       "name": "Taryn Helm",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "taryn-helm"
      }
     ],
@@ -20515,7 +21194,7 @@
        {
         "episodeKey": "GA 14x19",
         "episodeTitle": "Beautiful Dreamer",
-        "note": "Left the program",
+        "note": "Left",
         "order": 422
        }
       ],
@@ -20524,13 +21203,21 @@
      {
       "byHand": false,
       "name": "Levi Schmitt",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "levi-schmitt"
      },
      {
       "byHand": false,
       "name": "Casey Parker",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "casey-parker"
      },
      {
@@ -20540,7 +21227,7 @@
        {
         "episodeKey": "GA 16x3",
         "episodeTitle": "Reunited",
-        "note": "Left the program (fired)",
+        "note": "Fired",
         "order": 478
        }
       ],
@@ -20553,7 +21240,7 @@
        {
         "episodeKey": "GA 15x3",
         "episodeTitle": "Gut Feeling",
-        "note": "Left the program (fired)",
+        "note": "Fired",
         "order": 436
        }
       ],
@@ -20562,7 +21249,11 @@
      {
       "byHand": false,
       "name": "Taryn Helm",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "taryn-helm"
      }
     ],
@@ -21282,85 +21973,141 @@
      {
       "byHand": false,
       "name": "Lexie Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "lexie-grey"
      },
      {
       "byHand": false,
       "name": "Steve Mostow",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "steve-mostow"
      },
      {
       "byHand": false,
       "name": "Ryan Spalding",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "ryan-spalding"
      },
      {
       "byHand": false,
       "name": "Dani Mandvi",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "dani-mandvi"
      },
      {
       "byHand": false,
       "name": "Lucy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "lucy"
      },
      {
       "byHand": false,
       "name": "Megan Nowland",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "megan-nowland"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Claire",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "claire-intern"
      },
      {
       "byHand": false,
       "name": "Mitch",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "mitch"
      },
      {
       "byHand": false,
       "name": "Leo Byrider",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "leo-byrider"
      },
      {
       "byHand": false,
       "name": "Graciella Guzman",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "graciella-guzman"
      },
      {
       "byHand": false,
       "name": "Laura",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "laura"
      },
      {
       "byHand": false,
       "name": "James",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Pierce Halley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "pierce-halley"
      },
      {
@@ -21370,7 +22117,7 @@
        {
         "episodeKey": "GA 4x5",
         "episodeTitle": "Haunt You Every Day",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 69
        }
       ],
@@ -21383,7 +22130,7 @@
        {
         "episodeKey": "GA 5x15",
         "episodeTitle": "Before and After",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 113
        }
       ],
@@ -21392,7 +22139,11 @@
      {
       "byHand": false,
       "name": "Intern Lisa",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -21532,49 +22283,84 @@
      {
       "byHand": false,
       "name": "Andrew DeLuca",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       },
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "andrew-deluca"
      },
      {
       "byHand": false,
       "name": "Isaac Cross",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "isaac-cross"
      },
      {
       "byHand": false,
       "name": "Audrey Shaw",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "audrey-shaw"
      },
      {
       "byHand": false,
       "name": "Mitchell Spencer",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "mitchell-spencer"
      },
      {
       "byHand": false,
       "name": "Hannah Brody",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "hannah-brody"
      },
      {
       "byHand": false,
       "name": "Jason Mills",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Jessica Pahlavi",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Intern James",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -23721,55 +24507,91 @@
      {
       "byHand": false,
       "name": "Meredith Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "meredith-grey"
      },
      {
       "byHand": false,
       "name": "Cristina Yang",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "cristina-yang"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Izzie Stevens",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "izzie-stevens"
      },
      {
       "byHand": false,
       "name": "Alex Karev",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "alex-karev"
      },
      {
       "byHand": true,
       "name": "Jackson Avery",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "jackson-avery"
      },
      {
       "byHand": true,
       "name": "April Kepner",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "april-kepner"
      },
      {
       "byHand": true,
       "name": "Reed Adamson",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "reed-adamson"
      },
      {
       "byHand": true,
       "name": "Charles Percy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "charles-percy"
      }
     ],
@@ -23978,49 +24800,84 @@
      {
       "byHand": false,
       "name": "Andrew DeLuca",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       },
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "andrew-deluca"
      },
      {
       "byHand": false,
       "name": "Isaac Cross",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "isaac-cross"
      },
      {
       "byHand": false,
       "name": "Audrey Shaw",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "audrey-shaw"
      },
      {
       "byHand": false,
       "name": "Mitchell Spencer",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "mitchell-spencer"
      },
      {
       "byHand": false,
       "name": "Hannah Brody",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "hannah-brody"
      },
      {
       "byHand": false,
       "name": "Jason Mills",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Jessica Pahlavi",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Intern James",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -24945,55 +25802,91 @@
      {
       "byHand": false,
       "name": "Meredith Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "meredith-grey"
      },
      {
       "byHand": false,
       "name": "Cristina Yang",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "cristina-yang"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Izzie Stevens",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "izzie-stevens"
      },
      {
       "byHand": false,
       "name": "Alex Karev",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "alex-karev"
      },
      {
       "byHand": true,
       "name": "Jackson Avery",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "jackson-avery"
      },
      {
       "byHand": true,
       "name": "April Kepner",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "april-kepner"
      },
      {
       "byHand": true,
       "name": "Reed Adamson",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "reed-adamson"
      },
      {
       "byHand": true,
       "name": "Charles Percy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "charles-percy"
      }
     ],
@@ -26320,85 +27213,141 @@
      {
       "byHand": false,
       "name": "Lexie Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "lexie-grey"
      },
      {
       "byHand": false,
       "name": "Steve Mostow",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "steve-mostow"
      },
      {
       "byHand": false,
       "name": "Ryan Spalding",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "ryan-spalding"
      },
      {
       "byHand": false,
       "name": "Dani Mandvi",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "dani-mandvi"
      },
      {
       "byHand": false,
       "name": "Lucy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "lucy"
      },
      {
       "byHand": false,
       "name": "Megan Nowland",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "megan-nowland"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Claire",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "claire-intern"
      },
      {
       "byHand": false,
       "name": "Mitch",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "mitch"
      },
      {
       "byHand": false,
       "name": "Leo Byrider",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "leo-byrider"
      },
      {
       "byHand": false,
       "name": "Graciella Guzman",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "graciella-guzman"
      },
      {
       "byHand": false,
       "name": "Laura",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "laura"
      },
      {
       "byHand": false,
       "name": "James",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Pierce Halley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "pierce-halley"
      },
      {
@@ -26408,7 +27357,7 @@
        {
         "episodeKey": "GA 4x5",
         "episodeTitle": "Haunt You Every Day",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 69
        }
       ],
@@ -26421,7 +27370,7 @@
        {
         "episodeKey": "GA 5x15",
         "episodeTitle": "Before and After",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 113
        }
       ],
@@ -26430,7 +27379,11 @@
      {
       "byHand": false,
       "name": "Intern Lisa",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -26791,85 +27744,141 @@
      {
       "byHand": false,
       "name": "Lexie Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "lexie-grey"
      },
      {
       "byHand": false,
       "name": "Steve Mostow",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "steve-mostow"
      },
      {
       "byHand": false,
       "name": "Ryan Spalding",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "ryan-spalding"
      },
      {
       "byHand": false,
       "name": "Dani Mandvi",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "dani-mandvi"
      },
      {
       "byHand": false,
       "name": "Lucy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "lucy"
      },
      {
       "byHand": false,
       "name": "Megan Nowland",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "megan-nowland"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Claire",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "claire-intern"
      },
      {
       "byHand": false,
       "name": "Mitch",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "mitch"
      },
      {
       "byHand": false,
       "name": "Leo Byrider",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "leo-byrider"
      },
      {
       "byHand": false,
       "name": "Graciella Guzman",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "graciella-guzman"
      },
      {
       "byHand": false,
       "name": "Laura",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "laura"
      },
      {
       "byHand": false,
       "name": "James",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Pierce Halley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "pierce-halley"
      },
      {
@@ -26879,7 +27888,7 @@
        {
         "episodeKey": "GA 4x5",
         "episodeTitle": "Haunt You Every Day",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 69
        }
       ],
@@ -26892,7 +27901,7 @@
        {
         "episodeKey": "GA 5x15",
         "episodeTitle": "Before and After",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 113
        }
       ],
@@ -26901,7 +27910,11 @@
      {
       "byHand": false,
       "name": "Intern Lisa",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -27010,25 +28023,41 @@
      {
       "byHand": false,
       "name": "Sara Ortiz",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "sara-ortiz"
      },
      {
       "byHand": false,
       "name": "Alma Ortiz",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "alma-ortiz"
      },
      {
       "byHand": false,
       "name": "James Chee",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "james-chee"
      },
      {
       "byHand": false,
       "name": "Reza Khan",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "reza-khan"
      },
      {
@@ -27038,7 +28067,7 @@
        {
         "episodeKey": "GA 17x3",
         "episodeTitle": "My Happy Ending",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 517
        }
       ],
@@ -27051,7 +28080,7 @@
        {
         "episodeKey": "GA 17x3",
         "episodeTitle": "My Happy Ending",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 517
        }
       ],
@@ -27144,85 +28173,141 @@
      {
       "byHand": false,
       "name": "Lexie Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "lexie-grey"
      },
      {
       "byHand": false,
       "name": "Steve Mostow",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "steve-mostow"
      },
      {
       "byHand": false,
       "name": "Ryan Spalding",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "ryan-spalding"
      },
      {
       "byHand": false,
       "name": "Dani Mandvi",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "dani-mandvi"
      },
      {
       "byHand": false,
       "name": "Lucy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "lucy"
      },
      {
       "byHand": false,
       "name": "Megan Nowland",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "megan-nowland"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Claire",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "claire-intern"
      },
      {
       "byHand": false,
       "name": "Mitch",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "mitch"
      },
      {
       "byHand": false,
       "name": "Leo Byrider",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "leo-byrider"
      },
      {
       "byHand": false,
       "name": "Graciella Guzman",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "graciella-guzman"
      },
      {
       "byHand": false,
       "name": "Laura",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "laura"
      },
      {
       "byHand": false,
       "name": "James",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Pierce Halley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "pierce-halley"
      },
      {
@@ -27232,7 +28317,7 @@
        {
         "episodeKey": "GA 4x5",
         "episodeTitle": "Haunt You Every Day",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 69
        }
       ],
@@ -27245,7 +28330,7 @@
        {
         "episodeKey": "GA 5x15",
         "episodeTitle": "Before and After",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 113
        }
       ],
@@ -27254,7 +28339,11 @@
      {
       "byHand": false,
       "name": "Intern Lisa",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -27349,25 +28438,41 @@
      {
       "byHand": false,
       "name": "Sara Ortiz",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "sara-ortiz"
      },
      {
       "byHand": false,
       "name": "Alma Ortiz",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "alma-ortiz"
      },
      {
       "byHand": false,
       "name": "James Chee",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "james-chee"
      },
      {
       "byHand": false,
       "name": "Reza Khan",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "reza-khan"
      },
      {
@@ -27377,7 +28482,7 @@
        {
         "episodeKey": "GA 17x3",
         "episodeTitle": "My Happy Ending",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 517
        }
       ],
@@ -27390,7 +28495,7 @@
        {
         "episodeKey": "GA 17x3",
         "episodeTitle": "My Happy Ending",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 517
        }
       ],
@@ -27901,85 +29006,141 @@
      {
       "byHand": false,
       "name": "Lexie Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "lexie-grey"
      },
      {
       "byHand": false,
       "name": "Steve Mostow",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "steve-mostow"
      },
      {
       "byHand": false,
       "name": "Ryan Spalding",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "ryan-spalding"
      },
      {
       "byHand": false,
       "name": "Dani Mandvi",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "dani-mandvi"
      },
      {
       "byHand": false,
       "name": "Lucy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "lucy"
      },
      {
       "byHand": false,
       "name": "Megan Nowland",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "megan-nowland"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Claire",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "claire-intern"
      },
      {
       "byHand": false,
       "name": "Mitch",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "mitch"
      },
      {
       "byHand": false,
       "name": "Leo Byrider",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "leo-byrider"
      },
      {
       "byHand": false,
       "name": "Graciella Guzman",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "graciella-guzman"
      },
      {
       "byHand": false,
       "name": "Laura",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "laura"
      },
      {
       "byHand": false,
       "name": "James",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Pierce Halley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "pierce-halley"
      },
      {
@@ -27989,7 +29150,7 @@
        {
         "episodeKey": "GA 4x5",
         "episodeTitle": "Haunt You Every Day",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 69
        }
       ],
@@ -28002,7 +29163,7 @@
        {
         "episodeKey": "GA 5x15",
         "episodeTitle": "Before and After",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 113
        }
       ],
@@ -28011,7 +29172,11 @@
      {
       "byHand": false,
       "name": "Intern Lisa",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -28138,85 +29303,141 @@
      {
       "byHand": false,
       "name": "Lexie Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "lexie-grey"
      },
      {
       "byHand": false,
       "name": "Steve Mostow",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "steve-mostow"
      },
      {
       "byHand": false,
       "name": "Ryan Spalding",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "ryan-spalding"
      },
      {
       "byHand": false,
       "name": "Dani Mandvi",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "dani-mandvi"
      },
      {
       "byHand": false,
       "name": "Lucy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "lucy"
      },
      {
       "byHand": false,
       "name": "Megan Nowland",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "megan-nowland"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Claire",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "claire-intern"
      },
      {
       "byHand": false,
       "name": "Mitch",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "mitch"
      },
      {
       "byHand": false,
       "name": "Leo Byrider",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "leo-byrider"
      },
      {
       "byHand": false,
       "name": "Graciella Guzman",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "graciella-guzman"
      },
      {
       "byHand": false,
       "name": "Laura",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "laura"
      },
      {
       "byHand": false,
       "name": "James",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Pierce Halley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "pierce-halley"
      },
      {
@@ -28226,7 +29447,7 @@
        {
         "episodeKey": "GA 4x5",
         "episodeTitle": "Haunt You Every Day",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 69
        }
       ],
@@ -28239,7 +29460,7 @@
        {
         "episodeKey": "GA 5x15",
         "episodeTitle": "Before and After",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 113
        }
       ],
@@ -28248,7 +29469,11 @@
      {
       "byHand": false,
       "name": "Intern Lisa",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -28347,49 +29572,84 @@
      {
       "byHand": false,
       "name": "Andrew DeLuca",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       },
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "andrew-deluca"
      },
      {
       "byHand": false,
       "name": "Isaac Cross",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "isaac-cross"
      },
      {
       "byHand": false,
       "name": "Audrey Shaw",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "audrey-shaw"
      },
      {
       "byHand": false,
       "name": "Mitchell Spencer",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "mitchell-spencer"
      },
      {
       "byHand": false,
       "name": "Hannah Brody",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "hannah-brody"
      },
      {
       "byHand": false,
       "name": "Jason Mills",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Jessica Pahlavi",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Intern James",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -28514,85 +29774,141 @@
      {
       "byHand": false,
       "name": "Lexie Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "lexie-grey"
      },
      {
       "byHand": false,
       "name": "Steve Mostow",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "steve-mostow"
      },
      {
       "byHand": false,
       "name": "Ryan Spalding",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "ryan-spalding"
      },
      {
       "byHand": false,
       "name": "Dani Mandvi",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "dani-mandvi"
      },
      {
       "byHand": false,
       "name": "Lucy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "lucy"
      },
      {
       "byHand": false,
       "name": "Megan Nowland",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "megan-nowland"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Claire",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "claire-intern"
      },
      {
       "byHand": false,
       "name": "Mitch",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "mitch"
      },
      {
       "byHand": false,
       "name": "Leo Byrider",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "leo-byrider"
      },
      {
       "byHand": false,
       "name": "Graciella Guzman",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "graciella-guzman"
      },
      {
       "byHand": false,
       "name": "Laura",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "laura"
      },
      {
       "byHand": false,
       "name": "James",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Pierce Halley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "pierce-halley"
      },
      {
@@ -28602,7 +29918,7 @@
        {
         "episodeKey": "GA 4x5",
         "episodeTitle": "Haunt You Every Day",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 69
        }
       ],
@@ -28615,7 +29931,7 @@
        {
         "episodeKey": "GA 5x15",
         "episodeTitle": "Before and After",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 113
        }
       ],
@@ -28624,7 +29940,11 @@
      {
       "byHand": false,
       "name": "Intern Lisa",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -28962,7 +30282,7 @@
        {
         "episodeKey": "GA 14x19",
         "episodeTitle": "Beautiful Dreamer",
-        "note": "Left the program",
+        "note": "Left",
         "order": 422
        }
       ],
@@ -28971,13 +30291,21 @@
      {
       "byHand": false,
       "name": "Levi Schmitt",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "levi-schmitt"
      },
      {
       "byHand": false,
       "name": "Casey Parker",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "casey-parker"
      },
      {
@@ -28987,7 +30315,7 @@
        {
         "episodeKey": "GA 16x3",
         "episodeTitle": "Reunited",
-        "note": "Left the program (fired)",
+        "note": "Fired",
         "order": 478
        }
       ],
@@ -29000,7 +30328,7 @@
        {
         "episodeKey": "GA 15x3",
         "episodeTitle": "Gut Feeling",
-        "note": "Left the program (fired)",
+        "note": "Fired",
         "order": 436
        }
       ],
@@ -29009,7 +30337,11 @@
      {
       "byHand": false,
       "name": "Taryn Helm",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "taryn-helm"
      }
     ],
@@ -29108,25 +30440,41 @@
      {
       "byHand": false,
       "name": "Sara Ortiz",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "sara-ortiz"
      },
      {
       "byHand": false,
       "name": "Alma Ortiz",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "alma-ortiz"
      },
      {
       "byHand": false,
       "name": "James Chee",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "james-chee"
      },
      {
       "byHand": false,
       "name": "Reza Khan",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "reza-khan"
      },
      {
@@ -29136,7 +30484,7 @@
        {
         "episodeKey": "GA 17x3",
         "episodeTitle": "My Happy Ending",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 517
        }
       ],
@@ -29149,7 +30497,7 @@
        {
         "episodeKey": "GA 17x3",
         "episodeTitle": "My Happy Ending",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 517
        }
       ],
@@ -29372,85 +30720,141 @@
      {
       "byHand": false,
       "name": "Lexie Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "lexie-grey"
      },
      {
       "byHand": false,
       "name": "Steve Mostow",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "steve-mostow"
      },
      {
       "byHand": false,
       "name": "Ryan Spalding",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "ryan-spalding"
      },
      {
       "byHand": false,
       "name": "Dani Mandvi",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "dani-mandvi"
      },
      {
       "byHand": false,
       "name": "Lucy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "lucy"
      },
      {
       "byHand": false,
       "name": "Megan Nowland",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "megan-nowland"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Claire",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "claire-intern"
      },
      {
       "byHand": false,
       "name": "Mitch",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "mitch"
      },
      {
       "byHand": false,
       "name": "Leo Byrider",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "leo-byrider"
      },
      {
       "byHand": false,
       "name": "Graciella Guzman",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "graciella-guzman"
      },
      {
       "byHand": false,
       "name": "Laura",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "laura"
      },
      {
       "byHand": false,
       "name": "James",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Pierce Halley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "pierce-halley"
      },
      {
@@ -29460,7 +30864,7 @@
        {
         "episodeKey": "GA 4x5",
         "episodeTitle": "Haunt You Every Day",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 69
        }
       ],
@@ -29473,7 +30877,7 @@
        {
         "episodeKey": "GA 5x15",
         "episodeTitle": "Before and After",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 113
        }
       ],
@@ -29482,7 +30886,11 @@
      {
       "byHand": false,
       "name": "Intern Lisa",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -29818,85 +31226,141 @@
      {
       "byHand": false,
       "name": "Lexie Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "lexie-grey"
      },
      {
       "byHand": false,
       "name": "Steve Mostow",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "steve-mostow"
      },
      {
       "byHand": false,
       "name": "Ryan Spalding",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "ryan-spalding"
      },
      {
       "byHand": false,
       "name": "Dani Mandvi",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "dani-mandvi"
      },
      {
       "byHand": false,
       "name": "Lucy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "lucy"
      },
      {
       "byHand": false,
       "name": "Megan Nowland",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "megan-nowland"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Claire",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "claire-intern"
      },
      {
       "byHand": false,
       "name": "Mitch",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "mitch"
      },
      {
       "byHand": false,
       "name": "Leo Byrider",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "leo-byrider"
      },
      {
       "byHand": false,
       "name": "Graciella Guzman",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "graciella-guzman"
      },
      {
       "byHand": false,
       "name": "Laura",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "laura"
      },
      {
       "byHand": false,
       "name": "James",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Pierce Halley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "pierce-halley"
      },
      {
@@ -29906,7 +31370,7 @@
        {
         "episodeKey": "GA 4x5",
         "episodeTitle": "Haunt You Every Day",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 69
        }
       ],
@@ -29919,7 +31383,7 @@
        {
         "episodeKey": "GA 5x15",
         "episodeTitle": "Before and After",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 113
        }
       ],
@@ -29928,7 +31392,11 @@
      {
       "byHand": false,
       "name": "Intern Lisa",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -30004,85 +31472,141 @@
      {
       "byHand": false,
       "name": "Lexie Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "lexie-grey"
      },
      {
       "byHand": false,
       "name": "Steve Mostow",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "steve-mostow"
      },
      {
       "byHand": false,
       "name": "Ryan Spalding",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "ryan-spalding"
      },
      {
       "byHand": false,
       "name": "Dani Mandvi",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "dani-mandvi"
      },
      {
       "byHand": false,
       "name": "Lucy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "lucy"
      },
      {
       "byHand": false,
       "name": "Megan Nowland",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "megan-nowland"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Claire",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "claire-intern"
      },
      {
       "byHand": false,
       "name": "Mitch",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "mitch"
      },
      {
       "byHand": false,
       "name": "Leo Byrider",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "leo-byrider"
      },
      {
       "byHand": false,
       "name": "Graciella Guzman",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "graciella-guzman"
      },
      {
       "byHand": false,
       "name": "Laura",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "laura"
      },
      {
       "byHand": false,
       "name": "James",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Pierce Halley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "pierce-halley"
      },
      {
@@ -30092,7 +31616,7 @@
        {
         "episodeKey": "GA 4x5",
         "episodeTitle": "Haunt You Every Day",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 69
        }
       ],
@@ -30105,7 +31629,7 @@
        {
         "episodeKey": "GA 5x15",
         "episodeTitle": "Before and After",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 113
        }
       ],
@@ -30114,7 +31638,11 @@
      {
       "byHand": false,
       "name": "Intern Lisa",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -30271,85 +31799,141 @@
      {
       "byHand": false,
       "name": "Lexie Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "lexie-grey"
      },
      {
       "byHand": false,
       "name": "Steve Mostow",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "steve-mostow"
      },
      {
       "byHand": false,
       "name": "Ryan Spalding",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "ryan-spalding"
      },
      {
       "byHand": false,
       "name": "Dani Mandvi",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "dani-mandvi"
      },
      {
       "byHand": false,
       "name": "Lucy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "lucy"
      },
      {
       "byHand": false,
       "name": "Megan Nowland",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "megan-nowland"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Claire",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "claire-intern"
      },
      {
       "byHand": false,
       "name": "Mitch",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "mitch"
      },
      {
       "byHand": false,
       "name": "Leo Byrider",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "leo-byrider"
      },
      {
       "byHand": false,
       "name": "Graciella Guzman",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "graciella-guzman"
      },
      {
       "byHand": false,
       "name": "Laura",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "laura"
      },
      {
       "byHand": false,
       "name": "James",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Pierce Halley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "pierce-halley"
      },
      {
@@ -30359,7 +31943,7 @@
        {
         "episodeKey": "GA 4x5",
         "episodeTitle": "Haunt You Every Day",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 69
        }
       ],
@@ -30372,7 +31956,7 @@
        {
         "episodeKey": "GA 5x15",
         "episodeTitle": "Before and After",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 113
        }
       ],
@@ -30381,7 +31965,11 @@
      {
       "byHand": false,
       "name": "Intern Lisa",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -30474,7 +32062,7 @@
        {
         "episodeKey": "GA 14x19",
         "episodeTitle": "Beautiful Dreamer",
-        "note": "Left the program",
+        "note": "Left",
         "order": 422
        }
       ],
@@ -30483,13 +32071,21 @@
      {
       "byHand": false,
       "name": "Levi Schmitt",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "levi-schmitt"
      },
      {
       "byHand": false,
       "name": "Casey Parker",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "casey-parker"
      },
      {
@@ -30499,7 +32095,7 @@
        {
         "episodeKey": "GA 16x3",
         "episodeTitle": "Reunited",
-        "note": "Left the program (fired)",
+        "note": "Fired",
         "order": 478
        }
       ],
@@ -30512,7 +32108,7 @@
        {
         "episodeKey": "GA 15x3",
         "episodeTitle": "Gut Feeling",
-        "note": "Left the program (fired)",
+        "note": "Fired",
         "order": 436
        }
       ],
@@ -30521,7 +32117,11 @@
      {
       "byHand": false,
       "name": "Taryn Helm",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       }
+      ],
       "slug": "taryn-helm"
      }
     ],
@@ -33930,7 +35530,18 @@
    }
   ],
   "caseCount": 3,
-  "connections": [],
+  "connections": [
+   {
+    "count": null,
+    "family": true,
+    "kind": "Shared child",
+    "note": "Maggie Pierce",
+    "with": {
+     "name": "Richard Webber",
+     "slug": "richard-webber"
+    }
+   }
+  ],
   "creditedAs": [
    {
     "count": 2,
@@ -34267,85 +35878,141 @@
      {
       "byHand": false,
       "name": "Lexie Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "lexie-grey"
      },
      {
       "byHand": false,
       "name": "Steve Mostow",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "steve-mostow"
      },
      {
       "byHand": false,
       "name": "Ryan Spalding",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "ryan-spalding"
      },
      {
       "byHand": false,
       "name": "Dani Mandvi",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "dani-mandvi"
      },
      {
       "byHand": false,
       "name": "Lucy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "lucy"
      },
      {
       "byHand": false,
       "name": "Megan Nowland",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "megan-nowland"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Claire",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "claire-intern"
      },
      {
       "byHand": false,
       "name": "Mitch",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "mitch"
      },
      {
       "byHand": false,
       "name": "Leo Byrider",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "leo-byrider"
      },
      {
       "byHand": false,
       "name": "Graciella Guzman",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "graciella-guzman"
      },
      {
       "byHand": false,
       "name": "Laura",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "laura"
      },
      {
       "byHand": false,
       "name": "James",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Pierce Halley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "pierce-halley"
      },
      {
@@ -34355,7 +36022,7 @@
        {
         "episodeKey": "GA 4x5",
         "episodeTitle": "Haunt You Every Day",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 69
        }
       ],
@@ -34368,7 +36035,7 @@
        {
         "episodeKey": "GA 5x15",
         "episodeTitle": "Before and After",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 113
        }
       ],
@@ -34377,7 +36044,11 @@
      {
       "byHand": false,
       "name": "Intern Lisa",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -34480,85 +36151,141 @@
      {
       "byHand": false,
       "name": "Lexie Grey",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "lexie-grey"
      },
      {
       "byHand": false,
       "name": "Steve Mostow",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "steve-mostow"
      },
      {
       "byHand": false,
       "name": "Ryan Spalding",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "ryan-spalding"
      },
      {
       "byHand": false,
       "name": "Dani Mandvi",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "dani-mandvi"
      },
      {
       "byHand": false,
       "name": "Lucy",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "lucy"
      },
      {
       "byHand": false,
       "name": "Megan Nowland",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "megan-nowland"
      },
      {
       "byHand": false,
       "name": "George O’Malley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "george-o-malley"
      },
      {
       "byHand": false,
       "name": "Claire",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "claire-intern"
      },
      {
       "byHand": false,
       "name": "Mitch",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "mitch"
      },
      {
       "byHand": false,
       "name": "Leo Byrider",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "leo-byrider"
      },
      {
       "byHand": false,
       "name": "Graciella Guzman",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "graciella-guzman"
      },
      {
       "byHand": false,
       "name": "Laura",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "laura"
      },
      {
       "byHand": false,
       "name": "James",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Pierce Halley",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Left"
+       }
+      ],
       "slug": "pierce-halley"
      },
      {
@@ -34568,7 +36295,7 @@
        {
         "episodeKey": "GA 4x5",
         "episodeTitle": "Haunt You Every Day",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 69
        }
       ],
@@ -34581,7 +36308,7 @@
        {
         "episodeKey": "GA 5x15",
         "episodeTitle": "Before and After",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 113
        }
       ],
@@ -34590,7 +36317,11 @@
      {
       "byHand": false,
       "name": "Intern Lisa",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -34757,25 +36488,41 @@
      {
       "byHand": false,
       "name": "Sara Ortiz",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "sara-ortiz"
      },
      {
       "byHand": false,
       "name": "Alma Ortiz",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "alma-ortiz"
      },
      {
       "byHand": false,
       "name": "James Chee",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "james-chee"
      },
      {
       "byHand": false,
       "name": "Reza Khan",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "reza-khan"
      },
      {
@@ -34785,7 +36532,7 @@
        {
         "episodeKey": "GA 17x3",
         "episodeTitle": "My Happy Ending",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 517
        }
       ],
@@ -34798,7 +36545,7 @@
        {
         "episodeKey": "GA 17x3",
         "episodeTitle": "My Happy Ending",
-        "note": "Left the program (quit)",
+        "note": "Quit",
         "order": 517
        }
       ],
@@ -34892,49 +36639,84 @@
      {
       "byHand": false,
       "name": "Andrew DeLuca",
-      "notes": [],
+      "notes": [
+       {
+        "note": "Finished residency"
+       },
+       {
+        "note": "Died"
+       }
+      ],
       "slug": "andrew-deluca"
      },
      {
       "byHand": false,
       "name": "Isaac Cross",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "isaac-cross"
      },
      {
       "byHand": false,
       "name": "Audrey Shaw",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "audrey-shaw"
      },
      {
       "byHand": false,
       "name": "Mitchell Spencer",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "mitchell-spencer"
      },
      {
       "byHand": false,
       "name": "Hannah Brody",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "hannah-brody"
      },
      {
       "byHand": false,
       "name": "Jason Mills",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Jessica Pahlavi",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      },
      {
       "byHand": false,
       "name": "Intern James",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": null
      }
     ],
@@ -36818,13 +38600,21 @@
      {
       "byHand": false,
       "name": "Logan",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "logan"
      },
      {
       "byHand": false,
       "name": "Morgan Peterson",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "morgan-peterson"
      }
     ],
@@ -53726,13 +55516,21 @@
      {
       "byHand": false,
       "name": "Logan",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "logan"
      },
      {
       "byHand": false,
       "name": "Morgan Peterson",
-      "notes": [],
+      "notes": [
+       {
+        "note": "In limbo"
+       }
+      ],
       "slug": "morgan-peterson"
      }
     ],

@@ -76,6 +76,10 @@ def all_cases(episodes, mined, cases_by_hand):
 
 
 CHIEF_RESIDENT = "Chief resident"
+SHARED_CHILD = "Shared child"
+LEFT = "Left"
+# A job the wiki lists that only someone past their residency holds.
+PAST_RESIDENT = re.compile(r"attending|fellow|head of|chief of (?!residents?)|director of|chief medical", re.IGNORECASE)
 
 # Only a surgeon has a profile (M): a role or a title with surgery in it, or one of the specialties she counts as
 # surgical because they operate. A psychiatrist, an anesthesiologist or a pathologist keeps their cases on the
@@ -266,12 +270,36 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
                                                      family=row.get("family", False), count=row["count"],
                                                      note=row["note"], **{"with": {"name": display_name(other), "slug": slugs[other]}}))
 
+    # Two people the wiki gives the same child are family by that child (M: "Atticus Lincoln is related to Amelia"),
+    # as a row of connections.csv of the kind Shared child would make them. A step-child is one parent's alone.
+    # It is for two who were never married or engaged (M): a spouse's children are taken as shared.
+    wed_or_engaged = {(name, relative["name"]) for name in profiled for relative in listed_family(name)
+                      if re.search(r"wife|husband|fianc", relative["relation"], re.IGNORECASE)}
+    parents_of = collections.defaultdict(list)
+    for name in profiled:
+        for relative in listed_family(name):
+            if relative["kind"] == "child" and not relative["relation"].lower().startswith("step"):
+                parents_of[relative["name"]].append(name)
+    children_of = collections.defaultdict(list)
+    for child in sorted(parents_of):
+        for name in parents_of[child]:
+            for other in parents_of[child]:
+                # Only between surgeons: the wiki's page for anyone else does not say whom they married.
+                if (other != name and name in surgeons and other in surgeons
+                        and (name, other) not in wed_or_engaged and (other, name) not in wed_or_engaged):
+                    children_of[(name, other)].append(display_name(child))
+    for (name, other), children in sorted(children_of.items()):
+        if not any(known["kind"] == SHARED_CHILD and known["with"]["slug"] == slugs[other] for known in doctors[name]["connections"]):
+            doctors[name]["connections"].append({"kind": SHARED_CHILD, "family": True, "count": None, "note": ", ".join(children),
+                                                 "with": {"name": display_name(other), "slug": slugs[other]}})
+
     # A class of interns is the wiki's list under its seasons, then whoever M put in it; a class only she names
     # comes after the wiki's. What is noted of an intern is noted wherever they are listed: how the wiki says they
     # left, a title of chief resident from the wiki or from M, and M's own notes.
     classes = collections.OrderedDict()
     noted = collections.defaultdict(list)
     put_in_by_hand = set()
+    noted_by_hand = set()
 
     def note(person, said, at=None):
         if said.lower() not in [seen["note"].lower() for seen in noted[person]]:
@@ -288,7 +316,7 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
         for intern in listed["interns"]:
             person = enrol(listed["seasons"], intern["name"], intern["written"])
             if intern["left"]:
-                how = {"died": "Died"}.get(intern["left"]["how"], "Left the program (%s)" % intern["left"]["how"]).replace(" (left)", "")
+                how = {"died": "Died", "fired": "Fired", "quit": "Quit"}.get(intern["left"]["how"], LEFT)
                 note(person, how, episode_of_page.get(intern["left"]["page"]))
     class_named = {seasons.lower(): seasons for seasons in classes}
     for row in intern_rows:
@@ -303,11 +331,40 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
             raise Refusal("intern-classes.csv, row %d, column Class: %s is in no class of interns yet, so the note has nowhere to show. "
                           "Write a class: one of %s, or a new one" % (row["row"], row["doctor"], "; ".join(classes) or "your own naming"))
         if row["note"]:
+            noted_by_hand.add(row["doctor"])
             note(row["doctor"], row["note"], row["episode"]["order"] if row["episode"] else None)
     for name in profiled:
         held = doctors[name]["positions"]["current"] + doctors[name]["positions"]["former"] + [title["title"] for title in doctors[name]["titlesByHand"]]
         if any(CHIEF_RESIDENT.lower() in title.lower() for title in held):
             note(name, CHIEF_RESIDENT)
+    # What became of everyone in a class (M): finished the residency, left it, died, or in limbo. The wiki says how
+    # an intern left only while they were an intern, so the rest is read from what it does record: a job past
+    # resident is a residency finished, but only in the show's hospital (M), which is someone the wiki also credits
+    # on a case there as more than a resident, and otherwise they left to finish elsewhere; a residency held only
+    # in the past is one left; the year of death is on the person's own page; and whoever has none of these and is
+    # not in the latest season is in limbo. A credit alone is no evidence: the wiki credits an intern as "general
+    # surgeon" on a case. What M noted of someone stands alone, so her row is how a wrong reading is put right.
+    past_resident_here = {doctor["name"] for case in cases for doctor in case["doctors"]
+                          if doctor.get("name") and not re.search(r"resident|intern", doctor["role"], re.IGNORECASE)}
+    latest_season = max(int(episode["season"]) for episode in episodes if episode["tag"] == "GA")
+    in_latest_season = {order for order, episode in by_order.items() if episode["tag"] == "GA" and int(episode["season"]) == latest_season}
+    for person in sorted({member for members in classes.values() for member in members}):
+        positions = people.get(person, {}).get("positions", {})
+        current, former = positions.get("current", []), positions.get("former", [])
+        if person in noted_by_hand:
+            continue
+        gone = any(seen["note"] in (LEFT, "Fired", "Quit") for seen in noted[person])
+        past_resident = any(PAST_RESIDENT.search(title) for title in current + former)
+        if past_resident and person in past_resident_here and not gone:
+            note(person, "Finished residency")
+        elif not gone and (past_resident or (not any(re.search(r"resident|intern", title, re.IGNORECASE) for title in current)
+                                             and any(re.search(r"surgical (resident|intern)", title, re.IGNORECASE) for title in former))):
+            note(person, LEFT)
+        if people.get(person, {}).get("diedYear"):
+            note(person, "Died")
+        if not [seen for seen in noted[person] if seen["note"] != CHIEF_RESIDENT] and not seen_in[person] & in_latest_season:
+            note(person, "In limbo")
+
     for seasons, members in classes.items():
         shown = {"seasons": seasons, "interns": [{"name": display_name(person), "slug": slugs.get(person), "notes": noted[person],
                                                  "byHand": (seasons, person) in put_in_by_hand} for person in members]}

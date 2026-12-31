@@ -268,6 +268,18 @@ class Assemble(unittest.TestCase):
                          [("Eli Marsh", "eli-marsh"), ("Unseen Staff", None)])
         self.assertEqual(profile["Eli Marsh"]["caseCount"], 1)
 
+    def test_two_who_have_the_same_child_are_family_by_it_and_a_step_child_is_one_parents_alone(self):
+        people = dict(self.PEOPLE, **{
+            "Ada Stone": {"worksInBuilding": True, "family": [{"name": "Kit Stone", "relation": "child", "kind": "child"}, {"name": "Lu Reed", "relation": "step-daughter", "kind": "child"}]},
+            "Ben Quill": {"worksInBuilding": False, "family": [{"name": "Kit Stone", "relation": "son", "kind": "child"}]},
+            "Calliope Reed": {"worksInBuilding": True, "family": [{"name": "Lu Reed", "relation": "child", "kind": "child"}]}})
+        _, doctors, _ = assemble.build(self.episodes, self.mined, people, roles=self.ROLES, building={"Ben Quill": True}, schools=[],
+                                       connections=[], patient_notes=[], cases_by_hand=[], song_links={}, apple_links={})
+        tied = {doctor["wikiTitle"]: [(connection["kind"], connection["family"], connection["with"]["slug"]) for connection in doctor["connections"]] for doctor in doctors}
+        self.assertEqual(tied["Ada Stone"], [("Shared child", True, "ben-quill")])
+        self.assertEqual(tied["Ben Quill"], [("Shared child", True, "ada-stone")])
+        self.assertEqual(tied["Calliope Reed"], [])
+
     def test_a_profile_is_for_a_credited_doctor_of_the_building_and_ms_answer_wins(self):
         _, doctors, about = self.build()
         self.assertEqual([(doctor["wikiTitle"], doctor["kind"]) for doctor in doctors],
@@ -403,7 +415,7 @@ class InternClasses(unittest.TestCase):
         self.assertEqual(classes["Ada Stone"], [])
         pete = classes["Calliope Reed"][0]["interns"][1]
         self.assertEqual((pete["name"], pete["slug"]), ("Pete", None))
-        self.assertEqual(pete["notes"], [{"note": "Left the program (quit)", "episodeKey": "GA 3x4", "order": 0, "episodeTitle": "What a Day Really"}])
+        self.assertEqual(pete["notes"], [{"note": "Quit", "episodeKey": "GA 3x4", "order": 0, "episodeTitle": "What a Day Really"}])
         self.assertEqual(classes["Ben Quill"][0]["interns"][2]["notes"], [{"note": "Died"}])
 
     def test_ms_rows_note_a_doctor_put_one_in_a_class_and_make_a_class_of_her_own(self):
@@ -434,7 +446,16 @@ class InternClasses(unittest.TestCase):
         titled = tables.read_titles(write(tempfile.mkdtemp(), "titles.csv", "Doctor,Title,Episode\nCalliope Reed,Co-chief resident,\n"), self.fixture.index)
         _, doctors, _ = self.fixture.build(intern_classes=self.classes, titles_by_hand=titled)
         reed = next(doctor for doctor in doctors if doctor["name"] == "Calliope Reed")
-        self.assertEqual(reed["internClasses"][0]["interns"][0]["notes"], [{"note": "Chief resident"}])
+        self.assertEqual(reed["internClasses"][0]["interns"][0]["notes"], [{"note": "Chief resident"}, {"note": "In limbo"}])
+
+    def test_what_became_of_an_intern_is_read_from_the_wikis_jobs_and_ms_note_stands_alone(self):
+        self.fixture.PEOPLE = {"Ada Stone": {"worksInBuilding": True, "positions": {"current": [], "former": ["Surgical Resident"]}},
+                               "Calliope Reed": {"worksInBuilding": True, "diedYear": 2012, "positions": {"current": ["Attending General Surgeon"], "former": ["Chief of Residents"]}},
+                               "Pete (Season 6)": {"worksInBuilding": False}, "Ben Quill": {"worksInBuilding": False}}
+        noted = lambda classes: {intern["name"]: [seen["note"] for seen in intern["notes"]] for intern in classes["Calliope Reed"][0]["interns"]}
+        self.assertEqual(noted(self.build("Ada Stone,Season 3,,\n")),
+                         {"Calliope Reed": ["Left", "Died"], "Pete": ["Quit"], "Ben Quill": ["Died"], "Ada Stone": ["Left"]})
+        self.assertEqual(noted(self.build("Ada Stone,Season 3,Transferred,\n"))["Ada Stone"], ["Transferred"])
 
     def test_a_note_on_a_doctor_in_no_class_and_an_empty_row_are_refused(self):
         with self.assertRaisesRegex(tables.Refusal, r"intern-classes.csv, row 2, column Class: Ada Stone is in no class of interns yet"):
