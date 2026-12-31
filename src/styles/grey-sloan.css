@@ -418,28 +418,12 @@
   margin: 0 0 0.75rem;
 }
 
-/* One doctor's corner of the graph: a square, the doctor in the middle, the people around on a ring. */
-.grey-sloan-ring {
-  position: relative;
-  width: 100%;
-  max-width: 34rem;
-  aspect-ratio: 1;
-  margin: 1rem auto 5rem;
-}
-
-.grey-sloan-ring svg,
 .grey-sloan-graph svg {
   position: absolute;
   inset: 0;
   overflow: visible;
 }
 
-.grey-sloan-ring svg {
-  width: 100%;
-  height: 100%;
-}
-
-.grey-sloan-ring line,
 .grey-sloan-graph line {
   stroke: var(--gs-rule);
   stroke-linecap: round;
@@ -448,27 +432,13 @@
 
 /* Family is the heavy ink line, always drawn. A connection M typed, or a case worked together, is solid
    blue. Episodes together and nothing more are the pale rule, or a soft blue around a picked doctor. */
-.grey-sloan-ring line.family,
 .grey-sloan-graph line.family {
   stroke: var(--gs-ink);
 }
 
-.grey-sloan-ring line {
-  stroke-width: 2px;
-}
-
-.grey-sloan-ring line.family {
-  stroke-width: 5px;
-}
-
 .grey-sloan-graph line.connected,
-.grey-sloan-graph line.cases,
-.grey-sloan-ring line.cases {
+.grey-sloan-graph line.cases {
   stroke: var(--gs-blue);
-}
-
-.grey-sloan-ring line.cases {
-  stroke-width: 3.5px;
 }
 
 .grey-sloan-graph.one-picked line.together {
@@ -476,69 +446,9 @@
   opacity: 0.45;
 }
 
-.grey-sloan-ring li.family img {
-  border-color: var(--gs-ink);
-  border-width: 4px;
-}
-
-.grey-sloan-ring li.family .how,
 .grey-sloan-graph-about li.family {
   color: var(--gs-ink);
   font-weight: bold;
-}
-
-.grey-sloan-ring .middle {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  line-height: 0;
-}
-
-.grey-sloan-ring ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-/* Each person hangs from the centre of their picture, so the line ends behind the face. */
-.grey-sloan-ring li {
-  position: absolute;
-  width: 6.5rem;
-  margin: -30px 0 0 -3.25rem;
-  text-align: center;
-  font-size: 0.8rem;
-  line-height: 1.25;
-}
-
-.grey-sloan-ring li a {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-decoration: none;
-}
-
-.grey-sloan-ring .who {
-  text-decoration: underline;
-  background: #fff;
-}
-
-.grey-sloan-ring .how {
-  color: var(--gs-muted);
-  background: #fff;
-}
-
-@media (max-width: 30rem) {
-  .grey-sloan-ring li {
-    width: 4.75rem;
-    margin-left: -2.375rem;
-    font-size: 0.7rem;
-  }
-
-  .grey-sloan-ring .middle img {
-    width: 72px;
-    height: 72px;
-  }
 }
 
 /* The whole graph. Without the script it is a picture that scrolls inside its frame; the script takes

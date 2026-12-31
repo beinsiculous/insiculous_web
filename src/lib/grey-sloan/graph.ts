@@ -18,17 +18,6 @@ export interface Tie {
   kinds: string[];
 }
 
-/** Someone drawn beside a doctor: on the profile's ring, or in a list. */
-export interface Beside {
-  name: string;
-  slug: string;
-  picture: string | null;
-  words: string;
-  family: boolean;
-  /** They worked a case together. */
-  cases: boolean;
-}
-
 const BY_SLUG = new Map(doctors.map((doctor) => [doctor.slug, doctor]));
 
 function countedTies(): Tie[] {
@@ -78,12 +67,6 @@ export const ties = countedTies();
 
 export const isFamily = (tie: Tie) => tie.aToB.length > 0 || tie.bToA.length > 0;
 
-/** 'husband, 40 cases together, 312 episodes together', 'Best friends, 1 episode together'. */
-export function tieInWords(casesTogether: number, episodesTogether: number, labels: string[]): string {
-  const counted = (count: number, one: string, many: string) => (count === 0 ? [] : [count === 1 ? `1 ${one} together` : `${count} ${many} together`]);
-  return [...labels, ...counted(casesTogether, 'case', 'cases'), ...counted(episodesTogether, 'episode', 'episodes')].join(', ');
-}
-
 /** A doctor's family as a profile lists it. */
 export interface FamilyShown {
   name: string;
@@ -114,35 +97,11 @@ export function familyShown(doctor: Doctor): FamilyShown[] {
     }));
 }
 
-/** The doctors on one doctor's ring (M: doctors only, so family with no profile is left to the profile's Family
- *  list): close family first, as many as closeFamily allows, then whoever M connected
- *  them to, then those they worked the most cases with, then those they share the most episodes with, up to the limit. */
-export function besideOf(doctor: Doctor, limit: number, closeFamily: number): Beside[] {
-  const mine = ties.filter((tie) => tie.a === doctor.slug || tie.b === doctor.slug);
-  const tieWith = new Map(mine.map((tie) => [tie.a === doctor.slug ? tie.b : tie.a, tie]));
-  const wordsFor = (slug: string, lead: string[]) => {
-    const tie = tieWith.get(slug);
-    return tieInWords(tie?.cases ?? 0, tie?.episodes ?? 0, [...lead, ...(tie?.kinds ?? [])]);
-  };
-  const family: Beside[] = doctor.family
-    .filter((relative) => relative.close && relative.slug && BY_SLUG.has(relative.slug))
-    .slice(0, closeFamily)
-    .map((relative) => ({
-      name: relative.name,
-      slug: relative.slug!,
-      picture: BY_SLUG.get(relative.slug!)!.picture,
-      words: wordsFor(relative.slug!, [relative.relation]),
-      family: true,
-      cases: (tieWith.get(relative.slug!)?.cases ?? 0) > 0,
-    }));
-  const taken = new Set(family.map((beside) => beside.slug));
-  const others: Beside[] = mine
-    .map((tie) => ({ tie, other: BY_SLUG.get(tie.a === doctor.slug ? tie.b : tie.a)! }))
-    .filter(({ other }) => !taken.has(other.slug))
-    .sort((one, other) => Number(other.tie.kinds.length > 0) - Number(one.tie.kinds.length > 0) || other.tie.cases - one.tie.cases)
-    .map(({ tie, other }) => {
-      const theirs = tie.a === doctor.slug ? tie.bToA : tie.aToB;
-      return { name: other.name, slug: other.slug, picture: other.picture, words: wordsFor(other.slug, theirs), family: theirs.length > 0, cases: tie.cases > 0 };
-    });
-  return [...family, ...others].slice(0, limit);
+/** Every doctor this one is credited on a case with, most cases first, then by name. */
+export function casesSharedWith(doctor: Doctor): { name: string; slug: string; count: number }[] {
+  return ties
+    .filter((tie) => tie.cases > 0 && (tie.a === doctor.slug || tie.b === doctor.slug))
+    .map((tie) => ({ other: BY_SLUG.get(tie.a === doctor.slug ? tie.b : tie.a)!, count: tie.cases }))
+    .sort((one, other) => other.count - one.count || one.other.name.localeCompare(other.other.name))
+    .map(({ other, count }) => ({ name: other.name, slug: other.slug, count }));
 }
