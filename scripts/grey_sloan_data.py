@@ -7,6 +7,7 @@
     python3 scripts/grey_sloan_data.py pictures  # ask the wiki where each credited person's and each patient's picture is (run again when one breaks)
     python3 scripts/grey_sloan_data.py locations # read the wiki's page for each place: who it names, and where its picture is
     python3 scripts/grey_sloan_data.py schools   # read who the wiki's page for each school or hospital lists as its alumni
+    python3 scripts/grey_sloan_data.py crew      # find which directors and writers have a page on the wiki
     python3 scripts/grey_sloan_data.py interns   # read the wiki's list of each class of interns, and who left it
     python3 scripts/grey_sloan_data.py build     # M's files and the mined data, into the JSON the pages draw
 """
@@ -245,6 +246,30 @@ def schools(arguments):
     print("%d schools with alumni, %d alumni" % (sum(1 for people in listed.values() if people), sum(len(people) for people in listed.values())))
 
 
+CREDIT_SEPARATORS = r"\s*&\s*|,\s*|\n|Teleplay by\s*:\s*|Story by\s*:\s*"
+
+
+def crew(arguments):
+    """Writes crew-mined.json: each director and writer the episodes name who has a page on the wiki, with that
+    page's title. A name with no page is left out, so the page links only where there is somewhere to go."""
+    names = sorted({name.strip() for episode in read_json("episodes.json", []) for credit in (episode["director"], episode["writer"])
+                    for name in re.split(CREDIT_SEPARATORS, credit) if name.strip()})
+    pages = {}
+    for start in range(0, len(names), 50):
+        chunk = names[start:start + 50]
+        answer = wiki.ask({"action": "query", "titles": "|".join(chunk), "redirects": "1"})
+        hops = {hop["from"]: hop["to"] for hop in answer["query"].get("normalized", []) + answer["query"].get("redirects", [])}
+        there = {page["title"] for page in answer["query"].get("pages", []) if not page.get("missing") and not page.get("invalid")}
+        for name in chunk:
+            title = name
+            for _ in range(5):
+                title = hops.get(title, title)
+            if title in there:
+                pages[name] = title
+    write_json("crew-mined.json", {"minedOn": datetime.date.today().isoformat(), "pages": pages})
+    print("%d directors and writers named, %d with a page on the wiki" % (len(names), len(pages)))
+
+
 def interns(arguments):
     """Writes interns-mined.json: the classes of interns on the wiki's Internship page, each intern by their page's own title."""
     cache = wiki.Cache(CACHE)
@@ -284,8 +309,7 @@ def build(arguments):
         intern_classes=read_json("interns-mined.json", {"classes": []})["classes"],
         intern_rows=tables.read_intern_classes(os.path.join(BY_HAND, "intern-classes.csv"), index))
     places = assemble.build_locations(read_json("locations-mined.json", {"locations": {}})["locations"],
-                                      tables.read_locations(os.path.join(BY_HAND, "locations.csv"), index),
-                                      [doctor for doctor in doctors if doctor["kind"] == "surgeon"], episodes_out, mined["episodes"])
+                                      tables.read_locations(os.path.join(BY_HAND, "locations.csv"), index), doctors, episodes_out, mined["episodes"])
     about["minedOn"] = mined["minedOn"]
     about["connectionKinds"] = sorted(kinds)
     write_json("episodes.json", episodes_out)
@@ -309,6 +333,7 @@ def main():
     steps.add_parser("pictures").set_defaults(run=pictures)
     steps.add_parser("schools").set_defaults(run=schools)
     steps.add_parser("interns").set_defaults(run=interns)
+    steps.add_parser("crew").set_defaults(run=crew)
     placing = steps.add_parser("locations")
     placing.add_argument("--refresh", action="store_true", help="read every page again instead of trusting the cache")
     placing.add_argument("--changed", action="store_true", help="read again only the pages the wiki has a newer revision of")

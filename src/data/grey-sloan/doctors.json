@@ -408,7 +408,7 @@
    "order": 0,
    "outcome": "lived",
    "patient": "Mr. Jones",
-   "patientSlug": null,
+   "patientSlug": "mr-jones",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8b/101Mr.Jones.png/revision/latest?cb=20220512150505",
    "seenAgain": [],
    "specialties": [
@@ -1904,7 +1904,7 @@
    "order": 0,
    "outcome": "lived",
    "patient": "Katie Bryce",
-   "patientSlug": null,
+   "patientSlug": "katie-bryce",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/12x12-5.jpg/revision/latest?cb=20160217002713",
    "seenAgain": [
     {
@@ -3121,7 +3121,7 @@
    "order": 85,
    "outcome": "lived",
    "patient": "Michael Breyers",
-   "patientSlug": null,
+   "patientSlug": "michael-breyers",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/502MichaelBreyers.png/revision/latest?cb=20220501095505",
    "seenAgain": [],
    "specialties": [
@@ -3650,7 +3650,7 @@
    "order": 0,
    "outcome": "lived",
    "patient": "Katie Bryce",
-   "patientSlug": null,
+   "patientSlug": "katie-bryce",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/12x12-5.jpg/revision/latest?cb=20160217002713",
    "seenAgain": [
     {
@@ -4405,7 +4405,7 @@
    "order": 0,
    "outcome": "lived",
    "patient": "Katie Bryce",
-   "patientSlug": null,
+   "patientSlug": "katie-bryce",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/12x12-5.jpg/revision/latest?cb=20160217002713",
    "seenAgain": [
     {
@@ -6486,7 +6486,7 @@
    "order": 136,
    "outcome": "lived",
    "patient": "Frank Newsbaum",
-   "patientSlug": null,
+   "patientSlug": "frank-newsbaum",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/27/6x05FrankNewsbaum.png/revision/latest?cb=20130506180220",
    "seenAgain": [],
    "specialties": [
@@ -6912,7 +6912,7 @@
    "order": 104,
    "outcome": "lived",
    "patient": "Jackson Prescott",
-   "patientSlug": null,
+   "patientSlug": "jackson-prescott",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5c/511JacksonPrescott.png/revision/latest?cb=20220521171755",
    "seenAgain": [
     {
@@ -8350,7 +8350,7 @@
    "order": 9,
    "outcome": "lived",
    "patient": "Julie Phillips",
-   "patientSlug": null,
+   "patientSlug": "julie-phillips",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/93/201JuliePhillips.png/revision/latest?cb=20220515133804",
    "seenAgain": [],
    "specialties": [
@@ -8867,7 +8867,7 @@
    "order": 167,
    "outcome": "lived",
    "patient": "Kayla Lindy",
-   "patientSlug": null,
+   "patientSlug": "kayla-lindy",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/13/PP317KaylaLindy.png/revision/latest?cb=20130923001631",
    "seenAgain": [],
    "specialties": [
@@ -9412,7 +9412,7 @@
    "order": 136,
    "outcome": "lived",
    "patient": "Billy Sheehan",
-   "patientSlug": null,
+   "patientSlug": "billy-sheehan",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/82/6x05BillySheeshan.png/revision/latest?cb=20130506180347",
    "seenAgain": [],
    "specialties": [
@@ -10174,7 +10174,7 @@
    "order": 327,
    "outcome": "lived",
    "patient": "Lincoln McNeil",
-   "patientSlug": null,
+   "patientSlug": "lincoln-mcneil",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/23/10x21LinkMcNeil.png/revision/latest?cb=20140502182531",
    "seenAgain": [
     {
@@ -10497,7 +10497,7 @@
    "order": 26,
    "outcome": "died",
    "patient": "Jake Burton",
-   "patientSlug": null,
+   "patientSlug": "jake-burton",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/85/218JakeBurton.png/revision/latest?cb=20201117170714",
    "seenAgain": [],
    "specialties": [
@@ -10752,7 +10752,7 @@
    "order": 406,
    "outcome": "lived",
    "patient": "Cleo Kim",
-   "patientSlug": null,
+   "patientSlug": "cleo-kim",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2f/14x07-55.jpg/revision/latest?cb=20180331105448",
    "seenAgain": [],
    "specialties": [
@@ -11031,7 +11031,7 @@
    "order": 272,
    "outcome": "lived",
    "patient": "Roxie Meyers",
-   "patientSlug": null,
+   "patientSlug": "roxie-meyers",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/77/9x03RoxieMeyers.png/revision/latest?cb=20130518170848",
    "seenAgain": [],
    "specialties": [
@@ -11424,7 +11424,7 @@
    "order": 0,
    "outcome": "died",
    "patient": "Tony Savitch",
-   "patientSlug": null,
+   "patientSlug": "tony-savitch",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8b/101TonySavitch.png/revision/latest?cb=20201116180831",
    "seenAgain": [],
    "specialties": [
@@ -11904,7 +11904,7 @@
    "order": 61,
    "outcome": "lived",
    "patient": "Henry Flynn",
-   "patientSlug": null,
+   "patientSlug": "henry-flynn",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/401HenryFlyn.png/revision/latest?cb=20220526102219",
    "seenAgain": [],
    "specialties": [
@@ -12905,7 +12905,7 @@
    "order": 154,
    "outcome": "lived",
    "patient": "Leslie Wilson",
-   "patientSlug": null,
+   "patientSlug": "leslie-wilson",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/94/6x13LeslieWilson.png/revision/latest?cb=20130822074302",
    "seenAgain": [],
    "specialties": [
@@ -13282,7 +13282,7 @@
    "order": 350,
    "outcome": "lived",
    "patient": "Joan Paulson",
-   "patientSlug": null,
+   "patientSlug": "joan-paulson",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1d/11x23JoanPaulson.png/revision/latest?cb=20150516205458",
    "seenAgain": [
     {
@@ -13509,7 +13509,7 @@
    "order": 434,
    "outcome": "has-died",
    "patient": "Nisha Chopri",
-   "patientSlug": null,
+   "patientSlug": "nisha-chopri",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ec/15x01NishaChopri.png/revision/latest?cb=20180930090034",
    "seenAgain": [
     {
@@ -13983,7 +13983,7 @@
    "order": 527,
    "outcome": "lived",
    "patient": "Byron Gibbis",
-   "patientSlug": null,
+   "patientSlug": "byron-gibbis",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5f/17x08ByronGibbis.png/revision/latest?cb=20210407095956",
    "seenAgain": [],
    "specialties": [
@@ -14303,7 +14303,7 @@
    "order": 0,
    "outcome": "died",
    "patient": "Tony Savitch",
-   "patientSlug": null,
+   "patientSlug": "tony-savitch",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8b/101TonySavitch.png/revision/latest?cb=20201116180831",
    "seenAgain": [],
    "specialties": [
@@ -14804,7 +14804,7 @@
    "order": 406,
    "outcome": "lived",
    "patient": "Dean Parson",
-   "patientSlug": null,
+   "patientSlug": "dean-parson",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/aa/14x07DeanParson.png/revision/latest?cb=20171110093144",
    "seenAgain": [],
    "specialties": [
@@ -15799,7 +15799,7 @@
    "order": 282,
    "outcome": "lived",
    "patient": "Samantha Morgan",
-   "patientSlug": null,
+   "patientSlug": "samantha-morgan",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b2/9x08SamanthaMorgan.png/revision/latest?cb=20140716054317",
    "seenAgain": [],
    "specialties": [
@@ -16496,7 +16496,7 @@
    "order": 358,
    "outcome": "lived",
    "patient": "Loretta Brown",
-   "patientSlug": null,
+   "patientSlug": "loretta-brown",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/85/12x07LorettaBrown.png/revision/latest?cb=20151116213205",
    "seenAgain": [],
    "specialties": [
@@ -17839,7 +17839,7 @@
    "order": 407,
    "outcome": "lived",
    "patient": "Peggy Knox",
-   "patientSlug": null,
+   "patientSlug": "peggy-knox",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/S196x05PeggyKnox.png/revision/latest?cb=20230409090320",
    "seenAgain": [
     {
@@ -19329,7 +19329,7 @@
    "order": 484,
    "outcome": "lived",
    "patient": "Jamie Caldwell",
-   "patientSlug": null,
+   "patientSlug": "jamie-caldwell",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/34/16x09JamieCaldwell.png/revision/latest?cb=20191123071829",
    "seenAgain": [],
    "specialties": [
@@ -19789,7 +19789,7 @@
    "order": 434,
    "outcome": "has-died",
    "patient": "Nisha Chopri",
-   "patientSlug": null,
+   "patientSlug": "nisha-chopri",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ec/15x01NishaChopri.png/revision/latest?cb=20180930090034",
    "seenAgain": [
     {
@@ -19978,7 +19978,7 @@
    "order": 274,
    "outcome": "lived",
    "patient": "Rob Mays",
-   "patientSlug": null,
+   "patientSlug": "rob-mays",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e2/9x04RobMays.png/revision/latest?cb=20130519074628",
    "seenAgain": [],
    "specialties": [
@@ -20491,7 +20491,7 @@
    "order": 407,
    "outcome": "lived",
    "patient": "Claude Markham",
-   "patientSlug": null,
+   "patientSlug": "claude-markham",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a9/14x08ClaudeMarkham.png/revision/latest?cb=20171118091340",
    "seenAgain": [
     {
@@ -20925,7 +20925,7 @@
    "order": 227,
    "outcome": "lived",
    "patient": "Ryan",
-   "patientSlug": null,
+   "patientSlug": "ryan",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/66/805Ryan.png/revision/latest?cb=20130705221545",
    "seenAgain": [],
    "specialties": [
@@ -21014,7 +21014,7 @@
    "order": 626,
    "outcome": "lived",
    "patient": "Malan Vasconcellos",
-   "patientSlug": null,
+   "patientSlug": "malan-vasconcellos",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/25/20x03MalanVasconcellos.png/revision/latest?cb=20240509070019",
    "seenAgain": [],
    "specialties": [
@@ -21269,7 +21269,7 @@
    "order": 61,
    "outcome": "lived",
    "patient": "Henry Flynn",
-   "patientSlug": null,
+   "patientSlug": "henry-flynn",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/401HenryFlyn.png/revision/latest?cb=20220526102219",
    "seenAgain": [],
    "specialties": [
@@ -21512,7 +21512,7 @@
    "order": 350,
    "outcome": "lived",
    "patient": "Joan Paulson",
-   "patientSlug": null,
+   "patientSlug": "joan-paulson",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1d/11x23JoanPaulson.png/revision/latest?cb=20150516205458",
    "seenAgain": [
     {
@@ -23608,7 +23608,7 @@
    "order": 496,
    "outcome": "lived",
    "patient": "Ava Gutierrez",
-   "patientSlug": null,
+   "patientSlug": "ava-gutierrez",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/16/16x15AvaGutierrez.png/revision/latest?cb=20200305193631",
    "seenAgain": [],
    "specialties": [
@@ -23707,7 +23707,7 @@
    "order": 136,
    "outcome": "lived",
    "patient": "Michael Goldman",
-   "patientSlug": null,
+   "patientSlug": "michael-goldman",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4e/6x05MichaelGoldman.png/revision/latest?cb=20130506181953",
    "seenAgain": [],
    "specialties": [
@@ -23965,7 +23965,7 @@
    "order": 355,
    "outcome": "lived",
    "patient": "Rachel Bishop",
-   "patientSlug": null,
+   "patientSlug": "rachel-bishop",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/31/12x04RachelBishop.png/revision/latest?cb=20151017113534",
    "seenAgain": [],
    "specialties": [
@@ -24926,7 +24926,7 @@
    "order": 136,
    "outcome": "lived",
    "patient": "Sarah Freemont",
-   "patientSlug": null,
+   "patientSlug": "sarah-freemont",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2d/6x05SarahFreemont.png/revision/latest?cb=20130506180103",
    "seenAgain": [
     {
@@ -26576,7 +26576,7 @@
    "order": 559,
    "outcome": "lived",
    "patient": "Brian Williams",
-   "patientSlug": null,
+   "patientSlug": "brian-williams-today-was-a-fairytale",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d7/18x07BrianWilliams.png/revision/latest?cb=20221020183452",
    "seenAgain": [],
    "specialties": [
@@ -26655,7 +26655,7 @@
    "order": 191,
    "outcome": "lived",
    "patient": "Lisa Collis",
-   "patientSlug": null,
+   "patientSlug": "lisa-collis",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8a/7x08LisaCollis.png/revision/latest?cb=20151219164407",
    "seenAgain": [],
    "specialties": [
@@ -26776,7 +26776,7 @@
    "order": 96,
    "outcome": "died",
    "patient": "Timothy Miller",
-   "patientSlug": null,
+   "patientSlug": "timothy-miller",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8e/508TimothyMiller.png/revision/latest?cb=20201117171439",
    "seenAgain": [],
    "specialties": [
@@ -26991,7 +26991,7 @@
    "order": 521,
    "outcome": "has-died",
    "patient": "Val Ashton",
-   "patientSlug": null,
+   "patientSlug": "val-ashton",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f5/17x03ValAshton.png/revision/latest?cb=20201129141555",
    "seenAgain": [
     {
@@ -27336,7 +27336,7 @@
    "order": 531,
    "outcome": "lived",
    "patient": "Marcella Diaz",
-   "patientSlug": null,
+   "patientSlug": "marcella-diaz",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/aa/17x10MarcellaDiaz.png/revision/latest?cb=20210411183355",
    "seenAgain": [],
    "specialties": [
@@ -27556,7 +27556,7 @@
    "order": 477,
    "outcome": "lived",
    "patient": "Wade Foltz",
-   "patientSlug": null,
+   "patientSlug": "wade-foltz",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/17/16x02WadeFoltz.png/revision/latest?cb=20191004204841",
    "seenAgain": [],
    "specialties": [
@@ -27821,7 +27821,7 @@
    "order": 332,
    "outcome": "lived",
    "patient": "Jaclyn Werlein",
-   "patientSlug": null,
+   "patientSlug": "jaclyn-werlein",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/25/11x05JaclynWerlein.png/revision/latest?cb=20141025101644",
    "seenAgain": [],
    "specialties": [
@@ -27888,7 +27888,7 @@
    "order": 61,
    "outcome": "lived",
    "patient": "Joey",
-   "patientSlug": null,
+   "patientSlug": "joey",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/401Joey.png/revision/latest?cb=20220526093016",
    "seenAgain": [],
    "specialties": [
@@ -28125,7 +28125,7 @@
    "order": 61,
    "outcome": "lived",
    "patient": "Nancy Walters",
-   "patientSlug": null,
+   "patientSlug": "nancy-walters",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3e/401NancyWalters.png/revision/latest?cb=20220525174051",
    "seenAgain": [],
    "specialties": [
@@ -28327,7 +28327,7 @@
    "order": 350,
    "outcome": "lived",
    "patient": "Joan Paulson",
-   "patientSlug": null,
+   "patientSlug": "joan-paulson",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1d/11x23JoanPaulson.png/revision/latest?cb=20150516205458",
    "seenAgain": [
     {
@@ -28501,7 +28501,7 @@
    "order": 61,
    "outcome": "lived",
    "patient": "Joey",
-   "patientSlug": null,
+   "patientSlug": "joey",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/401Joey.png/revision/latest?cb=20220526093016",
    "seenAgain": [],
    "specialties": [
@@ -28944,7 +28944,7 @@
    "order": 406,
    "outcome": "lived",
    "patient": "Dean Parson",
-   "patientSlug": null,
+   "patientSlug": "dean-parson",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/aa/14x07DeanParson.png/revision/latest?cb=20171110093144",
    "seenAgain": [],
    "specialties": [
@@ -29296,7 +29296,7 @@
    "order": 23,
    "outcome": "lived",
    "patient": "Claire Solomon",
-   "patientSlug": null,
+   "patientSlug": "claire-solomon",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1a/215ClaireSolomon.png/revision/latest?cb=20220518142038",
    "seenAgain": [],
    "specialties": [
@@ -29721,7 +29721,7 @@
    "order": 404,
    "outcome": "lived",
    "patient": "Tyler Burdeaux",
-   "patientSlug": null,
+   "patientSlug": "tyler-burdeaux",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/14x05TylerBurdeaux.png/revision/latest?cb=20171030160437",
    "seenAgain": [],
    "specialties": [
@@ -29991,7 +29991,7 @@
    "order": 61,
    "outcome": "lived",
    "patient": "Henry Flynn",
-   "patientSlug": null,
+   "patientSlug": "henry-flynn",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/401HenryFlyn.png/revision/latest?cb=20220526102219",
    "seenAgain": [],
    "specialties": [
@@ -30258,7 +30258,7 @@
    "order": 61,
    "outcome": "lived",
    "patient": "Nancy Walters",
-   "patientSlug": null,
+   "patientSlug": "nancy-walters",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3e/401NancyWalters.png/revision/latest?cb=20220525174051",
    "seenAgain": [],
    "specialties": [
@@ -30603,7 +30603,7 @@
    "order": 23,
    "outcome": "lived",
    "patient": "Claire Solomon",
-   "patientSlug": null,
+   "patientSlug": "claire-solomon",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1a/215ClaireSolomon.png/revision/latest?cb=20220518142038",
    "seenAgain": [],
    "specialties": [
@@ -32018,7 +32018,7 @@
    "order": 479,
    "outcome": "lived",
    "patient": "Len",
-   "patientSlug": null,
+   "patientSlug": "len",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/69/16x04Len.png/revision/latest?cb=20191018150110",
    "seenAgain": [],
    "specialties": [
@@ -33534,7 +33534,7 @@
    "order": 1,
    "outcome": "lived",
    "patient": "Bryce Johnson",
-   "patientSlug": null,
+   "patientSlug": "bryce-johnson",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0f/1x02BryceJohnson.png/revision/latest?cb=20220524170313",
    "seenAgain": [],
    "specialties": [
@@ -34006,7 +34006,7 @@
    "order": 158,
    "outcome": "died",
    "patient": "Phillip Nichols",
-   "patientSlug": null,
+   "patientSlug": "phillip-nichols",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a1/6x15PhillipNichols.png/revision/latest?cb=20130822135158",
    "seenAgain": [],
    "specialties": [
@@ -34179,7 +34179,7 @@
    "order": 547,
    "outcome": "lived",
    "patient": "Brad DiMarco",
-   "patientSlug": null,
+   "patientSlug": "brad-dimarco",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ca/S195x01BradDiMarco.png/revision/latest?cb=20220811210830",
    "seenAgain": [],
    "specialties": [
@@ -34467,7 +34467,7 @@
    "order": 65,
    "outcome": "lived",
    "patient": "Hunter Chapman",
-   "patientSlug": null,
+   "patientSlug": "hunter-chapman",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/74/403HunterChapman.png/revision/latest?cb=20220526104954",
    "seenAgain": [],
    "specialties": [
@@ -34664,7 +34664,7 @@
    "order": 96,
    "outcome": "lived",
    "patient": "Clay Bedonie",
-   "patientSlug": null,
+   "patientSlug": "clay-bedonie",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/19/508ClayBedonie.png/revision/latest?cb=20220521183233",
    "seenAgain": [],
    "specialties": [
@@ -34743,7 +34743,7 @@
    "order": 531,
    "outcome": "lived",
    "patient": "Veronica Diaz",
-   "patientSlug": null,
+   "patientSlug": "veronica-diaz",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/98/17x10VeronicaDiaz.png/revision/latest?cb=20210411183456",
    "seenAgain": [],
    "specialties": [
@@ -34872,7 +34872,7 @@
    "order": 350,
    "outcome": "lived",
    "patient": "Joan Paulson",
-   "patientSlug": null,
+   "patientSlug": "joan-paulson",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1d/11x23JoanPaulson.png/revision/latest?cb=20150516205458",
    "seenAgain": [
     {
@@ -35175,7 +35175,7 @@
    "order": 89,
    "outcome": "lived",
    "patient": "Mrs. Borsokowski",
-   "patientSlug": null,
+   "patientSlug": "mrs-borsokowski",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c4/504Mrs.Dorsokowski.png/revision/latest?cb=20220521182818",
    "seenAgain": [],
    "specialties": [
@@ -36687,7 +36687,7 @@
    "order": 189,
    "outcome": "lived",
    "patient": "Roy Henley",
-   "patientSlug": null,
+   "patientSlug": "roy-henley",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c4/705RoyHenley.png/revision/latest?cb=20130822031650",
    "seenAgain": [],
    "specialties": [
@@ -40735,7 +40735,7 @@
    "order": 10,
    "outcome": "lived",
    "patient": "Bob Seibert",
-   "patientSlug": null,
+   "patientSlug": "bob-seibert",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ce/2x02BobSeibert.png/revision/latest?cb=20160424190215",
    "seenAgain": [],
    "specialties": [
@@ -40794,7 +40794,7 @@
    "order": 56,
    "outcome": "lived",
    "patient": "Lawrence Jennings",
-   "patientSlug": null,
+   "patientSlug": "lawrence-jennings",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f2/6x08-6.jpg/revision/latest?cb=20180402185708",
    "seenAgain": [
     {
@@ -40904,7 +40904,7 @@
    "order": 14,
    "outcome": "lived",
    "patient": "Jana Watkins",
-   "patientSlug": null,
+   "patientSlug": "jana-watkins",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3d/2x06-10.jpg/revision/latest?cb=20140207135317",
    "seenAgain": [],
    "specialties": [
@@ -40963,7 +40963,7 @@
    "order": 390,
    "outcome": "lived",
    "patient": "August Endris",
-   "patientSlug": null,
+   "patientSlug": "august-endris",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9f/13x15AugustEndris.png/revision/latest?cb=20170311153520",
    "seenAgain": [],
    "specialties": [
@@ -42692,7 +42692,7 @@
    "order": 8,
    "outcome": "lived",
    "patient": "Bill Adams",
-   "patientSlug": null,
+   "patientSlug": "bill-adams",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/109BillAdams.png/revision/latest?cb=20220524171402",
    "seenAgain": [],
    "specialties": [
@@ -42807,7 +42807,7 @@
    "order": 3,
    "outcome": "has-died",
    "patient": "Elizabeth Fallon",
-   "patientSlug": null,
+   "patientSlug": "elizabeth-fallon",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/df/3x17-21.jpg/revision/latest?cb=20140208161145",
    "seenAgain": [
     {
@@ -42877,7 +42877,7 @@
    "order": 158,
    "outcome": "died",
    "patient": "Phillip Nichols",
-   "patientSlug": null,
+   "patientSlug": "phillip-nichols",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a1/6x15PhillipNichols.png/revision/latest?cb=20130822135158",
    "seenAgain": [],
    "specialties": [
@@ -46596,7 +46596,7 @@
    "order": 247,
    "outcome": "lived",
    "patient": "Janell Barnett",
-   "patientSlug": null,
+   "patientSlug": "janell-barnett",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/30/814Janell.png/revision/latest?cb=20220518151340",
    "seenAgain": [],
    "specialties": [
@@ -48685,7 +48685,7 @@
    "order": 3,
    "outcome": "lived",
    "patient": "Rick Humphrey",
-   "patientSlug": null,
+   "patientSlug": "rick-humphrey",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/104RickHumphrey.png/revision/latest?cb=20211226174248",
    "seenAgain": [],
    "specialties": [
@@ -49828,7 +49828,7 @@
    "order": 104,
    "outcome": "lived",
    "patient": "Jackson Prescott",
-   "patientSlug": null,
+   "patientSlug": "jackson-prescott",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5c/511JacksonPrescott.png/revision/latest?cb=20220521171755",
    "seenAgain": [
     {
@@ -51615,7 +51615,7 @@
    "order": 158,
    "outcome": "died",
    "patient": "Phillip Nichols",
-   "patientSlug": null,
+   "patientSlug": "phillip-nichols",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a1/6x15PhillipNichols.png/revision/latest?cb=20130822135158",
    "seenAgain": [],
    "specialties": [
@@ -52670,7 +52670,7 @@
    "order": 115,
    "outcome": "lived",
    "patient": "John Terzian",
-   "patientSlug": null,
+   "patientSlug": "john-terzian",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1c/5x16-10.jpg/revision/latest?cb=20180401132943",
    "seenAgain": [],
    "specialties": [
@@ -53713,7 +53713,7 @@
    "order": 249,
    "outcome": "lived",
    "patient": "Chuck",
-   "patientSlug": null,
+   "patientSlug": "chuck",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ce/815Chuck.png/revision/latest?cb=20130721044231",
    "seenAgain": [],
    "specialties": [
@@ -53795,7 +53795,7 @@
    "order": 158,
    "outcome": "lived",
    "patient": "Alicia Tatum",
-   "patientSlug": null,
+   "patientSlug": "alicia-tatum",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5e/6x15-1.jpg/revision/latest?cb=20180403111109",
    "seenAgain": [],
    "specialties": [
@@ -53854,7 +53854,7 @@
    "order": 373,
    "outcome": "lived",
    "patient": "Jennifer Parker",
-   "patientSlug": null,
+   "patientSlug": "jennifer-parker",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/89/12x22JenniferParker.png/revision/latest?cb=20160512181141",
    "seenAgain": [],
    "specialties": [
@@ -54104,7 +54104,7 @@
    "order": 1,
    "outcome": "lived",
    "patient": "Bryce Johnson",
-   "patientSlug": null,
+   "patientSlug": "bryce-johnson",
    "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0f/1x02BryceJohnson.png/revision/latest?cb=20220524170313",
    "seenAgain": [],
    "specialties": [
@@ -57340,6 +57340,652 @@
   "asPatient": [
    {
     "diagnoses": [
+     "Acid reflux",
+     "Gallbladder stones",
+     "Pseudo-obstruction",
+     "Porphyria"
+    ],
+    "doctors": [
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Nicole Baylow",
+      "role": "surgical resident",
+      "slug": "nicole-baylow",
+      "wikiTitle": "Nicole Baylow"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical intern",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     }
+    ],
+    "episodeKey": "GA 6x15",
+    "episodeTitle": "The Time Warp",
+    "order": 158,
+    "patient": "Alicia Tatum",
+    "treatments": [
+     "Gallstone removal",
+     "Appendectomy",
+     "NG tube",
+     "Hemin"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Alicia Tatum",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5e/6x15-1.jpg/revision/latest?cb=20180403111109",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "alicia-tatum",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Alicia Tatum"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Hypoplastic left heart syndrome"
+    ],
+    "doctors": [
+     {
+      "name": "Dr. Hundley",
+      "role": "ob/gyn",
+      "slug": "dr-hundley",
+      "wikiTitle": "Dr. Hundley"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "pediatric surgeon",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     },
+     {
+      "name": "Nathan Riggs",
+      "role": "cardiothoracic surgeon",
+      "slug": "nathan-riggs",
+      "wikiTitle": "Nathan Riggs"
+     },
+     {
+      "name": "Andrew DeLuca",
+      "role": "surgical intern",
+      "slug": "andrew-deluca",
+      "wikiTitle": "Andrew DeLuca"
+     }
+    ],
+    "episodeKey": "GA 13x15",
+    "episodeTitle": "Civil War",
+    "order": 390,
+    "patient": "August Endris",
+    "treatments": [
+     "Heart transplant"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "August Endris",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9f/13x15AugustEndris.png/revision/latest?cb=20170311153520",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "august-endris",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "August Endris"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Taryn Helm",
+      "role": "surgical resident",
+      "slug": "taryn-helm",
+      "wikiTitle": "Taryn Helm"
+     },
+     {
+      "name": "Doug Miller",
+      "role": "surgical resident",
+      "slug": "doug-miller",
+      "wikiTitle": "Doug Miller"
+     },
+     {
+      "name": "Mabel Tseng",
+      "role": "surgical resident",
+      "slug": "mabel-tseng",
+      "wikiTitle": "Mabel Tseng"
+     }
+    ],
+    "episodeKey": "GA 16x15",
+    "episodeTitle": "Snowblind",
+    "order": 496,
+    "patient": "Ava Gutierrez",
+    "treatments": [
+     "Laparoscopic cholecystectomy"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Ava Gutierrez",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/16/16x15AvaGutierrez.png/revision/latest?cb=20200305193631",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "ava-gutierrez",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Ava Gutierrez"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Gonadal hermaphroditism",
+     "Blind vas deferens"
+    ],
+    "doctors": [
+     {
+      "name": "Preston Burke",
+      "role": "cardiothoracic surgeon",
+      "slug": "preston-burke",
+      "wikiTitle": "Preston Burke"
+     },
+     {
+      "name": "Dr. Knox",
+      "role": "ob/gyn",
+      "slug": "dr-knox-ob-gyn",
+      "wikiTitle": "Dr. Knox (OB/GYN)"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "surgical intern",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     },
+     {
+      "name": "George O’Malley",
+      "role": "surgical intern",
+      "slug": "george-o-malley",
+      "wikiTitle": "George O'Malley"
+     }
+    ],
+    "episodeKey": "GA 1x9",
+    "episodeTitle": "Who’s Zoomin' Who?",
+    "order": 8,
+    "patient": "Bill Adams",
+    "treatments": [
+     "Oophorectomy"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Bill Adams",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/109BillAdams.png/revision/latest?cb=20220524171402",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [
+   {
+    "school": "Tulane University",
+    "whatFor": ""
+   }
+  ],
+  "shows": [],
+  "slug": "bill-adams",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Bill Adams"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Contusions",
+     "Ecchymosis",
+     "Burst fracture at T-12"
+    ],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "April Kepner",
+      "role": "surgical resident",
+      "slug": "april-kepner",
+      "wikiTitle": "April Kepner"
+     },
+     {
+      "name": "Lexie Grey",
+      "role": "surgical resident",
+      "slug": "lexie-grey",
+      "wikiTitle": "Lexie Grey"
+     }
+    ],
+    "episodeKey": "GA 6x5",
+    "episodeTitle": "Invasion",
+    "order": 136,
+    "patient": "Billy Sheehan",
+    "treatments": [
+     "Transpedicle screws with posterior approach"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Billy Sheehan",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/82/6x05BillySheeshan.png/revision/latest?cb=20130506180347",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "billy-sheehan",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Billy Sheehan"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Liver failure",
+     "Internal injuries",
+     "Bowel injury",
+     "Liver laceration"
+    ],
+    "doctors": [
+     {
+      "name": "Dr. Domner",
+      "role": "",
+      "slug": "dr-domner",
+      "wikiTitle": "Dr. Domner"
+     },
+     {
+      "name": "Preston Burke",
+      "role": "cardiothoracic surgeon",
+      "slug": "preston-burke",
+      "wikiTitle": "Preston Burke"
+     },
+     {
+      "name": "Izzie Stevens",
+      "role": "surgical intern",
+      "slug": "izzie-stevens",
+      "wikiTitle": "Izzie Stevens"
+     }
+    ],
+    "episodeKey": "GA 2x2",
+    "episodeTitle": "Enough is Enough",
+    "order": 10,
+    "patient": "Bob Seibert",
+    "treatments": [
+     "Surgery",
+     "Liver transplant"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Bob Seibert",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ce/2x02BobSeibert.png/revision/latest?cb=20160424190215",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "bob-seibert",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Bob Seibert"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Facial trauma"
+    ],
+    "doctors": [
+     {
+      "name": "Michelle Lin",
+      "role": "plastic surgeon",
+      "slug": "michelle-lin",
+      "wikiTitle": "Michelle Lin"
+     },
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Levi Schmitt",
+      "role": "surgical resident",
+      "slug": "levi-schmitt",
+      "wikiTitle": "Levi Schmitt"
+     },
+     {
+      "name": "Sara Ortiz",
+      "role": "surgical resident",
+      "slug": "sara-ortiz",
+      "wikiTitle": "Sara Ortiz"
+     }
+    ],
+    "episodeKey": "GA 18x1",
+    "episodeTitle": "Here Comes the Sun",
+    "order": 547,
+    "patient": "Brad DiMarco",
+    "treatments": [
+     "Surgical repair"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 2,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Brad DiMarco",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ca/S195x01BradDiMarco.png/revision/latest?cb=20220811210830",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "brad-dimarco",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Brad DiMarco"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Pheochromocytoma"
+    ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Jordan Wright",
+      "role": "surgical resident",
+      "slug": "jordan-wright-character",
+      "wikiTitle": "Jordan Wright (Character)"
+     }
+    ],
+    "episodeKey": "GA 18x7",
+    "episodeTitle": "Today Was a Fairytale",
+    "order": 559,
+    "patient": "Brian Williams",
+    "treatments": [
+     "Partial adrenalectomy"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Brian Williams",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d7/18x07BrianWilliams.png/revision/latest?cb=20221020183452",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "brian-williams-today-was-a-fairytale",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Brian Williams (Today Was a Fairytale)"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Tetralogy of fallot with pulmonary atresia"
+    ],
+    "doctors": [
+     {
+      "name": "Preston Burke",
+      "role": "cardiothoracic surgeon",
+      "slug": "preston-burke",
+      "wikiTitle": "Preston Burke"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "surgical intern",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Paul Kay",
+      "role": "ob/gyn resident",
+      "slug": "paul-kay",
+      "wikiTitle": "Paul Kay"
+     },
+     {
+      "name": "Elizabeth Chen",
+      "role": "ob/gyn intern",
+      "slug": "elizabeth-chen",
+      "wikiTitle": "Elizabeth Chen"
+     },
+     {
+      "name": "Transventricular repair with a right ventriculotomy",
+      "role": "",
+      "slug": null,
+      "wikiTitle": "Transventricular repair with a right ventriculotomy"
+     }
+    ],
+    "episodeKey": "GA 1x2",
+    "episodeTitle": "The First Cut Is the Deepest",
+    "order": 1,
+    "patient": "Bryce Johnson",
+    "treatments": []
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Bryce Johnson",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0f/1x02BryceJohnson.png/revision/latest?cb=20220524170313",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "bryce-johnson",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Bryce Johnson"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Bacterial endocarditis",
+     "Aortic valve abscess"
+    ],
+    "doctors": [
+     {
+      "name": "Maggie Pierce",
+      "role": "cardiothoracic surgeon",
+      "slug": "maggie-pierce",
+      "wikiTitle": "Maggie Pierce"
+     },
+     {
+      "name": "Winston Ndugu",
+      "role": "cardiothoracic surgeon",
+      "slug": "winston-ndugu",
+      "wikiTitle": "Winston Ndugu"
+     },
+     {
+      "name": "Taryn Helm",
+      "role": "surgical resident",
+      "slug": "taryn-helm",
+      "wikiTitle": "Taryn Helm"
+     }
+    ],
+    "episodeKey": "GA 17x8",
+    "episodeTitle": "It’s All Too Much",
+    "order": 527,
+    "patient": "Byron Gibbis",
+    "treatments": [
+     "Antibiotics",
+     "Surgery"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Byron Gibbis",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5f/17x08ByronGibbis.png/revision/latest?cb=20210407095956",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "byron-gibbis",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Byron Gibbis"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
      "Ovarian cancer"
     ],
     "doctors": [
@@ -57723,6 +58369,438 @@
   "specialties": [],
   "titlesByHand": [],
   "wikiTitle": "Christopher Shepherd"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Abdominal pain"
+    ],
+    "doctors": [
+     {
+      "name": "Arizona Robbins",
+      "role": "pediatric surgeon",
+      "slug": "arizona-robbins",
+      "wikiTitle": "Arizona Robbins"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "surgical resident",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     },
+     {
+      "name": "Morgan Peterson",
+      "role": "surgical intern",
+      "slug": "morgan-peterson",
+      "wikiTitle": "Morgan Peterson"
+     }
+    ],
+    "episodeKey": "GA 8x15",
+    "episodeTitle": "Have You Seen Me Lately?",
+    "order": 249,
+    "patient": "Chuck",
+    "treatments": [
+     "Gastroscopy"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Chuck",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ce/815Chuck.png/revision/latest?cb=20130721044231",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "chuck",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Chuck"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Necrotizing fasciitis"
+    ],
+    "doctors": [
+     {
+      "name": "Jeremy Bennett",
+      "role": "er resident",
+      "slug": "jeremy-bennett",
+      "wikiTitle": "Jeremy Bennett"
+     },
+     {
+      "name": "Sydney Heron",
+      "role": "surgical resident",
+      "slug": "sydney-heron",
+      "wikiTitle": "Sydney Heron"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "surgical intern",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical intern",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     }
+    ],
+    "episodeKey": "GA 2x15",
+    "episodeTitle": "Break on Through",
+    "order": 23,
+    "patient": "Claire Solomon",
+    "treatments": [
+     "Surgery",
+     "Hyperbaric chamber"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Claire Solomon",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1a/215ClaireSolomon.png/revision/latest?cb=20220518142038",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "claire-solomon",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Claire Solomon"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Cancer",
+     "ARDS"
+    ],
+    "doctors": [
+     {
+      "name": "Jackson Avery",
+      "role": "plastic surgeon",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     },
+     {
+      "name": "Maggie Pierce",
+      "role": "cardiothoracic surgeon",
+      "slug": "maggie-pierce",
+      "wikiTitle": "Maggie Pierce"
+     },
+     {
+      "name": "Casey Parker",
+      "role": "surgical intern",
+      "slug": "casey-parker",
+      "wikiTitle": "Casey Parker"
+     }
+    ],
+    "episodeKey": "GA 14x8",
+    "episodeTitle": "Out of Nowhere",
+    "order": 407,
+    "patient": "Claude Markham",
+    "treatments": [
+     "ECMO"
+    ]
+   },
+   {
+    "diagnoses": [
+     "Cancer",
+     "ARDS"
+    ],
+    "doctors": [
+     {
+      "name": "Jackson Avery",
+      "role": "plastic surgeon",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     },
+     {
+      "name": "Maggie Pierce",
+      "role": "cardiothoracic surgeon",
+      "slug": "maggie-pierce",
+      "wikiTitle": "Maggie Pierce"
+     }
+    ],
+    "episodeKey": "GA 14x9",
+    "episodeTitle": "1-800-799-7233",
+    "order": 408,
+    "patient": "Claude Markham",
+    "treatments": [
+     "ECMO",
+     "Surgery"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 2,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Claude Markham",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a9/14x08ClaudeMarkham.png/revision/latest?cb=20171118091340",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "claude-markham",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Claude Markham"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Heart failure"
+    ],
+    "doctors": [
+     {
+      "name": "Virginia Dixon",
+      "role": "cardiothoracic surgeon",
+      "slug": "virginia-dixon",
+      "wikiTitle": "Virginia Dixon"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "surgical resident",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     },
+     {
+      "name": "Izzie Stevens",
+      "role": "surgical resident",
+      "slug": "izzie-stevens",
+      "wikiTitle": "Izzie Stevens"
+     }
+    ],
+    "episodeKey": "GA 5x8",
+    "episodeTitle": "These Ties That Bind",
+    "order": 96,
+    "patient": "Clay Bedonie",
+    "treatments": [
+     "Surgery"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Clay Bedonie",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/19/508ClayBedonie.png/revision/latest?cb=20220521183233",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "clay-bedonie",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Clay Bedonie"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Crush syndrome",
+     "Puncture wound",
+     "Transected IVC"
+    ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "April Kepner",
+      "role": "trauma surgeon",
+      "slug": "april-kepner",
+      "wikiTitle": "April Kepner"
+     },
+     {
+      "name": "Jackson Avery",
+      "role": "plastic surgeon",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     },
+     {
+      "name": "Levi Schmitt",
+      "role": "surgical intern",
+      "slug": "levi-schmitt",
+      "wikiTitle": "Levi Schmitt"
+     }
+    ],
+    "episodeKey": "GA 14x7",
+    "episodeTitle": "Who Lives, Who Dies, Who Tells Your Story",
+    "order": 406,
+    "patient": "Cleo Kim",
+    "treatments": [
+     "Surgery"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Cleo Kim",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2f/14x07-55.jpg/revision/latest?cb=20180331105448",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "cleo-kim",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Cleo Kim"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Subcapsular hematoma",
+     "Abdominal injuries",
+     "Epidural hematoma"
+    ],
+    "doctors": [
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     },
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     },
+     {
+      "name": "Taryn Helm",
+      "role": "surgical intern",
+      "slug": "taryn-helm",
+      "wikiTitle": "Taryn Helm"
+     },
+     {
+      "name": "Vikram Roy",
+      "role": "surgical intern",
+      "slug": "vikram-roy",
+      "wikiTitle": "Vikram Roy"
+     }
+    ],
+    "episodeKey": "GA 14x7",
+    "episodeTitle": "Who Lives, Who Dies, Who Tells Your Story",
+    "order": 406,
+    "patient": "Dean Parson",
+    "treatments": [
+     "Splenectomy",
+     "Exploratory laparotomy",
+     "Craniotomy"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Dean Parson",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/aa/14x07DeanParson.png/revision/latest?cb=20171110093144",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "dean-parson",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Dean Parson"
  },
  {
   "asPatient": [
@@ -58554,6 +59632,73 @@
   "asPatient": [
    {
     "diagnoses": [
+     "Pancreatic adenocarcinoma"
+    ],
+    "doctors": [
+     {
+      "name": "Preston Burke",
+      "role": "cardiothoracic surgeon",
+      "slug": "preston-burke",
+      "wikiTitle": "Preston Burke"
+     },
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical intern",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     },
+     {
+      "name": "Dr. Pinosky",
+      "role": "surgical resident",
+      "slug": "dr-pinosky",
+      "wikiTitle": "Dr. Pinosky"
+     }
+    ],
+    "episodeKey": "GA 1x4",
+    "episodeTitle": "No Man’s Land",
+    "order": 3,
+    "patient": "Elizabeth Fallon",
+    "treatments": [
+     "Radiation",
+     "Palliative care"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 2,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Elizabeth Fallon",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/df/3x17-21.jpg/revision/latest?cb=20140208161145",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "elizabeth-fallon",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Elizabeth Fallon"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
      "Head laceration",
      "Mild head contusion",
      "Abdominal aortic aneurysm",
@@ -58839,6 +59984,68 @@
   "specialties": [],
   "titlesByHand": [],
   "wikiTitle": "Farouk Shami Hunt"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Stab wounds",
+     "Pseudoanyeursm"
+    ],
+    "doctors": [
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     },
+     {
+      "name": "Jackson Avery",
+      "role": "surgical resident",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     }
+    ],
+    "episodeKey": "GA 6x5",
+    "episodeTitle": "Invasion",
+    "order": 136,
+    "patient": "Frank Newsbaum",
+    "treatments": [
+     "Stitches",
+     "Surgery"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Frank Newsbaum",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/27/6x05FrankNewsbaum.png/revision/latest?cb=20130506180220",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "frank-newsbaum",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Frank Newsbaum"
  },
  {
   "asPatient": [
@@ -59651,6 +60858,140 @@
   "asPatient": [
    {
     "diagnoses": [
+     "Internal decapitation"
+    ],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     },
+     {
+      "name": "Lexie Grey",
+      "role": "surgical intern",
+      "slug": "lexie-grey",
+      "wikiTitle": "Lexie Grey"
+     },
+     {
+      "name": "Dani Mandvi",
+      "role": "surgical intern",
+      "slug": "dani-mandvi",
+      "wikiTitle": "Dani Mandvi"
+     },
+     {
+      "name": "Steve Mostow",
+      "role": "surgical intern",
+      "slug": "steve-mostow",
+      "wikiTitle": "Steve Mostow"
+     }
+    ],
+    "episodeKey": "GA 4x1",
+    "episodeTitle": "A Change is Gonna Come",
+    "order": 61,
+    "patient": "Henry Flynn",
+    "treatments": [
+     "Surgical re-attachment"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Henry Flynn",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/401HenryFlyn.png/revision/latest?cb=20220526102219",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "henry-flynn",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Henry Flynn"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Dysphasia",
+     "Hydrocephalus",
+     "Brain herniation"
+    ],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "surgical resident",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     },
+     {
+      "name": "Norman Shales",
+      "role": "surgical intern",
+      "slug": "norman-shales",
+      "wikiTitle": "Norman Shales"
+     }
+    ],
+    "episodeKey": "GA 4x3",
+    "episodeTitle": "Let the Truth Sting",
+    "order": 65,
+    "patient": "Hunter Chapman",
+    "treatments": [
+     "Shunt placement"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Hunter Chapman",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/74/403HunterChapman.png/revision/latest?cb=20220526104954",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "hunter-chapman",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Hunter Chapman"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
      "Multiple sclerosis",
      "Kidney stone"
     ],
@@ -59712,6 +61053,294 @@
   "specialties": [],
   "titlesByHand": [],
   "wikiTitle": "Irene Davis"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Cirrhosis",
+     "Dead bowel"
+    ],
+    "doctors": [
+     {
+      "name": "Arizona Robbins",
+      "role": "pediatric surgeon",
+      "slug": "arizona-robbins",
+      "wikiTitle": "Arizona Robbins"
+     },
+     {
+      "name": "Jordan Kenley",
+      "role": "pediatric surgeon",
+      "slug": "jordan-kenley",
+      "wikiTitle": "Jordan Kenley"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "surgical resident",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     },
+     {
+      "name": "Laura",
+      "role": "surgical intern",
+      "slug": "laura",
+      "wikiTitle": "Laura"
+     }
+    ],
+    "episodeKey": "GA 5x11",
+    "episodeTitle": "Wish You Were Here",
+    "order": 104,
+    "patient": "Jackson Prescott",
+    "treatments": [
+     "Stricturoplasty"
+    ]
+   },
+   {
+    "diagnoses": [
+     "Cirrhosis",
+     "Short gut syndrome"
+    ],
+    "doctors": [
+     {
+      "name": "Arizona Robbins",
+      "role": "pediatric surgeon",
+      "slug": "arizona-robbins",
+      "wikiTitle": "Arizona Robbins"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "surgical resident",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     },
+     {
+      "name": "Sadie Harris",
+      "role": "surgical intern",
+      "slug": "sadie-harris",
+      "wikiTitle": "Sadie Harris"
+     },
+     {
+      "name": "Laura",
+      "role": "surgical intern",
+      "slug": "laura",
+      "wikiTitle": "Laura"
+     }
+    ],
+    "episodeKey": "GA 5x12",
+    "episodeTitle": "Sympathy for the Devil",
+    "order": 106,
+    "patient": "Jackson Prescott",
+    "treatments": [
+     "Bowel transplant",
+     "Liver transplant",
+     "Portacaval shunt"
+    ]
+   },
+   {
+    "diagnoses": [
+     "Cirrhosis",
+     "Short gut syndrome"
+    ],
+    "doctors": [
+     {
+      "name": "Arizona Robbins",
+      "role": "pediatric surgeon",
+      "slug": "arizona-robbins",
+      "wikiTitle": "Arizona Robbins"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "surgical resident",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     },
+     {
+      "name": "Izzie Stevens",
+      "role": "surgical resident",
+      "slug": "izzie-stevens",
+      "wikiTitle": "Izzie Stevens"
+     }
+    ],
+    "episodeKey": "GA 5x13",
+    "episodeTitle": "Stairway to Heaven",
+    "order": 108,
+    "patient": "Jackson Prescott",
+    "treatments": [
+     "Liver dialysis",
+     "Liver transplant",
+     "Intestine transplant"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 3,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Jackson Prescott",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5c/511JacksonPrescott.png/revision/latest?cb=20220521171755",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "jackson-prescott",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Jackson Prescott"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Critical fetal aortic stenosis"
+    ],
+    "doctors": [
+     {
+      "name": "Nicole Herman",
+      "role": "fetal surgeon",
+      "slug": "nicole-herman",
+      "wikiTitle": "Nicole Herman"
+     },
+     {
+      "name": "Arizona Robbins",
+      "role": "fetal surgeon",
+      "slug": "arizona-robbins",
+      "wikiTitle": "Arizona Robbins"
+     },
+     {
+      "name": "Graham Maddox",
+      "role": "ob/gyn resident",
+      "slug": "graham-maddox",
+      "wikiTitle": "Graham Maddox"
+     }
+    ],
+    "episodeKey": "GA 11x5",
+    "episodeTitle": "Bend & Break",
+    "order": 332,
+    "patient": "Jaclyn Werlein",
+    "treatments": [
+     "Fetal aortic valvuloplasty"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Jaclyn Werlein",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/25/11x05JaclynWerlein.png/revision/latest?cb=20141025101644",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "jaclyn-werlein",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Jaclyn Werlein"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Advanced craniodiaphyseal dysplasia"
+    ],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Mark Sloan",
+      "role": "plastic surgeon",
+      "slug": "mark-sloan",
+      "wikiTitle": "Mark Sloan"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical intern",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "surgical intern",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     }
+    ],
+    "episodeKey": "GA 2x18",
+    "episodeTitle": "Yesterday",
+    "order": 26,
+    "patient": "Jake Burton",
+    "treatments": [
+     "Tumor resection",
+     "Plastic surgery"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Jake Burton",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/85/218JakeBurton.png/revision/latest?cb=20201117170714",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "jake-burton",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Jake Burton"
  },
  {
   "asPatient": [
@@ -59914,6 +61543,663 @@
   "asPatient": [
    {
     "diagnoses": [
+     "Foreign mass"
+    ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Cormac Hayes",
+      "role": "pediatric surgeon",
+      "slug": "cormac-hayes",
+      "wikiTitle": "Cormac Hayes"
+     },
+     {
+      "name": "Andrew DeLuca",
+      "role": "surgical resident",
+      "slug": "andrew-deluca",
+      "wikiTitle": "Andrew DeLuca"
+     },
+     {
+      "name": "Blake Simms",
+      "role": "surgical resident",
+      "slug": "blake-simms",
+      "wikiTitle": "Blake Simms"
+     },
+     {
+      "name": "Levi Schmitt",
+      "role": "surgical resident",
+      "slug": "levi-schmitt",
+      "wikiTitle": "Levi Schmitt"
+     },
+     {
+      "name": "Casey Parker",
+      "role": "surgical resident",
+      "slug": "casey-parker",
+      "wikiTitle": "Casey Parker"
+     },
+     {
+      "name": "Taryn Helm",
+      "role": "surgical resident",
+      "slug": "taryn-helm",
+      "wikiTitle": "Taryn Helm"
+     },
+     {
+      "name": "Hannah Brody",
+      "role": "surgical resident",
+      "slug": "hannah-brody",
+      "wikiTitle": "Hannah Brody"
+     }
+    ],
+    "episodeKey": "GA 16x9",
+    "episodeTitle": "Let’s All Go to the Bar",
+    "order": 484,
+    "patient": "Jamie Caldwell",
+    "treatments": [
+     "Surgical resection"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Jamie Caldwell",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/34/16x09JamieCaldwell.png/revision/latest?cb=20191123071829",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "jamie-caldwell",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Jamie Caldwell"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Laceration",
+     "Pregnancy"
+    ],
+    "doctors": [
+     {
+      "name": "Addison Forbes Montgomery",
+      "role": "ob/gyn",
+      "slug": "addison-forbes-montgomery",
+      "wikiTitle": "Addison Forbes Montgomery"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "surgical intern",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     },
+     {
+      "name": "Dr. Hoffman",
+      "role": "ob/gyn resident",
+      "slug": "dr-hoffman",
+      "wikiTitle": "Dr. Hoffman"
+     },
+     {
+      "name": "Izzie Stevens",
+      "role": "surgical intern",
+      "slug": "izzie-stevens",
+      "wikiTitle": "Izzie Stevens"
+     }
+    ],
+    "episodeKey": "GA 2x6",
+    "episodeTitle": "Into You Like a Train",
+    "order": 14,
+    "patient": "Jana Watkins",
+    "treatments": [
+     "Stitches",
+     "Vaginal delivery"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Jana Watkins",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3d/2x06-10.jpg/revision/latest?cb=20140207135317",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "jana-watkins",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Jana Watkins"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Seizure",
+     "Hemolytic anemia",
+     "Benign granuloma",
+     "Teratoma"
+    ],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "surgical resident",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Dr. Thompson",
+      "role": "ob/gyn resident",
+      "slug": "dr-thompson",
+      "wikiTitle": "Dr. Thompson"
+     },
+     {
+      "name": "Dr. Russell",
+      "role": "pathology resident",
+      "slug": null,
+      "wikiTitle": "Dr. Russell"
+     }
+    ],
+    "episodeKey": "GA 8x14",
+    "episodeTitle": "All You Need is Love",
+    "order": 247,
+    "patient": "Janell Barnett",
+    "treatments": [
+     "Lung resection",
+     "Bilateral oophorectomy"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Janell Barnett",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/30/814Janell.png/revision/latest?cb=20220518151340",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "janell-barnett",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Janell Barnett"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Pregnancy",
+     "Aneurysm"
+    ],
+    "doctors": [
+     {
+      "name": "April Kepner",
+      "role": "trauma surgeon",
+      "slug": "april-kepner",
+      "wikiTitle": "April Kepner"
+     },
+     {
+      "name": "Arizona Robbins",
+      "role": "fetal surgeon",
+      "slug": "arizona-robbins",
+      "wikiTitle": "Arizona Robbins"
+     },
+     {
+      "name": "Ben Warren",
+      "role": "surgical resident",
+      "slug": "ben-warren",
+      "wikiTitle": "Ben Warren"
+     }
+    ],
+    "episodeKey": "GA 12x17",
+    "episodeTitle": "I Wear the Face",
+    "order": 368,
+    "patient": "Jennifer Parker",
+    "treatments": [
+     "Splenectomy"
+    ]
+   },
+   {
+    "diagnoses": [
+     "Pregnancy",
+     "Perforated uterus"
+    ],
+    "doctors": [
+     {
+      "name": "Arizona Robbins",
+      "role": "fetal surgeon",
+      "slug": "arizona-robbins",
+      "wikiTitle": "Arizona Robbins"
+     },
+     {
+      "name": "Norman Russo",
+      "role": "ob/gyn",
+      "slug": "norman-russo",
+      "wikiTitle": "Norman Russo"
+     },
+     {
+      "name": "Nathan Riggs",
+      "role": "cardiothoracic surgeon",
+      "slug": "nathan-riggs",
+      "wikiTitle": "Nathan Riggs"
+     },
+     {
+      "name": "Ben Warren",
+      "role": "anesthesiologist",
+      "slug": "ben-warren",
+      "wikiTitle": "Ben Warren"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "pediatric surgeon",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     },
+     {
+      "name": "April Kepner",
+      "role": "trauma surgeon",
+      "slug": "april-kepner",
+      "wikiTitle": "April Kepner"
+     }
+    ],
+    "episodeKey": "GA 12x22",
+    "episodeTitle": "Mama Tried",
+    "order": 373,
+    "patient": "Jennifer Parker",
+    "treatments": [
+     "Plasma patch"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 2,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Jennifer Parker",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/89/12x22JenniferParker.png/revision/latest?cb=20160512181141",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "jennifer-parker",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Jennifer Parker"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Pregnancy",
+     "Broken arm",
+     "Fractured neck",
+     "Neck dislocation"
+    ],
+    "doctors": [
+     {
+      "name": "Arizona Robbins",
+      "role": "fetal surgeon",
+      "slug": "arizona-robbins",
+      "wikiTitle": "Arizona Robbins"
+     },
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgeon",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     },
+     {
+      "name": "Stephanie Edwards",
+      "role": "surgical resident",
+      "slug": "stephanie-edwards",
+      "wikiTitle": "Stephanie Edwards"
+     },
+     {
+      "name": "Andrew DeLuca",
+      "role": "surgical intern",
+      "slug": "andrew-deluca",
+      "wikiTitle": "Andrew DeLuca"
+     },
+     {
+      "name": "Mitchell Spencer",
+      "role": "surgical intern",
+      "slug": "mitchell-spencer",
+      "wikiTitle": "Mitchell Spencer"
+     },
+     {
+      "name": "Isaac Cross",
+      "role": "surgical intern",
+      "slug": "isaac-cross",
+      "wikiTitle": "Isaac Cross"
+     },
+     {
+      "name": "Audrey Shaw",
+      "role": "surgical intern",
+      "slug": "audrey-shaw",
+      "wikiTitle": "Audrey Shaw"
+     }
+    ],
+    "episodeKey": "GA 11x24",
+    "episodeTitle": "Time Stops",
+    "order": 350,
+    "patient": "Joan Paulson",
+    "treatments": [
+     "Closed reduction",
+     "Neck stabilization",
+     "Traction",
+     "Vaginal delivery"
+    ]
+   },
+   {
+    "diagnoses": [
+     "Uterine atony",
+     "Carotid pseudoaneurysm"
+    ],
+    "doctors": [
+     {
+      "name": "Arizona Robbins",
+      "role": "fetal surgeon",
+      "slug": "arizona-robbins",
+      "wikiTitle": "Arizona Robbins"
+     },
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgeon",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     },
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     },
+     {
+      "name": "Stephanie Edwards",
+      "role": "surgical resident",
+      "slug": "stephanie-edwards",
+      "wikiTitle": "Stephanie Edwards"
+     },
+     {
+      "name": "Mitchell Spencer",
+      "role": "surgical intern",
+      "slug": "mitchell-spencer",
+      "wikiTitle": "Mitchell Spencer"
+     },
+     {
+      "name": "Isaac Cross",
+      "role": "surgical intern",
+      "slug": "isaac-cross",
+      "wikiTitle": "Isaac Cross"
+     },
+     {
+      "name": "Audrey Shaw",
+      "role": "surgical intern",
+      "slug": "audrey-shaw",
+      "wikiTitle": "Audrey Shaw"
+     },
+     {
+      "name": "Andrew DeLuca",
+      "role": "surgical intern",
+      "slug": "andrew-deluca",
+      "wikiTitle": "Andrew DeLuca"
+     }
+    ],
+    "episodeKey": "GA 11x25",
+    "episodeTitle": "You’re My Home",
+    "order": 351,
+    "patient": "Joan Paulson",
+    "treatments": [
+     "Surgery",
+     "Arteriotomy"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 2,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Joan Paulson",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1d/11x23JoanPaulson.png/revision/latest?cb=20150516205458",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "joan-paulson",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Joan Paulson"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Shattered kneecap",
+     "Perforated abdomen",
+     "Pica"
+    ],
+    "doctors": [
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgery resident",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "surgical resident",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     },
+     {
+      "name": "Pierce Halley",
+      "role": "surgical intern",
+      "slug": "pierce-halley",
+      "wikiTitle": "Pierce Halley"
+     },
+     {
+      "name": "Laura",
+      "role": "surgical intern",
+      "slug": "laura",
+      "wikiTitle": "Laura"
+     }
+    ],
+    "episodeKey": "GA 4x1",
+    "episodeTitle": "A Change is Gonna Come",
+    "order": 61,
+    "patient": "Joey",
+    "treatments": [
+     "Splinting",
+     "Surgery",
+     "Psych consult"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Joey",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/401Joey.png/revision/latest?cb=20220526093016",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "joey",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Joey"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Ankle fracture",
+     "Lacerated bile duct",
+     "Lacerated artery"
+    ],
+    "doctors": [
+     {
+      "name": "Margaret Campbell",
+      "role": "general surgeon",
+      "slug": "margaret-campbell",
+      "wikiTitle": "Margaret Campbell"
+     },
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     },
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgery resident",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     }
+    ],
+    "episodeKey": "GA 5x16",
+    "episodeTitle": "An Honest Mistake",
+    "order": 115,
+    "patient": "John Terzian",
+    "treatments": [
+     "Casting",
+     "Surgery"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "John Terzian",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1c/5x16-10.jpg/revision/latest?cb=20180401132943",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "john-terzian",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "John Terzian"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
      "Broken clavicle"
     ],
     "doctors": [
@@ -60008,6 +62294,278 @@
   "specialties": [],
   "titlesByHand": [],
   "wikiTitle": "Joseph Warren"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Twin-to-twin transfusion syndrome"
+    ],
+    "doctors": [
+     {
+      "name": "Addison Forbes Montgomery",
+      "role": "fetal surgeon",
+      "slug": "addison-forbes-montgomery",
+      "wikiTitle": "Addison Forbes Montgomery"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "surgical intern",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     }
+    ],
+    "episodeKey": "GA 2x1",
+    "episodeTitle": "Raindrops Keep Falling On My Head",
+    "order": 9,
+    "patient": "Julie Phillips",
+    "treatments": [
+     "Fetal surgery"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Julie Phillips",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/93/201JuliePhillips.png/revision/latest?cb=20220515133804",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "julie-phillips",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Julie Phillips"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Aneurysm",
+     "Subarachnoid hemorrhage"
+    ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "surgical intern",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical intern",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     }
+    ],
+    "episodeKey": "GA 1x1",
+    "episodeTitle": "A Hard Day’s Night",
+    "order": 0,
+    "patient": "Katie Bryce",
+    "treatments": [
+     "Diazepam",
+     "Lorazepam",
+     "Phenobarbital",
+     "Aneurysm clip"
+    ]
+   },
+   {
+    "diagnoses": [
+     "Aneurysm"
+    ],
+    "doctors": [
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     },
+     {
+      "name": "Stephanie Edwards",
+      "role": "surgical resident",
+      "slug": "stephanie-edwards",
+      "wikiTitle": "Stephanie Edwards"
+     }
+    ],
+    "episodeKey": "GA 12x12",
+    "episodeTitle": "My Next Life",
+    "order": 363,
+    "patient": "Katie Bryce",
+    "treatments": [
+     "Aneurysm clip"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 3,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Katie Bryce",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/12x12-5.jpg/revision/latest?cb=20160217002713",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "katie-bryce",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Katie Bryce"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Pregnancy",
+     "Brain death"
+    ],
+    "doctors": [
+     {
+      "name": "Addison Forbes Montgomery",
+      "role": "ob/gyn",
+      "slug": "addison-forbes-montgomery",
+      "wikiTitle": "Addison Forbes Montgomery"
+     },
+     {
+      "name": "Vanessa Hoyt",
+      "role": "perinatologist",
+      "slug": null,
+      "wikiTitle": "Vanessa Hoyt"
+     },
+     {
+      "name": "Sam Bennett",
+      "role": "cardiothoracic surgeon",
+      "slug": "sam-bennett",
+      "wikiTitle": "Sam Bennett"
+     }
+    ],
+    "episodeKey": "PP 3x17",
+    "episodeTitle": "Triangles",
+    "order": 163,
+    "patient": "Kayla Lindy",
+    "treatments": [
+     "Heparin",
+     "Surgery"
+    ]
+   },
+   {
+    "diagnoses": [
+     "Pregnancy"
+    ],
+    "doctors": [
+     {
+      "name": "Addison Forbes Montgomery",
+      "role": "ob/gyn",
+      "slug": "addison-forbes-montgomery",
+      "wikiTitle": "Addison Forbes Montgomery"
+     }
+    ],
+    "episodeKey": "PP 3x18",
+    "episodeTitle": "Pulling the Plug",
+    "order": 165,
+    "patient": "Kayla Lindy",
+    "treatments": [
+     "Life support"
+    ]
+   },
+   {
+    "diagnoses": [
+     "Pregnancy",
+     "Coma"
+    ],
+    "doctors": [
+     {
+      "name": "Addison Forbes Montgomery",
+      "role": "ob/gyn",
+      "slug": "addison-forbes-montgomery",
+      "wikiTitle": "Addison Forbes Montgomery"
+     },
+     {
+      "name": "Geraldine Ginsberg",
+      "role": "neurosurgeon",
+      "slug": null,
+      "wikiTitle": "Geraldine Ginsberg"
+     },
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     },
+     {
+      "name": "Sam Bennett",
+      "role": "cardiothoracic surgeon",
+      "slug": "sam-bennett",
+      "wikiTitle": "Sam Bennett"
+     },
+     {
+      "name": "Vanessa Hoyt",
+      "role": "perinatologist",
+      "slug": null,
+      "wikiTitle": "Vanessa Hoyt"
+     }
+    ],
+    "episodeKey": "PP 3x19",
+    "episodeTitle": "Eyes Wide Open",
+    "order": 167,
+    "patient": "Kayla Lindy",
+    "treatments": [
+     "Surgery",
+     "C-section"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 3,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Kayla Lindy",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/13/PP317KaylaLindy.png/revision/latest?cb=20130923001631",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "kayla-lindy",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Kayla Lindy"
  },
  {
   "asPatient": [
@@ -60154,6 +62712,132 @@
  {
   "asPatient": [
    {
+    "diagnoses": [
+     "Foreign object in urethra"
+    ],
+    "doctors": [
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Dr. Fischer",
+      "role": "urologist",
+      "slug": "dr-fischer",
+      "wikiTitle": "Dr. Fischer"
+     },
+     {
+      "name": "Preston Burke",
+      "role": "cardiothoracic surgeon",
+      "slug": "preston-burke",
+      "wikiTitle": "Preston Burke"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     }
+    ],
+    "episodeKey": "GA 3x21",
+    "episodeTitle": "Desire",
+    "order": 56,
+    "patient": "Lawrence Jennings",
+    "treatments": [
+     "Surgical extraction"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 9,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Lawrence Jennings",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f2/6x08-6.jpg/revision/latest?cb=20180402185708",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "lawrence-jennings",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Lawrence Jennings"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Ruptured superior epigastric artery"
+    ],
+    "doctors": [
+     {
+      "name": "Alex Karev",
+      "role": "pediatric surgeon",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     },
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     },
+     {
+      "name": "Doug Miller",
+      "role": "surgical resident",
+      "slug": "doug-miller",
+      "wikiTitle": "Doug Miller"
+     }
+    ],
+    "episodeKey": "GA 16x4",
+    "episodeTitle": "It’s Raining Men",
+    "order": 479,
+    "patient": "Len",
+    "treatments": [
+     "Surgical repair"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Len",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/69/16x04Len.png/revision/latest?cb=20191018150110",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "len",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Len"
+ },
+ {
+  "asPatient": [
+   {
     "diagnoses": [],
     "doctors": [
      {
@@ -60229,6 +62913,312 @@
   "specialties": [],
   "titlesByHand": [],
   "wikiTitle": "Leo Hunt"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Abdominal wall tumor",
+     "Internal bleeding"
+    ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Ben Warren",
+      "role": "anesthesiologist",
+      "slug": "ben-warren",
+      "wikiTitle": "Ben Warren"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "surgical resident",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     }
+    ],
+    "episodeKey": "GA 6x13",
+    "episodeTitle": "State of Love and Trust",
+    "order": 154,
+    "patient": "Leslie Wilson",
+    "treatments": [
+     "Tumor resection",
+     "Surgery"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Leslie Wilson",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/94/6x13LeslieWilson.png/revision/latest?cb=20130822074302",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "leslie-wilson",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Leslie Wilson"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [],
+    "doctors": [],
+    "episodeKey": "GA 10x18",
+    "episodeTitle": "You Be Illin'",
+    "order": 321,
+    "patient": "Lincoln McNeil",
+    "treatments": []
+   },
+   {
+    "diagnoses": [
+     "End-stage heart failure",
+     "Cardiomyopathy",
+     "Protein S Deficiency"
+    ],
+    "doctors": [
+     {
+      "name": "Arizona Robbins",
+      "role": "pediatric surgeon",
+      "slug": "arizona-robbins",
+      "wikiTitle": "Arizona Robbins"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "cardiothoracic surgeon",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     },
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     }
+    ],
+    "episodeKey": "GA 10x19",
+    "episodeTitle": "I’m Winning",
+    "order": 322,
+    "patient": "Lincoln McNeil",
+    "treatments": [
+     "Berlin Heart (failed)",
+     "ECMO",
+     "Drug-Eluting Cardiac Pump"
+    ]
+   },
+   {
+    "diagnoses": [
+     "End-stage heart failure"
+    ],
+    "doctors": [
+     {
+      "name": "Cristina Yang",
+      "role": "cardiothoracic surgeon",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     }
+    ],
+    "episodeKey": "GA 10x20",
+    "episodeTitle": "Go It Alone",
+    "order": 323,
+    "patient": "Lincoln McNeil",
+    "treatments": []
+   },
+   {
+    "diagnoses": [
+     "End-stage heart failure"
+    ],
+    "doctors": [
+     {
+      "name": "Arizona Robbins",
+      "role": "pediatric surgeon",
+      "slug": "arizona-robbins",
+      "wikiTitle": "Arizona Robbins"
+     },
+     {
+      "name": "Leah Murphy",
+      "role": "surgical resident",
+      "slug": "leah-murphy",
+      "wikiTitle": "Leah Murphy"
+     }
+    ],
+    "episodeKey": "GA 10x21",
+    "episodeTitle": "Change of Heart",
+    "order": 324,
+    "patient": "Lincoln McNeil",
+    "treatments": [
+     "Drug-eluting heart pump"
+    ]
+   },
+   {
+    "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Cristina Yang",
+      "role": "cardiothoracic surgeon",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     }
+    ],
+    "episodeKey": "GA 10x22",
+    "episodeTitle": "We Are Never Ever Getting Back Together",
+    "order": 325,
+    "patient": "Lincoln McNeil",
+    "treatments": []
+   },
+   {
+    "diagnoses": [
+     "End-Stage Heart Failure"
+    ],
+    "doctors": [
+     {
+      "name": "Cristina Yang",
+      "role": "cardiothoracic surgeon",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     },
+     {
+      "name": "Arizona Robbins",
+      "role": "pediatric surgeon",
+      "slug": "arizona-robbins",
+      "wikiTitle": "Arizona Robbins"
+     },
+     {
+      "name": "Maggie Pierce",
+      "role": "cardiothoracic surgeon",
+      "slug": "maggie-pierce",
+      "wikiTitle": "Maggie Pierce"
+     }
+    ],
+    "episodeKey": "GA 10x24",
+    "episodeTitle": "Fear (of the Unknown)",
+    "order": 327,
+    "patient": "Lincoln McNeil",
+    "treatments": [
+     "Drug-Eluting Heart Pump",
+     "Heart Transplant"
+    ]
+   },
+   {
+    "diagnoses": [
+     "RAF 1 mutation"
+    ],
+    "doctors": [
+     {
+      "name": "Maggie Pierce",
+      "role": "cardiothoracic surgeon",
+      "slug": "maggie-pierce",
+      "wikiTitle": "Maggie Pierce"
+     }
+    ],
+    "episodeKey": "GA 11x2",
+    "episodeTitle": "Puzzle With a Piece Missing",
+    "order": 329,
+    "patient": "Link, Frankie, and Ivy McNeil",
+    "treatments": []
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 7,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Lincoln McNeil",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/23/10x21LinkMcNeil.png/revision/latest?cb=20140502182531",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "lincoln-mcneil",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Lincoln McNeil"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Biliary atresia"
+    ],
+    "doctors": [
+     {
+      "name": "Robert Stark",
+      "role": "pediatric surgeon",
+      "slug": "robert-stark",
+      "wikiTitle": "Robert Stark"
+     },
+     {
+      "name": "April Kepner",
+      "role": "surgical resident",
+      "slug": "april-kepner",
+      "wikiTitle": "April Kepner"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "surgical resident",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     }
+    ],
+    "episodeKey": "GA 7x8",
+    "episodeTitle": "Something’s Gotta Give",
+    "order": 191,
+    "patient": "Lisa Collis",
+    "treatments": [
+     "Liver transplant"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Lisa Collis",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8a/7x08LisaCollis.png/revision/latest?cb=20151219164407",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "lisa-collis",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Lisa Collis"
  },
  {
   "asPatient": [
@@ -60315,6 +63305,63 @@
   "specialties": [],
   "titlesByHand": [],
   "wikiTitle": "Liz Shepherd"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Aortic stenosis",
+     "Heart failure"
+    ],
+    "doctors": [
+     {
+      "name": "Nathan Riggs",
+      "role": "cardiothoracic surgeon",
+      "slug": "nathan-riggs",
+      "wikiTitle": "Nathan Riggs"
+     },
+     {
+      "name": "Maggie Pierce",
+      "role": "cardiothoracic surgeon",
+      "slug": "maggie-pierce",
+      "wikiTitle": "Maggie Pierce"
+     }
+    ],
+    "episodeKey": "GA 12x7",
+    "episodeTitle": "Something Against You",
+    "order": 358,
+    "patient": "Loretta Brown",
+    "treatments": [
+     "Balloon bump",
+     "Transaortic valve replacement",
+     "Sternotomy"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Loretta Brown",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/85/12x07LorettaBrown.png/revision/latest?cb=20151116213205",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "loretta-brown",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Loretta Brown"
  },
  {
   "asPatient": [
@@ -60616,6 +63663,127 @@
   "asPatient": [
    {
     "diagnoses": [
+     "Congenital hydrocephalus"
+    ],
+    "doctors": [
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     },
+     {
+      "name": "Monica Beltran",
+      "role": "pediatric surgeon",
+      "slug": "monica-beltran",
+      "wikiTitle": "Monica Beltran"
+     },
+     {
+      "name": "Benson Kwan",
+      "role": "surgical intern",
+      "slug": "benson-kwan",
+      "wikiTitle": "Benson Kwan"
+     }
+    ],
+    "episodeKey": "GA 20x3",
+    "episodeTitle": "Walk on the Ocean",
+    "order": 626,
+    "patient": "Malan Vasconcellos",
+    "treatments": [
+     "Endoscopic ventriculostomy"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Malan Vasconcellos",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/25/20x03MalanVasconcellos.png/revision/latest?cb=20240509070019",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "malan-vasconcellos",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Malan Vasconcellos"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "COVID-19"
+    ],
+    "doctors": [
+     {
+      "name": "Maggie Pierce",
+      "role": "cardiothoracic surgeon",
+      "slug": "maggie-pierce",
+      "wikiTitle": "Maggie Pierce"
+     },
+     {
+      "name": "Levi Schmitt",
+      "role": "surgical resident",
+      "slug": "levi-schmitt",
+      "wikiTitle": "Levi Schmitt"
+     },
+     {
+      "name": "Sara Ortiz",
+      "role": "surgical intern",
+      "slug": "sara-ortiz",
+      "wikiTitle": "Sara Ortiz"
+     }
+    ],
+    "episodeKey": "GA 17x10",
+    "episodeTitle": "Breathe",
+    "order": 531,
+    "patient": "Marcella Diaz",
+    "treatments": [
+     "Oxygen",
+     "Mechanical Ventilation"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Marcella Diaz",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/aa/17x10MarcellaDiaz.png/revision/latest?cb=20210411183355",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "marcella-diaz",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Marcella Diaz"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
      "Burns"
     ],
     "doctors": [
@@ -60898,6 +64066,209 @@
   "asPatient": [
    {
     "diagnoses": [
+     "Crushed trachea",
+     "Liver laceration",
+     "Bruised kidney"
+    ],
+    "doctors": [
+     {
+      "name": "Richard Webber",
+      "role": "general surgeon",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Mark Sloan",
+      "role": "plastic surgeon",
+      "slug": "mark-sloan",
+      "wikiTitle": "Mark Sloan"
+     },
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "surgical resident",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "surgical resident",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     },
+     {
+      "name": "George O’Malley",
+      "role": "surgical intern",
+      "slug": "george-o-malley",
+      "wikiTitle": "George O'Malley"
+     },
+     {
+      "name": "Lexie Grey",
+      "role": "surgical intern",
+      "slug": "lexie-grey",
+      "wikiTitle": "Lexie Grey"
+     }
+    ],
+    "episodeKey": "GA 5x1",
+    "episodeTitle": "Dream a Little Dream of Me",
+    "order": 85,
+    "patient": "Michael Breyers",
+    "treatments": [
+     "Tracheotomy",
+     "Surgery"
+    ]
+   },
+   {
+    "diagnoses": [
+     "Bruised kidney",
+     "Liver laceration",
+     "Hematoma"
+    ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "surgical resident",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     },
+     {
+      "name": "Lexie Grey",
+      "role": "surgical intern",
+      "slug": "lexie-grey",
+      "wikiTitle": "Lexie Grey"
+     }
+    ],
+    "episodeKey": "GA 5x1",
+    "episodeTitle": "Dream a Little Dream of Me",
+    "order": 85,
+    "patient": "Michael Breyers",
+    "treatments": [
+     "Exploratory laparotomy"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Michael Breyers",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/502MichaelBreyers.png/revision/latest?cb=20220501095505",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "michael-breyers",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Michael Breyers"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Adrenal mass",
+     "Carotid stenosis",
+     "Expressive aphasia",
+     "Subdural hematoma"
+    ],
+    "doctors": [
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     },
+     {
+      "name": "Alex Karev",
+      "role": "surgical resident",
+      "slug": "alex-karev",
+      "wikiTitle": "Alex Karev"
+     },
+     {
+      "name": "Reed Adamson",
+      "role": "surgical resident",
+      "slug": "reed-adamson",
+      "wikiTitle": "Reed Adamson"
+     }
+    ],
+    "episodeKey": "GA 6x5",
+    "episodeTitle": "Invasion",
+    "order": 136,
+    "patient": "Michael Goldman",
+    "treatments": [
+     "Carotid endarterectomy",
+     "Tumor resection"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Michael Goldman",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4e/6x05MichaelGoldman.png/revision/latest?cb=20130506181953",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "michael-goldman",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Michael Goldman"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
      "Pregnancy"
     ],
     "doctors": [
@@ -61151,6 +64522,135 @@
  {
   "asPatient": [
    {
+    "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Izzie Stevens",
+      "role": "surgical intern",
+      "slug": "izzie-stevens",
+      "wikiTitle": "Izzie Stevens"
+     }
+    ],
+    "episodeKey": "GA 1x1",
+    "episodeTitle": "A Hard Day’s Night",
+    "order": 0,
+    "patient": "Mr. Jones",
+    "treatments": [
+     "Central Line",
+     "Antibiotics"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Mr. Jones",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8b/101Mr.Jones.png/revision/latest?cb=20220512150505",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "mr-jones",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Mr. Jones"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Dermatitis"
+    ],
+    "doctors": [
+     {
+      "name": "Mark Sloan",
+      "role": "plastic surgeon",
+      "slug": "mark-sloan",
+      "wikiTitle": "Mark Sloan"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Daisy Pepman",
+      "role": "dermatology resident",
+      "slug": "daisy-pepman",
+      "wikiTitle": "Daisy Pepman"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     },
+     {
+      "name": "Lexie Grey",
+      "role": "surgical intern",
+      "slug": "lexie-grey",
+      "wikiTitle": "Lexie Grey"
+     }
+    ],
+    "episodeKey": "GA 5x4",
+    "episodeTitle": "Brave New World",
+    "order": 89,
+    "patient": "Mrs. Borsokowski",
+    "treatments": [
+     "Cerave cream",
+     "Supplemental oxygen",
+     "Dexamethasone",
+     "Plasmapheresis",
+     "Skin biopsy"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Mrs. Borsokowski",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c4/504Mrs.Dorsokowski.png/revision/latest?cb=20220521182818",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "mrs-borsokowski",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Mrs. Borsokowski"
+ },
+ {
+  "asPatient": [
+   {
     "diagnoses": [
      "Femoral neck fracture",
      "Tension hemopneumothorax",
@@ -61235,6 +64735,499 @@
   "asPatient": [
    {
     "diagnoses": [
+     "Pregnancy",
+     "Amputated arm"
+    ],
+    "doctors": [
+     {
+      "name": "Mark Sloan",
+      "role": "plastic surgeon",
+      "slug": "mark-sloan",
+      "wikiTitle": "Mark Sloan"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "surgical resident",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "George O’Malley",
+      "role": "surgical intern",
+      "slug": "george-o-malley",
+      "wikiTitle": "George O'Malley"
+     },
+     {
+      "name": "Megan Nowland",
+      "role": "surgical intern",
+      "slug": "megan-nowland",
+      "wikiTitle": "Megan Nowland"
+     },
+     {
+      "name": "Lucy",
+      "role": "surgical intern",
+      "slug": "lucy",
+      "wikiTitle": "Lucy"
+     }
+    ],
+    "episodeKey": "GA 4x1",
+    "episodeTitle": "A Change is Gonna Come",
+    "order": 61,
+    "patient": "Nancy Walters",
+    "treatments": [
+     "Vaginal delivery",
+     "Surgical re-attachment"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Nancy Walters",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3e/401NancyWalters.png/revision/latest?cb=20220525174051",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "nancy-walters",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Nancy Walters"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Open comminuted femur fracture"
+    ],
+    "doctors": [
+     {
+      "name": "Jackson Avery",
+      "role": "plastic surgeon",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     },
+     {
+      "name": "Atticus Lincoln",
+      "role": "orthopedic surgeon",
+      "slug": "atticus-lincoln",
+      "wikiTitle": "Atticus Lincoln"
+     },
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     },
+     {
+      "name": "Nico Kim",
+      "role": "orthopedic surgeon",
+      "slug": "nico-kim",
+      "wikiTitle": "Nico Kim"
+     },
+     {
+      "name": "Andrew DeLuca",
+      "role": "surgical resident",
+      "slug": "andrew-deluca",
+      "wikiTitle": "Andrew DeLuca"
+     },
+     {
+      "name": "Levi Schmitt",
+      "role": "surgical intern",
+      "slug": "levi-schmitt",
+      "wikiTitle": "Levi Schmitt"
+     }
+    ],
+    "episodeKey": "GA 15x1",
+    "episodeTitle": "With a Wonder and a Wild Desire",
+    "order": 434,
+    "patient": "Nisha Chopri",
+    "treatments": [
+     "External fixation"
+    ]
+   },
+   {
+    "diagnoses": [
+     "Necrotizing fasciitis"
+    ],
+    "doctors": [
+     {
+      "name": "Jackson Avery",
+      "role": "plastic surgeon",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     },
+     {
+      "name": "Levi Schmitt",
+      "role": "surgical intern",
+      "slug": "levi-schmitt",
+      "wikiTitle": "Levi Schmitt"
+     }
+    ],
+    "episodeKey": "GA 15x2",
+    "episodeTitle": "Broken Together",
+    "order": 435,
+    "patient": "Nisha Chopri",
+    "treatments": [
+     "Surgical debridement",
+     "Hyperbaric therapy"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 2,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Nisha Chopri",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ec/15x01NishaChopri.png/revision/latest?cb=20180930090034",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "nisha-chopri",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Nisha Chopri"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Pregnancy"
+    ],
+    "doctors": [
+     {
+      "name": "Arizona Robbins",
+      "role": "fetal surgeon",
+      "slug": "arizona-robbins",
+      "wikiTitle": "Arizona Robbins"
+     },
+     {
+      "name": "Carina DeLuca",
+      "role": "ob/gyn",
+      "slug": "carina-deluca",
+      "wikiTitle": "Carina DeLuca"
+     }
+    ],
+    "episodeKey": "GA 14x8",
+    "episodeTitle": "Out of Nowhere",
+    "order": 407,
+    "patient": "Peggy Knox",
+    "treatments": [
+     "Vaginal delivery"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 8,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Peggy Knox",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/S196x05PeggyKnox.png/revision/latest?cb=20230409090320",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "peggy-knox",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Peggy Knox"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Hernia",
+     "Cryptococcus",
+     "AIDS",
+     "Kaposi’s sarcoma",
+     "Intussusception",
+     "Pneumocystis pneumonia"
+    ],
+    "doctors": [
+     {
+      "name": "Richard Webber",
+      "role": "surgical resident",
+      "slug": "richard-webber",
+      "wikiTitle": "Richard Webber"
+     },
+     {
+      "name": "Ellis Grey",
+      "role": "surgical resident",
+      "slug": "ellis-grey",
+      "wikiTitle": "Ellis Grey"
+     },
+     {
+      "name": "L. Gracie",
+      "role": "general surgeon",
+      "slug": "l-gracie",
+      "wikiTitle": "L. Gracie"
+     },
+     {
+      "name": "Dr. Russell",
+      "role": "surgical resident",
+      "slug": "dr-russell-the-time-warp",
+      "wikiTitle": "Dr. Russell (The Time Warp)"
+     }
+    ],
+    "episodeKey": "GA 6x15",
+    "episodeTitle": "The Time Warp",
+    "order": 158,
+    "patient": "Phillip Nichols",
+    "treatments": [
+     "Antibiotics",
+     "Surgery"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Phillip Nichols",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a1/6x15PhillipNichols.png/revision/latest?cb=20130822135158",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "phillip-nichols",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Phillip Nichols"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Increased intracranial pressure"
+    ],
+    "doctors": [
+     {
+      "name": "Amelia Shepherd",
+      "role": "neurosurgeon",
+      "slug": "amelia-shepherd",
+      "wikiTitle": "Amelia Shepherd"
+     },
+     {
+      "name": "Stephanie Edwards",
+      "role": "surgical resident",
+      "slug": "stephanie-edwards",
+      "wikiTitle": "Stephanie Edwards"
+     },
+     {
+      "name": "Hannah Brody",
+      "role": "surgical intern",
+      "slug": "hannah-brody",
+      "wikiTitle": "Hannah Brody"
+     }
+    ],
+    "episodeKey": "GA 12x4",
+    "episodeTitle": "Old Time Rock and Roll",
+    "order": 355,
+    "patient": "Rachel Bishop",
+    "treatments": [
+     "Decompressive craniotomy",
+     "Early ambulation"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Rachel Bishop",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/31/12x04RachelBishop.png/revision/latest?cb=20151017113534",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "rachel-bishop",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Rachel Bishop"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Prostate cancer"
+    ],
+    "doctors": [
+     {
+      "name": "Harry Victor",
+      "role": "urologist",
+      "slug": "harry-victor",
+      "wikiTitle": "Harry Victor"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "surgical resident",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Izzie Stevens",
+      "role": "surgical intern",
+      "slug": "izzie-stevens",
+      "wikiTitle": "Izzie Stevens"
+     },
+     {
+      "name": "George O’Malley",
+      "role": "surgical intern",
+      "slug": "george-o-malley",
+      "wikiTitle": "George O'Malley"
+     }
+    ],
+    "episodeKey": "GA 1x4",
+    "episodeTitle": "No Man’s Land",
+    "order": 3,
+    "patient": "Rick Humphrey",
+    "treatments": [
+     "Prostatectomy"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Rick Humphrey",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/104RickHumphrey.png/revision/latest?cb=20211226174248",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "rick-humphrey",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Rick Humphrey"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Retroperitoneal tumor"
+    ],
+    "doctors": [
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Heather Brooks",
+      "role": "surgical intern",
+      "slug": "heather-brooks",
+      "wikiTitle": "Heather Brooks"
+     }
+    ],
+    "episodeKey": "GA 9x4",
+    "episodeTitle": "I Saw Her Standing There",
+    "order": 274,
+    "patient": "Rob Mays",
+    "treatments": [
+     "Tumor resection",
+     "Mattox Maneuver"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Rob Mays",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e2/9x04RobMays.png/revision/latest?cb=20130519074628",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "rob-mays",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Rob Mays"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
      "Splenic bleed"
     ],
     "doctors": [
@@ -61310,6 +65303,245 @@
   "asPatient": [
    {
     "diagnoses": [
+     "Umbilical Hernia"
+    ],
+    "doctors": [
+     {
+      "name": "Jackson Avery",
+      "role": "plastic surgeon",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     },
+     {
+      "name": "April Kepner",
+      "role": "general surgeon",
+      "slug": "april-kepner",
+      "wikiTitle": "April Kepner"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "general surgeon",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Stephanie Edwards",
+      "role": "surgical intern",
+      "slug": "stephanie-edwards",
+      "wikiTitle": "Stephanie Edwards"
+     }
+    ],
+    "episodeKey": "GA 9x3",
+    "episodeTitle": "Love the One You’re With",
+    "order": 272,
+    "patient": "Roxie Meyers",
+    "treatments": [
+     "Excess skin removal",
+     "Hernia repair"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Roxie Meyers",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/77/9x03RoxieMeyers.png/revision/latest?cb=20130518170848",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "roxie-meyers",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Roxie Meyers"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "End stage pulmonary hypertension",
+     "Fungal pneumonia"
+    ],
+    "doctors": [
+     {
+      "name": "Teddy Altman",
+      "role": "cardiothoracic surgeon",
+      "slug": "teddy-altman",
+      "wikiTitle": "Teddy Altman"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     },
+     {
+      "name": "April Kepner",
+      "role": "surgical resident",
+      "slug": "april-kepner",
+      "wikiTitle": "April Kepner"
+     }
+    ],
+    "episodeKey": "GA 7x5",
+    "episodeTitle": "Almost Grown",
+    "order": 185,
+    "patient": "Roy Henley",
+    "treatments": []
+   },
+   {
+    "diagnoses": [
+     "End-stage pulmonary hypertension",
+     "Cor pulmonale",
+     "Circulatory collapse",
+     "Cardiogenic shock"
+    ],
+    "doctors": [
+     {
+      "name": "Teddy Altman",
+      "role": "cardiothoracic surgeon",
+      "slug": "teddy-altman",
+      "wikiTitle": "Teddy Altman"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     },
+     {
+      "name": "Dr. McQueen",
+      "role": "cardiothoracic surgeon",
+      "slug": "dr-mcqueen",
+      "wikiTitle": "Dr. McQueen"
+     }
+    ],
+    "episodeKey": "GA 7x7",
+    "episodeTitle": "That’s Me Trying",
+    "order": 189,
+    "patient": "Roy Henley",
+    "treatments": [
+     "Lung transplant",
+     "Dopamine",
+     "Milrinone",
+     "Nitric oxide",
+     "Intra-aortic balloon pump",
+     "ECMO"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 2,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Roy Henley",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c4/705RoyHenley.png/revision/latest?cb=20130822031650",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "roy-henley",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Roy Henley"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Penile cancer"
+    ],
+    "doctors": [
+     {
+      "name": "Catherine Fox",
+      "role": "urologist",
+      "slug": "catherine-fox",
+      "wikiTitle": "Catherine Fox"
+     },
+     {
+      "name": "Mark Sloan",
+      "role": "plastic surgeon",
+      "slug": "mark-sloan",
+      "wikiTitle": "Mark Sloan"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "surgical resident",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Jackson Avery",
+      "role": "surgical resident",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     },
+     {
+      "name": "April Kepner",
+      "role": "surgical resident",
+      "slug": "april-kepner",
+      "wikiTitle": "April Kepner"
+     }
+    ],
+    "episodeKey": "GA 8x5",
+    "episodeTitle": "Loss, Love and Legacy",
+    "order": 227,
+    "patient": "Ryan",
+    "treatments": [
+     "Penectomy",
+     "Penis transplant"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Ryan",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/66/805Ryan.png/revision/latest?cb=20130705221545",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "ryan",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Ryan"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
      "Biatrial myxoma"
     ],
     "doctors": [
@@ -61368,6 +65600,64 @@
   "specialties": [],
   "titlesByHand": [],
   "wikiTitle": "Sabrina Webber"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Idiopathic neonatal cardiomyopathy"
+    ],
+    "doctors": [
+     {
+      "name": "Cristina Yang",
+      "role": "cardiothoracic surgeon",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     },
+     {
+      "name": "Stephanie Edwards",
+      "role": "surgical intern",
+      "slug": "stephanie-edwards",
+      "wikiTitle": "Stephanie Edwards"
+     },
+     {
+      "name": "Leah Murphy",
+      "role": "surgical intern",
+      "slug": "leah-murphy",
+      "wikiTitle": "Leah Murphy"
+     }
+    ],
+    "episodeKey": "GA 9x8",
+    "episodeTitle": "Love Turns You Upside Down",
+    "order": 282,
+    "patient": "Samantha Morgan",
+    "treatments": []
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Samantha Morgan",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b2/9x08SamanthaMorgan.png/revision/latest?cb=20140716054317",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "samantha-morgan",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Samantha Morgan"
  },
  {
   "asPatient": [
@@ -61450,6 +65740,96 @@
   "specialties": [],
   "titlesByHand": [],
   "wikiTitle": "Samuel Norbert Avery"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "End-stage renal disease",
+     "Seizure",
+     "Torsades"
+    ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Izzie Stevens",
+      "role": "surgical resident",
+      "slug": "izzie-stevens",
+      "wikiTitle": "Izzie Stevens"
+     },
+     {
+      "name": "Charles Percy",
+      "role": "surgical resident",
+      "slug": "charles-percy",
+      "wikiTitle": "Charles Percy"
+     }
+    ],
+    "episodeKey": "GA 6x5",
+    "episodeTitle": "Invasion",
+    "order": 136,
+    "patient": "Sarah Freemont",
+    "treatments": [
+     "Dialysis"
+    ]
+   },
+   {
+    "diagnoses": [
+     "Kidney failure",
+     "Pericardial tamponade"
+    ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Sam Bennett",
+      "role": "internist",
+      "slug": "sam-bennett",
+      "wikiTitle": "Sam Bennett"
+     }
+    ],
+    "episodeKey": "PP 3x3",
+    "episodeTitle": "Right Here, Right Now",
+    "order": 137,
+    "patient": "Sarah Freemont",
+    "treatments": [
+     "Kidney transplant",
+     "Pericardiocentesis"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 2,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Sarah Freemont",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2d/6x05SarahFreemont.png/revision/latest?cb=20130506180103",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "sarah-freemont",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Sarah Freemont"
  },
  {
   "asPatient": [
@@ -62557,6 +66937,151 @@
   "asPatient": [
    {
     "diagnoses": [
+     "Crush injuries",
+     "Open fractures",
+     "Open femur fracture",
+     "Posterior hip dislocation"
+    ],
+    "doctors": [
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     },
+     {
+      "name": "Mark Sloan",
+      "role": "plastic surgeon",
+      "slug": "mark-sloan",
+      "wikiTitle": "Mark Sloan"
+     },
+     {
+      "name": "Derek Shepherd",
+      "role": "neurosurgeon",
+      "slug": "derek-shepherd",
+      "wikiTitle": "Derek Shepherd"
+     },
+     {
+      "name": "Callie Torres",
+      "role": "orthopedic surgery resident",
+      "slug": "callie-torres",
+      "wikiTitle": "Callie Torres"
+     },
+     {
+      "name": "Cristina Yang",
+      "role": "surgical resident",
+      "slug": "cristina-yang",
+      "wikiTitle": "Cristina Yang"
+     },
+     {
+      "name": "Meredith Grey",
+      "role": "surgical resident",
+      "slug": "meredith-grey",
+      "wikiTitle": "Meredith Grey"
+     },
+     {
+      "name": "Sadie Harris",
+      "role": "surgical intern",
+      "slug": "sadie-harris",
+      "wikiTitle": "Sadie Harris"
+     },
+     {
+      "name": "Lexie Grey",
+      "role": "surgical intern",
+      "slug": "lexie-grey",
+      "wikiTitle": "Lexie Grey"
+     }
+    ],
+    "episodeKey": "GA 5x8",
+    "episodeTitle": "These Ties That Bind",
+    "order": 96,
+    "patient": "Timothy Miller",
+    "treatments": [
+     "Surgery"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Timothy Miller",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8e/508TimothyMiller.png/revision/latest?cb=20201117171439",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "timothy-miller",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Timothy Miller"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [],
+    "doctors": [
+     {
+      "name": "Preston Burke",
+      "role": "cardiothoracic surgeon",
+      "slug": "preston-burke",
+      "wikiTitle": "Preston Burke"
+     },
+     {
+      "name": "George O’Malley",
+      "role": "surgical intern",
+      "slug": "george-o-malley",
+      "wikiTitle": "George O'Malley"
+     }
+    ],
+    "episodeKey": "GA 1x1",
+    "episodeTitle": "A Hard Day’s Night",
+    "order": 0,
+    "patient": "Tony Savitch",
+    "treatments": [
+     "Coronary artery bypass surgery"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Tony Savitch",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8b/101TonySavitch.png/revision/latest?cb=20201116180831",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "tony-savitch",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Tony Savitch"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
      "Comminuted humeral fracture"
     ],
     "doctors": [
@@ -62756,6 +67281,331 @@
   "specialties": [],
   "titlesByHand": [],
   "wikiTitle": "Tucker Jones"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Arm injury"
+    ],
+    "doctors": [
+     {
+      "name": "Megan Hunt",
+      "role": "trauma surgeon",
+      "slug": "megan-hunt",
+      "wikiTitle": "Megan Hunt"
+     },
+     {
+      "name": "Owen Hunt",
+      "role": "trauma surgeon",
+      "slug": "owen-hunt",
+      "wikiTitle": "Owen Hunt"
+     }
+    ],
+    "episodeKey": "GA 14x5",
+    "episodeTitle": "Danger Zone",
+    "order": 404,
+    "patient": "Tyler Burdeaux",
+    "treatments": [
+     "Saphenous vein graft"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Tyler Burdeaux",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/14x05TylerBurdeaux.png/revision/latest?cb=20171030160437",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "tyler-burdeaux",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Tyler Burdeaux"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Abdominal pregnancy"
+    ],
+    "doctors": [
+     {
+      "name": "Carina DeLuca",
+      "role": "ob/gyn",
+      "slug": "carina-deluca",
+      "wikiTitle": "Carina DeLuca"
+     },
+     {
+      "name": "Jo Wilson",
+      "role": "general surgeon",
+      "slug": "jo-wilson",
+      "wikiTitle": "Jo Wilson"
+     },
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Levi Schmitt",
+      "role": "surgical resident",
+      "slug": "levi-schmitt",
+      "wikiTitle": "Levi Schmitt"
+     }
+    ],
+    "episodeKey": "GA 17x3",
+    "episodeTitle": "My Happy Ending",
+    "order": 517,
+    "patient": "Val Ashton",
+    "treatments": [
+     "C-section delivery"
+    ]
+   },
+   {
+    "diagnoses": [
+     "Pseudoaneurysm"
+    ],
+    "doctors": [
+     {
+      "name": "Jo Wilson",
+      "role": "general surgeon",
+      "slug": "jo-wilson",
+      "wikiTitle": "Jo Wilson"
+     },
+     {
+      "name": "Levi Schmitt",
+      "role": "surgical resident",
+      "slug": "levi-schmitt",
+      "wikiTitle": "Levi Schmitt"
+     },
+     {
+      "name": "Reza Khan",
+      "role": "surgical intern",
+      "slug": "reza-khan",
+      "wikiTitle": "Reza Khan"
+     }
+    ],
+    "episodeKey": "GA 17x5",
+    "episodeTitle": "Fight the Power",
+    "order": 521,
+    "patient": "Val Ashton",
+    "treatments": [
+     "Surgical repair"
+    ]
+   },
+   {
+    "diagnoses": [
+     "Sepsis",
+     "Jaundice"
+    ],
+    "doctors": [
+     {
+      "name": "Jo Wilson",
+      "role": "general surgeon",
+      "slug": "jo-wilson",
+      "wikiTitle": "Jo Wilson"
+     },
+     {
+      "name": "Levi Schmitt",
+      "role": "surgical resident",
+      "slug": "levi-schmitt",
+      "wikiTitle": "Levi Schmitt"
+     },
+     {
+      "name": "Reza Khan",
+      "role": "surgical intern",
+      "slug": "reza-khan",
+      "wikiTitle": "Reza Khan"
+     }
+    ],
+    "episodeKey": "GA 17x7",
+    "episodeTitle": "Helplessly Hoping",
+    "order": 525,
+    "patient": "Val Ashton",
+    "treatments": [
+     "Liver dialysis"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 3,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Val Ashton",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f5/17x03ValAshton.png/revision/latest?cb=20201129141555",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "val-ashton",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Val Ashton"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "COVID-19"
+    ],
+    "doctors": [
+     {
+      "name": "Jackson Avery",
+      "role": "plastic surgeon",
+      "slug": "jackson-avery",
+      "wikiTitle": "Jackson Avery"
+     },
+     {
+      "name": "Maggie Pierce",
+      "role": "cardiothoracic surgeon",
+      "slug": "maggie-pierce",
+      "wikiTitle": "Maggie Pierce"
+     },
+     {
+      "name": "Alma Ortiz",
+      "role": "surgical intern",
+      "slug": "alma-ortiz",
+      "wikiTitle": "Alma Ortiz"
+     }
+    ],
+    "episodeKey": "GA 17x10",
+    "episodeTitle": "Breathe",
+    "order": 531,
+    "patient": "Veronica Diaz",
+    "treatments": [
+     "Oxygen",
+     "Antivirals",
+     "Mechanical ventilation"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Veronica Diaz",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/98/17x10VeronicaDiaz.png/revision/latest?cb=20210411183456",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "veronica-diaz",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Veronica Diaz"
+ },
+ {
+  "asPatient": [
+   {
+    "diagnoses": [
+     "Leriche syndrome"
+    ],
+    "doctors": [
+     {
+      "name": "Miranda Bailey",
+      "role": "general surgeon",
+      "slug": "miranda-bailey",
+      "wikiTitle": "Miranda Bailey"
+     },
+     {
+      "name": "Blake Simms",
+      "role": "surgical resident",
+      "slug": "blake-simms",
+      "wikiTitle": "Blake Simms"
+     },
+     {
+      "name": "Andrew DeLuca",
+      "role": "surgical resident",
+      "slug": "andrew-deluca",
+      "wikiTitle": "Andrew DeLuca"
+     },
+     {
+      "name": "Levi Schmitt",
+      "role": "surgical resident",
+      "slug": "levi-schmitt",
+      "wikiTitle": "Levi Schmitt"
+     },
+     {
+      "name": "Dahlia Qadri",
+      "role": "surgical resident",
+      "slug": "dahlia-qadri",
+      "wikiTitle": "Dahlia Qadri"
+     },
+     {
+      "name": "Taryn Helm",
+      "role": "surgical resident",
+      "slug": "taryn-helm",
+      "wikiTitle": "Taryn Helm"
+     }
+    ],
+    "episodeKey": "GA 16x2",
+    "episodeTitle": "Back in the Saddle",
+    "order": 477,
+    "patient": "Wade Foltz",
+    "treatments": [
+     "Axillary bi-femoral bypass"
+    ]
+   }
+  ],
+  "caseCount": 0,
+  "connections": [],
+  "creditedAs": [],
+  "diedYear": null,
+  "episodeCount": 1,
+  "family": [],
+  "firstCase": null,
+  "internClasses": [],
+  "kind": "patient",
+  "name": "Wade Foltz",
+  "patientNotes": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/17/16x02WadeFoltz.png/revision/latest?cb=20191004204841",
+  "positions": {
+   "current": [],
+   "former": [],
+   "letters": ""
+  },
+  "role": "",
+  "schools": [],
+  "shows": [],
+  "slug": "wade-foltz",
+  "specialties": [],
+  "titlesByHand": [],
+  "wikiTitle": "Wade Foltz"
  },
  {
   "asPatient": [

@@ -2,7 +2,7 @@
 import GreySloanPage from '../../components/GreySloanPage.astro';
 import GreySloanPortrait from '../../components/GreySloanPortrait.astro';
 import GreySloanStats from '../../components/GreySloanStats.astro';
-import { profiles, doctorPath, episodePath, episodeNumberOfKey, GRAPH_PATH } from '../../lib/grey-sloan/data';
+import { doctors as surgeons, profiles, wikiPath, doctorPath, episodePath, episodeNumberOfKey, GRAPH_PATH } from '../../lib/grey-sloan/data';
 import type { Doctor } from '../../lib/grey-sloan/data';
 import { casesSharedWith, classmatesShown, familyShown } from '../../lib/grey-sloan/graph';
 import { sharedStatsOf, statsOf } from '../../lib/grey-sloan/stats';
@@ -33,6 +33,9 @@ for (const entry of doctor.asPatient) {
     timesTreatedBy.set(treating.wikiTitle, known);
   }
 }
+/** The surgeons whose first case this person was the patient of. */
+const firstPatientOf = surgeons.filter((surgeon) => surgeon.firstCase?.patientSlug === doctor.slug && surgeon.slug !== doctor.slug);
+const kindOfProfile = new Map(profiles.map((profile) => [profile.slug, profile.kind]));
 const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 'twice' : `${times} times`);
 ---
 
@@ -40,7 +43,7 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
   <div class="grey-sloan-named grey-sloan-profile-top">
     <GreySloanPortrait picture={doctor.picture} size={144} />
     <div>
-      <h1>{doctor.name}</h1>
+      <h1><a href={wikiPath(doctor.wikiTitle)} rel="noopener noreferrer">{doctor.name}</a></h1>
       {doctor.positions.letters && <p class="grey-sloan-letters">{doctor.positions.letters}</p>}
       {doctor.kind === 'patient' && <p class="grey-sloan-letters">Patient</p>}
     </div>
@@ -48,6 +51,17 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
   <p>
     {doctor.role && <span>Last credited as {doctor.role}. </span>}{doctor.caseCount > 0 && <span>{doctor.caseCount === 1 ? '1 case' : `${doctor.caseCount.toLocaleString('en-US')} cases`}: {shows}. </span>}In {doctor.episodeCount === 1 ? '1 episode' : `${doctor.episodeCount.toLocaleString('en-US')} episodes`}.
   </p>
+  {
+    firstPatientOf.length > 0 && (
+      <p>
+        First patient of{' '}
+        {firstPatientOf.map((surgeon, index) => (
+          <Fragment>{index > 0 && (index === firstPatientOf.length - 1 ? ' and ' : ', ')}<a href={doctorPath(surgeon.slug)}>{surgeon.name}</a></Fragment>
+        ))}
+        .
+      </p>
+    )
+  }
 
   {
     (doctor.positions.current.length > 0 || doctor.positions.former.length > 0 || doctor.creditedAs.length > 0 || doctor.titlesByHand.length > 0) && (
@@ -237,7 +251,7 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
   {
     firstCase.patientSlug ? (
       <p class="grey-sloan-outcome">
-        {firstCase.patient} is a surgeon here: <a href={doctorPath(firstCase.patientSlug)}>{firstCase.patient}’s profile</a>.
+        {kindOfProfile.get(firstCase.patientSlug) === 'surgeon' && <Fragment>{firstCase.patient} is a surgeon here: </Fragment>}<a href={doctorPath(firstCase.patientSlug)}>{firstCase.patient}’s profile</a>.
       </p>
     ) : (
       firstCase.seenAgain.length > 0 && (

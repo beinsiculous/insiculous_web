@@ -15,7 +15,7 @@ export interface Where {
 export interface Doctor {
   slug: string;
   /** A surgeon has a dot on the graph. A doctor treated a surgeon or one of a surgeon's family, and a patient is
-   *  one of a surgeon's family who was a patient: both have a profile and no dot. */
+   *  one of a surgeon's family who was a patient, or a surgeon's first patient: both have a profile and no dot. */
   kind: 'surgeon' | 'doctor' | 'patient';
   name: string;
   wikiTitle: string;
@@ -132,6 +132,22 @@ export const profiles = read<Doctor[]>('doctors.json', (value) => isList(value, 
 export const doctors = profiles.filter((profile) => profile.kind === 'surgeon');
 export const locations = read<Location[]>('locations.json', (value) => isList(value, 'slug', 'name', 'people'));
 export const about = read<About>('about.json', (value) => Boolean(value?.spoilerThrough?.title));
+
+/** The directors and writers the wiki has a page for, by the name an episode credits them under. */
+export const crewPages = read<{ pages: Record<string, string> }>('crew-mined.json', (value) => Boolean(value?.pages)).pages;
+
+/** The address of a page of the wiki, from its title. */
+export function wikiPath(title: string) {
+  return `https://greysanatomy.fandom.com/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`;
+}
+
+/** A credit as an episode words it ('A & B', 'Teleplay by : A'), cut into its names and what stands between them. */
+export function creditParts(credit: string): { text: string; wikiTitle: string | null }[] {
+  return credit
+    .split(/(\s*&\s*|,\s*|\n|Teleplay by\s*:\s*|Story by\s*:\s*)/)
+    .filter((part) => part !== '')
+    .map((part) => ({ text: part === '\n' ? '. ' : part, wikiTitle: crewPages[part.trim()] ?? null }));
+}
 
 export const SITE_ROOT = '/grey-sloan/';
 export const ANATOMY_PATH = '/grey-sloan/anatomy/';

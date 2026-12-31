@@ -26,7 +26,9 @@
      }
     ],
     "patient": "Katie Bryce",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "katie-bryce"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/12x12-5.jpg/revision/latest?cb=20160217002713",
     "specialties": [
      "Neurosurgery"
@@ -54,7 +56,9 @@
      }
     ],
     "patient": "Tony Savitch",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "tony-savitch"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8b/101TonySavitch.png/revision/latest?cb=20201116180831",
     "specialties": [
      "Cardiothoracic Surgery"
@@ -124,7 +128,9 @@
      }
     ],
     "patient": "Mr. Jones",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "mr-jones"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8b/101Mr.Jones.png/revision/latest?cb=20220512150505",
     "specialties": [
      "Unspecified"
@@ -193,10 +199,13 @@
    "ellis-grey",
    "george-o-malley",
    "izzie-stevens",
+   "katie-bryce",
    "meredith-grey",
    "miranda-bailey",
+   "mr-jones",
    "preston-burke",
-   "richard-webber"
+   "richard-webber",
+   "tony-savitch"
   ],
   "director": "Peter Horton",
   "episode": "1",
@@ -392,7 +401,9 @@
      }
     ],
     "patient": "Bryce Johnson",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "bryce-johnson"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0f/1x02BryceJohnson.png/revision/latest?cb=20220524170313",
     "specialties": [
      "Cardiothoracic Surgery"
@@ -479,6 +490,7 @@
   ],
   "cast": [
    "alex-karev",
+   "bryce-johnson",
    "cristina-yang",
    "derek-shepherd",
    "elizabeth-chen",
@@ -782,7 +794,9 @@
      }
     ],
     "patient": "Elizabeth Fallon",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "elizabeth-fallon"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/df/3x17-21.jpg/revision/latest?cb=20140208161145",
     "specialties": [
      "Cardiothoracic Surgery",
@@ -821,7 +835,9 @@
      }
     ],
     "patient": "Rick Humphrey",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "rick-humphrey"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/104RickHumphrey.png/revision/latest?cb=20211226174248",
     "specialties": [
      "Urology"
@@ -893,6 +909,7 @@
    "cristina-yang",
    "derek-shepherd",
    "dr-pinosky",
+   "elizabeth-fallon",
    "ellis-grey",
    "george-o-malley",
    "harry-victor",
@@ -900,7 +917,8 @@
    "meredith-grey",
    "miranda-bailey",
    "preston-burke",
-   "richard-webber"
+   "richard-webber",
+   "rick-humphrey"
   ],
   "director": "Adam Davidson",
   "episode": "4",
@@ -2017,7 +2035,9 @@
      }
     ],
     "patient": "Bill Adams",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "bill-adams"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/109BillAdams.png/revision/latest?cb=20220524171402",
     "specialties": [
      "Cardiothoracic Surgery",
@@ -2137,6 +2157,7 @@
   "cast": [
    "addison-forbes-montgomery",
    "alex-karev",
+   "bill-adams",
    "cristina-yang",
    "derek-shepherd",
    "dr-knox-ob-gyn",
@@ -2274,7 +2295,9 @@
      }
     ],
     "patient": "Julie Phillips",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "julie-phillips"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/93/201JuliePhillips.png/revision/latest?cb=20220515133804",
     "specialties": [
      "Fetal Surgery"
@@ -2334,6 +2357,7 @@
    "derek-shepherd",
    "george-o-malley",
    "izzie-stevens",
+   "julie-phillips",
    "meredith-grey",
    "miranda-bailey",
    "preston-burke",
@@ -2473,7 +2497,9 @@
      }
     ],
     "patient": "Bob Seibert",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "bob-seibert"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ce/2x02BobSeibert.png/revision/latest?cb=20160424190215",
     "specialties": [
      "Cardiothoracic Surgery"
@@ -2663,6 +2689,7 @@
    "addison-forbes-montgomery",
    "adele-webber",
    "alex-karev",
+   "bob-seibert",
    "cristina-yang",
    "derek-shepherd",
    "dr-domner",
@@ -3640,7 +3667,9 @@
      }
     ],
     "patient": "Jana Watkins",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "jana-watkins"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3d/2x06-10.jpg/revision/latest?cb=20140207135317",
     "specialties": [
      "OB/GYN"
@@ -3681,6 +3710,7 @@
    "dr-hoffman",
    "george-o-malley",
    "izzie-stevens",
+   "jana-watkins",
    "meredith-grey",
    "miranda-bailey",
    "preston-burke",
@@ -5815,7 +5845,9 @@
      }
     ],
     "patient": "Claire Solomon",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "claire-solomon"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1a/215ClaireSolomon.png/revision/latest?cb=20220518142038",
     "specialties": [
      "Unspecified"
@@ -5947,6 +5979,7 @@
   "cast": [
    "addison-forbes-montgomery",
    "alex-karev",
+   "claire-solomon",
    "cristina-yang",
    "derek-shepherd",
    "ellis-grey",
@@ -6480,7 +6513,9 @@
      }
     ],
     "patient": "Jake Burton",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "jake-burton"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/85/218JakeBurton.png/revision/latest?cb=20201117170714",
     "specialties": [
      "Neurosurgery",
@@ -6586,6 +6621,7 @@
    "ellis-grey",
    "george-o-malley",
    "izzie-stevens",
+   "jake-burton",
    "mark-sloan",
    "meredith-grey",
    "miranda-bailey",
@@ -13042,6 +13078,7 @@
    "cristina-yang",
    "denny-duquette-jr",
    "derek-shepherd",
+   "elizabeth-fallon",
    "ellis-grey",
    "george-o-malley",
    "izzie-stevens",
@@ -13787,7 +13824,9 @@
      }
     ],
     "patient": "Lawrence Jennings",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "lawrence-jennings"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f2/6x08-6.jpg/revision/latest?cb=20180402185708",
     "specialties": [
      "Cardiothoracic Surgery",
@@ -13899,6 +13938,7 @@
    "dr-fischer",
    "george-o-malley",
    "izzie-stevens",
+   "lawrence-jennings",
    "mark-sloan",
    "meredith-grey",
    "miranda-bailey",
@@ -15309,7 +15349,9 @@
      }
     ],
     "patient": "Henry Flynn",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "henry-flynn"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/401HenryFlyn.png/revision/latest?cb=20220526102219",
     "specialties": [
      "Neurosurgery"
@@ -15357,7 +15399,9 @@
      }
     ],
     "patient": "Nancy Walters",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "nancy-walters"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3e/401NancyWalters.png/revision/latest?cb=20220525174051",
     "specialties": [
      "Plastic Surgery"
@@ -15407,7 +15451,9 @@
      }
     ],
     "patient": "Joey",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "joey"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/401Joey.png/revision/latest?cb=20220526093016",
     "specialties": [
      "General Surgery"
@@ -15471,7 +15517,9 @@
    "derek-shepherd",
    "george-o-malley",
    "graciella-guzman",
+   "henry-flynn",
    "izzie-stevens",
+   "joey",
    "laura",
    "leo-byrider",
    "lexie-grey",
@@ -15481,6 +15529,7 @@
    "meredith-grey",
    "miranda-bailey",
    "mitch",
+   "nancy-walters",
    "pierce-halley",
    "richard-webber",
    "steve-mostow"
@@ -16191,7 +16240,9 @@
      }
     ],
     "patient": "Hunter Chapman",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "hunter-chapman"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/74/403HunterChapman.png/revision/latest?cb=20220526104954",
     "specialties": [
      "Neurosurgery"
@@ -16322,6 +16373,7 @@
    "derek-shepherd",
    "george-o-malley",
    "graciella-guzman",
+   "hunter-chapman",
    "izzie-stevens",
    "laura",
    "leo-byrider",
@@ -21232,7 +21284,9 @@
      }
     ],
     "patient": "Michael Breyers",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "michael-breyers"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/502MichaelBreyers.png/revision/latest?cb=20220501095505",
     "specialties": [
      "General Surgery",
@@ -21477,7 +21531,9 @@
      }
     ],
     "patient": "Michael Breyers",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "michael-breyers"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/502MichaelBreyers.png/revision/latest?cb=20220501095505",
     "specialties": [
      "Unspecified"
@@ -21577,6 +21633,7 @@
    "mark-sloan",
    "megan-nowland",
    "meredith-grey",
+   "michael-breyers",
    "miranda-bailey",
    "owen-hunt",
    "richard-webber",
@@ -22270,7 +22327,9 @@
      }
     ],
     "patient": "Mrs. Borsokowski",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "mrs-borsokowski"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c4/504Mrs.Dorsokowski.png/revision/latest?cb=20220521182818",
     "specialties": [
      "Plastic Surgery"
@@ -22355,6 +22414,7 @@
    "megan-nowland",
    "meredith-grey",
    "miranda-bailey",
+   "mrs-borsokowski",
    "pierce-halley",
    "richard-webber",
    "steve-mostow"
@@ -23851,7 +23911,9 @@
      }
     ],
     "patient": "Clay Bedonie",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "clay-bedonie"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/19/508ClayBedonie.png/revision/latest?cb=20220521183233",
     "specialties": [
      "Cardiothoracic Surgery"
@@ -23911,7 +23973,9 @@
      }
     ],
     "patient": "Timothy Miller",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "timothy-miller"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8e/508TimothyMiller.png/revision/latest?cb=20201117171439",
     "specialties": [
      "Neurosurgery",
@@ -23926,6 +23990,7 @@
   "cast": [
    "alex-karev",
    "callie-torres",
+   "clay-bedonie",
    "cristina-yang",
    "denny-duquette-jr",
    "derek-shepherd",
@@ -23944,6 +24009,7 @@
    "ryan-spalding",
    "sadie-harris",
    "steve-mostow",
+   "timothy-miller",
    "virginia-dixon"
   ],
   "director": "Eric Stoltz",
@@ -25305,7 +25371,9 @@
      }
     ],
     "patient": "Jackson Prescott",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "jackson-prescott"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5c/511JacksonPrescott.png/revision/latest?cb=20220521171755",
     "specialties": [
      "Pediatric Surgery"
@@ -25348,6 +25416,7 @@
    "george-o-malley",
    "graciella-guzman",
    "izzie-stevens",
+   "jackson-prescott",
    "jordan-kenley",
    "laura",
    "lexie-grey",
@@ -25559,7 +25628,9 @@
      }
     ],
     "patient": "Jackson Prescott",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "jackson-prescott"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5c/511JacksonPrescott.png/revision/latest?cb=20220521171755",
     "specialties": [
      "Pediatric Surgery"
@@ -25695,6 +25766,7 @@
    "george-o-malley",
    "graciella-guzman",
    "izzie-stevens",
+   "jackson-prescott",
    "laura",
    "lexie-grey",
    "mark-sloan",
@@ -26008,7 +26080,9 @@
      }
     ],
     "patient": "Jackson Prescott",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "jackson-prescott"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5c/511JacksonPrescott.png/revision/latest?cb=20220521171755",
     "specialties": [
      "Pediatric Surgery"
@@ -26093,6 +26167,7 @@
    "george-o-malley",
    "graciella-guzman",
    "izzie-stevens",
+   "jackson-prescott",
    "laura",
    "leo-byrider",
    "lexie-grey",
@@ -27503,7 +27578,9 @@
      }
     ],
     "patient": "John Terzian",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "john-terzian"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1c/5x16-10.jpg/revision/latest?cb=20180401132943",
     "specialties": [
      "General Surgery",
@@ -27622,6 +27699,7 @@
    "george-o-malley",
    "graciella-guzman",
    "izzie-stevens",
+   "john-terzian",
    "lexie-grey",
    "margaret-campbell",
    "mark-sloan",
@@ -31117,6 +31195,7 @@
    "george-o-malley",
    "graciella-guzman",
    "izzie-stevens",
+   "lawrence-jennings",
    "leo-byrider",
    "lexie-grey",
    "louise-o-malley",
@@ -31337,6 +31416,7 @@
    "hank-mckee",
    "izzie-stevens",
    "katharine-wyatt",
+   "lawrence-jennings",
    "lexie-grey",
    "mark-sloan",
    "meredith-grey",
@@ -32393,7 +32473,9 @@
      }
     ],
     "patient": "Billy Sheehan",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "billy-sheehan"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/82/6x05BillySheeshan.png/revision/latest?cb=20130506180347",
     "specialties": [
      "Neurosurgery"
@@ -32427,7 +32509,9 @@
      }
     ],
     "patient": "Sarah Freemont",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "sarah-freemont"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2d/6x05SarahFreemont.png/revision/latest?cb=20130506180103",
     "specialties": [
      "General Surgery"
@@ -32460,7 +32544,9 @@
      }
     ],
     "patient": "Frank Newsbaum",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "frank-newsbaum"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/27/6x05FrankNewsbaum.png/revision/latest?cb=20130506180220",
     "specialties": [
      "Trauma Surgery"
@@ -32523,7 +32609,9 @@
      }
     ],
     "patient": "Michael Goldman",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "michael-goldman"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4e/6x05MichaelGoldman.png/revision/latest?cb=20130506181953",
     "specialties": [
      "Neurosurgery",
@@ -32539,21 +32627,25 @@
    "alex-karev",
    "april-kepner",
    "arizona-robbins",
+   "billy-sheehan",
    "callie-torres",
    "charles-percy",
    "cristina-yang",
    "derek-shepherd",
+   "frank-newsbaum",
    "graciella-guzman",
    "izzie-stevens",
    "jackson-avery",
    "lexie-grey",
    "mark-sloan",
    "meredith-grey",
+   "michael-goldman",
    "miranda-bailey",
    "owen-hunt",
    "reed-adamson",
    "richard-webber",
    "ryan-spalding",
+   "sarah-freemont",
    "steve-mostow"
   ],
   "director": "Tony Phelan",
@@ -32610,7 +32702,9 @@
      }
     ],
     "patient": "Sarah Freemont",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "sarah-freemont"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2d/6x05SarahFreemont.png/revision/latest?cb=20130506180103",
     "specialties": [
      "General Surgery",
@@ -32707,6 +32801,7 @@
    "naomi-bennett",
    "pete-wilder",
    "sam-bennett",
+   "sarah-freemont",
    "sheldon-wallace"
   ],
   "director": "Rob Corn",
@@ -33017,6 +33112,7 @@
    "derek-shepherd",
    "izzie-stevens",
    "jackson-avery",
+   "lawrence-jennings",
    "lexie-grey",
    "mark-sloan",
    "meredith-grey",
@@ -33705,6 +33801,7 @@
    "derek-shepherd",
    "izzie-stevens",
    "jackson-avery",
+   "lawrence-jennings",
    "lexie-grey",
    "mark-sloan",
    "meredith-grey",
@@ -35782,6 +35879,7 @@
    "derek-shepherd",
    "izzie-stevens",
    "jackson-avery",
+   "lawrence-jennings",
    "lexie-grey",
    "mark-sloan",
    "meredith-grey",
@@ -35982,7 +36080,9 @@
      }
     ],
     "patient": "Leslie Wilson",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "leslie-wilson"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/94/6x13LeslieWilson.png/revision/latest?cb=20130822074302",
     "specialties": [
      "Anesthesiology",
@@ -36124,6 +36224,8 @@
    "derek-shepherd",
    "izzie-stevens",
    "jackson-avery",
+   "lawrence-jennings",
+   "leslie-wilson",
    "lexie-grey",
    "mark-sloan",
    "megan-nowland",
@@ -36822,7 +36924,9 @@
      }
     ],
     "patient": "Alicia Tatum",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "alicia-tatum"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5e/6x15-1.jpg/revision/latest?cb=20180403111109",
     "specialties": [
      "General Surgery"
@@ -36900,7 +37004,9 @@
      }
     ],
     "patient": "Phillip Nichols",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "phillip-nichols"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a1/6x15PhillipNichols.png/revision/latest?cb=20130822135158",
     "specialties": [
      "General Surgery"
@@ -36913,6 +37019,7 @@
   ],
   "cast": [
    "alex-karev",
+   "alicia-tatum",
    "arizona-robbins",
    "ben-warren",
    "callie-torres",
@@ -36929,6 +37036,7 @@
    "miranda-bailey",
    "nicole-baylow",
    "owen-hunt",
+   "phillip-nichols",
    "richard-webber",
    "thatcher-grey"
   ],
@@ -37805,7 +37913,9 @@
      }
     ],
     "patient": "Kayla Lindy",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "kayla-lindy"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/13/PP317KaylaLindy.png/revision/latest?cb=20130923001631",
     "specialties": [
      "Cardiothoracic Surgery",
@@ -37885,6 +37995,7 @@
   "cast": [
    "addison-forbes-montgomery",
    "gabriel-fife",
+   "kayla-lindy",
    "naomi-bennett",
    "pete-wilder",
    "sam-bennett",
@@ -38304,7 +38415,9 @@
      }
     ],
     "patient": "Kayla Lindy",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "kayla-lindy"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/13/PP317KaylaLindy.png/revision/latest?cb=20130923001631",
     "specialties": [
      "OB/GYN"
@@ -38400,6 +38513,7 @@
   "cast": [
    "addison-forbes-montgomery",
    "gabriel-fife",
+   "kayla-lindy",
    "naomi-bennett",
    "pete-wilder",
    "sam-bennett",
@@ -38674,7 +38788,9 @@
      }
     ],
     "patient": "Kayla Lindy",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "kayla-lindy"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/13/PP317KaylaLindy.png/revision/latest?cb=20130923001631",
     "specialties": [
      "Cardiothoracic Surgery",
@@ -38799,6 +38915,7 @@
    "addison-forbes-montgomery",
    "amelia-shepherd",
    "gabriel-fife",
+   "kayla-lindy",
    "naomi-bennett",
    "pete-wilder",
    "sam-bennett",
@@ -42738,7 +42855,9 @@
      }
     ],
     "patient": "Roy Henley",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "roy-henley"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c4/705RoyHenley.png/revision/latest?cb=20130822031650",
     "specialties": [
      "Cardiothoracic Surgery"
@@ -42795,6 +42914,7 @@
    "miranda-bailey",
    "owen-hunt",
    "richard-webber",
+   "roy-henley",
    "teddy-altman"
   ],
   "director": "Chandra Wilson",
@@ -43404,7 +43524,9 @@
      }
     ],
     "patient": "Roy Henley",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "roy-henley"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c4/705RoyHenley.png/revision/latest?cb=20130822031650",
     "specialties": [
      "Cardiothoracic Surgery"
@@ -43485,6 +43607,7 @@
    "miranda-bailey",
    "owen-hunt",
    "richard-webber",
+   "roy-henley",
    "steve-mostow",
    "teddy-altman"
   ],
@@ -43689,7 +43812,9 @@
      }
     ],
     "patient": "Lisa Collis",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "lisa-collis"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8a/7x08LisaCollis.png/revision/latest?cb=20151219164407",
     "specialties": [
      "Pediatric Surgery"
@@ -43807,6 +43932,7 @@
    "derek-shepherd",
    "jackson-avery",
    "lexie-grey",
+   "lisa-collis",
    "mark-sloan",
    "meredith-grey",
    "miranda-bailey",
@@ -50450,6 +50576,7 @@
    "derek-shepherd",
    "henry-burton",
    "jackson-avery",
+   "lawrence-jennings",
    "lexie-grey",
    "mark-sloan",
    "meredith-grey",
@@ -51422,7 +51549,9 @@
      }
     ],
     "patient": "Ryan",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "ryan"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/66/805Ryan.png/revision/latest?cb=20130705221545",
     "specialties": [
      "Plastic Surgery",
@@ -51510,6 +51639,7 @@
    "miranda-bailey",
    "owen-hunt",
    "richard-webber",
+   "ryan",
    "teddy-altman",
    "zola-grey-shepherd"
   ],
@@ -55352,7 +55482,9 @@
      }
     ],
     "patient": "Janell Barnett",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "janell-barnett"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/30/814Janell.png/revision/latest?cb=20220518151340",
     "specialties": [
      "General Surgery",
@@ -55539,6 +55671,7 @@
    "derek-shepherd",
    "dr-thompson",
    "jackson-avery",
+   "janell-barnett",
    "lexie-grey",
    "mark-sloan",
    "meredith-grey",
@@ -55870,7 +56003,9 @@
      }
     ],
     "patient": "Chuck",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "chuck"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ce/815Chuck.png/revision/latest?cb=20130721044231",
     "specialties": [
      "Pediatric Surgery"
@@ -55978,6 +56113,7 @@
    "april-kepner",
    "arizona-robbins",
    "callie-torres",
+   "chuck",
    "cristina-yang",
    "derek-shepherd",
    "jackson-avery",
@@ -56400,6 +56536,7 @@
    "cristina-yang",
    "derek-shepherd",
    "jackson-avery",
+   "lawrence-jennings",
    "lexie-grey",
    "mark-sloan",
    "meredith-grey",
@@ -60608,7 +60745,9 @@
      }
     ],
     "patient": "Roxie Meyers",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "roxie-meyers"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/77/9x03RoxieMeyers.png/revision/latest?cb=20130518170848",
     "specialties": [
      "General Surgery",
@@ -60743,6 +60882,7 @@
    "miranda-bailey",
    "owen-hunt",
    "richard-webber",
+   "roxie-meyers",
    "shane-ross",
    "stephanie-edwards"
   ],
@@ -61089,7 +61229,9 @@
      }
     ],
     "patient": "Rob Mays",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "rob-mays"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e2/9x04RobMays.png/revision/latest?cb=20130519074628",
     "specialties": [
      "General Surgery"
@@ -61182,6 +61324,7 @@
    "miranda-bailey",
    "owen-hunt",
    "richard-webber",
+   "rob-mays",
    "shane-ross",
    "stephanie-edwards"
   ],
@@ -62327,7 +62470,9 @@
      }
     ],
     "patient": "Samantha Morgan",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "samantha-morgan"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b2/9x08SamanthaMorgan.png/revision/latest?cb=20140716054317",
     "specialties": [
      "Cardiothoracic Surgery"
@@ -62643,6 +62788,7 @@
    "miranda-bailey",
    "owen-hunt",
    "richard-webber",
+   "samantha-morgan",
    "shane-ross",
    "stephanie-edwards"
   ],
@@ -72469,7 +72615,9 @@
     "diagnoses": [],
     "doctors": [],
     "patient": "Lincoln McNeil",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "lincoln-mcneil"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/23/10x21LinkMcNeil.png/revision/latest?cb=20140502182531",
     "specialties": [
      "Unspecified"
@@ -72503,6 +72651,7 @@
    "jackson-avery",
    "jo-wilson",
    "leah-murphy",
+   "lincoln-mcneil",
    "meredith-grey",
    "miranda-bailey",
    "owen-hunt",
@@ -72657,7 +72806,9 @@
      }
     ],
     "patient": "Lincoln McNeil",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "lincoln-mcneil"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/23/10x21LinkMcNeil.png/revision/latest?cb=20140502182531",
     "specialties": [
      "Cardiothoracic Surgery",
@@ -72810,6 +72961,7 @@
    "jackson-avery",
    "jo-wilson",
    "leah-murphy",
+   "lincoln-mcneil",
    "meredith-grey",
    "miranda-bailey",
    "owen-hunt",
@@ -73049,7 +73201,9 @@
      }
     ],
     "patient": "Lincoln McNeil",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "lincoln-mcneil"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/23/10x21LinkMcNeil.png/revision/latest?cb=20140502182531",
     "specialties": [
      "Cardiothoracic Surgery"
@@ -73179,6 +73333,7 @@
    "jackson-avery",
    "jo-wilson",
    "leah-murphy",
+   "lincoln-mcneil",
    "meredith-grey",
    "miranda-bailey",
    "owen-hunt",
@@ -73293,7 +73448,9 @@
      }
     ],
     "patient": "Lincoln McNeil",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "lincoln-mcneil"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/23/10x21LinkMcNeil.png/revision/latest?cb=20140502182531",
     "specialties": [
      "Pediatric Surgery"
@@ -73450,6 +73607,7 @@
    "jeff-russell",
    "jo-wilson",
    "leah-murphy",
+   "lincoln-mcneil",
    "meredith-grey",
    "miranda-bailey",
    "owen-hunt",
@@ -73705,7 +73863,9 @@
      }
     ],
     "patient": "Lincoln McNeil",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "lincoln-mcneil"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/23/10x21LinkMcNeil.png/revision/latest?cb=20140502182531",
     "specialties": [
      "Cardiothoracic Surgery"
@@ -73853,6 +74013,7 @@
    "jackson-avery",
    "jo-wilson",
    "leah-murphy",
+   "lincoln-mcneil",
    "meredith-grey",
    "miranda-bailey",
    "owen-hunt",
@@ -74284,7 +74445,9 @@
      }
     ],
     "patient": "Lincoln McNeil",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "lincoln-mcneil"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/23/10x21LinkMcNeil.png/revision/latest?cb=20140502182531",
     "specialties": [
      "Cardiothoracic Surgery",
@@ -74632,6 +74795,7 @@
    "jackson-avery",
    "jo-wilson",
    "leah-murphy",
+   "lincoln-mcneil",
    "maggie-pierce",
    "meredith-grey",
    "miranda-bailey",
@@ -75209,7 +75373,9 @@
      }
     ],
     "patient": "Link, Frankie, and Ivy McNeil",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "lincoln-mcneil"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/23/10x21LinkMcNeil.png/revision/latest?cb=20140502182531",
     "specialties": [
      "Cardiothoracic Surgery"
@@ -75261,6 +75427,7 @@
    "derek-shepherd",
    "jackson-avery",
    "jo-wilson",
+   "lincoln-mcneil",
    "maggie-pierce",
    "meredith-grey",
    "miranda-bailey",
@@ -75971,7 +76138,9 @@
      }
     ],
     "patient": "Jaclyn Werlein",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "jaclyn-werlein"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/25/11x05JaclynWerlein.png/revision/latest?cb=20141025101644",
     "specialties": [
      "Fetal Surgery"
@@ -76084,6 +76253,7 @@
    "derek-shepherd",
    "graham-maddox",
    "jackson-avery",
+   "jaclyn-werlein",
    "jo-wilson",
    "meredith-grey",
    "miranda-bailey",
@@ -81263,7 +81433,9 @@
      }
     ],
     "patient": "Joan Paulson",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "joan-paulson"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1d/11x23JoanPaulson.png/revision/latest?cb=20150516205458",
     "specialties": [
      "Fetal Surgery",
@@ -81333,6 +81505,7 @@
    "isaac-cross",
    "jackson-avery",
    "jo-wilson",
+   "joan-paulson",
    "maggie-pierce",
    "meredith-grey",
    "miranda-bailey",
@@ -81477,7 +81650,9 @@
      }
     ],
     "patient": "Joan Paulson",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "joan-paulson"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1d/11x23JoanPaulson.png/revision/latest?cb=20150516205458",
     "specialties": [
      "Fetal Surgery",
@@ -81524,6 +81699,7 @@
    "isaac-cross",
    "jackson-avery",
    "jo-wilson",
+   "joan-paulson",
    "maggie-pierce",
    "meredith-grey",
    "miranda-bailey",
@@ -82497,7 +82673,9 @@
      }
     ],
     "patient": "Rachel Bishop",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "rachel-bishop"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/31/12x04RachelBishop.png/revision/latest?cb=20151017113534",
     "specialties": [
      "Neurosurgery"
@@ -82697,6 +82875,7 @@
    "mitchell-spencer",
    "owen-hunt",
    "penelope-blake",
+   "rachel-bishop",
    "richard-webber",
    "stephanie-edwards"
   ],
@@ -83157,7 +83336,9 @@
      }
     ],
     "patient": "Loretta Brown",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "loretta-brown"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/85/12x07LorettaBrown.png/revision/latest?cb=20151116213205",
     "specialties": [
      "Cardiothoracic Surgery"
@@ -83222,6 +83403,7 @@
    "isaac-cross",
    "jackson-avery",
    "jo-wilson",
+   "loretta-brown",
    "maggie-pierce",
    "meredith-grey",
    "miranda-bailey",
@@ -84344,7 +84526,9 @@
      }
     ],
     "patient": "Katie Bryce",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "katie-bryce"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/12x12-5.jpg/revision/latest?cb=20160217002713",
     "specialties": [
      "Neurosurgery"
@@ -84461,6 +84645,7 @@
    "isaac-cross",
    "jackson-avery",
    "jo-wilson",
+   "katie-bryce",
    "maggie-pierce",
    "meredith-grey",
    "miranda-bailey",
@@ -85496,7 +85681,9 @@
      }
     ],
     "patient": "Jennifer Parker",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "jennifer-parker"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/89/12x22JenniferParker.png/revision/latest?cb=20160512181141",
     "specialties": [
      "Fetal Surgery",
@@ -85600,6 +85787,7 @@
    "callie-torres",
    "catherine-fox",
    "jackson-avery",
+   "jennifer-parker",
    "jo-wilson",
    "maggie-pierce",
    "meredith-grey",
@@ -86537,7 +86725,9 @@
      }
     ],
     "patient": "Jennifer Parker",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "jennifer-parker"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/89/12x22JenniferParker.png/revision/latest?cb=20160512181141",
     "specialties": [
      "Anesthesiology",
@@ -86587,6 +86777,7 @@
    "ben-warren",
    "callie-torres",
    "jackson-avery",
+   "jennifer-parker",
    "jo-wilson",
    "maggie-pierce",
    "meredith-grey",
@@ -90020,7 +90211,9 @@
      }
     ],
     "patient": "August Endris",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "august-endris"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9f/13x15AugustEndris.png/revision/latest?cb=20170311153520",
     "specialties": [
      "Cardiothoracic Surgery",
@@ -90145,6 +90338,7 @@
    "andrew-deluca",
    "april-kepner",
    "arizona-robbins",
+   "august-endris",
    "ben-warren",
    "catherine-fox",
    "dr-hundley",
@@ -92614,7 +92808,9 @@
      }
     ],
     "patient": "Tyler Burdeaux",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "tyler-burdeaux"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/14x05TylerBurdeaux.png/revision/latest?cb=20171030160437",
     "specialties": [
      "Trauma Surgery"
@@ -92719,6 +92915,7 @@
    "owen-hunt",
    "richard-webber",
    "teddy-altman",
+   "tyler-burdeaux",
    "zola-grey-shepherd"
   ],
   "director": "Cecilie Mosli",
@@ -92996,7 +93193,9 @@
      }
     ],
     "patient": "Dean Parson",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "dean-parson"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/aa/14x07DeanParson.png/revision/latest?cb=20171110093144",
     "specialties": [
      "Neurosurgery",
@@ -93048,7 +93247,9 @@
      }
     ],
     "patient": "Cleo Kim",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "cleo-kim"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2f/14x07-55.jpg/revision/latest?cb=20180331105448",
     "specialties": [
      "General Surgery",
@@ -93198,7 +93399,9 @@
    "carina-deluca",
    "casey-parker",
    "catherine-fox",
+   "cleo-kim",
    "dahlia-qadri",
+   "dean-parson",
    "ellis-grey",
    "jackson-avery",
    "jo-wilson",
@@ -93288,7 +93491,9 @@
      }
     ],
     "patient": "Claude Markham",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "claude-markham"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a9/14x08ClaudeMarkham.png/revision/latest?cb=20171118091340",
     "specialties": [
      "Cardiothoracic Surgery",
@@ -93403,7 +93608,9 @@
      }
     ],
     "patient": "Peggy Knox",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "peggy-knox"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/S196x05PeggyKnox.png/revision/latest?cb=20230409090320",
     "specialties": [
      "Fetal Surgery",
@@ -93487,6 +93694,7 @@
    "ben-warren",
    "carina-deluca",
    "casey-parker",
+   "claude-markham",
    "dahlia-qadri",
    "jackson-avery",
    "jo-wilson",
@@ -93496,6 +93704,7 @@
    "miranda-bailey",
    "owen-hunt",
    "paul-stadler",
+   "peggy-knox",
    "richard-webber",
    "sam-bello",
    "taryn-helm"
@@ -93577,7 +93786,9 @@
      }
     ],
     "patient": "Claude Markham",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "claude-markham"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a9/14x08ClaudeMarkham.png/revision/latest?cb=20171118091340",
     "specialties": [
      "Cardiothoracic Surgery",
@@ -93689,6 +93900,7 @@
    "ben-warren",
    "carina-deluca",
    "casey-parker",
+   "claude-markham",
    "jackson-avery",
    "jo-wilson",
    "levi-schmitt",
@@ -95523,6 +95735,7 @@
    "meredith-grey",
    "miranda-bailey",
    "owen-hunt",
+   "peggy-knox",
    "richard-webber",
    "sam-bello",
    "taryn-helm",
@@ -96018,6 +96231,7 @@
    "meredith-grey",
    "miranda-bailey",
    "owen-hunt",
+   "peggy-knox",
    "richard-webber",
    "sam-bello",
    "taryn-helm",
@@ -96963,7 +97177,9 @@
      }
     ],
     "patient": "Nisha Chopri",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "nisha-chopri"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ec/15x01NishaChopri.png/revision/latest?cb=20180930090034",
     "specialties": [
      "Orthopedic Surgery",
@@ -97082,6 +97298,7 @@
    "meredith-grey",
    "miranda-bailey",
    "nico-kim",
+   "nisha-chopri",
    "owen-hunt",
    "richard-webber",
    "teddy-altman",
@@ -97147,7 +97364,9 @@
      }
     ],
     "patient": "Nisha Chopri",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "nisha-chopri"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ec/15x01NishaChopri.png/revision/latest?cb=20180930090034",
     "specialties": [
      "Plastic Surgery"
@@ -97270,6 +97489,7 @@
    "meredith-grey",
    "miranda-bailey",
    "nico-kim",
+   "nisha-chopri",
    "owen-hunt",
    "richard-webber",
    "taryn-helm",
@@ -102716,7 +102936,9 @@
      }
     ],
     "patient": "Wade Foltz",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "wade-foltz"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/17/16x02WadeFoltz.png/revision/latest?cb=20191004204841",
     "specialties": [
      "General Surgery"
@@ -102881,7 +103103,8 @@
    "richard-webber",
    "taryn-helm",
    "teddy-altman",
-   "tom-koracick"
+   "tom-koracick",
+   "wade-foltz"
   ],
   "director": "Kevin McKidd",
   "episode": "2",
@@ -103349,7 +103572,9 @@
      }
     ],
     "patient": "Len",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "len"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/69/16x04Len.png/revision/latest?cb=20191018150110",
     "specialties": [
      "Pediatric Surgery",
@@ -103372,6 +103597,7 @@
    "hannah-brody",
    "jackson-avery",
    "jo-wilson",
+   "len",
    "levi-schmitt",
    "maggie-pierce",
    "meredith-grey",
@@ -103917,6 +104143,7 @@
    "hannah-brody",
    "jackson-avery",
    "jo-wilson",
+   "katie-bryce",
    "levi-schmitt",
    "maggie-pierce",
    "meredith-grey",
@@ -104146,7 +104373,9 @@
      }
     ],
     "patient": "Jamie Caldwell",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "jamie-caldwell"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/34/16x09JamieCaldwell.png/revision/latest?cb=20191123071829",
     "specialties": [
      "General Surgery",
@@ -104214,6 +104443,7 @@
    "cormac-hayes",
    "hannah-brody",
    "jackson-avery",
+   "jamie-caldwell",
    "jo-wilson",
    "levi-schmitt",
    "maggie-pierce",
@@ -105672,7 +105902,9 @@
      }
     ],
     "patient": "Ava Gutierrez",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "ava-gutierrez"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/16/16x15AvaGutierrez.png/revision/latest?cb=20200305193631",
     "specialties": [
      "General Surgery"
@@ -105777,6 +106009,7 @@
    "amelia-shepherd",
    "andrew-deluca",
    "atticus-lincoln",
+   "ava-gutierrez",
    "ben-warren",
    "blake-simms",
    "carina-deluca",
@@ -108097,7 +108330,9 @@
      }
     ],
     "patient": "Val Ashton",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "val-ashton"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f5/17x03ValAshton.png/revision/latest?cb=20201129141555",
     "specialties": [
      "General Surgery",
@@ -108179,6 +108414,7 @@
    "taryn-helm",
    "teddy-altman",
    "tom-koracick",
+   "val-ashton",
    "winston-ndugu"
   ],
   "director": "Kevin McKidd",
@@ -108545,7 +108781,9 @@
      }
     ],
     "patient": "Val Ashton",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "val-ashton"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f5/17x03ValAshton.png/revision/latest?cb=20201129141555",
     "specialties": [
      "General Surgery"
@@ -108670,6 +108908,7 @@
    "taryn-helm",
    "teddy-altman",
    "tom-koracick",
+   "val-ashton",
    "winston-ndugu"
   ],
   "director": "Michael Watkins",
@@ -109262,7 +109501,9 @@
      }
     ],
     "patient": "Val Ashton",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "val-ashton"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f5/17x03ValAshton.png/revision/latest?cb=20201129141555",
     "specialties": [
      "General Surgery"
@@ -109342,6 +109583,7 @@
    "taryn-helm",
    "teddy-altman",
    "tom-koracick",
+   "val-ashton",
    "winston-ndugu",
    "zola-grey-shepherd"
   ],
@@ -109481,7 +109723,9 @@
      }
     ],
     "patient": "Byron Gibbis",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "byron-gibbis"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5f/17x08ByronGibbis.png/revision/latest?cb=20210407095956",
     "specialties": [
      "Cardiothoracic Surgery"
@@ -109517,6 +109761,7 @@
    "andrew-deluca",
    "atticus-lincoln",
    "ben-warren",
+   "byron-gibbis",
    "carina-deluca",
    "catherine-fox",
    "cormac-hayes",
@@ -109859,7 +110104,9 @@
      }
     ],
     "patient": "Marcella Diaz",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "marcella-diaz"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/aa/17x10MarcellaDiaz.png/revision/latest?cb=20210411183355",
     "specialties": [
      "Cardiothoracic Surgery"
@@ -109956,7 +110203,9 @@
      }
     ],
     "patient": "Veronica Diaz",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "veronica-diaz"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/98/17x10VeronicaDiaz.png/revision/latest?cb=20210411183456",
     "specialties": [
      "Cardiothoracic Surgery",
@@ -109985,6 +110234,7 @@
    "lexie-grey",
    "luna-wilson",
    "maggie-pierce",
+   "marcella-diaz",
    "mark-sloan",
    "meredith-grey",
    "miranda-bailey",
@@ -109993,6 +110243,7 @@
    "sara-ortiz",
    "teddy-altman",
    "tom-koracick",
+   "veronica-diaz",
    "winston-ndugu",
    "zola-grey-shepherd"
   ],
@@ -111950,6 +112201,7 @@
   "cases": [],
   "cast": [
    "ben-warren",
+   "brad-dimarco",
    "carina-deluca"
   ],
   "director": "Stacey K. Black",
@@ -112223,7 +112475,9 @@
      }
     ],
     "patient": "Brad DiMarco",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "brad-dimarco"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ca/S195x01BradDiMarco.png/revision/latest?cb=20220811210830",
     "specialties": [
      "General Surgery",
@@ -112237,6 +112491,7 @@
   "cast": [
    "amelia-shepherd",
    "atticus-lincoln",
+   "brad-dimarco",
    "cormac-hayes",
    "david-hamilton",
    "ellis-grey",
@@ -113785,7 +114040,9 @@
      }
     ],
     "patient": "Brian Williams",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "brian-williams-today-was-a-fairytale"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d7/18x07BrianWilliams.png/revision/latest?cb=20221020183452",
     "specialties": [
      "General Surgery"
@@ -113798,6 +114055,7 @@
   "cast": [
    "amelia-shepherd",
    "atticus-lincoln",
+   "brian-williams-today-was-a-fairytale",
    "cormac-hayes",
    "david-hamilton",
    "jo-wilson",
@@ -114467,7 +114725,8 @@
   "cases": [],
   "cast": [
    "ben-warren",
-   "carina-deluca"
+   "carina-deluca",
+   "peggy-knox"
   ],
   "director": "Oliver Bokelberg",
   "episode": "10",
@@ -118697,7 +118956,8 @@
   "cases": [],
   "cast": [
    "ben-warren",
-   "carina-deluca"
+   "carina-deluca",
+   "peggy-knox"
   ],
   "director": "Jason George",
   "episode": "5",
@@ -120990,7 +121250,8 @@
   "cast": [
    "ben-warren",
    "carina-deluca",
-   "miranda-bailey"
+   "miranda-bailey",
+   "peggy-knox"
   ],
   "director": "David Greenspan",
   "episode": "13",
@@ -122150,7 +122411,8 @@
   "cases": [],
   "cast": [
    "ben-warren",
-   "carina-deluca"
+   "carina-deluca",
+   "peggy-knox"
   ],
   "director": "Yangzom Brauen",
   "episode": "17",
@@ -123663,7 +123925,9 @@
      }
     ],
     "patient": "Malan Vasconcellos",
-    "patientDoctors": [],
+    "patientDoctors": [
+     "malan-vasconcellos"
+    ],
     "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/25/20x03MalanVasconcellos.png/revision/latest?cb=20240509070019",
     "specialties": [
      "Neurosurgery",
@@ -123753,6 +124017,7 @@
    "jules-millin",
    "levi-schmitt",
    "lucas-adams",
+   "malan-vasconcellos",
    "meredith-grey",
    "mika-yasuda",
    "miranda-bailey",
@@ -126020,6 +126285,7 @@
    "carina-deluca",
    "joseph-warren",
    "miranda-bailey",
+   "peggy-knox",
    "taryn-helm",
    "william-george-bailey-jones"
   ],

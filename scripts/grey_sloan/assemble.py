@@ -141,7 +141,13 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
     of_the_building = {name for name in credited if building.get(name, people.get(name, {}).get("worksInBuilding", False))} - set(surgeons)
     their_doctors |= {link for case in cases for link in case["patientLinks"]
                       if link in of_the_building and {doctor["name"] for doctor in case["doctors"]} & set(surgeons)}
-    kind_of = dict({name: "patient" for name in family_patients}, **{name: "doctor" for name in their_doctors}, **{name: "surgeon" for name in surgeons})
+    # A surgeon's first patient has a profile as well (M), where the wiki has a page for them.
+    first_patients, met = set(), set()
+    for case in cases:
+        for name in {doctor["name"] for doctor in case["doctors"]} & set(surgeons) - met:
+            met.add(name)
+            first_patients.update(case["patientLinks"])
+    kind_of = dict({name: "patient" for name in family_patients | first_patients}, **{name: "doctor" for name in their_doctors}, **{name: "surgeon" for name in surgeons})
     profiled = sorted(kind_of)
     slugs = {}
     for name in profiled:
@@ -371,7 +377,7 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
             "cases": cases_of[episode["order"]], "songs": songs})
     last = episodes_out[-1]
     about = {"spoilerThrough": {"key": last["key"], "title": last["title"], "show": last["show"], "airDate": last["airDate"]},
-             "episodes": len(episodes_out), "cases": len(cases), "doctors": len(doctors_out),
+             "episodes": len(episodes_out), "cases": len(cases), "doctors": sum(1 for doctor in doctors_out if doctor["kind"] == "surgeon"),
              "songs": sum(len(episode["songs"]) for episode in episodes_out),
              "songsWithLink": sum(1 for episode in episodes_out for song in episode["songs"] if song["link"])}
     return curled(episodes_out), curled(doctors_out), curled(about)
@@ -388,6 +394,7 @@ def build_locations(mined_locations, rows, doctors, episodes, mined):
     wiki's page for the place links to them, or a row of locations.csv puts them there; only doctors with a
     profile and patients of a case count (M: "connected to patients or doctors"). Takes the doctors and
     episodes that build() made. Raises Refusal."""
+    doctors = [doctor for doctor in doctors if doctor["kind"] == "surgeon"]  # the rest are met as patients, if at all
     slug_of_doctor = {doctor["wikiTitle"]: doctor["slug"] for doctor in doctors}
     name_of_doctor = {doctor["wikiTitle"]: doctor["name"] for doctor in doctors}
     by_key = {episode["key"]: episode for episode in episodes}

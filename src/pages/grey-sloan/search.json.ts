@@ -15,7 +15,7 @@ function everything(): Found[] {
   // Whoever has a profile and no dot on the graph is found too, and leads to the profile.
   for (const profile of profiles) {
     if (profile.kind === 'doctor') found.push({ text: profile.name, about: profile.role ? `doctor, ${profile.role}` : 'doctor', href: doctorPath(profile.slug) });
-    if (profile.kind === 'patient') found.push({ text: profile.name, about: 'patient, family of a surgeon', href: doctorPath(profile.slug) });
+    if (profile.kind === 'patient') found.push({ text: profile.name, about: 'patient', href: doctorPath(profile.slug) });
   }
   const firstCaseOf = new Map<string, string[]>();
   for (const doctor of doctors) {

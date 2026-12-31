@@ -235,7 +235,7 @@ class Assemble(unittest.TestCase):
     def test_a_doctor_carries_the_wikis_picture_address_or_none(self):
         _, doctors, _ = self.build(pictures={"Ada Stone": "https://wiki.example/images/a/ada.jpg/revision/latest?cb=1"})
         self.assertEqual([doctor["picture"] for doctor in doctors],
-                         ["https://wiki.example/images/a/ada.jpg/revision/latest?cb=1", None, None])
+                         ["https://wiki.example/images/a/ada.jpg/revision/latest?cb=1", None, None, None])
 
     def test_family_reads_both_ways_and_an_episode_holds_its_cast_and_its_credited(self):
         self.mined["GA 3x4"]["cast"] = ["Ben Quill", "Someone With No Profile"]
@@ -261,7 +261,7 @@ class Assemble(unittest.TestCase):
                                        connections=[], patient_notes=[], cases_by_hand=[], song_links={}, apple_links={})
         profile = {doctor["wikiTitle"]: doctor for doctor in doctors}
         self.assertEqual({name: doctor["kind"] for name, doctor in profile.items()},
-                         {"Ada Stone": "surgeon", "Ben Quill": "surgeon", "Calliope Reed": "surgeon", "Dee Stone": "patient", "Eli Marsh": "doctor", "Gil Roe": "doctor"})
+                         {"Ada Stone": "surgeon", "Ben Quill": "surgeon", "Calliope Reed": "surgeon", "Dee Stone": "patient", "Eli Marsh": "doctor", "Gil Roe": "doctor", "Nora Vale": "patient"})
         self.assertEqual([(relative["name"], relative["slug"], relative["relation"]) for relative in profile["Dee Stone"]["family"]], [("Ada Stone", "ada-stone", "parent")])
         self.assertEqual((profile["Dee Stone"]["caseCount"], profile["Dee Stone"]["firstCase"]), (0, None))
         self.assertEqual([(doctor["name"], doctor["slug"]) for entry in profile["Dee Stone"]["asPatient"] for doctor in entry["doctors"]],
@@ -270,10 +270,11 @@ class Assemble(unittest.TestCase):
 
     def test_a_profile_is_for_a_credited_doctor_of_the_building_and_ms_answer_wins(self):
         _, doctors, about = self.build()
-        self.assertEqual([doctor["wikiTitle"] for doctor in doctors], ["Ada Stone", "Ben Quill", "Calliope Reed"])
+        self.assertEqual([(doctor["wikiTitle"], doctor["kind"]) for doctor in doctors],
+                         [("Ada Stone", "surgeon"), ("Ben Quill", "surgeon"), ("Calliope Reed", "surgeon"), ("Nora Vale", "patient")])
         self.assertEqual(about["doctors"], 3)
         _, doctors, _ = self.build(building={"Ada Stone": False})
-        self.assertEqual([doctor["wikiTitle"] for doctor in doctors], ["Calliope Reed"])
+        self.assertEqual([doctor["wikiTitle"] for doctor in doctors if doctor["kind"] == "surgeon"], ["Calliope Reed"])
 
     def test_a_cases_specialty_comes_from_who_names_it_and_the_resident_worked_that_case(self):
         episodes, doctors, _ = self.build()
@@ -345,7 +346,7 @@ class Assemble(unittest.TestCase):
         row = {"row": 2, "doctors": ["Ada Stone", "Ben Quill"], "kind": "Married", "count": None, "episode": None, "note": ""}
         _, doctors, _ = self.build(connections=[row])
         drawn = {doctor["wikiTitle"]: [connection["with"]["slug"] for connection in doctor["connections"]] for doctor in doctors}
-        self.assertEqual(drawn, {"Ada Stone": ["ben-quill"], "Ben Quill": ["ada-stone"], "Calliope Reed": []})
+        self.assertEqual(drawn, {"Ada Stone": ["ben-quill"], "Ben Quill": ["ada-stone"], "Calliope Reed": [], "Nora Vale": []})
 
     def test_a_name_with_no_profile_is_refused_with_the_row_and_a_guess(self):
         with self.assertRaises(tables.Refusal) as caught:

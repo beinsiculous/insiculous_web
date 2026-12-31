@@ -1,7 +1,7 @@
 ---
 import GreySloanPage from '../../components/GreySloanPage.astro';
 import GreySloanPortrait from '../../components/GreySloanPortrait.astro';
-import { about, profiles, doctorPath, episodeAnchor, longDate, televisionYears } from '../../lib/grey-sloan/data';
+import { about, profiles, creditParts, wikiPath, doctorPath, episodeAnchor, longDate, televisionYears } from '../../lib/grey-sloan/data';
 import type { TelevisionYear } from '../../lib/grey-sloan/data';
 
 const doctorOfSlug = new Map(profiles.map((doctor) => [doctor.slug, doctor]));
@@ -31,7 +31,9 @@ const showCounts = (year: TelevisionYear) => [...year.shows].map(([show, count])
               <span class="title">“{episode.title}”</span>
             </summary>
             <div class="inside">
-              <p>Directed by {episode.director}. Written by {episode.writer}.</p>
+              <p>
+                Directed by {creditParts(episode.director).map((part) => (part.wikiTitle ? <a href={wikiPath(part.wikiTitle)} rel="noopener noreferrer">{part.text}</a> : part.text))}. Written by {creditParts(episode.writer).map((part) => (part.wikiTitle ? <a href={wikiPath(part.wikiTitle)} rel="noopener noreferrer">{part.text}</a> : part.text))}.
+              </p>
               <h3>Cases</h3>
               {!episode.listsCases && <p class="not-recorded">The wiki lists no cases for this episode.</p>}
               {episode.listsCases && episode.cases.length === 0 && <p class="not-recorded">No cases.</p>}

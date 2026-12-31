@@ -4,7 +4,7 @@
 // and a dot's link leads to its own.
 import GreySloanPage from '../../components/GreySloanPage.astro';
 import GreySloanGraph from '../../components/GreySloanGraph.astro';
-import { doctors as allDoctors, locations, doctorPath, episodePath, episodeNumberOfKey } from '../../lib/grey-sloan/data';
+import { doctors as allDoctors, locations, wikiPath, doctorPath, episodePath, episodeNumberOfKey } from '../../lib/grey-sloan/data';
 import { placeTies } from '../../lib/grey-sloan/places';
 import { settled, springOfPlaces } from '../../lib/grey-sloan/layout';
 
@@ -80,7 +80,7 @@ const forTheScript = {
         const others = sharingWith(index);
         return (
           <section id={location.slug} class="grey-sloan-place">
-            <h2>{location.name}</h2>
+            <h2>{location.wikiTitle ? <a href={wikiPath(location.wikiTitle)} rel="noopener noreferrer">{location.name}</a> : location.name}</h2>
             <p>
               {location.people.length === 0 ? 'Nobody is down for this place yet.' : `${counted(doctors.length, 'surgeon', 'surgeons')} and ${counted(patients.length, 'patient', 'patients')}.`}
               <button type="button" class="every-place">Show every place again</button>
