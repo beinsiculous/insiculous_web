@@ -240,3 +240,24 @@ def read_song_links(path, index):
             refuse(path, row["row"], "Link", "a link starts with https://")
         links[(episode["order"], need(path, row, "Song").lower())] = row["Link"]
     return links
+
+
+def read_locations(path, index):
+    """Who was where, as M saw it: one row for each person in a place, with the episode and a note if wanted.
+    A place the wiki has no page for (an operating room by its number, a stairwell) is made by its first row."""
+    return [{"row": row["row"], "location": need(path, row, "Location"), "person": need(path, row, "Person"),
+             "episode": episode_cell(path, row, "Episode", index, required=False), "note": row["Note"]}
+            for row in read_table(path, ("Location", "Person", "Episode", "Note"), optional=True)]
+
+
+def read_intern_classes(path, index):
+    """What M adds to the wiki's classes of interns: a doctor put in a class (the wiki's, by its seasons, or one of
+    her own naming), and a note on a doctor such as Chief resident or Left the program, with its episode if wanted.
+    A row needs a class or a note, and may have both."""
+    rows = []
+    for row in read_table(path, ("Doctor", "Class", "Note", "Episode"), optional=True):
+        if not row["Class"] and not row["Note"]:
+            refuse(path, row["row"], "Class", "write a class to put the doctor in, or a note, or both")
+        rows.append({"row": row["row"], "doctor": need(path, row, "Doctor"), "class": row["Class"], "note": row["Note"],
+                     "episode": episode_cell(path, row, "Episode", index, required=False)})
+    return rows

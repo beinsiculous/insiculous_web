@@ -41,6 +41,9 @@ export interface Doctor {
   titlesByHand: (Partial<Where> & { title: string })[];
   /** Each role the wiki credits the doctor in on a case, in the order first held, with where it was first held. */
   creditedAs: (Where & { role: string; count: number })[];
+  /** Each class of interns the doctor was in, as the wiki lists it by its seasons or as M named it, with everyone
+   *  in it. slug is null for an intern with no profile; a note is how one left, or chief resident. */
+  internClasses: { seasons: string; interns: { name: string; slug: string | null; notes: (Partial<Where> & { note: string })[] }[] }[];
   /** Episodes the doctor is in: in the cast, credited on a case, or a patient. */
   episodeCount: number;
 }
@@ -77,6 +80,18 @@ export interface Episode {
   songs: { song: string; performer: string; link: string | null }[];
 }
 
+/** A place: one the wiki has a page for, or one M typed. */
+export interface Location {
+  slug: string;
+  name: string;
+  /** null for a place M typed that the wiki has no page for. */
+  wikiTitle: string | null;
+  picture: string | null;
+  /** The doctors with a profile and the patients in it, doctors first. firstCase is a patient's, to lead to their
+   *  episode; seen is each time M wrote them there, and is empty for someone only the wiki's page names. */
+  people: { name: string; kind: 'doctor' | 'patient'; slug: string | null; firstCase: Where | null; seen: (Partial<Where> & { note: string })[] }[];
+}
+
 export interface About {
   spoilerThrough: { key: string; title: string; show: string; airDate: string };
   episodes: number;
@@ -105,11 +120,13 @@ const isList = (value: any, ...keys: string[]) => Array.isArray(value) && value.
 
 export const episodes = read<Episode[]>('episodes.json', (value) => isList(value, 'key', 'title', 'televisionYear', 'cases', 'songs'));
 export const doctors = read<Doctor[]>('doctors.json', (value) => isList(value, 'slug', 'name', 'caseCount', 'specialties', 'asPatient'));
+export const locations = read<Location[]>('locations.json', (value) => isList(value, 'slug', 'name', 'people'));
 export const about = read<About>('about.json', (value) => Boolean(value?.spoilerThrough?.title));
 
 export const SITE_ROOT = '/grey-sloan/';
 export const ANATOMY_PATH = '/grey-sloan/anatomy/';
 export const DOCTORS_PATH = '/grey-sloan/doctors/';
+export const LOCATIONS_PATH = '/grey-sloan/locations/';
 export const SEARCH_PATH = '/grey-sloan/search.json';
 /** The graph is the top page. */
 export const GRAPH_PATH = SITE_ROOT;

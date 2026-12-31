@@ -1,7 +1,7 @@
 // Everything the search box on the graph can find, fetched when the box is first used so the graph
-// itself arrives without it: doctors, episodes, patients, songs, and the children two doctors share.
+// itself arrives without it: doctors, places, episodes, patients, songs, and the children two doctors share.
 // Each entry is what is matched, what it is, and where it leads.
-import { doctors, episodes, doctorPath, episodePath, episodeNumber, SITE_ROOT } from '../../lib/grey-sloan/data';
+import { doctors, episodes, locations, doctorPath, episodePath, episodeNumber, SITE_ROOT, LOCATIONS_PATH } from '../../lib/grey-sloan/data';
 import { familyShown } from '../../lib/grey-sloan/graph';
 
 export interface Found {
@@ -23,6 +23,7 @@ function everything(): Found[] {
       if (parents[0] === doctor.name) found.push({ text: relative.name, about: `child of ${parents.join(' and ')}`, href: doctorPath(doctor.slug) });
     }
   }
+  for (const location of locations) found.push({ text: location.name, about: 'location', href: `${LOCATIONS_PATH}#${location.slug}` });
   for (const episode of episodes) {
     const said = `“${episode.title}” (${episodeNumber(episode)})`;
     const href = episodePath(episode.key);

@@ -21,6 +21,8 @@ the column.
 | `connections.csv` | two doctors and a kind; a count where the kind takes one; an episode and a note if wanted. One row draws on both profiles |
 | `patient-notes.csv` | something that happened to a doctor as a patient which the wiki does not list |
 | `cases-by-hand.csv` | a case the wiki does not list, such as Station 19's: one row for each doctor on it, with the department the doctor worked it for |
+| `intern-classes.csv` | a doctor, and a class of interns to put them in (the wiki's, by its seasons, or a new name), a note such as `Chief resident` or `Left the program`, or both; the episode the note dates from if wanted |
+| `locations.csv` | a place, a doctor or a patient who was in it, and the episode and a note if wanted. A place the wiki has no page for (`OR 4`, a stairwell, a conference hotel) is made by its first row; a patient is written as a case names them |
 | `song-links.csv` | a link for a song, which wins over the one looked up |
 
 ## Kept by the data step
@@ -29,7 +31,9 @@ the column.
 that role names the case's specialty (an attending does, a resident does not). `wiki-pages.csv`
 names the wiki page of each episode. `mined.json` is what the wiki's pages said, with the
 revision read; `apple-links.json` is each song's Apple Music page, or that none matched; `pictures.json` is where the wiki keeps each person's picture (the address only: the pictures are ABC's and are shown from the wiki's server, never copied here).
-`episodes.json`, `doctors.json` and `about.json` are what the pages draw.
+`interns-mined.json` is each class of interns on the wiki's Internship page, with who quit, was fired or died as an intern.
+`locations-mined.json` is every page the wiki files under Locations, with the pages each links to and where its picture is.
+`episodes.json`, `doctors.json`, `locations.json` and `about.json` are what the pages draw.
 
 ```
 python3 scripts/grey_sloan_data.py find     # after new rows in episodes.csv: name their wiki pages
@@ -37,6 +41,8 @@ python3 scripts/grey_sloan_data.py mine     # read the wiki (--refresh reads eve
 python3 scripts/grey_sloan_data.py mine --changed   # read again only the pages the wiki has changed; the weekly check
 python3 scripts/grey_sloan_data.py songs    # look up songs not yet looked up; slow
 python3 scripts/grey_sloan_data.py pictures # ask where each person's picture is; run again when one breaks
+python3 scripts/grey_sloan_data.py interns  # read the wiki's classes of interns
+python3 scripts/grey_sloan_data.py locations # read the wiki's page for each place (--changed, --refresh as for mine)
 python3 scripts/grey_sloan_data.py build    # after any change to a file here
 ```
 

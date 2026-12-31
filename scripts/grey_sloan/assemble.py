@@ -75,7 +75,11 @@ def all_cases(episodes, mined, cases_by_hand):
     return cases
 
 
-def build(episodes, mined, people, roles, building, schools, connections, patient_notes, cases_by_hand, song_links, apple_links, pictures=None, titles_by_hand=(), patients=None):
+CHIEF_RESIDENT = "Chief resident"
+
+
+def build(episodes, mined, people, roles, building, schools, connections, patient_notes, cases_by_hand, song_links, apple_links, pictures=None, titles_by_hand=(), patients=None,
+          intern_classes=(), intern_rows=()):
     """(episodes for the Anatomy page, doctors for the profiles, about). Raises Refusal."""
     cases = all_cases(episodes, mined, cases_by_hand)
     roles = dict(roles, **{"": ([], False)})  # a doctor the wiki gives no role names no case
@@ -155,7 +159,8 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
     doctors = {name: {"slug": slugs[name], "name": display_name(name), "wikiTitle": name, "picture": (pictures or {}).get(name), "role": "", "caseCount": 0,
                       "shows": collections.Counter(), "specialties": collections.Counter(), "firstCase": None,
                       "asPatient": [], "patientNotes": [], "schools": [], "connections": [], "family": [], "episodeCount": 0,
-                      "positions": people.get(name, {}).get("positions", {"letters": "", "current": [], "former": []}), "creditedAs": {}, "titlesByHand": []}
+                      "positions": people.get(name, {}).get("positions", {"letters": "", "current": [], "former": []}), "creditedAs": {}, "titlesByHand": [],
+                      "internClasses": []}
                for name in profiled}
     for case in cases:
         tag = by_order[case["order"]]["tag"]
@@ -205,6 +210,50 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
             doctors[name]["connections"].append(dict(where(row["episode"]["order"]) if row["episode"] else {}, kind=row["kind"],
                                                      family=row.get("family", False), count=row["count"],
                                                      note=row["note"], **{"with": {"name": display_name(other), "slug": slugs[other]}}))
+
+    # A class of interns is the wiki's list under its seasons, then whoever M put in it; a class only she names
+    # comes after the wiki's. What is noted of an intern is noted wherever they are listed: how the wiki says they
+    # left, a title of chief resident from the wiki or from M, and M's own notes.
+    classes = collections.OrderedDict()
+    noted = collections.defaultdict(list)
+
+    def note(person, said, at=None):
+        if said.lower() not in [seen["note"].lower() for seen in noted[person]]:
+            noted[person].append(dict(where(at) if at is not None else {}, note=said))
+
+    def enrol(seasons, title, written):
+        members = classes.setdefault(seasons, [])
+        person = title or written
+        if person not in members:
+            members.append(person)
+        return person
+
+    for listed in intern_classes:
+        for intern in listed["interns"]:
+            person = enrol(listed["seasons"], intern["name"], intern["written"])
+            if intern["left"]:
+                how = {"died": "Died"}.get(intern["left"]["how"], "Left the program (%s)" % intern["left"]["how"]).replace(" (left)", "")
+                note(person, how, episode_of_page.get(intern["left"]["page"]))
+    class_named = {seasons.lower(): seasons for seasons in classes}
+    for row in intern_rows:
+        if row["doctor"] not in doctors:
+            raise unknown_name("intern-classes.csv", row["row"], "Doctor", row["doctor"], profiled)
+        if row["class"]:
+            enrol(class_named.setdefault(row["class"].lower(), row["class"]), row["doctor"], None)
+        elif not any(row["doctor"] in members for members in classes.values()):
+            raise Refusal("intern-classes.csv, row %d, column Class: %s is in no class of interns yet, so the note has nowhere to show. "
+                          "Write a class: one of %s, or a new one" % (row["row"], row["doctor"], "; ".join(classes) or "your own naming"))
+        if row["note"]:
+            note(row["doctor"], row["note"], row["episode"]["order"] if row["episode"] else None)
+    for name in profiled:
+        held = doctors[name]["positions"]["current"] + doctors[name]["positions"]["former"] + [title["title"] for title in doctors[name]["titlesByHand"]]
+        if any(CHIEF_RESIDENT.lower() in title.lower() for title in held):
+            note(name, CHIEF_RESIDENT)
+    for seasons, members in classes.items():
+        shown = {"seasons": seasons, "interns": [{"name": display_name(person), "slug": slugs.get(person), "notes": noted[person]} for person in members]}
+        for person in members:
+            if person in doctors:
+                doctors[person]["internClasses"].append(shown)
 
     # Family is whoever the wiki's page for a doctor lists, and whoever lists the doctor: a parent's page names a
     # child the child's page may not name back. The doctor's own page gives the relation's word when it has one.
@@ -268,6 +317,87 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
              "songs": sum(len(episode["songs"]) for episode in episodes_out),
              "songsWithLink": sum(1 for episode in episodes_out for song in episode["songs"] if song["link"])}
     return curled(episodes_out), curled(doctors_out), curled(about)
+
+
+
+def straight(text):
+    """Typed and curled apostrophes alike, so a name M types matches the name as the pages write it."""
+    return text.replace("’", "'").replace("‘", "'")
+
+
+def build_locations(mined_locations, rows, doctors, episodes, mined):
+    """The places for the Locations page, the one with the most people first. A person is in a place when the
+    wiki's page for the place links to them, or a row of locations.csv puts them there; only doctors with a
+    profile and patients of a case count (M: "connected to patients or doctors"). Takes the doctors and
+    episodes that build() made. Raises Refusal."""
+    slug_of_doctor = {doctor["wikiTitle"]: doctor["slug"] for doctor in doctors}
+    name_of_doctor = {doctor["wikiTitle"]: doctor["name"] for doctor in doctors}
+    by_key = {episode["key"]: episode for episode in episodes}
+
+    def where(episode):
+        return {"episodeKey": episode["key"], "order": episode["order"], "episodeTitle": episode["title"]}
+
+    # A patient is known by the wiki page a case links them to, or by the name a case writes; either leads to their first case.
+    first_case = {}
+    for episode in episodes:
+        for case in (mined.get(episode["key"], {}).get("cases") or []):
+            for link in case["patientLinks"]:
+                first_case.setdefault(link, episode)
+        for case in episode["cases"]:
+            first_case.setdefault(straight(case["patient"]), episode)
+
+    def person(name):
+        """(kind, name shown, slug, first case) of a doctor or a patient, or None for anybody else."""
+        if name in slug_of_doctor:
+            return ("doctor", name_of_doctor[name], slug_of_doctor[name], None)
+        if name in first_case:
+            return ("patient", display_name(name), None, where(first_case[name]))
+        return None
+
+    places = {}
+
+    def place(title, wiki_title, picture):
+        if title not in places:
+            places[title] = {"slug": slug_of(title), "name": title, "wikiTitle": wiki_title, "picture": picture, "people": {}}
+        return places[title]
+
+    def put(location, name, known):
+        kind, shown, slug, case_at = known
+        return location["people"].setdefault(name, {"name": shown, "kind": kind, "slug": slug, "firstCase": case_at, "seen": []})
+
+    for title in sorted(mined_locations):
+        location = place(title, title, mined_locations[title].get("picture"))
+        for link in mined_locations[title]["links"]:
+            known = person(link)
+            if known:
+                put(location, link, known)
+
+    wiki_title_of = {title.lower(): title for title in mined_locations}
+    people_known = sorted(set(slug_of_doctor) | set(first_case))
+    for row in rows:
+        typed = straight(row["location"])
+        title = wiki_title_of.get(typed.lower(), typed)
+        if title not in mined_locations and title not in places:
+            near = difflib.get_close_matches(title, sorted(mined_locations), n=1, cutoff=0.85)
+            if near:
+                raise Refusal("locations.csv, row %d, column Location: '%s' is nearly the wiki's '%s'. Write it as the wiki does, "
+                              "or more differently if it is another place" % (row["row"], row["location"], near[0]))
+        name = straight(row["person"])
+        known = person(name)
+        if not known:
+            near = difflib.get_close_matches(name, people_known, n=3, cutoff=0.6)
+            raise Refusal("locations.csv, row %d, column Person: '%s' is no doctor with a profile and no patient of a case.%s"
+                          % (row["row"], row["person"], " Did you mean %s?" % " or ".join(near) if near else ""))
+        seen = dict(where(by_key[row["episode"]["key"]]) if row["episode"] else {}, note=row["note"])
+        put(place(title, None, None), name, known)["seen"].append(seen)
+
+    slugs = {}
+    for title, location in places.items():
+        if not location["slug"] or location["slug"] in slugs:
+            raise Refusal("two places would share the address #%s: '%s' and '%s'" % (location["slug"], title, slugs.get(location["slug"], title)))
+        slugs[location["slug"]] = title
+        location["people"] = sorted(location["people"].values(), key=lambda one: (one["kind"] != "doctor", one["name"]))
+    return curled(sorted(places.values(), key=lambda location: (-len(location["people"]), location["name"])))
 
 
 def song_key(song):

@@ -414,6 +414,7 @@
     "Unspecified"
    ]
   },
+  "internClasses": [],
   "name": "Miranda Bailey",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/88/23x04-5.jpg/revision/latest?cb=20261102192216",
@@ -1909,6 +1910,38 @@
     "Neurosurgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Meredith Grey",
+      "notes": [],
+      "slug": "meredith-grey"
+     },
+     {
+      "name": "Cristina Yang",
+      "notes": [],
+      "slug": "cristina-yang"
+     },
+     {
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "name": "Izzie Stevens",
+      "notes": [],
+      "slug": "izzie-stevens"
+     },
+     {
+      "name": "Alex Karev",
+      "notes": [],
+      "slug": "alex-karev"
+     }
+    ],
+    "seasons": "Season 1, 2, and 3"
+   }
+  ],
   "name": "Meredith Grey",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
@@ -2353,6 +2386,38 @@
     "General Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Meredith Grey",
+      "notes": [],
+      "slug": "meredith-grey"
+     },
+     {
+      "name": "Cristina Yang",
+      "notes": [],
+      "slug": "cristina-yang"
+     },
+     {
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "name": "Izzie Stevens",
+      "notes": [],
+      "slug": "izzie-stevens"
+     },
+     {
+      "name": "Alex Karev",
+      "notes": [],
+      "slug": "alex-karev"
+     }
+    ],
+    "seasons": "Season 1, 2, and 3"
+   }
+  ],
   "name": "Alex Karev",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/78/16x08-10.jpg/revision/latest?cb=20191029200256",
@@ -2969,6 +3034,7 @@
     "Trauma Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Owen Hunt",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e1/22x17-2.jpg/revision/latest?cb=20260426090509",
@@ -3495,6 +3561,38 @@
     "Neurosurgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Meredith Grey",
+      "notes": [],
+      "slug": "meredith-grey"
+     },
+     {
+      "name": "Cristina Yang",
+      "notes": [],
+      "slug": "cristina-yang"
+     },
+     {
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "name": "Izzie Stevens",
+      "notes": [],
+      "slug": "izzie-stevens"
+     },
+     {
+      "name": "Alex Karev",
+      "notes": [],
+      "slug": "alex-karev"
+     }
+    ],
+    "seasons": "Season 1, 2, and 3"
+   }
+  ],
   "name": "Cristina Yang",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/89/10x22-15.jpg/revision/latest?cb=20140516210948",
@@ -4174,6 +4272,7 @@
     "Neurosurgery"
    ]
   },
+  "internClasses": [],
   "name": "Derek Shepherd",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/11x21-4.jpg/revision/latest?cb=20150423224437",
@@ -5032,6 +5131,7 @@
     "General Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Richard Webber",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/95/23x03-2.jpg/revision/latest?cb=20261024022900",
@@ -5851,6 +5951,7 @@
     "Unspecified"
    ]
   },
+  "internClasses": [],
   "name": "Callie Torres",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d2/12x13-12.jpg/revision/latest?cb=20160413120341",
@@ -6212,6 +6313,7 @@
     "Trauma Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Jackson Avery",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/79/19x05-8.jpg/revision/latest?cb=20221026020738",
@@ -6586,6 +6688,7 @@
     "Pediatric Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Arizona Robbins",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3b/20x04-3.jpg/revision/latest?cb=20240330123312",
@@ -6990,6 +7093,65 @@
     "General Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Jo Wilson",
+      "notes": [],
+      "slug": "jo-wilson"
+     },
+     {
+      "name": "Shane Ross",
+      "notes": [],
+      "slug": "shane-ross"
+     },
+     {
+      "name": "Leah Murphy",
+      "notes": [],
+      "slug": "leah-murphy"
+     },
+     {
+      "name": "Stephanie Edwards",
+      "notes": [],
+      "slug": "stephanie-edwards"
+     },
+     {
+      "name": "Heather Brooks",
+      "notes": [
+       {
+        "episodeKey": "GA 10x2",
+        "episodeTitle": "I Want You With Me",
+        "note": "Died",
+        "order": 305
+       }
+      ],
+      "slug": "heather-brooks"
+     },
+     {
+      "name": "Susan",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Tina",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Stacey",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Irene",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 9 and 10"
+   }
+  ],
   "name": "Jo Wilson",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b5/JoWilsonS22-2.jpg/revision/latest?cb=20251008202340",
@@ -7918,6 +8080,7 @@
     "Fetal Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Addison Forbes Montgomery",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c3/22x10-3.jpg/revision/latest?cb=20260126212839",
@@ -8426,6 +8589,7 @@
     "Perinatology"
    ]
   },
+  "internClasses": [],
   "name": "Amelia Shepherd",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5b/23x01-11.jpg/revision/latest?cb=20261006001257",
@@ -8956,6 +9120,7 @@
     "Neurosurgery"
    ]
   },
+  "internClasses": [],
   "name": "April Kepner",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9b/17x14-7.jpg/revision/latest?cb=20210420165943",
@@ -9373,6 +9538,7 @@
     "Cardiothoracic Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Teddy Altman",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/64/22x08-2.jpg/revision/latest?cb=20260110160204",
@@ -9646,6 +9812,7 @@
     "Pediatric Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Maggie Pierce",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/22/22x02-6.jpg/revision/latest?cb=20251017061922",
@@ -9960,6 +10127,7 @@
     "Plastic Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Mark Sloan",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7a/9x02-20.jpg/revision/latest?cb=20160413120146",
@@ -10204,6 +10372,64 @@
     "Trauma Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Sam Bello",
+      "notes": [
+       {
+        "episodeKey": "GA 14x19",
+        "episodeTitle": "Beautiful Dreamer",
+        "note": "Left the program",
+        "order": 422
+       }
+      ],
+      "slug": "sam-bello"
+     },
+     {
+      "name": "Levi Schmitt",
+      "notes": [],
+      "slug": "levi-schmitt"
+     },
+     {
+      "name": "Casey Parker",
+      "notes": [],
+      "slug": "casey-parker"
+     },
+     {
+      "name": "Dahlia Qadri",
+      "notes": [
+       {
+        "episodeKey": "GA 16x3",
+        "episodeTitle": "Reunited",
+        "note": "Left the program (fired)",
+        "order": 478
+       }
+      ],
+      "slug": "dahlia-qadri"
+     },
+     {
+      "name": "Vikram Roy",
+      "notes": [
+       {
+        "episodeKey": "GA 15x3",
+        "episodeTitle": "Gut Feeling",
+        "note": "Left the program (fired)",
+        "order": 436
+       }
+      ],
+      "slug": "vikram-roy"
+     },
+     {
+      "name": "Taryn Helm",
+      "notes": [],
+      "slug": "taryn-helm"
+     }
+    ],
+    "seasons": "Season 14 and 15"
+   }
+  ],
   "name": "Levi Schmitt",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8e/20x03-11.jpg/revision/latest?cb=20240321015447",
@@ -10411,6 +10637,65 @@
     "Plastic Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Jo Wilson",
+      "notes": [],
+      "slug": "jo-wilson"
+     },
+     {
+      "name": "Shane Ross",
+      "notes": [],
+      "slug": "shane-ross"
+     },
+     {
+      "name": "Leah Murphy",
+      "notes": [],
+      "slug": "leah-murphy"
+     },
+     {
+      "name": "Stephanie Edwards",
+      "notes": [],
+      "slug": "stephanie-edwards"
+     },
+     {
+      "name": "Heather Brooks",
+      "notes": [
+       {
+        "episodeKey": "GA 10x2",
+        "episodeTitle": "I Want You With Me",
+        "note": "Died",
+        "order": 305
+       }
+      ],
+      "slug": "heather-brooks"
+     },
+     {
+      "name": "Susan",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Tina",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Stacey",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Irene",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 9 and 10"
+   }
+  ],
   "name": "Stephanie Edwards",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e3/13x13-6.jpg/revision/latest?cb=20170131001309",
@@ -10728,6 +11013,142 @@
     "Cardiothoracic Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Meredith Grey",
+      "notes": [],
+      "slug": "meredith-grey"
+     },
+     {
+      "name": "Cristina Yang",
+      "notes": [],
+      "slug": "cristina-yang"
+     },
+     {
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "name": "Izzie Stevens",
+      "notes": [],
+      "slug": "izzie-stevens"
+     },
+     {
+      "name": "Alex Karev",
+      "notes": [],
+      "slug": "alex-karev"
+     }
+    ],
+    "seasons": "Season 1, 2, and 3"
+   },
+   {
+    "interns": [
+     {
+      "name": "Lexie Grey",
+      "notes": [],
+      "slug": "lexie-grey"
+     },
+     {
+      "name": "Steve Mostow",
+      "notes": [],
+      "slug": "steve-mostow"
+     },
+     {
+      "name": "Ryan Spalding",
+      "notes": [],
+      "slug": "ryan-spalding"
+     },
+     {
+      "name": "Dani Mandvi",
+      "notes": [],
+      "slug": "dani-mandvi"
+     },
+     {
+      "name": "Lucy",
+      "notes": [],
+      "slug": "lucy"
+     },
+     {
+      "name": "Megan Nowland",
+      "notes": [],
+      "slug": "megan-nowland"
+     },
+     {
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "name": "Claire",
+      "notes": [],
+      "slug": "claire-intern"
+     },
+     {
+      "name": "Mitch",
+      "notes": [],
+      "slug": "mitch"
+     },
+     {
+      "name": "Leo Byrider",
+      "notes": [],
+      "slug": "leo-byrider"
+     },
+     {
+      "name": "Graciella Guzman",
+      "notes": [],
+      "slug": "graciella-guzman"
+     },
+     {
+      "name": "Laura",
+      "notes": [],
+      "slug": "laura"
+     },
+     {
+      "name": "James",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Pierce Halley",
+      "notes": [],
+      "slug": "pierce-halley"
+     },
+     {
+      "name": "Norman Shales",
+      "notes": [
+       {
+        "episodeKey": "GA 4x5",
+        "episodeTitle": "Haunt You Every Day",
+        "note": "Left the program (quit)",
+        "order": 69
+       }
+      ],
+      "slug": "norman-shales"
+     },
+     {
+      "name": "Sadie Harris",
+      "notes": [
+       {
+        "episodeKey": "GA 5x15",
+        "episodeTitle": "Before and After",
+        "note": "Left the program (quit)",
+        "order": 113
+       }
+      ],
+      "slug": "sadie-harris"
+     },
+     {
+      "name": "Intern Lisa",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 4 and 5"
+   }
+  ],
   "name": "George O’Malley",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/52/5x24-2.jpg/revision/latest?cb=20180402134446",
@@ -11015,6 +11436,112 @@
     "Neurosurgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Lexie Grey",
+      "notes": [],
+      "slug": "lexie-grey"
+     },
+     {
+      "name": "Steve Mostow",
+      "notes": [],
+      "slug": "steve-mostow"
+     },
+     {
+      "name": "Ryan Spalding",
+      "notes": [],
+      "slug": "ryan-spalding"
+     },
+     {
+      "name": "Dani Mandvi",
+      "notes": [],
+      "slug": "dani-mandvi"
+     },
+     {
+      "name": "Lucy",
+      "notes": [],
+      "slug": "lucy"
+     },
+     {
+      "name": "Megan Nowland",
+      "notes": [],
+      "slug": "megan-nowland"
+     },
+     {
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "name": "Claire",
+      "notes": [],
+      "slug": "claire-intern"
+     },
+     {
+      "name": "Mitch",
+      "notes": [],
+      "slug": "mitch"
+     },
+     {
+      "name": "Leo Byrider",
+      "notes": [],
+      "slug": "leo-byrider"
+     },
+     {
+      "name": "Graciella Guzman",
+      "notes": [],
+      "slug": "graciella-guzman"
+     },
+     {
+      "name": "Laura",
+      "notes": [],
+      "slug": "laura"
+     },
+     {
+      "name": "James",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Pierce Halley",
+      "notes": [],
+      "slug": "pierce-halley"
+     },
+     {
+      "name": "Norman Shales",
+      "notes": [
+       {
+        "episodeKey": "GA 4x5",
+        "episodeTitle": "Haunt You Every Day",
+        "note": "Left the program (quit)",
+        "order": 69
+       }
+      ],
+      "slug": "norman-shales"
+     },
+     {
+      "name": "Sadie Harris",
+      "notes": [
+       {
+        "episodeKey": "GA 5x15",
+        "episodeTitle": "Before and After",
+        "note": "Left the program (quit)",
+        "order": 113
+       }
+      ],
+      "slug": "sadie-harris"
+     },
+     {
+      "name": "Intern Lisa",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 4 and 5"
+   }
+  ],
   "name": "Lexie Grey",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c5/8x18-26.jpg/revision/latest?cb=20180408070752",
@@ -11600,6 +12127,38 @@
     "Unspecified"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Meredith Grey",
+      "notes": [],
+      "slug": "meredith-grey"
+     },
+     {
+      "name": "Cristina Yang",
+      "notes": [],
+      "slug": "cristina-yang"
+     },
+     {
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "name": "Izzie Stevens",
+      "notes": [],
+      "slug": "izzie-stevens"
+     },
+     {
+      "name": "Alex Karev",
+      "notes": [],
+      "slug": "alex-karev"
+     }
+    ],
+    "seasons": "Season 1, 2, and 3"
+   }
+  ],
   "name": "Izzie Stevens",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/35/6x12-18.jpg/revision/latest?cb=20180403085425",
@@ -11811,6 +12370,7 @@
     "General Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Ben Warren",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/69/22x16-7.jpg/revision/latest?cb=20260328183845",
@@ -12191,6 +12751,53 @@
     "Orthopedic Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Andrew DeLuca",
+      "notes": [],
+      "slug": "andrew-deluca"
+     },
+     {
+      "name": "Isaac Cross",
+      "notes": [],
+      "slug": "isaac-cross"
+     },
+     {
+      "name": "Audrey Shaw",
+      "notes": [],
+      "slug": "audrey-shaw"
+     },
+     {
+      "name": "Mitchell Spencer",
+      "notes": [],
+      "slug": "mitchell-spencer"
+     },
+     {
+      "name": "Hannah Brody",
+      "notes": [],
+      "slug": "hannah-brody"
+     },
+     {
+      "name": "Jason Mills",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Jessica Pahlavi",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Intern James",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 11 to 13"
+   }
+  ],
   "name": "Andrew DeLuca",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e1/17x09-15.jpg/revision/latest?cb=20210326103633",
@@ -12357,6 +12964,7 @@
     "Trauma Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Atticus Lincoln",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c3/23x07-8.jpg/revision/latest?cb=20261228201813",
@@ -12509,6 +13117,7 @@
     "Cardiothoracic Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Winston Ndugu",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4e/23x03-5.jpg/revision/latest?cb=20261024022904",
@@ -12826,6 +13435,7 @@
     "Cardiothoracic Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Preston Burke",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7f/10x22-19.jpg/revision/latest?cb=20140516211645",
@@ -13007,6 +13617,64 @@
     "Trauma Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Sam Bello",
+      "notes": [
+       {
+        "episodeKey": "GA 14x19",
+        "episodeTitle": "Beautiful Dreamer",
+        "note": "Left the program",
+        "order": 422
+       }
+      ],
+      "slug": "sam-bello"
+     },
+     {
+      "name": "Levi Schmitt",
+      "notes": [],
+      "slug": "levi-schmitt"
+     },
+     {
+      "name": "Casey Parker",
+      "notes": [],
+      "slug": "casey-parker"
+     },
+     {
+      "name": "Dahlia Qadri",
+      "notes": [
+       {
+        "episodeKey": "GA 16x3",
+        "episodeTitle": "Reunited",
+        "note": "Left the program (fired)",
+        "order": 478
+       }
+      ],
+      "slug": "dahlia-qadri"
+     },
+     {
+      "name": "Vikram Roy",
+      "notes": [
+       {
+        "episodeKey": "GA 15x3",
+        "episodeTitle": "Gut Feeling",
+        "note": "Left the program (fired)",
+        "order": 436
+       }
+      ],
+      "slug": "vikram-roy"
+     },
+     {
+      "name": "Taryn Helm",
+      "notes": [],
+      "slug": "taryn-helm"
+     }
+    ],
+    "seasons": "Season 14 and 15"
+   }
+  ],
   "name": "Taryn Helm",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/88/22x06-3.jpg/revision/latest?cb=20251111210047",
@@ -13128,6 +13796,45 @@
     "Neurosurgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Lucas Adams",
+      "notes": [],
+      "slug": "lucas-adams"
+     },
+     {
+      "name": "Simone Griffith",
+      "notes": [],
+      "slug": "simone-griffith"
+     },
+     {
+      "name": "Benson Kwan",
+      "notes": [],
+      "slug": "benson-kwan"
+     },
+     {
+      "name": "Jules Millin",
+      "notes": [],
+      "slug": "jules-millin"
+     },
+     {
+      "name": "Mika Yasuda",
+      "notes": [
+       {
+        "episodeKey": "GA 21x8",
+        "episodeTitle": "Drop It Like It’s Hot",
+        "note": "Left the program",
+        "order": 649
+       }
+      ],
+      "slug": "mika-yasuda"
+     }
+    ],
+    "seasons": "Season 19"
+   }
+  ],
   "name": "Jules Millin",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/74/23x05-5.jpg/revision/latest?cb=20261109084435",
@@ -13251,6 +13958,65 @@
     "General Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Jo Wilson",
+      "notes": [],
+      "slug": "jo-wilson"
+     },
+     {
+      "name": "Shane Ross",
+      "notes": [],
+      "slug": "shane-ross"
+     },
+     {
+      "name": "Leah Murphy",
+      "notes": [],
+      "slug": "leah-murphy"
+     },
+     {
+      "name": "Stephanie Edwards",
+      "notes": [],
+      "slug": "stephanie-edwards"
+     },
+     {
+      "name": "Heather Brooks",
+      "notes": [
+       {
+        "episodeKey": "GA 10x2",
+        "episodeTitle": "I Want You With Me",
+        "note": "Died",
+        "order": 305
+       }
+      ],
+      "slug": "heather-brooks"
+     },
+     {
+      "name": "Susan",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Tina",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Stacey",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Irene",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 9 and 10"
+   }
+  ],
   "name": "Shane Ross",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9f/10x06-12.jpg/revision/latest?cb=20131008031724",
@@ -13426,6 +14192,45 @@
     "Neurosurgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Lucas Adams",
+      "notes": [],
+      "slug": "lucas-adams"
+     },
+     {
+      "name": "Simone Griffith",
+      "notes": [],
+      "slug": "simone-griffith"
+     },
+     {
+      "name": "Benson Kwan",
+      "notes": [],
+      "slug": "benson-kwan"
+     },
+     {
+      "name": "Jules Millin",
+      "notes": [],
+      "slug": "jules-millin"
+     },
+     {
+      "name": "Mika Yasuda",
+      "notes": [
+       {
+        "episodeKey": "GA 21x8",
+        "episodeTitle": "Drop It Like It’s Hot",
+        "note": "Left the program",
+        "order": 649
+       }
+      ],
+      "slug": "mika-yasuda"
+     }
+    ],
+    "seasons": "Season 19"
+   }
+  ],
   "name": "Benson Kwan",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3e/23x05-7.jpg/revision/latest?cb=20261109084438",
@@ -13558,6 +14363,45 @@
     "Neurosurgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Lucas Adams",
+      "notes": [],
+      "slug": "lucas-adams"
+     },
+     {
+      "name": "Simone Griffith",
+      "notes": [],
+      "slug": "simone-griffith"
+     },
+     {
+      "name": "Benson Kwan",
+      "notes": [],
+      "slug": "benson-kwan"
+     },
+     {
+      "name": "Jules Millin",
+      "notes": [],
+      "slug": "jules-millin"
+     },
+     {
+      "name": "Mika Yasuda",
+      "notes": [
+       {
+        "episodeKey": "GA 21x8",
+        "episodeTitle": "Drop It Like It’s Hot",
+        "note": "Left the program",
+        "order": 649
+       }
+      ],
+      "slug": "mika-yasuda"
+     }
+    ],
+    "seasons": "Season 19"
+   }
+  ],
   "name": "Simone Griffith",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/86/23x02-5.jpg/revision/latest?cb=20261017033202",
@@ -13702,6 +14546,65 @@
     "Cardiothoracic Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Jo Wilson",
+      "notes": [],
+      "slug": "jo-wilson"
+     },
+     {
+      "name": "Shane Ross",
+      "notes": [],
+      "slug": "shane-ross"
+     },
+     {
+      "name": "Leah Murphy",
+      "notes": [],
+      "slug": "leah-murphy"
+     },
+     {
+      "name": "Stephanie Edwards",
+      "notes": [],
+      "slug": "stephanie-edwards"
+     },
+     {
+      "name": "Heather Brooks",
+      "notes": [
+       {
+        "episodeKey": "GA 10x2",
+        "episodeTitle": "I Want You With Me",
+        "note": "Died",
+        "order": 305
+       }
+      ],
+      "slug": "heather-brooks"
+     },
+     {
+      "name": "Susan",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Tina",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Stacey",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Irene",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 9 and 10"
+   }
+  ],
   "name": "Leah Murphy",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e0/13x07-13.jpg/revision/latest?cb=20161026030523",
@@ -13934,6 +14837,45 @@
     "Neurosurgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Lucas Adams",
+      "notes": [],
+      "slug": "lucas-adams"
+     },
+     {
+      "name": "Simone Griffith",
+      "notes": [],
+      "slug": "simone-griffith"
+     },
+     {
+      "name": "Benson Kwan",
+      "notes": [],
+      "slug": "benson-kwan"
+     },
+     {
+      "name": "Jules Millin",
+      "notes": [],
+      "slug": "jules-millin"
+     },
+     {
+      "name": "Mika Yasuda",
+      "notes": [
+       {
+        "episodeKey": "GA 21x8",
+        "episodeTitle": "Drop It Like It’s Hot",
+        "note": "Left the program",
+        "order": 649
+       }
+      ],
+      "slug": "mika-yasuda"
+     }
+    ],
+    "seasons": "Season 19"
+   }
+  ],
   "name": "Lucas Adams",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/ff/23x04-3.jpg/revision/latest?cb=20261102192215",
@@ -14098,6 +15040,45 @@
     "Neurosurgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Lucas Adams",
+      "notes": [],
+      "slug": "lucas-adams"
+     },
+     {
+      "name": "Simone Griffith",
+      "notes": [],
+      "slug": "simone-griffith"
+     },
+     {
+      "name": "Benson Kwan",
+      "notes": [],
+      "slug": "benson-kwan"
+     },
+     {
+      "name": "Jules Millin",
+      "notes": [],
+      "slug": "jules-millin"
+     },
+     {
+      "name": "Mika Yasuda",
+      "notes": [
+       {
+        "episodeKey": "GA 21x8",
+        "episodeTitle": "Drop It Like It’s Hot",
+        "note": "Left the program",
+        "order": 649
+       }
+      ],
+      "slug": "mika-yasuda"
+     }
+    ],
+    "seasons": "Season 19"
+   }
+  ],
   "name": "Mika Yasuda",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1b/21x04-4.jpg/revision/latest?cb=20241011233032",
@@ -14222,6 +15203,7 @@
     "Cardiothoracic Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Nathan Riggs",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/40/14x01-2.jpg/revision/latest?cb=20170911191756",
@@ -14337,6 +15319,7 @@
     "Cardiothoracic Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Erica Hahn",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4a/5x01-29.jpg/revision/latest?cb=20140924120705",
@@ -14523,6 +15506,7 @@
     "OB/GYN"
    ]
   },
+  "internClasses": [],
   "name": "Carina DeLuca",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ad/S197x07-62.jpg/revision/latest?cb=20240511113139",
@@ -14821,6 +15805,7 @@
     "Pediatric Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Nicole Herman",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e6/14x23-9.jpg/revision/latest?cb=20180511221954",
@@ -15809,6 +16794,7 @@
     "Neurosurgery"
    ]
   },
+  "internClasses": [],
   "name": "Tom Koracick",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/58/19x05-12.jpg/revision/latest?cb=20221026020838",
@@ -15968,6 +16954,7 @@
     "Pediatric Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Cormac Hayes",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/89/18x09-12.jpg/revision/latest?cb=20220225041022",
@@ -16054,6 +17041,7 @@
     "Trauma Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Nico Kim",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f3/20x03-29.jpg/revision/latest?cb=20240329122003",
@@ -16232,6 +17220,65 @@
     "General Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Jo Wilson",
+      "notes": [],
+      "slug": "jo-wilson"
+     },
+     {
+      "name": "Shane Ross",
+      "notes": [],
+      "slug": "shane-ross"
+     },
+     {
+      "name": "Leah Murphy",
+      "notes": [],
+      "slug": "leah-murphy"
+     },
+     {
+      "name": "Stephanie Edwards",
+      "notes": [],
+      "slug": "stephanie-edwards"
+     },
+     {
+      "name": "Heather Brooks",
+      "notes": [
+       {
+        "episodeKey": "GA 10x2",
+        "episodeTitle": "I Want You With Me",
+        "note": "Died",
+        "order": 305
+       }
+      ],
+      "slug": "heather-brooks"
+     },
+     {
+      "name": "Susan",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Tina",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Stacey",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Irene",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 9 and 10"
+   }
+  ],
   "name": "Heather Brooks",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5c/10x01HeatherBrooks.png/revision/latest?cb=20130928174225",
@@ -16327,6 +17374,64 @@
     "Trauma Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Sam Bello",
+      "notes": [
+       {
+        "episodeKey": "GA 14x19",
+        "episodeTitle": "Beautiful Dreamer",
+        "note": "Left the program",
+        "order": 422
+       }
+      ],
+      "slug": "sam-bello"
+     },
+     {
+      "name": "Levi Schmitt",
+      "notes": [],
+      "slug": "levi-schmitt"
+     },
+     {
+      "name": "Casey Parker",
+      "notes": [],
+      "slug": "casey-parker"
+     },
+     {
+      "name": "Dahlia Qadri",
+      "notes": [
+       {
+        "episodeKey": "GA 16x3",
+        "episodeTitle": "Reunited",
+        "note": "Left the program (fired)",
+        "order": 478
+       }
+      ],
+      "slug": "dahlia-qadri"
+     },
+     {
+      "name": "Vikram Roy",
+      "notes": [
+       {
+        "episodeKey": "GA 15x3",
+        "episodeTitle": "Gut Feeling",
+        "note": "Left the program (fired)",
+        "order": 436
+       }
+      ],
+      "slug": "vikram-roy"
+     },
+     {
+      "name": "Taryn Helm",
+      "notes": [],
+      "slug": "taryn-helm"
+     }
+    ],
+    "seasons": "Season 14 and 15"
+   }
+  ],
   "name": "Dahlia Qadri",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5a/15x22-18.jpg/revision/latest?cb=20190412014701",
@@ -16465,6 +17570,7 @@
     "Transplant Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Nick Marsh",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c3/NickMarshS22-2.jpg/revision/latest?cb=20251008210228",
@@ -16603,6 +17709,64 @@
     "Plastic Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Sam Bello",
+      "notes": [
+       {
+        "episodeKey": "GA 14x19",
+        "episodeTitle": "Beautiful Dreamer",
+        "note": "Left the program",
+        "order": 422
+       }
+      ],
+      "slug": "sam-bello"
+     },
+     {
+      "name": "Levi Schmitt",
+      "notes": [],
+      "slug": "levi-schmitt"
+     },
+     {
+      "name": "Casey Parker",
+      "notes": [],
+      "slug": "casey-parker"
+     },
+     {
+      "name": "Dahlia Qadri",
+      "notes": [
+       {
+        "episodeKey": "GA 16x3",
+        "episodeTitle": "Reunited",
+        "note": "Left the program (fired)",
+        "order": 478
+       }
+      ],
+      "slug": "dahlia-qadri"
+     },
+     {
+      "name": "Vikram Roy",
+      "notes": [
+       {
+        "episodeKey": "GA 15x3",
+        "episodeTitle": "Gut Feeling",
+        "note": "Left the program (fired)",
+        "order": 436
+       }
+      ],
+      "slug": "vikram-roy"
+     },
+     {
+      "name": "Taryn Helm",
+      "notes": [],
+      "slug": "taryn-helm"
+     }
+    ],
+    "seasons": "Season 14 and 15"
+   }
+  ],
   "name": "Casey Parker",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/27/S193x01-19.jpg/revision/latest?cb=20200111042837",
@@ -16960,6 +18124,7 @@
     "Urology"
    ]
   },
+  "internClasses": [],
   "name": "Catherine Fox",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/56/23x01-13.jpg/revision/latest?cb=20261006001253",
@@ -17042,6 +18207,7 @@
     "Pediatric Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Monica Beltran",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/57/21x16-6.jpg/revision/latest?cb=20250423174644",
@@ -17158,6 +18324,7 @@
     "Trauma Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Penelope Blake",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e2/12x21-3.jpg/revision/latest?cb=20160411224119",
@@ -17290,6 +18457,112 @@
     "Neurosurgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Lexie Grey",
+      "notes": [],
+      "slug": "lexie-grey"
+     },
+     {
+      "name": "Steve Mostow",
+      "notes": [],
+      "slug": "steve-mostow"
+     },
+     {
+      "name": "Ryan Spalding",
+      "notes": [],
+      "slug": "ryan-spalding"
+     },
+     {
+      "name": "Dani Mandvi",
+      "notes": [],
+      "slug": "dani-mandvi"
+     },
+     {
+      "name": "Lucy",
+      "notes": [],
+      "slug": "lucy"
+     },
+     {
+      "name": "Megan Nowland",
+      "notes": [],
+      "slug": "megan-nowland"
+     },
+     {
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "name": "Claire",
+      "notes": [],
+      "slug": "claire-intern"
+     },
+     {
+      "name": "Mitch",
+      "notes": [],
+      "slug": "mitch"
+     },
+     {
+      "name": "Leo Byrider",
+      "notes": [],
+      "slug": "leo-byrider"
+     },
+     {
+      "name": "Graciella Guzman",
+      "notes": [],
+      "slug": "graciella-guzman"
+     },
+     {
+      "name": "Laura",
+      "notes": [],
+      "slug": "laura"
+     },
+     {
+      "name": "James",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Pierce Halley",
+      "notes": [],
+      "slug": "pierce-halley"
+     },
+     {
+      "name": "Norman Shales",
+      "notes": [
+       {
+        "episodeKey": "GA 4x5",
+        "episodeTitle": "Haunt You Every Day",
+        "note": "Left the program (quit)",
+        "order": 69
+       }
+      ],
+      "slug": "norman-shales"
+     },
+     {
+      "name": "Sadie Harris",
+      "notes": [
+       {
+        "episodeKey": "GA 5x15",
+        "episodeTitle": "Before and After",
+        "note": "Left the program (quit)",
+        "order": 113
+       }
+      ],
+      "slug": "sadie-harris"
+     },
+     {
+      "name": "Intern Lisa",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 4 and 5"
+   }
+  ],
   "name": "Steve Mostow",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/76/5x08-4.jpg/revision/latest?cb=20180402072017",
@@ -17410,6 +18683,53 @@
     "Orthopedic Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Andrew DeLuca",
+      "notes": [],
+      "slug": "andrew-deluca"
+     },
+     {
+      "name": "Isaac Cross",
+      "notes": [],
+      "slug": "isaac-cross"
+     },
+     {
+      "name": "Audrey Shaw",
+      "notes": [],
+      "slug": "audrey-shaw"
+     },
+     {
+      "name": "Mitchell Spencer",
+      "notes": [],
+      "slug": "mitchell-spencer"
+     },
+     {
+      "name": "Hannah Brody",
+      "notes": [],
+      "slug": "hannah-brody"
+     },
+     {
+      "name": "Jason Mills",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Jessica Pahlavi",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Intern James",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 11 to 13"
+   }
+  ],
   "name": "Isaac Cross",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/18/12x04-28.jpg/revision/latest?cb=20151002230124",
@@ -19378,6 +20698,7 @@
     "Psychiatry"
    ]
   },
+  "internClasses": [],
   "name": "Katharine Wyatt",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/cc/4x13-3.jpg/revision/latest?cb=20171015072623",
@@ -19434,6 +20755,7 @@
     "General Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Mabel Tseng",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/01/18x13MabelTseng.png/revision/latest?cb=20230330151541",
@@ -19531,6 +20853,7 @@
     "Trauma Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Reed Adamson",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a8/6x05-9.jpg/revision/latest?cb=20180402174929",
@@ -19619,6 +20942,7 @@
     "Unspecified"
    ]
   },
+  "internClasses": [],
   "name": "Zander Perez",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d3/ZanderPerezIB.jpg/revision/latest?cb=20211217080741",
@@ -19722,6 +21046,53 @@
     "Neurosurgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Andrew DeLuca",
+      "notes": [],
+      "slug": "andrew-deluca"
+     },
+     {
+      "name": "Isaac Cross",
+      "notes": [],
+      "slug": "isaac-cross"
+     },
+     {
+      "name": "Audrey Shaw",
+      "notes": [],
+      "slug": "audrey-shaw"
+     },
+     {
+      "name": "Mitchell Spencer",
+      "notes": [],
+      "slug": "mitchell-spencer"
+     },
+     {
+      "name": "Hannah Brody",
+      "notes": [],
+      "slug": "hannah-brody"
+     },
+     {
+      "name": "Jason Mills",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Jessica Pahlavi",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Intern James",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 11 to 13"
+   }
+  ],
   "name": "Hannah Brody",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4e/16x13-35.jpg/revision/latest?cb=20200201085340",
@@ -20460,6 +21831,7 @@
     "OB/GYN"
    ]
   },
+  "internClasses": [],
   "name": "Lucy Fields",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/43/7x21-6.png/revision/latest?cb=20130421140420",
@@ -20619,6 +21991,7 @@
     "General Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Charles Percy",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/33/6x23CharlesPercy.png/revision/latest?cb=20130716104401",
@@ -21860,6 +23233,7 @@
     "Psychiatry"
    ]
   },
+  "internClasses": [],
   "name": "Andrew Perkins",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4a/7x22AndrewPerkins.png/revision/latest?cb=20130712213352",
@@ -21928,6 +23302,112 @@
     "Unspecified"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Lexie Grey",
+      "notes": [],
+      "slug": "lexie-grey"
+     },
+     {
+      "name": "Steve Mostow",
+      "notes": [],
+      "slug": "steve-mostow"
+     },
+     {
+      "name": "Ryan Spalding",
+      "notes": [],
+      "slug": "ryan-spalding"
+     },
+     {
+      "name": "Dani Mandvi",
+      "notes": [],
+      "slug": "dani-mandvi"
+     },
+     {
+      "name": "Lucy",
+      "notes": [],
+      "slug": "lucy"
+     },
+     {
+      "name": "Megan Nowland",
+      "notes": [],
+      "slug": "megan-nowland"
+     },
+     {
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "name": "Claire",
+      "notes": [],
+      "slug": "claire-intern"
+     },
+     {
+      "name": "Mitch",
+      "notes": [],
+      "slug": "mitch"
+     },
+     {
+      "name": "Leo Byrider",
+      "notes": [],
+      "slug": "leo-byrider"
+     },
+     {
+      "name": "Graciella Guzman",
+      "notes": [],
+      "slug": "graciella-guzman"
+     },
+     {
+      "name": "Laura",
+      "notes": [],
+      "slug": "laura"
+     },
+     {
+      "name": "James",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Pierce Halley",
+      "notes": [],
+      "slug": "pierce-halley"
+     },
+     {
+      "name": "Norman Shales",
+      "notes": [
+       {
+        "episodeKey": "GA 4x5",
+        "episodeTitle": "Haunt You Every Day",
+        "note": "Left the program (quit)",
+        "order": 69
+       }
+      ],
+      "slug": "norman-shales"
+     },
+     {
+      "name": "Sadie Harris",
+      "notes": [
+       {
+        "episodeKey": "GA 5x15",
+        "episodeTitle": "Before and After",
+        "note": "Left the program (quit)",
+        "order": 113
+       }
+      ],
+      "slug": "sadie-harris"
+     },
+     {
+      "name": "Intern Lisa",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 4 and 5"
+   }
+  ],
   "name": "Graciella Guzman",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/29/6x05GraciellaGuzman.png/revision/latest?cb=20130506181827",
@@ -22004,6 +23484,7 @@
     "Neurosurgery"
    ]
   },
+  "internClasses": [],
   "name": "Jim Nelson",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3c/6x18JimNelson.png/revision/latest?cb=20130828100518",
@@ -22064,6 +23545,7 @@
     "General Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Jordan Wright",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/91/18x10-11.jpg/revision/latest?cb=20220301220710",
@@ -22140,6 +23622,7 @@
     "Pediatric Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Robert Stark",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ef/7x08-15.jpg/revision/latest?cb=20180404103240",
@@ -22260,6 +23743,112 @@
     "Trauma Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Lexie Grey",
+      "notes": [],
+      "slug": "lexie-grey"
+     },
+     {
+      "name": "Steve Mostow",
+      "notes": [],
+      "slug": "steve-mostow"
+     },
+     {
+      "name": "Ryan Spalding",
+      "notes": [],
+      "slug": "ryan-spalding"
+     },
+     {
+      "name": "Dani Mandvi",
+      "notes": [],
+      "slug": "dani-mandvi"
+     },
+     {
+      "name": "Lucy",
+      "notes": [],
+      "slug": "lucy"
+     },
+     {
+      "name": "Megan Nowland",
+      "notes": [],
+      "slug": "megan-nowland"
+     },
+     {
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "name": "Claire",
+      "notes": [],
+      "slug": "claire-intern"
+     },
+     {
+      "name": "Mitch",
+      "notes": [],
+      "slug": "mitch"
+     },
+     {
+      "name": "Leo Byrider",
+      "notes": [],
+      "slug": "leo-byrider"
+     },
+     {
+      "name": "Graciella Guzman",
+      "notes": [],
+      "slug": "graciella-guzman"
+     },
+     {
+      "name": "Laura",
+      "notes": [],
+      "slug": "laura"
+     },
+     {
+      "name": "James",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Pierce Halley",
+      "notes": [],
+      "slug": "pierce-halley"
+     },
+     {
+      "name": "Norman Shales",
+      "notes": [
+       {
+        "episodeKey": "GA 4x5",
+        "episodeTitle": "Haunt You Every Day",
+        "note": "Left the program (quit)",
+        "order": 69
+       }
+      ],
+      "slug": "norman-shales"
+     },
+     {
+      "name": "Sadie Harris",
+      "notes": [
+       {
+        "episodeKey": "GA 5x15",
+        "episodeTitle": "Before and After",
+        "note": "Left the program (quit)",
+        "order": 113
+       }
+      ],
+      "slug": "sadie-harris"
+     },
+     {
+      "name": "Intern Lisa",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 4 and 5"
+   }
+  ],
   "name": "Sadie Harris",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d7/5x08-13.jpg/revision/latest?cb=20180402072516",
@@ -22349,6 +23938,57 @@
     "General Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Sara Ortiz",
+      "notes": [],
+      "slug": "sara-ortiz"
+     },
+     {
+      "name": "Alma Ortiz",
+      "notes": [],
+      "slug": "alma-ortiz"
+     },
+     {
+      "name": "James Chee",
+      "notes": [],
+      "slug": "james-chee"
+     },
+     {
+      "name": "Reza Khan",
+      "notes": [],
+      "slug": "reza-khan"
+     },
+     {
+      "name": "Jensen",
+      "notes": [
+       {
+        "episodeKey": "GA 17x3",
+        "episodeTitle": "My Happy Ending",
+        "note": "Left the program (quit)",
+        "order": 517
+       }
+      ],
+      "slug": null
+     },
+     {
+      "name": "Stewart",
+      "notes": [
+       {
+        "episodeKey": "GA 17x3",
+        "episodeTitle": "My Happy Ending",
+        "note": "Left the program (quit)",
+        "order": 517
+       }
+      ],
+      "slug": null
+     }
+    ],
+    "seasons": "Season 17"
+   }
+  ],
   "name": "Reza Khan",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/17x03RezaKhan.png/revision/latest?cb=20201129141526",
@@ -22419,6 +24059,112 @@
     "Unspecified"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Lexie Grey",
+      "notes": [],
+      "slug": "lexie-grey"
+     },
+     {
+      "name": "Steve Mostow",
+      "notes": [],
+      "slug": "steve-mostow"
+     },
+     {
+      "name": "Ryan Spalding",
+      "notes": [],
+      "slug": "ryan-spalding"
+     },
+     {
+      "name": "Dani Mandvi",
+      "notes": [],
+      "slug": "dani-mandvi"
+     },
+     {
+      "name": "Lucy",
+      "notes": [],
+      "slug": "lucy"
+     },
+     {
+      "name": "Megan Nowland",
+      "notes": [],
+      "slug": "megan-nowland"
+     },
+     {
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "name": "Claire",
+      "notes": [],
+      "slug": "claire-intern"
+     },
+     {
+      "name": "Mitch",
+      "notes": [],
+      "slug": "mitch"
+     },
+     {
+      "name": "Leo Byrider",
+      "notes": [],
+      "slug": "leo-byrider"
+     },
+     {
+      "name": "Graciella Guzman",
+      "notes": [],
+      "slug": "graciella-guzman"
+     },
+     {
+      "name": "Laura",
+      "notes": [],
+      "slug": "laura"
+     },
+     {
+      "name": "James",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Pierce Halley",
+      "notes": [],
+      "slug": "pierce-halley"
+     },
+     {
+      "name": "Norman Shales",
+      "notes": [
+       {
+        "episodeKey": "GA 4x5",
+        "episodeTitle": "Haunt You Every Day",
+        "note": "Left the program (quit)",
+        "order": 69
+       }
+      ],
+      "slug": "norman-shales"
+     },
+     {
+      "name": "Sadie Harris",
+      "notes": [
+       {
+        "episodeKey": "GA 5x15",
+        "episodeTitle": "Before and After",
+        "note": "Left the program (quit)",
+        "order": 113
+       }
+      ],
+      "slug": "sadie-harris"
+     },
+     {
+      "name": "Intern Lisa",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 4 and 5"
+   }
+  ],
   "name": "Ryan Spalding",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/77/6x05Ryan.png/revision/latest?cb=20130506180709",
@@ -22494,6 +24240,57 @@
     "Cardiothoracic Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Sara Ortiz",
+      "notes": [],
+      "slug": "sara-ortiz"
+     },
+     {
+      "name": "Alma Ortiz",
+      "notes": [],
+      "slug": "alma-ortiz"
+     },
+     {
+      "name": "James Chee",
+      "notes": [],
+      "slug": "james-chee"
+     },
+     {
+      "name": "Reza Khan",
+      "notes": [],
+      "slug": "reza-khan"
+     },
+     {
+      "name": "Jensen",
+      "notes": [
+       {
+        "episodeKey": "GA 17x3",
+        "episodeTitle": "My Happy Ending",
+        "note": "Left the program (quit)",
+        "order": 517
+       }
+      ],
+      "slug": null
+     },
+     {
+      "name": "Stewart",
+      "notes": [
+       {
+        "episodeKey": "GA 17x3",
+        "episodeTitle": "My Happy Ending",
+        "note": "Left the program (quit)",
+        "order": 517
+       }
+      ],
+      "slug": null
+     }
+    ],
+    "seasons": "Season 17"
+   }
+  ],
   "name": "Sara Ortiz",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/6e/18x02-16.jpg/revision/latest?cb=20211008053930",
@@ -22650,6 +24447,7 @@
     "General Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Blake Simms",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/07/16x13-38.jpg/revision/latest?cb=20200201085427",
@@ -22741,6 +24539,7 @@
     "General Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Eliza Minnick",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5f/13x14-4.jpg/revision/latest?cb=20170211000438",
@@ -22821,6 +24620,7 @@
     "Fetal Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Graham Maddox",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/09/11x08GrahamMaddox.png/revision/latest?cb=20141204181659",
@@ -22885,6 +24685,112 @@
     "General Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Lexie Grey",
+      "notes": [],
+      "slug": "lexie-grey"
+     },
+     {
+      "name": "Steve Mostow",
+      "notes": [],
+      "slug": "steve-mostow"
+     },
+     {
+      "name": "Ryan Spalding",
+      "notes": [],
+      "slug": "ryan-spalding"
+     },
+     {
+      "name": "Dani Mandvi",
+      "notes": [],
+      "slug": "dani-mandvi"
+     },
+     {
+      "name": "Lucy",
+      "notes": [],
+      "slug": "lucy"
+     },
+     {
+      "name": "Megan Nowland",
+      "notes": [],
+      "slug": "megan-nowland"
+     },
+     {
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "name": "Claire",
+      "notes": [],
+      "slug": "claire-intern"
+     },
+     {
+      "name": "Mitch",
+      "notes": [],
+      "slug": "mitch"
+     },
+     {
+      "name": "Leo Byrider",
+      "notes": [],
+      "slug": "leo-byrider"
+     },
+     {
+      "name": "Graciella Guzman",
+      "notes": [],
+      "slug": "graciella-guzman"
+     },
+     {
+      "name": "Laura",
+      "notes": [],
+      "slug": "laura"
+     },
+     {
+      "name": "James",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Pierce Halley",
+      "notes": [],
+      "slug": "pierce-halley"
+     },
+     {
+      "name": "Norman Shales",
+      "notes": [
+       {
+        "episodeKey": "GA 4x5",
+        "episodeTitle": "Haunt You Every Day",
+        "note": "Left the program (quit)",
+        "order": 69
+       }
+      ],
+      "slug": "norman-shales"
+     },
+     {
+      "name": "Sadie Harris",
+      "notes": [
+       {
+        "episodeKey": "GA 5x15",
+        "episodeTitle": "Before and After",
+        "note": "Left the program (quit)",
+        "order": 113
+       }
+      ],
+      "slug": "sadie-harris"
+     },
+     {
+      "name": "Intern Lisa",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 4 and 5"
+   }
+  ],
   "name": "Laura",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/6d/511InternLaura.png/revision/latest?cb=20220517140358",
@@ -22992,6 +24898,112 @@
     "Plastic Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Lexie Grey",
+      "notes": [],
+      "slug": "lexie-grey"
+     },
+     {
+      "name": "Steve Mostow",
+      "notes": [],
+      "slug": "steve-mostow"
+     },
+     {
+      "name": "Ryan Spalding",
+      "notes": [],
+      "slug": "ryan-spalding"
+     },
+     {
+      "name": "Dani Mandvi",
+      "notes": [],
+      "slug": "dani-mandvi"
+     },
+     {
+      "name": "Lucy",
+      "notes": [],
+      "slug": "lucy"
+     },
+     {
+      "name": "Megan Nowland",
+      "notes": [],
+      "slug": "megan-nowland"
+     },
+     {
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "name": "Claire",
+      "notes": [],
+      "slug": "claire-intern"
+     },
+     {
+      "name": "Mitch",
+      "notes": [],
+      "slug": "mitch"
+     },
+     {
+      "name": "Leo Byrider",
+      "notes": [],
+      "slug": "leo-byrider"
+     },
+     {
+      "name": "Graciella Guzman",
+      "notes": [],
+      "slug": "graciella-guzman"
+     },
+     {
+      "name": "Laura",
+      "notes": [],
+      "slug": "laura"
+     },
+     {
+      "name": "James",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Pierce Halley",
+      "notes": [],
+      "slug": "pierce-halley"
+     },
+     {
+      "name": "Norman Shales",
+      "notes": [
+       {
+        "episodeKey": "GA 4x5",
+        "episodeTitle": "Haunt You Every Day",
+        "note": "Left the program (quit)",
+        "order": 69
+       }
+      ],
+      "slug": "norman-shales"
+     },
+     {
+      "name": "Sadie Harris",
+      "notes": [
+       {
+        "episodeKey": "GA 5x15",
+        "episodeTitle": "Before and After",
+        "note": "Left the program (quit)",
+        "order": 113
+       }
+      ],
+      "slug": "sadie-harris"
+     },
+     {
+      "name": "Intern Lisa",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 4 and 5"
+   }
+  ],
   "name": "Megan Nowland",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/02/6x13MeganMostow.png/revision/latest?cb=20130822074543",
@@ -23071,6 +25083,53 @@
     "Orthopedic Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Andrew DeLuca",
+      "notes": [],
+      "slug": "andrew-deluca"
+     },
+     {
+      "name": "Isaac Cross",
+      "notes": [],
+      "slug": "isaac-cross"
+     },
+     {
+      "name": "Audrey Shaw",
+      "notes": [],
+      "slug": "audrey-shaw"
+     },
+     {
+      "name": "Mitchell Spencer",
+      "notes": [],
+      "slug": "mitchell-spencer"
+     },
+     {
+      "name": "Hannah Brody",
+      "notes": [],
+      "slug": "hannah-brody"
+     },
+     {
+      "name": "Jason Mills",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Jessica Pahlavi",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Intern James",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 11 to 13"
+   }
+  ],
   "name": "Mitchell Spencer",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/31/12x04-29.jpg/revision/latest?cb=20151002230125",
@@ -23176,6 +25235,112 @@
     "General Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Lexie Grey",
+      "notes": [],
+      "slug": "lexie-grey"
+     },
+     {
+      "name": "Steve Mostow",
+      "notes": [],
+      "slug": "steve-mostow"
+     },
+     {
+      "name": "Ryan Spalding",
+      "notes": [],
+      "slug": "ryan-spalding"
+     },
+     {
+      "name": "Dani Mandvi",
+      "notes": [],
+      "slug": "dani-mandvi"
+     },
+     {
+      "name": "Lucy",
+      "notes": [],
+      "slug": "lucy"
+     },
+     {
+      "name": "Megan Nowland",
+      "notes": [],
+      "slug": "megan-nowland"
+     },
+     {
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "name": "Claire",
+      "notes": [],
+      "slug": "claire-intern"
+     },
+     {
+      "name": "Mitch",
+      "notes": [],
+      "slug": "mitch"
+     },
+     {
+      "name": "Leo Byrider",
+      "notes": [],
+      "slug": "leo-byrider"
+     },
+     {
+      "name": "Graciella Guzman",
+      "notes": [],
+      "slug": "graciella-guzman"
+     },
+     {
+      "name": "Laura",
+      "notes": [],
+      "slug": "laura"
+     },
+     {
+      "name": "James",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Pierce Halley",
+      "notes": [],
+      "slug": "pierce-halley"
+     },
+     {
+      "name": "Norman Shales",
+      "notes": [
+       {
+        "episodeKey": "GA 4x5",
+        "episodeTitle": "Haunt You Every Day",
+        "note": "Left the program (quit)",
+        "order": 69
+       }
+      ],
+      "slug": "norman-shales"
+     },
+     {
+      "name": "Sadie Harris",
+      "notes": [
+       {
+        "episodeKey": "GA 5x15",
+        "episodeTitle": "Before and After",
+        "note": "Left the program (quit)",
+        "order": 113
+       }
+      ],
+      "slug": "sadie-harris"
+     },
+     {
+      "name": "Intern Lisa",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 4 and 5"
+   }
+  ],
   "name": "Pierce Halley",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ad/505InternPierce.png/revision/latest?cb=20220517140916",
@@ -23243,6 +25408,7 @@
     "Psychiatry"
    ]
   },
+  "internClasses": [],
   "name": "Raj Sen",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/93/13x14RajSen.png/revision/latest?cb=20170302145233",
@@ -23446,6 +25612,7 @@
     "Surgical Oncology"
    ]
   },
+  "internClasses": [],
   "name": "Rebecca Swender",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/89/5x23-6.jpg/revision/latest?cb=20180402130243",
@@ -23570,6 +25737,64 @@
     "Trauma Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Sam Bello",
+      "notes": [
+       {
+        "episodeKey": "GA 14x19",
+        "episodeTitle": "Beautiful Dreamer",
+        "note": "Left the program",
+        "order": 422
+       }
+      ],
+      "slug": "sam-bello"
+     },
+     {
+      "name": "Levi Schmitt",
+      "notes": [],
+      "slug": "levi-schmitt"
+     },
+     {
+      "name": "Casey Parker",
+      "notes": [],
+      "slug": "casey-parker"
+     },
+     {
+      "name": "Dahlia Qadri",
+      "notes": [
+       {
+        "episodeKey": "GA 16x3",
+        "episodeTitle": "Reunited",
+        "note": "Left the program (fired)",
+        "order": 478
+       }
+      ],
+      "slug": "dahlia-qadri"
+     },
+     {
+      "name": "Vikram Roy",
+      "notes": [
+       {
+        "episodeKey": "GA 15x3",
+        "episodeTitle": "Gut Feeling",
+        "note": "Left the program (fired)",
+        "order": 436
+       }
+      ],
+      "slug": "vikram-roy"
+     },
+     {
+      "name": "Taryn Helm",
+      "notes": [],
+      "slug": "taryn-helm"
+     }
+    ],
+    "seasons": "Season 14 and 15"
+   }
+  ],
   "name": "Vikram Roy",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f4/15x03-54.jpg/revision/latest?cb=20181005191013",
@@ -23649,6 +25874,57 @@
     "Unspecified"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Sara Ortiz",
+      "notes": [],
+      "slug": "sara-ortiz"
+     },
+     {
+      "name": "Alma Ortiz",
+      "notes": [],
+      "slug": "alma-ortiz"
+     },
+     {
+      "name": "James Chee",
+      "notes": [],
+      "slug": "james-chee"
+     },
+     {
+      "name": "Reza Khan",
+      "notes": [],
+      "slug": "reza-khan"
+     },
+     {
+      "name": "Jensen",
+      "notes": [
+       {
+        "episodeKey": "GA 17x3",
+        "episodeTitle": "My Happy Ending",
+        "note": "Left the program (quit)",
+        "order": 517
+       }
+      ],
+      "slug": null
+     },
+     {
+      "name": "Stewart",
+      "notes": [
+       {
+        "episodeKey": "GA 17x3",
+        "episodeTitle": "My Happy Ending",
+        "note": "Left the program (quit)",
+        "order": 517
+       }
+      ],
+      "slug": null
+     }
+    ],
+    "seasons": "Season 17"
+   }
+  ],
   "name": "James Chee",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ce/17x12-8.jpg/revision/latest?cb=20210401000753",
@@ -23721,6 +25997,7 @@
     "Cardiothoracic Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Jeff Russell",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ac/9x18-14.jpg/revision/latest?cb=20130717123925",
@@ -23783,6 +26060,7 @@
     "Unspecified"
    ]
   },
+  "internClasses": [],
   "name": "Jeremy Bennett",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a1/404ERResident.png/revision/latest?cb=20220514140428",
@@ -23843,6 +26121,112 @@
     "Unspecified"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Lexie Grey",
+      "notes": [],
+      "slug": "lexie-grey"
+     },
+     {
+      "name": "Steve Mostow",
+      "notes": [],
+      "slug": "steve-mostow"
+     },
+     {
+      "name": "Ryan Spalding",
+      "notes": [],
+      "slug": "ryan-spalding"
+     },
+     {
+      "name": "Dani Mandvi",
+      "notes": [],
+      "slug": "dani-mandvi"
+     },
+     {
+      "name": "Lucy",
+      "notes": [],
+      "slug": "lucy"
+     },
+     {
+      "name": "Megan Nowland",
+      "notes": [],
+      "slug": "megan-nowland"
+     },
+     {
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "name": "Claire",
+      "notes": [],
+      "slug": "claire-intern"
+     },
+     {
+      "name": "Mitch",
+      "notes": [],
+      "slug": "mitch"
+     },
+     {
+      "name": "Leo Byrider",
+      "notes": [],
+      "slug": "leo-byrider"
+     },
+     {
+      "name": "Graciella Guzman",
+      "notes": [],
+      "slug": "graciella-guzman"
+     },
+     {
+      "name": "Laura",
+      "notes": [],
+      "slug": "laura"
+     },
+     {
+      "name": "James",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Pierce Halley",
+      "notes": [],
+      "slug": "pierce-halley"
+     },
+     {
+      "name": "Norman Shales",
+      "notes": [
+       {
+        "episodeKey": "GA 4x5",
+        "episodeTitle": "Haunt You Every Day",
+        "note": "Left the program (quit)",
+        "order": 69
+       }
+      ],
+      "slug": "norman-shales"
+     },
+     {
+      "name": "Sadie Harris",
+      "notes": [
+       {
+        "episodeKey": "GA 5x15",
+        "episodeTitle": "Before and After",
+        "note": "Left the program (quit)",
+        "order": 113
+       }
+      ],
+      "slug": "sadie-harris"
+     },
+     {
+      "name": "Intern Lisa",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 4 and 5"
+   }
+  ],
   "name": "Leo Byrider",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/18/518InternLeo.png/revision/latest?cb=20220517140734",
@@ -24075,6 +26459,7 @@
     "Trauma Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Megan Hunt",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a6/18x06-5.jpg/revision/latest?cb=20211110201927",
@@ -24151,6 +26536,112 @@
     "Unspecified"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Lexie Grey",
+      "notes": [],
+      "slug": "lexie-grey"
+     },
+     {
+      "name": "Steve Mostow",
+      "notes": [],
+      "slug": "steve-mostow"
+     },
+     {
+      "name": "Ryan Spalding",
+      "notes": [],
+      "slug": "ryan-spalding"
+     },
+     {
+      "name": "Dani Mandvi",
+      "notes": [],
+      "slug": "dani-mandvi"
+     },
+     {
+      "name": "Lucy",
+      "notes": [],
+      "slug": "lucy"
+     },
+     {
+      "name": "Megan Nowland",
+      "notes": [],
+      "slug": "megan-nowland"
+     },
+     {
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "name": "Claire",
+      "notes": [],
+      "slug": "claire-intern"
+     },
+     {
+      "name": "Mitch",
+      "notes": [],
+      "slug": "mitch"
+     },
+     {
+      "name": "Leo Byrider",
+      "notes": [],
+      "slug": "leo-byrider"
+     },
+     {
+      "name": "Graciella Guzman",
+      "notes": [],
+      "slug": "graciella-guzman"
+     },
+     {
+      "name": "Laura",
+      "notes": [],
+      "slug": "laura"
+     },
+     {
+      "name": "James",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Pierce Halley",
+      "notes": [],
+      "slug": "pierce-halley"
+     },
+     {
+      "name": "Norman Shales",
+      "notes": [
+       {
+        "episodeKey": "GA 4x5",
+        "episodeTitle": "Haunt You Every Day",
+        "note": "Left the program (quit)",
+        "order": 69
+       }
+      ],
+      "slug": "norman-shales"
+     },
+     {
+      "name": "Sadie Harris",
+      "notes": [
+       {
+        "episodeKey": "GA 5x15",
+        "episodeTitle": "Before and After",
+        "note": "Left the program (quit)",
+        "order": 113
+       }
+      ],
+      "slug": "sadie-harris"
+     },
+     {
+      "name": "Intern Lisa",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 4 and 5"
+   }
+  ],
   "name": "Claire",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/86/505InternClaire.png/revision/latest?cb=20220517141115",
@@ -24207,6 +26698,112 @@
     "Neurosurgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Lexie Grey",
+      "notes": [],
+      "slug": "lexie-grey"
+     },
+     {
+      "name": "Steve Mostow",
+      "notes": [],
+      "slug": "steve-mostow"
+     },
+     {
+      "name": "Ryan Spalding",
+      "notes": [],
+      "slug": "ryan-spalding"
+     },
+     {
+      "name": "Dani Mandvi",
+      "notes": [],
+      "slug": "dani-mandvi"
+     },
+     {
+      "name": "Lucy",
+      "notes": [],
+      "slug": "lucy"
+     },
+     {
+      "name": "Megan Nowland",
+      "notes": [],
+      "slug": "megan-nowland"
+     },
+     {
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "name": "Claire",
+      "notes": [],
+      "slug": "claire-intern"
+     },
+     {
+      "name": "Mitch",
+      "notes": [],
+      "slug": "mitch"
+     },
+     {
+      "name": "Leo Byrider",
+      "notes": [],
+      "slug": "leo-byrider"
+     },
+     {
+      "name": "Graciella Guzman",
+      "notes": [],
+      "slug": "graciella-guzman"
+     },
+     {
+      "name": "Laura",
+      "notes": [],
+      "slug": "laura"
+     },
+     {
+      "name": "James",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Pierce Halley",
+      "notes": [],
+      "slug": "pierce-halley"
+     },
+     {
+      "name": "Norman Shales",
+      "notes": [
+       {
+        "episodeKey": "GA 4x5",
+        "episodeTitle": "Haunt You Every Day",
+        "note": "Left the program (quit)",
+        "order": 69
+       }
+      ],
+      "slug": "norman-shales"
+     },
+     {
+      "name": "Sadie Harris",
+      "notes": [
+       {
+        "episodeKey": "GA 5x15",
+        "episodeTitle": "Before and After",
+        "note": "Left the program (quit)",
+        "order": 113
+       }
+      ],
+      "slug": "sadie-harris"
+     },
+     {
+      "name": "Intern Lisa",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 4 and 5"
+   }
+  ],
   "name": "Dani Mandvi",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b2/515InternDani.png/revision/latest?cb=20220517140525",
@@ -24271,6 +26868,112 @@
     "Plastic Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Lexie Grey",
+      "notes": [],
+      "slug": "lexie-grey"
+     },
+     {
+      "name": "Steve Mostow",
+      "notes": [],
+      "slug": "steve-mostow"
+     },
+     {
+      "name": "Ryan Spalding",
+      "notes": [],
+      "slug": "ryan-spalding"
+     },
+     {
+      "name": "Dani Mandvi",
+      "notes": [],
+      "slug": "dani-mandvi"
+     },
+     {
+      "name": "Lucy",
+      "notes": [],
+      "slug": "lucy"
+     },
+     {
+      "name": "Megan Nowland",
+      "notes": [],
+      "slug": "megan-nowland"
+     },
+     {
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "name": "Claire",
+      "notes": [],
+      "slug": "claire-intern"
+     },
+     {
+      "name": "Mitch",
+      "notes": [],
+      "slug": "mitch"
+     },
+     {
+      "name": "Leo Byrider",
+      "notes": [],
+      "slug": "leo-byrider"
+     },
+     {
+      "name": "Graciella Guzman",
+      "notes": [],
+      "slug": "graciella-guzman"
+     },
+     {
+      "name": "Laura",
+      "notes": [],
+      "slug": "laura"
+     },
+     {
+      "name": "James",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Pierce Halley",
+      "notes": [],
+      "slug": "pierce-halley"
+     },
+     {
+      "name": "Norman Shales",
+      "notes": [
+       {
+        "episodeKey": "GA 4x5",
+        "episodeTitle": "Haunt You Every Day",
+        "note": "Left the program (quit)",
+        "order": 69
+       }
+      ],
+      "slug": "norman-shales"
+     },
+     {
+      "name": "Sadie Harris",
+      "notes": [
+       {
+        "episodeKey": "GA 5x15",
+        "episodeTitle": "Before and After",
+        "note": "Left the program (quit)",
+        "order": 113
+       }
+      ],
+      "slug": "sadie-harris"
+     },
+     {
+      "name": "Intern Lisa",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 4 and 5"
+   }
+  ],
   "name": "Lucy",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c7/401InternLucy.png/revision/latest?cb=20220521111722",
@@ -24340,6 +27043,64 @@
     "Trauma Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Sam Bello",
+      "notes": [
+       {
+        "episodeKey": "GA 14x19",
+        "episodeTitle": "Beautiful Dreamer",
+        "note": "Left the program",
+        "order": 422
+       }
+      ],
+      "slug": "sam-bello"
+     },
+     {
+      "name": "Levi Schmitt",
+      "notes": [],
+      "slug": "levi-schmitt"
+     },
+     {
+      "name": "Casey Parker",
+      "notes": [],
+      "slug": "casey-parker"
+     },
+     {
+      "name": "Dahlia Qadri",
+      "notes": [
+       {
+        "episodeKey": "GA 16x3",
+        "episodeTitle": "Reunited",
+        "note": "Left the program (fired)",
+        "order": 478
+       }
+      ],
+      "slug": "dahlia-qadri"
+     },
+     {
+      "name": "Vikram Roy",
+      "notes": [
+       {
+        "episodeKey": "GA 15x3",
+        "episodeTitle": "Gut Feeling",
+        "note": "Left the program (fired)",
+        "order": 436
+       }
+      ],
+      "slug": "vikram-roy"
+     },
+     {
+      "name": "Taryn Helm",
+      "notes": [],
+      "slug": "taryn-helm"
+     }
+    ],
+    "seasons": "Season 14 and 15"
+   }
+  ],
   "name": "Sam Bello",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7d/14x19-3.jpg/revision/latest?cb=20180402231432",
@@ -24415,6 +27176,7 @@
     "Unspecified"
    ]
   },
+  "internClasses": [],
   "name": "Sydney Heron",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f7/SydneyHeronIB.jpeg/revision/latest?cb=20240929081026",
@@ -25757,6 +28519,7 @@
     "OB/GYN"
    ]
   },
+  "internClasses": [],
   "name": "Connie Ryan",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a2/9x23Connie.png/revision/latest?cb=20130514165247",
@@ -25825,6 +28588,7 @@
     "Trauma Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Doug Miller",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a6/16x04-4.jpg/revision/latest?cb=20191001071553",
@@ -25900,6 +28664,7 @@
     "Cardiothoracic Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Elizabeth Chen",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f6/6x11ElizabethChen.png/revision/latest?cb=20130728083719",
@@ -26369,6 +29134,7 @@
     "General Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Ellis Grey",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/52/EllisGreyIB.png/revision/latest?cb=20140712184607",
@@ -26459,6 +29225,7 @@
     "Unspecified"
    ]
   },
+  "internClasses": [],
   "name": "Jason Myers",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/eb/JasonMyersIB.png/revision/latest?cb=20131027133042",
@@ -26528,6 +29295,7 @@
     "Plastic Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Michelle Lin",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c1/18x10-10.jpg/revision/latest?cb=20220301220608",
@@ -26599,6 +29367,112 @@
     "Unspecified"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Lexie Grey",
+      "notes": [],
+      "slug": "lexie-grey"
+     },
+     {
+      "name": "Steve Mostow",
+      "notes": [],
+      "slug": "steve-mostow"
+     },
+     {
+      "name": "Ryan Spalding",
+      "notes": [],
+      "slug": "ryan-spalding"
+     },
+     {
+      "name": "Dani Mandvi",
+      "notes": [],
+      "slug": "dani-mandvi"
+     },
+     {
+      "name": "Lucy",
+      "notes": [],
+      "slug": "lucy"
+     },
+     {
+      "name": "Megan Nowland",
+      "notes": [],
+      "slug": "megan-nowland"
+     },
+     {
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "name": "Claire",
+      "notes": [],
+      "slug": "claire-intern"
+     },
+     {
+      "name": "Mitch",
+      "notes": [],
+      "slug": "mitch"
+     },
+     {
+      "name": "Leo Byrider",
+      "notes": [],
+      "slug": "leo-byrider"
+     },
+     {
+      "name": "Graciella Guzman",
+      "notes": [],
+      "slug": "graciella-guzman"
+     },
+     {
+      "name": "Laura",
+      "notes": [],
+      "slug": "laura"
+     },
+     {
+      "name": "James",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Pierce Halley",
+      "notes": [],
+      "slug": "pierce-halley"
+     },
+     {
+      "name": "Norman Shales",
+      "notes": [
+       {
+        "episodeKey": "GA 4x5",
+        "episodeTitle": "Haunt You Every Day",
+        "note": "Left the program (quit)",
+        "order": 69
+       }
+      ],
+      "slug": "norman-shales"
+     },
+     {
+      "name": "Sadie Harris",
+      "notes": [
+       {
+        "episodeKey": "GA 5x15",
+        "episodeTitle": "Before and After",
+        "note": "Left the program (quit)",
+        "order": 113
+       }
+      ],
+      "slug": "sadie-harris"
+     },
+     {
+      "name": "Intern Lisa",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 4 and 5"
+   }
+  ],
   "name": "Mitch",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/68/403InternMitch.png/revision/latest?cb=20201117162315",
@@ -26682,6 +29556,112 @@
     "Neurosurgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Lexie Grey",
+      "notes": [],
+      "slug": "lexie-grey"
+     },
+     {
+      "name": "Steve Mostow",
+      "notes": [],
+      "slug": "steve-mostow"
+     },
+     {
+      "name": "Ryan Spalding",
+      "notes": [],
+      "slug": "ryan-spalding"
+     },
+     {
+      "name": "Dani Mandvi",
+      "notes": [],
+      "slug": "dani-mandvi"
+     },
+     {
+      "name": "Lucy",
+      "notes": [],
+      "slug": "lucy"
+     },
+     {
+      "name": "Megan Nowland",
+      "notes": [],
+      "slug": "megan-nowland"
+     },
+     {
+      "name": "George O’Malley",
+      "notes": [],
+      "slug": "george-o-malley"
+     },
+     {
+      "name": "Claire",
+      "notes": [],
+      "slug": "claire-intern"
+     },
+     {
+      "name": "Mitch",
+      "notes": [],
+      "slug": "mitch"
+     },
+     {
+      "name": "Leo Byrider",
+      "notes": [],
+      "slug": "leo-byrider"
+     },
+     {
+      "name": "Graciella Guzman",
+      "notes": [],
+      "slug": "graciella-guzman"
+     },
+     {
+      "name": "Laura",
+      "notes": [],
+      "slug": "laura"
+     },
+     {
+      "name": "James",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Pierce Halley",
+      "notes": [],
+      "slug": "pierce-halley"
+     },
+     {
+      "name": "Norman Shales",
+      "notes": [
+       {
+        "episodeKey": "GA 4x5",
+        "episodeTitle": "Haunt You Every Day",
+        "note": "Left the program (quit)",
+        "order": 69
+       }
+      ],
+      "slug": "norman-shales"
+     },
+     {
+      "name": "Sadie Harris",
+      "notes": [
+       {
+        "episodeKey": "GA 5x15",
+        "episodeTitle": "Before and After",
+        "note": "Left the program (quit)",
+        "order": 113
+       }
+      ],
+      "slug": "sadie-harris"
+     },
+     {
+      "name": "Intern Lisa",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 4 and 5"
+   }
+  ],
   "name": "Norman Shales",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a2/4x04-6.jpg/revision/latest?cb=20180331180519",
@@ -26749,6 +29729,7 @@
     "Cardiothoracic Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Virginia Dixon",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d4/5x10-14.jpg/revision/latest?cb=20180401115500",
@@ -26826,6 +29807,57 @@
     "Plastic Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Sara Ortiz",
+      "notes": [],
+      "slug": "sara-ortiz"
+     },
+     {
+      "name": "Alma Ortiz",
+      "notes": [],
+      "slug": "alma-ortiz"
+     },
+     {
+      "name": "James Chee",
+      "notes": [],
+      "slug": "james-chee"
+     },
+     {
+      "name": "Reza Khan",
+      "notes": [],
+      "slug": "reza-khan"
+     },
+     {
+      "name": "Jensen",
+      "notes": [
+       {
+        "episodeKey": "GA 17x3",
+        "episodeTitle": "My Happy Ending",
+        "note": "Left the program (quit)",
+        "order": 517
+       }
+      ],
+      "slug": null
+     },
+     {
+      "name": "Stewart",
+      "notes": [
+       {
+        "episodeKey": "GA 17x3",
+        "episodeTitle": "My Happy Ending",
+        "note": "Left the program (quit)",
+        "order": 517
+       }
+      ],
+      "slug": null
+     }
+    ],
+    "seasons": "Season 17"
+   }
+  ],
   "name": "Alma Ortiz",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b8/17x11AlmaOrtiz.png/revision/latest?cb=20210411075049",
@@ -26897,6 +29929,53 @@
     "Orthopedic Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Andrew DeLuca",
+      "notes": [],
+      "slug": "andrew-deluca"
+     },
+     {
+      "name": "Isaac Cross",
+      "notes": [],
+      "slug": "isaac-cross"
+     },
+     {
+      "name": "Audrey Shaw",
+      "notes": [],
+      "slug": "audrey-shaw"
+     },
+     {
+      "name": "Mitchell Spencer",
+      "notes": [],
+      "slug": "mitchell-spencer"
+     },
+     {
+      "name": "Hannah Brody",
+      "notes": [],
+      "slug": "hannah-brody"
+     },
+     {
+      "name": "Jason Mills",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Jessica Pahlavi",
+      "notes": [],
+      "slug": null
+     },
+     {
+      "name": "Intern James",
+      "notes": [],
+      "slug": null
+     }
+    ],
+    "seasons": "Seasons 11 to 13"
+   }
+  ],
   "name": "Audrey Shaw",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/85/11x24-33.jpg/revision/latest?cb=20150515230551",
@@ -27072,6 +30151,7 @@
     "Psychiatry"
    ]
   },
+  "internClasses": [],
   "name": "Cynthia Cole",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d7/16x17-19.jpg/revision/latest?cb=20200228044242",
@@ -27128,6 +30208,7 @@
     "Plastic Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Daisy Pepman",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f8/5x04-55.jpg/revision/latest?cb=20141108150742",
@@ -27207,6 +30288,7 @@
     "General Surgery"
    ]
   },
+  "internClasses": [],
   "name": "David Beckman",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ed/21x06DavidBeckman.png/revision/latest?cb=20250219224901",
@@ -27267,6 +30349,7 @@
     "Cardiothoracic Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Dr. McQueen",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e1/812Dr.McQueen.png/revision/latest?cb=20130709043322",
@@ -27331,6 +30414,7 @@
     "Neurosurgery"
    ]
   },
+  "internClasses": [],
   "name": "Dr. Milton",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c5/6x15Anesthesiologist.png/revision/latest?cb=20130822135736",
@@ -27395,6 +30479,7 @@
     "Neurosurgery"
    ]
   },
+  "internClasses": [],
   "name": "Dr. Ramsey",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/6a/9x02DrRamsey.png/revision/latest?cb=20130311092403",
@@ -27459,6 +30544,7 @@
     "Neurosurgery"
    ]
   },
+  "internClasses": [],
   "name": "Dr. Taylor",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2f/107Dr.Taylor.png/revision/latest?cb=20220514111314",
@@ -27520,6 +30606,7 @@
     "Trauma Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Kevin Fisher",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/07/6x22DrKevin.png/revision/latest?cb=20130828140642",
@@ -27584,6 +30671,23 @@
     "General Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Logan",
+      "notes": [],
+      "slug": "logan"
+     },
+     {
+      "name": "Morgan Peterson",
+      "notes": [],
+      "slug": "morgan-peterson"
+     }
+    ],
+    "seasons": "Season 8"
+   }
+  ],
   "name": "Logan",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/815InternLogan.png/revision/latest?cb=20130721044153",
@@ -27690,6 +30794,7 @@
     "General Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Scott Marcus",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/85/21x13-7.jpg/revision/latest?cb=20250329133854",
@@ -27744,6 +30849,7 @@
     "Trauma Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Alana Cahill",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/00/9x15-25.jpg/revision/latest?cb=20130717143229",
@@ -27817,6 +30923,7 @@
     "Nephrology"
    ]
   },
+  "internClasses": [],
   "name": "Alicia Krause",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a6/18x02AliciaKrause.png/revision/latest?cb=20211025193456",
@@ -27877,6 +30984,7 @@
     "Unspecified"
    ]
   },
+  "internClasses": [],
   "name": "Amir",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8a/214IDResidentAmir.png/revision/latest?cb=20201117162031",
@@ -28644,6 +31752,7 @@
     "Unspecified"
    ]
   },
+  "internClasses": [],
   "name": "David Moore",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ad/9x04DavidMoore.png/revision/latest?cb=20130519073403",
@@ -30031,6 +33140,7 @@
     "Unspecified"
    ]
   },
+  "internClasses": [],
   "name": "Dr. Alma",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/39/10x11DrAlma.png/revision/latest?cb=20131210192102",
@@ -30085,6 +33195,7 @@
     "General Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Dr. Barrett",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8f/9x09DrBarrett.png/revision/latest?cb=20130428084226",
@@ -30133,6 +33244,7 @@
     "Cardiothoracic Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Dr. Domner",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ac/202Dr.Domner.png/revision/latest?cb=20220515134326",
@@ -30232,6 +33344,7 @@
     "Urology"
    ]
   },
+  "internClasses": [],
   "name": "Dr. Fischer",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/ba/321Dr.Fischer.png/revision/latest?cb=20130422042433",
@@ -30297,6 +33410,7 @@
     "Psychiatry"
    ]
   },
+  "internClasses": [],
   "name": "Dr. Goyle",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/83/9x19DrGoyle.png/revision/latest?cb=20130330103234",
@@ -30357,6 +33471,7 @@
     "OB/GYN"
    ]
   },
+  "internClasses": [],
   "name": "Dr. Hoffman",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/69/206Dr.Hoffman.png/revision/latest?cb=20220515172558",
@@ -30415,6 +33530,7 @@
     "Pediatric Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Dr. Hundley",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1f/13x15DrHundley.png/revision/latest?cb=20170312083053",
@@ -30480,6 +33596,7 @@
     "OB/GYN"
    ]
   },
+  "internClasses": [],
   "name": "Dr. Knox",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c3/109Dr.Knox.png/revision/latest?cb=20220524170006",
@@ -30547,6 +33664,7 @@
     "General Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Dr. Pinosky",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/81/Dr_Pinoski.jpg/revision/latest?cb=20220618222848",
@@ -30608,6 +33726,7 @@
     "Neurosurgery"
    ]
   },
+  "internClasses": [],
   "name": "Dr. Russell",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/60/814Dr.Russell.png/revision/latest?cb=20220518170802",
@@ -30668,6 +33787,7 @@
     "General Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Dr. Russell",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/68/6x15DrRussell.png/revision/latest?cb=20130822135617",
@@ -31106,6 +34226,7 @@
     "Orthopedic Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Dr. Schacter",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/6d/9x02DrSchacter.png/revision/latest?cb=20130311092831",
@@ -31167,6 +34288,7 @@
     "Psychiatry"
    ]
   },
+  "internClasses": [],
   "name": "Dr. Siegel",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e7/12x13DrSiegel.png/revision/latest?cb=20160312134822",
@@ -31228,6 +34350,7 @@
     "Neurosurgery"
    ]
   },
+  "internClasses": [],
   "name": "Dr. Thompson",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/85/814Dr.Thompson.png/revision/latest?cb=20220518171137",
@@ -31374,6 +34497,7 @@
     "General Surgery"
    ]
   },
+  "internClasses": [],
   "name": "E. Gendall",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/97/6x02OncologyResident.png/revision/latest?cb=20130505084815",
@@ -31446,6 +34570,7 @@
     "Otolaryngology"
    ]
   },
+  "internClasses": [],
   "name": "Elena Chavez",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7a/19x15ElenaChavez.png/revision/latest?cb=20230415070251",
@@ -31503,6 +34628,7 @@
     "Cardiothoracic Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Gerald Knox",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7b/22x17GeraldKnox.png/revision/latest?cb=20260509055400",
@@ -31563,6 +34689,7 @@
     "Urology"
    ]
   },
+  "internClasses": [],
   "name": "Harry Victor",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/20/104Dr.HarryVictor.png/revision/latest?cb=20220514095332",
@@ -31625,6 +34752,7 @@
     "Trauma Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Helen Fincher",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5a/HelenFincher_8x20.png/revision/latest?cb=20130808082227",
@@ -31706,6 +34834,7 @@
     "Pathology"
    ]
   },
+  "internClasses": [],
   "name": "Jennifer Stanley",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e7/7x07JenniferStanley.png/revision/latest?cb=20130828172154",
@@ -31796,6 +34925,7 @@
     "Pediatric Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Jordan Kenley",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/31/511JordanKenley.png/revision/latest?cb=20201116183142",
@@ -31852,6 +34982,7 @@
     "General Surgery"
    ]
   },
+  "internClasses": [],
   "name": "L. Gracie",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3c/6x15DrGracie.png/revision/latest?cb=20130822134935",
@@ -31925,6 +35056,7 @@
     "Surgical Oncology"
    ]
   },
+  "internClasses": [],
   "name": "Lynne Cohen",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fa/13x17LynneCohen.png/revision/latest?cb=20170324185723",
@@ -31986,6 +35118,7 @@
     "Trauma Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Margaret Campbell",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/32/5x16-15.jpg/revision/latest?cb=20180401133239",
@@ -32088,6 +35221,23 @@
     "Pediatric Surgery"
    ]
   },
+  "internClasses": [
+   {
+    "interns": [
+     {
+      "name": "Logan",
+      "notes": [],
+      "slug": "logan"
+     },
+     {
+      "name": "Morgan Peterson",
+      "notes": [],
+      "slug": "morgan-peterson"
+     }
+    ],
+    "seasons": "Season 8"
+   }
+  ],
   "name": "Morgan Peterson",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f9/8x18-21.jpg/revision/latest?cb=20210627113150",
@@ -32144,6 +35294,7 @@
     "General Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Nicole Baylow",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/80/6x15-4.jpg/revision/latest?cb=20180403111233",
@@ -32205,6 +35356,7 @@
     "Trauma Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Norman Russo",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d0/12x22DrRusso.png/revision/latest?cb=20160506051918",
@@ -32281,6 +35433,7 @@
     "Cardiothoracic Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Paul Kay",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5f/102DrPaulKay.png/revision/latest?cb=20220512151815",
@@ -32339,6 +35492,7 @@
     "Pediatric Surgery"
    ]
   },
+  "internClasses": [],
   "name": "Surgeon Dave",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a2/6x01Surgeon2.png/revision/latest?cb=20130505072617",
@@ -32395,6 +35549,7 @@
     "Neurosurgery"
    ]
   },
+  "internClasses": [],
   "name": "Vincent Orsen",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ed/202Dr.Orsen.png/revision/latest?cb=20220515134134",
@@ -33475,6 +36630,7 @@
     "Unspecified"
    ]
   },
+  "internClasses": [],
   "name": "Walter Carr",
   "patientNotes": [],
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0f/12x10Therapist.png/revision/latest?cb=20160221151248",

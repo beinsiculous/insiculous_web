@@ -451,6 +451,43 @@
   stroke: var(--gs-blue);
 }
 
+/* Two places with people in common: the pale rule, and blue around a picked place. */
+.grey-sloan-graph.one-picked line.shared {
+  stroke: var(--gs-blue);
+  opacity: 0.6;
+}
+
+/* A place with no picture on the wiki, or one M typed, is a plain blue dot. */
+.grey-sloan-graph .dot:not(:has(img)) {
+  background: var(--gs-blue);
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px var(--gs-blue);
+}
+
+.grey-sloan-place ul {
+  columns: 16rem;
+  padding-left: 1.1rem;
+}
+
+.grey-sloan-place li {
+  break-inside: avoid;
+}
+
+.grey-sloan-place .seen {
+  display: block;
+  color: var(--gs-muted);
+  font-size: 0.9rem;
+}
+
+.grey-sloan-place .every-place {
+  margin-left: 0.5rem;
+}
+
+.grey-sloan-places-said {
+  color: var(--gs-muted);
+  font-size: 0.9rem;
+}
+
 .grey-sloan-graph.one-picked line.together {
   stroke: var(--gs-blue);
   opacity: 0.45;

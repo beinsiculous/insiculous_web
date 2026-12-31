@@ -5,6 +5,8 @@
     python3 scripts/grey_sloan_data.py mine      # read every episode's cases and songs from the wiki (--refresh reads all again, --changed only what the wiki has changed)
     python3 scripts/grey_sloan_data.py songs     # look up Apple Music links for songs not yet looked up (slow: about twenty a minute)
     python3 scripts/grey_sloan_data.py pictures  # ask the wiki where each credited person's and each patient's picture is (run again when one breaks)
+    python3 scripts/grey_sloan_data.py locations # read the wiki's page for each place: who it names, and where its picture is
+    python3 scripts/grey_sloan_data.py interns   # read the wiki's list of each class of interns, and who left it
     python3 scripts/grey_sloan_data.py build     # M's files and the mined data, into the JSON the pages draw
 """
 import argparse
@@ -204,6 +206,42 @@ def pictures(arguments):
     print("%d of %d people have a picture on the wiki" % (len(found), len(asked)))
 
 
+def locations(arguments):
+    """Writes locations-mined.json: every page the wiki files under Locations, the pages each links to (by their
+    own titles, so a nickname's link still finds the person) and where its picture is."""
+    cache = wiki.Cache(CACHE)
+    titles, parameters = [], {"action": "query", "list": "categorymembers", "cmtitle": "Category:Locations", "cmnamespace": "0", "cmlimit": "500"}
+    while True:
+        answer = wiki.ask(parameters)
+        titles += [member["title"] for member in answer["query"]["categorymembers"]]
+        if "continue" not in answer:
+            break
+        parameters.update(answer["continue"])
+    pages = wiki.fetch_pages(sorted(titles), cache, refresh=arguments.refresh, changed_only=arguments.changed, say=wiki.progress)
+    linked = {title: wikitext.linked_titles(page["text"]) for title, page in pages.items() if page}
+    own_title = resolve_titles(sorted({link for links in linked.values() for link in links}), cache, arguments.refresh)
+    found = wiki.page_pictures(sorted(linked), say=wiki.progress)
+    write_json("locations-mined.json", {"minedOn": datetime.date.today().isoformat(), "locations": {
+        title: {"revid": pages[title]["revid"], "picture": found.get(title),
+                "links": sorted({own_title[link] for link in links} - {title})} for title, links in linked.items()}})
+    print("%d places read from the wiki" % len(linked))
+
+
+def interns(arguments):
+    """Writes interns-mined.json: the classes of interns on the wiki's Internship page, each intern by their page's own title."""
+    cache = wiki.Cache(CACHE)
+    page = wiki.fetch_pages(["Internship"], cache, refresh=True)["Internship"]
+    if not page:
+        raise SystemExit("the wiki has no page called Internship any more")
+    classes = wikitext.intern_classes(page["text"])
+    own_title = resolve_titles(sorted({intern["name"] for listed in classes for intern in listed["interns"] if intern["name"]}), cache, False)
+    for listed in classes:
+        for intern in listed["interns"]:
+            intern["name"] = own_title.get(intern["name"], intern["name"])
+    write_json("interns-mined.json", {"minedOn": datetime.date.today().isoformat(), "revid": page["revid"], "classes": classes})
+    print("%d classes of interns, %d interns" % (len(classes), sum(len(listed["interns"]) for listed in classes)))
+
+
 def build(arguments):
     episodes = tables.read_episodes(os.path.join(BY_HAND, "episodes.csv"))
     index = tables.EpisodeIndex(episodes)
@@ -223,11 +261,16 @@ def build(arguments):
         apple_links=read_json("apple-links.json", {}),
         pictures=read_json("pictures.json", {}),
         patients=mined.get("patients", {}),
-        titles_by_hand=tables.read_titles(os.path.join(BY_HAND, "titles.csv"), index))
+        titles_by_hand=tables.read_titles(os.path.join(BY_HAND, "titles.csv"), index),
+        intern_classes=read_json("interns-mined.json", {"classes": []})["classes"],
+        intern_rows=tables.read_intern_classes(os.path.join(BY_HAND, "intern-classes.csv"), index))
+    places = assemble.build_locations(read_json("locations-mined.json", {"locations": {}})["locations"],
+                                      tables.read_locations(os.path.join(BY_HAND, "locations.csv"), index), doctors, episodes_out, mined["episodes"])
     about["minedOn"] = mined["minedOn"]
     about["connectionKinds"] = sorted(kinds)
     write_json("episodes.json", episodes_out)
     write_json("doctors.json", doctors)
+    write_json("locations.json", places)
     write_json("about.json", about)
     print("%(episodes)d episodes, %(cases)d cases, %(doctors)d doctors, %(songs)d songs (%(songsWithLink)d with a link)" % about)
 
@@ -244,6 +287,11 @@ def main():
     looking.add_argument("--limit", type=int, default=0, help="look up at most this many")
     looking.set_defaults(run=songs)
     steps.add_parser("pictures").set_defaults(run=pictures)
+    steps.add_parser("interns").set_defaults(run=interns)
+    placing = steps.add_parser("locations")
+    placing.add_argument("--refresh", action="store_true", help="read every page again instead of trusting the cache")
+    placing.add_argument("--changed", action="store_true", help="read again only the pages the wiki has a newer revision of")
+    placing.set_defaults(run=locations)
     steps.add_parser("build").set_defaults(run=build)
     arguments = parser.parse_args()
     try:

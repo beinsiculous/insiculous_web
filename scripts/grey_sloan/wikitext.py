@@ -27,6 +27,52 @@ def plain(text):
     return " ".join(text.split())
 
 
+def linked_titles(text):
+    """Every page the text links to, by title, once each and in the order first linked. A picture, a category
+    and a page of another language's wiki are not pages of this one, and their links carry a colon."""
+    titles = [page_title(link[0]) for link in LINK.findall(text) if link[0].strip() and ":" not in link[0]]
+    return list(dict.fromkeys(titles))
+
+
+LEFT_HOW = {"quitting": "quit", "fired": "fired", "leaving": "left", "death": "died"}
+
+
+def intern_classes(text):
+    """The classes of interns on the wiki's Internship page, in its order: each third-level heading under
+    'Surgical Interns and Their Residents' with the interns listed under it. A bold line is the resident the
+    interns under it answered to, and is no intern of that class. An intern's line may end '(until [[episode|quitting]])':
+    quitting, fired, leaving or death is how they left and the link is when; 'until re-assigned' is not leaving."""
+    listed = section_starting(text, "surgical interns")
+    if listed is None:
+        return []
+    parts = CASE_HEADING.split(listed)
+    classes = []
+    for index in range(1, len(parts) - 1, 2):
+        interns = []
+        for line in parts[index + 1].splitlines():
+            item = re.match(r"^(\*+)\s*(.*)$", line.strip())
+            if not item or "'''" in item.group(2):
+                continue
+            # A page title can carry brackets of its own, so the name is the whole link where the line opens with one.
+            linked = re.match(r"(\[\[[^\]]*\]\])(.*)$", item.group(2))
+            who, after = linked.groups() if linked else item.group(2).partition("(")[::2]
+            links = LINK.findall(who)
+            written = re.sub(r"^Dr\.\s+", "", plain(who))
+            if not written or re.search(r"\bunnamed\b|\bunidentified\b", written.lower()):
+                continue
+            left = None
+            until = re.search(r"\buntil\s+(.*)$", after)
+            if until:
+                ending = LINK.findall(until.group(1))
+                how = plain(until.group(1)).rstrip(") ").lower()
+                if how in LEFT_HOW:
+                    left = {"how": LEFT_HOW[how], "page": page_title(ending[0][0]) if ending and ending[0][0].strip() else None}
+            interns.append({"name": page_title(links[0][0]) if links and links[0][0].strip() else None, "written": written, "left": left})
+        if interns:
+            classes.append({"seasons": plain(parts[index]), "interns": interns})
+    return classes
+
+
 def top_sections(text):
     """The page's == sections ==, by heading."""
     parts = TOP_HEADING.split(text)

@@ -33,6 +33,14 @@ export function springOf(a: number, b: number, episodes: number, cases: number, 
   return { a, b, weight: episodes + cases * EPISODES_A_CASE_IS_WORTH + (connected ? 20 : 0) };
 }
 
+/** One person in common pulls two places together as hard as this many episodes pull two doctors. */
+const EPISODES_A_SHARED_PERSON_IS_WORTH = 4;
+
+/** The spring between two places with that many people in common. */
+export function springOfPlaces(a: number, b: number, shared: number): Spring {
+  return { a, b, weight: shared * EPISODES_A_SHARED_PERSON_IS_WORTH };
+}
+
 /** Dots start on a sunflower spiral, in list order, so the same data always settles the same way. */
 export function startingBodies(count: number): Body[] {
   const goldenAngle = Math.PI * (3 - Math.sqrt(5));

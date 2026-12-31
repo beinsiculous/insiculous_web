@@ -1,0 +1,403 @@
+{
+ "classes": [
+  {
+   "interns": [
+    {
+     "left": null,
+     "name": "Meredith Grey",
+     "written": "Meredith Grey"
+    },
+    {
+     "left": null,
+     "name": "Cristina Yang",
+     "written": "Cristina Yang"
+    },
+    {
+     "left": null,
+     "name": "George O'Malley",
+     "written": "George O'Malley"
+    },
+    {
+     "left": null,
+     "name": "Izzie Stevens",
+     "written": "Izzie Stevens"
+    },
+    {
+     "left": null,
+     "name": "Alex Karev",
+     "written": "Alex Karev"
+    }
+   ],
+   "seasons": "Season 1, 2, and 3"
+  },
+  {
+   "interns": [
+    {
+     "left": null,
+     "name": "Lexie Grey",
+     "written": "Lexie Grey"
+    },
+    {
+     "left": null,
+     "name": "Steve Mostow",
+     "written": "Steve Mostow"
+    },
+    {
+     "left": null,
+     "name": "Ryan Spalding",
+     "written": "Ryan Spalding"
+    },
+    {
+     "left": null,
+     "name": "Dani Mandvi",
+     "written": "Dani Mandvi"
+    },
+    {
+     "left": null,
+     "name": "Lucy",
+     "written": "Lucy"
+    },
+    {
+     "left": null,
+     "name": "Megan Nowland",
+     "written": "Megan Nowland"
+    },
+    {
+     "left": null,
+     "name": "George O'Malley",
+     "written": "George O'Malley"
+    },
+    {
+     "left": null,
+     "name": "Claire (Intern)",
+     "written": "Claire"
+    },
+    {
+     "left": null,
+     "name": "Mitch",
+     "written": "Mitch"
+    },
+    {
+     "left": null,
+     "name": "Leo Byrider",
+     "written": "Leo Byrider"
+    },
+    {
+     "left": null,
+     "name": "Graciella Guzman",
+     "written": "Graciella Guzman"
+    },
+    {
+     "left": null,
+     "name": "Laura",
+     "written": "Laura"
+    },
+    {
+     "left": null,
+     "name": null,
+     "written": "James"
+    },
+    {
+     "left": null,
+     "name": "Pierce Halley",
+     "written": "Pierce Halley"
+    },
+    {
+     "left": {
+      "how": "quit",
+      "page": "Haunt You Every Day"
+     },
+     "name": "Norman Shales",
+     "written": "Norman Shales"
+    },
+    {
+     "left": {
+      "how": "quit",
+      "page": "Before and After"
+     },
+     "name": "Sadie Harris",
+     "written": "Sadie Harris"
+    },
+    {
+     "left": null,
+     "name": "Pierce Halley",
+     "written": "Pierce Halley"
+    },
+    {
+     "left": null,
+     "name": "Graciella Guzman",
+     "written": "Graciella Guzman"
+    },
+    {
+     "left": null,
+     "name": "Dani Mandvi",
+     "written": "Dani Mandvi"
+    },
+    {
+     "left": null,
+     "name": "Intern Lisa",
+     "written": "Lisa"
+    }
+   ],
+   "seasons": "Seasons 4 and 5"
+  },
+  {
+   "interns": [
+    {
+     "left": null,
+     "name": "Logan",
+     "written": "​Logan"
+    },
+    {
+     "left": null,
+     "name": "Morgan Peterson",
+     "written": "​Dr. Morgan Peterson"
+    }
+   ],
+   "seasons": "Season 8"
+  },
+  {
+   "interns": [
+    {
+     "left": null,
+     "name": "Jo Wilson",
+     "written": "Jo Wilson"
+    },
+    {
+     "left": null,
+     "name": "Shane Ross",
+     "written": "Shane Ross"
+    },
+    {
+     "left": null,
+     "name": "Leah Murphy",
+     "written": "Leah Murphy"
+    },
+    {
+     "left": null,
+     "name": "Stephanie Edwards",
+     "written": "Stephanie Edwards"
+    },
+    {
+     "left": {
+      "how": "died",
+      "page": "I Want You With Me"
+     },
+     "name": "Heather Brooks",
+     "written": "Heather Brooks"
+    },
+    {
+     "left": null,
+     "name": null,
+     "written": "Susan"
+    },
+    {
+     "left": null,
+     "name": null,
+     "written": "Tina"
+    },
+    {
+     "left": null,
+     "name": null,
+     "written": "Stacey"
+    },
+    {
+     "left": null,
+     "name": null,
+     "written": "Irene"
+    }
+   ],
+   "seasons": "Seasons 9 and 10"
+  },
+  {
+   "interns": [
+    {
+     "left": null,
+     "name": "Andrew DeLuca",
+     "written": "Andrew DeLuca"
+    },
+    {
+     "left": null,
+     "name": "Isaac Cross",
+     "written": "Isaac Cross"
+    },
+    {
+     "left": null,
+     "name": "Audrey Shaw",
+     "written": "Audrey Shaw"
+    },
+    {
+     "left": null,
+     "name": "Mitchell Spencer",
+     "written": "Mitchell Spencer"
+    },
+    {
+     "left": null,
+     "name": "Hannah Brody",
+     "written": "Hannah Brody"
+    },
+    {
+     "left": null,
+     "name": "Jason Mills",
+     "written": "Jason Mills"
+    },
+    {
+     "left": null,
+     "name": "Jessica Pahlavi",
+     "written": "Jessica Pahlavi"
+    },
+    {
+     "left": null,
+     "name": "Intern James",
+     "written": "James"
+    }
+   ],
+   "seasons": "Seasons 11 to 13"
+  },
+  {
+   "interns": [
+    {
+     "left": {
+      "how": "left",
+      "page": "Beautiful Dreamer"
+     },
+     "name": "Sam Bello",
+     "written": "Sam Bello"
+    },
+    {
+     "left": null,
+     "name": "Levi Schmitt",
+     "written": "Levi Schmitt"
+    },
+    {
+     "left": null,
+     "name": "Casey Parker",
+     "written": "Casey Parker"
+    },
+    {
+     "left": {
+      "how": "fired",
+      "page": "Reunited"
+     },
+     "name": "Dahlia Qadri",
+     "written": "Dahlia Qadri"
+    },
+    {
+     "left": {
+      "how": "fired",
+      "page": "Gut Feeling"
+     },
+     "name": "Vikram Roy",
+     "written": "Vikram Roy"
+    },
+    {
+     "left": null,
+     "name": "Taryn Helm",
+     "written": "Taryn Helm"
+    }
+   ],
+   "seasons": "Season 14 and 15"
+  },
+  {
+   "interns": [
+    {
+     "left": null,
+     "name": "Sara Ortiz",
+     "written": "Sara Ortiz"
+    },
+    {
+     "left": null,
+     "name": "Alma Ortiz",
+     "written": "Alma Ortiz"
+    },
+    {
+     "left": null,
+     "name": "James Chee",
+     "written": "James Chee"
+    },
+    {
+     "left": null,
+     "name": "Reza Khan",
+     "written": "Reza Khan"
+    },
+    {
+     "left": {
+      "how": "quit",
+      "page": "My Happy Ending"
+     },
+     "name": null,
+     "written": "Jensen"
+    },
+    {
+     "left": {
+      "how": "quit",
+      "page": "My Happy Ending"
+     },
+     "name": null,
+     "written": "Stewart"
+    }
+   ],
+   "seasons": "Season 17"
+  },
+  {
+   "interns": [
+    {
+     "left": null,
+     "name": "Lucas Adams",
+     "written": "Lucas Adams"
+    },
+    {
+     "left": null,
+     "name": "Simone Griffith",
+     "written": "Simone Griffith"
+    },
+    {
+     "left": null,
+     "name": "Benson Kwan",
+     "written": "Benson Kwan"
+    },
+    {
+     "left": null,
+     "name": "Jules Millin",
+     "written": "Jules Millin"
+    },
+    {
+     "left": {
+      "how": "left",
+      "page": "Drop It Like It's Hot"
+     },
+     "name": "Mika Yasuda",
+     "written": "Mika Yasuda"
+    }
+   ],
+   "seasons": "Season 19"
+  },
+  {
+   "interns": [
+    {
+     "left": null,
+     "name": "Wes Bryant",
+     "written": "Wes Bryant"
+    },
+    {
+     "left": null,
+     "name": "Naomi Lewis",
+     "written": "Naomi Lewis"
+    },
+    {
+     "left": null,
+     "name": "Harrison Meade",
+     "written": "Harrison Meade"
+    },
+    {
+     "left": null,
+     "name": "Dani Spencer",
+     "written": "Dani Spencer"
+    }
+   ],
+   "seasons": "Season 22"
+  }
+ ],
+ "minedOn": "2026-12-30",
+ "revid": 442166
+}

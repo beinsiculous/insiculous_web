@@ -90,6 +90,29 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
     )
   }
 
+  {
+    doctor.internClasses.length > 0 && (
+      <section>
+        <h2>Intern class</h2>
+        {doctor.internClasses.map((internClass) => (
+          <Fragment>
+            <h3>{internClass.seasons}</h3>
+            <ul class="grey-sloan-facts">
+              {internClass.interns.map((intern) => (
+                <li>
+                  {intern.slug === doctor.slug ? <strong>{intern.name}</strong> : intern.slug ? <a href={doctorPath(intern.slug)}>{intern.name}</a> : intern.name}
+                  {intern.notes.map((noted) => (
+                    <span>, {noted.note}{noted.episodeKey && <span>, <a href={episodePath(noted.episodeKey)}>“{noted.episodeTitle}”</a> ({episodeNumberOfKey(noted.episodeKey)})</span>}</span>
+                  ))}
+                </li>
+              ))}
+            </ul>
+          </Fragment>
+        ))}
+      </section>
+    )
+  }
+
   <h2>Cases by specialty</h2>
   <GreySloanStats stats={statsOf(doctor)} shows={`${doctor.name}’s cases by specialty`} />
   <details class="grey-sloan-see-all">

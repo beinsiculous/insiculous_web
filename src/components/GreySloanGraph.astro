@@ -1,0 +1,61 @@
+---
+// The markup of a graph: its controls, its lines and its dots, already placed. src/lib/grey-sloan/graph-view.ts
+// brings it alive in the browser and finds everything here by its id, so a page holds one graph. Without
+// the script it is a picture of links that scrolls inside its frame. The search slot sits before the slider.
+import GreySloanPortrait from './GreySloanPortrait.astro';
+
+interface Props {
+  width: number;
+  height: number;
+  /** In the order of the ties handed to graphView. */
+  lines: { x1: number; y1: number; x2: number; y2: number; kind: string; width: string; hidden: boolean }[];
+  dots: { href: string; name: string; picture: string | null; x: number; y: number }[];
+  /** The slider's sentence, around its value in words: 'Lines from', '40 episodes', 'together'. */
+  slider: { before: string; said: string; after: string; value: number; most: number };
+}
+
+const { width, height, lines, dots, slider } = Astro.props;
+---
+
+<div class="grey-sloan-graph-controls">
+  <slot name="search" />
+  <label>
+    <span>{slider.before} <output id="graph-from-said">{slider.said}</output> {slider.after}</span>
+    <input type="range" id="graph-from" min="1" max={slider.most} value={slider.value} />
+  </label>
+  <span class="zoom">
+    <button type="button" id="graph-out" aria-label="Move out">−</button>
+    <button type="button" id="graph-in" aria-label="Move in">+</button>
+    <button type="button" id="graph-fit">Show all</button>
+  </span>
+</div>
+
+<slot name="found" />
+
+<div class="grey-sloan-graph" id="graph">
+  <div class="world" style={`width: ${width}px; height: ${height}px`}>
+    <svg width={width} height={height} aria-hidden="true">
+      {
+        lines.map((line) => (
+          <line
+            x1={line.x1.toFixed(1)}
+            y1={line.y1.toFixed(1)}
+            x2={line.x2.toFixed(1)}
+            y2={line.y2.toFixed(1)}
+            class={line.kind}
+            stroke-width={line.width}
+            style={line.hidden ? 'display: none' : undefined}
+          />
+        ))
+      }
+    </svg>
+    {
+      dots.map((dot) => (
+        <a class="dot" href={dot.href} draggable="false" style={`left: ${dot.x.toFixed(1)}px; top: ${dot.y.toFixed(1)}px`}>
+          <GreySloanPortrait picture={dot.picture} size={48} />
+          <span class="name">{dot.name}</span>
+        </a>
+      ))
+    }
+  </div>
+</div>

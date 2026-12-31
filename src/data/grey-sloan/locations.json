@@ -1,0 +1,8294 @@
+[
+ {
+  "name": "Grey Sloan Memorial Hospital",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alicia Krause",
+    "seen": [],
+    "slug": "alicia-krause"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alma Ortiz",
+    "seen": [],
+    "slug": "alma-ortiz"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Amelia Shepherd",
+    "seen": [],
+    "slug": "amelia-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Andrew DeLuca",
+    "seen": [],
+    "slug": "andrew-deluca"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "April Kepner",
+    "seen": [],
+    "slug": "april-kepner"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Arizona Robbins",
+    "seen": [],
+    "slug": "arizona-robbins"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Atticus Lincoln",
+    "seen": [],
+    "slug": "atticus-lincoln"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ben Warren",
+    "seen": [],
+    "slug": "ben-warren"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Benson Kwan",
+    "seen": [],
+    "slug": "benson-kwan"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Blake Simms",
+    "seen": [],
+    "slug": "blake-simms"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Carina DeLuca",
+    "seen": [],
+    "slug": "carina-deluca"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Casey Parker",
+    "seen": [],
+    "slug": "casey-parker"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Catherine Fox",
+    "seen": [],
+    "slug": "catherine-fox"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Connie Ryan",
+    "seen": [],
+    "slug": "connie-ryan"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cormac Hayes",
+    "seen": [],
+    "slug": "cormac-hayes"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cynthia Cole",
+    "seen": [],
+    "slug": "cynthia-cole"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Dahlia Qadri",
+    "seen": [],
+    "slug": "dahlia-qadri"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "David Beckman",
+    "seen": [],
+    "slug": "david-beckman"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Dr. Alma",
+    "seen": [],
+    "slug": "dr-alma"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Dr. Hundley",
+    "seen": [],
+    "slug": "dr-hundley"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Dr. Siegel",
+    "seen": [],
+    "slug": "dr-siegel"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Eliza Minnick",
+    "seen": [],
+    "slug": "eliza-minnick"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Gerald Knox",
+    "seen": [],
+    "slug": "gerald-knox"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Graham Maddox",
+    "seen": [],
+    "slug": "graham-maddox"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Hannah Brody",
+    "seen": [],
+    "slug": "hannah-brody"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Heather Brooks",
+    "seen": [],
+    "slug": "heather-brooks"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Izzie Stevens",
+    "seen": [],
+    "slug": "izzie-stevens"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jackson Avery",
+    "seen": [],
+    "slug": "jackson-avery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "James Chee",
+    "seen": [],
+    "slug": "james-chee"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jason Myers",
+    "seen": [],
+    "slug": "jason-myers"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jeff Russell",
+    "seen": [],
+    "slug": "jeff-russell"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jim Nelson",
+    "seen": [],
+    "slug": "jim-nelson"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jo Wilson",
+    "seen": [],
+    "slug": "jo-wilson"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jordan Wright",
+    "seen": [],
+    "slug": "jordan-wright-character"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jules Millin",
+    "seen": [],
+    "slug": "jules-millin"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Leah Murphy",
+    "seen": [],
+    "slug": "leah-murphy"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Levi Schmitt",
+    "seen": [],
+    "slug": "levi-schmitt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lexie Grey",
+    "seen": [],
+    "slug": "lexie-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lucas Adams",
+    "seen": [],
+    "slug": "lucas-adams"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lynne Cohen",
+    "seen": [],
+    "slug": "lynne-cohen"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mabel Tseng",
+    "seen": [],
+    "slug": "mabel-tseng"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Maggie Pierce",
+    "seen": [],
+    "slug": "maggie-pierce"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mark Sloan",
+    "seen": [],
+    "slug": "mark-sloan"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Megan Hunt",
+    "seen": [],
+    "slug": "megan-hunt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Michelle Lin",
+    "seen": [],
+    "slug": "michelle-lin"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mika Yasuda",
+    "seen": [],
+    "slug": "mika-yasuda"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Monica Beltran",
+    "seen": [],
+    "slug": "monica-beltran"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Nathan Riggs",
+    "seen": [],
+    "slug": "nathan-riggs"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Nick Marsh",
+    "seen": [],
+    "slug": "nick-marsh"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Nico Kim",
+    "seen": [],
+    "slug": "nico-kim"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Nicole Herman",
+    "seen": [],
+    "slug": "nicole-herman"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Norman Russo",
+    "seen": [],
+    "slug": "norman-russo"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Penelope Blake",
+    "seen": [],
+    "slug": "penelope-blake"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Raj Sen",
+    "seen": [],
+    "slug": "raj-sen"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Reza Khan",
+    "seen": [],
+    "slug": "reza-khan"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Sam Bello",
+    "seen": [],
+    "slug": "sam-bello"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Sara Ortiz",
+    "seen": [],
+    "slug": "sara-ortiz"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Scott Marcus",
+    "seen": [],
+    "slug": "scott-marcus"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Shane Ross",
+    "seen": [],
+    "slug": "shane-ross"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Simone Griffith",
+    "seen": [],
+    "slug": "simone-griffith"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Stephanie Edwards",
+    "seen": [],
+    "slug": "stephanie-edwards"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Taryn Helm",
+    "seen": [],
+    "slug": "taryn-helm"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Teddy Altman",
+    "seen": [],
+    "slug": "teddy-altman"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Tom Koracick",
+    "seen": [],
+    "slug": "tom-koracick"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Vikram Roy",
+    "seen": [],
+    "slug": "vikram-roy"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Walter Carr",
+    "seen": [],
+    "slug": "walter-carr"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Winston Ndugu",
+    "seen": [],
+    "slug": "winston-ndugu"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Zander Perez",
+    "seen": [],
+    "slug": "zander-perez"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 15x7",
+     "episodeTitle": "Anybody Have a Map?",
+     "order": 445
+    },
+    "kind": "patient",
+    "name": "Frankie Shavelson",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 15x9",
+     "episodeTitle": "Shelter from the Storm",
+     "order": 449
+    },
+    "kind": "patient",
+    "name": "Jed Lundberg",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/eb/GA918GSMH.png/revision/latest?cb=20130907140604",
+  "slug": "grey-sloan-memorial-hospital",
+  "wikiTitle": "Grey Sloan Memorial Hospital"
+ },
+ {
+  "name": "Meredith’s House",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Amelia Shepherd",
+    "seen": [],
+    "slug": "amelia-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Andrew DeLuca",
+    "seen": [],
+    "slug": "andrew-deluca"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "April Kepner",
+    "seen": [],
+    "slug": "april-kepner"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Arizona Robbins",
+    "seen": [],
+    "slug": "arizona-robbins"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Atticus Lincoln",
+    "seen": [],
+    "slug": "atticus-lincoln"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ben Warren",
+    "seen": [],
+    "slug": "ben-warren"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Benson Kwan",
+    "seen": [],
+    "slug": "benson-kwan"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Carina DeLuca",
+    "seen": [],
+    "slug": "carina-deluca"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ellis Grey",
+    "seen": [],
+    "slug": "ellis-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "George O’Malley",
+    "seen": [],
+    "slug": "george-o-malley"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Isaac Cross",
+    "seen": [],
+    "slug": "isaac-cross"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Izzie Stevens",
+    "seen": [],
+    "slug": "izzie-stevens"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jackson Avery",
+    "seen": [],
+    "slug": "jackson-avery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jo Wilson",
+    "seen": [],
+    "slug": "jo-wilson"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jules Millin",
+    "seen": [],
+    "slug": "jules-millin"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Leah Murphy",
+    "seen": [],
+    "slug": "leah-murphy"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Levi Schmitt",
+    "seen": [],
+    "slug": "levi-schmitt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lexie Grey",
+    "seen": [],
+    "slug": "lexie-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lucas Adams",
+    "seen": [],
+    "slug": "lucas-adams"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lucy Fields",
+    "seen": [],
+    "slug": "lucy-fields"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Maggie Pierce",
+    "seen": [],
+    "slug": "maggie-pierce"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mark Sloan",
+    "seen": [],
+    "slug": "mark-sloan"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mika Yasuda",
+    "seen": [],
+    "slug": "mika-yasuda"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Nathan Riggs",
+    "seen": [],
+    "slug": "nathan-riggs"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Nick Marsh",
+    "seen": [],
+    "slug": "nick-marsh"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Penelope Blake",
+    "seen": [],
+    "slug": "penelope-blake"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Preston Burke",
+    "seen": [],
+    "slug": "preston-burke"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Sadie Harris",
+    "seen": [],
+    "slug": "sadie-harris"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Shane Ross",
+    "seen": [],
+    "slug": "shane-ross"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Simone Griffith",
+    "seen": [],
+    "slug": "simone-griffith"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Stephanie Edwards",
+    "seen": [],
+    "slug": "stephanie-edwards"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Taryn Helm",
+    "seen": [],
+    "slug": "taryn-helm"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Teddy Altman",
+    "seen": [],
+    "slug": "teddy-altman"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Tom Koracick",
+    "seen": [],
+    "slug": "tom-koracick"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Winston Ndugu",
+    "seen": [],
+    "slug": "winston-ndugu"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 15x8",
+     "episodeTitle": "Blowin' in the Wind",
+     "order": 447
+    },
+    "kind": "patient",
+    "name": "Betty Nelson",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 21x4",
+     "episodeTitle": "This One’s for the Girls",
+     "order": 645
+    },
+    "kind": "patient",
+    "name": "Chloe Yasuda",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 9x24",
+     "episodeTitle": "Perfect Storm",
+     "order": 303
+    },
+    "kind": "patient",
+    "name": "Derek Bailey Shepherd",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 13x12",
+     "episodeTitle": "None of Your Business",
+     "order": 387
+    },
+    "kind": "patient",
+    "name": "Diane Pierce",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 13x2",
+     "episodeTitle": "Catastrophe and the Cure",
+     "order": 377
+    },
+    "kind": "patient",
+    "name": "Harriet Kepner-Avery",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 2x1",
+     "episodeTitle": "Raindrops Keep Falling On My Head",
+     "order": 9
+    },
+    "kind": "patient",
+    "name": "Joe",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 14x21",
+     "episodeTitle": "Bad Reputation",
+     "order": 426
+    },
+    "kind": "patient",
+    "name": "Leo Hunt",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 20x10",
+     "episodeTitle": "Burn It Down",
+     "order": 640
+    },
+    "kind": "patient",
+    "name": "Molly Tran",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 3x20",
+     "episodeTitle": "Second Choices",
+     "order": 168
+    },
+    "kind": "patient",
+    "name": "Oliver",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 3x15",
+     "episodeTitle": "Walk on Water",
+     "order": 50
+    },
+    "kind": "patient",
+    "name": "Rebecca Pope",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 18x1",
+     "episodeTitle": "Here Comes the Sun",
+     "order": 547
+    },
+    "kind": "patient",
+    "name": "Scout Derek Shepherd Lincoln",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 6x10",
+     "episodeTitle": "Holidaze",
+     "order": 146
+    },
+    "kind": "patient",
+    "name": "Sloan Riley",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 7x18",
+     "episodeTitle": "Song Beneath the Song",
+     "order": 211
+    },
+    "kind": "patient",
+    "name": "Sofia Robbin Sloan Torres",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 3x22",
+     "episodeTitle": "The Other Side of This Life",
+     "order": 57
+    },
+    "kind": "patient",
+    "name": "Susan Grey",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 4x8",
+     "episodeTitle": "Forever Young",
+     "order": 74
+    },
+    "kind": "patient",
+    "name": "Thatcher Grey",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 19x20",
+     "episodeTitle": "Happily Ever After?",
+     "order": 621
+    },
+    "kind": "patient",
+    "name": "Trey Delgado",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 3x7",
+     "episodeTitle": "Where the Boys Are",
+     "order": 42
+    },
+    "kind": "patient",
+    "name": "Walter",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 7x20",
+     "episodeTitle": "White Wedding",
+     "order": 215
+    },
+    "kind": "patient",
+    "name": "Zola Grey Shepherd",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ee/MeredithsHouse.png/revision/latest?cb=20170331111526",
+  "slug": "meredith-s-house",
+  "wikiTitle": "Meredith's House"
+ },
+ {
+  "name": "Seattle Grace Mercy West Hospital",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Amelia Shepherd",
+    "seen": [],
+    "slug": "amelia-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "April Kepner",
+    "seen": [],
+    "slug": "april-kepner"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Arizona Robbins",
+    "seen": [],
+    "slug": "arizona-robbins"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ben Warren",
+    "seen": [],
+    "slug": "ben-warren"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Catherine Fox",
+    "seen": [],
+    "slug": "catherine-fox"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Charles Percy",
+    "seen": [],
+    "slug": "charles-percy"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "David Moore",
+    "seen": [],
+    "slug": "david-moore"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Dr. McQueen",
+    "seen": [],
+    "slug": "dr-mcqueen"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Dr. Russell",
+    "seen": [],
+    "slug": "dr-russell"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Dr. Schacter",
+    "seen": [],
+    "slug": "dr-schacter"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Dr. Thompson",
+    "seen": [],
+    "slug": "dr-thompson"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Elizabeth Chen",
+    "seen": [],
+    "slug": "elizabeth-chen"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Gerald Knox",
+    "seen": [],
+    "slug": "gerald-knox"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Graciella Guzman",
+    "seen": [],
+    "slug": "graciella-guzman"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Heather Brooks",
+    "seen": [],
+    "slug": "heather-brooks"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Helen Fincher",
+    "seen": [],
+    "slug": "helen-fincher"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Izzie Stevens",
+    "seen": [],
+    "slug": "izzie-stevens"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jackson Avery",
+    "seen": [],
+    "slug": "jackson-avery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jason Myers",
+    "seen": [],
+    "slug": "jason-myers"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jeff Russell",
+    "seen": [],
+    "slug": "jeff-russell"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jennifer Stanley",
+    "seen": [],
+    "slug": "jennifer-stanley"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jim Nelson",
+    "seen": [],
+    "slug": "jim-nelson"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jo Wilson",
+    "seen": [],
+    "slug": "jo-wilson"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Katharine Wyatt",
+    "seen": [],
+    "slug": "katharine-wyatt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Kevin Fisher",
+    "seen": [],
+    "slug": "kevin-fisher"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Leah Murphy",
+    "seen": [],
+    "slug": "leah-murphy"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lexie Grey",
+    "seen": [],
+    "slug": "lexie-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Logan",
+    "seen": [],
+    "slug": "logan"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lucy Fields",
+    "seen": [],
+    "slug": "lucy-fields"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mark Sloan",
+    "seen": [],
+    "slug": "mark-sloan"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Megan Nowland",
+    "seen": [],
+    "slug": "megan-nowland"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Morgan Peterson",
+    "seen": [],
+    "slug": "morgan-peterson"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Rebecca Swender",
+    "seen": [],
+    "slug": "rebecca-swender"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Reed Adamson",
+    "seen": [],
+    "slug": "reed-adamson"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Robert Stark",
+    "seen": [],
+    "slug": "robert-stark"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Shane Ross",
+    "seen": [],
+    "slug": "shane-ross"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Stephanie Edwards",
+    "seen": [],
+    "slug": "stephanie-edwards"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Steve Mostow",
+    "seen": [],
+    "slug": "steve-mostow"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Surgeon Dave",
+    "seen": [],
+    "slug": "surgeon-dave"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Teddy Altman",
+    "seen": [],
+    "slug": "teddy-altman"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 6x9",
+     "episodeTitle": "New History",
+     "order": 144
+    },
+    "kind": "patient",
+    "name": "Gary Clark",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 7x10",
+     "episodeTitle": "Adrift and at Peace",
+     "order": 195
+    },
+    "kind": "patient",
+    "name": "Henry Burton",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 3x21",
+     "episodeTitle": "Desire",
+     "order": 56
+    },
+    "kind": "patient",
+    "name": "Lawrence Jennings",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/18/Hospital.jpg/revision/latest?cb=20081209193856",
+  "slug": "seattle-grace-mercy-west-hospital",
+  "wikiTitle": "Seattle Grace Mercy West Hospital"
+ },
+ {
+  "name": "Seattle Grace Hospital",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Amir",
+    "seen": [],
+    "slug": "amir"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Arizona Robbins",
+    "seen": [],
+    "slug": "arizona-robbins"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Dr. Domner",
+    "seen": [],
+    "slug": "dr-domner"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Dr. Hoffman",
+    "seen": [],
+    "slug": "dr-hoffman"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Dr. Knox",
+    "seen": [],
+    "slug": "dr-knox-ob-gyn"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Dr. Pinosky",
+    "seen": [],
+    "slug": "dr-pinosky"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "E. Gendall",
+    "seen": [],
+    "slug": "e-gendall"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ellis Grey",
+    "seen": [],
+    "slug": "ellis-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Erica Hahn",
+    "seen": [],
+    "slug": "erica-hahn"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "George O’Malley",
+    "seen": [],
+    "slug": "george-o-malley"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Harry Victor",
+    "seen": [],
+    "slug": "harry-victor"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Izzie Stevens",
+    "seen": [],
+    "slug": "izzie-stevens"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jeremy Bennett",
+    "seen": [],
+    "slug": "jeremy-bennett"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jim Nelson",
+    "seen": [],
+    "slug": "jim-nelson"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jordan Kenley",
+    "seen": [],
+    "slug": "jordan-kenley"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Katharine Wyatt",
+    "seen": [],
+    "slug": "katharine-wyatt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Kevin Fisher",
+    "seen": [],
+    "slug": "kevin-fisher"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lexie Grey",
+    "seen": [],
+    "slug": "lexie-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Margaret Campbell",
+    "seen": [],
+    "slug": "margaret-campbell"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mark Sloan",
+    "seen": [],
+    "slug": "mark-sloan"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Megan Nowland",
+    "seen": [],
+    "slug": "megan-nowland"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Nicole Baylow",
+    "seen": [],
+    "slug": "nicole-baylow"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Paul Kay",
+    "seen": [],
+    "slug": "paul-kay"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Preston Burke",
+    "seen": [],
+    "slug": "preston-burke"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Raj Sen",
+    "seen": [],
+    "slug": "raj-sen"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Rebecca Swender",
+    "seen": [],
+    "slug": "rebecca-swender"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Sadie Harris",
+    "seen": [],
+    "slug": "sadie-harris"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Steve Mostow",
+    "seen": [],
+    "slug": "steve-mostow"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Vincent Orsen",
+    "seen": [],
+    "slug": "vincent-orsen"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Virginia Dixon",
+    "seen": [],
+    "slug": "virginia-dixon"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 1x4",
+     "episodeTitle": "No Man’s Land",
+     "order": 3
+    },
+    "kind": "patient",
+    "name": "Elizabeth Fallon",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 3x21",
+     "episodeTitle": "Desire",
+     "order": 56
+    },
+    "kind": "patient",
+    "name": "Lawrence Jennings",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 3x14",
+     "episodeTitle": "Wishin' and Hopin'",
+     "order": 49
+    },
+    "kind": "patient",
+    "name": "Olivia Jankovic",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/18/Hospital.jpg/revision/latest?cb=20081209193856",
+  "slug": "seattle-grace-hospital",
+  "wikiTitle": "Seattle Grace Hospital"
+ },
+ {
+  "name": "Europe",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Andrew DeLuca",
+    "seen": [],
+    "slug": "andrew-deluca"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Andrew Perkins",
+    "seen": [],
+    "slug": "andrew-perkins"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Carina DeLuca",
+    "seen": [],
+    "slug": "carina-deluca"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cormac Hayes",
+    "seen": [],
+    "slug": "cormac-hayes"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ellis Grey",
+    "seen": [],
+    "slug": "ellis-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Megan Hunt",
+    "seen": [],
+    "slug": "megan-hunt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Preston Burke",
+    "seen": [],
+    "slug": "preston-burke"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Sadie Harris",
+    "seen": [],
+    "slug": "sadie-harris"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Sam Bello",
+    "seen": [],
+    "slug": "sam-bello"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Shane Ross",
+    "seen": [],
+    "slug": "shane-ross"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Taryn Helm",
+    "seen": [],
+    "slug": "taryn-helm"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Teddy Altman",
+    "seen": [],
+    "slug": "teddy-altman"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x17",
+     "episodeTitle": "Life on Mars?",
+     "order": 500
+    },
+    "kind": "patient",
+    "name": "Brad Spencer",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 6x1",
+     "episodeTitle": "Good Mourning",
+     "order": 130
+    },
+    "kind": "patient",
+    "name": "Clara Ferguson",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 3x12",
+     "episodeTitle": "Best Laid Plans",
+     "order": 153
+    },
+    "kind": "patient",
+    "name": "Colin Bowman",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 15x25",
+     "episodeTitle": "Jump Into the Fog",
+     "order": 474
+    },
+    "kind": "patient",
+    "name": "Frances Pinfield",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 4x4",
+     "episodeTitle": "The Heart of the Matter",
+     "order": 67
+    },
+    "kind": "patient",
+    "name": "Gretchen Bitzer",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 15x20",
+     "episodeTitle": "The Whole Package",
+     "order": 464
+    },
+    "kind": "patient",
+    "name": "Gus Carter",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 7x10",
+     "episodeTitle": "Adrift and at Peace",
+     "order": 195
+    },
+    "kind": "patient",
+    "name": "Henry Burton",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 6x13",
+     "episodeTitle": "In Which We Say Goodbye",
+     "order": 290
+    },
+    "kind": "patient",
+    "name": "Holly",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x4",
+     "episodeTitle": "Past Tense",
+     "order": 92
+    },
+    "kind": "patient",
+    "name": "Meg Porter",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 5x22",
+     "episodeTitle": "What a Difference a Day Makes",
+     "order": 127
+    },
+    "kind": "patient",
+    "name": "Michelle",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x5",
+     "episodeTitle": "In Which Addison Finds a Showerhead",
+     "order": 68
+    },
+    "kind": "patient",
+    "name": "Pete Wilder",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x9",
+     "episodeTitle": "Know When to Fold",
+     "order": 102
+    },
+    "kind": "patient",
+    "name": "Sheldon Wallace",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x12",
+     "episodeTitle": "Homeward Bound",
+     "order": 107
+    },
+    "kind": "patient",
+    "name": "Violet Turner",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5e/Europe.png/revision/latest?cb=20150611033431",
+  "slug": "europe",
+  "wikiTitle": "Europe"
+ },
+ {
+  "name": "Jo’s Penthouse",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Amelia Shepherd",
+    "seen": [],
+    "slug": "amelia-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Andrew DeLuca",
+    "seen": [],
+    "slug": "andrew-deluca"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Atticus Lincoln",
+    "seen": [],
+    "slug": "atticus-lincoln"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ben Warren",
+    "seen": [],
+    "slug": "ben-warren"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Catherine Fox",
+    "seen": [],
+    "slug": "catherine-fox"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jackson Avery",
+    "seen": [],
+    "slug": "jackson-avery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jo Wilson",
+    "seen": [],
+    "slug": "jo-wilson"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Maggie Pierce",
+    "seen": [],
+    "slug": "maggie-pierce"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Teddy Altman",
+    "seen": [],
+    "slug": "teddy-altman"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Tom Koracick",
+    "seen": [],
+    "slug": "tom-koracick"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 6x16",
+     "episodeTitle": "Perfect Little Accident",
+     "order": 160
+    },
+    "kind": "patient",
+    "name": "Harper Avery",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 13x2",
+     "episodeTitle": "Catastrophe and the Cure",
+     "order": 377
+    },
+    "kind": "patient",
+    "name": "Harriet Kepner-Avery",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 17x3",
+     "episodeTitle": "My Happy Ending",
+     "order": 517
+    },
+    "kind": "patient",
+    "name": "Luna Wilson",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 18x1",
+     "episodeTitle": "Here Comes the Sun",
+     "order": 547
+    },
+    "kind": "patient",
+    "name": "Scout Derek Shepherd Lincoln",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x3",
+     "episodeTitle": "Reunited",
+     "order": 478
+    },
+    "kind": "patient",
+    "name": "Victoria Hughes",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/08/17x17JoPenthouse.png/revision/latest?cb=20210604132400",
+  "slug": "jo-s-penthouse",
+  "wikiTitle": "Jo's Penthouse"
+ },
+ {
+  "name": "Levi and Taryn’s Loft",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Andrew DeLuca",
+    "seen": [],
+    "slug": "andrew-deluca"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Atticus Lincoln",
+    "seen": [],
+    "slug": "atticus-lincoln"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ben Warren",
+    "seen": [],
+    "slug": "ben-warren"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Izzie Stevens",
+    "seen": [],
+    "slug": "izzie-stevens"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jackson Avery",
+    "seen": [],
+    "slug": "jackson-avery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jo Wilson",
+    "seen": [],
+    "slug": "jo-wilson"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Leah Murphy",
+    "seen": [],
+    "slug": "leah-murphy"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Levi Schmitt",
+    "seen": [],
+    "slug": "levi-schmitt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Maggie Pierce",
+    "seen": [],
+    "slug": "maggie-pierce"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Nico Kim",
+    "seen": [],
+    "slug": "nico-kim"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Penelope Blake",
+    "seen": [],
+    "slug": "penelope-blake"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Stephanie Edwards",
+    "seen": [],
+    "slug": "stephanie-edwards"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Taryn Helm",
+    "seen": [],
+    "slug": "taryn-helm"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Teddy Altman",
+    "seen": [],
+    "slug": "teddy-altman"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Tom Koracick",
+    "seen": [],
+    "slug": "tom-koracick"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 17x3",
+     "episodeTitle": "My Happy Ending",
+     "order": 517
+    },
+    "kind": "patient",
+    "name": "Luna Wilson",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d7/AlexJoLoft.png/revision/latest?cb=20150805063216",
+  "slug": "levi-and-taryn-s-loft",
+  "wikiTitle": "Levi and Taryn's Loft"
+ },
+ {
+  "name": "Addison’s House",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Amelia Shepherd",
+    "seen": [],
+    "slug": "amelia-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mark Sloan",
+    "seen": [],
+    "slug": "mark-sloan"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 4x14",
+     "episodeTitle": "Home Again",
+     "order": 205
+    },
+    "kind": "patient",
+    "name": "\"The Captain\" Montgomery",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x2",
+     "episodeTitle": "Equal and Opposite",
+     "order": 87
+    },
+    "kind": "patient",
+    "name": "Cooper Freedman",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x14",
+     "episodeTitle": "Second Chances",
+     "order": 110
+    },
+    "kind": "patient",
+    "name": "Dell Parker",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 5x11",
+     "episodeTitle": "The Standing Eight Count",
+     "order": 242
+    },
+    "kind": "patient",
+    "name": "Erica Warner",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 3x1",
+     "episodeTitle": "A Death in the Family",
+     "order": 133
+    },
+    "kind": "patient",
+    "name": "Lucas Wilder",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 5x4",
+     "episodeTitle": "Remember Me",
+     "order": 230
+    },
+    "kind": "patient",
+    "name": "Mason Warner",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 3x13",
+     "episodeTitle": "Shotgun",
+     "order": 155
+    },
+    "kind": "patient",
+    "name": "Naomi Bennett",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x5",
+     "episodeTitle": "In Which Addison Finds a Showerhead",
+     "order": 68
+    },
+    "kind": "patient",
+    "name": "Pete Wilder",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 6x5",
+     "episodeTitle": "The Next Episode",
+     "order": 276
+    },
+    "kind": "patient",
+    "name": "Raymond McCray",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x7",
+     "episodeTitle": "In Which Sam Gets Taken for a Ride",
+     "order": 73
+    },
+    "kind": "patient",
+    "name": "Sam Bennett",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x9",
+     "episodeTitle": "Know When to Fold",
+     "order": 102
+    },
+    "kind": "patient",
+    "name": "Sheldon Wallace",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 6x10",
+     "episodeTitle": "Holidaze",
+     "order": 146
+    },
+    "kind": "patient",
+    "name": "Sloan Riley",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 4x10",
+     "episodeTitle": "Just Lose It",
+     "order": 196
+    },
+    "kind": "patient",
+    "name": "Susan Grant",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x12",
+     "episodeTitle": "Homeward Bound",
+     "order": 107
+    },
+    "kind": "patient",
+    "name": "Violet Turner",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/79/PP6x07-15.jpg/revision/latest?cb=20150216013209",
+  "slug": "addison-s-house",
+  "wikiTitle": "Addison's House"
+ },
+ {
+  "name": "Lecture Room",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Amelia Shepherd",
+    "seen": [],
+    "slug": "amelia-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Catherine Fox",
+    "seen": [],
+    "slug": "catherine-fox"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ellis Grey",
+    "seen": [],
+    "slug": "ellis-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jackson Avery",
+    "seen": [],
+    "slug": "jackson-avery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mark Sloan",
+    "seen": [],
+    "slug": "mark-sloan"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Nicole Baylow",
+    "seen": [],
+    "slug": "nicole-baylow"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Nicole Herman",
+    "seen": [],
+    "slug": "nicole-herman"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Preston Burke",
+    "seen": [],
+    "slug": "preston-burke"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 6x15",
+     "episodeTitle": "The Time Warp",
+     "order": 158
+    },
+    "kind": "patient",
+    "name": "Alicia Tatum",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 2x13",
+     "episodeTitle": "Begin the Begin",
+     "order": 21
+    },
+    "kind": "patient",
+    "name": "Denny Duquette, Jr.",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 6x15",
+     "episodeTitle": "The Time Warp",
+     "order": 158
+    },
+    "kind": "patient",
+    "name": "Phillip Nichols",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 4x5",
+     "episodeTitle": "Haunt You Every Day",
+     "order": 69
+    },
+    "kind": "patient",
+    "name": "Ryan",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 6x15",
+     "episodeTitle": "The Time Warp",
+     "order": 158
+    },
+    "kind": "patient",
+    "name": "Sunder Atluri",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8c/11x13-12.jpg/revision/latest?cb=20150219033632",
+  "slug": "lecture-room",
+  "wikiTitle": "Lecture Room"
+ },
+ {
+  "name": "Elevators",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Amelia Shepherd",
+    "seen": [],
+    "slug": "amelia-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Andrew DeLuca",
+    "seen": [],
+    "slug": "andrew-deluca"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Arizona Robbins",
+    "seen": [],
+    "slug": "arizona-robbins"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "George O’Malley",
+    "seen": [],
+    "slug": "george-o-malley"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mark Sloan",
+    "seen": [],
+    "slug": "mark-sloan"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Taryn Helm",
+    "seen": [],
+    "slug": "taryn-helm"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Teddy Altman",
+    "seen": [],
+    "slug": "teddy-altman"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 11x24",
+     "episodeTitle": "Time Stops",
+     "order": 350
+    },
+    "kind": "patient",
+    "name": "Joan Paulson",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 11x24",
+     "episodeTitle": "Time Stops",
+     "order": 350
+    },
+    "kind": "patient",
+    "name": "Keith Gardner",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 7x18",
+     "episodeTitle": "Song Beneath the Song",
+     "order": 211
+    },
+    "kind": "patient",
+    "name": "Sofia Robbin Sloan Torres",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/70/BringthePain-ElevatorSurgery.jpg/revision/latest?cb=20090614092905",
+  "slug": "elevators",
+  "wikiTitle": "Elevators"
+ },
+ {
+  "name": "Boston",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "April Kepner",
+    "seen": [],
+    "slug": "april-kepner"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ellis Grey",
+    "seen": [],
+    "slug": "ellis-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jackson Avery",
+    "seen": [],
+    "slug": "jackson-avery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Maggie Pierce",
+    "seen": [],
+    "slug": "maggie-pierce"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Tom Koracick",
+    "seen": [],
+    "slug": "tom-koracick"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Winston Ndugu",
+    "seen": [],
+    "slug": "winston-ndugu"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 5x22",
+     "episodeTitle": "Gone, Baby, Gone",
+     "order": 265
+    },
+    "kind": "patient",
+    "name": "Christopher Shepherd",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 9x24",
+     "episodeTitle": "Perfect Storm",
+     "order": 303
+    },
+    "kind": "patient",
+    "name": "Derek Bailey Shepherd",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 13x12",
+     "episodeTitle": "None of Your Business",
+     "order": 387
+    },
+    "kind": "patient",
+    "name": "Diane Pierce",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 18x14",
+     "episodeTitle": "Road Trippin'",
+     "order": 573
+    },
+    "kind": "patient",
+    "name": "Fernanda Lima",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 13x2",
+     "episodeTitle": "Catastrophe and the Cure",
+     "order": 377
+    },
+    "kind": "patient",
+    "name": "Harriet Kepner-Avery",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 8x20",
+     "episodeTitle": "The Girl with No Name",
+     "order": 258
+    },
+    "kind": "patient",
+    "name": "Holly Wheeler",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 19x6",
+     "episodeTitle": "Thunderstruck",
+     "order": 595
+    },
+    "kind": "patient",
+    "name": "Tessa Hobbes",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 7x20",
+     "episodeTitle": "White Wedding",
+     "order": 215
+    },
+    "kind": "patient",
+    "name": "Zola Grey Shepherd",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/20/19x20Boston.png/revision/latest?cb=20230528111033",
+  "slug": "boston",
+  "wikiTitle": "Boston"
+ },
+ {
+  "name": "Chapel",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Amelia Shepherd",
+    "seen": [],
+    "slug": "amelia-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "April Kepner",
+    "seen": [],
+    "slug": "april-kepner"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Arizona Robbins",
+    "seen": [],
+    "slug": "arizona-robbins"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Izzie Stevens",
+    "seen": [],
+    "slug": "izzie-stevens"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jackson Avery",
+    "seen": [],
+    "slug": "jackson-avery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jo Wilson",
+    "seen": [],
+    "slug": "jo-wilson"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Stephanie Edwards",
+    "seen": [],
+    "slug": "stephanie-edwards"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x15",
+     "episodeTitle": "Acceptance",
+     "order": 112
+    },
+    "kind": "patient",
+    "name": "Archer Montgomery",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 11x11",
+     "episodeTitle": "All I Could Do Was Cry",
+     "order": 338
+    },
+    "kind": "patient",
+    "name": "Samuel Norbert Avery",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b6/5x15-12.jpg/revision/latest?cb=20180401130051",
+  "slug": "chapel",
+  "wikiTitle": "Chapel"
+ },
+ {
+  "name": "Derek’s Trailer",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Amelia Shepherd",
+    "seen": [],
+    "slug": "amelia-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Arizona Robbins",
+    "seen": [],
+    "slug": "arizona-robbins"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Erica Hahn",
+    "seen": [],
+    "slug": "erica-hahn"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Izzie Stevens",
+    "seen": [],
+    "slug": "izzie-stevens"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lucy Fields",
+    "seen": [],
+    "slug": "lucy-fields"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mark Sloan",
+    "seen": [],
+    "slug": "mark-sloan"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/af/Derek%27sTrailer.jpg/revision/latest?cb=20090814180306",
+  "slug": "derek-s-trailer",
+  "wikiTitle": "Derek's Trailer"
+ },
+ {
+  "name": "Mercy West Medical Center",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "April Kepner",
+    "seen": [],
+    "slug": "april-kepner"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ben Warren",
+    "seen": [],
+    "slug": "ben-warren"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Catherine Fox",
+    "seen": [],
+    "slug": "catherine-fox"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Charles Percy",
+    "seen": [],
+    "slug": "charles-percy"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Erica Hahn",
+    "seen": [],
+    "slug": "erica-hahn"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "George O’Malley",
+    "seen": [],
+    "slug": "george-o-malley"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jackson Avery",
+    "seen": [],
+    "slug": "jackson-avery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Preston Burke",
+    "seen": [],
+    "slug": "preston-burke"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Reed Adamson",
+    "seen": [],
+    "slug": "reed-adamson"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 9x17",
+     "episodeTitle": "Transplant Wasteland",
+     "order": 296
+    },
+    "kind": "patient",
+    "name": "Bradley Parker",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 2x24",
+     "episodeTitle": "Damage Case",
+     "order": 32
+    },
+    "kind": "patient",
+    "name": "Marshall Stone",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/df/MercyWestMedicalCenter.png/revision/latest?cb=20090818133750",
+  "slug": "mercy-west-medical-center",
+  "wikiTitle": "Mercy West Medical Center"
+ },
+ {
+  "name": "Meredith’s Beach",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Andrew DeLuca",
+    "seen": [],
+    "slug": "andrew-deluca"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Arizona Robbins",
+    "seen": [],
+    "slug": "arizona-robbins"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cormac Hayes",
+    "seen": [],
+    "slug": "cormac-hayes"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "George O’Malley",
+    "seen": [],
+    "slug": "george-o-malley"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lexie Grey",
+    "seen": [],
+    "slug": "lexie-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mark Sloan",
+    "seen": [],
+    "slug": "mark-sloan"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 9x24",
+     "episodeTitle": "Perfect Storm",
+     "order": 303
+    },
+    "kind": "patient",
+    "name": "Derek Bailey Shepherd",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 8x8",
+     "episodeTitle": "Heart-Shaped Box",
+     "order": 233
+    },
+    "kind": "patient",
+    "name": "Louise O’Malley",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 7x20",
+     "episodeTitle": "White Wedding",
+     "order": 215
+    },
+    "kind": "patient",
+    "name": "Zola Grey Shepherd",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/17x01-2.jpg/revision/latest?cb=20201113055256",
+  "slug": "meredith-s-beach",
+  "wikiTitle": "Meredith's Beach"
+ },
+ {
+  "name": "New York",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Arizona Robbins",
+    "seen": [],
+    "slug": "arizona-robbins"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lucas Adams",
+    "seen": [],
+    "slug": "lucas-adams"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mark Sloan",
+    "seen": [],
+    "slug": "mark-sloan"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Penelope Blake",
+    "seen": [],
+    "slug": "penelope-blake"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 3x10",
+     "episodeTitle": "Blowups",
+     "order": 149
+    },
+    "kind": "patient",
+    "name": "Betsey Parker",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x5",
+     "episodeTitle": "In Which Addison Finds a Showerhead",
+     "order": 68
+    },
+    "kind": "patient",
+    "name": "Maya Bennett",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 3x13",
+     "episodeTitle": "Shotgun",
+     "order": 155
+    },
+    "kind": "patient",
+    "name": "Naomi Bennett",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 3x23",
+     "episodeTitle": "The End of a Beautiful Friendship",
+     "order": 174
+    },
+    "kind": "patient",
+    "name": "Olivia Davis",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x7",
+     "episodeTitle": "In Which Sam Gets Taken for a Ride",
+     "order": 73
+    },
+    "kind": "patient",
+    "name": "Sam Bennett",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 7x18",
+     "episodeTitle": "Song Beneath the Song",
+     "order": 211
+    },
+    "kind": "patient",
+    "name": "Sofia Robbin Sloan Torres",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x12",
+     "episodeTitle": "Homeward Bound",
+     "order": 107
+    },
+    "kind": "patient",
+    "name": "Violet Turner",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1f/NewYorkCity.jpg/revision/latest?cb=20150611040724",
+  "slug": "new-york",
+  "wikiTitle": "New York"
+ },
+ {
+  "name": "Owen’s House",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Amelia Shepherd",
+    "seen": [],
+    "slug": "amelia-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jo Wilson",
+    "seen": [],
+    "slug": "jo-wilson"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Maggie Pierce",
+    "seen": [],
+    "slug": "maggie-pierce"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Megan Hunt",
+    "seen": [],
+    "slug": "megan-hunt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Nathan Riggs",
+    "seen": [],
+    "slug": "nathan-riggs"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Teddy Altman",
+    "seen": [],
+    "slug": "teddy-altman"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 15x8",
+     "episodeTitle": "Blowin' in the Wind",
+     "order": 447
+    },
+    "kind": "patient",
+    "name": "Betty Nelson",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 11x17",
+     "episodeTitle": "With or Without You",
+     "order": 344
+    },
+    "kind": "patient",
+    "name": "Evelyn Hunt",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 18x4",
+     "episodeTitle": "With a Little Help From My Friends",
+     "order": 553
+    },
+    "kind": "patient",
+    "name": "Farouk Shami Hunt",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 14x21",
+     "episodeTitle": "Bad Reputation",
+     "order": 426
+    },
+    "kind": "patient",
+    "name": "Leo Hunt",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7c/13x02-1.jpg/revision/latest?cb=20160916181726",
+  "slug": "owen-s-house",
+  "wikiTitle": "Owen's House"
+ },
+ {
+  "name": "St. Ambrose Hospital",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Amelia Shepherd",
+    "seen": [],
+    "slug": "amelia-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x15",
+     "episodeTitle": "Acceptance",
+     "order": 112
+    },
+    "kind": "patient",
+    "name": "Archer Montgomery",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x6",
+     "episodeTitle": "In Which Charlotte Goes Down the Rabbit Hole",
+     "order": 70
+    },
+    "kind": "patient",
+    "name": "Charlotte King",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x2",
+     "episodeTitle": "Equal and Opposite",
+     "order": 87
+    },
+    "kind": "patient",
+    "name": "Cooper Freedman",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x14",
+     "episodeTitle": "Second Chances",
+     "order": 110
+    },
+    "kind": "patient",
+    "name": "Dell Parker",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 3x13",
+     "episodeTitle": "Shotgun",
+     "order": 155
+    },
+    "kind": "patient",
+    "name": "Naomi Bennett",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x5",
+     "episodeTitle": "In Which Addison Finds a Showerhead",
+     "order": 68
+    },
+    "kind": "patient",
+    "name": "Pete Wilder",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x7",
+     "episodeTitle": "In Which Sam Gets Taken for a Ride",
+     "order": 73
+    },
+    "kind": "patient",
+    "name": "Sam Bennett",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 3x15",
+     "episodeTitle": "'Til Death Do Us Part",
+     "order": 159
+    },
+    "kind": "patient",
+    "name": "Scott Barker",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x9",
+     "episodeTitle": "Know When to Fold",
+     "order": 102
+    },
+    "kind": "patient",
+    "name": "Sheldon Wallace",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x12",
+     "episodeTitle": "Homeward Bound",
+     "order": 107
+    },
+    "kind": "patient",
+    "name": "Violet Turner",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a3/St_Ambrose.jpg/revision/latest?cb=20210606050838",
+  "slug": "st-ambrose-hospital",
+  "wikiTitle": "St. Ambrose Hospital"
+ },
+ {
+  "name": "Bremerton Park",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Levi Schmitt",
+    "seen": [],
+    "slug": "levi-schmitt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lucas Adams",
+    "seen": [],
+    "slug": "lucas-adams"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Maggie Pierce",
+    "seen": [],
+    "slug": "maggie-pierce"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mika Yasuda",
+    "seen": [],
+    "slug": "mika-yasuda"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 21x2",
+     "episodeTitle": "Take Me to Church",
+     "order": 643
+    },
+    "kind": "patient",
+    "name": "Cal Huang",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 15x20",
+     "episodeTitle": "The Whole Package",
+     "order": 464
+    },
+    "kind": "patient",
+    "name": "Caleb Hicks",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x1",
+     "episodeTitle": "Nothing Left to Cling To",
+     "order": 476
+    },
+    "kind": "patient",
+    "name": "Jai Prishna",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 19x18",
+     "episodeTitle": "Ready to Run",
+     "order": 618
+    },
+    "kind": "patient",
+    "name": "Ray Sanchez",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 20x10",
+     "episodeTitle": "Burn It Down",
+     "order": 640
+    },
+    "kind": "patient",
+    "name": "Theo Ruiz",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x3",
+     "episodeTitle": "Reunited",
+     "order": 478
+    },
+    "kind": "patient",
+    "name": "Victoria Hughes",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/01/12x09-5.jpg/revision/latest?cb=20160212053436",
+  "slug": "bremerton-park",
+  "wikiTitle": "Bremerton Park"
+ },
+ {
+  "name": "Cafeteria",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Erica Hahn",
+    "seen": [],
+    "slug": "erica-hahn"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "George O’Malley",
+    "seen": [],
+    "slug": "george-o-malley"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Izzie Stevens",
+    "seen": [],
+    "slug": "izzie-stevens"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 4x15",
+     "episodeTitle": "Losing My Mind",
+     "order": 83
+    },
+    "kind": "patient",
+    "name": "Walter Tapley",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4a/Canteen.jpg/revision/latest?cb=20090729192009",
+  "slug": "cafeteria",
+  "wikiTitle": "Cafeteria"
+ },
+ {
+  "name": "Emergency Room",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alana Cahill",
+    "seen": [],
+    "slug": "alana-cahill"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "April Kepner",
+    "seen": [],
+    "slug": "april-kepner"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Izzie Stevens",
+    "seen": [],
+    "slug": "izzie-stevens"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Preston Burke",
+    "seen": [],
+    "slug": "preston-burke"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 2x9",
+     "episodeTitle": "Thanks for the Memories",
+     "order": 17
+    },
+    "kind": "patient",
+    "name": "Harold O’Malley",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 2x16",
+     "episodeTitle": "It’s the End of the World",
+     "order": 24
+    },
+    "kind": "patient",
+    "name": "Tucker Jones",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 1x3",
+     "episodeTitle": "Winning a Battle, Losing the War",
+     "order": 2
+    },
+    "kind": "patient",
+    "name": "Viper",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/03/ER.jpeg/revision/latest?cb=20130602083855",
+  "slug": "emergency-room",
+  "wikiTitle": "Emergency Room"
+ },
+ {
+  "name": "Seattle",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Atticus Lincoln",
+    "seen": [],
+    "slug": "atticus-lincoln"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Catherine Fox",
+    "seen": [],
+    "slug": "catherine-fox"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Izzie Stevens",
+    "seen": [],
+    "slug": "izzie-stevens"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 2x13",
+     "episodeTitle": "Begin the Begin",
+     "order": 21
+    },
+    "kind": "patient",
+    "name": "Denny Duquette, Jr.",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 15x23",
+     "episodeTitle": "What I Did for Love",
+     "order": 470
+    },
+    "kind": "patient",
+    "name": "Gabriella Rivera",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 2x1",
+     "episodeTitle": "Raindrops Keep Falling On My Head",
+     "order": 9
+    },
+    "kind": "patient",
+    "name": "Joe",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 8x7",
+     "episodeTitle": "Put Me In, Coach",
+     "order": 231
+    },
+    "kind": "patient",
+    "name": "Judge Brentner",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/72/Seattle1.png/revision/latest?cb=20201025123257",
+  "slug": "seattle",
+  "wikiTitle": "Seattle"
+ },
+ {
+  "name": "Cristina and Owen’s Fire House",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "April Kepner",
+    "seen": [],
+    "slug": "april-kepner"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jackson Avery",
+    "seen": [],
+    "slug": "jackson-avery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lexie Grey",
+    "seen": [],
+    "slug": "lexie-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mark Sloan",
+    "seen": [],
+    "slug": "mark-sloan"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Teddy Altman",
+    "seen": [],
+    "slug": "teddy-altman"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/45/7x04-20.jpg/revision/latest?cb=20180404093405",
+  "slug": "cristina-and-owen-s-fire-house",
+  "wikiTitle": "Cristina and Owen's Fire House"
+ },
+ {
+  "name": "Pacific Northwest General Hospital",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Catherine Fox",
+    "seen": [],
+    "slug": "catherine-fox"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Doug Miller",
+    "seen": [],
+    "slug": "doug-miller"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mabel Tseng",
+    "seen": [],
+    "slug": "mabel-tseng"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Maggie Pierce",
+    "seen": [],
+    "slug": "maggie-pierce"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Teddy Altman",
+    "seen": [],
+    "slug": "teddy-altman"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Zander Perez",
+    "seen": [],
+    "slug": "zander-perez"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 15x22",
+     "episodeTitle": "Head Over High Heels",
+     "order": 468
+    },
+    "kind": "patient",
+    "name": "Gemma Larson",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x3",
+     "episodeTitle": "Reunited",
+     "order": 478
+    },
+    "kind": "patient",
+    "name": "Victoria Hughes",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ae/16x02PacificNorthwestGeneralHospital.png/revision/latest?cb=20191004080404",
+  "slug": "pacific-northwest-general-hospital",
+  "wikiTitle": "Pacific Northwest General Hospital"
+ },
+ {
+  "name": "Sam’s House",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Amelia Shepherd",
+    "seen": [],
+    "slug": "amelia-shepherd"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x2",
+     "episodeTitle": "Equal and Opposite",
+     "order": 87
+    },
+    "kind": "patient",
+    "name": "Cooper Freedman",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 5x14",
+     "episodeTitle": "Too Much",
+     "order": 248
+    },
+    "kind": "patient",
+    "name": "Corinne Bennett",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x2",
+     "episodeTitle": "In Which Sam Receives an Unexpected Visitor",
+     "order": 62
+    },
+    "kind": "patient",
+    "name": "Ginger",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x5",
+     "episodeTitle": "In Which Addison Finds a Showerhead",
+     "order": 68
+    },
+    "kind": "patient",
+    "name": "Maya Bennett",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 3x13",
+     "episodeTitle": "Shotgun",
+     "order": 155
+    },
+    "kind": "patient",
+    "name": "Naomi Bennett",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x5",
+     "episodeTitle": "In Which Addison Finds a Showerhead",
+     "order": 68
+    },
+    "kind": "patient",
+    "name": "Pete Wilder",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 6x5",
+     "episodeTitle": "The Next Episode",
+     "order": 276
+    },
+    "kind": "patient",
+    "name": "Raymond McCray",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x7",
+     "episodeTitle": "In Which Sam Gets Taken for a Ride",
+     "order": 73
+    },
+    "kind": "patient",
+    "name": "Sam Bennett",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x9",
+     "episodeTitle": "Know When to Fold",
+     "order": 102
+    },
+    "kind": "patient",
+    "name": "Sheldon Wallace",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8c/PP5x14-5.jpg/revision/latest?cb=20130504154453",
+  "slug": "sam-s-house",
+  "wikiTitle": "Sam's House"
+ },
+ {
+  "name": "Seattle Presbyterian Hospital",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Catherine Fox",
+    "seen": [],
+    "slug": "catherine-fox"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Erica Hahn",
+    "seen": [],
+    "slug": "erica-hahn"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Izzie Stevens",
+    "seen": [],
+    "slug": "izzie-stevens"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jackson Avery",
+    "seen": [],
+    "slug": "jackson-avery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Maggie Pierce",
+    "seen": [],
+    "slug": "maggie-pierce"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Teddy Altman",
+    "seen": [],
+    "slug": "teddy-altman"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 14x7",
+     "episodeTitle": "Who Lives, Who Dies, Who Tells Your Story",
+     "order": 406
+    },
+    "kind": "patient",
+    "name": "Cleo Kim",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 14x7",
+     "episodeTitle": "Who Lives, Who Dies, Who Tells Your Story",
+     "order": 406
+    },
+    "kind": "patient",
+    "name": "Gregory Williams",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 14x7",
+     "episodeTitle": "Who Lives, Who Dies, Who Tells Your Story",
+     "order": 406
+    },
+    "kind": "patient",
+    "name": "Liza Simmons",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/38/SeattlePresbyterianHospital.png/revision/latest?cb=20180202070343",
+  "slug": "seattle-presbyterian-hospital",
+  "wikiTitle": "Seattle Presbyterian Hospital"
+ },
+ {
+  "name": "Callie and Arizona’s Apartment",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Arizona Robbins",
+    "seen": [],
+    "slug": "arizona-robbins"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Izzie Stevens",
+    "seen": [],
+    "slug": "izzie-stevens"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mark Sloan",
+    "seen": [],
+    "slug": "mark-sloan"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 7x18",
+     "episodeTitle": "Song Beneath the Song",
+     "order": 211
+    },
+    "kind": "patient",
+    "name": "Sofia Robbin Sloan Torres",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b6/OutsideC%26C%27sApartment.jpg/revision/latest?cb=20090510215411",
+  "slug": "callie-and-arizona-s-apartment",
+  "wikiTitle": "Callie and Arizona's Apartment"
+ },
+ {
+  "name": "Denny Duquette Memorial Clinic",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Andrew DeLuca",
+    "seen": [],
+    "slug": "andrew-deluca"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "George O’Malley",
+    "seen": [],
+    "slug": "george-o-malley"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Izzie Stevens",
+    "seen": [],
+    "slug": "izzie-stevens"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Sydney Heron",
+    "seen": [],
+    "slug": "sydney-heron"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 2x13",
+     "episodeTitle": "Begin the Begin",
+     "order": 21
+    },
+    "kind": "patient",
+    "name": "Denny Duquette, Jr.",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/43/Clinic.jpg/revision/latest?cb=20081223180517",
+  "slug": "denny-duquette-memorial-clinic",
+  "wikiTitle": "Denny Duquette Memorial Clinic"
+ },
+ {
+  "name": "Oceanside Wellness Group",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x6",
+     "episodeTitle": "In Which Charlotte Goes Down the Rabbit Hole",
+     "order": 70
+    },
+    "kind": "patient",
+    "name": "Charlotte King",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x2",
+     "episodeTitle": "Equal and Opposite",
+     "order": 87
+    },
+    "kind": "patient",
+    "name": "Cooper Freedman",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x14",
+     "episodeTitle": "Second Chances",
+     "order": 110
+    },
+    "kind": "patient",
+    "name": "Dell Parker",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x19",
+     "episodeTitle": "What Women Want",
+     "order": 120
+    },
+    "kind": "patient",
+    "name": "Katie Kent",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x4",
+     "episodeTitle": "Past Tense",
+     "order": 92
+    },
+    "kind": "patient",
+    "name": "Meg Porter",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 3x13",
+     "episodeTitle": "Shotgun",
+     "order": 155
+    },
+    "kind": "patient",
+    "name": "Naomi Bennett",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x5",
+     "episodeTitle": "In Which Addison Finds a Showerhead",
+     "order": 68
+    },
+    "kind": "patient",
+    "name": "Pete Wilder",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x7",
+     "episodeTitle": "In Which Sam Gets Taken for a Ride",
+     "order": 73
+    },
+    "kind": "patient",
+    "name": "Sam Bennett",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x12",
+     "episodeTitle": "Homeward Bound",
+     "order": 107
+    },
+    "kind": "patient",
+    "name": "Violet Turner",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0a/OceansideWellnessCenterOutside.png/revision/latest?cb=20130220182025",
+  "slug": "oceanside-wellness-group",
+  "wikiTitle": "Oceanside Wellness Group"
+ },
+ {
+  "name": "Seaside Health and Wellness",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Amelia Shepherd",
+    "seen": [],
+    "slug": "amelia-shepherd"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x6",
+     "episodeTitle": "In Which Charlotte Goes Down the Rabbit Hole",
+     "order": 70
+    },
+    "kind": "patient",
+    "name": "Charlotte King",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x2",
+     "episodeTitle": "Equal and Opposite",
+     "order": 87
+    },
+    "kind": "patient",
+    "name": "Cooper Freedman",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x19",
+     "episodeTitle": "What Women Want",
+     "order": 120
+    },
+    "kind": "patient",
+    "name": "Katie Kent",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 3x13",
+     "episodeTitle": "Shotgun",
+     "order": 155
+    },
+    "kind": "patient",
+    "name": "Naomi Bennett",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x5",
+     "episodeTitle": "In Which Addison Finds a Showerhead",
+     "order": 68
+    },
+    "kind": "patient",
+    "name": "Pete Wilder",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x7",
+     "episodeTitle": "In Which Sam Gets Taken for a Ride",
+     "order": 73
+    },
+    "kind": "patient",
+    "name": "Sam Bennett",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x9",
+     "episodeTitle": "Know When to Fold",
+     "order": 102
+    },
+    "kind": "patient",
+    "name": "Sheldon Wallace",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x12",
+     "episodeTitle": "Homeward Bound",
+     "order": 107
+    },
+    "kind": "patient",
+    "name": "Violet Turner",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8c/SeasideEntrance.png/revision/latest?cb=20200831200324",
+  "slug": "seaside-health-and-wellness",
+  "wikiTitle": "Seaside Health and Wellness"
+ },
+ {
+  "name": "Elliott Bay",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "George O’Malley",
+    "seen": [],
+    "slug": "george-o-malley"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Izzie Stevens",
+    "seen": [],
+    "slug": "izzie-stevens"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mark Sloan",
+    "seen": [],
+    "slug": "mark-sloan"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 3x15",
+     "episodeTitle": "Walk on Water",
+     "order": 50
+    },
+    "kind": "patient",
+    "name": "Rebecca Pope",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e3/3x15BTS3.jpg/revision/latest?cb=20140208155750",
+  "slug": "elliott-bay",
+  "wikiTitle": "Elliott Bay"
+ },
+ {
+  "name": "Mayo Clinic",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Amelia Shepherd",
+    "seen": [],
+    "slug": "amelia-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ellis Grey",
+    "seen": [],
+    "slug": "ellis-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jordan Wright",
+    "seen": [],
+    "slug": "jordan-wright-character"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Nick Marsh",
+    "seen": [],
+    "slug": "nick-marsh"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Teddy Altman",
+    "seen": [],
+    "slug": "teddy-altman"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Tom Koracick",
+    "seen": [],
+    "slug": "tom-koracick"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 18x1",
+     "episodeTitle": "Here Comes the Sun",
+     "order": 547
+    },
+    "kind": "patient",
+    "name": "David Hamilton",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e9/18x11MayoClinic.png/revision/latest?cb=20230328210712",
+  "slug": "mayo-clinic",
+  "wikiTitle": "Mayo Clinic"
+ },
+ {
+  "name": "Harvard Medical School",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Amelia Shepherd",
+    "seen": [],
+    "slug": "amelia-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jo Wilson",
+    "seen": [],
+    "slug": "jo-wilson"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lexie Grey",
+    "seen": [],
+    "slug": "lexie-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lucy Fields",
+    "seen": [],
+    "slug": "lucy-fields"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Megan Hunt",
+    "seen": [],
+    "slug": "megan-hunt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Nathan Riggs",
+    "seen": [],
+    "slug": "nathan-riggs"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x12",
+     "episodeTitle": "Homeward Bound",
+     "order": 107
+    },
+    "kind": "patient",
+    "name": "Violet Turner",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8f/HarvardMedicalSchool.png/revision/latest?cb=20150520143303",
+  "slug": "harvard-medical-school",
+  "wikiTitle": "Harvard Medical School"
+ },
+ {
+  "name": "The Dream House",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Amelia Shepherd",
+    "seen": [],
+    "slug": "amelia-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Arizona Robbins",
+    "seen": [],
+    "slug": "arizona-robbins"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 9x24",
+     "episodeTitle": "Perfect Storm",
+     "order": 303
+    },
+    "kind": "patient",
+    "name": "Derek Bailey Shepherd",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 7x18",
+     "episodeTitle": "Song Beneath the Song",
+     "order": 211
+    },
+    "kind": "patient",
+    "name": "Sofia Robbin Sloan Torres",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 7x20",
+     "episodeTitle": "White Wedding",
+     "order": 215
+    },
+    "kind": "patient",
+    "name": "Zola Grey Shepherd",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/23/Candles.jpg/revision/latest?cb=20090117145712",
+  "slug": "the-dream-house",
+  "wikiTitle": "The Dream House"
+ },
+ {
+  "name": "Archfield Hotel",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Arizona Robbins",
+    "seen": [],
+    "slug": "arizona-robbins"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "George O’Malley",
+    "seen": [],
+    "slug": "george-o-malley"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mark Sloan",
+    "seen": [],
+    "slug": "mark-sloan"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 3x18",
+     "episodeTitle": "Scars and Souvenirs",
+     "order": 53
+    },
+    "kind": "patient",
+    "name": "Helen Crawford",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/cd/303HotelClerk2.png/revision/latest?cb=20130415040609",
+  "slug": "archfield-hotel",
+  "wikiTitle": "Archfield Hotel"
+ },
+ {
+  "name": "Coronary Care Unit",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Dr. McQueen",
+    "seen": [],
+    "slug": "dr-mcqueen"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Maggie Pierce",
+    "seen": [],
+    "slug": "maggie-pierce"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Preston Burke",
+    "seen": [],
+    "slug": "preston-burke"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 2x12",
+     "episodeTitle": "Grandma Got Run Over By a Reindeer",
+     "order": 20
+    },
+    "kind": "patient",
+    "name": "Justin Davidson",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 7x5",
+     "episodeTitle": "Almost Grown",
+     "order": 185
+    },
+    "kind": "patient",
+    "name": "Roy Henley",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e7/212JustinDavidson.png/revision/latest?cb=20220519173249",
+  "slug": "coronary-care-unit",
+  "wikiTitle": "Coronary Care Unit"
+ },
+ {
+  "name": "Maya and Carina’s Apartment",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ben Warren",
+    "seen": [],
+    "slug": "ben-warren"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Carina DeLuca",
+    "seen": [],
+    "slug": "carina-deluca"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 15x4",
+     "episodeTitle": "Momma Knows Best",
+     "order": 438
+    },
+    "kind": "patient",
+    "name": "Andy Herrera",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x1",
+     "episodeTitle": "A Family Thing",
+     "order": 86
+    },
+    "kind": "patient",
+    "name": "Dean Miller",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 15x23",
+     "episodeTitle": "What I Did for Love",
+     "order": 470
+    },
+    "kind": "patient",
+    "name": "Lucas Ripley",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x9",
+     "episodeTitle": "Let’s All Go to the Bar",
+     "order": 484
+    },
+    "kind": "patient",
+    "name": "Pruitt Herrera",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x3",
+     "episodeTitle": "Reunited",
+     "order": 478
+    },
+    "kind": "patient",
+    "name": "Victoria Hughes",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0a/S194x03-9.jpg/revision/latest?cb=20201201181407",
+  "slug": "maya-and-carina-s-apartment",
+  "wikiTitle": "Maya and Carina's Apartment"
+ },
+ {
+  "name": "Morgue",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "George O’Malley",
+    "seen": [],
+    "slug": "george-o-malley"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Preston Burke",
+    "seen": [],
+    "slug": "preston-burke"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Sadie Harris",
+    "seen": [],
+    "slug": "sadie-harris"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Teddy Altman",
+    "seen": [],
+    "slug": "teddy-altman"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7b/Mourge.jpg/revision/latest?cb=20090607164450",
+  "slug": "morgue",
+  "wikiTitle": "Morgue"
+ },
+ {
+  "name": "New York Hospital",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mark Sloan",
+    "seen": [],
+    "slug": "mark-sloan"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 3x13",
+     "episodeTitle": "Shotgun",
+     "order": 155
+    },
+    "kind": "patient",
+    "name": "Naomi Bennett",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x7",
+     "episodeTitle": "In Which Sam Gets Taken for a Ride",
+     "order": 73
+    },
+    "kind": "patient",
+    "name": "Sam Bennett",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 6x6",
+     "episodeTitle": "Apron Strings",
+     "order": 278
+    },
+    "kind": "patient",
+    "name": "Vivian Carlsmith",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/30/PP4x03-4.jpg/revision/latest?cb=20150222191852",
+  "slug": "new-york-hospital",
+  "wikiTitle": "New York Hospital"
+ },
+ {
+  "name": "Pediatric Intensive Care Unit",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Arizona Robbins",
+    "seen": [],
+    "slug": "arizona-robbins"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 6x13",
+     "episodeTitle": "State of Love and Trust",
+     "order": 154
+    },
+    "kind": "patient",
+    "name": "Brad Walker",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 5x11",
+     "episodeTitle": "Wish You Were Here",
+     "order": 104
+    },
+    "kind": "patient",
+    "name": "Jackson Prescott",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 10x8",
+     "episodeTitle": "Two Against One",
+     "order": 311
+    },
+    "kind": "patient",
+    "name": "Nathan Glazier",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 4x11",
+     "episodeTitle": "Lay Your Hands on Me",
+     "order": 79
+    },
+    "kind": "patient",
+    "name": "William George Bailey Jones",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a4/513JacksonPrescott.png/revision/latest?cb=20130506020947",
+  "slug": "pediatric-intensive-care-unit",
+  "wikiTitle": "Pediatric Intensive Care Unit"
+ },
+ {
+  "name": "SFD Station 19",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ben Warren",
+    "seen": [],
+    "slug": "ben-warren"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 15x4",
+     "episodeTitle": "Momma Knows Best",
+     "order": 438
+    },
+    "kind": "patient",
+    "name": "Andy Herrera",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x1",
+     "episodeTitle": "A Family Thing",
+     "order": 86
+    },
+    "kind": "patient",
+    "name": "Dean Miller",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 15x23",
+     "episodeTitle": "What I Did for Love",
+     "order": 470
+    },
+    "kind": "patient",
+    "name": "Lucas Ripley",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x9",
+     "episodeTitle": "Let’s All Go to the Bar",
+     "order": 484
+    },
+    "kind": "patient",
+    "name": "Pruitt Herrera",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 20x10",
+     "episodeTitle": "Burn It Down",
+     "order": 640
+    },
+    "kind": "patient",
+    "name": "Theo Ruiz",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x3",
+     "episodeTitle": "Reunited",
+     "order": 478
+    },
+    "kind": "patient",
+    "name": "Victoria Hughes",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/14/SFDStation19.png/revision/latest?cb=20180325120600",
+  "slug": "sfd-station-19",
+  "wikiTitle": "SFD Station 19"
+ },
+ {
+  "name": "Burke’s Old Apartment",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Erica Hahn",
+    "seen": [],
+    "slug": "erica-hahn"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Izzie Stevens",
+    "seen": [],
+    "slug": "izzie-stevens"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Preston Burke",
+    "seen": [],
+    "slug": "preston-burke"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b4/Bukeapartment.jpg/revision/latest?cb=20090510153809",
+  "slug": "burke-s-old-apartment",
+  "wikiTitle": "Burke's Old Apartment"
+ },
+ {
+  "name": "Emerald City Bar",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "George O’Malley",
+    "seen": [],
+    "slug": "george-o-malley"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mika Yasuda",
+    "seen": [],
+    "slug": "mika-yasuda"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Taryn Helm",
+    "seen": [],
+    "slug": "taryn-helm"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 2x1",
+     "episodeTitle": "Raindrops Keep Falling On My Head",
+     "order": 9
+    },
+    "kind": "patient",
+    "name": "Joe",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/19/2x06-12.jpg/revision/latest?cb=20140207135258",
+  "slug": "emerald-city-bar",
+  "wikiTitle": "Emerald City Bar"
+ },
+ {
+  "name": "Johns Hopkins Hospital",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Amelia Shepherd",
+    "seen": [],
+    "slug": "amelia-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Arizona Robbins",
+    "seen": [],
+    "slug": "arizona-robbins"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Blake Simms",
+    "seen": [],
+    "slug": "blake-simms"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Tom Koracick",
+    "seen": [],
+    "slug": "tom-koracick"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4a/JohnsHopkinsHospital.jpg/revision/latest?cb=20150520142858",
+  "slug": "johns-hopkins-hospital",
+  "wikiTitle": "Johns Hopkins Hospital"
+ },
+ {
+  "name": "Johns Hopkins Medical School",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Amelia Shepherd",
+    "seen": [],
+    "slug": "amelia-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Arizona Robbins",
+    "seen": [],
+    "slug": "arizona-robbins"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Erica Hahn",
+    "seen": [],
+    "slug": "erica-hahn"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Preston Burke",
+    "seen": [],
+    "slug": "preston-burke"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x6",
+     "episodeTitle": "In Which Charlotte Goes Down the Rabbit Hole",
+     "order": 70
+    },
+    "kind": "patient",
+    "name": "Charlotte King",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 14x9",
+     "episodeTitle": "1-800-799-7233",
+     "order": 408
+    },
+    "kind": "patient",
+    "name": "Paul Stadler",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7f/JohnsHopkinsMedicalSchool.jpg/revision/latest?cb=20150520142743",
+  "slug": "johns-hopkins-medical-school",
+  "wikiTitle": "Johns Hopkins Medical School"
+ },
+ {
+  "name": "Neonatal Intensive Care Unit",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Arizona Robbins",
+    "seen": [],
+    "slug": "arizona-robbins"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Robert Stark",
+    "seen": [],
+    "slug": "robert-stark"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 9x24",
+     "episodeTitle": "Perfect Storm",
+     "order": 303
+    },
+    "kind": "patient",
+    "name": "Derek Bailey Shepherd",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 6x8",
+     "episodeTitle": "Life Support",
+     "order": 281
+    },
+    "kind": "patient",
+    "name": "Georgia King-Freedman",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 7x18",
+     "episodeTitle": "Song Beneath the Song",
+     "order": 211
+    },
+    "kind": "patient",
+    "name": "Sofia Robbin Sloan Torres",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/6a/921Promo2.jpg/revision/latest?cb=20130717103921",
+  "slug": "neonatal-intensive-care-unit",
+  "wikiTitle": "Neonatal Intensive Care Unit"
+ },
+ {
+  "name": "Pacific Wellcare Center",
+  "people": [
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x15",
+     "episodeTitle": "Acceptance",
+     "order": 112
+    },
+    "kind": "patient",
+    "name": "Archer Montgomery",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x6",
+     "episodeTitle": "In Which Charlotte Goes Down the Rabbit Hole",
+     "order": 70
+    },
+    "kind": "patient",
+    "name": "Charlotte King",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 3x13",
+     "episodeTitle": "Shotgun",
+     "order": 155
+    },
+    "kind": "patient",
+    "name": "Naomi Bennett",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x5",
+     "episodeTitle": "In Which Addison Finds a Showerhead",
+     "order": 68
+    },
+    "kind": "patient",
+    "name": "Pete Wilder",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x9",
+     "episodeTitle": "Know When to Fold",
+     "order": 102
+    },
+    "kind": "patient",
+    "name": "Sheldon Wallace",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 3x17",
+     "episodeTitle": "Triangles",
+     "order": 163
+    },
+    "kind": "patient",
+    "name": "William White",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/13/Oceansidewellness.png/revision/latest?cb=20240903214904",
+  "slug": "pacific-wellcare-center",
+  "wikiTitle": "Pacific Wellcare Center"
+ },
+ {
+  "name": "The Grey Center",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Amelia Shepherd",
+    "seen": [],
+    "slug": "amelia-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ellis Grey",
+    "seen": [],
+    "slug": "ellis-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Tom Koracick",
+    "seen": [],
+    "slug": "tom-koracick"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 18x1",
+     "episodeTitle": "Here Comes the Sun",
+     "order": 547
+    },
+    "kind": "patient",
+    "name": "David Hamilton",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8e/18x02-3.jpg/revision/latest?cb=20211008053930",
+  "slug": "the-grey-center",
+  "wikiTitle": "The Grey Center"
+ },
+ {
+  "name": "Veterans Rehabilitation Center",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jackson Avery",
+    "seen": [],
+    "slug": "jackson-avery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 11x3",
+     "episodeTitle": "Got to Be Real",
+     "order": 330
+    },
+    "kind": "patient",
+    "name": "Jeff",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 11x8",
+     "episodeTitle": "Risk",
+     "order": 335
+    },
+    "kind": "patient",
+    "name": "Jordan Carter",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 11x8",
+     "episodeTitle": "Risk",
+     "order": 335
+    },
+    "kind": "patient",
+    "name": "Rick Schultz",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/91/11x03VRC.jpg/revision/latest?cb=20151101112330",
+  "slug": "veterans-rehabilitation-center",
+  "wikiTitle": "Veterans Rehabilitation Center"
+ },
+ {
+  "name": "Columbia University College of Physicians and Surgeons",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mark Sloan",
+    "seen": [],
+    "slug": "mark-sloan"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 3x13",
+     "episodeTitle": "Shotgun",
+     "order": 155
+    },
+    "kind": "patient",
+    "name": "Naomi Bennett",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x7",
+     "episodeTitle": "In Which Sam Gets Taken for a Ride",
+     "order": 73
+    },
+    "kind": "patient",
+    "name": "Sam Bennett",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": null,
+  "slug": "columbia-university-college-of-physicians-and-surgeons",
+  "wikiTitle": "Columbia University College of Physicians and Surgeons"
+ },
+ {
+  "name": "Dean’s Houseboat",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ben Warren",
+    "seen": [],
+    "slug": "ben-warren"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 15x4",
+     "episodeTitle": "Momma Knows Best",
+     "order": 438
+    },
+    "kind": "patient",
+    "name": "Andy Herrera",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x1",
+     "episodeTitle": "A Family Thing",
+     "order": 86
+    },
+    "kind": "patient",
+    "name": "Dean Miller",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x9",
+     "episodeTitle": "Let’s All Go to the Bar",
+     "order": 484
+    },
+    "kind": "patient",
+    "name": "Pruitt Herrera",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x3",
+     "episodeTitle": "Reunited",
+     "order": 478
+    },
+    "kind": "patient",
+    "name": "Victoria Hughes",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/82/DeanHouseboat1.jpg/revision/latest?cb=20210419113027",
+  "slug": "dean-s-houseboat",
+  "wikiTitle": "Dean's Houseboat"
+ },
+ {
+  "name": "Intensive Care Unit",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mark Sloan",
+    "seen": [],
+    "slug": "mark-sloan"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x19",
+     "episodeTitle": "What Women Want",
+     "order": 120
+    },
+    "kind": "patient",
+    "name": "Katie Kent",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x12",
+     "episodeTitle": "Homeward Bound",
+     "order": 107
+    },
+    "kind": "patient",
+    "name": "Violet Turner",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/52/7x18-5.jpg/revision/latest?cb=20180405160737",
+  "slug": "intensive-care-unit",
+  "wikiTitle": "Intensive Care Unit"
+ },
+ {
+  "name": "Klausman Institute for Medical Research",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cormac Hayes",
+    "seen": [],
+    "slug": "cormac-hayes"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Preston Burke",
+    "seen": [],
+    "slug": "preston-burke"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Sam Bello",
+    "seen": [],
+    "slug": "sam-bello"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Shane Ross",
+    "seen": [],
+    "slug": "shane-ross"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fa/10x22Klausman.png/revision/latest?cb=20150526140733",
+  "slug": "klausman-institute-for-medical-research",
+  "wikiTitle": "Klausman Institute for Medical Research"
+ },
+ {
+  "name": "Las Vegas",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "George O’Malley",
+    "seen": [],
+    "slug": "george-o-malley"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x6",
+     "episodeTitle": "In Which Charlotte Goes Down the Rabbit Hole",
+     "order": 70
+    },
+    "kind": "patient",
+    "name": "Charlotte King",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 6x1",
+     "episodeTitle": "Good Mourning",
+     "order": 130
+    },
+    "kind": "patient",
+    "name": "Clara Ferguson",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x2",
+     "episodeTitle": "Equal and Opposite",
+     "order": 87
+    },
+    "kind": "patient",
+    "name": "Cooper Freedman",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c8/LasVegas.jpg/revision/latest?cb=20150526145727",
+  "slug": "las-vegas",
+  "wikiTitle": "Las Vegas"
+ },
+ {
+  "name": "Lilly’s",
+  "people": [
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x5",
+     "episodeTitle": "Let It Go",
+     "order": 94
+    },
+    "kind": "patient",
+    "name": "Kara Wei",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 6x9",
+     "episodeTitle": "I’m Fine",
+     "order": 283
+    },
+    "kind": "patient",
+    "name": "Miranda",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 3x13",
+     "episodeTitle": "Shotgun",
+     "order": 155
+    },
+    "kind": "patient",
+    "name": "Naomi Bennett",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x9",
+     "episodeTitle": "Know When to Fold",
+     "order": 102
+    },
+    "kind": "patient",
+    "name": "Sheldon Wallace",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x12",
+     "episodeTitle": "Homeward Bound",
+     "order": 107
+    },
+    "kind": "patient",
+    "name": "Violet Turner",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5b/Lillys.png/revision/latest?cb=20140703083931",
+  "slug": "lilly-s",
+  "wikiTitle": "Lilly's"
+ },
+ {
+  "name": "Massachusetts General Hospital",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ellis Grey",
+    "seen": [],
+    "slug": "ellis-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jo Wilson",
+    "seen": [],
+    "slug": "jo-wilson"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lexie Grey",
+    "seen": [],
+    "slug": "lexie-grey"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 6x16",
+     "episodeTitle": "Perfect Little Accident",
+     "order": 160
+    },
+    "kind": "patient",
+    "name": "Harper Avery",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 3x22",
+     "episodeTitle": "The Other Side of This Life",
+     "order": 57
+    },
+    "kind": "patient",
+    "name": "Susan Grey",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/cf/MassachusettsGeneralHospital.png/revision/latest?cb=20150520142539",
+  "slug": "massachusetts-general-hospital",
+  "wikiTitle": "Massachusetts General Hospital"
+ },
+ {
+  "name": "Roseridge Home for Extended Care",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ellis Grey",
+    "seen": [],
+    "slug": "ellis-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 3x24",
+     "episodeTitle": "Testing 1-2-3",
+     "order": 58
+    },
+    "kind": "patient",
+    "name": "Adele Webber",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 8x20",
+     "episodeTitle": "The Girl with No Name",
+     "order": 258
+    },
+    "kind": "patient",
+    "name": "Allan",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c0/Roseridge.jpg/revision/latest?cb=20090409105946",
+  "slug": "roseridge-home-for-extended-care",
+  "wikiTitle": "Roseridge Home for Extended Care"
+ },
+ {
+  "name": "The Tunnels",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "George O’Malley",
+    "seen": [],
+    "slug": "george-o-malley"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Izzie Stevens",
+    "seen": [],
+    "slug": "izzie-stevens"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/10/11x20Tunnels.png/revision/latest?cb=20210219184906",
+  "slug": "the-tunnels",
+  "wikiTitle": "The Tunnels"
+ },
+ {
+  "name": "UCLA Medical Center",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ben Warren",
+    "seen": [],
+    "slug": "ben-warren"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x14",
+     "episodeTitle": "Second Chances",
+     "order": 110
+    },
+    "kind": "patient",
+    "name": "Dell Parker",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 6x6",
+     "episodeTitle": "Apron Strings",
+     "order": 278
+    },
+    "kind": "patient",
+    "name": "Vivian Carlsmith",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": null,
+  "slug": "ucla-medical-center",
+  "wikiTitle": "UCLA Medical Center"
+ },
+ {
+  "name": "Connecticut",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jo Wilson",
+    "seen": [],
+    "slug": "jo-wilson"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lucas Adams",
+    "seen": [],
+    "slug": "lucas-adams"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x15",
+     "episodeTitle": "Acceptance",
+     "order": 112
+    },
+    "kind": "patient",
+    "name": "Archer Montgomery",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ec/Connecticut.png/revision/latest?cb=20150611040724",
+  "slug": "connecticut",
+  "wikiTitle": "Connecticut"
+ },
+ {
+  "name": "Elena Bailey Memorial Clinic for Reproductive Health",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Atticus Lincoln",
+    "seen": [],
+    "slug": "atticus-lincoln"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Carina DeLuca",
+    "seen": [],
+    "slug": "carina-deluca"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jo Wilson",
+    "seen": [],
+    "slug": "jo-wilson"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/27/19x06ElenaBaileyMemorialClinic.png/revision/latest?cb=20221111084039",
+  "slug": "elena-bailey-memorial-clinic-for-reproductive-health",
+  "wikiTitle": "Elena Bailey Memorial Clinic for Reproductive Health"
+ },
+ {
+  "name": "Iraq",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "George O’Malley",
+    "seen": [],
+    "slug": "george-o-malley"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Megan Hunt",
+    "seen": [],
+    "slug": "megan-hunt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Teddy Altman",
+    "seen": [],
+    "slug": "teddy-altman"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/54/6x18-1.jpg/revision/latest?cb=20101106111539",
+  "slug": "iraq",
+  "wikiTitle": "Iraq"
+ },
+ {
+  "name": "The Crapartment",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "George O’Malley",
+    "seen": [],
+    "slug": "george-o-malley"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lexie Grey",
+    "seen": [],
+    "slug": "lexie-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mark Sloan",
+    "seen": [],
+    "slug": "mark-sloan"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e7/Crapartment.jpg/revision/latest?cb=20090510134449",
+  "slug": "the-crapartment",
+  "wikiTitle": "The Crapartment"
+ },
+ {
+  "name": "The Dead Baby Bar",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 1x3",
+     "episodeTitle": "Winning a Battle, Losing the War",
+     "order": 2
+    },
+    "kind": "patient",
+    "name": "Kevin Davidson",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 1x3",
+     "episodeTitle": "Winning a Battle, Losing the War",
+     "order": 2
+    },
+    "kind": "patient",
+    "name": "Viper",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1a/103-5.jpg/revision/latest?cb=20140928175058",
+  "slug": "the-dead-baby-bar",
+  "wikiTitle": "The Dead Baby Bar"
+ },
+ {
+  "name": "Travis’s House",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ben Warren",
+    "seen": [],
+    "slug": "ben-warren"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x1",
+     "episodeTitle": "A Family Thing",
+     "order": 86
+    },
+    "kind": "patient",
+    "name": "Dean Miller",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 20x10",
+     "episodeTitle": "Burn It Down",
+     "order": 640
+    },
+    "kind": "patient",
+    "name": "Theo Ruiz",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x3",
+     "episodeTitle": "Reunited",
+     "order": 478
+    },
+    "kind": "patient",
+    "name": "Victoria Hughes",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": null,
+  "slug": "travis-s-house",
+  "wikiTitle": "Travis's House"
+ },
+ {
+  "name": "Bailey’s Apartment",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 2x16",
+     "episodeTitle": "It’s the End of the World",
+     "order": 24
+    },
+    "kind": "patient",
+    "name": "Tucker Jones",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 4x11",
+     "episodeTitle": "Lay Your Hands on Me",
+     "order": 79
+    },
+    "kind": "patient",
+    "name": "William George Bailey Jones",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5d/Bailey%27sHouse.jpg/revision/latest?cb=20090625125436",
+  "slug": "bailey-s-apartment",
+  "wikiTitle": "Bailey's Apartment"
+ },
+ {
+  "name": "Callie and Arizona’s House",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "April Kepner",
+    "seen": [],
+    "slug": "april-kepner"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Arizona Robbins",
+    "seen": [],
+    "slug": "arizona-robbins"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/51/10x13CAHouse.png/revision/latest?cb=20140305042922",
+  "slug": "callie-and-arizona-s-house",
+  "wikiTitle": "Callie and Arizona's House"
+ },
+ {
+  "name": "Camparos",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lexie Grey",
+    "seen": [],
+    "slug": "lexie-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mark Sloan",
+    "seen": [],
+    "slug": "mark-sloan"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 4x8",
+     "episodeTitle": "Forever Young",
+     "order": 74
+    },
+    "kind": "patient",
+    "name": "Thatcher Grey",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/09/Camparos.jpg/revision/latest?cb=20090602113147",
+  "slug": "camparos",
+  "wikiTitle": "Camparos"
+ },
+ {
+  "name": "Circus Liquor",
+  "people": [
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x7",
+     "episodeTitle": "In Which Sam Gets Taken for a Ride",
+     "order": 73
+    },
+    "kind": "patient",
+    "name": "Damon",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 3x13",
+     "episodeTitle": "Shotgun",
+     "order": 155
+    },
+    "kind": "patient",
+    "name": "Naomi Bennett",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x7",
+     "episodeTitle": "In Which Sam Gets Taken for a Ride",
+     "order": 73
+    },
+    "kind": "patient",
+    "name": "Sam Bennett",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0d/PP1x07CircusLiquor.png/revision/latest?cb=20150526144502",
+  "slug": "circus-liquor",
+  "wikiTitle": "Circus Liquor"
+ },
+ {
+  "name": "Dillard Medical Center",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Penelope Blake",
+    "seen": [],
+    "slug": "penelope-blake"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x8",
+     "episodeTitle": "My Shot",
+     "order": 483
+    },
+    "kind": "patient",
+    "name": "Paul Castello",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ac/DillardMedicalCenter.jpg/revision/latest?cb=20150501143001",
+  "slug": "dillard-medical-center",
+  "wikiTitle": "Dillard Medical Center"
+ },
+ {
+  "name": "Herrera House",
+  "people": [
+   {
+    "firstCase": {
+     "episodeKey": "GA 15x4",
+     "episodeTitle": "Momma Knows Best",
+     "order": 438
+    },
+    "kind": "patient",
+    "name": "Andy Herrera",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x9",
+     "episodeTitle": "Let’s All Go to the Bar",
+     "order": 484
+    },
+    "kind": "patient",
+    "name": "Pruitt Herrera",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x3",
+     "episodeTitle": "Reunited",
+     "order": 478
+    },
+    "kind": "patient",
+    "name": "Victoria Hughes",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9d/S191x03HerreraHouse.png/revision/latest?cb=20180812053207",
+  "slug": "herrera-house",
+  "wikiTitle": "Herrera House"
+ },
+ {
+  "name": "Massachusetts",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ellis Grey",
+    "seen": [],
+    "slug": "ellis-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/29/Massachusetts.png/revision/latest?cb=20150610142445",
+  "slug": "massachusetts",
+  "wikiTitle": "Massachusetts"
+ },
+ {
+  "name": "Megan and Nathan’s House",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Megan Hunt",
+    "seen": [],
+    "slug": "megan-hunt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Nathan Riggs",
+    "seen": [],
+    "slug": "nathan-riggs"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 18x4",
+     "episodeTitle": "With a Little Help From My Friends",
+     "order": 553
+    },
+    "kind": "patient",
+    "name": "Farouk Shami Hunt",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5f/MeganAndNathansHouse.png/revision/latest?cb=20171104090336",
+  "slug": "megan-and-nathan-s-house",
+  "wikiTitle": "Megan and Nathan's House"
+ },
+ {
+  "name": "Missoula Hospital",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jo Wilson",
+    "seen": [],
+    "slug": "jo-wilson"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 9x17",
+     "episodeTitle": "Transplant Wasteland",
+     "order": 296
+    },
+    "kind": "patient",
+    "name": "Jaylen Donovan",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f4/MissoulaHospital.png/revision/latest?cb=20130921123624",
+  "slug": "missoula-hospital",
+  "wikiTitle": "Missoula Hospital"
+ },
+ {
+  "name": "Robbins-Herman Center for Women’s Health",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Amelia Shepherd",
+    "seen": [],
+    "slug": "amelia-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Arizona Robbins",
+    "seen": [],
+    "slug": "arizona-robbins"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Nicole Herman",
+    "seen": [],
+    "slug": "nicole-herman"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/53/14x23-25.jpg/revision/latest?cb=20180511223217",
+  "slug": "robbins-herman-center-for-women-s-health",
+  "wikiTitle": "Robbins-Herman Center for Women's Health"
+ },
+ {
+  "name": "SFD Station 23",
+  "people": [
+   {
+    "firstCase": {
+     "episodeKey": "GA 15x4",
+     "episodeTitle": "Momma Knows Best",
+     "order": 438
+    },
+    "kind": "patient",
+    "name": "Andy Herrera",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 18x5",
+     "episodeTitle": "Bottle Up and Explode!",
+     "order": 555
+    },
+    "kind": "patient",
+    "name": "Pat Aquino",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 20x10",
+     "episodeTitle": "Burn It Down",
+     "order": 640
+    },
+    "kind": "patient",
+    "name": "Theo Ruiz",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a9/S195x05SFDStation23.png/revision/latest?cb=20211112215858",
+  "slug": "sfd-station-23",
+  "wikiTitle": "SFD Station 23"
+ },
+ {
+  "name": "Stanford University School of Medicine",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lexie Grey",
+    "seen": [],
+    "slug": "lexie-grey"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x9",
+     "episodeTitle": "Know When to Fold",
+     "order": 102
+    },
+    "kind": "patient",
+    "name": "Sheldon Wallace",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": null,
+  "slug": "stanford-university-school-of-medicine",
+  "wikiTitle": "Stanford University School of Medicine"
+ },
+ {
+  "name": "The Chief’s Office",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/da/3x02-27.jpg/revision/latest?cb=20140208142124",
+  "slug": "the-chief-s-office",
+  "wikiTitle": "The Chief's Office"
+ },
+ {
+  "name": "US Army Recruiting Station",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "George O’Malley",
+    "seen": [],
+    "slug": "george-o-malley"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 5x23",
+     "episodeTitle": "Here’s to Future Days",
+     "order": 128
+    },
+    "kind": "patient",
+    "name": "Charlie Lowell",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/bf/ARMY_RECRUITING_STATION.jpg/revision/latest?cb=20090620212354",
+  "slug": "us-army-recruiting-station",
+  "wikiTitle": "US Army Recruiting Station"
+ },
+ {
+  "name": "Brigham and Women’s Hospital",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Catherine Fox",
+    "seen": [],
+    "slug": "catherine-fox"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1a/BrighamandWomensHospital.jpg/revision/latest?cb=20150520141725",
+  "slug": "brigham-and-women-s-hospital",
+  "wikiTitle": "Brigham and Women's Hospital"
+ },
+ {
+  "name": "Brownstone",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f6/AddieAffair3x01.jpg/revision/latest?cb=20090728110910",
+  "slug": "brownstone",
+  "wikiTitle": "Brownstone"
+ },
+ {
+  "name": "Cleveland Clinic",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 8x12",
+     "episodeTitle": "Hope for the Hopeless",
+     "order": 243
+    },
+    "kind": "patient",
+    "name": "Wes Connors",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/99/ClevelandClinic.jpg/revision/latest?cb=20150520141531",
+  "slug": "cleveland-clinic",
+  "wikiTitle": "Cleveland Clinic"
+ },
+ {
+  "name": "Cristina’s Old Apartment",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Preston Burke",
+    "seen": [],
+    "slug": "preston-burke"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d2/Cristina%27s_old_apartment.jpg/revision/latest?cb=20090509210428",
+  "slug": "cristina-s-old-apartment",
+  "wikiTitle": "Cristina's Old Apartment"
+ },
+ {
+  "name": "Duke University Medical Center",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lucy Fields",
+    "seen": [],
+    "slug": "lucy-fields"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Nathan Riggs",
+    "seen": [],
+    "slug": "nathan-riggs"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3f/DukeMedLogo.jpg/revision/latest?cb=20151025134339",
+  "slug": "duke-university-medical-center",
+  "wikiTitle": "Duke University Medical Center"
+ },
+ {
+  "name": "Kaminski’s",
+  "people": [
+   {
+    "firstCase": {
+     "episodeKey": "GA 20x10",
+     "episodeTitle": "Burn It Down",
+     "order": 640
+    },
+    "kind": "patient",
+    "name": "Theo Ruiz",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x3",
+     "episodeTitle": "Reunited",
+     "order": 478
+    },
+    "kind": "patient",
+    "name": "Victoria Hughes",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7b/S194x11-8.jpg/revision/latest?cb=20210416103515",
+  "slug": "kaminski-s",
+  "wikiTitle": "Kaminski's"
+ },
+ {
+  "name": "Malibu",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x7",
+     "episodeTitle": "In Which Sam Gets Taken for a Ride",
+     "order": 73
+    },
+    "kind": "patient",
+    "name": "Sam Bennett",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4b/Malibu.jpg/revision/latest?cb=20150611033755",
+  "slug": "malibu",
+  "wikiTitle": "Malibu"
+ },
+ {
+  "name": "Manhattan",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/af/Manhattan.jpg/revision/latest?cb=20150611041302",
+  "slug": "manhattan",
+  "wikiTitle": "Manhattan"
+ },
+ {
+  "name": "Portland General Hospital",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Callie Torres",
+    "seen": [],
+    "slug": "callie-torres"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/20/9x14PortlandGeneralHospital.png/revision/latest?cb=20150526142728",
+  "slug": "portland-general-hospital",
+  "wikiTitle": "Portland General Hospital"
+ },
+ {
+  "name": "Santa Monica",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a0/SantaMonica2.jpg/revision/latest?cb=20210223233356",
+  "slug": "santa-monica",
+  "wikiTitle": "Santa Monica"
+ },
+ {
+  "name": "The Hamptons",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Addison Forbes Montgomery",
+    "seen": [],
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/70/TheHamptons.jpg/revision/latest?cb=20150611040725",
+  "slug": "the-hamptons",
+  "wikiTitle": "The Hamptons"
+ },
+ {
+  "name": "Tufts Medical Center",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Maggie Pierce",
+    "seen": [],
+    "slug": "maggie-pierce"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Winston Ndugu",
+    "seen": [],
+    "slug": "winston-ndugu"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/50/Tufts.png/revision/latest?cb=20201114075223",
+  "slug": "tufts-medical-center",
+  "wikiTitle": "Tufts Medical Center"
+ },
+ {
+  "name": "Tulane University",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Preston Burke",
+    "seen": [],
+    "slug": "preston-burke"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 1x9",
+     "episodeTitle": "Who’s Zoomin' Who?",
+     "order": 8
+    },
+    "kind": "patient",
+    "name": "Bill Adams",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9e/TULogo.png/revision/latest?cb=20170918030635",
+  "slug": "tulane-university",
+  "wikiTitle": "Tulane University"
+ },
+ {
+  "name": "Avery Medical Center--Bozeman",
+  "people": [
+   {
+    "firstCase": {
+     "episodeKey": "GA 13x16",
+     "episodeTitle": "Who Is He (And What Is He To You)?",
+     "order": 391
+    },
+    "kind": "patient",
+    "name": "Caroline Hodges",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/dd/13x16AveryMedicalCenterBozeman.png/revision/latest?cb=20170318021808",
+  "slug": "avery-medical-center-bozeman",
+  "wikiTitle": "Avery Medical Center--Bozeman"
+ },
+ {
+  "name": "Bauer Army Medical Center",
+  "people": [
+   {
+    "firstCase": {
+     "episodeKey": "GA 12x13",
+     "episodeTitle": "All Eyez on Me",
+     "order": 364
+    },
+    "kind": "patient",
+    "name": "Brian Carson",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9a/12x13-19.jpg/revision/latest?cb=20160311054632",
+  "slug": "bauer-army-medical-center",
+  "wikiTitle": "Bauer Army Medical Center"
+ },
+ {
+  "name": "Boston General",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ellis Grey",
+    "seen": [],
+    "slug": "ellis-grey"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/11/2x05BostonGeneral.png/revision/latest?cb=20150708045801",
+  "slug": "boston-general",
+  "wikiTitle": "Boston General"
+ },
+ {
+  "name": "Bowdoin College",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/06/Bowdoin.png/revision/latest?cb=20160704192047",
+  "slug": "bowdoin-college",
+  "wikiTitle": "Bowdoin College"
+ },
+ {
+  "name": "Brookside",
+  "people": [
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x14",
+     "episodeTitle": "Second Chances",
+     "order": 110
+    },
+    "kind": "patient",
+    "name": "Dell Parker",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2a/PP1x09-2.jpg/revision/latest?cb=20140903193936",
+  "slug": "brookside",
+  "wikiTitle": "Brookside"
+ },
+ {
+  "name": "Caldwell Correctional Facility",
+  "people": [
+   {
+    "firstCase": {
+     "episodeKey": "GA 5x11",
+     "episodeTitle": "Wish You Were Here",
+     "order": 104
+    },
+    "kind": "patient",
+    "name": "William Dunn",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0f/Prison.jpg/revision/latest?cb=20090624100236",
+  "slug": "caldwell-correctional-facility",
+  "wikiTitle": "Caldwell Correctional Facility"
+ },
+ {
+  "name": "Columbia University Medical Center",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Teddy Altman",
+    "seen": [],
+    "slug": "teddy-altman"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c6/CUMC-Logo.png/revision/latest?cb=20170912105934",
+  "slug": "columbia-university-medical-center",
+  "wikiTitle": "Columbia University Medical Center"
+ },
+ {
+  "name": "Dartmouth College",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Meredith Grey",
+    "seen": [],
+    "slug": "meredith-grey"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/98/DartmouthCollege.jpg/revision/latest?cb=20160704160200",
+  "slug": "dartmouth-college",
+  "wikiTitle": "Dartmouth College"
+ },
+ {
+  "name": "Duke University School of Medicine",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/01/DukeUniversitySchoolofMedicine.jpg/revision/latest?cb=20150520140929",
+  "slug": "duke-university-school-of-medicine",
+  "wikiTitle": "Duke University School of Medicine"
+ },
+ {
+  "name": "East Bay Surgical Center",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ben Warren",
+    "seen": [],
+    "slug": "ben-warren"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e7/EastBaySurgicalCenter.png/revision/latest?cb=20210522080717",
+  "slug": "east-bay-surgical-center",
+  "wikiTitle": "East Bay Surgical Center"
+ },
+ {
+  "name": "George Washington University Medical Center",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Teddy Altman",
+    "seen": [],
+    "slug": "teddy-altman"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/58/GWUMC.jpg/revision/latest?cb=20160727151827",
+  "slug": "george-washington-university-medical-center",
+  "wikiTitle": "George Washington University Medical Center"
+ },
+ {
+  "name": "Lebackes Pediatric Surgery Clinic",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/30/LebackesPractice.png/revision/latest?cb=20140701071738",
+  "slug": "lebackes-pediatric-surgery-clinic",
+  "wikiTitle": "Lebackes Pediatric Surgery Clinic"
+ },
+ {
+  "name": "National Institutes of Health",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Derek Shepherd",
+    "seen": [],
+    "slug": "derek-shepherd"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/42/NIH_Logo.jpg/revision/latest?cb=20151028091959",
+  "slug": "national-institutes-of-health",
+  "wikiTitle": "National Institutes of Health"
+ },
+ {
+  "name": "Northwestern Memorial Hospital",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f3/NorthwesternMemorialHospital.jpg/revision/latest?cb=20150520142249",
+  "slug": "northwestern-memorial-hospital",
+  "wikiTitle": "Northwestern Memorial Hospital"
+ },
+ {
+  "name": "Oregon Health & Science University School of Medicine",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "George O’Malley",
+    "seen": [],
+    "slug": "george-o-malley"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2f/OregonHealth.jpg/revision/latest?cb=20160704161808",
+  "slug": "oregon-health-science-university-school-of-medicine",
+  "wikiTitle": "Oregon Health & Science University School of Medicine"
+ },
+ {
+  "name": "Smith College",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/SmithCollege.jpg/revision/latest?cb=20150520143647",
+  "slug": "smith-college",
+  "wikiTitle": "Smith College"
+ },
+ {
+  "name": "St. Jude Children’s Research Hospital",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Stephanie Edwards",
+    "seen": [],
+    "slug": "stephanie-edwards"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/15/StJudeLogo.jpg/revision/latest?cb=20151025114109",
+  "slug": "st-jude-children-s-research-hospital",
+  "wikiTitle": "St. Jude Children's Research Hospital"
+ },
+ {
+  "name": "The Vents",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2c/10x19TheVents.png/revision/latest?cb=20150526143245",
+  "slug": "the-vents",
+  "wikiTitle": "The Vents"
+ },
+ {
+  "name": "Trauma Center",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b1/11x01-11.jpg/revision/latest?cb=20140909222905",
+  "slug": "trauma-center",
+  "wikiTitle": "Trauma Center"
+ },
+ {
+  "name": "USC Medical Center",
+  "people": [
+   {
+    "firstCase": {
+     "episodeKey": "PP 1x6",
+     "episodeTitle": "In Which Charlotte Goes Down the Rabbit Hole",
+     "order": 70
+    },
+    "kind": "patient",
+    "name": "Charlotte King",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8f/USCMed.png/revision/latest?cb=20151025132646",
+  "slug": "usc-medical-center",
+  "wikiTitle": "USC Medical Center"
+ },
+ {
+  "name": "University of California, Berkeley",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [],
+    "slug": "cristina-yang"
+   }
+  ],
+  "picture": null,
+  "slug": "university-of-california-berkeley",
+  "wikiTitle": "University of California, Berkeley"
+ },
+ {
+  "name": "University of Iowa",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ac/UniversityofIowa.png/revision/latest?cb=20150520143847",
+  "slug": "university-of-iowa",
+  "wikiTitle": "University of Iowa"
+ },
+ {
+  "name": "University of Iowa College of Medicine",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Alex Karev",
+    "seen": [],
+    "slug": "alex-karev"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f4/UofIAMedSchool.jpg/revision/latest?cb=20151101121556",
+  "slug": "university-of-iowa-college-of-medicine",
+  "wikiTitle": "University of Iowa College of Medicine"
+ },
+ {
+  "name": "University of Texas Southwestern Medical School",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Teddy Altman",
+    "seen": [],
+    "slug": "teddy-altman"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/24/UTSouthwestern.jpg/revision/latest?cb=20170306015024",
+  "slug": "university-of-texas-southwestern-medical-school",
+  "wikiTitle": "University of Texas Southwestern Medical School"
+ },
+ {
+  "name": "University of Washington School of Medicine",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Izzie Stevens",
+    "seen": [],
+    "slug": "izzie-stevens"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/57/UDubMed.jpg/revision/latest?cb=20151101142639",
+  "slug": "university-of-washington-school-of-medicine",
+  "wikiTitle": "University of Washington School of Medicine"
+ },
+ {
+  "name": "Wellesley College",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/08/Wellesley.jpg/revision/latest?cb=20160704162304",
+  "slug": "wellesley-college",
+  "wikiTitle": "Wellesley College"
+ },
+ {
+  "name": "Boise Memorial Hospital",
+  "people": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4b/BMH.png/revision/latest?cb=20140219174622",
+  "slug": "boise-memorial-hospital",
+  "wikiTitle": "Boise Memorial Hospital"
+ },
+ {
+  "name": "Lakeside Estates",
+  "people": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/27/LakesideEstates.png/revision/latest?cb=20210804132208",
+  "slug": "lakeside-estates",
+  "wikiTitle": "Lakeside Estates"
+ },
+ {
+  "name": "Los Angeles",
+  "people": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/cc/LosAngeles.jpg/revision/latest?cb=20150717171346",
+  "slug": "los-angeles",
+  "wikiTitle": "Los Angeles"
+ },
+ {
+  "name": "On-Call Room",
+  "people": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/83/Oncallroom.jpg/revision/latest?cb=20090607165255",
+  "slug": "on-call-room",
+  "wikiTitle": "On-Call Room"
+ },
+ {
+  "name": "Operating Room",
+  "people": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/be/3x20-24.jpg/revision/latest?cb=20140215092712",
+  "slug": "operating-room",
+  "wikiTitle": "Operating Room"
+ },
+ {
+  "name": "Patient Rooms",
+  "people": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a2/5x18-10.jpg/revision/latest?cb=20180401140620",
+  "slug": "patient-rooms",
+  "wikiTitle": "Patient Rooms"
+ },
+ {
+  "name": "Teaching Hospital",
+  "people": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ab/514InternLeo.png/revision/latest?cb=20130507043416",
+  "slug": "teaching-hospital",
+  "wikiTitle": "Teaching Hospital"
+ },
+ {
+  "name": "Wilkeson General",
+  "people": [],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/55/202-8.jpg/revision/latest?cb=20141124190045",
+  "slug": "wilkeson-general",
+  "wikiTitle": "Wilkeson General"
+ }
+]

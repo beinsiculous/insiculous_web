@@ -336,6 +336,125 @@ class Assemble(unittest.TestCase):
         self.assertIn("Did you mean Ada Stone?", str(caught.exception))
 
 
+INTERNSHIP_PAGE = """==Surgical Interns and Their Residents==
+Listed by season.
+
+===Season 3===
+*'''[[Ada Stone|Dr. Ada Stone]]'''
+**[[Calliope Reed|Dr. Calliope Reed]]
+**[[Pete (Season 6)|Pete]] (until [[What a Day Really (Grey's Anatomy)|quitting]])
+**[[Ben Quill|Dr. Ben Quill]] (until [[Elsewhere|re-assigned]] to Ada)
+**Unnamed male intern
+
+===Season 4===
+*[[Ben_Quill|Dr. Ben Quill]] (from [[Somewhere|joining]] until [[Elsewhere|death]])
+*Jensen
+*2 unidentified interns
+
+==Notes and Trivia==
+===Not a class===
+*Somebody
+"""
+
+
+class InternClasses(unittest.TestCase):
+    def setUp(self):
+        self.fixture = Assemble()
+        self.fixture.setUp()
+        self.classes = wikitext.intern_classes(INTERNSHIP_PAGE)
+
+    def build(self, text=""):
+        rows = tables.read_intern_classes(write(tempfile.mkdtemp(), "intern-classes.csv", "Doctor,Class,Note,Episode\n" + text), self.fixture.index)
+        _, doctors, _ = self.fixture.build(intern_classes=self.classes, intern_rows=rows)
+        return {doctor["name"]: doctor["internClasses"] for doctor in doctors}
+
+    def test_a_class_is_a_heading_with_its_interns_and_never_their_resident_or_an_unnamed_one(self):
+        self.assertEqual([(listed["seasons"], [intern["name"] or intern["written"] for intern in listed["interns"]]) for listed in self.classes],
+                         [("Season 3", ["Calliope Reed", "Pete (Season 6)", "Ben Quill"]), ("Season 4", ["Ben Quill", "Jensen"])])
+
+    def test_how_an_intern_left_is_read_and_a_reassignment_is_not_leaving(self):
+        left = {(intern["name"], listed["seasons"]): intern["left"] for listed in self.classes for intern in listed["interns"]}
+        self.assertEqual(left[("Pete (Season 6)", "Season 3")], {"how": "quit", "page": "What a Day Really (Grey's Anatomy)"})
+        self.assertIsNone(left[("Ben Quill", "Season 3")])
+        self.assertEqual(left[("Ben Quill", "Season 4")], {"how": "died", "page": "Elsewhere"})
+
+    def test_a_profile_lists_each_class_the_doctor_was_in_with_everyone_in_it_and_what_is_noted(self):
+        classes = self.build()
+        self.assertEqual([listed["seasons"] for listed in classes["Ben Quill"]], ["Season 3", "Season 4"])
+        self.assertEqual(classes["Ada Stone"], [])
+        pete = classes["Calliope Reed"][0]["interns"][1]
+        self.assertEqual((pete["name"], pete["slug"]), ("Pete", None))
+        self.assertEqual(pete["notes"], [{"note": "Left the program (quit)", "episodeKey": "GA 3x4", "order": 0, "episodeTitle": "What a Day Really"}])
+        self.assertEqual(classes["Ben Quill"][0]["interns"][2]["notes"], [{"note": "Died"}])
+
+    def test_ms_rows_note_a_doctor_put_one_in_a_class_and_make_a_class_of_her_own(self):
+        classes = self.build("Calliope Reed,,Chief resident,GA 3x4\nAda Stone,season 3,,\nAda Stone,Mercy West,Left the program,\n")
+        self.assertEqual([listed["seasons"] for listed in classes["Ada Stone"]], ["Season 3", "Mercy West"])
+        self.assertEqual(classes["Ada Stone"][0]["interns"][0]["notes"][0]["note"], "Chief resident")
+        self.assertEqual(classes["Ada Stone"][1]["interns"], [{"name": "Ada Stone", "slug": "ada-stone", "notes": [{"note": "Left the program"}]}])
+
+    def test_a_title_of_chief_resident_is_noted_in_the_class(self):
+        titled = tables.read_titles(write(tempfile.mkdtemp(), "titles.csv", "Doctor,Title,Episode\nCalliope Reed,Co-chief resident,\n"), self.fixture.index)
+        _, doctors, _ = self.fixture.build(intern_classes=self.classes, titles_by_hand=titled)
+        reed = next(doctor for doctor in doctors if doctor["name"] == "Calliope Reed")
+        self.assertEqual(reed["internClasses"][0]["interns"][0]["notes"], [{"note": "Chief resident"}])
+
+    def test_a_note_on_a_doctor_in_no_class_and_an_empty_row_are_refused(self):
+        with self.assertRaisesRegex(tables.Refusal, r"intern-classes.csv, row 2, column Class: Ada Stone is in no class of interns yet"):
+            self.build("Ada Stone,,Chief resident,\n")
+        with self.assertRaisesRegex(tables.Refusal, r"row 2, column Class: write a class"):
+            self.build("Ada Stone,,,\n")
+
+
+class Locations(unittest.TestCase):
+    """Places, from the wiki's pages and M's rows, on the invented episode of Assemble."""
+
+    WIKI = {"Stone's House": {"revid": 1, "picture": "https://wiki.example/images/house.jpg/revision/latest?cb=1",
+                              "links": ["Ada Stone", "Nora Vale", "A Writer", "Seattle"]},
+            "Seattle": {"revid": 2, "picture": None, "links": []}}
+
+    def setUp(self):
+        fixture = Assemble()
+        fixture.setUp()
+        self.episodes, self.doctors, _ = fixture.build()
+        self.mined, self.index = fixture.mined, fixture.index
+
+    def rows(self, text):
+        return tables.read_locations(write(tempfile.mkdtemp(), "locations.csv", "Location,Person,Episode,Note\n" + text), self.index)
+
+    def build(self, text=""):
+        return {place["name"]: place for place in assemble.build_locations(self.WIKI, self.rows(text), self.doctors, self.episodes, self.mined)}
+
+    def test_a_link_is_a_page_title_once_and_never_a_picture_or_a_category(self):
+        text = "[[File:House.png|thumb]] [[ada_Stone|Ada]] and [[Ada Stone]] at [[Seattle#History|home]]. [[de:Haus]] [[Category:Locations]]"
+        self.assertEqual(wikitext.linked_titles(text), ["Ada Stone", "Seattle"])
+
+    def test_a_place_holds_the_doctors_and_patients_its_page_links_and_nobody_else(self):
+        house = self.build()["Stone’s House"]
+        self.assertEqual([(person["name"], person["kind"], person["slug"]) for person in house["people"]],
+                         [("Ada Stone", "doctor", "ada-stone"), ("Nora Vale", "patient", None)])
+        self.assertEqual(house["people"][1]["firstCase"]["episodeKey"], "GA 3x4")
+        self.assertEqual((house["slug"], house["wikiTitle"], house["picture"]), ("stone-s-house", "Stone's House", self.WIKI["Stone's House"]["picture"]))
+
+    def test_the_place_with_the_most_people_is_first_and_an_empty_one_is_still_a_place(self):
+        self.assertEqual(list(self.build()), ["Stone’s House", "Seattle"])
+
+    def test_a_row_of_ms_makes_a_place_the_wiki_lacks_and_adds_to_one_it_has(self):
+        places = self.build("OR 4,Ben Quill,GA 3x4,scrubbing in\nOR 4,Unnamed Patient (Timeline Two),,\nstone’s house,Ben Quill,,\n")
+        self.assertIsNone(places["OR 4"]["wikiTitle"])
+        self.assertEqual([person["kind"] for person in places["OR 4"]["people"]], ["doctor", "patient"])
+        self.assertEqual(places["OR 4"]["people"][0]["seen"], [{"episodeKey": "GA 3x4", "order": 0, "episodeTitle": "What a Day Really", "note": "scrubbing in"}])
+        self.assertEqual([person["name"] for person in places["Stone’s House"]["people"]], ["Ada Stone", "Ben Quill", "Nora Vale"])
+
+    def test_a_person_who_is_no_doctor_and_no_patient_is_refused_with_a_guess(self):
+        with self.assertRaisesRegex(tables.Refusal, r"locations.csv, row 2, column Person: 'Ben Quil' .* Did you mean Ben Quill\?"):
+            self.build("OR 4,Ben Quil,,\n")
+
+    def test_a_place_typed_nearly_as_the_wiki_titles_one_is_refused(self):
+        with self.assertRaisesRegex(tables.Refusal, r"row 2, column Location: 'Stones House' is nearly the wiki's 'Stone's House'"):
+            self.build("Stones House,Ben Quill,,\n")
+
+
 class Wiki(unittest.TestCase):
     """The wiki is never asked in a test: its answers here are invented."""
 

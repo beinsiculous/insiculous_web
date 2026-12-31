@@ -1,0 +1,157 @@
+---
+// Every place as a dot, and a line between two with people in common. Under the graph each place lists who
+// is in it; the script shows only the picked place's list, and with no script every list is on the page
+// and a dot's link leads to its own.
+import GreySloanPage from '../../components/GreySloanPage.astro';
+import GreySloanGraph from '../../components/GreySloanGraph.astro';
+import { locations, doctorPath, episodePath, episodeNumberOfKey } from '../../lib/grey-sloan/data';
+import { placeTies } from '../../lib/grey-sloan/places';
+import { settled, springOfPlaces } from '../../lib/grey-sloan/layout';
+
+const SHOWN_FROM = 3;
+const MARGIN = 120;
+const MOST_NAMED_ON_A_LINE = 6;
+const bodies = settled(locations.length, placeTies.map((tie) => springOfPlaces(tie.a, tie.b, tie.shared.length)));
+const left = Math.min(...bodies.map((body) => body.x)) - MARGIN;
+const top = Math.min(...bodies.map((body) => body.y)) - MARGIN;
+const width = Math.ceil(Math.max(...bodies.map((body) => body.x)) + MARGIN - left);
+const height = Math.ceil(Math.max(...bodies.map((body) => body.y)) + MARGIN - top);
+const mostShared = placeTies[0]?.shared.length ?? 1;
+const counted = (count: number, one: string, many: string) => (count === 1 ? `1 ${one}` : `${count} ${many}`);
+const saidFrom = (count: number) => counted(count, 'person', 'people');
+/** The other places a place has people in common with, the most in common first. */
+const sharingWith = (index: number) =>
+  placeTies.filter((tie) => tie.a === index || tie.b === index).map((tie) => ({ other: locations[tie.a === index ? tie.b : tie.a], shared: tie.shared }));
+const namesOf = (shared: string[]) =>
+  shared.length <= MOST_NAMED_ON_A_LINE ? shared.join(', ') : `${shared.slice(0, MOST_NAMED_ON_A_LINE).join(', ')} and ${shared.length - MOST_NAMED_ON_A_LINE} more`;
+const whenSeen = (seen: (typeof locations)[number]['people'][number]['seen'][number]) =>
+  [seen.episodeKey ? `“${seen.episodeTitle}” (${episodeNumberOfKey(seen.episodeKey)})` : '', seen.note].filter(Boolean).join(': ');
+const forTheScript = {
+  left,
+  top,
+  shownFrom: SHOWN_FROM,
+  places: locations.map((location, index) => ({ slug: location.slug, x: bodies[index].x, y: bodies[index].y })),
+  ties: placeTies.map((tie) => [tie.a, tie.b, tie.shared.length]),
+};
+---
+
+<GreySloanPage title="Locations" description="Every place of the three shows as a dot, joined to the places that have doctors or patients in common with it.">
+  <h1>Locations</h1>
+
+  <GreySloanGraph
+    width={width}
+    height={height}
+    lines={placeTies.map((tie) => ({
+      x1: bodies[tie.a].x - left,
+      y1: bodies[tie.a].y - top,
+      x2: bodies[tie.b].x - left,
+      y2: bodies[tie.b].y - top,
+      kind: 'shared',
+      width: (1 + Math.min(5, Math.sqrt(tie.shared.length))).toFixed(1),
+      hidden: tie.shared.length < SHOWN_FROM,
+    }))}
+    dots={locations.map((location, index) => ({ href: `#${location.slug}`, name: location.name, picture: location.picture, x: bodies[index].x - left, y: bodies[index].y - top }))}
+    slider={{ before: 'Lines from', said: saidFrom(SHOWN_FROM), after: 'in common', value: SHOWN_FROM, most: Math.min(20, mostShared) }}
+  />
+
+  <p id="place-none">Pick a place to see who is there.</p>
+  <div class="grey-sloan-places" id="places" aria-live="polite">
+    {
+      locations.map((location, index) => {
+        const doctors = location.people.filter((person) => person.kind === 'doctor');
+        const patients = location.people.filter((person) => person.kind === 'patient');
+        const others = sharingWith(index);
+        return (
+          <section id={location.slug} class="grey-sloan-place">
+            <h2>{location.name}</h2>
+            <p>
+              {location.people.length === 0 ? 'Nobody is down for this place yet.' : `${counted(doctors.length, 'doctor', 'doctors')} and ${counted(patients.length, 'patient', 'patients')}.`}
+              <button type="button" class="every-place">Show every place again</button>
+            </p>
+            {doctors.length > 0 && (
+              <>
+                <h3>Doctors</h3>
+                <ul>
+                  {doctors.map((person) => (
+                    <li>
+                      <a href={doctorPath(person.slug!)}>{person.name}</a>
+                      {person.seen.map((seen) => whenSeen(seen)).filter(Boolean).map((said) => <span class="seen">{said}</span>)}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {patients.length > 0 && (
+              <>
+                <h3>Patients</h3>
+                <ul>
+                  {patients.map((person) => (
+                    <li>
+                      {person.firstCase ? <a href={episodePath(person.firstCase.episodeKey)}>{person.name}</a> : person.name}
+                      {person.seen.map((seen) => whenSeen(seen)).filter(Boolean).map((said) => <span class="seen">{said}</span>)}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {others.length > 0 && (
+              <>
+                <h3>People in common with</h3>
+                <ul>
+                  {others.map(({ other, shared }) => (
+                    <li>
+                      <a href={`#${other.slug}`}>{other.name}</a>: {namesOf(shared)}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </section>
+        );
+      })
+    }
+  </div>
+  <p class="grey-sloan-places-said">
+    A doctor or a patient is down for a place when the wiki’s page for that place names them, or when M wrote them there. The wiki does not say who is in each scene, so a place it has no page for has only what M wrote.
+  </p>
+
+  <script type="application/json" id="graph-data" set:html={JSON.stringify(forTheScript)} />
+</GreySloanPage>
+
+<script>
+  import { graphView } from '../../lib/grey-sloan/graph-view';
+  import { springOfPlaces } from '../../lib/grey-sloan/layout';
+
+  interface Drawn {
+    left: number;
+    top: number;
+    shownFrom: number;
+    places: { slug: string; x: number; y: number }[];
+    /** a, b, how many people the two have in common. */
+    ties: [number, number, number][];
+  }
+
+  const drawn: Drawn = JSON.parse(document.getElementById('graph-data')!.textContent!);
+  const none = document.getElementById('place-none')!;
+  const sections = drawn.places.map((place) => document.getElementById(place.slug)!);
+
+  // Nothing is picked as the page opens, unless its address names a place, which graphView then shows.
+  for (const section of sections) section.hidden = true;
+
+  graphView({
+    left: drawn.left,
+    top: drawn.top,
+    shownFrom: drawn.shownFrom,
+    dots: drawn.places,
+    ties: drawn.ties.map(([a, b, shared]) => ({ a, b, measure: shared, always: false, spring: springOfPlaces(a, b, shared) })),
+    saidFrom: (shownFrom) => (shownFrom === 1 ? '1 person' : `${shownFrom} people`),
+    tell(picked, { pick }) {
+      none.hidden = picked !== null;
+      sections.forEach((section, index) => {
+        section.hidden = index !== picked;
+      });
+      if (picked === null) return;
+      sections[picked].querySelector<HTMLButtonElement>('.every-place')!.onclick = () => pick(null);
+    },
+  });
+</script>
