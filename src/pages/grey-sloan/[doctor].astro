@@ -120,6 +120,14 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
     <p class="band">Patient</p>
     <div class="photo">
       <GreySloanPortrait picture={firstCase.picture} size={120} />
+      {
+        !firstCase.picture && (
+          <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+            <circle cx="60" cy="46" r="22" />
+            <path d="M16 120c0-26 19-42 44-42s44 16 44 42z" />
+          </svg>
+        )
+      }
     </div>
     <p class="who">{firstCase.patient}</p>
     <p class="what">{firstCase.specialties.join(' and ')}</p>

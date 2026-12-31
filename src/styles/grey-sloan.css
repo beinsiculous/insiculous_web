@@ -354,6 +354,12 @@
   border-radius: 0;
 }
 
+/* The outline of a person, where the wiki has no picture of the patient. */
+.grey-sloan-badge .photo svg {
+  display: block;
+  fill: var(--gs-rule);
+}
+
 .grey-sloan-badge .who {
   font-size: 1.3rem;
   line-height: 1.25;
