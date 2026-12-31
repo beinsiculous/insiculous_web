@@ -118,11 +118,63 @@
   box-shadow: inset 0 -4px 0 var(--gs-blue);
 }
 
-.grey-sloan .spoilers {
+/* The warning stands over the page until it is closed, and the page under it is whited out. */
+.grey-sloan dialog.spoilers {
+  width: min(30rem, calc(100vw - 2rem));
+  padding: 1.25rem 1.5rem 1.5rem;
+  color: var(--gs-ink);
+  background: #fff;
+  border: 2px solid var(--gs-blue);
+  border-radius: 0.5rem;
+}
+
+.grey-sloan dialog.spoilers::backdrop {
+  background: rgb(255 255 255 / 0.94);
+}
+
+.grey-sloan dialog.spoilers h2 {
+  margin-top: 0;
+}
+
+.grey-sloan dialog.spoilers form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+}
+
+.grey-sloan dialog.spoilers label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.grey-sloan dialog.spoilers input {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  accent-color: var(--gs-blue);
+}
+
+.grey-sloan .spoilers-said {
   border-left: 4px solid var(--gs-blue);
+  max-width: 60rem;
   padding: 0.75rem 1rem;
-  margin: 0 0 1rem;
+  margin: 1rem auto;
   background: var(--gs-tint);
+}
+
+/* Read aloud and not drawn. */
+.grey-sloan .unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .grey-sloan .source {
@@ -244,6 +296,128 @@
   margin: 1.5rem 0 1rem;
 }
 
+/* A first case, drawn as the badge a hospital clips to a coat: the slot for the clip, a band that says who
+   this is, the photograph, the name. A patient with no picture on the wiki keeps the empty frame. */
+.grey-sloan-badge {
+  position: relative;
+  width: 15rem;
+  max-width: 100%;
+  padding: 0 1rem 1.1rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+  background: #fff;
+  border: 2px solid var(--gs-blue);
+  border-radius: 0.9rem;
+  box-shadow: 0 3px 8px rgb(20 38 61 / 0.18);
+  overflow: hidden;
+}
+
+.grey-sloan-badge p {
+  margin: 0;
+}
+
+.grey-sloan-badge .band {
+  margin: 0 -1rem 1rem;
+  padding: 1.9rem 1rem 0.45rem;
+  color: #fff;
+  background: var(--gs-blue);
+  font-variant-caps: small-caps;
+  letter-spacing: 0.2em;
+  font-size: 1.05rem;
+}
+
+.grey-sloan-badge::before {
+  content: '';
+  position: absolute;
+  top: 0.6rem;
+  left: 50%;
+  width: 3.2rem;
+  height: 0.7rem;
+  transform: translateX(-50%);
+  background: #fff;
+  border-radius: 0.35rem;
+}
+
+.grey-sloan-badge .photo {
+  width: 124px;
+  height: 124px;
+  margin: 0 auto 0.75rem;
+  border: 2px solid var(--gs-blue);
+  border-radius: 0.4rem;
+  background: var(--gs-tint);
+  overflow: hidden;
+}
+
+.grey-sloan-badge .photo img {
+  display: block;
+  border: 0;
+  border-radius: 0;
+}
+
+.grey-sloan-badge .who {
+  font-size: 1.3rem;
+  line-height: 1.25;
+  color: var(--gs-blue);
+}
+
+.grey-sloan-badge .what {
+  margin: 0.15rem 0 0.6rem;
+  color: var(--gs-muted);
+  font-variant-caps: small-caps;
+  letter-spacing: 0.06em;
+}
+
+.grey-sloan-badge .where {
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--gs-rule);
+  font-size: 0.9rem;
+}
+
+/* A list of episodes, each folded to its title with the sign that opens it after the title. */
+.grey-sloan-folded {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+.grey-sloan-folded li {
+  border-bottom: 1px solid var(--gs-rule);
+}
+
+.grey-sloan-folded summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  list-style: none;
+  color: var(--gs-blue);
+}
+
+.grey-sloan-folded summary::-webkit-details-marker {
+  display: none;
+}
+
+.grey-sloan-folded summary::after {
+  content: '+';
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  line-height: 1.6rem;
+  text-align: center;
+  border: 1px solid var(--gs-blue);
+  border-radius: 0.3rem;
+  font-family: system-ui, sans-serif;
+}
+
+.grey-sloan-folded details[open] summary::after {
+  content: '−';
+}
+
+.grey-sloan-folded p {
+  margin: 0 0 0.75rem;
+}
+
 /* One doctor's corner of the graph: a square, the doctor in the middle, the people around on a ring. */
 .grey-sloan-ring {
   position: relative;
@@ -272,8 +446,8 @@
   vector-effect: non-scaling-stroke;
 }
 
-/* Family is the heavy ink line, always drawn. A connection M typed is solid blue. Episodes together are the
-   pale rule, or a soft blue around a picked doctor. */
+/* Family is the heavy ink line, always drawn. A connection M typed, or a case worked together, is solid
+   blue. Episodes together and nothing more are the pale rule, or a soft blue around a picked doctor. */
 .grey-sloan-ring line.family,
 .grey-sloan-graph line.family {
   stroke: var(--gs-ink);
@@ -287,8 +461,14 @@
   stroke-width: 5px;
 }
 
-.grey-sloan-graph line.connected {
+.grey-sloan-graph line.connected,
+.grey-sloan-graph line.cases,
+.grey-sloan-ring line.cases {
   stroke: var(--gs-blue);
+}
+
+.grey-sloan-ring line.cases {
+  stroke-width: 3.5px;
 }
 
 .grey-sloan-graph.one-picked line.together {
@@ -548,8 +728,24 @@
   font-weight: normal;
 }
 
-.grey-sloan-stats figcaption {
-  margin-top: 0.4rem;
-  color: var(--gs-muted);
-  font-size: 0.9rem;
+/* The whole list of a doctor's specialties, folded under the picture of the six busiest. Its summary
+   reads as a link. */
+.grey-sloan-see-all summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  list-style: none;
+  color: var(--gs-blue);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.grey-sloan-see-all summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  .grey-sloan-see-all table {
+    font-size: 0.85rem;
+  }
 }

@@ -1,17 +1,19 @@
 ---
 // The whole document of every Grey Sloan page. It is not the studio's layout on purpose: these
 // pages carry none of Be Insiculous's header, footer, colours or type, and link nowhere on the
-// site but each other. Hidden from search engines, the spoiler sentence first (any of these pages
+// site but each other. Hidden from search engines, the spoiler warning over every page (any of them
 // can be the one somebody types), and where the facts come from last.
 import '../styles/grey-sloan.css';
-import { about, episodeNumberOfKey, longDate, ANATOMY_PATH, GRAPH_PATH, SITE_ROOT } from '../lib/grey-sloan/data';
+import { about, episodeNumberOfKey, longDate, ANATOMY_PATH, DOCTORS_PATH, GRAPH_PATH } from '../lib/grey-sloan/data';
 
 interface Props {
   title: string;
   description: string;
+  /** The page with nothing above its content: no bar of links to the other pages. */
+  bare?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, bare = false } = Astro.props;
 const last = about.spoilerThrough;
 const here = Astro.url.pathname;
 // Drawn here so the tab shows no studio picture: a white cross on the page's blue.
@@ -30,14 +32,53 @@ const icon =
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <nav class="grey-sloan-pages" aria-label="Grey Sloan">
-      <a href={SITE_ROOT} aria-current={here === SITE_ROOT ? 'page' : undefined}>Doctors</a>
-      <a href={ANATOMY_PATH} aria-current={here === ANATOMY_PATH ? 'page' : undefined}>Episodes</a>
-      <a href={GRAPH_PATH} aria-current={here === GRAPH_PATH ? 'page' : undefined}>Graph</a>
-    </nav>
+    <dialog class="spoilers" id="spoiler-warning" aria-labelledby="spoiler-heading" data-through={last.key}>
+      <h2 id="spoiler-heading">Spoiler central</h2>
+      <p>These pages give away everything through “{last.title}” ({episodeNumberOfKey(last.key)}), which aired {longDate(last.airDate)}.</p>
+      <form method="dialog">
+        <label><input type="checkbox" id="spoiler-warning-seen" /> Don’t show this again until the next episode</label>
+        <button>Close</button>
+      </form>
+    </dialog>
+    <noscript>
+      <p class="spoilers-said" role="note">
+        <strong>Spoiler central.</strong> These pages give away everything through “{last.title}” ({episodeNumberOfKey(last.key)}), which aired {longDate(last.airDate)}.
+      </p>
+    </noscript>
+    <script is:inline>
+      // Here and not at the end of the page, so the warning is up before anything under it is read.
+      // What is remembered is the episode the warning named, so a later episode's warning shows again.
+      (() => {
+        const REMEMBERED_UNDER = 'grey-sloan.spoiler-warning-seen';
+        const warning = document.getElementById('spoiler-warning');
+        const through = warning.dataset.through;
+        // A browser that refuses storage shows the warning every time and remembers nothing.
+        let seen = null;
+        try {
+          seen = localStorage.getItem(REMEMBERED_UNDER);
+        } catch {}
+        if (seen === through) return;
+        // Saved as the box is ticked and forgotten as it is unticked, however the warning is then closed.
+        const box = document.getElementById('spoiler-warning-seen');
+        box.addEventListener('change', () => {
+          try {
+            if (box.checked) localStorage.setItem(REMEMBERED_UNDER, through);
+            else localStorage.removeItem(REMEMBERED_UNDER);
+          } catch {}
+        });
+        warning.showModal();
+      })();
+    </script>
+    {
+      !bare && (
+        <nav class="grey-sloan-pages" aria-label="Grey Sloan">
+          <a href={GRAPH_PATH}>Graph</a>
+          <a href={DOCTORS_PATH} aria-current={here === DOCTORS_PATH ? 'page' : undefined}>Doctors</a>
+          <a href={ANATOMY_PATH} aria-current={here === ANATOMY_PATH ? 'page' : undefined}>Episodes</a>
+        </nav>
+      )
+    }
     <main id="main" tabindex="-1">
-      <p class="spoilers" role="note">
-        <strong>Spoiler central.</strong> These pages give away everything through “{last.title}” ({episodeNumberOfKey(last.key)}), which aired {longDate(last.airDate)}.      </p>
       <slot />
     </main>
     <footer>

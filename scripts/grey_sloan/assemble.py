@@ -134,7 +134,8 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
             if credited_as:
                 doctor["creditedAs"].setdefault(credited_as, dict(where(case["order"]), role=credited_as, count=0))["count"] += 1
             if doctor["firstCase"] is None:
-                doctor["firstCase"] = dict(where(case["order"]), patient=case["patient"], specialties=case["specialties"])
+                doctor["firstCase"] = dict(where(case["order"]), patient=case["patient"], specialties=case["specialties"],
+                                           picture=next((pictures[link] for link in case["patientLinks"] if link in (pictures or {})), None))
         for name in set(case["patientLinks"]):
             if name in doctors:
                 treated_by = []
@@ -178,7 +179,8 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
                 if relative["name"] == name and other != name and other not in [mine["name"] for mine in listed]:
                     listed.append({"name": other, "relation": inverse[relative["kind"]], "kind": inverse[relative["kind"]]})
         doctors[name]["family"] = [{"name": display_name(relative["name"]), "slug": slugs.get(relative["name"]), "relation": relative["relation"],
-                                    "close": relative["kind"] in ("partner", "sibling", "parent", "child")} for relative in listed if relative["name"] != name]
+                                    "close": relative["kind"] in ("partner", "sibling", "parent", "child"),
+                                    "child": relative["kind"] == "child"} for relative in listed if relative["name"] != name]
 
     in_episode = {}
     for episode in episodes:

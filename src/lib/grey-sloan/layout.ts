@@ -14,7 +14,7 @@ export interface Body {
 export interface Spring {
   a: number;
   b: number;
-  /** How many cases the two worked together; more pulls them closer and harder. */
+  /** How much the two have to do with each other; more pulls them closer and harder. */
   weight: number;
 }
 
@@ -25,9 +25,12 @@ const FRICTION = 0.62;
 /** No dot moves further than this in one moment, so a doctor tied to a hundred others cannot be flung out. */
 const FASTEST = 30;
 
-/** The spring between two doctors. A connection M typed counts as twenty cases, so the connected sit close. */
-export function springOf(a: number, b: number, cases: number, connected: boolean): Spring {
-  return { a, b, weight: cases + (connected ? 20 : 0) };
+/** A case worked together pulls as hard as this many episodes shared. */
+const EPISODES_A_CASE_IS_WORTH = 4;
+
+/** The spring between two doctors. Family, or a connection M typed, counts as twenty episodes, so they sit close. */
+export function springOf(a: number, b: number, episodes: number, cases: number, connected: boolean): Spring {
+  return { a, b, weight: episodes + cases * EPISODES_A_CASE_IS_WORTH + (connected ? 20 : 0) };
 }
 
 /** Dots start on a sunflower spiral, in list order, so the same data always settles the same way. */

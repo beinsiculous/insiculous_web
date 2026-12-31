@@ -5,6 +5,7 @@ import GreySloanRing from '../../components/GreySloanRing.astro';
 import GreySloanStats from '../../components/GreySloanStats.astro';
 import { doctors, doctorPath, episodePath, episodeNumberOfKey, GRAPH_PATH } from '../../lib/grey-sloan/data';
 import type { Doctor } from '../../lib/grey-sloan/data';
+import { familyShown } from '../../lib/grey-sloan/graph';
 
 interface Props {
   doctor: Doctor;
@@ -18,8 +19,9 @@ const { doctor } = Astro.props;
 const shows = doctor.shows.map((entry) => `${entry.count} in ${entry.show}`).join(', ');
 const kinds = [...new Set(doctor.connections.map((connection) => connection.kind))];
 const firstCase = doctor.firstCase;
+const family = familyShown(doctor);
 
-/** Everyone who treated this doctor, most often first, then in the order they first did. */
+/** How many times each doctor treated this one, said beside their name wherever they are credited. */
 const timesTreatedBy = new Map<string, { name: string; slug: string | null; times: number }>();
 for (const entry of doctor.asPatient) {
   for (const treating of entry.doctors) {
@@ -28,7 +30,7 @@ for (const entry of doctor.asPatient) {
     timesTreatedBy.set(treating.wikiTitle, known);
   }
 }
-const ownDoctors = [...timesTreatedBy.values()].sort((first, second) => second.times - first.times);
+const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 'twice' : `${times} times`);
 ---
 
 <GreySloanPage title={doctor.name} description={`${doctor.name}: cases by specialty, first case, time as a patient, school and connections.`}>
@@ -87,66 +89,72 @@ const ownDoctors = [...timesTreatedBy.values()].sort((first, second) => second.t
 
   <h2>Cases by specialty</h2>
   <GreySloanStats doctor={doctor} />
-  <table class="grey-sloan-table">
-    <caption>A case with attendings of two specialties counts under both, so these can add up to more than the cases.</caption>
-    <thead>
-      <tr>
-        <th scope="col">Specialty</th>
-        <th scope="col" class="number">Cases</th>
-      </tr>
-    </thead>
-    <tbody>
-      {
-        doctor.specialties.map((entry) => (
-          <tr>
-            <th scope="row">{entry.specialty}</th>
-            <td data-label="Cases" class="number">{entry.count}</td>
-          </tr>
-        ))
-      }
-    </tbody>
-  </table>
+  <details class="grey-sloan-see-all">
+    <summary>See all</summary>
+    <table class="grey-sloan-table">
+      <caption>A case with attendings of two specialties counts under both, so these can add up to more than the cases.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Specialty</th>
+          <th scope="col" class="number">Cases</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          doctor.specialties.map((entry) => (
+            <tr>
+              <th scope="row">{entry.specialty}</th>
+              <td data-label="Cases" class="number">{entry.count}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </details>
 
   <h2>First case</h2>
-  <p>
-    {firstCase.patient}, {firstCase.specialties.join(' and ')}, in <a href={episodePath(firstCase.episodeKey)}>“{firstCase.episodeTitle}”</a> ({episodeNumberOfKey(firstCase.episodeKey)}).
-  </p>
+  <div class="grey-sloan-badge">
+    <p class="band">Patient</p>
+    <div class="photo">
+      <GreySloanPortrait picture={firstCase.picture} size={120} />
+    </div>
+    <p class="who">{firstCase.patient}</p>
+    <p class="what">{firstCase.specialties.join(' and ')}</p>
+    <p class="where">
+      <a href={episodePath(firstCase.episodeKey)}>“{firstCase.episodeTitle}”</a> ({episodeNumberOfKey(firstCase.episodeKey)})
+    </p>
+  </div>
 
-  <h2>As a patient</h2>
+  <h2>{doctor.name}’s doctors</h2>
+  {doctor.asPatient.length === 0 && doctor.patientNotes.length === 0 && <p class="not-recorded">Never listed as a patient.</p>}
   {
-    ownDoctors.length > 0 && (
-      <Fragment>
-        <h3>{doctor.name}’s doctors</h3>
-        <ul class="grey-sloan-facts">
-          {ownDoctors.map((treating) => (
-            <li>
-              {treating.slug ? <a href={doctorPath(treating.slug)}>{treating.name}</a> : treating.name}: {treating.times === 1 ? 'once' : `${treating.times} times`}
-            </li>
-          ))}
-        </ul>
-        <h3>Each time</h3>
-      </Fragment>
+    doctor.asPatient.length > 0 && (
+      <ul class="grey-sloan-folded">
+        {doctor.asPatient.map((entry) => (
+          <li>
+            <details>
+              <summary>“{entry.episodeTitle}”</summary>
+              <p>
+                <a href={episodePath(entry.episodeKey)}>({episodeNumberOfKey(entry.episodeKey)})</a>{entry.diagnoses.length > 0 && <span>: {entry.diagnoses.join(', ')}</span>}{entry.treatments.length > 0 && <span>. Treated with {entry.treatments.join(', ')}</span>}
+                {entry.doctors.length > 0 && (
+                  <span class="grey-sloan-treated-by">
+                    {' '}Doctors:{' '}
+                    {entry.doctors.map((treating, index) => (
+                      <Fragment>{index > 0 && ', '}{treating.slug ? <a href={doctorPath(treating.slug)}>{treating.name}</a> : treating.name} ({timesInWords(timesTreatedBy.get(treating.wikiTitle)!.times)})</Fragment>
+                    ))}
+                    .
+                  </span>
+                )}
+              </p>
+            </details>
+          </li>
+        ))}
+      </ul>
     )
   }
   {
-    doctor.asPatient.length === 0 && doctor.patientNotes.length === 0 ? (
-      <p class="not-recorded">Never listed as a patient.</p>
-    ) : (
+    doctor.patientNotes.length > 0 && (
       <ul class="grey-sloan-facts">
-        {doctor.asPatient.map((entry) => (
-          <li>
-            <a href={episodePath(entry.episodeKey)}>“{entry.episodeTitle}”</a> ({episodeNumberOfKey(entry.episodeKey)}){entry.diagnoses.length > 0 && <span>: {entry.diagnoses.join(', ')}</span>}{entry.treatments.length > 0 && <span>. Treated with {entry.treatments.join(', ')}</span>}
-            {entry.doctors.length > 0 && (
-              <span class="grey-sloan-treated-by">
-                {' '}Doctors:{' '}
-                {entry.doctors.map((treating, index) => (
-                  <Fragment>{index > 0 && ', '}{treating.slug ? <a href={doctorPath(treating.slug)}>{treating.name}</a> : treating.name}</Fragment>
-                ))}
-                .
-              </span>
-            )}
-          </li>
-        ))}
         {doctor.patientNotes.map((note) => (
           <li>
             {note.episodeKey && <span><a href={episodePath(note.episodeKey)}>“{note.episodeTitle}”</a> ({episodeNumberOfKey(note.episodeKey)}): </span>}{note.what}
@@ -171,12 +179,16 @@ const ownDoctors = [...timesTreatedBy.values()].sort((first, second) => second.t
   <GreySloanRing doctor={doctor} />
   <p><a href={`${GRAPH_PATH}#${doctor.slug}`}>See {doctor.name} in the whole graph</a></p>
   {
-    doctor.family.length > 0 && (
+    family.length > 0 && (
       <section>
         <h3>Family</h3>
         <ul class="grey-sloan-facts">
-          {doctor.family.map((relative) => (
-            <li>{relative.slug ? <a href={doctorPath(relative.slug)}>{relative.name}</a> : relative.name}, {relative.relation}</li>
+          {family.map((relative) => (
+            <li>
+              {relative.slug ? <a href={doctorPath(relative.slug)}>{relative.name}</a> : relative.name}, {relative.relation}{relative.alsoOf.map((other) => (
+                <Fragment>; <a href={doctorPath(other.slug)}>{other.name}</a>’s {other.relation}</Fragment>
+              ))}
+            </li>
           ))}
         </ul>
       </section>
@@ -184,7 +196,7 @@ const ownDoctors = [...timesTreatedBy.values()].sort((first, second) => second.t
   }
   {
     kinds.length === 0 ? (
-      <p class="not-recorded">Friendships, flings and the rest are not recorded yet. The ring shows close family who are doctors first, then who {doctor.name} shares the most episodes with.</p>
+      <p class="not-recorded">Friendships, flings and the rest are not recorded yet. The ring shows close family who are doctors first, then who {doctor.name} worked the most cases with.</p>
     ) : (
       kinds.map((kind) => (
         <section>

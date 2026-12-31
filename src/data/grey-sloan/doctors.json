@@ -324,66 +324,77 @@
   "episodeCount": 472,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Tucker Jones",
     "relation": "ex-husband",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Ben Warren",
     "relation": "husband",
     "slug": "ben-warren"
    },
    {
+    "child": false,
     "close": true,
     "name": "William Bailey",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Elena Bailey",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "William George Bailey Jones",
     "relation": "child",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Joseph Warren",
     "relation": "child",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Pruitt Arike Miller-Warren",
     "relation": "child",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Claire",
     "relation": "family",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Rosalind Warren",
     "relation": "sister-in-law",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Mr. Warren",
     "relation": "father-in-law",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Mrs. Warren",
     "relation": "mother-in-law",
@@ -395,6 +406,7 @@
    "episodeTitle": "A Hard Day’s Night",
    "order": 0,
    "patient": "Mr. Jones",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8b/101Mr.Jones.png/revision/latest?cb=20220512150505",
    "specialties": [
     "Unspecified"
    ]
@@ -1723,126 +1735,147 @@
   "episodeCount": 447,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Derek Shepherd",
     "relation": "husband",
     "slug": "derek-shepherd"
    },
    {
+    "child": false,
     "close": true,
     "name": "Nick Marsh",
     "relation": "fiancé",
     "slug": "nick-marsh"
    },
    {
+    "child": false,
     "close": true,
     "name": "Lexie Grey",
     "relation": "half-sister",
     "slug": "lexie-grey"
    },
    {
+    "child": false,
     "close": true,
     "name": "Molly Grey-Thompson",
     "relation": "half-sister",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Maggie Pierce",
     "relation": "half-sister",
     "slug": "maggie-pierce"
    },
    {
+    "child": false,
     "close": true,
     "name": "Ellis Grey",
     "relation": "parent",
     "slug": "ellis-grey"
    },
    {
+    "child": false,
     "close": true,
     "name": "Thatcher Grey",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Zola Grey Shepherd",
     "relation": "child",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Derek Bailey Shepherd",
     "relation": "child",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Ellis Shepherd",
     "relation": "child",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Susan Grey",
     "relation": "stepmother",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Carolyn Shepherd",
     "relation": "mother-in-law",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Mr. Shepherd",
     "relation": "father-in-law",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Nancy Shepherd",
     "relation": "sister-in-law",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Kathleen Shepherd",
     "relation": "sister-in-law",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Amelia Shepherd",
     "relation": "sister-in-law",
     "slug": "amelia-shepherd"
    },
    {
+    "child": false,
     "close": false,
     "name": "Liz Shepherd",
     "relation": "sister-in-law",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Laura Grey-Thompson",
     "relation": "niece",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Christopher Shepherd",
     "relation": "nephew",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Scout Derek Shepherd Lincoln",
     "relation": "nephew",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Lucas Adams",
     "relation": "nephew",
@@ -1854,6 +1887,7 @@
    "episodeTitle": "A Hard Day’s Night",
    "order": 0,
    "patient": "Katie Bryce",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/12x12-5.jpg/revision/latest?cb=20160217002713",
    "specialties": [
     "Neurosurgery"
    ]
@@ -2219,60 +2253,70 @@
   "episodeCount": 356,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Izzie Stevens",
     "relation": "ex-wife; reconciled",
     "slug": "izzie-stevens"
    },
    {
+    "child": false,
     "close": true,
     "name": "Jo Wilson",
     "relation": "ex-wife",
     "slug": "jo-wilson"
    },
    {
+    "child": false,
     "close": true,
     "name": "Aaron Karev",
     "relation": "sibling",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Amber Karev",
     "relation": "sibling",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Nicky Evans",
     "relation": "half-brother",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Helen Karev",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "James Evans",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Alexis Stevens",
     "relation": "child",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Eli Stevens",
     "relation": "child",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Naomi Evans",
     "relation": "stepmother",
@@ -2284,6 +2328,7 @@
    "episodeTitle": "A Hard Day’s Night",
    "order": 0,
    "patient": "Alex’s Patient",
+   "picture": null,
    "specialties": [
     "General Surgery"
    ]
@@ -2826,54 +2871,63 @@
   "episodeCount": 370,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Beth Whitman",
     "relation": "ex-fiancée",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Cristina Yang",
     "relation": "ex-wife",
     "slug": "cristina-yang"
    },
    {
+    "child": false,
     "close": true,
     "name": "Amelia Shepherd",
     "relation": "ex-wife",
     "slug": "amelia-shepherd"
    },
    {
+    "child": false,
     "close": true,
     "name": "Teddy Altman",
     "relation": "ex-wife",
     "slug": "teddy-altman"
    },
    {
+    "child": false,
     "close": true,
     "name": "Megan Hunt",
     "relation": "sibling",
     "slug": "megan-hunt"
    },
    {
+    "child": false,
     "close": true,
     "name": "Evelyn Hunt",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Leo Hunt",
     "relation": "child",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Allison Hunt",
     "relation": "child",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Farouk Shami Hunt",
     "relation": "nephew",
@@ -2885,6 +2939,7 @@
    "episodeTitle": "Dream a Little Dream of Me",
    "order": 85,
    "patient": "Michael Breyers",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/502MichaelBreyers.png/revision/latest?cb=20220501095505",
    "specialties": [
     "General Surgery",
     "Plastic Surgery",
@@ -3344,42 +3399,49 @@
   "episodeCount": 219,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Preston Burke",
     "relation": "ex-fiancé",
     "slug": "preston-burke"
    },
    {
+    "child": false,
     "close": true,
     "name": "Owen Hunt",
     "relation": "ex-husband",
     "slug": "owen-hunt"
    },
    {
+    "child": false,
     "close": true,
     "name": "Helen Rubenstein",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Saul Rubenstein",
     "relation": "stepfather",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Zola Grey Shepherd",
     "relation": "goddaughter",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Sofia Robbin Sloan Torres",
     "relation": "goddaughter",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Derek Bailey Shepherd",
     "relation": "godson",
@@ -3391,6 +3453,7 @@
    "episodeTitle": "A Hard Day’s Night",
    "order": 0,
    "patient": "Katie Bryce",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/12x12-5.jpg/revision/latest?cb=20160217002713",
    "specialties": [
     "Neurosurgery"
    ]
@@ -3903,126 +3966,147 @@
   "episodeCount": 250,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Addison Forbes Montgomery",
     "relation": "ex-wife",
     "slug": "addison-forbes-montgomery"
    },
    {
+    "child": false,
     "close": true,
     "name": "Meredith Grey",
     "relation": "wife",
     "slug": "meredith-grey"
    },
    {
+    "child": false,
     "close": true,
     "name": "Nancy Shepherd",
     "relation": "sibling",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Kathleen Shepherd",
     "relation": "sibling",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Liz Shepherd",
     "relation": "sibling",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Amelia Shepherd",
     "relation": "sibling",
     "slug": "amelia-shepherd"
    },
    {
+    "child": false,
     "close": true,
     "name": "Mr. Shepherd",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Carolyn Shepherd",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Zola Grey Shepherd",
     "relation": "child",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Derek Bailey Shepherd",
     "relation": "child",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Ellis Shepherd",
     "relation": "child",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Christopher Shepherd",
     "relation": "nephew",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Scout Derek Shepherd Lincoln",
     "relation": "nephew",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Lucas Adams",
     "relation": "nephew",
     "slug": "lucas-adams"
    },
    {
+    "child": false,
     "close": false,
     "name": "Ellis Grey",
     "relation": "mother-in-law",
     "slug": "ellis-grey"
    },
    {
+    "child": false,
     "close": false,
     "name": "Thatcher Grey",
     "relation": "father-in-law",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Maggie Pierce",
     "relation": "sister-in-law",
     "slug": "maggie-pierce"
    },
    {
+    "child": false,
     "close": false,
     "name": "Lexie Grey",
     "relation": "sister-in-law",
     "slug": "lexie-grey"
    },
    {
+    "child": false,
     "close": false,
     "name": "Molly Grey-Thompson",
     "relation": "sister-in-law",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Laura Grey-Thompson",
     "relation": "niece",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Susan Grey",
     "relation": "stepmother-in-law",
@@ -4034,6 +4118,7 @@
    "episodeTitle": "A Hard Day’s Night",
    "order": 0,
    "patient": "Katie Bryce",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/12x12-5.jpg/revision/latest?cb=20160217002713",
    "specialties": [
     "Neurosurgery"
    ]
@@ -4799,72 +4884,84 @@
   "episodeCount": 452,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Adele Webber",
     "relation": "wife",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Catherine Fox",
     "relation": "wife",
     "slug": "catherine-fox"
    },
    {
+    "child": false,
     "close": true,
     "name": "Chris Webber",
     "relation": "sibling",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Gail Webber",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Charles Webber",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Maggie Pierce",
     "relation": "child",
     "slug": "maggie-pierce"
    },
    {
+    "child": false,
     "close": false,
     "name": "Sabrina Webber",
     "relation": "niece",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Arlene Travis",
     "relation": "sister-in-law",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Camille Travis",
     "relation": "niece",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Jackson Avery",
     "relation": "stepson",
     "slug": "jackson-avery"
    },
    {
+    "child": false,
     "close": false,
     "name": "Samuel Norbert Avery",
     "relation": "stepgrandson",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Harriet Kepner-Avery",
     "relation": "stepgranddaughter",
@@ -4876,6 +4973,7 @@
    "episodeTitle": "A Hard Day’s Night",
    "order": 0,
    "patient": "Alex’s Patient",
+   "picture": null,
    "specialties": [
     "General Surgery"
    ]
@@ -5273,36 +5371,42 @@
   "episodeCount": 238,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Arizona Robbins",
     "relation": "ex-wife",
     "slug": "arizona-robbins"
    },
    {
+    "child": false,
     "close": true,
     "name": "George O’Malley",
     "relation": "ex-husband",
     "slug": "george-o-malley"
    },
    {
+    "child": false,
     "close": true,
     "name": "Aria Torres",
     "relation": "half-sister",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Carlos Torres",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Lucia Torres",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Sofia Robbin Sloan Torres",
     "relation": "child",
@@ -5314,6 +5418,7 @@
    "episodeTitle": "What Have I Done to Deserve This?",
    "order": 27,
    "patient": "George O’Malley",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/52/5x24-2.jpg/revision/latest?cb=20180402134446",
    "specialties": [
     "Unspecified"
    ]
@@ -5617,42 +5722,49 @@
   "episodeCount": 282,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "April Kepner",
     "relation": "ex-wife; reconciled",
     "slug": "april-kepner"
    },
    {
+    "child": false,
     "close": true,
     "name": "Catherine Fox",
     "relation": "parent",
     "slug": "catherine-fox"
    },
    {
+    "child": false,
     "close": true,
     "name": "Robert Avery",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Samuel Norbert Avery",
     "relation": "child",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Harriet Kepner-Avery",
     "relation": "child",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Harper Avery",
     "relation": "grandparent",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Richard Webber",
     "relation": "stepfather",
@@ -5664,6 +5776,7 @@
    "episodeTitle": "Invasion",
    "order": 136,
    "patient": "Frank Newsbaum",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/27/6x05FrankNewsbaum.png/revision/latest?cb=20130506180220",
    "specialties": [
     "Trauma Surgery"
    ]
@@ -5983,30 +6096,35 @@
   "episodeCount": 228,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Callie Torres",
     "relation": "ex-wife",
     "slug": "callie-torres"
    },
    {
+    "child": false,
     "close": true,
     "name": "Timothy Robbins",
     "relation": "sibling",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Daniel Robbins",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Barbara Robbins",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Sofia Robbin Sloan Torres",
     "relation": "child",
@@ -6018,6 +6136,7 @@
    "episodeTitle": "Wish You Were Here",
    "order": 104,
    "patient": "Jackson Prescott",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5c/511JacksonPrescott.png/revision/latest?cb=20220521171755",
    "specialties": [
     "Pediatric Surgery"
    ]
@@ -6343,60 +6462,70 @@
   "episodeCount": 273,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Atticus Lincoln",
     "relation": "husband",
     "slug": "atticus-lincoln"
    },
    {
+    "child": false,
     "close": true,
     "name": "Alex Karev",
     "relation": "ex-husband",
     "slug": "alex-karev"
    },
    {
+    "child": false,
     "close": true,
     "name": "Paul Stadler",
     "relation": "husband; separated",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Vicki Ann Rudin",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Luna Wilson",
     "relation": "child",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Peyton Lincoln",
     "relation": "child",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Hattie Lincoln",
     "relation": "child",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Scout Derek Shepherd Lincoln",
     "relation": "step-son",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Eric Lincoln",
     "relation": "father-in-law",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Maureen Lincoln",
     "relation": "mother-in-law",
@@ -6408,6 +6537,7 @@
    "episodeTitle": "Going, Going, Gone",
    "order": 268,
    "patient": "Meredith’s Patient",
+   "picture": null,
    "specialties": [
     "General Surgery"
    ]
@@ -7243,72 +7373,84 @@
   "episodeCount": 177,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Derek Shepherd",
     "relation": "ex-husband",
     "slug": "derek-shepherd"
    },
    {
+    "child": false,
     "close": true,
     "name": "Jake Reilly",
     "relation": "husband, separated",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Archer Montgomery",
     "relation": "sibling",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Bizzy Forbes",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "\"The Captain\" Montgomery",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Henry Montgomery",
     "relation": "child",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Amelia Shepherd",
     "relation": "ex-sister-in-law",
     "slug": "amelia-shepherd"
    },
    {
+    "child": false,
     "close": false,
     "name": "Christopher Shepherd",
     "relation": "godson",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Susan Grant",
     "relation": "stepmother",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Angela Reilly",
     "relation": "step-daughter",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Maya Bennett",
     "relation": "goddaughter",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Milo",
     "relation": "cat",
@@ -7320,6 +7462,7 @@
    "episodeTitle": "Raindrops Keep Falling On My Head",
    "order": 9,
    "patient": "Julie Phillips",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/93/201JuliePhillips.png/revision/latest?cb=20220515133804",
    "specialties": [
     "Fetal Surgery"
    ]
@@ -7690,108 +7833,126 @@
   "episodeCount": 300,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Ryan Kerrigan",
     "relation": "fiancé",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "James Peterson",
     "relation": "ex-fiancé",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Owen Hunt",
     "relation": "ex-husband",
     "slug": "owen-hunt"
    },
    {
+    "child": false,
     "close": true,
     "name": "Derek Shepherd",
     "relation": "sibling",
     "slug": "derek-shepherd"
    },
    {
+    "child": false,
     "close": true,
     "name": "Kathleen Shepherd",
     "relation": "sibling",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Liz Shepherd",
     "relation": "sibling",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Nancy Shepherd",
     "relation": "sibling",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Carolyn Shepherd",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Mr. Shepherd",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Christopher Shepherd",
     "relation": "child",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Scout Derek Shepherd Lincoln",
     "relation": "child",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Meredith Grey",
     "relation": "sister-in-law",
     "slug": "meredith-grey"
    },
    {
+    "child": false,
     "close": false,
     "name": "Addison Forbes Montgomery",
     "relation": "ex-sister-in-law",
     "slug": "addison-forbes-montgomery"
    },
    {
+    "child": false,
     "close": false,
     "name": "Zola Grey Shepherd",
     "relation": "niece",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Ellis Shepherd",
     "relation": "niece",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Derek Bailey Shepherd",
     "relation": "nephew",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Henry Montgomery",
     "relation": "godson",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Lucas Adams",
     "relation": "nephew",
@@ -7803,6 +7964,7 @@
    "episodeTitle": "Eyes Wide Open",
    "order": 167,
    "patient": "Kayla Lindy",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/13/PP317KaylaLindy.png/revision/latest?cb=20130923001631",
    "specialties": [
     "Cardiothoracic Surgery",
     "Neurosurgery",
@@ -8264,54 +8426,63 @@
   "episodeCount": 204,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Matthew Taylor",
     "relation": "ex-husband",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Jackson Avery",
     "relation": "ex-husband; reconciled",
     "slug": "jackson-avery"
    },
    {
+    "child": false,
     "close": true,
     "name": "Libby Kepner",
     "relation": "sibling",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Kimmie Kepner",
     "relation": "sibling",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Alice Kepner",
     "relation": "sibling",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Joe Kepner",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Karen Kepner",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Samuel Norbert Avery",
     "relation": "child",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Harriet Kepner-Avery",
     "relation": "child",
@@ -8323,6 +8494,7 @@
    "episodeTitle": "Invasion",
    "order": 136,
    "patient": "Billy Sheehan",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/82/6x05BillySheeshan.png/revision/latest?cb=20130506180347",
    "specialties": [
     "Neurosurgery"
    ]
@@ -8703,24 +8875,28 @@
   "episodeCount": 201,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Henry Burton",
     "relation": "husband",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Owen Hunt",
     "relation": "ex-husband",
     "slug": "owen-hunt"
    },
    {
+    "child": true,
     "close": true,
     "name": "Allison Hunt",
     "relation": "child",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Leo Hunt",
     "relation": "child",
@@ -8732,6 +8908,7 @@
    "episodeTitle": "New History",
    "order": 144,
    "patient": "ER Patient",
+   "picture": null,
    "specialties": [
     "Cardiothoracic Surgery"
    ]
@@ -8919,60 +9096,70 @@
   "episodeCount": 205,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Winston Ndugu",
     "relation": "ex-husband",
     "slug": "winston-ndugu"
    },
    {
+    "child": false,
     "close": true,
     "name": "Meredith Grey",
     "relation": "half-sister",
     "slug": "meredith-grey"
    },
    {
+    "child": false,
     "close": true,
     "name": "Diane Pierce",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Bill Pierce",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Ellis Grey",
     "relation": "parent",
     "slug": "ellis-grey"
    },
    {
+    "child": false,
     "close": true,
     "name": "Richard Webber",
     "relation": "parent",
     "slug": "richard-webber"
    },
    {
+    "child": false,
     "close": false,
     "name": "Zola Grey Shepherd",
     "relation": "niece",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Derek Bailey Shepherd",
     "relation": "nephew",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Ellis Shepherd",
     "relation": "niece",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Derek Shepherd",
     "relation": "brother-in-law",
@@ -8984,6 +9171,7 @@
    "episodeTitle": "Fear (of the Unknown)",
    "order": 327,
    "patient": "Lincoln McNeil",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/23/10x21LinkMcNeil.png/revision/latest?cb=20140502182531",
    "specialties": [
     "Cardiothoracic Surgery",
     "Pediatric Surgery"
@@ -9275,12 +9463,14 @@
   "episodeCount": 140,
   "family": [
    {
+    "child": true,
     "close": true,
     "name": "Sloan Riley",
     "relation": "with Samantha Riley",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Sofia Robbin Sloan Torres",
     "relation": "with Callie and Arizona",
@@ -9292,6 +9482,7 @@
    "episodeTitle": "Yesterday",
    "order": 26,
    "patient": "Jake Burton",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/85/218JakeBurton.png/revision/latest?cb=20201117170714",
    "specialties": [
     "Neurosurgery",
     "Plastic Surgery"
@@ -9491,30 +9682,35 @@
   "episodeCount": 141,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Myrna Schmitt",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Saul",
     "relation": "uncle",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Gertie",
     "relation": "aunt",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Peyton Lincoln",
     "relation": "goddaughter",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Hattie Lincoln",
     "relation": "goddaughter",
@@ -9526,6 +9722,7 @@
    "episodeTitle": "Who Lives, Who Dies, Who Tells Your Story",
    "order": 406,
    "patient": "Cleo Kim",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2f/14x07-55.jpg/revision/latest?cb=20180331105448",
    "specialties": [
     "General Surgery",
     "Plastic Surgery",
@@ -9730,6 +9927,7 @@
    "episodeTitle": "Love the One You’re With",
    "order": 272,
    "patient": "Roxie Meyers",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/77/9x03RoxieMeyers.png/revision/latest?cb=20130518170848",
    "specialties": [
     "General Surgery",
     "Plastic Surgery"
@@ -9990,42 +10188,49 @@
   "episodeCount": 102,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Callie Torres",
     "relation": "ex-wife",
     "slug": "callie-torres"
    },
    {
+    "child": false,
     "close": true,
     "name": "Ronny O’Malley",
     "relation": "sibling",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Jerry O’Malley",
     "relation": "sibling",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Harold O’Malley",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Louise O’Malley",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Jim O’Malley",
     "relation": "uncle",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Joe O’Malley",
     "relation": "cousin",
@@ -10037,6 +10242,7 @@
    "episodeTitle": "A Hard Day’s Night",
    "order": 0,
    "patient": "Tony Savitch",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8b/101TonySavitch.png/revision/latest?cb=20201116180831",
    "specialties": [
     "Cardiothoracic Surgery"
    ]
@@ -10252,54 +10458,63 @@
   "episodeCount": 115,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Molly Grey-Thompson",
     "relation": "sibling",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Meredith Grey",
     "relation": "half-sister",
     "slug": "meredith-grey"
    },
    {
+    "child": false,
     "close": true,
     "name": "Thatcher Grey",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Susan Grey",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Derek Shepherd",
     "relation": "brother-in-law",
     "slug": "derek-shepherd"
    },
    {
+    "child": false,
     "close": false,
     "name": "Laura Grey-Thompson",
     "relation": "niece",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Zola Grey Shepherd",
     "relation": "niece",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Derek Bailey Shepherd",
     "relation": "nephew",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Ellis Shepherd",
     "relation": "niece",
@@ -10311,6 +10526,7 @@
    "episodeTitle": "A Change is Gonna Come",
    "order": 61,
    "patient": "Henry Flynn",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/401HenryFlyn.png/revision/latest?cb=20220526102219",
    "specialties": [
     "Neurosurgery"
    ]
@@ -10852,30 +11068,35 @@
   "episodeCount": 118,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Alex Karev",
     "relation": "ex-husband; reconciled",
     "slug": "alex-karev"
    },
    {
+    "child": false,
     "close": true,
     "name": "Denny Duquette, Jr.",
     "relation": "fiancé",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Robbie Stevens",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Alexis Stevens",
     "relation": "child",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Eli Stevens",
     "relation": "child",
@@ -10887,6 +11108,7 @@
    "episodeTitle": "A Hard Day’s Night",
    "order": 0,
    "patient": "Multiple Patients",
+   "picture": null,
    "specialties": [
     "Unspecified"
    ]
@@ -11025,54 +11247,63 @@
   "episodeCount": 280,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Miranda Bailey",
     "relation": "wife",
     "slug": "miranda-bailey"
    },
    {
+    "child": false,
     "close": true,
     "name": "Rosalind Warren",
     "relation": "sibling",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Mr. Warren",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Mrs. Warren",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "William George Bailey Jones",
     "relation": "stepson",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Joseph Warren",
     "relation": "child",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Pruitt Arike Miller-Warren",
     "relation": "child",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "William Bailey",
     "relation": "father-in-law",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Elena Bailey",
     "relation": "mother-in-law",
@@ -11084,6 +11315,7 @@
    "episodeTitle": "State of Love and Trust",
    "order": 154,
    "patient": "Leslie Wilson",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/94/6x13LeslieWilson.png/revision/latest?cb=20130822074302",
    "specialties": [
     "Anesthesiology",
     "General Surgery"
@@ -11400,42 +11632,49 @@
   "episodeCount": 140,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Carina DeLuca",
     "relation": "sibling",
     "slug": "carina-deluca"
    },
    {
+    "child": false,
     "close": true,
     "name": "Lucia DeLuca",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Vincenzo DeLuca",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Maya Bishop",
     "relation": "sister-in-law",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Liam DeLuca-Bishop",
     "relation": "nephew",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Andrea DeLuca-Bishop",
     "relation": "niece",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Gianna DeLuca-Bishop",
     "relation": "niece",
@@ -11447,6 +11686,7 @@
    "episodeTitle": "Time Stops",
    "order": 350,
    "patient": "Joan Paulson",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1d/11x23JoanPaulson.png/revision/latest?cb=20150516205458",
    "specialties": [
     "Fetal Surgery",
     "Orthopedic Surgery"
@@ -11548,42 +11788,49 @@
   "episodeCount": 126,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Jo Wilson",
     "relation": "wife",
     "slug": "jo-wilson"
    },
    {
+    "child": false,
     "close": true,
     "name": "Eric Lincoln",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Maureen Lincoln",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Scout Derek Shepherd Lincoln",
     "relation": "child",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Luna Wilson",
     "relation": "step-daughter",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Peyton Lincoln",
     "relation": "child",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Hattie Lincoln",
     "relation": "child",
@@ -11595,6 +11842,7 @@
    "episodeTitle": "With a Wonder and a Wild Desire",
    "order": 434,
    "patient": "Nisha Chopri",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ec/15x01NishaChopri.png/revision/latest?cb=20180930090034",
    "specialties": [
     "Orthopedic Surgery",
     "Plastic Surgery",
@@ -11712,24 +11960,28 @@
   "episodeCount": 87,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Maggie Pierce",
     "relation": "ex-wife",
     "slug": "maggie-pierce"
    },
    {
+    "child": false,
     "close": true,
     "name": "Wendell Ndugu",
     "relation": "sibling",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Clifford Ndugu",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Antoinette Ndugu",
     "relation": "grandparent",
@@ -11741,6 +11993,7 @@
    "episodeTitle": "It’s All Too Much",
    "order": 527,
    "patient": "Byron Gibbis",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5f/17x08ByronGibbis.png/revision/latest?cb=20210407095956",
    "specialties": [
     "Cardiothoracic Surgery"
    ]
@@ -12021,24 +12274,28 @@
   "episodeCount": 61,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Edra Burke",
     "relation": "wife",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Cristina Yang",
     "relation": "ex-fiancée",
     "slug": "cristina-yang"
    },
    {
+    "child": false,
     "close": true,
     "name": "Jane Burke",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Donald Burke",
     "relation": "parent",
@@ -12050,6 +12307,7 @@
    "episodeTitle": "A Hard Day’s Night",
    "order": 0,
    "patient": "Tony Savitch",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8b/101TonySavitch.png/revision/latest?cb=20201116180831",
    "specialties": [
     "Cardiothoracic Surgery"
    ]
@@ -12226,6 +12484,7 @@
    "episodeTitle": "Who Lives, Who Dies, Who Tells Your Story",
    "order": 406,
    "patient": "Dean Parson",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/aa/14x07DeanParson.png/revision/latest?cb=20171110093144",
    "specialties": [
     "Neurosurgery",
     "Trauma Surgery"
@@ -12332,6 +12591,7 @@
   "episodeCount": 48,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Doug Millin",
     "relation": "sibling",
@@ -12343,6 +12603,7 @@
    "episodeTitle": "Everything Has Changed",
    "order": 585,
    "patient": "Tour Bus Patients",
+   "picture": null,
    "specialties": [
     "Neurosurgery"
    ]
@@ -12462,6 +12723,7 @@
    "episodeTitle": "Going, Going, Gone",
    "order": 268,
    "patient": "Bailey’s Patient",
+   "picture": null,
    "specialties": [
     "General Surgery"
    ]
@@ -12614,12 +12876,14 @@
   "episodeCount": 49,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Molly Tran",
     "relation": "ex-fiancée",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Stephen",
     "relation": "parent",
@@ -12631,6 +12895,7 @@
    "episodeTitle": "Everything Has Changed",
    "order": 585,
    "patient": "Tour Bus Patients",
+   "picture": null,
    "specialties": [
     "Neurosurgery"
    ]
@@ -12726,24 +12991,28 @@
   "episodeCount": 48,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Trey Delgado",
     "relation": "ex-fiancé",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Ebony Griffith",
     "relation": "sibling",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Dewayne Griffith",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Joyce Ward",
     "relation": "grandparent",
@@ -12755,6 +13024,7 @@
    "episodeTitle": "Everything Has Changed",
    "order": 585,
    "patient": "Tour Bus Patients",
+   "picture": null,
    "specialties": [
     "Neurosurgery"
    ]
@@ -12895,6 +13165,7 @@
    "episodeTitle": "Love Turns You Upside Down",
    "order": 282,
    "patient": "Samantha Morgan",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b2/9x08SamanthaMorgan.png/revision/latest?cb=20140716054317",
    "specialties": [
     "Cardiothoracic Surgery"
    ]
@@ -13027,78 +13298,91 @@
   "episodeCount": 49,
   "family": [
    {
+    "child": false,
     "close": false,
     "name": "Carolyn Shepherd",
     "relation": "grandparent",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Mr. Shepherd",
     "relation": "grandparent",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Derek Shepherd",
     "relation": "uncle",
     "slug": "derek-shepherd"
    },
    {
+    "child": false,
     "close": false,
     "name": "Amelia Shepherd",
     "relation": "aunt",
     "slug": "amelia-shepherd"
    },
    {
+    "child": false,
     "close": false,
     "name": "Kathleen Shepherd",
     "relation": "family",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Liz Shepherd",
     "relation": "family",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Nancy Shepherd",
     "relation": "family",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Meredith Grey",
     "relation": "aunt",
     "slug": "meredith-grey"
    },
    {
+    "child": false,
     "close": false,
     "name": "Christopher Shepherd",
     "relation": "cousin",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Scout Derek Shepherd Lincoln",
     "relation": "cousin",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Zola Grey Shepherd",
     "relation": "cousin",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Derek Bailey Shepherd",
     "relation": "cousin",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Ellis Shepherd",
     "relation": "cousin",
@@ -13110,6 +13394,7 @@
    "episodeTitle": "Everything Has Changed",
    "order": 585,
    "patient": "Tour Bus Patients",
+   "picture": null,
    "specialties": [
     "Neurosurgery"
    ]
@@ -13258,6 +13543,7 @@
   "episodeCount": 38,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Chloe Yasuda",
     "relation": "sibling",
@@ -13269,6 +13555,7 @@
    "episodeTitle": "Everything Has Changed",
    "order": 585,
    "patient": "Tour Bus Patients",
+   "picture": null,
    "specialties": [
     "Neurosurgery"
    ]
@@ -13377,6 +13664,7 @@
   "episodeCount": 48,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Megan Hunt",
     "relation": "ex-fiancée",
@@ -13388,6 +13676,7 @@
    "episodeTitle": "Something Against You",
    "order": 358,
    "patient": "Loretta Brown",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/85/12x07LorettaBrown.png/revision/latest?cb=20151116213205",
    "specialties": [
     "Cardiothoracic Surgery"
    ]
@@ -13499,6 +13788,7 @@
    "episodeTitle": "17 Seconds",
    "order": 33,
    "patient": "Donor #2",
+   "picture": null,
    "specialties": [
     "Cardiothoracic Surgery"
    ]
@@ -13569,60 +13859,70 @@
   "episodeCount": 122,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Maya Bishop",
     "relation": "wife",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Andrew DeLuca",
     "relation": "sibling",
     "slug": "andrew-deluca"
    },
    {
+    "child": false,
     "close": true,
     "name": "Lucia DeLuca",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Vincenzo DeLuca",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Liam DeLuca-Bishop",
     "relation": "child",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Andrea DeLuca-Bishop",
     "relation": "child",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Gianna DeLuca-Bishop",
     "relation": "child",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Mason Bishop",
     "relation": "brother-in-law",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Katherine Bishop",
     "relation": "mother-in-law",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Lane Bishop",
     "relation": "father-in-law",
@@ -13634,6 +13934,7 @@
    "episodeTitle": "Out of Nowhere",
    "order": 407,
    "patient": "Peggy Knox",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/S196x05PeggyKnox.png/revision/latest?cb=20230409090320",
    "specialties": [
     "Fetal Surgery",
     "OB/GYN"
@@ -13928,6 +14229,7 @@
    "episodeTitle": "I Must Have Lost It on the Wind",
    "order": 328,
    "patient": "Neonatal Patient",
+   "picture": null,
    "specialties": [
     "Fetal Surgery",
     "Pediatric Surgery"
@@ -14115,6 +14417,7 @@
   "episodeCount": 65,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Dana Hamilton",
     "relation": "ex-wife",
@@ -14126,6 +14429,7 @@
    "episodeTitle": "Go Big or Go Home",
    "order": 402,
    "patient": "Amelia Shepherd",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5b/23x01-11.jpg/revision/latest?cb=20261006001257",
    "specialties": [
     "Neurosurgery"
    ]
@@ -14247,24 +14551,28 @@
   "episodeCount": 36,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Abigail Hayes",
     "relation": "wife",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Liam Hayes",
     "relation": "child",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Austin Hayes",
     "relation": "child",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Irene Davis",
     "relation": "sister-in-law",
@@ -14276,6 +14584,7 @@
    "episodeTitle": "Let’s All Go to the Bar",
    "order": 484,
    "patient": "Jamie Caldwell",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/34/16x09JamieCaldwell.png/revision/latest?cb=20191123071829",
    "specialties": [
     "General Surgery",
     "Pediatric Surgery"
@@ -14351,6 +14660,7 @@
    "episodeTitle": "With a Wonder and a Wild Desire",
    "order": 434,
    "patient": "Nisha Chopri",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ec/15x01NishaChopri.png/revision/latest?cb=20180930090034",
    "specialties": [
     "Orthopedic Surgery",
     "Plastic Surgery",
@@ -14515,6 +14825,7 @@
   "episodeCount": 22,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Maura Brooks",
     "relation": "parent",
@@ -14526,6 +14837,7 @@
    "episodeTitle": "I Saw Her Standing There",
    "order": 274,
    "patient": "Rob Mays",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e2/9x04RobMays.png/revision/latest?cb=20130519074628",
    "specialties": [
     "General Surgery"
    ]
@@ -14617,6 +14929,7 @@
    "episodeTitle": "Out of Nowhere",
    "order": 407,
    "patient": "MVC Patient",
+   "picture": null,
    "specialties": [
     "Trauma Surgery"
    ]
@@ -14718,24 +15031,28 @@
   "episodeCount": 42,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Meredith Grey",
     "relation": "fiancée",
     "slug": "meredith-grey"
    },
    {
+    "child": false,
     "close": true,
     "name": "Erica Marsh",
     "relation": "sibling",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Charlotte Marsh",
     "relation": "niece",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Miles Marsh",
     "relation": "nephew",
@@ -14747,6 +15064,7 @@
    "episodeTitle": "One Day Like This",
    "order": 418,
    "patient": "Vicki Greenberg",
+   "picture": null,
    "specialties": [
     "Transplant Surgery"
    ]
@@ -14874,6 +15192,7 @@
    "episodeTitle": "Out of Nowhere",
    "order": 407,
    "patient": "Claude Markham",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a9/14x08ClaudeMarkham.png/revision/latest?cb=20171118091340",
    "specialties": [
     "Cardiothoracic Surgery",
     "Plastic Surgery"
@@ -15152,60 +15471,70 @@
   "episodeCount": 98,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Robert Avery",
     "relation": "ex-husband",
     "slug": null
    },
    {
+    "child": false,
     "close": true,
     "name": "Richard Webber",
     "relation": "husband",
     "slug": "richard-webber"
    },
    {
+    "child": true,
     "close": true,
     "name": "Jackson Avery",
     "relation": "child",
     "slug": "jackson-avery"
    },
    {
+    "child": false,
     "close": false,
     "name": "Samuel Norbert Avery",
     "relation": "grandchild",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Harriet Kepner-Avery",
     "relation": "grandchild",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Gail Webber",
     "relation": "mother-in-law",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Charles Webber",
     "relation": "father-in-law",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Chris Webber",
     "relation": "brother-in-law",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Sabrina Webber",
     "relation": "niece",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Harper Avery",
     "relation": "ex-father-in-law",
@@ -15217,6 +15546,7 @@
    "episodeTitle": "Loss, Love and Legacy",
    "order": 227,
    "patient": "Ryan",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/66/805Ryan.png/revision/latest?cb=20130705221545",
    "specialties": [
     "Plastic Surgery",
     "Urology"
@@ -15283,6 +15613,7 @@
   "episodeCount": 12,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Adriana Delgadillo",
     "relation": "ex-wife",
@@ -15294,6 +15625,7 @@
    "episodeTitle": "Walk on the Ocean",
    "order": 626,
    "patient": "Malan Vasconcellos",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/25/20x03MalanVasconcellos.png/revision/latest?cb=20240509070019",
    "specialties": [
     "Neurosurgery",
     "Pediatric Surgery"
@@ -15359,6 +15691,7 @@
    "episodeTitle": "How to Save a Life",
    "order": 348,
    "patient": "Derek Shepherd",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/11x21-4.jpg/revision/latest?cb=20150423224437",
    "specialties": [
     "Emergency Medicine",
     "Neurosurgery",
@@ -15477,6 +15810,7 @@
   "episodeCount": 36,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Megan Nowland",
     "relation": "ex-wife",
@@ -15488,6 +15822,7 @@
    "episodeTitle": "A Change is Gonna Come",
    "order": 61,
    "patient": "Henry Flynn",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/401HenryFlyn.png/revision/latest?cb=20220526102219",
    "specialties": [
     "Neurosurgery"
    ]
@@ -15597,6 +15932,7 @@
    "episodeTitle": "Time Stops",
    "order": 350,
    "patient": "Joan Paulson",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1d/11x23JoanPaulson.png/revision/latest?cb=20150516205458",
    "specialties": [
     "Fetal Surgery",
     "Orthopedic Surgery"
@@ -15686,6 +16022,7 @@
    "episodeTitle": "Where the Wild Things Are",
    "order": 80,
    "patient": "Meredith Grey",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
    "specialties": [
     "Psychiatry"
    ]
@@ -15738,6 +16075,7 @@
    "episodeTitle": "Snowblind",
    "order": 496,
    "patient": "Ava Gutierrez",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/16/16x15AvaGutierrez.png/revision/latest?cb=20200305193631",
    "specialties": [
     "General Surgery"
    ]
@@ -15830,6 +16168,7 @@
    "episodeTitle": "Invasion",
    "order": 136,
    "patient": "Michael Goldman",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4e/6x05MichaelGoldman.png/revision/latest?cb=20130506181953",
    "specialties": [
     "Neurosurgery",
     "Trauma Surgery"
@@ -15915,6 +16254,7 @@
    "episodeTitle": "All Tomorrow’s Parties",
    "order": 514,
    "patient": "Rashy Man",
+   "picture": null,
    "specialties": [
     "Unspecified"
    ]
@@ -16014,6 +16354,7 @@
    "episodeTitle": "Old Time Rock and Roll",
    "order": 355,
    "patient": "Rachel Bishop",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/31/12x04RachelBishop.png/revision/latest?cb=20151017113534",
    "specialties": [
     "Neurosurgery"
    ]
@@ -16097,6 +16438,7 @@
    "episodeTitle": "Don’t Deceive Me (Please Don’t Go)",
    "order": 200,
    "patient": "Callie Torres",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d2/12x13-12.jpg/revision/latest?cb=20160413120341",
    "specialties": [
     "OB/GYN"
    ]
@@ -16246,6 +16588,7 @@
    "episodeTitle": "Invasion",
    "order": 136,
    "patient": "Sarah Freemont",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2d/6x05SarahFreemont.png/revision/latest?cb=20130506180103",
    "specialties": [
     "General Surgery"
    ]
@@ -16326,6 +16669,7 @@
    "episodeTitle": "With You I’m Born Again",
    "order": 177,
    "patient": "Alex Karev",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/78/16x08-10.jpg/revision/latest?cb=20191029200256",
    "specialties": [
     "Cardiothoracic Surgery",
     "Psychiatry"
@@ -16391,6 +16735,7 @@
    "episodeTitle": "A Change is Gonna Come",
    "order": 61,
    "patient": "Deer",
+   "picture": null,
    "specialties": [
     "Unspecified"
    ]
@@ -16463,6 +16808,7 @@
    "episodeTitle": "I Will Follow You Into the Dark",
    "order": 117,
    "patient": "Neuro Patient",
+   "picture": null,
    "specialties": [
     "Neurosurgery"
    ]
@@ -16519,6 +16865,7 @@
    "episodeTitle": "Today Was a Fairytale",
    "order": 559,
    "patient": "Brian Williams",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d7/18x07BrianWilliams.png/revision/latest?cb=20221020183452",
    "specialties": [
     "General Surgery"
    ]
@@ -16591,6 +16938,7 @@
    "episodeTitle": "Something’s Gotta Give",
    "order": 191,
    "patient": "Lisa Collis",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8a/7x08LisaCollis.png/revision/latest?cb=20151219164407",
    "specialties": [
     "Pediatric Surgery"
    ]
@@ -16705,6 +17053,7 @@
    "episodeTitle": "These Ties That Bind",
    "order": 96,
    "patient": "Timothy Miller",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8e/508TimothyMiller.png/revision/latest?cb=20201117171439",
    "specialties": [
     "Neurosurgery",
     "Plastic Surgery",
@@ -16786,6 +17135,7 @@
    "episodeTitle": "Fight the Power",
    "order": 521,
    "patient": "Val Ashton",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f5/17x03ValAshton.png/revision/latest?cb=20201129141555",
    "specialties": [
     "General Surgery"
    ]
@@ -16852,6 +17202,7 @@
    "episodeTitle": "Life During Wartime",
    "order": 93,
    "patient": "George’s Pig (Wilbur)",
+   "picture": null,
    "specialties": [
     "Unspecified"
    ]
@@ -16911,6 +17262,7 @@
   "episodeCount": 11,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Alma Ortiz",
     "relation": "parent",
@@ -16922,6 +17274,7 @@
    "episodeTitle": "Breathe",
    "order": 531,
    "patient": "Marcella Diaz",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/aa/17x10MarcellaDiaz.png/revision/latest?cb=20210411183355",
    "specialties": [
     "Cardiothoracic Surgery"
    ]
@@ -17062,6 +17415,7 @@
   "episodeCount": 10,
   "family": [
    {
+    "child": false,
     "close": false,
     "name": "Lorraine Simms",
     "relation": "grandparent",
@@ -17073,6 +17427,7 @@
    "episodeTitle": "Back in the Saddle",
    "order": 477,
    "patient": "Wade Foltz",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/17/16x02WadeFoltz.png/revision/latest?cb=20191004204841",
    "specialties": [
     "General Surgery"
    ]
@@ -17159,6 +17514,7 @@
    "episodeTitle": "You Haven’t Done Nothin'",
    "order": 384,
    "patient": "Arizona’s Patient",
+   "picture": null,
    "specialties": [
     "Fetal Surgery",
     "General Surgery"
@@ -17236,6 +17592,7 @@
    "episodeTitle": "Bend & Break",
    "order": 332,
    "patient": "Jaclyn Werlein",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/25/11x05JaclynWerlein.png/revision/latest?cb=20141025101644",
    "specialties": [
     "Fetal Surgery"
    ]
@@ -17296,6 +17653,7 @@
    "episodeTitle": "A Change is Gonna Come",
    "order": 61,
    "patient": "Joey",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/401Joey.png/revision/latest?cb=20220526093016",
    "specialties": [
     "General Surgery"
    ]
@@ -17387,6 +17745,7 @@
   "episodeCount": 26,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Steve Mostow",
     "relation": "ex-husband",
@@ -17398,6 +17757,7 @@
    "episodeTitle": "A Change is Gonna Come",
    "order": 61,
    "patient": "Nancy Walters",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3e/401NancyWalters.png/revision/latest?cb=20220525174051",
    "specialties": [
     "Plastic Surgery"
    ]
@@ -17466,6 +17826,7 @@
    "episodeTitle": "Time Stops",
    "order": 350,
    "patient": "Joan Paulson",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1d/11x23JoanPaulson.png/revision/latest?cb=20150516205458",
    "specialties": [
     "Fetal Surgery",
     "Orthopedic Surgery"
@@ -17568,6 +17929,7 @@
    "episodeTitle": "A Change is Gonna Come",
    "order": 61,
    "patient": "Joey",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/401Joey.png/revision/latest?cb=20220526093016",
    "specialties": [
     "General Surgery"
    ]
@@ -17631,6 +17993,7 @@
    "episodeTitle": "Save Me",
    "order": 7,
    "patient": "Mr. Duff",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a3/108Mr.Duff.png/revision/latest?cb=20220514112459",
    "specialties": [
     "Psychiatry"
    ]
@@ -17703,6 +18066,7 @@
    "episodeTitle": "Stand By Me",
    "order": 119,
    "patient": "Izzie Stevens",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/35/6x12-18.jpg/revision/latest?cb=20180403085425",
    "specialties": [
     "Neurosurgery",
     "Surgical Oncology"
@@ -17811,6 +18175,7 @@
   "episodeCount": 16,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Sanjay Roy",
     "relation": "sibling",
@@ -17822,6 +18187,7 @@
    "episodeTitle": "Who Lives, Who Dies, Who Tells Your Story",
    "order": 406,
    "patient": "Dean Parson",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/aa/14x07DeanParson.png/revision/latest?cb=20171110093144",
    "specialties": [
     "Neurosurgery",
     "Trauma Surgery"
@@ -17898,6 +18264,7 @@
    "episodeTitle": "Sign O' the Times",
    "order": 535,
    "patient": "Chee’s Patient",
+   "picture": null,
    "specialties": [
     "Unspecified"
    ]
@@ -17966,6 +18333,7 @@
    "episodeTitle": "Second Opinion",
    "order": 277,
    "patient": "Russell’s Patient",
+   "picture": null,
    "specialties": [
     "Cardiothoracic Surgery"
    ]
@@ -18024,6 +18392,7 @@
    "episodeTitle": "Break on Through",
    "order": 23,
    "patient": "Claire Solomon",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1a/215ClaireSolomon.png/revision/latest?cb=20220518142038",
    "specialties": [
     "Unspecified"
    ]
@@ -18080,6 +18449,7 @@
    "episodeTitle": "A Change is Gonna Come",
    "order": 61,
    "patient": "Deer",
+   "picture": null,
    "specialties": [
     "Unspecified"
    ]
@@ -18261,36 +18631,42 @@
   "episodeCount": 17,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Nathan Riggs",
     "relation": "ex-fiancé",
     "slug": "nathan-riggs"
    },
    {
+    "child": false,
     "close": true,
     "name": "Owen Hunt",
     "relation": "sibling",
     "slug": "owen-hunt"
    },
    {
+    "child": false,
     "close": true,
     "name": "Evelyn Hunt",
     "relation": "parent",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Farouk Shami Hunt",
     "relation": "child",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Leo Hunt",
     "relation": "nephew",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Allison Hunt",
     "relation": "niece",
@@ -18302,6 +18678,7 @@
    "episodeTitle": "Danger Zone",
    "order": 404,
    "patient": "Tyler Burdeaux",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/14x05TylerBurdeaux.png/revision/latest?cb=20171030160437",
    "specialties": [
     "Trauma Surgery"
    ]
@@ -18374,6 +18751,7 @@
    "episodeTitle": "A Change is Gonna Come",
    "order": 61,
    "patient": "Deer",
+   "picture": null,
    "specialties": [
     "Unspecified"
    ]
@@ -18426,6 +18804,7 @@
    "episodeTitle": "A Change is Gonna Come",
    "order": 61,
    "patient": "Henry Flynn",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/401HenryFlyn.png/revision/latest?cb=20220526102219",
    "specialties": [
     "Neurosurgery"
    ]
@@ -18486,6 +18865,7 @@
    "episodeTitle": "A Change is Gonna Come",
    "order": 61,
    "patient": "Nancy Walters",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3e/401NancyWalters.png/revision/latest?cb=20220525174051",
    "specialties": [
     "Plastic Surgery"
    ]
@@ -18550,6 +18930,7 @@
    "episodeTitle": "Out of Nowhere",
    "order": 407,
    "patient": "MVC Patient 2",
+   "picture": null,
    "specialties": [
     "General Surgery",
     "Trauma Surgery"
@@ -18622,6 +19003,7 @@
    "episodeTitle": "Break on Through",
    "order": 23,
    "patient": "Claire Solomon",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1a/215ClaireSolomon.png/revision/latest?cb=20220518142038",
    "specialties": [
     "Unspecified"
    ]
@@ -18684,6 +19066,7 @@
    "episodeTitle": "Readiness is All",
    "order": 302,
    "patient": "Meredith Grey",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
    "specialties": [
     "OB/GYN"
    ]
@@ -18747,6 +19130,7 @@
    "episodeTitle": "It’s Raining Men",
    "order": 479,
    "patient": "Len",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/69/16x04Len.png/revision/latest?cb=20191018150110",
    "specialties": [
     "Pediatric Surgery",
     "Trauma Surgery"
@@ -18819,6 +19203,7 @@
    "episodeTitle": "The First Cut Is the Deepest",
    "order": 1,
    "patient": "Bryce Johnson",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0f/1x02BryceJohnson.png/revision/latest?cb=20220524170313",
    "specialties": [
     "Cardiothoracic Surgery"
    ]
@@ -19230,42 +19615,49 @@
   "episodeCount": 30,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Thatcher Grey",
     "relation": "ex-husband",
     "slug": null
    },
    {
+    "child": true,
     "close": true,
     "name": "Meredith Grey",
     "relation": "child",
     "slug": "meredith-grey"
    },
    {
+    "child": false,
     "close": false,
     "name": "Zola Grey Shepherd",
     "relation": "grandchild",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Derek Bailey Shepherd",
     "relation": "grandchild",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Ellis Shepherd",
     "relation": "grandchild",
     "slug": null
    },
    {
+    "child": false,
     "close": false,
     "name": "Derek Shepherd",
     "relation": "son-in-law",
     "slug": "derek-shepherd"
    },
    {
+    "child": true,
     "close": true,
     "name": "Maggie Pierce",
     "relation": "child",
@@ -19277,6 +19669,7 @@
    "episodeTitle": "The Time Warp",
    "order": 158,
    "patient": "Phillip Nichols",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a1/6x15PhillipNichols.png/revision/latest?cb=20130822135158",
    "specialties": [
     "General Surgery"
    ]
@@ -19363,6 +19756,7 @@
    "episodeTitle": "Idle Hands",
    "order": 297,
    "patient": "Jason Myers' Patient",
+   "picture": null,
    "specialties": [
     "Unspecified"
    ]
@@ -19427,6 +19821,7 @@
    "episodeTitle": "Here Comes the Sun",
    "order": 547,
    "patient": "Brad DiMarco",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ca/S195x01BradDiMarco.png/revision/latest?cb=20220811210830",
    "specialties": [
     "General Surgery",
     "Plastic Surgery"
@@ -19495,6 +19890,7 @@
    "episodeTitle": "A Change is Gonna Come",
    "order": 61,
    "patient": "Deer",
+   "picture": null,
    "specialties": [
     "Unspecified"
    ]
@@ -19574,6 +19970,7 @@
    "episodeTitle": "Let the Truth Sting",
    "order": 65,
    "patient": "Hunter Chapman",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/74/403HunterChapman.png/revision/latest?cb=20220526104954",
    "specialties": [
     "Neurosurgery"
    ]
@@ -19637,6 +20034,7 @@
    "episodeTitle": "These Ties That Bind",
    "order": 96,
    "patient": "Clay Bedonie",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/19/508ClayBedonie.png/revision/latest?cb=20220521183233",
    "specialties": [
     "Cardiothoracic Surgery"
    ]
@@ -19697,6 +20095,7 @@
   "episodeCount": 3,
   "family": [
    {
+    "child": true,
     "close": true,
     "name": "Sara Ortiz",
     "relation": "child",
@@ -19708,6 +20107,7 @@
    "episodeTitle": "Breathe",
    "order": 531,
    "patient": "Veronica Diaz",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/98/17x10VeronicaDiaz.png/revision/latest?cb=20210411183456",
    "specialties": [
     "Cardiothoracic Surgery",
     "Plastic Surgery"
@@ -19769,6 +20169,7 @@
    "episodeTitle": "Time Stops",
    "order": 350,
    "patient": "Joan Paulson",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1d/11x23JoanPaulson.png/revision/latest?cb=20150516205458",
    "specialties": [
     "Fetal Surgery",
     "Orthopedic Surgery"
@@ -19830,6 +20231,7 @@
    "episodeTitle": "Life on Mars?",
    "order": 500,
    "patient": "Andrew DeLuca",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e1/17x09-15.jpg/revision/latest?cb=20210326103633",
    "specialties": [
     "Psychiatry"
    ]
@@ -19882,6 +20284,7 @@
    "episodeTitle": "Brave New World",
    "order": 89,
    "patient": "Mrs. Borsokowski",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c4/504Mrs.Dorsokowski.png/revision/latest?cb=20220521182818",
    "specialties": [
     "Plastic Surgery"
    ]
@@ -19944,6 +20347,7 @@
   "episodeCount": 4,
   "family": [
    {
+    "child": false,
     "close": true,
     "name": "Cass Beckman",
     "relation": "wife",
@@ -19955,6 +20359,7 @@
    "episodeTitle": "Baby Can I Hold You",
    "order": 628,
    "patient": "Teddy’s Patient",
+   "picture": null,
    "specialties": [
     "Cardiothoracic Surgery",
     "General Surgery"
@@ -20012,6 +20417,7 @@
    "episodeTitle": "That’s Me Trying",
    "order": 189,
    "patient": "Roy Henley",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c4/705RoyHenley.png/revision/latest?cb=20130822031650",
    "specialties": [
     "Cardiothoracic Surgery"
    ]
@@ -20064,6 +20470,7 @@
    "episodeTitle": "Into You Like a Train",
    "order": 14,
    "patient": "Bonnie Crasnoff",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/68/3x17-18.jpg/revision/latest?cb=20140208161111",
    "specialties": [
     "Anesthesiology",
     "Cardiothoracic Surgery",
@@ -20126,6 +20533,7 @@
    "episodeTitle": "Remember the Time",
    "order": 270,
    "patient": "Neuro Patient",
+   "picture": null,
    "specialties": [
     "Neurosurgery"
    ]
@@ -20185,6 +20593,7 @@
    "episodeTitle": "The Self-Destruct Button",
    "order": 6,
    "patient": "Jamie Hayes",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/41/107JamieHayes.png/revision/latest?cb=20211226174529",
    "specialties": [
     "Anesthesiology",
     "Neurosurgery"
@@ -20242,6 +20651,7 @@
    "episodeTitle": "Sweet Surrender",
    "order": 123,
    "patient": "Anthony Meloy",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/62/520AnthonyMeloy.png/revision/latest?cb=20220521173802",
    "specialties": [
     "Neurosurgery",
     "Trauma Surgery"
@@ -20303,6 +20713,7 @@
    "episodeTitle": "Free Falling",
    "order": 221,
    "patient": "Logan’s Patient",
+   "picture": null,
    "specialties": [
     "General Surgery"
    ]
@@ -20359,6 +20770,7 @@
    "episodeTitle": "Hit the Floor",
    "order": 650,
    "patient": "Jo Wilson",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b5/JoWilsonS22-2.jpg/revision/latest?cb=20251008202340",
    "specialties": [
     "General Surgery"
    ]
@@ -20407,6 +20819,7 @@
    "episodeTitle": "Bad Blood",
    "order": 292,
    "patient": "Logger",
+   "picture": null,
    "specialties": [
     "Neurosurgery",
     "Plastic Surgery",
@@ -20471,6 +20884,7 @@
    "episodeTitle": "Some Kind of Tomorrow",
    "order": 549,
    "patient": "Rashida Flowers",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/48/18x03RashidaFlowers.png/revision/latest?cb=20211025201344",
    "specialties": [
     "Cardiothoracic Surgery",
     "Nephrology"
@@ -20528,6 +20942,7 @@
    "episodeTitle": "Tell Me Sweet Little Lies",
    "order": 22,
    "patient": "Sophie Larson",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7b/2x14-1.JPG/revision/latest?cb=20140207144440",
    "specialties": [
     "Unspecified"
    ]
@@ -20580,6 +20995,7 @@
    "episodeTitle": "I Saw Her Standing There",
    "order": 274,
    "patient": "Arizona Robbins",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3b/20x04-3.jpg/revision/latest?cb=20240330123312",
    "specialties": [
     "Unspecified"
    ]
@@ -20632,6 +21048,7 @@
    "episodeTitle": "Man on the Moon",
    "order": 314,
    "patient": "Miranda Bailey",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/88/23x04-5.jpg/revision/latest?cb=20261102192216",
    "specialties": [
     "Unspecified"
    ]
@@ -20676,6 +21093,7 @@
    "episodeTitle": "Run, Baby, Run",
    "order": 284,
    "patient": "Adele Webber",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/54/8x20-1.jpg/revision/latest?cb=20181021082213",
    "specialties": [
     "General Surgery"
    ]
@@ -20720,6 +21138,7 @@
    "episodeTitle": "Enough is Enough",
    "order": 10,
    "patient": "Bob Seibert",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ce/2x02BobSeibert.png/revision/latest?cb=20160424190215",
    "specialties": [
     "Cardiothoracic Surgery"
    ]
@@ -20772,6 +21191,7 @@
    "episodeTitle": "Desire",
    "order": 56,
    "patient": "Lawrence Jennings",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f2/6x08-6.jpg/revision/latest?cb=20180402185708",
    "specialties": [
     "Cardiothoracic Surgery",
     "General Surgery",
@@ -20834,6 +21254,7 @@
    "episodeTitle": "Can’t Fight This Feeling",
    "order": 298,
    "patient": "Parker Hedges",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0f/9x19ParkerHedges.png/revision/latest?cb=20130330112736",
    "specialties": [
     "General Surgery",
     "Psychiatry"
@@ -20891,6 +21312,7 @@
    "episodeTitle": "Into You Like a Train",
    "order": 14,
    "patient": "Jana Watkins",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3d/2x06-10.jpg/revision/latest?cb=20140207135317",
    "specialties": [
     "OB/GYN"
    ]
@@ -20943,6 +21365,7 @@
    "episodeTitle": "Civil War",
    "order": 390,
    "patient": "August Endris",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9f/13x15AugustEndris.png/revision/latest?cb=20170311153520",
    "specialties": [
     "Cardiothoracic Surgery",
     "OB/GYN",
@@ -21005,6 +21428,7 @@
    "episodeTitle": "Who’s Zoomin' Who?",
    "order": 8,
    "patient": "Bill Adams",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/109BillAdams.png/revision/latest?cb=20220524171402",
    "specialties": [
     "Cardiothoracic Surgery",
     "OB/GYN"
@@ -21062,6 +21486,7 @@
    "episodeTitle": "No Man’s Land",
    "order": 3,
    "patient": "Elizabeth Fallon",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/df/3x17-21.jpg/revision/latest?cb=20140208161145",
    "specialties": [
     "Cardiothoracic Surgery",
     "General Surgery"
@@ -21119,6 +21544,7 @@
    "episodeTitle": "All You Need is Love",
    "order": 247,
    "patient": "Janell Barnett",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/30/814Janell.png/revision/latest?cb=20220518151340",
    "specialties": [
     "General Surgery",
     "Neurosurgery"
@@ -21176,6 +21602,7 @@
    "episodeTitle": "The Time Warp",
    "order": 158,
    "patient": "Phillip Nichols",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a1/6x15PhillipNichols.png/revision/latest?cb=20130822135158",
    "specialties": [
     "General Surgery"
    ]
@@ -21228,6 +21655,7 @@
    "episodeTitle": "Remember the Time",
    "order": 270,
    "patient": "Derek Shepherd",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/11x21-4.jpg/revision/latest?cb=20150423224437",
    "specialties": [
     "Neurosurgery",
     "Orthopedic Surgery"
@@ -21285,6 +21713,7 @@
    "episodeTitle": "All Eyez on Me",
    "order": 364,
    "patient": "Psych Patient",
+   "picture": null,
    "specialties": [
     "General Surgery",
     "Psychiatry"
@@ -21342,6 +21771,7 @@
    "episodeTitle": "All You Need is Love",
    "order": 247,
    "patient": "Janell Barnett",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/30/814Janell.png/revision/latest?cb=20220518151340",
    "specialties": [
     "General Surgery",
     "Neurosurgery"
@@ -21399,6 +21829,7 @@
    "episodeTitle": "Goodbye",
    "order": 131,
    "patient": "Izzie Stevens",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/35/6x12-18.jpg/revision/latest?cb=20180403085425",
    "specialties": [
     "General Surgery"
    ]
@@ -21451,6 +21882,7 @@
    "episodeTitle": "Mama Who Bore Me",
    "order": 612,
    "patient": "Luna Wilson",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/19x15LunaWilson.png/revision/latest?cb=20230415070309",
    "specialties": [
     "Otolaryngology"
    ]
@@ -21503,6 +21935,7 @@
    "episodeTitle": "Everything Has Changed",
    "order": 585,
    "patient": "Donor",
+   "picture": null,
    "specialties": [
     "Anesthesiology",
     "Cardiothoracic Surgery"
@@ -21560,6 +21993,7 @@
    "episodeTitle": "No Man’s Land",
    "order": 3,
    "patient": "Rick Humphrey",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/104RickHumphrey.png/revision/latest?cb=20211226174248",
    "specialties": [
     "Urology"
    ]
@@ -21612,6 +22046,7 @@
    "episodeTitle": "The Girl with No Name",
    "order": 258,
    "patient": "Holly Wheeler",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5d/8x20-6.png/revision/latest?cb=20130420205457",
    "specialties": [
     "Cardiothoracic Surgery",
     "General Surgery",
@@ -21694,6 +22129,7 @@
    "episodeTitle": "That’s Me Trying",
    "order": 189,
    "patient": "Mary Portman",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/22/7x06-8.jpg/revision/latest?cb=20180404094832",
    "specialties": [
     "General Surgery",
     "Pathology"
@@ -21770,6 +22206,7 @@
    "episodeTitle": "Wish You Were Here",
    "order": 104,
    "patient": "Jackson Prescott",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5c/511JacksonPrescott.png/revision/latest?cb=20220521171755",
    "specialties": [
     "Pediatric Surgery"
    ]
@@ -21822,6 +22259,7 @@
    "episodeTitle": "The Time Warp",
    "order": 158,
    "patient": "Phillip Nichols",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a1/6x15PhillipNichols.png/revision/latest?cb=20130822135158",
    "specialties": [
     "General Surgery"
    ]
@@ -21874,6 +22312,7 @@
    "episodeTitle": "Till I Hear It From You",
    "order": 392,
    "patient": "Diane Pierce",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/11/13x12-12.jpg/revision/latest?cb=20170210232926",
    "specialties": [
     "Plastic Surgery",
     "Surgical Oncology"
@@ -21931,6 +22370,7 @@
    "episodeTitle": "An Honest Mistake",
    "order": 115,
    "patient": "John Terzian",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1c/5x16-10.jpg/revision/latest?cb=20180401132943",
    "specialties": [
     "General Surgery",
     "Trauma Surgery"
@@ -22018,6 +22458,7 @@
   "episodeCount": 5,
   "family": [
    {
+    "child": true,
     "close": true,
     "name": "Thomas Peterson",
     "relation": "child",
@@ -22029,6 +22470,7 @@
    "episodeTitle": "Have You Seen Me Lately?",
    "order": 249,
    "patient": "Chuck",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ce/815Chuck.png/revision/latest?cb=20130721044231",
    "specialties": [
     "Pediatric Surgery"
    ]
@@ -22081,6 +22523,7 @@
    "episodeTitle": "The Time Warp",
    "order": 158,
    "patient": "Alicia Tatum",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5e/6x15-1.jpg/revision/latest?cb=20180403111109",
    "specialties": [
     "General Surgery"
    ]
@@ -22133,6 +22576,7 @@
    "episodeTitle": "Mama Tried",
    "order": 373,
    "patient": "Jennifer Parker",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/89/12x22JenniferParker.png/revision/latest?cb=20160512181141",
    "specialties": [
     "Anesthesiology",
     "Cardiothoracic Surgery",
@@ -22210,6 +22654,7 @@
    "episodeTitle": "The First Cut Is the Deepest",
    "order": 1,
    "patient": "Bryce Johnson",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0f/1x02BryceJohnson.png/revision/latest?cb=20220524170313",
    "specialties": [
     "Cardiothoracic Surgery"
    ]
@@ -22262,6 +22707,7 @@
    "episodeTitle": "Disarm",
    "order": 197,
    "patient": "Kelly Keck",
+   "picture": null,
    "specialties": [
     "General Surgery",
     "Orthopedic Surgery",
@@ -22316,6 +22762,7 @@
    "episodeTitle": "Enough is Enough",
    "order": 10,
    "patient": "Organ Donor",
+   "picture": null,
    "specialties": [
     "Neurosurgery"
    ]
@@ -22411,6 +22858,7 @@
    "episodeTitle": "All I Want is You",
    "order": 361,
    "patient": "Meredith Grey",
+   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
    "specialties": [
     "Unspecified"
    ]

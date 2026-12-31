@@ -140,14 +140,22 @@ def fetch_pages(titles, cache, section=None, refresh=False, changed_only=False, 
 
 
 def page_pictures(titles, say=None):
-    """page title -> the address of the picture the wiki shows for that page. A page with none is left out."""
+    """page title -> the address of the picture the wiki shows for that page. A page with none is left out.
+    A title that the wiki spells another way or sends on to another page is answered under the title asked."""
     pictures = {}
     for start in range(0, len(titles), TITLES_PER_REQUEST):
-        answer = ask({"action": "query", "titles": "|".join(titles[start:start + TITLES_PER_REQUEST]),
-                      "prop": "pageimages", "piprop": "original", "pilimit": "max"})
-        for page in answer.get("query", {}).get("pages", []):
-            if page.get("original", {}).get("source"):
-                pictures[page["title"]] = page["original"]["source"]
+        chunk = titles[start:start + TITLES_PER_REQUEST]
+        query = ask({"action": "query", "titles": "|".join(chunk), "redirects": 1,
+                     "prop": "pageimages", "piprop": "original", "pilimit": "max"}).get("query", {})
+        hops = {hop["from"]: hop["to"] for hop in query.get("normalized", []) + query.get("redirects", [])}
+        found = {page["title"]: page["original"]["source"] for page in query.get("pages", [])
+                 if page.get("original", {}).get("source")}
+        for asked in chunk:
+            title = asked
+            for _ in range(5):
+                title = hops.get(title, title)
+            if title in found:
+                pictures[asked] = found[title]
         if say:
             say("  asked about %d of %d pages" % (min(start + TITLES_PER_REQUEST, len(titles)), len(titles)))
         time.sleep(SECONDS_BETWEEN_REQUESTS)

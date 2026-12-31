@@ -1,0 +1,50 @@
+---
+import GreySloanPage from '../../components/GreySloanPage.astro';
+import GreySloanPortrait from '../../components/GreySloanPortrait.astro';
+import { about, doctors, doctorPath, ANATOMY_PATH } from '../../lib/grey-sloan/data';
+---
+
+<GreySloanPage title="The doctors" description="Every doctor who worked in the building that is now Grey Sloan Memorial: their cases by specialty, their first case and more.">
+  <h1>Grey Sloan: the doctors</h1>
+  <p>
+    A profile for each of the {about.doctors} doctors who worked in the building, whatever the hospital was called at the time: Seattle Grace, Seattle Grace Mercy West, Grey Sloan Memorial. Their cases are counted across Grey’s Anatomy, Private Practice and Station 19, {about.cases.toLocaleString('en-US')} in all. <a href={ANATOMY_PATH}>The episodes</a> are on their own page, in watch order, each with its cases and its songs.
+  </p>
+
+  <h2>How a case is counted</h2>
+  <ul>
+    <li>A case is one patient in one episode. A patient who comes back in a later episode is a new case there, and a crossover told in two shows is a case in each.</li>
+    <li>A doctor worked a case when they are credited on it.</li>
+    <li>A case’s specialty is that of the attendings on it, so an intern on a neurosurgeon’s case worked a neurosurgery case. A case with attendings of two specialties counts once under each, and one with no attending is Unspecified.</li>
+    <li>A first case is the first in watch order.</li>
+  </ul>
+
+  <h2>Everyone</h2>
+  <table class="grey-sloan-table">
+    <caption>Most cases first. The role is the one on their latest case.</caption>
+    <thead>
+      <tr>
+        <th scope="col">Doctor</th>
+        <th scope="col">Role</th>
+        <th scope="col" class="number">Cases</th>
+        <th scope="col">Most often</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        doctors.map((doctor) => (
+          <tr>
+            <th scope="row">
+              <span class="grey-sloan-named">
+                <GreySloanPortrait picture={doctor.picture} size={48} />
+                <a href={doctorPath(doctor.slug)}>{doctor.name}</a>
+              </span>
+            </th>
+            <td data-label="Role">{doctor.role || <span class="not-recorded">not given</span>}</td>
+            <td data-label="Cases" class="number">{doctor.caseCount}</td>
+            <td data-label="Most often">{doctor.specialties[0].specialty}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</GreySloanPage>

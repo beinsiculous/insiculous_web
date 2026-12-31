@@ -22,14 +22,15 @@ export interface Doctor {
   caseCount: number;
   shows: { show: string; count: number }[];
   specialties: { specialty: string; count: number }[];
-  firstCase: Where & { patient: string; specialties: string[] };
+  /** picture is the patient's, where the case names them with a link to a page of the wiki that shows one. */
+  firstCase: Where & { patient: string; specialties: string[]; picture: string | null };
   /** Each time the doctor was a patient, with the doctors on that case. slug is null for one with no profile. */
   asPatient: (Where & { patient: string; diagnoses: string[]; treatments: string[]; doctors: { wikiTitle: string; name: string; slug: string | null; role: string }[] })[];
   patientNotes: (Partial<Where> & { what: string })[];
   schools: { school: string; whatFor: string }[];
   connections: (Partial<Where> & { kind: string; family: boolean; count: number | null; note: string; with: { name: string; slug: string } })[];
   /** Whoever the wiki's pages make this doctor's family, closest first. slug is null for someone with no profile. */
-  family: { name: string; slug: string | null; relation: string; close: boolean }[];
+  family: { name: string; slug: string | null; relation: string; close: boolean; child: boolean }[];
   /** The letters after the name and the jobs held, as the wiki's page for the doctor lists them. */
   positions: { letters: string; current: string[]; former: string[] };
   /** Titles M added by hand that the wiki's page does not list. */
@@ -102,7 +103,9 @@ export const about = read<About>('about.json', (value) => Boolean(value?.spoiler
 
 export const SITE_ROOT = '/grey-sloan/';
 export const ANATOMY_PATH = '/grey-sloan/anatomy/';
-export const GRAPH_PATH = '/grey-sloan/graph/';
+export const DOCTORS_PATH = '/grey-sloan/doctors/';
+/** The graph is the top page. */
+export const GRAPH_PATH = SITE_ROOT;
 
 /** The address of a doctor's profile. */
 export function doctorPath(slug: string) {

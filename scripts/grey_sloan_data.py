@@ -4,7 +4,7 @@
     python3 scripts/grey_sloan_data.py find      # name the wiki page of each episode that has none yet
     python3 scripts/grey_sloan_data.py mine      # read every episode's cases and songs from the wiki (--refresh reads all again, --changed only what the wiki has changed)
     python3 scripts/grey_sloan_data.py songs     # look up Apple Music links for songs not yet looked up (slow: about twenty a minute)
-    python3 scripts/grey_sloan_data.py pictures  # ask the wiki where each credited person's picture is (run again when one breaks)
+    python3 scripts/grey_sloan_data.py pictures  # ask the wiki where each credited person's and each patient's picture is (run again when one breaks)
     python3 scripts/grey_sloan_data.py build     # M's files and the mined data, into the JSON the pages draw
 """
 import argparse
@@ -188,14 +188,16 @@ def songs(arguments):
 
 
 def pictures(arguments):
-    """Writes pictures.json: where the wiki keeps the picture of each person it credits on a case. Only the
-    address is kept. The pictures are ABC's and stay on the wiki's server; none is copied here."""
+    """Writes pictures.json: where the wiki keeps the picture of each person it credits on a case, and of each
+    patient whose name on a case is a link. Only the address is kept. The pictures are ABC's and stay on the wiki's server; none is copied here."""
     mined = read_json("mined.json", None)
     if mined is None:
         raise SystemExit("there is no mined.json yet. Run mine first.")
-    found = wiki.page_pictures(sorted(mined["people"]), say=wiki.progress)
+    patients = {link for episode in mined["episodes"].values() if episode for case in episode.get("cases") or [] for link in case["patientLinks"]}
+    asked = sorted(set(mined["people"]) | patients)
+    found = wiki.page_pictures(asked, say=wiki.progress)
     write_json("pictures.json", found)
-    print("%d of %d people have a picture on the wiki" % (len(found), len(mined["people"])))
+    print("%d of %d people have a picture on the wiki" % (len(found), len(asked)))
 
 
 def build(arguments):

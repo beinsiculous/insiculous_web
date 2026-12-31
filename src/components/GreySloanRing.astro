@@ -27,7 +27,7 @@ const around = besideOf(doctor, AROUND, CLOSE_FAMILY).map((beside, index, all) =
     <div class="grey-sloan-ring">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         {around.map((beside) => (
-          <line x1="50" y1="50" x2={beside.x.toFixed(2)} y2={beside.y.toFixed(2)} class={beside.family ? 'family' : 'together'} />
+          <line x1="50" y1="50" x2={beside.x.toFixed(2)} y2={beside.y.toFixed(2)} class={beside.family ? 'family' : beside.cases ? 'cases' : 'together'} />
         ))}
       </svg>
       <div class="middle" aria-hidden="true">
