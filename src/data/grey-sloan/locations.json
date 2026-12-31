@@ -7656,6 +7656,32 @@
   "wikiTitle": "The Hamptons"
  },
  {
+  "name": "The Vents",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Cristina Yang",
+    "seen": [
+     {
+      "note": ""
+     }
+    ],
+    "slug": "cristina-yang"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2c/10x19TheVents.png/revision/latest?cb=20150526143245",
+  "slug": "the-vents",
+  "wikiTitle": "The Vents"
+ },
+ {
   "name": "Tufts Medical Center",
   "people": [
    {
@@ -7973,21 +7999,6 @@
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/15/StJudeLogo.jpg/revision/latest?cb=20151025114109",
   "slug": "st-jude-children-s-research-hospital",
   "wikiTitle": "St. Jude Children's Research Hospital"
- },
- {
-  "name": "The Vents",
-  "people": [
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Owen Hunt",
-    "seen": [],
-    "slug": "owen-hunt"
-   }
-  ],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2c/10x19TheVents.png/revision/latest?cb=20150526143245",
-  "slug": "the-vents",
-  "wikiTitle": "The Vents"
  },
  {
   "name": "Trauma Center",

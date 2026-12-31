@@ -188,7 +188,14 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
                 continue
             if fate["status"] == "alive":
                 return "lived"
-            return "died" if case["order"] in [episode_of_page.get(title) for title in fate["lastSeen"]] else "has-died"
+            if case["order"] in [episode_of_page.get(title) for title in fate["lastSeen"]]:
+                return "died"
+            # Someone with a page of their own comes back long after (M: "Derek Shepherd died on Penelope's first
+            # case"): the case they died on is their last as a patient, aired in the year the wiki says they died.
+            last_as_patient = max(other["order"] for other in cases if link in other["patientLinks"])
+            died_year = people.get(link, {}).get("diedYear")
+            aired = str(by_order[case["order"]].get("airDate") or "")[:4]
+            return "died" if died_year and case["order"] == last_as_patient and aired == str(died_year) else "has-died"
         return None
 
     seen_in = collections.defaultdict(set)
