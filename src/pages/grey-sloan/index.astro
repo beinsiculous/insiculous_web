@@ -5,7 +5,7 @@
 // no bar of links, no heading and no prose: the doctors' names are its words.
 import GreySloanPage from '../../components/GreySloanPage.astro';
 import GreySloanPortrait from '../../components/GreySloanPortrait.astro';
-import { doctors, doctorPath } from '../../lib/grey-sloan/data';
+import { doctors, doctorPath, SEARCH_PATH } from '../../lib/grey-sloan/data';
 import { ties, isFamily } from '../../lib/grey-sloan/graph';
 import { settled, springOf } from '../../lib/grey-sloan/layout';
 
@@ -27,11 +27,25 @@ const left = Math.min(...bodies.map((body) => body.x)) - MARGIN;
 const top = Math.min(...bodies.map((body) => body.y)) - MARGIN;
 const width = Math.ceil(Math.max(...bodies.map((body) => body.x)) + MARGIN - left);
 const height = Math.ceil(Math.max(...bodies.map((body) => body.y)) + MARGIN - top);
+/** What is said of a picked doctor under their name: their episodes and cases, each with whoever shares the most of them, and their busiest specialty. */
+function summaryOf(slug: string): string[] {
+  const doctor = doctors[indexOf.get(slug)!];
+  const mine = ties.filter((tie) => tie.a === slug || tie.b === slug);
+  const nameOfOther = (tie: (typeof ties)[number]) => doctors[indexOf.get(tie.a === slug ? tie.b : tie.a)!].name;
+  const counted = (count: number, one: string, many: string) => (count === 1 ? `1 ${one}` : `${count.toLocaleString('en-US')} ${many}`);
+  const mostEpisodesWith = mine.reduce<(typeof ties)[number] | null>((most, tie) => (tie.episodes > (most?.episodes ?? 0) ? tie : most), null);
+  const mostCasesWith = mine.reduce<(typeof ties)[number] | null>((most, tie) => (tie.cases > (most?.cases ?? 0) ? tie : most), null);
+  return [
+    counted(doctor.episodeCount, 'episode', 'episodes') + (mostEpisodesWith ? ` and is in ${counted(mostEpisodesWith.episodes, 'episode', 'episodes')} with ${nameOfOther(mostEpisodesWith)}` : ''),
+    counted(doctor.caseCount, 'case', 'cases') + (mostCasesWith ? ` and shares ${counted(mostCasesWith.cases, 'case', 'cases')} with ${nameOfOther(mostCasesWith)}` : ''),
+    `Most often: ${doctor.specialties[0].specialty}`,
+  ];
+}
 const forTheScript = {
   left,
   top,
   shownFrom: SHOWN_FROM,
-  doctors: doctors.map((doctor, index) => ({ name: doctor.name, path: doctorPath(doctor.slug), slug: doctor.slug, x: bodies[index].x, y: bodies[index].y })),
+  doctors: doctors.map((doctor, index) => ({ name: doctor.name, path: doctorPath(doctor.slug), slug: doctor.slug, x: bodies[index].x, y: bodies[index].y, summary: summaryOf(doctor.slug) })),
   ties: pairs.map((pair) => [pair.a, pair.b, pair.episodes, pair.bToA, pair.aToB, pair.kinds, pair.cases]),
 };
 const mostEpisodes = pairs[0]?.episodes ?? 1;
@@ -41,13 +55,7 @@ const mostEpisodes = pairs[0]?.episodes ?? 1;
   <h1 class="unseen">Grey Sloan: the graph</h1>
 
   <div class="grey-sloan-graph-controls">
-    <label>
-      Find a doctor
-      <input type="text" id="graph-find" list="graph-names" autocomplete="off" />
-    </label>
-    <datalist id="graph-names">
-      {doctors.map((doctor) => <option value={doctor.name} />)}
-    </datalist>
+    <input type="search" id="graph-find" placeholder="Search" aria-label="Search" aria-controls="graph-found" autocomplete="off" data-everything={SEARCH_PATH} />
     <label>
       <span>Lines from <output id="graph-from-said">{SHOWN_FROM} episodes</output> together</span>
       <input type="range" id="graph-from" min="1" max={Math.min(300, mostEpisodes)} value={SHOWN_FROM} />
@@ -58,6 +66,9 @@ const mostEpisodes = pairs[0]?.episodes ?? 1;
       <button type="button" id="graph-fit">Show all</button>
     </span>
   </div>
+
+  <p class="unseen" id="graph-found-said" role="status"></p>
+  <ul class="grey-sloan-found" id="graph-found"></ul>
 
   <div class="grey-sloan-graph" id="graph">
     <div class="world" style={`width: ${width}px; height: ${height}px`}>
@@ -90,12 +101,13 @@ const mostEpisodes = pairs[0]?.episodes ?? 1;
 <script>
   import { tick, springOf } from '../../lib/grey-sloan/layout';
   import type { Body } from '../../lib/grey-sloan/layout';
+  import type { Found } from './search.json';
 
   interface Drawn {
     left: number;
     top: number;
     shownFrom: number;
-    doctors: { name: string; path: string; slug: string; x: number; y: number }[];
+    doctors: { name: string; path: string; slug: string; x: number; y: number; summary: string[] }[];
     /** a, b, episodes together, what b is to a, what a is to b, M's other connections, cases together. */
     ties: [number, number, number, string[], string[], string[], number][];
   }
@@ -190,7 +202,12 @@ const mostEpisodes = pairs[0]?.episodes ?? 1;
     }
     const count = document.createElement('p');
     count.textContent = tied.length === 0 ? 'No lines at this setting. Lower “Lines from” to see more.' : `Tied to ${tied.length} at this setting, family first, then most cases together, then most episodes together:`;
-    about.append(heading, actions, count, list);
+    const summary = document.createElement('p');
+    doctor.summary.forEach((line, index) => {
+      if (index > 0) summary.append(document.createElement('br'));
+      summary.append(line);
+    });
+    about.append(heading, summary, actions, count, list);
   }
 
   function pick(index: number | null) {
@@ -363,10 +380,69 @@ const mostEpisodes = pairs[0]?.episodes ?? 1;
     centreOn(index);
   }
 
-  find.addEventListener('change', () => {
-    const wanted = find.value.trim().toLowerCase();
-    const found = drawn.doctors.find((doctor) => doctor.name.toLowerCase() === wanted) ?? drawn.doctors.find((doctor) => wanted && doctor.name.toLowerCase().includes(wanted));
-    if (found) pickBySlug(found.slug);
+  // ---- the search box ----
+
+  const foundList = document.getElementById('graph-found')!;
+  const foundSaid = document.getElementById('graph-found-said')!;
+  const MOST_SHOWN = 12;
+  let everything: (Found & { plain: string })[] | null = null;
+  let asked = false;
+
+  /** Lower case, with accents dropped and curled quotes straightened, so "omalley" typed plainly finds O’Malley. */
+  const plainOf = (text: string) =>
+    text.normalize('NFD').replace(/\p{M}/gu, '').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').toLowerCase();
+
+  async function readEverything() {
+    if (asked) return;
+    asked = true;
+    try {
+      const answer = await fetch(find.dataset.everything!);
+      everything = ((await answer.json()) as Found[]).map((entry) => ({ ...entry, plain: plainOf(entry.text) }));
+      showFound();
+    } catch {
+      asked = false;
+    }
+  }
+
+  function showFound() {
+    const wanted = plainOf(find.value.trim());
+    foundList.replaceChildren();
+    foundSaid.textContent = '';
+    if (!wanted || !everything) return;
+    const matches = everything.filter((entry) => entry.plain.includes(wanted) || entry.plain.replaceAll("'", '').includes(wanted));
+    // What starts with the words typed comes before what only holds them; the list is already doctors first.
+    const ordered = [...matches.filter((entry) => entry.plain.startsWith(wanted)), ...matches.filter((entry) => !entry.plain.startsWith(wanted))];
+    for (const entry of ordered.slice(0, MOST_SHOWN)) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = entry.href;
+      link.textContent = entry.text;
+      item.append(link, `, ${entry.about}`);
+      foundList.append(item);
+    }
+    foundSaid.textContent = matches.length === 0 ? 'Nothing found.' : matches.length > MOST_SHOWN ? `${MOST_SHOWN} of ${matches.length} found. Type more to narrow it.` : `${matches.length} found.`;
+    if (matches.length === 0) {
+      const none = document.createElement('li');
+      none.textContent = 'Nothing found.';
+      foundList.append(none);
+    }
+  }
+
+  find.addEventListener('focus', readEverything);
+  find.addEventListener('input', () => {
+    readEverything();
+    showFound();
+  });
+  find.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return;
+    foundList.querySelector('a')?.click();
+  });
+  // A doctor found is picked out on the graph, which is this page, so the list has done its work.
+  foundList.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a[href^="/grey-sloan/#"]')) {
+      find.value = '';
+      showFound();
+    }
   });
 
   const middle = () => [view.clientWidth / 2, view.clientHeight / 2] as const;

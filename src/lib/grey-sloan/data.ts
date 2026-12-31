@@ -22,8 +22,12 @@ export interface Doctor {
   caseCount: number;
   shows: { show: string; count: number }[];
   specialties: { specialty: string; count: number }[];
-  /** picture is the patient's, where the case names them with a link to a page of the wiki that shows one. */
-  firstCase: Where & { patient: string; specialties: string[]; picture: string | null };
+  /** picture is the patient's, where the case names them with a link to a page of the wiki that shows one.
+   *  outcome is what the wiki's page for the patient says became of them: 'died' when this episode is the last
+   *  they are seen in, 'has-died' when the page says only that they are dead, null when no page says. */
+  firstCase: Where & { patient: string; specialties: string[]; picture: string | null; outcome: 'lived' | 'died' | 'has-died' | null;
+    /** The later episodes the patient is in, earliest first, and the patient's own profile when they are a doctor here. */
+    seenAgain: Where[]; patientSlug: string | null };
   /** Each time the doctor was a patient, with the doctors on that case. slug is null for one with no profile. */
   asPatient: (Where & { patient: string; diagnoses: string[]; treatments: string[]; doctors: { wikiTitle: string; name: string; slug: string | null; role: string }[] })[];
   patientNotes: (Partial<Where> & { what: string })[];
@@ -106,6 +110,7 @@ export const about = read<About>('about.json', (value) => Boolean(value?.spoiler
 export const SITE_ROOT = '/grey-sloan/';
 export const ANATOMY_PATH = '/grey-sloan/anatomy/';
 export const DOCTORS_PATH = '/grey-sloan/doctors/';
+export const SEARCH_PATH = '/grey-sloan/search.json';
 /** The graph is the top page. */
 export const GRAPH_PATH = SITE_ROOT;
 

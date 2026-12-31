@@ -354,6 +354,10 @@
   border-radius: 0;
 }
 
+.grey-sloan-outcome {
+  margin: 0.75rem 0 0;
+}
+
 /* The outline of a person, where the wiki has no picture of the patient. */
 .grey-sloan-badge .photo svg {
   display: block;
@@ -457,6 +461,25 @@
   font-weight: bold;
 }
 
+.grey-sloan-graph-controls input::placeholder {
+  color: var(--gs-muted);
+  opacity: 1;
+}
+
+/* What the search box found, each a link with what it is after it. */
+.grey-sloan-found {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+.grey-sloan-found li {
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--gs-rule);
+  color: var(--gs-muted);
+}
+
 /* The whole graph. Without the script it is a picture that scrolls inside its frame; the script takes
    over the fingers, so the frame stops scrolling and the page beside it still does. */
 .grey-sloan-graph-controls {
@@ -475,7 +498,7 @@
   color: var(--gs-muted);
 }
 
-.grey-sloan-graph-controls input[type='text'] {
+.grey-sloan-graph-controls input[type='search'] {
   font: inherit;
   color: var(--gs-ink);
   min-height: 44px;

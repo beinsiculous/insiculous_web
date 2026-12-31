@@ -127,7 +127,11 @@ def mine(arguments):
             for doctor in case["doctors"]:
                 if doctor["name"]:
                     doctor["name"] = own_title.get(doctor["name"], doctor["name"])
-    write_json("mined.json", {"minedOn": datetime.date.today().isoformat(), "episodes": mined, "people": people})
+    patients = sorted({name for record in mined.values() for case in record["cases"] or [] for name in case["patientLinks"]})
+    patient_pages = wiki.fetch_pages(patients, cache, section=0, refresh=arguments.refresh, changed_only=arguments.changed, say=wiki.progress)
+    fates = {name: wikitext.fate(page["text"]) for name, page in patient_pages.items() if page}
+    write_json("mined.json", {"minedOn": datetime.date.today().isoformat(), "episodes": mined, "people": people,
+                              "patients": {name: fate for name, fate in fates.items() if fate["status"]}})
     print("%d episodes mined, %d cases, %d songs, %d people credited" % (
         len(mined), sum(len(record["cases"] or []) for record in mined.values()),
         sum(len(record["songs"]) for record in mined.values()), len(people)))
@@ -218,6 +222,7 @@ def build(arguments):
         song_links=tables.read_song_links(os.path.join(BY_HAND, "song-links.csv"), index),
         apple_links=read_json("apple-links.json", {}),
         pictures=read_json("pictures.json", {}),
+        patients=mined.get("patients", {}),
         titles_by_hand=tables.read_titles(os.path.join(BY_HAND, "titles.csv"), index))
     about["minedOn"] = mined["minedOn"]
     about["connectionKinds"] = sorted(kinds)

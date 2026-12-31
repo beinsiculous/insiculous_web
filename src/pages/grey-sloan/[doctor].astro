@@ -135,6 +135,29 @@ const timesInWords = (times: number) => (times === 1 ? 'once' : times === 2 ? 't
       <a href={episodePath(firstCase.episodeKey)}>“{firstCase.episodeTitle}”</a> ({episodeNumberOfKey(firstCase.episodeKey)})
     </p>
   </div>
+  <p class="grey-sloan-outcome">
+    {firstCase.outcome === 'lived' && <Fragment>{firstCase.patient} lived.</Fragment>}
+    {firstCase.outcome === 'died' && <Fragment>{firstCase.patient} died.</Fragment>}
+    {firstCase.outcome === 'has-died' && <Fragment>{firstCase.patient} has since died. The wiki does not say whether it was this case.</Fragment>}
+    {firstCase.outcome === null && <span class="not-recorded">The wiki does not say how this case ended.</span>}
+  </p>
+  {
+    firstCase.patientSlug ? (
+      <p class="grey-sloan-outcome">
+        {firstCase.patient} is a doctor here: <a href={doctorPath(firstCase.patientSlug)}>{firstCase.patient}’s profile</a>.
+      </p>
+    ) : (
+      firstCase.seenAgain.length > 0 && (
+        <p class="grey-sloan-outcome">
+          Seen again in{' '}
+          {firstCase.seenAgain.map((again, index) => (
+            <Fragment>{index > 0 && ', '}<a href={episodePath(again.episodeKey)}>“{again.episodeTitle}”</a> ({episodeNumberOfKey(again.episodeKey)})</Fragment>
+          ))}
+          .
+        </p>
+      )
+    )
+  }
 
   <h2>{doctor.name}’s doctors</h2>
   {doctor.asPatient.length === 0 && doctor.patientNotes.length === 0 && <p class="not-recorded">Never listed as a patient.</p>}

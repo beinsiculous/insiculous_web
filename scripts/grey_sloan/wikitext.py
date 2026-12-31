@@ -136,6 +136,15 @@ def infobox_field(text, name):
     return found.group(1).strip() if found else ""
 
 
+def fate(text):
+    """What a person's infobox says became of them: status is 'alive', 'deceased' or None when it says neither,
+    and lastSeen the pages it links as their last or only appearance."""
+    said = plain(infobox_field(text, "status")).lower()
+    status = "deceased" if "deceased" in said else "alive" if "alive" in said else None
+    last = infobox_field(text, "last appearance") or infobox_field(text, "only appearance")
+    return {"status": status, "lastSeen": [page_title(link[0]) for link in LINK.findall(last) if link[0].strip()]}
+
+
 CAST_LINE = re.compile(r"^\*+.*?\bas\b(.*)$")
 # An infobox's family fields, closest first, each with the word used when the page gives the person no relation of their own.
 FAMILY_FIELDS = (("marital", "partner"), ("siblings", "sibling"), ("biosiblings", "sibling"), ("parents", "parent"),

@@ -75,7 +75,7 @@ def all_cases(episodes, mined, cases_by_hand):
     return cases
 
 
-def build(episodes, mined, people, roles, building, schools, connections, patient_notes, cases_by_hand, song_links, apple_links, pictures=None, titles_by_hand=()):
+def build(episodes, mined, people, roles, building, schools, connections, patient_notes, cases_by_hand, song_links, apple_links, pictures=None, titles_by_hand=(), patients=None):
     """(episodes for the Anatomy page, doctors for the profiles, about). Raises Refusal."""
     cases = all_cases(episodes, mined, cases_by_hand)
     roles = dict(roles, **{"": ([], False)})  # a doctor the wiki gives no role names no case
@@ -119,6 +119,39 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
         """The picture of the first page the case's patient is linked to that has one, or None."""
         return next(((pictures or {})[link] for link in case["patientLinks"] if link in (pictures or {})), None)
 
+    episode_of_page = {page["title"]: episode["order"] for episode in episodes for page in mined.get(episode["key"], {}).get("pages", [])}
+
+    def outcome(case):
+        """How the case ended for its patient, as far as the wiki's page for the patient says: lived, died (the
+        episode is the last the patient is seen in), or has-died when the page says only that they are dead.
+        A later last appearance does not mean the patient outlived the case: the dead come back in dreams and
+        flashbacks. None when no page says."""
+        for link in case["patientLinks"]:
+            fate = (patients or {}).get(link)
+            if not fate:
+                continue
+            if fate["status"] == "alive":
+                return "lived"
+            return "died" if case["order"] in [episode_of_page.get(title) for title in fate["lastSeen"]] else "has-died"
+        return None
+
+    seen_in = collections.defaultdict(set)
+    for episode in episodes:
+        for character in mined.get(episode["key"], {}).get("cast", []):
+            seen_in[character].add(episode["order"])
+    for case in cases:
+        for link in case["patientLinks"]:
+            seen_in[link].add(case["order"])
+
+    def seen_again(case):
+        """The later episodes the case's patient is in: in the cast, a patient again, or the last appearance
+        their own page names."""
+        later = set()
+        for link in case["patientLinks"]:
+            named = [episode_of_page[title] for title in (patients or {}).get(link, {}).get("lastSeen", []) if title in episode_of_page]
+            later |= {order for order in seen_in[link] | set(named) if order > case["order"]}
+        return [where(order) for order in sorted(later)]
+
     doctors = {name: {"slug": slugs[name], "name": display_name(name), "wikiTitle": name, "picture": (pictures or {}).get(name), "role": "", "caseCount": 0,
                       "shows": collections.Counter(), "specialties": collections.Counter(), "firstCase": None,
                       "asPatient": [], "patientNotes": [], "schools": [], "connections": [], "family": [], "episodeCount": 0,
@@ -138,7 +171,9 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
             if credited_as:
                 doctor["creditedAs"].setdefault(credited_as, dict(where(case["order"]), role=credited_as, count=0))["count"] += 1
             if doctor["firstCase"] is None:
-                doctor["firstCase"] = dict(where(case["order"]), patient=case["patient"], specialties=case["specialties"], picture=patient_picture(case))
+                doctor["firstCase"] = dict(where(case["order"]), patient=case["patient"], specialties=case["specialties"], picture=patient_picture(case),
+                                           outcome=outcome(case), seenAgain=seen_again(case),
+                                           patientSlug=next((slugs[link] for link in case["patientLinks"] if link in slugs), None))
         for name in set(case["patientLinks"]):
             if name in doctors:
                 treated_by = []
