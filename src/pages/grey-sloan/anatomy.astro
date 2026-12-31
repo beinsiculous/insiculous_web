@@ -41,15 +41,16 @@ const showCounts = (year: TelevisionYear) => [...year.shows].map(([show, count])
                 <ul class="cases">
                   {episode.cases.map((patientCase) => (
                     <li>
-                      <div class="grey-sloan-named">
-                        <GreySloanPortrait picture={patientCase.picture} size={48} />
-                        <span>
-                          <strong>{patientCase.patient}</strong> <span class="specialties">({patientCase.specialties.join(', ')})</span>
-                          {patientCase.patientDoctors.map((slug) => (
-                            <Fragment> <a href={doctorPath(slug)}>{doctorOfSlug.get(slug)?.name}’s profile</a></Fragment>
-                          ))}
-                        </span>
-                      </div>
+                      <details class="case">
+                        <summary class="grey-sloan-named">
+                          <GreySloanPortrait picture={patientCase.picture} size={48} />
+                          <span>
+                            <strong>{patientCase.patient}</strong> <span class="specialties">({patientCase.specialties.join(', ')})</span>
+                          </span>
+                        </summary>
+                        {patientCase.patientDoctors.map((slug) => (
+                          <p><a href={doctorPath(slug)}>{doctorOfSlug.get(slug)?.name}’s profile</a></p>
+                        ))}
                       <dl class="grey-sloan-facts">
                         {patientCase.doctors.length > 0 && (
                           <Fragment>
@@ -74,6 +75,7 @@ const showCounts = (year: TelevisionYear) => [...year.shows].map(([show, count])
                           </Fragment>
                         )}
                       </dl>
+                      </details>
                     </li>
                   ))}
                 </ul>
@@ -177,11 +179,46 @@ const showCounts = (year: TelevisionYear) => [...year.shows].map(([show, count])
   }
 
   .cases {
-    padding-left: 1.1rem;
+    list-style: none;
+    padding-left: 0;
   }
 
   .cases li {
-    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--gs-rule);
+  }
+
+  /* A case is folded to its patient, with the sign that opens it at the end of the row. */
+  .case > summary {
+    min-height: 56px;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .case > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .case > summary::after {
+    content: '+';
+    flex: none;
+    margin-left: auto;
+    width: 1.75rem;
+    height: 1.75rem;
+    line-height: 1.6rem;
+    text-align: center;
+    color: var(--gs-blue);
+    border: 1px solid var(--gs-blue);
+    border-radius: 0.3rem;
+    font-family: system-ui, sans-serif;
+  }
+
+  .case[open] > summary::after {
+    content: '−';
+  }
+
+  .case > p,
+  .case > dl {
+    margin: 0 0 0.75rem;
   }
 
   .specialties {
