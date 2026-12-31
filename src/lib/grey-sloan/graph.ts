@@ -18,6 +18,7 @@ export interface Tie {
   kinds: string[];
 }
 
+const SAME_CLASS = 'residency class';
 const BY_SLUG = new Map(doctors.map((doctor) => [doctor.slug, doctor]));
 
 function countedTies(): Tie[] {
@@ -53,6 +54,14 @@ function countedTies(): Tie[] {
       if (!relative.slug || !BY_SLUG.has(relative.slug) || relative.slug === doctor.slug) continue;
       const tie = tieOf(doctor.slug, relative.slug);
       add(tie.a === doctor.slug ? tie.bToA : tie.aToB, relative.relation);
+    }
+    // Two of one residency class are tied as family is (M), wherever each is on the other's list of the class.
+    for (const internClass of doctor.internClasses) {
+      for (const intern of classmatesShown(doctor, internClass.interns)) {
+        if (!intern.slug || !BY_SLUG.has(intern.slug) || intern.slug === doctor.slug) continue;
+        const tie = tieOf(doctor.slug, intern.slug);
+        add(tie.a === doctor.slug ? tie.bToA : tie.aToB, SAME_CLASS);
+      }
     }
     for (const connection of doctor.connections) {
       if (!BY_SLUG.has(connection.with.slug) || connection.with.slug === doctor.slug) continue;
