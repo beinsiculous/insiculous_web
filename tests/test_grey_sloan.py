@@ -6,7 +6,7 @@ import unittest
 
 from tests.helpers import REPOSITORY_ROOT  # noqa: F401  (makes scripts/ importable)
 
-from grey_sloan import apple, assemble, tables, wiki, wikitext
+from grey_sloan import apple, assemble, spotify, tables, wiki, wikitext
 
 EPISODE_PAGE = """{{Episode Season 3 (GA)
 |episode = 4
@@ -319,6 +319,10 @@ class Assemble(unittest.TestCase):
         episodes, _, _ = self.build(song_links={(0, "first light"): "https://example.org/mine"})
         self.assertEqual(episodes[0]["songs"][0]["link"], "https://example.org/mine")
 
+    def test_a_song_has_its_spotify_link_beside_and_none_when_none_was_found(self):
+        episodes, _, _ = self.build(spotify_links={"first light | the lanterns": "https://open.spotify.com/track/first"})
+        self.assertEqual([song["spotifyLink"] for song in episodes[0]["songs"]], ["https://open.spotify.com/track/first", None])
+
     def test_a_case_typed_by_hand_counts_like_a_mined_one(self):
         by_hand = [{"row": 2, "episode": self.index.find("S19 1x1"), "patient": "A firefighter", "doctor": "Ben Quill", "department": ""},
                    {"row": 3, "episode": self.index.find("S19 1x1"), "patient": "A firefighter", "doctor": "Ada Stone", "department": "Neurosurgery"}]
@@ -576,6 +580,21 @@ class Apple(unittest.TestCase):
         self.assertIsNone(apple.matching_link("First Light", "Nobody Known", self.RESULTS))
         self.assertIsNone(apple.matching_link("Another Song", "The Lanterns", self.RESULTS))
         self.assertIsNone(apple.matching_link("First Light", "", self.RESULTS))
+
+
+class Spotify(unittest.TestCase):
+    TRACKS = [{"name": "First Light", "artists": [{"name": "Someone Else"}], "external_urls": {"spotify": "https://open.spotify.com/track/wrong"}},
+              {"name": "First Light - Remastered", "artists": [{"name": "A Guest"}, {"name": "The Lanterns"}], "external_urls": {"spotify": "https://open.spotify.com/track/right"}},
+              {"name": "First Light", "artists": [{"name": "The Lanterns"}]}]
+
+    def test_the_title_and_one_of_the_artists_must_agree_as_for_apple(self):
+        self.assertEqual(spotify.matching_link("First Light", "The Lanterns", self.TRACKS), "https://open.spotify.com/track/right")
+        self.assertIsNone(spotify.matching_link("First Light", "Nobody Known", self.TRACKS))
+        self.assertIsNone(spotify.matching_link("Another Song", "The Lanterns", self.TRACKS))
+        self.assertIsNone(spotify.matching_link("First Light", "", self.TRACKS))
+
+    def test_a_track_with_no_address_is_never_the_answer(self):
+        self.assertIsNone(spotify.matching_link("First Light", "The Lanterns", self.TRACKS[2:]))
 
 
 if __name__ == "__main__":

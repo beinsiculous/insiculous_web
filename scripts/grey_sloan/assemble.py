@@ -87,7 +87,7 @@ PAST_RESIDENT = re.compile(r"attending|fellow|head of|chief of (?!residents?)|di
 SURGICAL = re.compile(r"surg|gyn|obstetric|urolog|plastic|dermatolog|oncolog|prosthet|\bent\b|otolaryng", re.IGNORECASE)
 
 
-def build(episodes, mined, people, roles, building, schools, connections, patient_notes, cases_by_hand, song_links, apple_links, pictures=None, titles_by_hand=(), patients=None,
+def build(episodes, mined, people, roles, building, schools, connections, patient_notes, cases_by_hand, song_links, apple_links, pictures=None, spotify_links=None, titles_by_hand=(), patients=None,
           intern_classes=(), intern_rows=(), schools_mined=None):
     """(episodes for the Anatomy page, doctors for the profiles, about). Raises Refusal."""
     cases = all_cases(episodes, mined, cases_by_hand)
@@ -431,7 +431,7 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
         songs = []
         for song in record.get("songs", []):
             link = song_links.get((episode["order"], song["song"].lower())) or apple_links.get(song_key(song))
-            songs.append({"song": song["song"], "performer": song["performer"], "link": link})
+            songs.append({"song": song["song"], "performer": song["performer"], "link": link, "spotifyLink": (spotify_links or {}).get(song_key(song))})
         episodes_out.append({
             "order": episode["order"], "key": episode["key"], "show": episode["Show"], "tag": episode["tag"], "season": episode["season"],
             "episode": episode["Episode"], "airDate": episode["airDate"], "title": titles[episode["order"]],

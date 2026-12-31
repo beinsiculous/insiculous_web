@@ -86,5 +86,52 @@ const icon =
         An unofficial fan page, not affiliated with ABC or Disney. Cases, songs and credits are from the <a href="https://greysanatomy.fandom.com/" rel="noopener noreferrer">Grey’s Anatomy Universe Wiki</a>, as read on {longDate(about.minedOn)}, and are offered as its text is, under <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener noreferrer">CC BY-SA</a>. A count here is what the wiki’s editors recorded, not everything seen on screen. The pictures are ABC’s, shown from the wiki and not kept here.
       </p>
     </footer>
+    <script>
+      // A long folded panel has a Close at its foot while it is open (M), so it is put away from where the reading
+      // ended; a short one, whose title is still in sight, has none. It is made when wanted and not in the page,
+      // which holds thousands of panels.
+      const LONG_FROM_SHARE_OF_WINDOW = 0.6;
+
+      function closeOf(panel: HTMLDetailsElement) {
+        const summary = panel.querySelector<HTMLElement>(':scope > summary');
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.textContent = 'Close';
+        // Read aloud with the panel's name, its parts said apart: a summary's pieces sit side by side with no space between them.
+        const words = summary ? document.createTreeWalker(summary, NodeFilter.SHOW_TEXT) : null;
+        const named = [];
+        while (words?.nextNode()) named.push((words.currentNode.textContent ?? '').trim());
+        close.setAttribute('aria-label', ['Close', ...named.filter(Boolean)].join(' '));
+        close.addEventListener('click', () => {
+          panel.open = false;
+          summary?.focus();
+          summary?.scrollIntoView({ block: 'nearest' });
+        });
+        const foot = document.createElement('p');
+        foot.className = 'grey-sloan-close';
+        foot.append(close);
+        return foot;
+      }
+
+      function giveCloseWhereLong(panel: HTMLDetailsElement) {
+        if (!panel.open) return;
+        let foot = panel.querySelector<HTMLElement>(':scope > .grey-sloan-close');
+        if (foot) foot.hidden = true;
+        const long = panel.getBoundingClientRect().height > innerHeight * LONG_FROM_SHARE_OF_WINDOW;
+        if (long && !foot) panel.append((foot = closeOf(panel)));
+        if (foot) foot.hidden = !long;
+      }
+
+      // A panel opened or closed inside another changes that one's length too, so each panel around it is measured again.
+      document.addEventListener(
+        'toggle',
+        (event) => {
+          for (let panel = event.target instanceof Element ? event.target.closest('details') : null; panel; panel = panel.parentElement?.closest('details') ?? null) {
+            giveCloseWhereLong(panel);
+          }
+        },
+        true,
+      );
+    </script>
   </body>
 </html>

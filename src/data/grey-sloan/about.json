@@ -1,5 +1,5 @@
 {
- "cases": 3195,
+ "cases": 3353,
  "connectionKinds": [
   "Best friends",
   "Hooked up",
@@ -12,15 +12,15 @@
   "Shared child",
   "Siblings"
  ],
- "doctors": 124,
- "episodes": 660,
- "minedOn": "2026-12-30",
- "songs": 2797,
- "songsWithLink": 2228,
+ "doctors": 131,
+ "episodes": 684,
+ "minedOn": "2026-12-31",
+ "songs": 2888,
+ "songsWithLink": 2311,
  "spoilerThrough": {
-  "airDate": "2025-05-15",
-  "key": "GA 21x18",
+  "airDate": "2026-11-19",
+  "key": "GA 23x6",
   "show": "Grey’s Anatomy",
-  "title": "How Do I Live"
+  "title": "Till I Collapse"
  }
 }

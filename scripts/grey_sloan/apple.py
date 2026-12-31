@@ -16,14 +16,18 @@ def squash(text):
     return re.sub(r"[^a-z0-9]", "", text.lower())
 
 
-def matching_link(song, performer, results):
-    """The link of the first result whose title starts as the song does and whose artist is the performer, or None."""
+def is_the_song(song, performer, title, artist):
+    """Whether a result is the wiki's song: its title starts as the song does and its artist is the performer.
+    The one rule for every music service, so a song is not one thing on Apple Music and another on Spotify."""
     wanted_song, wanted_performer = squash(song), squash(performer)
-    if not wanted_song or not wanted_performer:
-        return None
+    title, artist = squash(title), squash(artist)
+    return bool(wanted_song and wanted_performer and artist) and title.startswith(wanted_song) and (wanted_performer in artist or artist in wanted_performer)
+
+
+def matching_link(song, performer, results):
+    """The link of the first result that is the song, or None."""
     for result in results:
-        title, artist = squash(result.get("trackName", "")), squash(result.get("artistName", ""))
-        if title.startswith(wanted_song) and artist and (wanted_performer in artist or artist in wanted_performer) and result.get("trackViewUrl"):
+        if is_the_song(song, performer, result.get("trackName", ""), result.get("artistName", "")) and result.get("trackViewUrl"):
             return re.sub(r"[?&]uo=\d+", "", result["trackViewUrl"])
     return None
 

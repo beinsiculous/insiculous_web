@@ -138,6 +138,13 @@
    {
     "firstCase": null,
     "kind": "doctor",
+    "name": "Dani Spencer",
+    "seen": [],
+    "slug": "dani-spencer"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
     "name": "David Beckman",
     "seen": [],
     "slug": "david-beckman"
@@ -176,6 +183,13 @@
     "name": "Hannah Brody",
     "seen": [],
     "slug": "hannah-brody"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Harrison Meade",
+    "seen": [],
+    "slug": "harrison-meade"
    },
    {
     "firstCase": null,
@@ -236,6 +250,13 @@
    {
     "firstCase": null,
     "kind": "doctor",
+    "name": "John Burnett",
+    "seen": [],
+    "slug": "john-burnett"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
     "name": "Jordan Wright",
     "seen": [],
     "slug": "jordan-wright-character"
@@ -246,6 +267,13 @@
     "name": "Jules Millin",
     "seen": [],
     "slug": "jules-millin"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Kavita Mohanty",
+    "seen": [],
+    "slug": "kavita-mohanty"
    },
    {
     "firstCase": null,
@@ -432,6 +460,13 @@
    {
     "firstCase": null,
     "kind": "doctor",
+    "name": "Seth Norton",
+    "seen": [],
+    "slug": "seth-norton"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
     "name": "Shane Ross",
     "seen": [],
     "slug": "shane-ross"
@@ -474,9 +509,23 @@
    {
     "firstCase": null,
     "kind": "doctor",
+    "name": "Toni Wright",
+    "seen": [],
+    "slug": "toni-wright"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
     "name": "Vikram Roy",
     "seen": [],
     "slug": "vikram-roy"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Wes Bryant",
+    "seen": [],
+    "slug": "wes-bryant"
    },
    {
     "firstCase": null,
@@ -1858,6 +1907,17 @@
     },
     "kind": "patient",
     "name": "Holly",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 22x17",
+     "episodeTitle": "Through the Fire",
+     "order": 676
+    },
+    "kind": "patient",
+    "name": "Maya Bishop",
     "seen": [],
     "slug": null
    },
@@ -3463,6 +3523,133 @@
   "wikiTitle": "New York"
  },
  {
+  "name": "Bremerton Park",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Levi Schmitt",
+    "seen": [],
+    "slug": "levi-schmitt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lucas Adams",
+    "seen": [],
+    "slug": "lucas-adams"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Maggie Pierce",
+    "seen": [],
+    "slug": "maggie-pierce"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Mika Yasuda",
+    "seen": [],
+    "slug": "mika-yasuda"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Miranda Bailey",
+    "seen": [],
+    "slug": "miranda-bailey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Richard Webber",
+    "seen": [],
+    "slug": "richard-webber"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 21x2",
+     "episodeTitle": "Take Me to Church",
+     "order": 643
+    },
+    "kind": "patient",
+    "name": "Cal Huang",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 15x20",
+     "episodeTitle": "The Whole Package",
+     "order": 464
+    },
+    "kind": "patient",
+    "name": "Caleb Hicks",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x1",
+     "episodeTitle": "Nothing Left to Cling To",
+     "order": 476
+    },
+    "kind": "patient",
+    "name": "Jai Prishna",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 22x3",
+     "episodeTitle": "Between Two Lungs",
+     "order": 662
+    },
+    "kind": "patient",
+    "name": "Katie Rogers",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 19x18",
+     "episodeTitle": "Ready to Run",
+     "order": 618
+    },
+    "kind": "patient",
+    "name": "Ray Sanchez",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 20x10",
+     "episodeTitle": "Burn It Down",
+     "order": 640
+    },
+    "kind": "patient",
+    "name": "Theo Ruiz",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x3",
+     "episodeTitle": "Reunited",
+     "order": 478
+    },
+    "kind": "patient",
+    "name": "Victoria Hughes",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/01/12x09-5.jpg/revision/latest?cb=20160212053436",
+  "slug": "bremerton-park",
+  "wikiTitle": "Bremerton Park"
+ },
+ {
   "name": "Owen’s House",
   "people": [
    {
@@ -3715,122 +3902,6 @@
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a3/St_Ambrose.jpg/revision/latest?cb=20210606050838",
   "slug": "st-ambrose-hospital",
   "wikiTitle": "St. Ambrose Hospital"
- },
- {
-  "name": "Bremerton Park",
-  "people": [
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Levi Schmitt",
-    "seen": [],
-    "slug": "levi-schmitt"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Lucas Adams",
-    "seen": [],
-    "slug": "lucas-adams"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Maggie Pierce",
-    "seen": [],
-    "slug": "maggie-pierce"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Mika Yasuda",
-    "seen": [],
-    "slug": "mika-yasuda"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Miranda Bailey",
-    "seen": [],
-    "slug": "miranda-bailey"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Richard Webber",
-    "seen": [],
-    "slug": "richard-webber"
-   },
-   {
-    "firstCase": {
-     "episodeKey": "GA 21x2",
-     "episodeTitle": "Take Me to Church",
-     "order": 643
-    },
-    "kind": "patient",
-    "name": "Cal Huang",
-    "seen": [],
-    "slug": null
-   },
-   {
-    "firstCase": {
-     "episodeKey": "GA 15x20",
-     "episodeTitle": "The Whole Package",
-     "order": 464
-    },
-    "kind": "patient",
-    "name": "Caleb Hicks",
-    "seen": [],
-    "slug": null
-   },
-   {
-    "firstCase": {
-     "episodeKey": "GA 16x1",
-     "episodeTitle": "Nothing Left to Cling To",
-     "order": 476
-    },
-    "kind": "patient",
-    "name": "Jai Prishna",
-    "seen": [],
-    "slug": null
-   },
-   {
-    "firstCase": {
-     "episodeKey": "GA 19x18",
-     "episodeTitle": "Ready to Run",
-     "order": 618
-    },
-    "kind": "patient",
-    "name": "Ray Sanchez",
-    "seen": [],
-    "slug": null
-   },
-   {
-    "firstCase": {
-     "episodeKey": "GA 20x10",
-     "episodeTitle": "Burn It Down",
-     "order": 640
-    },
-    "kind": "patient",
-    "name": "Theo Ruiz",
-    "seen": [],
-    "slug": null
-   },
-   {
-    "firstCase": {
-     "episodeKey": "GA 16x3",
-     "episodeTitle": "Reunited",
-     "order": 478
-    },
-    "kind": "patient",
-    "name": "Victoria Hughes",
-    "seen": [],
-    "slug": null
-   }
-  ],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/01/12x09-5.jpg/revision/latest?cb=20160212053436",
-  "slug": "bremerton-park",
-  "wikiTitle": "Bremerton Park"
  },
  {
   "name": "Cafeteria",
@@ -5000,6 +5071,81 @@
   "wikiTitle": "Elliott Bay"
  },
  {
+  "name": "Harvard Medical School",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Amelia Shepherd",
+    "seen": [],
+    "slug": "amelia-shepherd"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Jo Wilson",
+    "seen": [],
+    "slug": "jo-wilson"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lexie Grey",
+    "seen": [],
+    "slug": "lexie-grey"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Lucy Fields",
+    "seen": [],
+    "slug": "lucy-fields"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Megan Hunt",
+    "seen": [],
+    "slug": "megan-hunt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Nathan Riggs",
+    "seen": [],
+    "slug": "nathan-riggs"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Owen Hunt",
+    "seen": [],
+    "slug": "owen-hunt"
+   },
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Toni Wright",
+    "seen": [],
+    "slug": "toni-wright"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x12",
+     "episodeTitle": "Homeward Bound",
+     "order": 107
+    },
+    "kind": "patient",
+    "name": "Violet Turner",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8f/HarvardMedicalSchool.png/revision/latest?cb=20150520143303",
+  "slug": "harvard-medical-school",
+  "wikiTitle": "Harvard Medical School"
+ },
+ {
   "name": "Mayo Clinic",
   "people": [
    {
@@ -5075,72 +5221,184 @@
   "wikiTitle": "Mayo Clinic"
  },
  {
-  "name": "Harvard Medical School",
+  "name": "Maya and Carina’s Apartment",
   "people": [
    {
     "firstCase": null,
     "kind": "doctor",
-    "name": "Amelia Shepherd",
+    "name": "Ben Warren",
     "seen": [],
-    "slug": "amelia-shepherd"
+    "slug": "ben-warren"
    },
    {
     "firstCase": null,
     "kind": "doctor",
-    "name": "Jo Wilson",
+    "name": "Carina DeLuca",
     "seen": [],
-    "slug": "jo-wilson"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Lexie Grey",
-    "seen": [],
-    "slug": "lexie-grey"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Lucy Fields",
-    "seen": [],
-    "slug": "lucy-fields"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Megan Hunt",
-    "seen": [],
-    "slug": "megan-hunt"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Nathan Riggs",
-    "seen": [],
-    "slug": "nathan-riggs"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Owen Hunt",
-    "seen": [],
-    "slug": "owen-hunt"
+    "slug": "carina-deluca"
    },
    {
     "firstCase": {
-     "episodeKey": "PP 2x12",
-     "episodeTitle": "Homeward Bound",
-     "order": 107
+     "episodeKey": "GA 15x4",
+     "episodeTitle": "Momma Knows Best",
+     "order": 438
     },
     "kind": "patient",
-    "name": "Violet Turner",
+    "name": "Andy Herrera",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x1",
+     "episodeTitle": "A Family Thing",
+     "order": 86
+    },
+    "kind": "patient",
+    "name": "Dean Miller",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 15x23",
+     "episodeTitle": "What I Did for Love",
+     "order": 470
+    },
+    "kind": "patient",
+    "name": "Lucas Ripley",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 22x17",
+     "episodeTitle": "Through the Fire",
+     "order": 676
+    },
+    "kind": "patient",
+    "name": "Maya Bishop",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x9",
+     "episodeTitle": "Let’s All Go to the Bar",
+     "order": 484
+    },
+    "kind": "patient",
+    "name": "Pruitt Herrera",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x3",
+     "episodeTitle": "Reunited",
+     "order": 478
+    },
+    "kind": "patient",
+    "name": "Victoria Hughes",
     "seen": [],
     "slug": null
    }
   ],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8f/HarvardMedicalSchool.png/revision/latest?cb=20150520143303",
-  "slug": "harvard-medical-school",
-  "wikiTitle": "Harvard Medical School"
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0a/S194x03-9.jpg/revision/latest?cb=20201201181407",
+  "slug": "maya-and-carina-s-apartment",
+  "wikiTitle": "Maya and Carina's Apartment"
+ },
+ {
+  "name": "SFD Station 19",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ben Warren",
+    "seen": [],
+    "slug": "ben-warren"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 15x4",
+     "episodeTitle": "Momma Knows Best",
+     "order": 438
+    },
+    "kind": "patient",
+    "name": "Andy Herrera",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x1",
+     "episodeTitle": "A Family Thing",
+     "order": 86
+    },
+    "kind": "patient",
+    "name": "Dean Miller",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 15x23",
+     "episodeTitle": "What I Did for Love",
+     "order": 470
+    },
+    "kind": "patient",
+    "name": "Lucas Ripley",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 22x17",
+     "episodeTitle": "Through the Fire",
+     "order": 676
+    },
+    "kind": "patient",
+    "name": "Maya Bishop",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x9",
+     "episodeTitle": "Let’s All Go to the Bar",
+     "order": 484
+    },
+    "kind": "patient",
+    "name": "Pruitt Herrera",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 20x10",
+     "episodeTitle": "Burn It Down",
+     "order": 640
+    },
+    "kind": "patient",
+    "name": "Theo Ruiz",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x3",
+     "episodeTitle": "Reunited",
+     "order": 478
+    },
+    "kind": "patient",
+    "name": "Victoria Hughes",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/14/SFDStation19.png/revision/latest?cb=20180325120600",
+  "slug": "sfd-station-19",
+  "wikiTitle": "SFD Station 19"
  },
  {
   "name": "The Dream House",
@@ -5345,83 +5603,6 @@
   "wikiTitle": "Coronary Care Unit"
  },
  {
-  "name": "Maya and Carina’s Apartment",
-  "people": [
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Ben Warren",
-    "seen": [],
-    "slug": "ben-warren"
-   },
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Carina DeLuca",
-    "seen": [],
-    "slug": "carina-deluca"
-   },
-   {
-    "firstCase": {
-     "episodeKey": "GA 15x4",
-     "episodeTitle": "Momma Knows Best",
-     "order": 438
-    },
-    "kind": "patient",
-    "name": "Andy Herrera",
-    "seen": [],
-    "slug": null
-   },
-   {
-    "firstCase": {
-     "episodeKey": "PP 2x1",
-     "episodeTitle": "A Family Thing",
-     "order": 86
-    },
-    "kind": "patient",
-    "name": "Dean Miller",
-    "seen": [],
-    "slug": null
-   },
-   {
-    "firstCase": {
-     "episodeKey": "GA 15x23",
-     "episodeTitle": "What I Did for Love",
-     "order": 470
-    },
-    "kind": "patient",
-    "name": "Lucas Ripley",
-    "seen": [],
-    "slug": null
-   },
-   {
-    "firstCase": {
-     "episodeKey": "GA 16x9",
-     "episodeTitle": "Let’s All Go to the Bar",
-     "order": 484
-    },
-    "kind": "patient",
-    "name": "Pruitt Herrera",
-    "seen": [],
-    "slug": null
-   },
-   {
-    "firstCase": {
-     "episodeKey": "GA 16x3",
-     "episodeTitle": "Reunited",
-     "order": 478
-    },
-    "kind": "patient",
-    "name": "Victoria Hughes",
-    "seen": [],
-    "slug": null
-   }
-  ],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0a/S194x03-9.jpg/revision/latest?cb=20201201181407",
-  "slug": "maya-and-carina-s-apartment",
-  "wikiTitle": "Maya and Carina's Apartment"
- },
- {
   "name": "Morgue",
   "people": [
    {
@@ -5621,87 +5802,6 @@
   "wikiTitle": "Pediatric Intensive Care Unit"
  },
  {
-  "name": "SFD Station 19",
-  "people": [
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Ben Warren",
-    "seen": [],
-    "slug": "ben-warren"
-   },
-   {
-    "firstCase": {
-     "episodeKey": "GA 15x4",
-     "episodeTitle": "Momma Knows Best",
-     "order": 438
-    },
-    "kind": "patient",
-    "name": "Andy Herrera",
-    "seen": [],
-    "slug": null
-   },
-   {
-    "firstCase": {
-     "episodeKey": "PP 2x1",
-     "episodeTitle": "A Family Thing",
-     "order": 86
-    },
-    "kind": "patient",
-    "name": "Dean Miller",
-    "seen": [],
-    "slug": null
-   },
-   {
-    "firstCase": {
-     "episodeKey": "GA 15x23",
-     "episodeTitle": "What I Did for Love",
-     "order": 470
-    },
-    "kind": "patient",
-    "name": "Lucas Ripley",
-    "seen": [],
-    "slug": null
-   },
-   {
-    "firstCase": {
-     "episodeKey": "GA 16x9",
-     "episodeTitle": "Let’s All Go to the Bar",
-     "order": 484
-    },
-    "kind": "patient",
-    "name": "Pruitt Herrera",
-    "seen": [],
-    "slug": null
-   },
-   {
-    "firstCase": {
-     "episodeKey": "GA 20x10",
-     "episodeTitle": "Burn It Down",
-     "order": 640
-    },
-    "kind": "patient",
-    "name": "Theo Ruiz",
-    "seen": [],
-    "slug": null
-   },
-   {
-    "firstCase": {
-     "episodeKey": "GA 16x3",
-     "episodeTitle": "Reunited",
-     "order": 478
-    },
-    "kind": "patient",
-    "name": "Victoria Hughes",
-    "seen": [],
-    "slug": null
-   }
-  ],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/14/SFDStation19.png/revision/latest?cb=20180325120600",
-  "slug": "sfd-station-19",
-  "wikiTitle": "SFD Station 19"
- },
- {
   "name": "Burke’s Old Apartment",
   "people": [
    {
@@ -5750,6 +5850,76 @@
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b4/Bukeapartment.jpg/revision/latest?cb=20090510153809",
   "slug": "burke-s-old-apartment",
   "wikiTitle": "Burke's Old Apartment"
+ },
+ {
+  "name": "Dean’s Houseboat",
+  "people": [
+   {
+    "firstCase": null,
+    "kind": "doctor",
+    "name": "Ben Warren",
+    "seen": [],
+    "slug": "ben-warren"
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 15x4",
+     "episodeTitle": "Momma Knows Best",
+     "order": 438
+    },
+    "kind": "patient",
+    "name": "Andy Herrera",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "PP 2x1",
+     "episodeTitle": "A Family Thing",
+     "order": 86
+    },
+    "kind": "patient",
+    "name": "Dean Miller",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 22x17",
+     "episodeTitle": "Through the Fire",
+     "order": 676
+    },
+    "kind": "patient",
+    "name": "Maya Bishop",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x9",
+     "episodeTitle": "Let’s All Go to the Bar",
+     "order": 484
+    },
+    "kind": "patient",
+    "name": "Pruitt Herrera",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x3",
+     "episodeTitle": "Reunited",
+     "order": 478
+    },
+    "kind": "patient",
+    "name": "Victoria Hughes",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/82/DeanHouseboat1.jpg/revision/latest?cb=20210419113027",
+  "slug": "dean-s-houseboat",
+  "wikiTitle": "Dean's Houseboat"
  },
  {
   "name": "Emerald City Bar",
@@ -6215,65 +6385,6 @@
   "picture": null,
   "slug": "columbia-university-college-of-physicians-and-surgeons",
   "wikiTitle": "Columbia University College of Physicians and Surgeons"
- },
- {
-  "name": "Dean’s Houseboat",
-  "people": [
-   {
-    "firstCase": null,
-    "kind": "doctor",
-    "name": "Ben Warren",
-    "seen": [],
-    "slug": "ben-warren"
-   },
-   {
-    "firstCase": {
-     "episodeKey": "GA 15x4",
-     "episodeTitle": "Momma Knows Best",
-     "order": 438
-    },
-    "kind": "patient",
-    "name": "Andy Herrera",
-    "seen": [],
-    "slug": null
-   },
-   {
-    "firstCase": {
-     "episodeKey": "PP 2x1",
-     "episodeTitle": "A Family Thing",
-     "order": 86
-    },
-    "kind": "patient",
-    "name": "Dean Miller",
-    "seen": [],
-    "slug": null
-   },
-   {
-    "firstCase": {
-     "episodeKey": "GA 16x9",
-     "episodeTitle": "Let’s All Go to the Bar",
-     "order": 484
-    },
-    "kind": "patient",
-    "name": "Pruitt Herrera",
-    "seen": [],
-    "slug": null
-   },
-   {
-    "firstCase": {
-     "episodeKey": "GA 16x3",
-     "episodeTitle": "Reunited",
-     "order": 478
-    },
-    "kind": "patient",
-    "name": "Victoria Hughes",
-    "seen": [],
-    "slug": null
-   }
-  ],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/82/DeanHouseboat1.jpg/revision/latest?cb=20210419113027",
-  "slug": "dean-s-houseboat",
-  "wikiTitle": "Dean's Houseboat"
  },
  {
   "name": "Intensive Care Unit",
@@ -6760,6 +6871,58 @@
   "wikiTitle": "Elena Bailey Memorial Clinic for Reproductive Health"
  },
  {
+  "name": "Herrera House",
+  "people": [
+   {
+    "firstCase": {
+     "episodeKey": "GA 15x4",
+     "episodeTitle": "Momma Knows Best",
+     "order": 438
+    },
+    "kind": "patient",
+    "name": "Andy Herrera",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 22x17",
+     "episodeTitle": "Through the Fire",
+     "order": 676
+    },
+    "kind": "patient",
+    "name": "Maya Bishop",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x9",
+     "episodeTitle": "Let’s All Go to the Bar",
+     "order": 484
+    },
+    "kind": "patient",
+    "name": "Pruitt Herrera",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 16x3",
+     "episodeTitle": "Reunited",
+     "order": 478
+    },
+    "kind": "patient",
+    "name": "Victoria Hughes",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9d/S191x03HerreraHouse.png/revision/latest?cb=20180812053207",
+  "slug": "herrera-house",
+  "wikiTitle": "Herrera House"
+ },
+ {
   "name": "Iraq",
   "people": [
    {
@@ -6794,6 +6957,58 @@
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/54/6x18-1.jpg/revision/latest?cb=20101106111539",
   "slug": "iraq",
   "wikiTitle": "Iraq"
+ },
+ {
+  "name": "SFD Station 23",
+  "people": [
+   {
+    "firstCase": {
+     "episodeKey": "GA 15x4",
+     "episodeTitle": "Momma Knows Best",
+     "order": 438
+    },
+    "kind": "patient",
+    "name": "Andy Herrera",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 22x17",
+     "episodeTitle": "Through the Fire",
+     "order": 676
+    },
+    "kind": "patient",
+    "name": "Maya Bishop",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 18x5",
+     "episodeTitle": "Bottle Up and Explode!",
+     "order": 555
+    },
+    "kind": "patient",
+    "name": "Pat Aquino",
+    "seen": [],
+    "slug": null
+   },
+   {
+    "firstCase": {
+     "episodeKey": "GA 20x10",
+     "episodeTitle": "Burn It Down",
+     "order": 640
+    },
+    "kind": "patient",
+    "name": "Theo Ruiz",
+    "seen": [],
+    "slug": null
+   }
+  ],
+  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a9/S195x05SFDStation23.png/revision/latest?cb=20211112215858",
+  "slug": "sfd-station-23",
+  "wikiTitle": "SFD Station 23"
  },
  {
   "name": "The Crapartment",
@@ -7097,47 +7312,6 @@
   "wikiTitle": "Dillard Medical Center"
  },
  {
-  "name": "Herrera House",
-  "people": [
-   {
-    "firstCase": {
-     "episodeKey": "GA 15x4",
-     "episodeTitle": "Momma Knows Best",
-     "order": 438
-    },
-    "kind": "patient",
-    "name": "Andy Herrera",
-    "seen": [],
-    "slug": null
-   },
-   {
-    "firstCase": {
-     "episodeKey": "GA 16x9",
-     "episodeTitle": "Let’s All Go to the Bar",
-     "order": 484
-    },
-    "kind": "patient",
-    "name": "Pruitt Herrera",
-    "seen": [],
-    "slug": null
-   },
-   {
-    "firstCase": {
-     "episodeKey": "GA 16x3",
-     "episodeTitle": "Reunited",
-     "order": 478
-    },
-    "kind": "patient",
-    "name": "Victoria Hughes",
-    "seen": [],
-    "slug": null
-   }
-  ],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9d/S191x03HerreraHouse.png/revision/latest?cb=20180812053207",
-  "slug": "herrera-house",
-  "wikiTitle": "Herrera House"
- },
- {
   "name": "Massachusetts",
   "people": [
    {
@@ -7260,47 +7434,6 @@
   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/53/14x23-25.jpg/revision/latest?cb=20180511223217",
   "slug": "robbins-herman-center-for-women-s-health",
   "wikiTitle": "Robbins-Herman Center for Women's Health"
- },
- {
-  "name": "SFD Station 23",
-  "people": [
-   {
-    "firstCase": {
-     "episodeKey": "GA 15x4",
-     "episodeTitle": "Momma Knows Best",
-     "order": 438
-    },
-    "kind": "patient",
-    "name": "Andy Herrera",
-    "seen": [],
-    "slug": null
-   },
-   {
-    "firstCase": {
-     "episodeKey": "GA 18x5",
-     "episodeTitle": "Bottle Up and Explode!",
-     "order": 555
-    },
-    "kind": "patient",
-    "name": "Pat Aquino",
-    "seen": [],
-    "slug": null
-   },
-   {
-    "firstCase": {
-     "episodeKey": "GA 20x10",
-     "episodeTitle": "Burn It Down",
-     "order": 640
-    },
-    "kind": "patient",
-    "name": "Theo Ruiz",
-    "seen": [],
-    "slug": null
-   }
-  ],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a9/S195x05SFDStation23.png/revision/latest?cb=20211112215858",
-  "slug": "sfd-station-23",
-  "wikiTitle": "SFD Station 23"
  },
  {
   "name": "Stanford University School of Medicine",

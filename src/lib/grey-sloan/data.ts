@@ -85,7 +85,8 @@ export interface Episode {
   /** The slugs of the doctors with a profile who are in the episode. */
   cast: string[];
   cases: PatientCase[];
-  songs: { song: string; performer: string; link: string | null }[];
+  /** link is the song's page on Apple Music, or M's own link for it; spotifyLink its page on Spotify. Either is null where none was found. */
+  songs: { song: string; performer: string; link: string | null; spotifyLink?: string | null }[];
 }
 
 /** A place: one the wiki has a page for, or one M typed. */
@@ -136,6 +137,17 @@ export const about = read<About>('about.json', (value) => Boolean(value?.spoiler
 
 /** The directors and writers the wiki has a page for, by the name an episode credits them under. */
 export const crewPages = read<{ pages: Record<string, string> }>('crew-mined.json', (value) => Boolean(value?.pages)).pages;
+
+/** Where a song is looked for when no page of its own is known: a music service's search for its name and performer. */
+const songSearchWords = (song: { song: string; performer: string }) => encodeURIComponent([song.song, song.performer].filter(Boolean).join(' '));
+
+export function appleMusicSearchPath(song: { song: string; performer: string }) {
+  return `https://music.apple.com/us/search?term=${songSearchWords(song)}`;
+}
+
+export function spotifySearchPath(song: { song: string; performer: string }) {
+  return `https://open.spotify.com/search/${songSearchWords(song)}`;
+}
 
 /** The address of a page of the wiki, from its title. */
 export function wikiPath(title: string) {

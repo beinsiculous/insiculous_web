@@ -30,7 +30,7 @@ the column.
 `roles.csv` says which specialty each role the wiki writes stands for, and whether a doctor in
 that role names the case's specialty (an attending does, a resident does not). `wiki-pages.csv`
 names the wiki page of each episode. `mined.json` is what the wiki's pages said, with the
-revision read; `apple-links.json` is each song's Apple Music page, or that none matched; `pictures.json` is where the wiki keeps each person's picture (the address only: the pictures are ABC's and are shown from the wiki's server, never copied here).
+revision read; `apple-links.json` is each song's Apple Music page, or that none matched; `spotify-links.json` is the same for Spotify, looked up with a permission kept outside the repository (`scripts/grey_sloan/spotify.py`); `pictures.json` is where the wiki keeps each person's picture (the address only: the pictures are ABC's and are shown from the wiki's server, never copied here).
 `crew-mined.json` is each director and writer the wiki has a page for, so an episode's credits link only where there is a page.
 `schools-mined.json` is each school the wiki has a page for, with the alumni that page lists.
 `interns-mined.json` is each class of interns on the wiki's Internship page, with who quit, was fired or died as an intern.

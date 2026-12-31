@@ -1,7 +1,7 @@
 ---
 import GreySloanPage from '../../components/GreySloanPage.astro';
 import GreySloanPortrait from '../../components/GreySloanPortrait.astro';
-import { about, profiles, creditParts, wikiPath, doctorPath, episodeAnchor, longDate, televisionYears } from '../../lib/grey-sloan/data';
+import { about, profiles, creditParts, wikiPath, doctorPath, episodeAnchor, longDate, televisionYears, appleMusicSearchPath, spotifySearchPath } from '../../lib/grey-sloan/data';
 import type { TelevisionYear } from '../../lib/grey-sloan/data';
 
 const doctorOfSlug = new Map(profiles.map((doctor) => [doctor.slug, doctor]));
@@ -10,13 +10,21 @@ const creditsHeading = (credited: { slug: string | null }[]) =>
   credited.every((doctor) => doctor.slug && doctorOfSlug.get(doctor.slug)?.kind === 'surgeon') ? 'Surgeons' : 'Doctors';
 
 const years = televisionYears();
+/** Everyone with a profile, whoever is in the most episodes first: the surgeons, then the other doctors and the family (M). */
+const byEpisodes = (people: typeof profiles) => [...people].sort((one, other) => other.episodeCount - one.episodeCount || one.name.localeCompare(other.name));
+const characterLists = [
+  { heading: 'Top 10 surgeons', people: byEpisodes(profiles.filter((profile) => profile.kind === 'surgeon')) },
+  { heading: 'Top 10 doctors and family', people: byEpisodes(profiles.filter((profile) => profile.kind !== 'surgeon')) },
+];
+const TOP = 10;
+const episodesOf = (count: number) => (count === 1 ? '1 episode' : `${count.toLocaleString('en-US')} episodes`);
 const showCounts = (year: TelevisionYear) => [...year.shows].map(([show, count]) => `${show} ${count}`).join(', ');
 ---
 
 <GreySloanPage title="The episodes" description="Every episode of Grey’s Anatomy, Private Practice and Station 19 in watch order, with its cases and its songs.">
   <h1>Grey Sloan: the episodes</h1>
   <p>
-    All {about.episodes} episodes of Grey’s Anatomy, Private Practice and Station 19 in the order to watch them, a television year at a time. Open a year, then an episode, for who made it, its cases and its songs. A song’s name is a link to it on Apple Music where one was found.
+    All {about.episodes} episodes of Grey’s Anatomy, Private Practice and Station 19 in the order to watch them, a television year at a time. Open a year, then an episode, for who made it, its cases and its songs. Press a song’s name to open it on Apple Music or Spotify.
   </p>
 
   {
@@ -102,7 +110,7 @@ const showCounts = (year: TelevisionYear) => [...year.shows].map(([show, count])
                 <ul>
                   {episode.songs.map((song) => (
                     <li>
-                      {song.link ? <a href={song.link} rel="noopener noreferrer">“{song.song}”</a> : <span>“{song.song}”</span>}{song.performer && ` by ${song.performer}`}
+                      <a class="song" href={song.link ?? appleMusicSearchPath(song)} rel="noopener noreferrer" data-spotify={song.spotifyLink ?? spotifySearchPath(song)} data-apple-is-a-search={song.link ? undefined : ''} data-spotify-is-a-search={song.spotifyLink ? undefined : ''}>“{song.song}”</a>{song.performer && ` by ${song.performer}`}
                     </li>
                   ))}
                 </ul>
@@ -113,7 +121,65 @@ const showCounts = (year: TelevisionYear) => [...year.shows].map(([show, count])
       </details>
     ))
   }
+  <h2>Characters</h2>
+  <p>Everyone with a profile, by the number of episodes they are in.</p>
+  {
+    characterLists.map((list) => (
+      <section class="grey-sloan-top-ten">
+        <h3>{list.heading}</h3>
+        <ol>
+          {list.people.slice(0, TOP).map((person) => (
+            <li><a href={doctorPath(person.slug)}>{person.name}</a>, {episodesOf(person.episodeCount)}</li>
+          ))}
+        </ol>
+        {list.people.length > TOP && (
+          <details class="grey-sloan-see-all">
+            <summary>View all</summary>
+            <ol start={TOP + 1}>
+              {list.people.slice(TOP).map((person) => (
+                <li><a href={doctorPath(person.slug)}>{person.name}</a>, {episodesOf(person.episodeCount)}</li>
+              ))}
+            </ol>
+          </details>
+        )}
+      </section>
+    ))
+  }
+
+  <dialog class="song-choice" id="song-choice" aria-labelledby="song-choice-heading">
+    <h2 id="song-choice-heading"></h2>
+    <p class="services">
+      <a id="song-on-apple-music" rel="noopener noreferrer">Apple Music</a>
+      <a id="song-on-spotify" rel="noopener noreferrer">Spotify</a>
+    </p>
+    <p class="how" id="song-choice-how"></p>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
 </GreySloanPage>
+
+<script>
+  // A song's name is a link to Apple Music as the page arrives, so it leads somewhere with no script. With one,
+  // pressing it opens the choice of Apple Music or Spotify instead (M).
+  const songChoice = document.getElementById('song-choice') as HTMLDialogElement;
+  const onAppleMusic = document.getElementById('song-on-apple-music') as HTMLAnchorElement;
+  const onSpotify = document.getElementById('song-on-spotify') as HTMLAnchorElement;
+  for (const song of document.querySelectorAll<HTMLAnchorElement>('a.song')) {
+    song.setAttribute('aria-haspopup', 'dialog');
+    song.addEventListener('click', (event) => {
+      event.preventDefault();
+      document.getElementById('song-choice-heading')!.textContent = song.parentElement!.textContent!.trim();
+      onAppleMusic.href = song.href;
+      onSpotify.href = song.dataset.spotify!;
+      // Only a song whose own page was found is opened; the rest are searched for, and the pop-up says which.
+      const searched = [...('appleIsASearch' in song.dataset ? ['Apple Music'] : []), ...('spotifyIsASearch' in song.dataset ? ['Spotify'] : [])];
+      const how = document.getElementById('song-choice-how')!;
+      how.textContent = searched.length === 2 ? 'Each opens a search for the song.' : searched.length === 1 ? `${searched[0]} opens a search for the song.` : '';
+      how.hidden = searched.length === 0;
+      songChoice.showModal();
+    });
+  }
+  for (const service of [onAppleMusic, onSpotify]) service.addEventListener('click', () => songChoice.close());
+</script>
 
 <script>
   // A link from a profile lands on an episode that sits inside two closed boxes. Not every browser
@@ -237,6 +303,48 @@ const showCounts = (year: TelevisionYear) => [...year.shows].map(([show, count])
   }
 
   .specialties {
+    color: var(--gs-muted);
+  }
+
+  .song-choice {
+    width: min(26rem, calc(100vw - 2rem));
+    padding: 1.25rem 1.5rem 1.5rem;
+    color: var(--gs-ink);
+    background: #fff;
+    border: 2px solid var(--gs-blue);
+    border-radius: 0.5rem;
+    overflow-wrap: anywhere;
+  }
+
+  .song-choice::backdrop {
+    background: rgb(255 255 255 / 0.8);
+  }
+
+  .song-choice h2 {
+    margin-top: 0;
+    font-size: 1.1rem;
+  }
+
+  .services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .services a {
+    flex: 1 1 8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 0.8rem;
+    color: #fff;
+    background: var(--gs-blue);
+    border-radius: 0.3rem;
+    text-decoration: none;
+  }
+
+  .how {
     color: var(--gs-muted);
   }
 </style>

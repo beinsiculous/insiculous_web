@@ -4,6 +4,7 @@
     python3 scripts/grey_sloan_data.py find      # name the wiki page of each episode that has none yet
     python3 scripts/grey_sloan_data.py mine      # read every episode's cases and songs from the wiki (--refresh reads all again, --changed only what the wiki has changed)
     python3 scripts/grey_sloan_data.py songs     # look up Apple Music links for songs not yet looked up (slow: about twenty a minute)
+    python3 scripts/grey_sloan_data.py spotify   # look up Spotify links the same way, with the permission saved on this computer (scripts/grey_sloan/spotify.py)
     python3 scripts/grey_sloan_data.py pictures  # ask the wiki where each credited person's and each patient's picture is (run again when one breaks)
     python3 scripts/grey_sloan_data.py locations # read the wiki's page for each place: who it names, and where its picture is
     python3 scripts/grey_sloan_data.py schools   # read who the wiki's page for each school or hospital lists as its alumni
@@ -21,7 +22,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from grey_sloan import apple, assemble, tables, wiki, wikitext  # noqa: E402
+from grey_sloan import apple, assemble, spotify, tables, wiki, wikitext  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "src", "data", "grey-sloan")
@@ -167,32 +168,41 @@ def resolve_titles(names, cache, refresh):
     return {name: resolved[name] for name in names}
 
 
-def songs(arguments):
-    """Looks up each song not yet looked up. An answer of 'no match' is kept too, so it is not asked again."""
+def look_up_songs(file_name, link_of, seconds_between, failures, limit):
+    """Looks up each song not yet in file_name. An answer of 'no match' is kept too, so it is not asked again."""
     mined = read_json("mined.json", None)
     if mined is None:
         raise SystemExit("there is no mined.json yet. Run mine first.")
-    links = read_json("apple-links.json", {})
-    wanted = []
+    links = read_json(file_name, {})
+    wanted = {}
     for record in mined["episodes"].values():
         for song in record["songs"]:
-            key = assemble.song_key(song)
-            if key not in links and key not in [seen[0] for seen in wanted]:
-                wanted.append((key, song))
-    wanted = wanted[:arguments.limit] if arguments.limit else wanted
+            if assemble.song_key(song) not in links:
+                wanted.setdefault(assemble.song_key(song), song)
+    wanted = list(wanted.items())[:limit] if limit else list(wanted.items())
     print("%d songs to look up" % len(wanted))
     for count, (key, song) in enumerate(wanted, start=1):
         try:
-            links[key] = apple.matching_link(song["song"], song["performer"], apple.look_up(song["song"], song["performer"]))
-        except (OSError, ValueError) as problem:
-            print("stopped at '%s': Apple could not be read (%s). Run songs again to go on." % (song["song"], problem))
+            links[key] = link_of(song["song"], song["performer"])
+        except failures as problem:
+            print("stopped at '%s': %s. Run this again to go on." % (song["song"], problem))
             break
         if count % 20 == 0 or count == len(wanted):
-            write_json("apple-links.json", links)
+            write_json(file_name, links)
             wiki.progress("  %d of %d" % (count, len(wanted)))
-        time.sleep(apple.SECONDS_BETWEEN_LOOKUPS)
-    write_json("apple-links.json", links)
+        time.sleep(seconds_between)
+    write_json(file_name, links)
     print("%d songs looked up so far, %d with a link" % (len(links), sum(1 for link in links.values() if link)))
+
+
+def songs(arguments):
+    look_up_songs("apple-links.json", lambda song, performer: apple.matching_link(song, performer, apple.look_up(song, performer)),
+                  apple.SECONDS_BETWEEN_LOOKUPS, (OSError, ValueError), arguments.limit)
+
+
+def spotify_songs(arguments):
+    look_up_songs("spotify-links.json", lambda song, performer: spotify.matching_link(song, performer, spotify.look_up(song, performer)),
+                  spotify.SECONDS_BETWEEN_LOOKUPS, spotify.Stopped, arguments.limit)
 
 
 def pictures(arguments):
@@ -302,6 +312,7 @@ def build(arguments):
         cases_by_hand=tables.read_cases_by_hand(os.path.join(BY_HAND, "cases-by-hand.csv"), index),
         song_links=tables.read_song_links(os.path.join(BY_HAND, "song-links.csv"), index),
         apple_links=read_json("apple-links.json", {}),
+        spotify_links=read_json("spotify-links.json", {}),
         pictures=read_json("pictures.json", {}),
         patients=mined.get("patients", {}),
         titles_by_hand=tables.read_titles(os.path.join(BY_HAND, "titles.csv"), index),
@@ -330,6 +341,9 @@ def main():
     looking = steps.add_parser("songs")
     looking.add_argument("--limit", type=int, default=0, help="look up at most this many")
     looking.set_defaults(run=songs)
+    on_spotify = steps.add_parser("spotify")
+    on_spotify.add_argument("--limit", type=int, default=0, help="look up at most this many")
+    on_spotify.set_defaults(run=spotify_songs)
     steps.add_parser("pictures").set_defaults(run=pictures)
     steps.add_parser("schools").set_defaults(run=schools)
     steps.add_parser("interns").set_defaults(run=interns)
