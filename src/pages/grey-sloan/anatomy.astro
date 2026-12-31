@@ -1,5 +1,6 @@
 ---
 import GreySloanPage from '../../components/GreySloanPage.astro';
+import GreySloanPortrait from '../../components/GreySloanPortrait.astro';
 import { about, doctors, doctorPath, episodeAnchor, longDate, televisionYears } from '../../lib/grey-sloan/data';
 import type { TelevisionYear } from '../../lib/grey-sloan/data';
 
@@ -38,10 +39,15 @@ const showCounts = (year: TelevisionYear) => [...year.shows].map(([show, count])
                 <ul class="cases">
                   {episode.cases.map((patientCase) => (
                     <li>
-                      <strong>{patientCase.patient}</strong> <span class="specialties">({patientCase.specialties.join(', ')})</span>
-                      {patientCase.patientDoctors.map((slug) => (
-                        <Fragment> <a href={doctorPath(slug)}>{doctorOfSlug.get(slug)?.name}’s profile</a></Fragment>
-                      ))}
+                      <div class="grey-sloan-named">
+                        <GreySloanPortrait picture={patientCase.picture} size={48} />
+                        <span>
+                          <strong>{patientCase.patient}</strong> <span class="specialties">({patientCase.specialties.join(', ')})</span>
+                          {patientCase.patientDoctors.map((slug) => (
+                            <Fragment> <a href={doctorPath(slug)}>{doctorOfSlug.get(slug)?.name}’s profile</a></Fragment>
+                          ))}
+                        </span>
+                      </div>
                       <dl class="grey-sloan-facts">
                         {patientCase.doctors.length > 0 && (
                           <Fragment>

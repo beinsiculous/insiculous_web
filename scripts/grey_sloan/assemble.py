@@ -115,6 +115,10 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
     def where(order):
         return {"episodeKey": by_order[order]["key"], "order": order, "episodeTitle": titles[order]}
 
+    def patient_picture(case):
+        """The picture of the first page the case's patient is linked to that has one, or None."""
+        return next(((pictures or {})[link] for link in case["patientLinks"] if link in (pictures or {})), None)
+
     doctors = {name: {"slug": slugs[name], "name": display_name(name), "wikiTitle": name, "picture": (pictures or {}).get(name), "role": "", "caseCount": 0,
                       "shows": collections.Counter(), "specialties": collections.Counter(), "firstCase": None,
                       "asPatient": [], "patientNotes": [], "schools": [], "connections": [], "family": [], "episodeCount": 0,
@@ -134,8 +138,7 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
             if credited_as:
                 doctor["creditedAs"].setdefault(credited_as, dict(where(case["order"]), role=credited_as, count=0))["count"] += 1
             if doctor["firstCase"] is None:
-                doctor["firstCase"] = dict(where(case["order"]), patient=case["patient"], specialties=case["specialties"],
-                                           picture=next((pictures[link] for link in case["patientLinks"] if link in (pictures or {})), None))
+                doctor["firstCase"] = dict(where(case["order"]), patient=case["patient"], specialties=case["specialties"], picture=patient_picture(case))
         for name in set(case["patientLinks"]):
             if name in doctors:
                 treated_by = []
@@ -206,6 +209,7 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
     for case in cases:
         cases_of[case["order"]].append({
             "patient": case["patient"], "patientDoctors": [slugs[name] for name in case["patientLinks"] if name in slugs],
+            "picture": patient_picture(case),
             "diagnoses": case["diagnoses"], "treatments": case["treatments"], "specialties": case["specialties"], "byHand": case["byHand"],
             "doctors": [{"name": display_name(doctor["name"]) if doctor["name"] else doctor["written"], "slug": slugs.get(doctor["name"]),
                          "role": doctor["role"]} for doctor in case["doctors"]]})

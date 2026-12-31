@@ -43,6 +43,8 @@ export interface Doctor {
 
 export interface PatientCase {
   patient: string;
+  /** Where the wiki keeps the patient's picture, when the case links the patient to a page that shows one. */
+  picture: string | null;
   patientDoctors: string[];
   diagnoses: string[];
   treatments: string[];
