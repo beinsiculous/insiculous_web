@@ -14,6 +14,7 @@ the column.
 | file | what a row is |
 |---|---|
 | `episodes.csv` | M's episode sheet, exported. Its row order is the watch order |
+| `actor-photos.csv` | an actor, and the name of a Wikimedia Commons file that shows them, for an actor Wikidata gives no picture of. A third column, `Group`, says yes for a photograph of several people, which the profile then shows whole. Used only when Commons says the file's licence is a free one; run `photos` after a change |
 | `building.csv` | a doctor, and yes or no: did they work in the building. Only for doctors the wiki's own page leaves in doubt |
 | `schools.csv` | a doctor, a school, and what for: one the wiki's page for the school does not list, or your own words for one it does |
 | `titles.csv` | a title the wiki's page for a doctor does not list (chief resident, double board certified), and the episode it dates from if wanted |

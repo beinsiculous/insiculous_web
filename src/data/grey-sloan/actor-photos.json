@@ -6,7 +6,8 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Stephen_Collins_2014.jpg/330px-Stephen_Collins_2014.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Stephen_Collins_2014.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Stephen_Collins_2014.jpg",
+  "wikiPicture": true
  },
  "Aaron Karev": {
   "actor": "Jake McLaughlin",
@@ -15,10 +16,12 @@
   "licence": "CC BY 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Jake_McLaughlin_on_Exchange.jpg/330px-Jake_McLaughlin_on_Exchange.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Jake_McLaughlin_on_Exchange.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Jake_McLaughlin_on_Exchange.jpg",
+  "wikiPicture": true
  },
  "Abigail Hayes": {
-  "actor": "Elizabeth Grullón"
+  "actor": "Elizabeth Grullón",
+  "wikiPicture": true
  },
  "Addison Forbes Montgomery": {
   "actor": "Kate Walsh",
@@ -27,7 +30,8 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Kate_Walsh_-_Romy_2013_a.jpg/330px-Kate_Walsh_-_Romy_2013_a.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Kate_Walsh_-_Romy_2013_a.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Kate_Walsh_-_Romy_2013_a.jpg",
+  "wikiPicture": true
  },
  "Adele Webber": {
   "actor": "Loretta Devine",
@@ -36,7 +40,8 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Loretta_Devine_BraveMaker_2026_01.jpg/330px-Loretta_Devine_BraveMaker_2026_01.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Loretta_Devine_BraveMaker_2026_01.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Loretta_Devine_BraveMaker_2026_01.jpg",
+  "wikiPicture": true
  },
  "Alana Cahill": {
   "actor": "Constance Zimmer",
@@ -45,7 +50,8 @@
   "licence": "CC BY 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Constance_Zimmer_at_Televerse_2026.jpg/330px-Constance_Zimmer_at_Televerse_2026.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Constance_Zimmer_at_Televerse_2026.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Constance_Zimmer_at_Televerse_2026.jpg",
+  "wikiPicture": true
  },
  "Alex Karev": {
   "actor": "Justin Chambers",
@@ -54,10 +60,12 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/JustinChambersMay09.jpg/330px-JustinChambersMay09.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:JustinChambersMay09.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:JustinChambersMay09.jpg",
+  "wikiPicture": true
  },
  "Alicia Tatum": {
-  "actor": "Rachel Nicks"
+  "actor": "Rachel Nicks",
+  "wikiPicture": true
  },
  "Alma Ortiz": {
   "actor": "Lisa Vidal",
@@ -66,7 +74,8 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Lisa_Vidal.jpg/330px-Lisa_Vidal.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Lisa_Vidal.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Lisa_Vidal.jpg",
+  "wikiPicture": true
  },
  "Amelia Shepherd": {
   "actor": "Caterina Scorsone",
@@ -75,7 +84,8 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Caterina_Scorsone_Star_Wars_The_Force_Awakens_premiere.jpg/330px-Caterina_Scorsone_Star_Wars_The_Force_Awakens_premiere.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Caterina_Scorsone_Star_Wars_The_Force_Awakens_premiere.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Caterina_Scorsone_Star_Wars_The_Force_Awakens_premiere.jpg",
+  "wikiPicture": true
  },
  "Andrew DeLuca": {
   "actor": "Giacomo Gianniotti",
@@ -84,7 +94,8 @@
   "licence": "CC BY 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Giacomo_Gianniotti_%28cropped%29.jpg/330px-Giacomo_Gianniotti_%28cropped%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Giacomo_Gianniotti_(cropped).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Giacomo_Gianniotti_(cropped).jpg",
+  "wikiPicture": true
  },
  "Andrew Perkins": {
   "actor": "James Tupper",
@@ -93,7 +104,8 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/James_Tupper_-_DSC_0091_%28cropped%29.jpg/330px-James_Tupper_-_DSC_0091_%28cropped%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:James_Tupper_-_DSC_0091_(cropped).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:James_Tupper_-_DSC_0091_(cropped).jpg",
+  "wikiPicture": true
  },
  "April Kepner": {
   "actor": "Sarah Drew",
@@ -102,7 +114,8 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Sarah_Drew_2012_2.jpg/330px-Sarah_Drew_2012_2.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Sarah_Drew_2012_2.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Sarah_Drew_2012_2.jpg",
+  "wikiPicture": true
  },
  "Archer Montgomery": {
   "actor": "Grant Show",
@@ -111,10 +124,12 @@
   "licence": "CC BY 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Grantshow.jpg/330px-Grantshow.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Grantshow.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Grantshow.jpg",
+  "wikiPicture": true
  },
  "Arizona Robbins": {
-  "actor": "Jessica Capshaw"
+  "actor": "Jessica Capshaw",
+  "wikiPicture": true
  },
  "Atticus Lincoln": {
   "actor": "Chris Carmack",
@@ -123,13 +138,19 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/ChrisCarmack.jpg/330px-ChrisCarmack.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:ChrisCarmack.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:ChrisCarmack.jpg",
+  "wikiPicture": true
  },
  "Audrey Shaw": {
-  "actor": "Irene Keng"
+  "actor": "Irene Keng",
+  "wikiPicture": true
+ },
+ "August Endris": {
+  "wikiPicture": true
  },
  "Ava Gutierrez": {
-  "actor": "Gloria Laino"
+  "actor": "Gloria Laino",
+  "wikiPicture": true
  },
  "Ben Warren": {
   "actor": "Jason George",
@@ -138,7 +159,8 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Jason_George_at_37th_College_Television_Awards_%28cropped%29.jpg/330px-Jason_George_at_37th_College_Television_Awards_%28cropped%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Jason_George_at_37th_College_Television_Awards_(cropped).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Jason_George_at_37th_College_Television_Awards_(cropped).jpg",
+  "wikiPicture": true
  },
  "Benson Kwan": {
   "actor": "Harry Shum Jr.",
@@ -147,19 +169,27 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Harry_Shum_by_Gage_Skidmore.jpg/330px-Harry_Shum_by_Gage_Skidmore.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Harry_Shum_by_Gage_Skidmore.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Harry_Shum_by_Gage_Skidmore.jpg",
+  "wikiPicture": true
  },
  "Bill Adams": {
-  "actor": "Wayne Wilderson"
+  "actor": "Wayne Wilderson",
+  "wikiPicture": true
  },
  "Billy Sheehan": {
-  "actor": "J.P. Pitoc"
+  "actor": "J.P. Pitoc",
+  "wikiPicture": true
  },
  "Blake Simms": {
-  "actor": "Devin Way"
+  "actor": "Devin Way",
+  "wikiPicture": true
+ },
+ "Bob Seibert": {
+  "wikiPicture": true
  },
  "Brad DiMarco": {
-  "actor": "Antonio Roccucci"
+  "actor": "Antonio Roccucci",
+  "wikiPicture": true
  },
  "Brian Williams (Today Was a Fairytale)": {
   "actor": "Isaiah Mustafa",
@@ -168,10 +198,15 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Isaiah_Mustafa_by_Gage_Skidmore.jpg/330px-Isaiah_Mustafa_by_Gage_Skidmore.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Isaiah_Mustafa_by_Gage_Skidmore.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Isaiah_Mustafa_by_Gage_Skidmore.jpg",
+  "wikiPicture": true
+ },
+ "Bryce Johnson": {
+  "wikiPicture": true
  },
  "Byron Gibbis": {
-  "actor": "Lex Medlin"
+  "actor": "Lex Medlin",
+  "wikiPicture": true
  },
  "Callie Torres": {
   "actor": "Sara Ramírez",
@@ -180,7 +215,8 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Sara_Ram%C3%ADrez3.jpg/330px-Sara_Ram%C3%ADrez3.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Sara_Ram%C3%ADrez3.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Sara_Ram%C3%ADrez3.jpg",
+  "wikiPicture": true
  },
  "Camille Travis": {
   "actor": "Tessa Thompson",
@@ -189,7 +225,8 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/TessaThompson-byPhilipRomano3.jpg/330px-TessaThompson-byPhilipRomano3.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:TessaThompson-byPhilipRomano3.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:TessaThompson-byPhilipRomano3.jpg",
+  "wikiPicture": true
  },
  "Carina DeLuca": {
   "actor": "Stefania Spampinato",
@@ -198,7 +235,8 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Stefania_Spampinato_en_2022.jpg/330px-Stefania_Spampinato_en_2022.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Stefania_Spampinato_en_2022.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Stefania_Spampinato_en_2022.jpg",
+  "wikiPicture": true
  },
  "Carly Davis": {
   "actor": "Rachel Bay Jones",
@@ -207,10 +245,12 @@
   "licence": "CC BY 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Rachel_Bay_Jones_-_Los_Angeles_Comic_Con_2025.jpg/330px-Rachel_Bay_Jones_-_Los_Angeles_Comic_Con_2025.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Rachel_Bay_Jones_-_Los_Angeles_Comic_Con_2025.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Rachel_Bay_Jones_-_Los_Angeles_Comic_Con_2025.jpg",
+  "wikiPicture": true
  },
  "Casey Parker": {
-  "actor": "Alex Blue Davis"
+  "actor": "Alex Blue Davis",
+  "wikiPicture": true
  },
  "Cass Beckman": {
   "actor": "Sophia Bush",
@@ -219,7 +259,8 @@
   "licence": "CC BY 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/2024-03-08_SXSW-2024_Variety-comedy-awards_04645_%28cropped%29.jpg/330px-2024-03-08_SXSW-2024_Variety-comedy-awards_04645_%28cropped%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:2024-03-08_SXSW-2024_Variety-comedy-awards_04645_(cropped).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:2024-03-08_SXSW-2024_Variety-comedy-awards_04645_(cropped).jpg",
+  "wikiPicture": true
  },
  "Catherine Fox": {
   "actor": "Debbie Allen",
@@ -228,10 +269,12 @@
   "licence": "CC BY-SA 3.0 nl",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Debbie_Allen_1983.jpg/330px-Debbie_Allen_1983.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Debbie_Allen_1983.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Debbie_Allen_1983.jpg",
+  "wikiPicture": true
  },
  "Charles Percy": {
-  "actor": "Robert Baker"
+  "actor": "Robert Baker",
+  "wikiPicture": true
  },
  "Charles Webber": {
   "actor": "Dorian Harewood",
@@ -240,16 +283,23 @@
   "licence": "Public domain",
   "licenceUrl": null,
   "picture": "https://upload.wikimedia.org/wikipedia/commons/9/99/Dorian_Harewood_%281984%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Dorian_Harewood_(1984).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Dorian_Harewood_(1984).jpg",
+  "wikiPicture": true
  },
  "Chloe Yasuda": {
-  "actor": "Julia Rose"
+  "actor": "Julia Rose",
+  "wikiPicture": true
+ },
+ "Christopher Shepherd": {
+  "wikiPicture": true
  },
  "Chuck": {
-  "actor": "Carlos Luna"
+  "actor": "Carlos Luna",
+  "wikiPicture": true
  },
  "Claire (Intern)": {
-  "actor": "Tymberlee Chanel"
+  "actor": "Tymberlee Chanel",
+  "wikiPicture": true
  },
  "Claire Solomon": {
   "actor": "Leisha Hailey",
@@ -258,13 +308,16 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Leisha_Hailey_1.JPG/330px-Leisha_Hailey_1.JPG",
-  "source": "https://commons.wikimedia.org/wiki/File:Leisha_Hailey_1.JPG"
+  "source": "https://commons.wikimedia.org/wiki/File:Leisha_Hailey_1.JPG",
+  "wikiPicture": true
  },
  "Claude Markham": {
-  "actor": "Christopher Kriesa"
+  "actor": "Christopher Kriesa",
+  "wikiPicture": true
  },
  "Clay Bedonie": {
-  "actor": "August Schellenberg"
+  "actor": "August Schellenberg",
+  "wikiPicture": true
  },
  "Cleo Kim": {
   "actor": "Jackie Chung",
@@ -273,7 +326,8 @@
   "licence": "CC BY 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Season_1_bloopers_-_The_Summer_I_Turned_Pretty_08_cropped.png/330px-Season_1_bloopers_-_The_Summer_I_Turned_Pretty_08_cropped.png",
-  "source": "https://commons.wikimedia.org/wiki/File:Season_1_bloopers_-_The_Summer_I_Turned_Pretty_08_cropped.png"
+  "source": "https://commons.wikimedia.org/wiki/File:Season_1_bloopers_-_The_Summer_I_Turned_Pretty_08_cropped.png",
+  "wikiPicture": true
  },
  "Connie Ryan": {
   "actor": "LisaGay Hamilton",
@@ -282,10 +336,12 @@
   "licence": "CC BY 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Lisa_Gay_Hamilton_2010.jpg/330px-Lisa_Gay_Hamilton_2010.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Lisa_Gay_Hamilton_2010.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Lisa_Gay_Hamilton_2010.jpg",
+  "wikiPicture": true
  },
  "Cormac Hayes": {
-  "actor": "Richard Flood"
+  "actor": "Richard Flood",
+  "wikiPicture": true
  },
  "Cristina Yang": {
   "actor": "Sandra Oh",
@@ -294,10 +350,12 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Sandra_Oh_Peabody_Awards%2C_June_2021.png/330px-Sandra_Oh_Peabody_Awards%2C_June_2021.png",
-  "source": "https://commons.wikimedia.org/wiki/File:Sandra_Oh_Peabody_Awards,_June_2021.png"
+  "source": "https://commons.wikimedia.org/wiki/File:Sandra_Oh_Peabody_Awards,_June_2021.png",
+  "wikiPicture": true
  },
  "Cynthia Cole": {
-  "actor": "Christina Webber"
+  "actor": "Christina Webber",
+  "wikiPicture": true
  },
  "Dahlia Qadri": {
   "actor": "Sophia Taylor Ali",
@@ -306,13 +364,16 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Sophia_Ali.jpg/330px-Sophia_Ali.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Sophia_Ali.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Sophia_Ali.jpg",
+  "wikiPicture": true
  },
  "Daisy Pepman": {
-  "actor": "Kathleen Early"
+  "actor": "Kathleen Early",
+  "wikiPicture": true
  },
  "Dani Mandvi": {
-  "actor": "Amrapali Ambegaokar"
+  "actor": "Amrapali Ambegaokar",
+  "wikiPicture": true
  },
  "Dani Spencer": {
   "actor": "Jade Pettyjohn",
@@ -321,10 +382,12 @@
   "licence": "CC BY 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Jade_Pettyjohn_2016.jpg/330px-Jade_Pettyjohn_2016.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Jade_Pettyjohn_2016.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Jade_Pettyjohn_2016.jpg",
+  "wikiPicture": true
  },
  "David Beckman": {
-  "actor": "Wil Traval"
+  "actor": "Wil Traval",
+  "wikiPicture": true
  },
  "David Hamilton": {
   "actor": "Peter Gallagher",
@@ -333,7 +396,8 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Peter_Gallagher.jpg/330px-Peter_Gallagher.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Peter_Gallagher.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Peter_Gallagher.jpg",
+  "wikiPicture": true
  },
  "David Moore": {
   "actor": "Ethan Embry",
@@ -342,10 +406,12 @@
   "licence": "Public domain",
   "licenceUrl": null,
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Ethan_Embry_in_2018.jpg/330px-Ethan_Embry_in_2018.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Ethan_Embry_in_2018.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Ethan_Embry_in_2018.jpg",
+  "wikiPicture": true
  },
  "Dean Parson": {
-  "actor": "Frank Krueger"
+  "actor": "Frank Krueger",
+  "wikiPicture": true
  },
  "Denny Duquette, Jr.": {
   "actor": "Jeffrey Dean Morgan",
@@ -354,10 +420,12 @@
   "licence": "CC BY 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Jeffrey_Dean_Morgan_at_San_Diego_Comic_Con_2026-3.jpg/330px-Jeffrey_Dean_Morgan_at_San_Diego_Comic_Con_2026-3.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Jeffrey_Dean_Morgan_at_San_Diego_Comic_Con_2026-3.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Jeffrey_Dean_Morgan_at_San_Diego_Comic_Con_2026-3.jpg",
+  "wikiPicture": true
  },
  "Derek Bailey Shepherd": {
-  "actor": "Eve Tanz"
+  "actor": "Eve Tanz",
+  "wikiPicture": true
  },
  "Derek Shepherd": {
   "actor": "Patrick Dempsey",
@@ -366,10 +434,12 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Patrick_Dempsey_2016.jpg/330px-Patrick_Dempsey_2016.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Patrick_Dempsey_2016.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Patrick_Dempsey_2016.jpg",
+  "wikiPicture": true
  },
  "Devika Kasliwal": {
-  "actor": "Rahnuma Panthaky"
+  "actor": "Rahnuma Panthaky",
+  "wikiPicture": true
  },
  "Diane Pierce": {
   "actor": "LaTanya Richardson Jackson",
@@ -378,13 +448,16 @@
   "licence": "Public domain",
   "licenceUrl": null,
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/LaTanya_Richardson_Jackson_2005.jpg/330px-LaTanya_Richardson_Jackson_2005.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:LaTanya_Richardson_Jackson_2005.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:LaTanya_Richardson_Jackson_2005.jpg",
+  "wikiPicture": true
  },
  "Doug Miller": {
-  "actor": "Andy Cohen"
+  "actor": "Andy Cohen",
+  "wikiPicture": true
  },
  "Doug Millin": {
-  "actor": "Nick Cafero"
+  "actor": "Nick Cafero",
+  "wikiPicture": true
  },
  "Dr. Alma": {
   "actor": "Illeana Douglas",
@@ -393,46 +466,63 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://upload.wikimedia.org/wikipedia/commons/4/47/Ileana_Douglas_cropped.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Ileana_Douglas_cropped.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Ileana_Douglas_cropped.jpg",
+  "wikiPicture": true
  },
  "Dr. Barrett": {
-  "actor": "Anil Margsahayam"
+  "actor": "Anil Margsahayam",
+  "wikiPicture": true
  },
  "Dr. Cohn": {
-  "actor": "Larry Cedar"
+  "actor": "Larry Cedar",
+  "wikiPicture": true
  },
  "Dr. Dave": {
-  "actor": "Karl T. Wright"
+  "actor": "Karl T. Wright",
+  "wikiPicture": true
  },
  "Dr. Domner": {
-  "actor": "Jim Gleason"
+  "actor": "Jim Gleason",
+  "wikiPicture": true
  },
  "Dr. Fischer": {
-  "actor": "Stewart Skelton"
+  "actor": "Stewart Skelton",
+  "wikiPicture": true
  },
  "Dr. Hoffman": {
-  "actor": "Karen Lew"
+  "actor": "Karen Lew",
+  "wikiPicture": true
  },
  "Dr. Hundley": {
-  "actor": "Lili Wexu"
+  "actor": "Lili Wexu",
+  "wikiPicture": true
  },
  "Dr. Keating": {
-  "actor": "Jennifer Say Gan"
+  "actor": "Jennifer Say Gan",
+  "wikiPicture": true
  },
  "Dr. Knox (OB/GYN)": {
-  "actor": "Catherine Dao"
+  "actor": "Catherine Dao",
+  "wikiPicture": true
  },
  "Dr. Krieger": {
-  "actor": "Elizabeth Tobias"
+  "actor": "Elizabeth Tobias",
+  "wikiPicture": true
  },
  "Dr. Marks": {
-  "actor": "Joni Bovill"
+  "actor": "Joni Bovill",
+  "wikiPicture": true
  },
  "Dr. McQueen": {
-  "actor": "Leith Burke"
+  "actor": "Leith Burke",
+  "wikiPicture": true
+ },
+ "Dr. Pinosky": {
+  "wikiPicture": true
  },
  "Dr. Ramsey": {
-  "actor": "Adina Porter"
+  "actor": "Adina Porter",
+  "wikiPicture": true
  },
  "Dr. Russell (The Time Warp)": {
   "actor": "James Ginty",
@@ -441,31 +531,40 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/JamesFrancisGinty.jpg/330px-JamesFrancisGinty.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:JamesFrancisGinty.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:JamesFrancisGinty.jpg",
+  "wikiPicture": true
  },
  "Dr. Saltzman": {
-  "actor": "Tyrees Allen"
+  "actor": "Tyrees Allen",
+  "wikiPicture": true
  },
  "Dr. Schacter": {
-  "actor": "Jim Turner"
+  "actor": "Jim Turner",
+  "wikiPicture": true
  },
  "Dr. Simpson": {
-  "actor": "Carmella Riley"
+  "actor": "Carmella Riley",
+  "wikiPicture": true
  },
  "Dr. Thompson": {
-  "actor": "Hilary Ward"
+  "actor": "Hilary Ward",
+  "wikiPicture": true
  },
  "E. Gendall": {
-  "actor": "Adam Lazarre-White"
+  "actor": "Adam Lazarre-White",
+  "wikiPicture": true
  },
  "Elena Bailey": {
-  "actor": "Bianca F. Taylor"
+  "actor": "Bianca F. Taylor",
+  "wikiPicture": true
  },
  "Elena Chavez": {
-  "actor": "Michelle C. Bonilla"
+  "actor": "Michelle C. Bonilla",
+  "wikiPicture": true
  },
  "Eliza Minnick": {
-  "actor": "Marika Dominczyk"
+  "actor": "Marika Dominczyk",
+  "wikiPicture": true
  },
  "Elizabeth Chen": {
   "actor": "Kerri Higuchi",
@@ -474,10 +573,12 @@
   "licence": "Public domain",
   "licenceUrl": null,
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/John_Cho_in_2018.jpg/330px-John_Cho_in_2018.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:John_Cho_in_2018.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:John_Cho_in_2018.jpg",
+  "wikiPicture": true
  },
  "Elizabeth Fallon": {
-  "actor": "Anna Maria Horsford"
+  "actor": "Anna Maria Horsford",
+  "wikiPicture": true
  },
  "Ellis Grey": {
   "actor": "Kate Burton",
@@ -486,7 +587,8 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/KateBurton-byPhilipRomano.jpg/330px-KateBurton-byPhilipRomano.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:KateBurton-byPhilipRomano.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:KateBurton-byPhilipRomano.jpg",
+  "wikiPicture": true
  },
  "Eric Rodriguez": {
   "actor": "Cristián de la Fuente",
@@ -495,7 +597,8 @@
   "licence": "Public domain",
   "licenceUrl": null,
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Cristian_for_Wiki.jpg/330px-Cristian_for_Wiki.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Cristian_for_Wiki.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Cristian_for_Wiki.jpg",
+  "wikiPicture": true
  },
  "Erica Hahn": {
   "actor": "Brooke Smith",
@@ -504,16 +607,20 @@
   "licence": "CC BY 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Brooke_Smith_%28born_1967%29_in_the_video_%27Dialogue_%E2%80%93_Brooke_Smith_and_Laura_Albert%2C_Sunday_Matinee%27.png/330px-Brooke_Smith_%28born_1967%29_in_the_video_%27Dialogue_%E2%80%93_Brooke_Smith_and_Laura_Albert%2C_Sunday_Matinee%27.png",
-  "source": "https://commons.wikimedia.org/wiki/File:Brooke_Smith_(born_1967)_in_the_video_%27Dialogue_%E2%80%93_Brooke_Smith_and_Laura_Albert,_Sunday_Matinee%27.png"
+  "source": "https://commons.wikimedia.org/wiki/File:Brooke_Smith_(born_1967)_in_the_video_%27Dialogue_%E2%80%93_Brooke_Smith_and_Laura_Albert,_Sunday_Matinee%27.png",
+  "wikiPicture": true
  },
  "Evelyn Hunt": {
-  "actor": "Debra Mooney"
+  "actor": "Debra Mooney",
+  "wikiPicture": true
  },
  "Farouk Shami Hunt": {
-  "actor": "Bardia Seiri"
+  "actor": "Bardia Seiri",
+  "wikiPicture": true
  },
  "Frank Newsbaum": {
-  "actor": "Jack Gwaltney"
+  "actor": "Jack Gwaltney",
+  "wikiPicture": true
  },
  "Gabriel Fife": {
   "actor": "Michael Patrick Thornton",
@@ -522,10 +629,12 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Michael_Patrick_Thornton_-_Being_Heumann_-_TIFF_2026-17.jpg/330px-Michael_Patrick_Thornton_-_Being_Heumann_-_TIFF_2026-17.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Michael_Patrick_Thornton_-_Being_Heumann_-_TIFF_2026-17.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Michael_Patrick_Thornton_-_Being_Heumann_-_TIFF_2026-17.jpg",
+  "wikiPicture": true
  },
  "Gail Webber": {
-  "actor": "Monique Cash"
+  "actor": "Monique Cash",
+  "wikiPicture": true
  },
  "George O'Malley": {
   "actor": "T.R. Knight",
@@ -534,10 +643,12 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/TRKnight-byPhilipRomano.jpg/330px-TRKnight-byPhilipRomano.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:TRKnight-byPhilipRomano.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:TRKnight-byPhilipRomano.jpg",
+  "wikiPicture": true
  },
  "Gina Paradoni": {
-  "actor": "Grace Narducci"
+  "actor": "Grace Narducci",
+  "wikiPicture": true
  },
  "Graciella Guzman": {
   "actor": "Gloria Garayua",
@@ -546,7 +657,8 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Gloria_Garayua_at_2014_Imagen_Awards.jpg/330px-Gloria_Garayua_at_2014_Imagen_Awards.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Gloria_Garayua_at_2014_Imagen_Awards.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Gloria_Garayua_at_2014_Imagen_Awards.jpg",
+  "wikiPicture": true
  },
  "Graham Maddox": {
   "actor": "Nick D'Agosto",
@@ -555,10 +667,12 @@
   "licence": "CC BY-SA 1.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/1.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Nicholas_D%27Agosto_filming_Final_Destination_5_in_Vancouver%2C_October_2010.jpg/330px-Nicholas_D%27Agosto_filming_Final_Destination_5_in_Vancouver%2C_October_2010.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Nicholas_D%27Agosto_filming_Final_Destination_5_in_Vancouver,_October_2010.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Nicholas_D%27Agosto_filming_Final_Destination_5_in_Vancouver,_October_2010.jpg",
+  "wikiPicture": true
  },
  "Hank McKee": {
-  "actor": "T.J. Lowther"
+  "actor": "T.J. Lowther",
+  "wikiPicture": true
  },
  "Hannah Brody": {
   "actor": "Vivian Nixon",
@@ -567,7 +681,8 @@
   "licence": "CC BY 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Vivian_Nixon_Photo_Op_GalaxyCon_St._Louis_2025.jpg/330px-Vivian_Nixon_Photo_Op_GalaxyCon_St._Louis_2025.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Vivian_Nixon_Photo_Op_GalaxyCon_St._Louis_2025.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Vivian_Nixon_Photo_Op_GalaxyCon_St._Louis_2025.jpg",
+  "wikiPicture": true
  },
  "Harold O'Malley": {
   "actor": "George Dzundza",
@@ -576,19 +691,27 @@
   "licence": "CC BY 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/George_Dzundza_in_a_1977_television_commercial_with_Debbie_Reynolds_and_Michael_Tucci.png/330px-George_Dzundza_in_a_1977_television_commercial_with_Debbie_Reynolds_and_Michael_Tucci.png",
-  "source": "https://commons.wikimedia.org/wiki/File:George_Dzundza_in_a_1977_television_commercial_with_Debbie_Reynolds_and_Michael_Tucci.png"
+  "source": "https://commons.wikimedia.org/wiki/File:George_Dzundza_in_a_1977_television_commercial_with_Debbie_Reynolds_and_Michael_Tucci.png",
+  "wikiPicture": true
  },
  "Harper Avery": {
-  "actor": "Chelcie Ross"
+  "actor": "Chelcie Ross",
+  "wikiPicture": true
  },
  "Harriet Kepner-Avery": {
-  "actor": "Mavrick Orion"
+  "actor": "Mavrick Orion",
+  "wikiPicture": true
  },
  "Harrison Meade": {
-  "actor": "Anton Starkman"
+  "actor": "Anton Starkman",
+  "wikiPicture": true
  },
  "Harry Victor": {
-  "actor": "Chris Hendrie"
+  "actor": "Chris Hendrie",
+  "wikiPicture": true
+ },
+ "Hattie Lincoln": {
+  "wikiPicture": true
  },
  "Heather Brooks": {
   "actor": "Tina Majorino",
@@ -597,7 +720,8 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Tina_Majorino_by_Gage_Skidmore.jpg/330px-Tina_Majorino_by_Gage_Skidmore.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Tina_Majorino_by_Gage_Skidmore.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Tina_Majorino_by_Gage_Skidmore.jpg",
+  "wikiPicture": true
  },
  "Henry Burton": {
   "actor": "Scott Foley",
@@ -606,22 +730,28 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Scott_Foley_2.jpg/330px-Scott_Foley_2.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Scott_Foley_2.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Scott_Foley_2.jpg",
+  "wikiPicture": true
  },
  "Henry Flynn": {
-  "actor": "Terrence Flack"
+  "actor": "Terrence Flack",
+  "wikiPicture": true
  },
  "Hunter Chapman": {
-  "actor": "Martin Spanjers"
+  "actor": "Martin Spanjers",
+  "wikiPicture": true
  },
  "Intern Stuart": {
-  "actor": "Sean Sekino"
+  "actor": "Sean Sekino",
+  "wikiPicture": true
  },
  "Irene Davis": {
-  "actor": "Azure Antoinette"
+  "actor": "Azure Antoinette",
+  "wikiPicture": true
  },
  "Isaac Cross": {
-  "actor": "Joe Adler"
+  "actor": "Joe Adler",
+  "wikiPicture": true
  },
  "Izzie Stevens": {
   "actor": "Katherine Heigl",
@@ -630,7 +760,8 @@
   "licence": "CC BY-SA 2.5",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Katherine_Heigl_at_27_Dresses_Premiere_17_%28cropped%29.jpg/330px-Katherine_Heigl_at_27_Dresses_Premiere_17_%28cropped%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Katherine_Heigl_at_27_Dresses_Premiere_17_(cropped).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Katherine_Heigl_at_27_Dresses_Premiere_17_(cropped).jpg",
+  "wikiPicture": true
  },
  "Jackson Avery": {
   "actor": "Jesse Williams",
@@ -639,10 +770,12 @@
   "licence": "Public domain",
   "licenceUrl": null,
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Jesse_Williams_in_2008_white_shirt.jpg/330px-Jesse_Williams_in_2008_white_shirt.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Jesse_Williams_in_2008_white_shirt.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Jesse_Williams_in_2008_white_shirt.jpg",
+  "wikiPicture": true
  },
  "Jackson Prescott": {
-  "actor": "Aaron Refvem"
+  "actor": "Aaron Refvem",
+  "wikiPicture": true
  },
  "Jaclyn Werlein": {
   "actor": "Chriselle Almeida",
@@ -651,7 +784,8 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "picture": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Chriselle_Almeida.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Chriselle_Almeida.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Chriselle_Almeida.jpg",
+  "wikiPicture": true
  },
  "Jake Burton": {
   "actor": "Jesse Plemons",
@@ -660,7 +794,8 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Jesse_Plemons_%2820769593584%29.jpg/330px-Jesse_Plemons_%2820769593584%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Jesse_Plemons_(20769593584).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Jesse_Plemons_(20769593584).jpg",
+  "wikiPicture": true
  },
  "Jake Reilly": {
   "actor": "Benjamin Bratt",
@@ -669,10 +804,12 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Benjamin_Bratt_at_the_2024_Toronto_International_Film_Festival_%28cropped%29.jpg/330px-Benjamin_Bratt_at_the_2024_Toronto_International_Film_Festival_%28cropped%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Benjamin_Bratt_at_the_2024_Toronto_International_Film_Festival_(cropped).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Benjamin_Bratt_at_the_2024_Toronto_International_Film_Festival_(cropped).jpg",
+  "wikiPicture": true
  },
  "James Chee": {
-  "actor": "Robert I. Mesa"
+  "actor": "Robert I. Mesa",
+  "wikiPicture": true
  },
  "James Evans": {
   "actor": "James Remar",
@@ -681,13 +818,16 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/JamesRemar-byPhilipRomano.jpg/330px-JamesRemar-byPhilipRomano.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:JamesRemar-byPhilipRomano.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:JamesRemar-byPhilipRomano.jpg",
+  "wikiPicture": true
  },
  "James Shulman": {
-  "actor": "Mark Anthony Williams"
+  "actor": "Mark Anthony Williams",
+  "wikiPicture": true
  },
  "Jamie Caldwell": {
-  "actor": "Allyssa Amelia Entz"
+  "actor": "Allyssa Amelia Entz",
+  "wikiPicture": true
  },
  "Jana Watkins": {
   "actor": "Cynthia Ettinger",
@@ -696,10 +836,12 @@
   "licence": "Public domain",
   "licenceUrl": null,
   "picture": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Cynthia_Ettinger_2009.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Cynthia_Ettinger_2009.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Cynthia_Ettinger_2009.jpg",
+  "wikiPicture": true
  },
  "Janell Barnett": {
-  "actor": "Jordana Oberman"
+  "actor": "Jordana Oberman",
+  "wikiPicture": true
  },
  "Jason Myers": {
   "actor": "Charles Michael Davis",
@@ -708,7 +850,8 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Charles_Michael_Davis_at_PaleyFest_2014.jpg/330px-Charles_Michael_Davis_at_PaleyFest_2014.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Charles_Michael_Davis_at_PaleyFest_2014.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Charles_Michael_Davis_at_PaleyFest_2014.jpg",
+  "wikiPicture": true
  },
  "Jeff Russell": {
   "actor": "Dominic Hoffman",
@@ -717,16 +860,20 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Dominic_Hoffman_at_LA_Times_Festival_of_Books_2025_%28crop%29.jpg/330px-Dominic_Hoffman_at_LA_Times_Festival_of_Books_2025_%28crop%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Dominic_Hoffman_at_LA_Times_Festival_of_Books_2025_(crop).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Dominic_Hoffman_at_LA_Times_Festival_of_Books_2025_(crop).jpg",
+  "wikiPicture": true
  },
  "Jennifer Parker": {
-  "actor": "Morgan Lily"
+  "actor": "Morgan Lily",
+  "wikiPicture": true
  },
  "Jeremy Bennett": {
-  "actor": "Jeremy Rabb"
+  "actor": "Jeremy Rabb",
+  "wikiPicture": true
  },
  "Jim Nelson": {
-  "actor": "Phil Abrams"
+  "actor": "Phil Abrams",
+  "wikiPicture": true
  },
  "Jo Wilson": {
   "actor": "Camilla Luddington",
@@ -735,7 +882,8 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Camilla_Luddington_-_2014_%28cropped%29.jpg/330px-Camilla_Luddington_-_2014_%28cropped%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Camilla_Luddington_-_2014_(cropped).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Camilla_Luddington_-_2014_(cropped).jpg",
+  "wikiPicture": true
  },
  "Joan Paulson": {
   "actor": "Heather Matarazzo",
@@ -744,19 +892,24 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Heather_Matarazzo_%2855268200558%29_%28cropped%29.jpg/330px-Heather_Matarazzo_%2855268200558%29_%28cropped%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Heather_Matarazzo_(55268200558)_(cropped).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Heather_Matarazzo_(55268200558)_(cropped).jpg",
+  "wikiPicture": true
  },
  "Joey": {
-  "actor": "Steven M. Porter"
+  "actor": "Steven M. Porter",
+  "wikiPicture": true
  },
  "John Burnett": {
-  "actor": "Aaron Vargas"
+  "actor": "Aaron Vargas",
+  "wikiPicture": true
  },
  "John Terzian": {
-  "actor": "Louis Giambalvo"
+  "actor": "Louis Giambalvo",
+  "wikiPicture": true
  },
  "Jordan Kenley": {
-  "actor": "John Sloman"
+  "actor": "John Sloman",
+  "wikiPicture": true
  },
  "Jordan Wright (Character)": {
   "actor": "Greg Tarzan Davis",
@@ -765,10 +918,12 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Greg_Tarzan_Davis_at_the_2025_Cannes_Film_Festival_02.jpg/330px-Greg_Tarzan_Davis_at_the_2025_Cannes_Film_Festival_02.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Greg_Tarzan_Davis_at_the_2025_Cannes_Film_Festival_02.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Greg_Tarzan_Davis_at_the_2025_Cannes_Film_Festival_02.jpg",
+  "wikiPicture": true
  },
  "Joseph Warren": {
-  "actor": "Noah Alexander Gerry"
+  "actor": "Noah Alexander Gerry",
+  "wikiPicture": true
  },
  "Jules Millin": {
   "actor": "Adelaide Kane",
@@ -777,10 +932,12 @@
   "licence": "CC BY 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
   "picture": "https://upload.wikimedia.org/wikipedia/commons/9/96/Adelaide_Kane_2021_4_%28cropped%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Adelaide_Kane_2021_4_(cropped).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Adelaide_Kane_2021_4_(cropped).jpg",
+  "wikiPicture": true
  },
  "Julie Phillips": {
-  "actor": "Wendy Gazelle"
+  "actor": "Wendy Gazelle",
+  "wikiPicture": true
  },
  "Kai Bartley": {
   "actor": "E.R. Fightmaster",
@@ -789,10 +946,12 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/FIGHTMASTER_AnsonTong_SLCKBP_20260516_8677.jpg/330px-FIGHTMASTER_AnsonTong_SLCKBP_20260516_8677.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:FIGHTMASTER_AnsonTong_SLCKBP_20260516_8677.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:FIGHTMASTER_AnsonTong_SLCKBP_20260516_8677.jpg",
+  "wikiPicture": true
  },
  "Kan Mattoo": {
-  "actor": "Paull Walia"
+  "actor": "Paull Walia",
+  "wikiPicture": true
  },
  "Katharine Wyatt": {
   "actor": "Amy Madigan",
@@ -801,7 +960,8 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Amy_Madigan_%2840389212382%29.jpg/330px-Amy_Madigan_%2840389212382%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Amy_Madigan_(40389212382).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Amy_Madigan_(40389212382).jpg",
+  "wikiPicture": true
  },
  "Katie Bryce": {
   "actor": "Skyler Shaye",
@@ -810,10 +970,12 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Skyler_Shaye_October_2023_%28cropped%29.jpg/330px-Skyler_Shaye_October_2023_%28cropped%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Skyler_Shaye_October_2023_(cropped).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Skyler_Shaye_October_2023_(cropped).jpg",
+  "wikiPicture": true
  },
  "Kavita Mohanty": {
-  "actor": "Anita Kalathara"
+  "actor": "Anita Kalathara",
+  "wikiPicture": true
  },
  "Kayla Lindy": {
   "actor": "Monica Keena",
@@ -822,7 +984,8 @@
   "licence": "CC BY 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Monica_Keena_PaleyFest_2011.jpg/330px-Monica_Keena_PaleyFest_2011.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Monica_Keena_PaleyFest_2011.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Monica_Keena_PaleyFest_2011.jpg",
+  "wikiPicture": true
  },
  "L. Gracie": {
   "actor": "Gregg Henry",
@@ -831,7 +994,8 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Gregg_Henry_2016.jpg/330px-Gregg_Henry_2016.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Gregg_Henry_2016.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Gregg_Henry_2016.jpg",
+  "wikiPicture": true
  },
  "Larry Maxwell": {
   "actor": "Mark Moses",
@@ -840,10 +1004,15 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/MarkMoses-byPhilipRomano.jpg/330px-MarkMoses-byPhilipRomano.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:MarkMoses-byPhilipRomano.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:MarkMoses-byPhilipRomano.jpg",
+  "wikiPicture": true
  },
  "Laura": {
-  "actor": "Candice Afia"
+  "actor": "Candice Afia",
+  "wikiPicture": true
+ },
+ "Laura Grey-Thompson": {
+  "wikiPicture": true
  },
  "Laura Kaplan": {
   "actor": "Jamie-Lynn Sigler",
@@ -852,7 +1021,8 @@
   "licence": "Public domain",
   "licenceUrl": null,
   "picture": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Jamie-Lynn_Sigler_NYC.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Jamie-Lynn_Sigler_NYC.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Jamie-Lynn_Sigler_NYC.jpg",
+  "wikiPicture": true
  },
  "Lawrence Jennings": {
   "actor": "Mitch Pileggi",
@@ -861,25 +1031,38 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Mitch_Pileggi_Wellington_2013.jpg/330px-Mitch_Pileggi_Wellington_2013.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Mitch_Pileggi_Wellington_2013.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Mitch_Pileggi_Wellington_2013.jpg",
+  "wikiPicture": true
  },
  "Leah Murphy": {
-  "actor": "Tessa Ferrer"
+  "actor": "Tessa Ferrer",
+  "wikiPicture": true
  },
  "Len": {
-  "actor": "Timothy E. Goodwin"
+  "actor": "Timothy E. Goodwin",
+  "wikiPicture": true
  },
  "Leo Byrider": {
-  "actor": "Winston Story"
+  "actor": "Winston Story",
+  "wikiPicture": true
  },
  "Leo Hunt": {
-  "actor": "Avalon Gray"
+  "actor": "Avalon Gray",
+  "wikiPicture": true
  },
  "Leslie Wilson": {
-  "actor": "Chastity Dotson"
+  "actor": "Chastity Dotson",
+  "wikiPicture": true
  },
  "Levi Schmitt": {
-  "actor": "Jake Borelli"
+  "actor": "Jake Borelli",
+  "author": "Gabriel Classon",
+  "file": "Jake Borelli at the 2023 San Francisco Pride Parade (54263618213).jpg",
+  "licence": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Jake_Borelli_at_the_2023_San_Francisco_Pride_Parade_%2854263618213%29.jpg/330px-Jake_Borelli_at_the_2023_San_Francisco_Pride_Parade_%2854263618213%29.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Jake_Borelli_at_the_2023_San_Francisco_Pride_Parade_(54263618213).jpg",
+  "wikiPicture": true
  },
  "Lexie Grey": {
   "actor": "Chyler Leigh",
@@ -888,10 +1071,15 @@
   "licence": "CC BY 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Chyler_Leigh_at_San_Diego_Comic_Con_2025.jpg/330px-Chyler_Leigh_at_San_Diego_Comic_Con_2025.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Chyler_Leigh_at_San_Diego_Comic_Con_2025.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Chyler_Leigh_at_San_Diego_Comic_Con_2025.jpg",
+  "wikiPicture": true
  },
  "Lincoln McNeil": {
-  "actor": "Thomas Barbusca"
+  "actor": "Thomas Barbusca",
+  "wikiPicture": true
+ },
+ "Lisa Collis": {
+  "wikiPicture": true
  },
  "Liz Shepherd": {
   "actor": "Neve Campbell",
@@ -900,16 +1088,20 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Neve_Campbell_04_%2821268333696%29.jpg/330px-Neve_Campbell_04_%2821268333696%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Neve_Campbell_04_(21268333696).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Neve_Campbell_04_(21268333696).jpg",
+  "wikiPicture": true
  },
  "Lloyd Fazio": {
-  "actor": "Rod McLachlan"
+  "actor": "Rod McLachlan",
+  "wikiPicture": true
  },
  "Logan": {
-  "actor": "Jon Schmidt"
+  "actor": "Jon Schmidt",
+  "wikiPicture": true
  },
  "Loretta Brown": {
-  "actor": "Christine Kellogg-Darrin"
+  "actor": "Christine Kellogg-Darrin",
+  "wikiPicture": true
  },
  "Louise O'Malley": {
   "actor": "Debra Monk",
@@ -918,13 +1110,16 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Debra_Monk_-_2022.jpg/330px-Debra_Monk_-_2022.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Debra_Monk_-_2022.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Debra_Monk_-_2022.jpg",
+  "wikiPicture": true
  },
  "Lucas Adams": {
-  "actor": "Niko Terho"
+  "actor": "Niko Terho",
+  "wikiPicture": true
  },
  "Lucy": {
-  "actor": "Joy Osmanski"
+  "actor": "Joy Osmanski",
+  "wikiPicture": true
  },
  "Lucy Fields": {
   "actor": "Rachael Taylor",
@@ -933,16 +1128,20 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Rachael_Taylor_2012.jpg/330px-Rachael_Taylor_2012.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Rachael_Taylor_2012.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Rachael_Taylor_2012.jpg",
+  "wikiPicture": true
  },
  "Luna Wilson": {
-  "actor": "Annabelle King"
+  "actor": "Annabelle King",
+  "wikiPicture": true
  },
  "Lynne Cohen": {
-  "actor": "Pilar Holland"
+  "actor": "Pilar Holland",
+  "wikiPicture": true
  },
  "Mabel Tseng": {
-  "actor": "Sylvia Kwan"
+  "actor": "Sylvia Kwan",
+  "wikiPicture": true
  },
  "Maggie Pierce": {
   "actor": "Kelly McCreary",
@@ -951,13 +1150,16 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Kelly_McCreary_on_Grey%27s_Anatomy.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Kelly_McCreary_on_Grey%27s_Anatomy.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Kelly_McCreary_on_Grey%27s_Anatomy.jpg",
+  "wikiPicture": true
  },
  "Malan Vasconcellos": {
-  "actor": "Makayla Sandoval"
+  "actor": "Makayla Sandoval",
+  "wikiPicture": true
  },
  "Marcella Diaz": {
-  "actor": "Angela Alvarado"
+  "actor": "Angela Alvarado",
+  "wikiPicture": true
  },
  "Margaret Campbell": {
   "actor": "Faye Dunaway",
@@ -966,7 +1168,8 @@
   "licence": "Public domain",
   "licenceUrl": null,
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Faye_Dunaway_-_1971_-_PBS.JPG/330px-Faye_Dunaway_-_1971_-_PBS.JPG",
-  "source": "https://commons.wikimedia.org/wiki/File:Faye_Dunaway_-_1971_-_PBS.JPG"
+  "source": "https://commons.wikimedia.org/wiki/File:Faye_Dunaway_-_1971_-_PBS.JPG",
+  "wikiPicture": true
  },
  "Mark Sloan": {
   "actor": "Eric Dane",
@@ -975,16 +1178,20 @@
   "licence": "CC BY 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Eric_Dane_March_2015.jpg/330px-Eric_Dane_March_2015.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Eric_Dane_March_2015.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Eric_Dane_March_2015.jpg",
+  "wikiPicture": true
  },
  "Mason Post": {
-  "actor": "Kyle Harris"
+  "actor": "Kyle Harris",
+  "wikiPicture": true
  },
  "Matthew Taylor": {
-  "actor": "Justin Bruening"
+  "actor": "Justin Bruening",
+  "wikiPicture": true
  },
  "Maya Bennett": {
-  "actor": "Shavon Kirksey"
+  "actor": "Shavon Kirksey",
+  "wikiPicture": true
  },
  "Maya Bishop": {
   "actor": "Danielle Savre",
@@ -993,7 +1200,8 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Danielle_Savre_en_2022.jpg/330px-Danielle_Savre_en_2022.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Danielle_Savre_en_2022.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Danielle_Savre_en_2022.jpg",
+  "wikiPicture": true
  },
  "Megan Hunt": {
   "actor": "Bridget Regan",
@@ -1002,10 +1210,12 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Bridget_Regan_%2836115995281%29_%28cropped%29.jpg/330px-Bridget_Regan_%2836115995281%29_%28cropped%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Bridget_Regan_(36115995281)_(cropped).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Bridget_Regan_(36115995281)_(cropped).jpg",
+  "wikiPicture": true
  },
  "Megan Nowland": {
-  "actor": "Molly Kidder"
+  "actor": "Molly Kidder",
+  "wikiPicture": true
  },
  "Meredith Grey": {
   "actor": "Ellen Pompeo",
@@ -1014,7 +1224,8 @@
   "licence": "CC BY-SA 2.5",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Ellen_Pompeo_LF.JPG/330px-Ellen_Pompeo_LF.JPG",
-  "source": "https://commons.wikimedia.org/wiki/File:Ellen_Pompeo_LF.JPG"
+  "source": "https://commons.wikimedia.org/wiki/File:Ellen_Pompeo_LF.JPG",
+  "wikiPicture": true
  },
  "Michael Breyers": {
   "actor": "John Getz",
@@ -1023,10 +1234,12 @@
   "licence": "Public domain",
   "licenceUrl": null,
   "picture": "https://upload.wikimedia.org/wikipedia/commons/6/6a/John_Getz_%281974%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:John_Getz_(1974).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:John_Getz_(1974).jpg",
+  "wikiPicture": true
  },
  "Michael Goldman": {
-  "actor": "Frank Ertl"
+  "actor": "Frank Ertl",
+  "wikiPicture": true
  },
  "Michelle (Nothing Left to Cling To)": {
   "actor": "Debra Jo Rupp",
@@ -1035,7 +1248,8 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Debra_Jo_Rupp_%2840443370043%29_%28cropped%29.jpg/330px-Debra_Jo_Rupp_%2840443370043%29_%28cropped%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Debra_Jo_Rupp_(40443370043)_(cropped).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Debra_Jo_Rupp_(40443370043)_(cropped).jpg",
+  "wikiPicture": true
  },
  "Michelle Lin": {
   "actor": "Lynn Chen",
@@ -1044,7 +1258,8 @@
   "licence": "CC BY 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Lynn_Chen_on_Criticologos.jpg/330px-Lynn_Chen_on_Criticologos.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Lynn_Chen_on_Criticologos.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Lynn_Chen_on_Criticologos.jpg",
+  "wikiPicture": true
  },
  "Mika Yasuda": {
   "actor": "Midori Francis",
@@ -1053,7 +1268,8 @@
   "licence": "CC0",
   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Midori_Francis_in_2026.jpg/330px-Midori_Francis_in_2026.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Midori_Francis_in_2026.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Midori_Francis_in_2026.jpg",
+  "wikiPicture": true
  },
  "Miranda Bailey": {
   "actor": "Chandra Wilson",
@@ -1062,10 +1278,12 @@
   "licence": "Public domain",
   "licenceUrl": null,
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Chandra_Wilson_2014.jpg/330px-Chandra_Wilson_2014.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Chandra_Wilson_2014.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Chandra_Wilson_2014.jpg",
+  "wikiPicture": true
  },
  "Mitch": {
-  "actor": "Richard Keith"
+  "actor": "Richard Keith",
+  "wikiPicture": true
  },
  "Mitchell Spencer": {
   "actor": "Joe Dinicol",
@@ -1074,13 +1292,16 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Joe_Dinicol_TIFF08.jpg/330px-Joe_Dinicol_TIFF08.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Joe_Dinicol_TIFF08.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Joe_Dinicol_TIFF08.jpg",
+  "wikiPicture": true
  },
  "Molly Grey-Thompson": {
-  "actor": "Mandy Siegfried"
+  "actor": "Mandy Siegfried",
+  "wikiPicture": true
  },
  "Molly Tran": {
-  "actor": "Dianne Doan"
+  "actor": "Dianne Doan",
+  "wikiPicture": true
  },
  "Monica Beltran": {
   "actor": "Natalie Morales",
@@ -1089,22 +1310,28 @@
   "licence": "CC BY 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Natalie_Morales%2C_San_Diego_Comic_Con_2009.jpg/330px-Natalie_Morales%2C_San_Diego_Comic_Con_2009.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Natalie_Morales,_San_Diego_Comic_Con_2009.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Natalie_Morales,_San_Diego_Comic_Con_2009.jpg",
+  "wikiPicture": true
  },
  "Morgan Peterson": {
-  "actor": "Amanda Fuller"
+  "actor": "Amanda Fuller",
+  "wikiPicture": true
  },
  "Mr. Jones": {
-  "actor": "Gregory Erff"
+  "actor": "Gregory Erff",
+  "wikiPicture": true
  },
  "Mrs. Borsokowski": {
-  "actor": "Carol Ann Susi"
+  "actor": "Carol Ann Susi",
+  "wikiPicture": true
  },
  "Myrna Schmitt": {
-  "actor": "Michelle Gardner"
+  "actor": "Michelle Gardner",
+  "wikiPicture": true
  },
  "Nancy Walters": {
-  "actor": "Stephanie Childers"
+  "actor": "Stephanie Childers",
+  "wikiPicture": true
  },
  "Naomi Bennett": {
   "actor": "Audra McDonald",
@@ -1113,7 +1340,8 @@
   "licence": "CC BY 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/AudraSexySmileMcDonald.png/330px-AudraSexySmileMcDonald.png",
-  "source": "https://commons.wikimedia.org/wiki/File:AudraSexySmileMcDonald.png"
+  "source": "https://commons.wikimedia.org/wiki/File:AudraSexySmileMcDonald.png",
+  "wikiPicture": true
  },
  "Nathan Riggs": {
   "actor": "Martin Henderson",
@@ -1122,7 +1350,8 @@
   "licence": "Public domain",
   "licenceUrl": null,
   "picture": "https://upload.wikimedia.org/wikipedia/commons/1/1f/MartinhEN.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:MartinhEN.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:MartinhEN.jpg",
+  "wikiPicture": true
  },
  "Nick Marsh": {
   "actor": "Scott Speedman",
@@ -1131,10 +1360,12 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Scott_Speedman_%2816097448059%29.jpg/330px-Scott_Speedman_%2816097448059%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Scott_Speedman_(16097448059).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Scott_Speedman_(16097448059).jpg",
+  "wikiPicture": true
  },
  "Nico Kim": {
-  "actor": "Alex Landi"
+  "actor": "Alex Landi",
+  "wikiPicture": true
  },
  "Nicole Baylow": {
   "actor": "Missi Pyle",
@@ -1143,7 +1374,8 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Missi_Pyle_by_Gage_Skidmore.jpg/330px-Missi_Pyle_by_Gage_Skidmore.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Missi_Pyle_by_Gage_Skidmore.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Missi_Pyle_by_Gage_Skidmore.jpg",
+  "wikiPicture": true
  },
  "Nicole Herman": {
   "actor": "Geena Davis",
@@ -1152,16 +1384,20 @@
   "licence": "CC BY 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Geena_Davis_at_53rd_Saturn_Awards_2026-01.jpg/330px-Geena_Davis_at_53rd_Saturn_Awards_2026-01.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Geena_Davis_at_53rd_Saturn_Awards_2026-01.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Geena_Davis_at_53rd_Saturn_Awards_2026-01.jpg",
+  "wikiPicture": true
  },
  "Nisha Chopri": {
-  "actor": "Rima Rajan"
+  "actor": "Rima Rajan",
+  "wikiPicture": true
  },
  "Norman Russo": {
-  "actor": "Stephen Mendel"
+  "actor": "Stephen Mendel",
+  "wikiPicture": true
  },
  "Norman Shales": {
-  "actor": "Edward Herrmann"
+  "actor": "Edward Herrmann",
+  "wikiPicture": true
  },
  "Owen Hunt": {
   "actor": "Kevin McKidd",
@@ -1170,13 +1406,16 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/KevinMcKidd10TIFF.jpg/330px-KevinMcKidd10TIFF.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:KevinMcKidd10TIFF.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:KevinMcKidd10TIFF.jpg",
+  "wikiPicture": true
  },
  "Paul Castello": {
-  "actor": "Mike McColl"
+  "actor": "Mike McColl",
+  "wikiPicture": true
  },
  "Paul Kay": {
-  "actor": "Dennis Gubbins"
+  "actor": "Dennis Gubbins",
+  "wikiPicture": true
  },
  "Paul Stadler": {
   "actor": "Matthew Morrison",
@@ -1185,10 +1424,12 @@
   "licence": "CC BY 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Matthew_Morrison_Peabody_2010_%28cropped%29.jpg/330px-Matthew_Morrison_Peabody_2010_%28cropped%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Matthew_Morrison_Peabody_2010_(cropped).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Matthew_Morrison_Peabody_2010_(cropped).jpg",
+  "wikiPicture": true
  },
  "Peggy Knox": {
-  "actor": "Annie Sertich"
+  "actor": "Annie Sertich",
+  "wikiPicture": true
  },
  "Penelope Blake": {
   "actor": "Samantha Sloyan",
@@ -1197,7 +1438,8 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/2026_Toronto_International_Film_Festival_-_%22Carrie%22_Premiere_06_%28cropped%29.jpg/330px-2026_Toronto_International_Film_Festival_-_%22Carrie%22_Premiere_06_%28cropped%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:2026_Toronto_International_Film_Festival_-_%22Carrie%22_Premiere_06_(cropped).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:2026_Toronto_International_Film_Festival_-_%22Carrie%22_Premiere_06_(cropped).jpg",
+  "wikiPicture": true
  },
  "Pete Wilder": {
   "actor": "Tim Daly",
@@ -1206,13 +1448,19 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Tim_Daly_2025_Colleen_Sturtevant-1_%28cropped%29.jpg/330px-Tim_Daly_2025_Colleen_Sturtevant-1_%28cropped%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Tim_Daly_2025_Colleen_Sturtevant-1_(cropped).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Tim_Daly_2025_Colleen_Sturtevant-1_(cropped).jpg",
+  "wikiPicture": true
+ },
+ "Peyton Lincoln": {
+  "wikiPicture": true
  },
  "Phillip Nichols": {
-  "actor": "Ian Jensen"
+  "actor": "Ian Jensen",
+  "wikiPicture": true
  },
  "Pierce Halley": {
-  "actor": "Joseph Williamson"
+  "actor": "Joseph Williamson",
+  "wikiPicture": true
  },
  "Preston Burke": {
   "actor": "Isaiah Washington",
@@ -1221,13 +1469,16 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Isaiah_Washington.JPG/330px-Isaiah_Washington.JPG",
-  "source": "https://commons.wikimedia.org/wiki/File:Isaiah_Washington.JPG"
+  "source": "https://commons.wikimedia.org/wiki/File:Isaiah_Washington.JPG",
+  "wikiPicture": true
  },
  "Rachel Bishop": {
-  "actor": "Jeanne Syquia"
+  "actor": "Jeanne Syquia",
+  "wikiPicture": true
  },
  "Ray Lee": {
-  "actor": "Tony Chung"
+  "actor": "Tony Chung",
+  "wikiPicture": true
  },
  "Rebecca Swender": {
   "actor": "Kimberly Elise",
@@ -1236,7 +1487,8 @@
   "licence": "CC BY-SA 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Kimberly_Elise.jpg/330px-Kimberly_Elise.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Kimberly_Elise.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Kimberly_Elise.jpg",
+  "wikiPicture": true
  },
  "Reed Adamson": {
   "actor": "Nora Zehetner",
@@ -1245,13 +1497,16 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Norazehetner1_londonexpo07_cropped.jpg/330px-Norazehetner1_londonexpo07_cropped.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Norazehetner1_londonexpo07_cropped.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Norazehetner1_londonexpo07_cropped.jpg",
+  "wikiPicture": true
  },
  "Reza Khan": {
-  "actor": "Nikhil Shukla"
+  "actor": "Nikhil Shukla",
+  "wikiPicture": true
  },
  "Rich Gregory": {
-  "actor": "Johnathan McClain"
+  "actor": "Johnathan McClain",
+  "wikiPicture": true
  },
  "Richard Webber": {
   "actor": "James Pickens, Jr.",
@@ -1260,13 +1515,16 @@
   "licence": "CC BY 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/James_Pickens%2C_Jr.jpg/330px-James_Pickens%2C_Jr.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:James_Pickens,_Jr.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:James_Pickens,_Jr.jpg",
+  "wikiPicture": true
  },
  "Rick Humphrey": {
-  "actor": "Taylor Nichols"
+  "actor": "Taylor Nichols",
+  "wikiPicture": true
  },
  "Rob Mays": {
-  "actor": "Marcuis W. Harris"
+  "actor": "Marcuis W. Harris",
+  "wikiPicture": true
  },
  "Robert Avery": {
   "actor": "Eric Roberts",
@@ -1275,7 +1533,8 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Eric_Roberts_2025.jpg/330px-Eric_Roberts_2025.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Eric_Roberts_2025.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Eric_Roberts_2025.jpg",
+  "wikiPicture": true
  },
  "Robert Stark": {
   "actor": "Peter MacNicol",
@@ -1284,28 +1543,36 @@
   "licence": "Public domain",
   "licenceUrl": null,
   "picture": "https://upload.wikimedia.org/wikipedia/commons/2/27/Peter_MacNicol.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Peter_MacNicol.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Peter_MacNicol.jpg",
+  "wikiPicture": true
  },
  "Robin (I'll Cover You)": {
-  "actor": "Cara Mitsuko"
+  "actor": "Cara Mitsuko",
+  "wikiPicture": true
  },
  "Rosalind Warren": {
-  "actor": "Benjamin Patterson"
+  "actor": "Benjamin Patterson",
+  "wikiPicture": true
  },
  "Roxie Meyers": {
-  "actor": "Stefanie Black"
+  "actor": "Stefanie Black",
+  "wikiPicture": true
  },
  "Roy Henley": {
-  "actor": "Ron Perkins"
+  "actor": "Ron Perkins",
+  "wikiPicture": true
  },
  "Ryan": {
-  "actor": "Mason McCulley"
+  "actor": "Mason McCulley",
+  "wikiPicture": true
  },
  "Ryan Spalding": {
-  "actor": "Brandon Scott"
+  "actor": "Brandon Scott",
+  "wikiPicture": true
  },
  "Sabrina Webber": {
-  "actor": "Crystal McCreary"
+  "actor": "Crystal McCreary",
+  "wikiPicture": true
  },
  "Sadie Harris": {
   "actor": "Melissa George",
@@ -1314,7 +1581,8 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/MelissaGeorgeJun09.jpg/330px-MelissaGeorgeJun09.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:MelissaGeorgeJun09.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:MelissaGeorgeJun09.jpg",
+  "wikiPicture": true
  },
  "Sam Bello": {
   "actor": "Jeanine Mason",
@@ -1323,7 +1591,8 @@
   "licence": "CC BY 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Jeanine_Mason_-_Cross.jpg/330px-Jeanine_Mason_-_Cross.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Jeanine_Mason_-_Cross.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Jeanine_Mason_-_Cross.jpg",
+  "wikiPicture": true
  },
  "Sam Bennett": {
   "actor": "Taye Diggs",
@@ -1332,10 +1601,18 @@
   "licence": "CC BY 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Taye_Diggs_2015.jpg/330px-Taye_Diggs_2015.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Taye_Diggs_2015.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Taye_Diggs_2015.jpg",
+  "wikiPicture": true
+ },
+ "Samantha Morgan": {
+  "wikiPicture": true
+ },
+ "Samuel Norbert Avery": {
+  "wikiPicture": true
  },
  "Sara Ortiz": {
-  "actor": "Melissa DuPrey"
+  "actor": "Melissa DuPrey",
+  "wikiPicture": true
  },
  "Sarah Freemont": {
   "actor": "Alexie Gilmore",
@@ -1344,19 +1621,24 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Alexie_Gilmore.jpg/330px-Alexie_Gilmore.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Alexie_Gilmore.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Alexie_Gilmore.jpg",
+  "wikiPicture": true
  },
  "Saul": {
-  "actor": "Richard Portnow"
+  "actor": "Richard Portnow",
+  "wikiPicture": true
  },
  "Scott Marcus": {
-  "actor": "Igby Rigney"
+  "actor": "Igby Rigney",
+  "wikiPicture": true
  },
  "Scout Derek Shepherd Lincoln": {
-  "actor": "Ryden Murphy"
+  "actor": "Ryden Murphy",
+  "wikiPicture": true
  },
  "Seth Norton": {
-  "actor": "James Wolk"
+  "actor": "James Wolk",
+  "wikiPicture": true
  },
  "Shane Ross": {
   "actor": "Gaius Charles",
@@ -1365,7 +1647,8 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Gaius_Charles_by_Gage_Skidmore.jpg/330px-Gaius_Charles_by_Gage_Skidmore.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Gaius_Charles_by_Gage_Skidmore.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Gaius_Charles_by_Gage_Skidmore.jpg",
+  "wikiPicture": true
  },
  "Sheldon Wallace": {
   "actor": "Brian Benben",
@@ -1374,10 +1657,12 @@
   "licence": "Public domain",
   "licenceUrl": null,
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Brian_Benben.jpg/330px-Brian_Benben.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Brian_Benben.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Brian_Benben.jpg",
+  "wikiPicture": true
  },
  "Simone Griffith": {
-  "actor": "Alexis Floyd"
+  "actor": "Alexis Floyd",
+  "wikiPicture": true
  },
  "Sloan Riley": {
   "actor": "Leven Rambin",
@@ -1386,13 +1671,16 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Leven_Rambin.jpg/330px-Leven_Rambin.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Leven_Rambin.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Leven_Rambin.jpg",
+  "wikiPicture": true
  },
  "Sofia Robbin Sloan Torres": {
-  "actor": "Eva Ariel Binder"
+  "actor": "Eva Ariel Binder",
+  "wikiPicture": true
  },
  "Sok Tep": {
-  "actor": "Jonathan Nhean"
+  "actor": "Jonathan Nhean",
+  "wikiPicture": true
  },
  "Stephanie Edwards": {
   "actor": "Jerrika Hinton",
@@ -1401,19 +1689,24 @@
   "licence": "CC BY 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/JerrikaHintonUniverseeUnplugged.png/330px-JerrikaHintonUniverseeUnplugged.png",
-  "source": "https://commons.wikimedia.org/wiki/File:JerrikaHintonUniverseeUnplugged.png"
+  "source": "https://commons.wikimedia.org/wiki/File:JerrikaHintonUniverseeUnplugged.png",
+  "wikiPicture": true
  },
  "Stephen": {
-  "actor": "Russell Wong"
+  "actor": "Russell Wong",
+  "wikiPicture": true
  },
  "Steve Mostow": {
-  "actor": "Mark Saul"
+  "actor": "Mark Saul",
+  "wikiPicture": true
  },
  "Surgeon Dave": {
-  "actor": "Tony Casale"
+  "actor": "Tony Casale",
+  "wikiPicture": true
  },
  "Susan Grant": {
-  "actor": "Ann Cusack"
+  "actor": "Ann Cusack",
+  "wikiPicture": true
  },
  "Susan Grey": {
   "actor": "Mare Winningham",
@@ -1422,7 +1715,8 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/MareWinningham-byPhilipRomano.jpg/330px-MareWinningham-byPhilipRomano.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:MareWinningham-byPhilipRomano.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:MareWinningham-byPhilipRomano.jpg",
+  "wikiPicture": true
  },
  "Sydney Heron": {
   "actor": "Kali Rocha",
@@ -1431,10 +1725,19 @@
   "licence": "CC BY 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Kali_Rocha_in_Detroit.jpg/330px-Kali_Rocha_in_Detroit.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Kali_Rocha_in_Detroit.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Kali_Rocha_in_Detroit.jpg",
+  "wikiPicture": true
  },
  "Taryn Helm": {
-  "actor": "Jaicy Elliot"
+  "actor": "Jaicy Elliot",
+  "author": "Gage Skidmore from Surprise, AZ, United States of America",
+  "file": "Jason Winston George & Jaicy Elliot (54110774773).jpg",
+  "group": true,
+  "licence": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Jason_Winston_George_%26_Jaicy_Elliot_%2854110774773%29.jpg/330px-Jason_Winston_George_%26_Jaicy_Elliot_%2854110774773%29.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Jason_Winston_George_%26_Jaicy_Elliot_(54110774773).jpg",
+  "wikiPicture": true
  },
  "Teddy Altman": {
   "actor": "Kim Raver",
@@ -1443,7 +1746,8 @@
   "licence": "CC BY 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Kim_Raver.jpg/330px-Kim_Raver.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Kim_Raver.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Kim_Raver.jpg",
+  "wikiPicture": true
  },
  "Thatcher Grey": {
   "actor": "Jeff Perry",
@@ -1452,7 +1756,11 @@
   "licence": "CC BY 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Jeff_Perry_2_Peabody_2014_%28cropped%29.jpg/330px-Jeff_Perry_2_Peabody_2014_%28cropped%29.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Jeff_Perry_2_Peabody_2014_(cropped).jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Jeff_Perry_2_Peabody_2014_(cropped).jpg",
+  "wikiPicture": true
+ },
+ "Thomas Peterson": {
+  "wikiPicture": true
  },
  "Timothy Miller": {
   "actor": "Ed Lauter",
@@ -1461,10 +1769,12 @@
   "licence": "Public domain",
   "licenceUrl": null,
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Ed_Lauter.jpg/330px-Ed_Lauter.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Ed_Lauter.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Ed_Lauter.jpg",
+  "wikiPicture": true
  },
  "Toby (How to Save a Life)": {
-  "actor": "Scott Allen Rinker"
+  "actor": "Scott Allen Rinker",
+  "wikiPicture": true
  },
  "Tom Koracick": {
   "actor": "Greg Germann",
@@ -1473,16 +1783,20 @@
   "licence": "Public domain",
   "licenceUrl": null,
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Greg_Germann_2022.jpg/330px-Greg_Germann_2022.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Greg_Germann_2022.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Greg_Germann_2022.jpg",
+  "wikiPicture": true
  },
  "Toni Wright": {
-  "actor": "Jen Landon"
+  "actor": "Jen Landon",
+  "wikiPicture": true
  },
  "Tony Savitch": {
-  "actor": "David Vegh"
+  "actor": "David Vegh",
+  "wikiPicture": true
  },
  "Trey Delgado": {
-  "actor": "William Martinez"
+  "actor": "William Martinez",
+  "wikiPicture": true
  },
  "Tucker Jones": {
   "actor": "Cress Williams",
@@ -1491,13 +1805,16 @@
   "licence": "CC BY 2.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Cress_Williams_SDCC_2017.jpg/330px-Cress_Williams_SDCC_2017.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Cress_Williams_SDCC_2017.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Cress_Williams_SDCC_2017.jpg",
+  "wikiPicture": true
  },
  "Tyler Burdeaux": {
-  "actor": "Brett Pierce"
+  "actor": "Brett Pierce",
+  "wikiPicture": true
  },
  "Val Ashton": {
-  "actor": "Mackenzie Marsh"
+  "actor": "Mackenzie Marsh",
+  "wikiPicture": true
  },
  "Veronica Diaz": {
   "actor": "Seychelle Gabriel",
@@ -1506,13 +1823,16 @@
   "licence": "CC BY-SA 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Seychelle_Gabriel_by_Gage_Skidmore.jpg/330px-Seychelle_Gabriel_by_Gage_Skidmore.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Seychelle_Gabriel_by_Gage_Skidmore.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Seychelle_Gabriel_by_Gage_Skidmore.jpg",
+  "wikiPicture": true
  },
  "Vikram Roy": {
-  "actor": "Rushi Kota"
+  "actor": "Rushi Kota",
+  "wikiPicture": true
  },
  "Vincent Orsen": {
-  "actor": "Peter Birkenhead"
+  "actor": "Peter Birkenhead",
+  "wikiPicture": true
  },
  "Virginia Dixon": {
   "actor": "Mary McDonnell",
@@ -1521,10 +1841,12 @@
   "licence": "CC BY-SA 4.0",
   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Mary_McDonnell_Dragon_Con_September_5_2026_0335.JPG/330px-Mary_McDonnell_Dragon_Con_September_5_2026_0335.JPG",
-  "source": "https://commons.wikimedia.org/wiki/File:Mary_McDonnell_Dragon_Con_September_5_2026_0335.JPG"
+  "source": "https://commons.wikimedia.org/wiki/File:Mary_McDonnell_Dragon_Con_September_5_2026_0335.JPG",
+  "wikiPicture": true
  },
  "Wade Foltz": {
-  "actor": "Joe Pacheco"
+  "actor": "Joe Pacheco",
+  "wikiPicture": true
  },
  "Walter Carr": {
   "actor": "Bill Smitrovich",
@@ -1533,7 +1855,8 @@
   "licence": "Public domain",
   "licenceUrl": null,
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Bill_Smitrovich_thumbs_up_at_Schriever_AFB.jpg/330px-Bill_Smitrovich_thumbs_up_at_Schriever_AFB.jpg",
-  "source": "https://commons.wikimedia.org/wiki/File:Bill_Smitrovich_thumbs_up_at_Schriever_AFB.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Bill_Smitrovich_thumbs_up_at_Schriever_AFB.jpg",
+  "wikiPicture": true
  },
  "Wes Bryant": {
   "actor": "Trevor Jackson",
@@ -1542,18 +1865,23 @@
   "licence": "CC BY 3.0",
   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Trevor_Jackson_2018.png/330px-Trevor_Jackson_2018.png",
-  "source": "https://commons.wikimedia.org/wiki/File:Trevor_Jackson_2018.png"
+  "source": "https://commons.wikimedia.org/wiki/File:Trevor_Jackson_2018.png",
+  "wikiPicture": true
  },
  "William George Bailey Jones": {
-  "actor": "BJ Tanner"
+  "actor": "BJ Tanner",
+  "wikiPicture": true
  },
  "Winston Ndugu": {
-  "actor": "Anthony Hill"
+  "actor": "Anthony Hill",
+  "wikiPicture": true
  },
  "Zander Perez": {
-  "actor": "Zaiver Sinnett"
+  "actor": "Zaiver Sinnett",
+  "wikiPicture": true
  },
  "Zola Grey Shepherd": {
-  "actor": "Aniela Gumbs"
+  "actor": "Aniela Gumbs",
+  "wikiPicture": true
  }
 }

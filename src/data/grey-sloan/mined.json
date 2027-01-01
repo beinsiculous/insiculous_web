@@ -120601,7 +120601,7 @@
    ]
   }
  },
- "minedOn": "2026-12-31",
+ "minedOn": "2027-01-01",
  "patients": {
   "\"Big Daddy\" King": {
    "lastSeen": [
@@ -130153,6 +130153,10729 @@
    ],
    "status": "alive"
   }
+ },
+ "patientsFamily": {
+  "\"Big Daddy\" King": [
+   {
+    "kind": "partner",
+    "name": "Augusta King",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Charlotte King",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Duke King",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Landry King",
+    "relation": "child"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Mason Warner",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Georgia King-Freedman",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Caroline King-Freedman",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Rachel King-Freedman",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "family",
+    "name": "Cooper Freedman",
+    "relation": "son-in-law"
+   }
+  ],
+  "\"Cosmo\" Singh": [
+   {
+    "kind": "sibling",
+    "name": "Jasmine Singh",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Gretchen McKay",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Omar Singh",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Mira Singh",
+    "relation": "grandparent"
+   }
+  ],
+  "\"The Captain\" Montgomery": [
+   {
+    "kind": "partner",
+    "name": "Bizzy Forbes",
+    "relation": "ex-wife"
+   },
+   {
+    "kind": "child",
+    "name": "Addison Forbes Montgomery",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Archer Montgomery",
+    "relation": "child"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Henry Montgomery",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "family",
+    "name": "Jake Reilly",
+    "relation": "son-in-law"
+   }
+  ],
+  "A.J. Morris": [
+   {
+    "kind": "parent",
+    "name": "Ike Morris",
+    "relation": "parent"
+   }
+  ],
+  "Aaron": [
+   {
+    "kind": "partner",
+    "name": "Sissy",
+    "relation": "wife"
+   }
+  ],
+  "Aaron Karev": [
+   {
+    "kind": "sibling",
+    "name": "Alex Karev",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Amber Karev",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Nicky Evans",
+    "relation": "half-brother"
+   },
+   {
+    "kind": "parent",
+    "name": "James Evans",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Helen Karev",
+    "relation": "parent"
+   },
+   {
+    "kind": "family",
+    "name": "Naomi Evans",
+    "relation": "stepmother"
+   },
+   {
+    "kind": "family",
+    "name": "Eli Stevens",
+    "relation": "nephew"
+   },
+   {
+    "kind": "family",
+    "name": "Alexis Stevens",
+    "relation": "niece"
+   }
+  ],
+  "Aaron Morris": [
+   {
+    "kind": "child",
+    "name": "Frankie Morris",
+    "relation": "child"
+   }
+  ],
+  "Abby Anderson": [
+   {
+    "kind": "sibling",
+    "name": "Lily Anderson",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Michael Anderson",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Robert Anderson",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Jessica Anderson",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Grandma Anderson",
+    "relation": "grandparent"
+   }
+  ],
+  "Abe Nussbaum": [
+   {
+    "kind": "child",
+    "name": "Lisa Nussbaum",
+    "relation": "child"
+   }
+  ],
+  "Abena": [
+   {
+    "kind": "sibling",
+    "name": "Lebo",
+    "relation": "sibling"
+   }
+  ],
+  "Abigail Hayes": [
+   {
+    "kind": "partner",
+    "name": "Cormac Hayes",
+    "relation": "husband"
+   },
+   {
+    "kind": "sibling",
+    "name": "Irene Davis",
+    "relation": "sibling"
+   },
+   {
+    "kind": "child",
+    "name": "Liam Hayes",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Austin Hayes",
+    "relation": "child"
+   }
+  ],
+  "Adam Morris": [
+   {
+    "kind": "partner",
+    "name": "Sonya Cowlman",
+    "relation": "ex-wife"
+   },
+   {
+    "kind": "child",
+    "name": "Jennifer Morris",
+    "relation": "child"
+   }
+  ],
+  "Adam Singer": [
+   {
+    "kind": "parent",
+    "name": "Stanley Singer",
+    "relation": "parent"
+   }
+  ],
+  "Adele Webber": [
+   {
+    "kind": "partner",
+    "name": "Richard Webber",
+    "relation": "husband"
+   },
+   {
+    "kind": "sibling",
+    "name": "Arlene Travis",
+    "relation": "sibling"
+   },
+   {
+    "kind": "family",
+    "name": "Gail Webber",
+    "relation": "mother-in-law"
+   },
+   {
+    "kind": "family",
+    "name": "Charles Webber",
+    "relation": "family"
+   },
+   {
+    "kind": "family",
+    "name": "Chris Webber",
+    "relation": "brother-in-law"
+   },
+   {
+    "kind": "family",
+    "name": "Camille Travis",
+    "relation": "niece"
+   },
+   {
+    "kind": "family",
+    "name": "Sabrina Webber",
+    "relation": "niece"
+   }
+  ],
+  "Adrian Nelson": [
+   {
+    "kind": "partner",
+    "name": "Michael Nelson",
+    "relation": "husband"
+   }
+  ],
+  "Al Keller": [
+   {
+    "kind": "sibling",
+    "name": "Tony Keller",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Deedee Keller",
+    "relation": "sibling"
+   },
+   {
+    "kind": "family",
+    "name": "Jane Keller",
+    "relation": "sister-in-law"
+   },
+   {
+    "kind": "family",
+    "name": "Cash Keller",
+    "relation": "nephew"
+   },
+   {
+    "kind": "family",
+    "name": "Frances Keller",
+    "relation": "niece"
+   }
+  ],
+  "Alice Franklin": [
+   {
+    "kind": "parent",
+    "name": "Jordan Franklin",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Rebecca Franklin",
+    "relation": "parent"
+   }
+  ],
+  "Alice Tom": [
+   {
+    "kind": "partner",
+    "name": "Bennett Tom",
+    "relation": "husband"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Theo",
+    "relation": "grandchild"
+   }
+  ],
+  "Alison Clark (Sympathy for the Parents)": [
+   {
+    "kind": "partner",
+    "name": "Gary Clark",
+    "relation": "husband"
+   }
+  ],
+  "Aliyah Hamed": [
+   {
+    "kind": "parent",
+    "name": "Dakhir Hamed",
+    "relation": "parent"
+   }
+  ],
+  "Allan Lewis": [
+   {
+    "kind": "sibling",
+    "name": "Shelby Lewis",
+    "relation": "sibling"
+   }
+  ],
+  "Allie Best": [
+   {
+    "kind": "partner",
+    "name": "Billy Best",
+    "relation": "husband"
+   },
+   {
+    "kind": "family",
+    "name": "Patty Best",
+    "relation": "mother-in-law"
+   },
+   {
+    "kind": "family",
+    "name": "Charlotte Best",
+    "relation": "niece"
+   },
+   {
+    "kind": "family",
+    "name": "Bo Best",
+    "relation": "uncle-in-law"
+   },
+   {
+    "kind": "family",
+    "name": "Herb Best",
+    "relation": "family"
+   }
+  ],
+  "Allison Baker": [
+   {
+    "kind": "partner",
+    "name": "Howard Baker",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Kyle Baker",
+    "relation": "child"
+   }
+  ],
+  "Alyssa Cramer": [
+   {
+    "kind": "parent",
+    "name": "Herb Cramer",
+    "relation": "parent"
+   }
+  ],
+  "Amelie Ward": [
+   {
+    "kind": "partner",
+    "name": "Chris Ward",
+    "relation": "husband"
+   }
+  ],
+  "Amy Larson": [
+   {
+    "kind": "partner",
+    "name": "Daniel Larson",
+    "relation": "husband"
+   }
+  ],
+  "Anand Kotwani": [
+   {
+    "kind": "partner",
+    "name": "Shruti Kotwani",
+    "relation": "wife"
+   }
+  ],
+  "Andi": [
+   {
+    "kind": "sibling",
+    "name": "Lara",
+    "relation": "sibling"
+   }
+  ],
+  "Andi Edwards": [
+   {
+    "kind": "sibling",
+    "name": "Brandi Edwards",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Charley Edwards",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Gretchen Shaw",
+    "relation": "parent"
+   }
+  ],
+  "Andrea (Another Second Chance)": [
+   {
+    "kind": "child",
+    "name": "Cody",
+    "relation": "child"
+   }
+  ],
+  "Andy Herrera": [
+   {
+    "kind": "partner",
+    "name": "Robert Sullivan",
+    "relation": "ex-husband"
+   },
+   {
+    "kind": "parent",
+    "name": "Pruitt Herrera",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Elena Herrera",
+    "relation": "parent"
+   },
+   {
+    "kind": "family",
+    "name": "Sandra Alvarez",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Johnny Alvarez",
+    "relation": "uncle"
+   },
+   {
+    "kind": "family",
+    "name": "Michelle Alvarez",
+    "relation": "cousin"
+   }
+  ],
+  "Andy Michaelson": [
+   {
+    "kind": "parent",
+    "name": "Pam Michaelson",
+    "relation": "parent"
+   }
+  ],
+  "Angela Deever": [
+   {
+    "kind": "partner",
+    "name": "Jacob Deever",
+    "relation": "husband, separated"
+   }
+  ],
+  "Angela James": [
+   {
+    "kind": "parent",
+    "name": "Paul James (Character)",
+    "relation": "parent"
+   }
+  ],
+  "Angela Windsor": [
+   {
+    "kind": "partner",
+    "name": "Jason Windsor",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Marisa Windsor",
+    "relation": "child"
+   }
+  ],
+  "Angie Paget": [
+   {
+    "kind": "partner",
+    "name": "Ray Paget",
+    "relation": "husband"
+   }
+  ],
+  "Anna Chue": [
+   {
+    "kind": "parent",
+    "name": "Mr. Chue",
+    "relation": "parent"
+   }
+  ],
+  "Anna Loomis": [
+   {
+    "kind": "partner",
+    "name": "Phillip Loomis",
+    "relation": "husband"
+   }
+  ],
+  "Anna Nyles": [
+   {
+    "kind": "partner",
+    "name": "Mr. Nyles",
+    "relation": "husband"
+   }
+  ],
+  "Anne Chambers": [
+   {
+    "kind": "partner",
+    "name": "Lance Chambers",
+    "relation": "ex-husband"
+   }
+  ],
+  "Annie Bishop": [
+   {
+    "kind": "parent",
+    "name": "Terri Bishop",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Greg Bishop",
+    "relation": "parent"
+   }
+  ],
+  "Annie Cooper (We Are Never Ever Getting Back Together)": [
+   {
+    "kind": "sibling",
+    "name": "Liz Cooper",
+    "relation": "sibling"
+   }
+  ],
+  "Arash": [
+   {
+    "kind": "child",
+    "name": "Carrie",
+    "relation": "child"
+   }
+  ],
+  "Ariel Williams": [
+   {
+    "kind": "sibling",
+    "name": "Rory Williams",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Patricia Williams",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Brian Williams",
+    "relation": "parent"
+   }
+  ],
+  "Arlo Fischer": [
+   {
+    "kind": "parent",
+    "name": "Meadow Fischer",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Will Fischer",
+    "relation": "parent"
+   }
+  ],
+  "Arnie Grandy": [
+   {
+    "kind": "partner",
+    "name": "Marianne Grandy",
+    "relation": "wife"
+   }
+  ],
+  "Arthur Beaton": [
+   {
+    "kind": "parent",
+    "name": "Chris Beaton",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Hollie Beaton",
+    "relation": "parent"
+   }
+  ],
+  "Arthur Krug": [
+   {
+    "kind": "parent",
+    "name": "Ava Krug",
+    "relation": "parent"
+   }
+  ],
+  "Arthur Kyat": [
+   {
+    "kind": "parent",
+    "name": "Duda Kyat",
+    "relation": "parent"
+   }
+  ],
+  "Arthur Soltanoff": [
+   {
+    "kind": "child",
+    "name": "Ivy Soltanoff",
+    "relation": "child"
+   }
+  ],
+  "Ashley Minahan": [
+   {
+    "kind": "partner",
+    "name": "Patrick Minahan",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Todd Minahan",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Danny Minahan",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Malcolm Minahan",
+    "relation": "child"
+   }
+  ],
+  "Ashley Wright": [
+   {
+    "kind": "partner",
+    "name": "Carl Wright",
+    "relation": "husband"
+   }
+  ],
+  "Audrey Taylor": [
+   {
+    "kind": "partner",
+    "name": "Don Taylor",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Kim Taylor",
+    "relation": "child"
+   }
+  ],
+  "August Endris": [
+   {
+    "kind": "parent",
+    "name": "Kate Endris",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Ted Endris",
+    "relation": "parent"
+   }
+  ],
+  "Aurelio Wheeler": [
+   {
+    "kind": "partner",
+    "name": "Macie Wheeler",
+    "relation": "wife"
+   }
+  ],
+  "Baby Sloan": [
+   {
+    "kind": "parent",
+    "name": "Trish",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Keith (Hook, Line and Sinner)",
+    "relation": "parent"
+   }
+  ],
+  "Barbara": [
+   {
+    "kind": "partner",
+    "name": "Jimmy",
+    "relation": "ex-fiancé"
+   }
+  ],
+  "Barbara Collins": [
+   {
+    "kind": "sibling",
+    "name": "Paula Collins",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Didi Collins",
+    "relation": "sibling"
+   }
+  ],
+  "Barbara Davis": [
+   {
+    "kind": "sibling",
+    "name": "Georgia Fisher",
+    "relation": "sibling"
+   },
+   {
+    "kind": "family",
+    "name": "Morgan Fisher",
+    "relation": "niece"
+   },
+   {
+    "kind": "family",
+    "name": "Julian Fisher",
+    "relation": "nephew"
+   },
+   {
+    "kind": "family",
+    "name": "Kara Fisher",
+    "relation": "niece"
+   },
+   {
+    "kind": "family",
+    "name": "Lynne Fisher",
+    "relation": "family"
+   },
+   {
+    "kind": "family",
+    "name": "Jason (I Ain't No Miracle Worker)",
+    "relation": "family"
+   }
+  ],
+  "Barbara Yu": [
+   {
+    "kind": "child",
+    "name": "Evelyn Yu",
+    "relation": "child"
+   }
+  ],
+  "Barry Clemens": [
+   {
+    "kind": "partner",
+    "name": "Patty Clemens",
+    "relation": "wife"
+   }
+  ],
+  "Barry Taylor": [
+   {
+    "kind": "partner",
+    "name": "Jill Taylor",
+    "relation": "wife"
+   }
+  ],
+  "Beatrice Carver": [
+   {
+    "kind": "child",
+    "name": "Amelia Carver",
+    "relation": "child"
+   }
+  ],
+  "Beau Caraway": [
+   {
+    "kind": "partner",
+    "name": "Leah Caraway",
+    "relation": "wife"
+   }
+  ],
+  "Beau Martinez": [
+   {
+    "kind": "parent",
+    "name": "David Martinez",
+    "relation": "parent"
+   }
+  ],
+  "Becca McMurdo": [
+   {
+    "kind": "partner",
+    "name": "John McMurdo",
+    "relation": "husband"
+   }
+  ],
+  "Becky Merring": [
+   {
+    "kind": "sibling",
+    "name": "Erin Merring",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Kim Merring",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Sasha Merring",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Paige Merring",
+    "relation": "parent"
+   }
+  ],
+  "Ben Bosco": [
+   {
+    "kind": "partner",
+    "name": "Joyce Bosco",
+    "relation": "wife"
+   }
+  ],
+  "Ben King": [
+   {
+    "kind": "parent",
+    "name": "Lisa King",
+    "relation": "parent"
+   }
+  ],
+  "Benjamin O'Leary": [
+   {
+    "kind": "sibling",
+    "name": "Ruth O'Leary",
+    "relation": "sibling"
+   }
+  ],
+  "Beth Burton": [
+   {
+    "kind": "partner",
+    "name": "John Burton",
+    "relation": "husband"
+   }
+  ],
+  "Beth Monroe": [
+   {
+    "kind": "parent",
+    "name": "Ken Monroe",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Liz Monroe",
+    "relation": "parent"
+   }
+  ],
+  "Beth O'Brien": [
+   {
+    "kind": "partner",
+    "name": "Greg O'Brien",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Sarah O'Brien",
+    "relation": "child"
+   }
+  ],
+  "Betsey Parker": [
+   {
+    "kind": "sibling",
+    "name": "Maya Bennett",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Dell Parker",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Heather Parker",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Naomi Bennett",
+    "relation": "parent"
+   },
+   {
+    "kind": "family",
+    "name": "Wendell Parker",
+    "relation": "great-grandfather"
+   },
+   {
+    "kind": "family",
+    "name": "Olivia Davis",
+    "relation": "niece"
+   },
+   {
+    "kind": "family",
+    "name": "Monica Bratton",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Fillmore Davis",
+    "relation": "brother-in-law"
+   },
+   {
+    "kind": "family",
+    "name": "Sam Bennett",
+    "relation": "stepfather"
+   }
+  ],
+  "Betty Johnson": [
+   {
+    "kind": "partner",
+    "name": "Jim Johnson",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Melanie Reynolds",
+    "relation": "child"
+   },
+   {
+    "kind": "family",
+    "name": "Noah Reynolds",
+    "relation": "son-in-law"
+   }
+  ],
+  "Betty Kenner": [
+   {
+    "kind": "partner",
+    "name": "Vincent Kenner",
+    "relation": "husband"
+   }
+  ],
+  "Betty Nelson": [
+   {
+    "kind": "parent",
+    "name": "Carol Dickinson",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "John Dickinson",
+    "relation": "parent"
+   }
+  ],
+  "Bill Adams": [
+   {
+    "kind": "partner",
+    "name": "Holly Adams",
+    "relation": "wife"
+   }
+  ],
+  "Billy Best": [
+   {
+    "kind": "partner",
+    "name": "Allie Best",
+    "relation": "wife"
+   },
+   {
+    "kind": "parent",
+    "name": "Patty Best",
+    "relation": "parent"
+   },
+   {
+    "kind": "family",
+    "name": "Charlotte Best",
+    "relation": "niece"
+   },
+   {
+    "kind": "family",
+    "name": "Bo Best",
+    "relation": "uncle"
+   },
+   {
+    "kind": "family",
+    "name": "Herb Best",
+    "relation": "uncle"
+   }
+  ],
+  "Blair Vinson": [
+   {
+    "kind": "partner",
+    "name": "Tom Vinson",
+    "relation": "husband"
+   }
+  ],
+  "Bo Best": [
+   {
+    "kind": "sibling",
+    "name": "Patty Best",
+    "relation": "sibling"
+   },
+   {
+    "kind": "family",
+    "name": "Billy Best",
+    "relation": "nephew"
+   },
+   {
+    "kind": "family",
+    "name": "Allie Best",
+    "relation": "niece"
+   },
+   {
+    "kind": "family",
+    "name": "Charlotte Best",
+    "relation": "grand-niece"
+   },
+   {
+    "kind": "family",
+    "name": "Herb Best",
+    "relation": "family"
+   }
+  ],
+  "Bob Reeves": [
+   {
+    "kind": "partner",
+    "name": "Laura Reeves",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Robbie Reeves",
+    "relation": "child"
+   }
+  ],
+  "Bob Schwartz": [
+   {
+    "kind": "partner",
+    "name": "Georgie Schwartz",
+    "relation": "wife"
+   }
+  ],
+  "Bob Seibert": [
+   {
+    "kind": "partner",
+    "name": "Lea Seibert",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Scott Seibert",
+    "relation": "child"
+   }
+  ],
+  "Bobby Brinn": [
+   {
+    "kind": "parent",
+    "name": "Lisa Brinn",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "John Brinn",
+    "relation": "parent"
+   }
+  ],
+  "Bobby Corso": [
+   {
+    "kind": "partner",
+    "name": "Melissa Corso",
+    "relation": "wife"
+   }
+  ],
+  "Bobby Douglas": [
+   {
+    "kind": "parent",
+    "name": "Ted Douglas",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Barbara Douglas",
+    "relation": "parent"
+   }
+  ],
+  "Bonnie Crasnoff": [
+   {
+    "kind": "partner",
+    "name": "Danny (Into You Like a Train)",
+    "relation": "fiancé"
+   }
+  ],
+  "Brad Walker": [
+   {
+    "kind": "parent",
+    "name": "Jim Walker",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Dina Walker",
+    "relation": "parent"
+   }
+  ],
+  "Braden Morris": [
+   {
+    "kind": "parent",
+    "name": "David Morris",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Teresa Morris",
+    "relation": "parent"
+   }
+  ],
+  "Braden Tisch": [
+   {
+    "kind": "parent",
+    "name": "Nicole Tisch",
+    "relation": "parent"
+   }
+  ],
+  "Bradley Parker": [
+   {
+    "kind": "parent",
+    "name": "Hazel Parker",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Nick Parker",
+    "relation": "parent"
+   }
+  ],
+  "Brady Sullivan": [
+   {
+    "kind": "partner",
+    "name": "Kyle",
+    "relation": "domestic partner"
+   }
+  ],
+  "Brandi Edwards": [
+   {
+    "kind": "sibling",
+    "name": "Andi Edwards",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Gretchen Shaw",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Charley Edwards",
+    "relation": "parent"
+   }
+  ],
+  "Brandon Cole": [
+   {
+    "kind": "parent",
+    "name": "Patricia Cole",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Ron Cole",
+    "relation": "parent"
+   }
+  ],
+  "Brenda Bonaman": [
+   {
+    "kind": "partner",
+    "name": "Howard Bonaman",
+    "relation": "husband"
+   }
+  ],
+  "Brendon": [
+   {
+    "kind": "partner",
+    "name": "Melissa (The Hard Part)",
+    "relation": "wife"
+   }
+  ],
+  "Brett Gibson": [
+   {
+    "kind": "sibling",
+    "name": "Peter Gibson",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Sharon Gibson",
+    "relation": "parent"
+   }
+  ],
+  "Brett Loveman": [
+   {
+    "kind": "partner",
+    "name": "Hillary Loveman",
+    "relation": "wife"
+   }
+  ],
+  "Brian (I Feel the Earth Move)": [
+   {
+    "kind": "partner",
+    "name": "Karen",
+    "relation": "(ex-"
+   },
+   {
+    "kind": "child",
+    "name": "Danielle (I Feel the Earth Move)",
+    "relation": "child"
+   }
+  ],
+  "Brian (Physical Attraction... Chemical Reaction)": [
+   {
+    "kind": "parent",
+    "name": "Jane",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Don (Physical Attraction... Chemical Reaction)",
+    "relation": "parent"
+   }
+  ],
+  "Brian (Season 10)": [
+   {
+    "kind": "partner",
+    "name": "Sasha (Season 10)",
+    "relation": "wife"
+   }
+  ],
+  "Brian Danzinger": [
+   {
+    "kind": "parent",
+    "name": "Dorie Danzinger",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Ken Danzinger",
+    "relation": "parent"
+   }
+  ],
+  "Brian Jacobs": [
+   {
+    "kind": "partner",
+    "name": "Lisa Jacobs",
+    "relation": "wife, separated"
+   }
+  ],
+  "Brian Kristler": [
+   {
+    "kind": "parent",
+    "name": "Marla Kristler",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Dave Kristler",
+    "relation": "parent"
+   }
+  ],
+  "Brian Weston": [
+   {
+    "kind": "parent",
+    "name": "Daniel Weston",
+    "relation": "parent"
+   }
+  ],
+  "Brian Williams": [
+   {
+    "kind": "partner",
+    "name": "Patricia Williams",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Rory Williams",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Ariel Williams",
+    "relation": "child"
+   }
+  ],
+  "Brian Young": [
+   {
+    "kind": "parent",
+    "name": "Eric Young",
+    "relation": "parent"
+   }
+  ],
+  "Brie": [
+   {
+    "kind": "partner",
+    "name": "Heidi",
+    "relation": "wife"
+   }
+  ],
+  "Brooke James": [
+   {
+    "kind": "partner",
+    "name": "Greg James",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Mia James",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Parker James",
+    "relation": "child"
+   }
+  ],
+  "Bryan Wallace": [
+   {
+    "kind": "partner",
+    "name": "Mindy Wallace",
+    "relation": "wife"
+   }
+  ],
+  "Bryce Johnson": [
+   {
+    "kind": "parent",
+    "name": "Mr. Johnson",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Ms. Johnson",
+    "relation": "parent"
+   }
+  ],
+  "Cal Huang": [
+   {
+    "kind": "parent",
+    "name": "Eddie Huang",
+    "relation": "parent"
+   }
+  ],
+  "Caleb Hicks": [
+   {
+    "kind": "partner",
+    "name": "Anna Williams",
+    "relation": "fiancée"
+   },
+   {
+    "kind": "parent",
+    "name": "Sue Hicks",
+    "relation": "parent"
+   }
+  ],
+  "Cami Davis": [
+   {
+    "kind": "partner",
+    "name": "Allan",
+    "relation": "husband"
+   }
+  ],
+  "Camille Travis": [
+   {
+    "kind": "parent",
+    "name": "Arlene Travis",
+    "relation": "parent"
+   },
+   {
+    "kind": "family",
+    "name": "Richard Webber",
+    "relation": "uncle"
+   },
+   {
+    "kind": "family",
+    "name": "Adele Webber",
+    "relation": "aunt"
+   }
+  ],
+  "Cara McAdams": [
+   {
+    "kind": "partner",
+    "name": "Carlos McAdams",
+    "relation": "husband"
+   }
+  ],
+  "Carl (Second Choices)": [
+   {
+    "kind": "partner",
+    "name": "Lucia",
+    "relation": "wife"
+   }
+  ],
+  "Carl Holcomb": [
+   {
+    "kind": "family",
+    "name": "David Holcomb",
+    "relation": "nephew"
+   }
+  ],
+  "Carmen Alvarez": [
+   {
+    "kind": "child",
+    "name": "Enzo Alvarez",
+    "relation": "child"
+   }
+  ],
+  "Caroline Early": [
+   {
+    "kind": "parent",
+    "name": "Diane Early",
+    "relation": "parent"
+   }
+  ],
+  "Caroline Hodges": [
+   {
+    "kind": "parent",
+    "name": "Risa Hodges",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Mary Hodges",
+    "relation": "parent"
+   }
+  ],
+  "Carrie Sinclair": [
+   {
+    "kind": "partner",
+    "name": "Matt Sinclair",
+    "relation": "husband"
+   }
+  ],
+  "Casey": [
+   {
+    "kind": "parent",
+    "name": "Terri (The Hardest Part)",
+    "relation": "parent"
+   }
+  ],
+  "Casey (Things We Lost in the Fire)": [
+   {
+    "kind": "partner",
+    "name": "Ruth",
+    "relation": "wife"
+   }
+  ],
+  "Cash Keller": [
+   {
+    "kind": "parent",
+    "name": "Deedee Keller",
+    "relation": "parent"
+   },
+   {
+    "kind": "family",
+    "name": "Al Keller",
+    "relation": "uncle"
+   },
+   {
+    "kind": "family",
+    "name": "Tony Keller",
+    "relation": "uncle"
+   },
+   {
+    "kind": "family",
+    "name": "Jane Keller",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Frances Keller",
+    "relation": "cousin"
+   }
+  ],
+  "Cassidy Gardner": [
+   {
+    "kind": "child",
+    "name": "Henry Gardner",
+    "relation": "child"
+   }
+  ],
+  "Cathy Becker": [
+   {
+    "kind": "partner",
+    "name": "Mr. Becker",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Danny Becker",
+    "relation": "child"
+   }
+  ],
+  "Cathy Rogerson": [
+   {
+    "kind": "child",
+    "name": "Nina Rogerson",
+    "relation": "child"
+   }
+  ],
+  "Chandler Keen": [
+   {
+    "kind": "sibling",
+    "name": "Chelsea Keen",
+    "relation": "sibling"
+   }
+  ],
+  "Charissa Baer": [
+   {
+    "kind": "parent",
+    "name": "Cheryl Baer",
+    "relation": "parent"
+   }
+  ],
+  "Charles Hall": [
+   {
+    "kind": "parent",
+    "name": "Courtney Hall",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Doug Hall",
+    "relation": "parent"
+   }
+  ],
+  "Charles Webber": [
+   {
+    "kind": "partner",
+    "name": "Gail Webber",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Richard Webber",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Chris Webber",
+    "relation": "child"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Sabrina Webber",
+    "relation": "grandchild"
+   }
+  ],
+  "Charlie Connor": [
+   {
+    "kind": "partner",
+    "name": "Liz Connor",
+    "relation": "wife"
+   }
+  ],
+  "Charlie Mitchell": [
+   {
+    "kind": "partner",
+    "name": "Lisa Mitchell",
+    "relation": "wife"
+   }
+  ],
+  "Charlie Peterson": [
+   {
+    "kind": "parent",
+    "name": "June Peterson",
+    "relation": "parent"
+   }
+  ],
+  "Charlotte Russell": [
+   {
+    "kind": "sibling",
+    "name": "Lucy Russell",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Julie Russell",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Emily Russell",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Kate Russell",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Tom Russell",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Dorie Russell",
+    "relation": "parent"
+   }
+  ],
+  "Chelsea Keen": [
+   {
+    "kind": "sibling",
+    "name": "Chandler Keen",
+    "relation": "sibling"
+   }
+  ],
+  "Cheryl Giles": [
+   {
+    "kind": "partner",
+    "name": "Doug Giles",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Wynnie Giles",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Hank Giles",
+    "relation": "child"
+   }
+  ],
+  "Cheyenne Wood": [
+   {
+    "kind": "parent",
+    "name": "Mrs. Wood",
+    "relation": "parent"
+   }
+  ],
+  "Chloe Yasuda": [
+   {
+    "kind": "sibling",
+    "name": "Mika Yasuda",
+    "relation": "sibling"
+   }
+  ],
+  "Chris (Season 11)": [
+   {
+    "kind": "child",
+    "name": "Lily",
+    "relation": "child"
+   }
+  ],
+  "Christopher Daniels": [
+   {
+    "kind": "parent",
+    "name": "Cynthia Daniels",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Ken Daniels",
+    "relation": "parent"
+   }
+  ],
+  "Christopher Shepherd": [
+   {
+    "kind": "sibling",
+    "name": "Scout Derek Shepherd Lincoln",
+    "relation": "half-brother"
+   },
+   {
+    "kind": "parent",
+    "name": "Amelia Shepherd",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Ryan Kerrigan",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Carolyn Shepherd",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Mr. Shepherd",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "family",
+    "name": "Derek Shepherd",
+    "relation": "uncle"
+   },
+   {
+    "kind": "family",
+    "name": "Nancy Shepherd",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Meredith Grey",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Kathleen Shepherd",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Liz Shepherd",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Zola Grey Shepherd",
+    "relation": "cousin"
+   },
+   {
+    "kind": "family",
+    "name": "Derek Bailey Shepherd",
+    "relation": "cousin"
+   },
+   {
+    "kind": "family",
+    "name": "Ellis Shepherd",
+    "relation": "cousin"
+   },
+   {
+    "kind": "family",
+    "name": "Lucas Adams",
+    "relation": "cousin"
+   },
+   {
+    "kind": "family",
+    "name": "Addison Forbes Montgomery",
+    "relation": "godmother"
+   }
+  ],
+  "Chuck Rubin": [
+   {
+    "kind": "sibling",
+    "name": "Gary Rubin",
+    "relation": "sibling"
+   }
+  ],
+  "Chuck Thompson": [
+   {
+    "kind": "partner",
+    "name": "Roxanne",
+    "relation": "ex-fiancée"
+   }
+  ],
+  "Claire (Private Practice)": [
+   {
+    "kind": "partner",
+    "name": "Irwin",
+    "relation": "husband"
+   }
+  ],
+  "Claire Conway": [
+   {
+    "kind": "family",
+    "name": "Gabe",
+    "relation": "nephew"
+   },
+   {
+    "kind": "family",
+    "name": "Eli",
+    "relation": "nephew"
+   }
+  ],
+  "Claire Nolan": [
+   {
+    "kind": "parent",
+    "name": "Gwen Nolan",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Tim Nolan",
+    "relation": "parent"
+   }
+  ],
+  "Claire Rice": [
+   {
+    "kind": "parent",
+    "name": "Tina Rice",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Mr. Rice",
+    "relation": "parent"
+   }
+  ],
+  "Claire Solomon": [
+   {
+    "kind": "partner",
+    "name": "Wade Solomon",
+    "relation": "husband"
+   }
+  ],
+  "Clara Greene": [
+   {
+    "kind": "partner",
+    "name": "Sean Greene",
+    "relation": "husband"
+   }
+  ],
+  "Claude Markham": [
+   {
+    "kind": "child",
+    "name": "Naomi Markham",
+    "relation": "child"
+   }
+  ],
+  "Claudine": [
+   {
+    "kind": "sibling",
+    "name": "Lorraine (A Step Too Far)",
+    "relation": "sibling"
+   },
+   {
+    "kind": "family",
+    "name": "Elliott",
+    "relation": "brother-in-law"
+   }
+  ],
+  "Clementine": [
+   {
+    "kind": "parent",
+    "name": "Terri (All You Need is Love)",
+    "relation": "parent"
+   }
+  ],
+  "Clervie Martin": [
+   {
+    "kind": "parent",
+    "name": "Dana Martin",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Peter Martin",
+    "relation": "parent"
+   }
+  ],
+  "Cody": [
+   {
+    "kind": "parent",
+    "name": "Andrea (Another Second Chance)",
+    "relation": "parent"
+   }
+  ],
+  "Colette Huckaby": [
+   {
+    "kind": "partner",
+    "name": "Ty Huckaby",
+    "relation": "husband"
+   }
+  ],
+  "Colin Anderson": [
+   {
+    "kind": "parent",
+    "name": "Seamus Anderson",
+    "relation": "parent"
+   }
+  ],
+  "Colin Renfield": [
+   {
+    "kind": "partner",
+    "name": "Lucy Renfield",
+    "relation": "wife"
+   }
+  ],
+  "Connor Marwood": [
+   {
+    "kind": "parent",
+    "name": "Tia Marwood",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Brandon Marwood",
+    "relation": "parent"
+   }
+  ],
+  "Cora James": [
+   {
+    "kind": "family",
+    "name": "Sally James",
+    "relation": "aunt"
+   }
+  ],
+  "Corban Gregory": [
+   {
+    "kind": "sibling",
+    "name": "Leticia Gregory",
+    "relation": "sibling"
+   }
+  ],
+  "Corinne Bennett": [
+   {
+    "kind": "sibling",
+    "name": "Sam Bennett",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Dee Bennett",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Raymond McCray",
+    "relation": "estranged"
+   },
+   {
+    "kind": "family",
+    "name": "Naomi Bennett",
+    "relation": "sister-in-law"
+   },
+   {
+    "kind": "family",
+    "name": "Maya Bennett",
+    "relation": "niece"
+   },
+   {
+    "kind": "family",
+    "name": "Olivia Davis",
+    "relation": "grand-niece"
+   }
+  ],
+  "Courtney Hall": [
+   {
+    "kind": "partner",
+    "name": "Doug Hall",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Charles Hall",
+    "relation": "child"
+   }
+  ],
+  "Curtis Donovan": [
+   {
+    "kind": "partner",
+    "name": "Sally Donovan",
+    "relation": "wife"
+   }
+  ],
+  "Cynthia": [
+   {
+    "kind": "child",
+    "name": "Seth",
+    "relation": "child"
+   }
+  ],
+  "Cynthia Daniels": [
+   {
+    "kind": "partner",
+    "name": "Ken Daniels",
+    "relation": "husband, separated"
+   },
+   {
+    "kind": "child",
+    "name": "Christopher Daniels",
+    "relation": "child"
+   }
+  ],
+  "Dalton Marks": [
+   {
+    "kind": "partner",
+    "name": "Karen Marks",
+    "relation": "wife"
+   }
+  ],
+  "Dan Gates": [
+   {
+    "kind": "partner",
+    "name": "Mrs. Gates",
+    "relation": "wife"
+   }
+  ],
+  "Dana Nelson": [
+   {
+    "kind": "partner",
+    "name": "Ron Nelson",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Sarah Nelson",
+    "relation": "child"
+   }
+  ],
+  "Daniel Campbell": [
+   {
+    "kind": "partner",
+    "name": "Polly Campbell",
+    "relation": "wife"
+   }
+  ],
+  "Daniel Cobb": [
+   {
+    "kind": "partner",
+    "name": "Allison Cobb",
+    "relation": "wife"
+   }
+  ],
+  "Daniel Kiefer": [
+   {
+    "kind": "sibling",
+    "name": "Emma Kiefer",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Mason Kiefer",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Laurie Kiefer",
+    "relation": "parent"
+   }
+  ],
+  "Daniel Lima": [
+   {
+    "kind": "partner",
+    "name": "Angela Lima",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Fernanda Lima",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Rafael Lima",
+    "relation": "child"
+   }
+  ],
+  "Danielle Palmer": [
+   {
+    "kind": "parent",
+    "name": "Susanna Palmer",
+    "relation": "parent"
+   }
+  ],
+  "Danny": [
+   {
+    "kind": "sibling",
+    "name": "Kathy (With or Without You)",
+    "relation": "sibling"
+   }
+  ],
+  "Danny Becker": [
+   {
+    "kind": "parent",
+    "name": "Cathy Becker",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Mr. Becker",
+    "relation": "parent"
+   }
+  ],
+  "Danny Wilson": [
+   {
+    "kind": "partner",
+    "name": "Susannah Wilson",
+    "relation": "wife"
+   }
+  ],
+  "Danny Young": [
+   {
+    "kind": "parent",
+    "name": "Noah Young",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Heather Young",
+    "relation": "parent"
+   }
+  ],
+  "Daphne": [
+   {
+    "kind": "child",
+    "name": "David",
+    "relation": "child"
+   }
+  ],
+  "Darcy": [
+   {
+    "kind": "child",
+    "name": "Melanie",
+    "relation": "child"
+   }
+  ],
+  "Daron Rousakis": [
+   {
+    "kind": "child",
+    "name": "Gracie Rousakis",
+    "relation": "child"
+   }
+  ],
+  "Darren Covington": [
+   {
+    "kind": "parent",
+    "name": "Kevin Covington",
+    "relation": "parent"
+   }
+  ],
+  "Darren Larsen": [
+   {
+    "kind": "partner",
+    "name": "Michelle Larsen",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Tammy Larsen",
+    "relation": "child"
+   }
+  ],
+  "Dave Morton": [
+   {
+    "kind": "partner",
+    "name": "Heather Morton",
+    "relation": "wife"
+   }
+  ],
+  "Dave Oyadomari": [
+   {
+    "kind": "partner",
+    "name": "Tammi Oyadomari",
+    "relation": "wife"
+   }
+  ],
+  "Dave Walker": [
+   {
+    "kind": "partner",
+    "name": "Kendra Walker",
+    "relation": "wife"
+   }
+  ],
+  "David Holcomb": [
+   {
+    "kind": "family",
+    "name": "Carl Holcomb",
+    "relation": "uncle"
+   }
+  ],
+  "David Lasher": [
+   {
+    "kind": "partner",
+    "name": "Laurie Lasher",
+    "relation": "wife"
+   }
+  ],
+  "David Oldroyd": [
+   {
+    "kind": "parent",
+    "name": "Mrs. Oldroyd",
+    "relation": "parent"
+   }
+  ],
+  "David Walker": [
+   {
+    "kind": "parent",
+    "name": "Gloria Walker",
+    "relation": "parent"
+   },
+   {
+    "kind": "child",
+    "name": "Stevie Walker",
+    "relation": "child"
+   }
+  ],
+  "Daya Burman": [
+   {
+    "kind": "parent",
+    "name": "Samar Burman",
+    "relation": "parent"
+   }
+  ],
+  "Dayna Rutledge": [
+   {
+    "kind": "partner",
+    "name": "Peggy Knox",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Rose (Searching for the Ghost)",
+    "relation": "child"
+   }
+  ],
+  "Dean Miller": [
+   {
+    "kind": "sibling",
+    "name": "Yemi Miller",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Ifeya Miller",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Bill Miller (Character)",
+    "relation": "parent"
+   },
+   {
+    "kind": "child",
+    "name": "Pruitt Arike Miller-Warren",
+    "relation": "child"
+   }
+  ],
+  "Dean Miller (Private Practice)": [
+   {
+    "kind": "parent",
+    "name": "Robin Miller",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Mark Miller",
+    "relation": "parent"
+   }
+  ],
+  "Deborah Fleiss": [
+   {
+    "kind": "partner",
+    "name": "Neal Hannigan",
+    "relation": "ex-fiancé"
+   }
+  ],
+  "Debra Diamanti": [
+   {
+    "kind": "parent",
+    "name": "Ed Diamanti",
+    "relation": "parent"
+   }
+  ],
+  "Deedee Keller": [
+   {
+    "kind": "sibling",
+    "name": "Al Keller",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Tony Keller",
+    "relation": "sibling"
+   },
+   {
+    "kind": "child",
+    "name": "Cash Keller",
+    "relation": "child"
+   },
+   {
+    "kind": "family",
+    "name": "Frances Keller",
+    "relation": "niece"
+   },
+   {
+    "kind": "family",
+    "name": "Jane Keller",
+    "relation": "sister-in-law"
+   }
+  ],
+  "Denny Duquette, Jr.": [
+   {
+    "kind": "partner",
+    "name": "Izzie Stevens",
+    "relation": "fiancée"
+   },
+   {
+    "kind": "parent",
+    "name": "Dennison Duquette, Sr.",
+    "relation": "parent"
+   }
+  ],
+  "Derek Bailey Shepherd": [
+   {
+    "kind": "sibling",
+    "name": "Zola Grey Shepherd",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Ellis Shepherd",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Derek Shepherd",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Meredith Grey",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Thatcher Grey",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Ellis Grey",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Carolyn Shepherd",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Mr. Shepherd",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "family",
+    "name": "Lexie Grey",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Maggie Pierce",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Molly Grey-Thompson",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Amelia Shepherd",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Nancy Shepherd",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Kathleen Shepherd",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Liz Shepherd",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Cristina Yang",
+    "relation": "godmother"
+   },
+   {
+    "kind": "family",
+    "name": "Laura Grey-Thompson",
+    "relation": "cousin"
+   },
+   {
+    "kind": "family",
+    "name": "Christopher Shepherd",
+    "relation": "cousin"
+   },
+   {
+    "kind": "family",
+    "name": "Scout Derek Shepherd Lincoln",
+    "relation": "cousin"
+   },
+   {
+    "kind": "family",
+    "name": "Lucas Adams",
+    "relation": "cousin"
+   }
+  ],
+  "Devo Friedman": [
+   {
+    "kind": "parent",
+    "name": "Sam Friedman",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Doris Friedman",
+    "relation": "parent"
+   }
+  ],
+  "Diamond Thompson": [
+   {
+    "kind": "parent",
+    "name": "Marion Thompson",
+    "relation": "parent"
+   }
+  ],
+  "Diane Pierce": [
+   {
+    "kind": "partner",
+    "name": "Bill Pierce",
+    "relation": "ex-husband"
+   },
+   {
+    "kind": "child",
+    "name": "Maggie Pierce",
+    "relation": "child"
+   }
+  ],
+  "Diego (In the Air Tonight)": [
+   {
+    "kind": "parent",
+    "name": "Marisela",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Bryan",
+    "relation": "parent"
+   }
+  ],
+  "Dominic Zicaro": [
+   {
+    "kind": "sibling",
+    "name": "Mike Zicaro",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Tommy Zicaro",
+    "relation": "sibling"
+   }
+  ],
+  "Don (Invasion)": [
+   {
+    "kind": "child",
+    "name": "Jeanie",
+    "relation": "child"
+   }
+  ],
+  "Donald Mercer": [
+   {
+    "kind": "partner",
+    "name": "Marie Mercer",
+    "relation": "wife"
+   }
+  ],
+  "Donna Gibson": [
+   {
+    "kind": "partner",
+    "name": "Vicky Gibson",
+    "relation": "wife"
+   }
+  ],
+  "Donna Kaufman": [
+   {
+    "kind": "partner",
+    "name": "Victor Kaufman",
+    "relation": "husband"
+   }
+  ],
+  "Donnie": [
+   {
+    "kind": "parent",
+    "name": "Louise (Family Affair)",
+    "relation": "parent"
+   }
+  ],
+  "Dorian Cardenas": [
+   {
+    "kind": "parent",
+    "name": "Andres Cardenas",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Valeria Cardenas",
+    "relation": "parent"
+   }
+  ],
+  "Dorie Russell": [
+   {
+    "kind": "partner",
+    "name": "Tom Russell",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Julie Russell",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Kate Russell",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Lucy Russell",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Charlotte Russell",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Emily Russell",
+    "relation": "child"
+   }
+  ],
+  "Doug": [
+   {
+    "kind": "partner",
+    "name": "Carol",
+    "relation": "wife"
+   }
+  ],
+  "Doug (Hook, Line and Sinner)": [
+   {
+    "kind": "parent",
+    "name": "Walter (Hook, Line and Sinner)",
+    "relation": "parent"
+   }
+  ],
+  "Doug Adams": [
+   {
+    "kind": "partner",
+    "name": "Karen Adams",
+    "relation": "wife"
+   }
+  ],
+  "Doug Giles": [
+   {
+    "kind": "partner",
+    "name": "Cheryl Giles",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Wynnie Giles",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Hank Giles",
+    "relation": "child"
+   }
+  ],
+  "Doug Millin": [
+   {
+    "kind": "sibling",
+    "name": "Jules Millin",
+    "relation": "sibling"
+   }
+  ],
+  "Douglas Hall": [
+   {
+    "kind": "partner",
+    "name": "Elizabeth Hall",
+    "relation": "wife"
+   }
+  ],
+  "Drea Spencer": [
+   {
+    "kind": "sibling",
+    "name": "Missy Spencer",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Jasmine Spencer",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Gary Spencer",
+    "relation": "parent"
+   }
+  ],
+  "Drew McNeil": [
+   {
+    "kind": "parent",
+    "name": "Lindsay McNeil",
+    "relation": "parent"
+   }
+  ],
+  "Duncan Mischer": [
+   {
+    "kind": "partner",
+    "name": "Zach Mischer",
+    "relation": "husband"
+   }
+  ],
+  "Duncan Pailey": [
+   {
+    "kind": "parent",
+    "name": "David Pailey",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Lauren Pailey",
+    "relation": "parent"
+   }
+  ],
+  "Dylan": [
+   {
+    "kind": "sibling",
+    "name": "Jack (Where Do We Go From Here)",
+    "relation": "sibling"
+   }
+  ],
+  "Dylan Gatlin": [
+   {
+    "kind": "parent",
+    "name": "Aaron Gatlin",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Jenna Gatlin",
+    "relation": "parent"
+   }
+  ],
+  "Ed Diamanti": [
+   {
+    "kind": "child",
+    "name": "Debra Diamanti",
+    "relation": "child"
+   }
+  ],
+  "Edward Levangie": [
+   {
+    "kind": "child",
+    "name": "Mary Levangie",
+    "relation": "child"
+   }
+  ],
+  "Edward Squire": [
+   {
+    "kind": "child",
+    "name": "Conner Squire",
+    "relation": "child"
+   }
+  ],
+  "Eleanor Bergin": [
+   {
+    "kind": "partner",
+    "name": "Ronald Bergin",
+    "relation": "husband"
+   }
+  ],
+  "Eleanor Davis": [
+   {
+    "kind": "partner",
+    "name": "Larry Davis",
+    "relation": "ex-husband"
+   }
+  ],
+  "Elena Bailey": [
+   {
+    "kind": "partner",
+    "name": "William Bailey",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Miranda Bailey",
+    "relation": "child"
+   },
+   {
+    "kind": "grandchild",
+    "name": "William George Bailey Jones",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Joseph Warren",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Pruitt Arike Miller-Warren",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "family",
+    "name": "Claire",
+    "relation": "family"
+   },
+   {
+    "kind": "family",
+    "name": "Ben Warren",
+    "relation": "son-in-law"
+   }
+  ],
+  "Elena Debray": [
+   {
+    "kind": "parent",
+    "name": "Jennifer Debray",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Ronald Debray",
+    "relation": "parent"
+   }
+  ],
+  "Elena Stone": [
+   {
+    "kind": "partner",
+    "name": "Steven Stone",
+    "relation": "husband"
+   }
+  ],
+  "Elham Farid": [
+   {
+    "kind": "child",
+    "name": "Safi Farid",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Yusuf Farid",
+    "relation": "child"
+   }
+  ],
+  "Elisa": [
+   {
+    "kind": "sibling",
+    "name": "Carlos",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Diego",
+    "relation": "parent"
+   }
+  ],
+  "Elisa Tang": [
+   {
+    "kind": "parent",
+    "name": "Kathleen Tang",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Luke Tang",
+    "relation": "parent"
+   }
+  ],
+  "Elise Wilson": [
+   {
+    "kind": "partner",
+    "name": "Kurt Wilson",
+    "relation": "partner"
+   }
+  ],
+  "Elisha": [
+   {
+    "kind": "partner",
+    "name": "Esau Ajawke",
+    "relation": "fiancé"
+   }
+  ],
+  "Elizabeth Hall": [
+   {
+    "kind": "partner",
+    "name": "Douglas Hall",
+    "relation": "husband"
+   }
+  ],
+  "Ella Nelstadt": [
+   {
+    "kind": "parent",
+    "name": "Danny Nelstadt",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Frank Nelstadt",
+    "relation": "parent"
+   }
+  ],
+  "Ellie Ratigan": [
+   {
+    "kind": "partner",
+    "name": "Joanne Ratigan",
+    "relation": "wife"
+   }
+  ],
+  "Elliott Calhoun": [
+   {
+    "kind": "partner",
+    "name": "Finley Calhoun",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Jasper Calhoun",
+    "relation": "child"
+   }
+  ],
+  "Elliott Meyer": [
+   {
+    "kind": "sibling",
+    "name": "Jill Meyer",
+    "relation": "sibling"
+   }
+  ],
+  "Elsie Clatch": [
+   {
+    "kind": "partner",
+    "name": "Lewis Clatch",
+    "relation": "husband"
+   }
+  ],
+  "Elyse Cruse": [
+   {
+    "kind": "partner",
+    "name": "Vince Cruse",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Rose Cruse",
+    "relation": "child"
+   }
+  ],
+  "Emery James": [
+   {
+    "kind": "parent",
+    "name": "Hazel James",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Nate James",
+    "relation": "parent"
+   }
+  ],
+  "Emily": [
+   {
+    "kind": "sibling",
+    "name": "Sarah Freemont",
+    "relation": "sibling"
+   }
+  ],
+  "Emily Jensen": [
+   {
+    "kind": "partner",
+    "name": "Corey Jensen",
+    "relation": "husband"
+   }
+  ],
+  "Emily Russell": [
+   {
+    "kind": "sibling",
+    "name": "Charlotte Russell",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Julie Russell",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Lucy Russell",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Kate Russell",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Tom Russell",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Dorie Russell",
+    "relation": "parent"
+   }
+  ],
+  "Emily Stinson": [
+   {
+    "kind": "parent",
+    "name": "Duncan Stinson",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Melinda Stinson",
+    "relation": "parent"
+   }
+  ],
+  "Emma Anderson": [
+   {
+    "kind": "sibling",
+    "name": "Holly Anderson",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Mr. Anderson",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Mrs. Anderson",
+    "relation": "parent"
+   }
+  ],
+  "Emma Carroll": [
+   {
+    "kind": "partner",
+    "name": "Martin Carroll",
+    "relation": "partner"
+   }
+  ],
+  "Emma Correa": [
+   {
+    "kind": "partner",
+    "name": "Nadi Correa",
+    "relation": "wife"
+   }
+  ],
+  "Emma Kiefer": [
+   {
+    "kind": "sibling",
+    "name": "Daniel Kiefer",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Mason Kiefer",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Laurie Kiefer",
+    "relation": "parent"
+   }
+  ],
+  "Emmett Lawson": [
+   {
+    "kind": "partner",
+    "name": "Brenda Lawson",
+    "relation": "wife"
+   }
+  ],
+  "Enzo Alvarez": [
+   {
+    "kind": "parent",
+    "name": "Carmen Alvarez",
+    "relation": "parent"
+   }
+  ],
+  "Eric Sanborn": [
+   {
+    "kind": "parent",
+    "name": "Holly Sanborn",
+    "relation": "parent"
+   }
+  ],
+  "Eric Sterling": [
+   {
+    "kind": "parent",
+    "name": "Martin Sterling",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Danisha Sterling",
+    "relation": "parent"
+   }
+  ],
+  "Erica Warner": [
+   {
+    "kind": "child",
+    "name": "Mason Warner",
+    "relation": "child"
+   }
+  ],
+  "Erin Banks": [
+   {
+    "kind": "sibling",
+    "name": "Abby Banks",
+    "relation": "sibling"
+   }
+  ],
+  "Erin Merring": [
+   {
+    "kind": "sibling",
+    "name": "Becky Merring",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Kim Merring",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Sasha Merring",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Paige Merring",
+    "relation": "parent"
+   }
+  ],
+  "Erin Miller": [
+   {
+    "kind": "parent",
+    "name": "Gary Miller",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Denise Miller",
+    "relation": "parent"
+   }
+  ],
+  "Erin Shandley": [
+   {
+    "kind": "parent",
+    "name": "Jack Shandley",
+    "relation": "parent"
+   }
+  ],
+  "Esau Ajawke": [
+   {
+    "kind": "partner",
+    "name": "Elisha",
+    "relation": "fiancée"
+   }
+  ],
+  "Esme Sorento": [
+   {
+    "kind": "partner",
+    "name": "Jed Sorento",
+    "relation": "husband"
+   }
+  ],
+  "Ethan Dawson": [
+   {
+    "kind": "parent",
+    "name": "Paul Dawson",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Rachel Dawson",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Nancy Dawson",
+    "relation": "grandparent"
+   }
+  ],
+  "Evan Dawson": [
+   {
+    "kind": "parent",
+    "name": "Lynn Jarvey",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Frank Dawson",
+    "relation": "parent"
+   },
+   {
+    "kind": "family",
+    "name": "Ted Jarvey",
+    "relation": "stepfather"
+   }
+  ],
+  "Evelyn Hunt": [
+   {
+    "kind": "child",
+    "name": "Owen Hunt",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Megan Hunt",
+    "relation": "child"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Farouk Shami Hunt",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Leo Hunt",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Allison Hunt",
+    "relation": "grandchild"
+   }
+  ],
+  "Evelyn Yu": [
+   {
+    "kind": "parent",
+    "name": "Barbara Yu",
+    "relation": "parent"
+   }
+  ],
+  "Farouk Shami Hunt": [
+   {
+    "kind": "parent",
+    "name": "Megan Hunt",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Evelyn Hunt",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "family",
+    "name": "Owen Hunt",
+    "relation": "uncle"
+   },
+   {
+    "kind": "family",
+    "name": "Leo Hunt",
+    "relation": "cousin"
+   },
+   {
+    "kind": "family",
+    "name": "Allison Hunt",
+    "relation": "cousin"
+   }
+  ],
+  "Father Christopher": [
+   {
+    "kind": "family",
+    "name": "Betsy",
+    "relation": "niece"
+   }
+  ],
+  "Fernanda Lima": [
+   {
+    "kind": "sibling",
+    "name": "Rafael Lima",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Daniel Lima",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Angela Lima",
+    "relation": "parent"
+   }
+  ],
+  "Flor Medina": [
+   {
+    "kind": "parent",
+    "name": "Laura Medina",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Mateo Medina",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Gloria Medina",
+    "relation": "grandparent"
+   }
+  ],
+  "Frances": [
+   {
+    "kind": "partner",
+    "name": "Henry",
+    "relation": "husband"
+   }
+  ],
+  "Frances Keller": [
+   {
+    "kind": "parent",
+    "name": "Tony Keller",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Jane Keller",
+    "relation": "parent"
+   },
+   {
+    "kind": "family",
+    "name": "Deedee Keller",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Al Keller",
+    "relation": "uncle"
+   },
+   {
+    "kind": "family",
+    "name": "Cash Keller",
+    "relation": "cousin"
+   }
+  ],
+  "Frances Wilder": [
+   {
+    "kind": "child",
+    "name": "Pete Wilder",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Adam Wilder",
+    "relation": "child"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Lucas Wilder",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "family",
+    "name": "Violet Turner",
+    "relation": "daughter-in-law"
+   },
+   {
+    "kind": "family",
+    "name": "Anna Wilder",
+    "relation": "daughter-in-law"
+   }
+  ],
+  "Francesca McNeil": [
+   {
+    "kind": "sibling",
+    "name": "Ivy McNeil",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Lincoln McNeil",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Sabine McNeil",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Jon McNeil",
+    "relation": "parent"
+   }
+  ],
+  "Frank Nelstadt": [
+   {
+    "kind": "partner",
+    "name": "Danny Nelstadt",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Ella Nelstadt",
+    "relation": "child"
+   }
+  ],
+  "Frank Shavelson": [
+   {
+    "kind": "parent",
+    "name": "Frankie Shavelson",
+    "relation": "parent"
+   }
+  ],
+  "Frankie Baner": [
+   {
+    "kind": "parent",
+    "name": "Rachelle Baner",
+    "relation": "parent"
+   }
+  ],
+  "Frankie Morris": [
+   {
+    "kind": "parent",
+    "name": "Aaron Morris",
+    "relation": "parent"
+   }
+  ],
+  "Frankie Shavelson": [
+   {
+    "kind": "child",
+    "name": "Frank Shavelson",
+    "relation": "child"
+   }
+  ],
+  "Gabby Mims": [
+   {
+    "kind": "parent",
+    "name": "Natasha Mims",
+    "relation": "parent"
+   }
+  ],
+  "Gabe Samuels": [
+   {
+    "kind": "partner",
+    "name": "Doris Samuels",
+    "relation": "wife"
+   }
+  ],
+  "Gabriella Rivera": [
+   {
+    "kind": "parent",
+    "name": "Luis Rivera",
+    "relation": "parent"
+   }
+  ],
+  "Gage Dean": [
+   {
+    "kind": "parent",
+    "name": "Beth Dean",
+    "relation": "parent"
+   }
+  ],
+  "Gail Webber": [
+   {
+    "kind": "partner",
+    "name": "Charles Webber",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Richard Webber",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Chris Webber",
+    "relation": "child"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Sabrina Webber",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "family",
+    "name": "Adele Webber",
+    "relation": "daughter-in-law"
+   },
+   {
+    "kind": "family",
+    "name": "Catherine Fox",
+    "relation": "daughter-in-law"
+   },
+   {
+    "kind": "family",
+    "name": "Jackson Avery",
+    "relation": "step-grandson"
+   },
+   {
+    "kind": "family",
+    "name": "Samuel Norbert Avery",
+    "relation": "step-great-grandson"
+   },
+   {
+    "kind": "family",
+    "name": "Harriet Kepner-Avery",
+    "relation": "step-great-granddaughter"
+   }
+  ],
+  "Gary Clark": [
+   {
+    "kind": "partner",
+    "name": "Alison Clark (Sympathy for the Parents)",
+    "relation": "wife"
+   }
+  ],
+  "Gary Walton": [
+   {
+    "kind": "parent",
+    "name": "Elaine Walton",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Joel Walton",
+    "relation": "parent"
+   }
+  ],
+  "Georgia Arkins": [
+   {
+    "kind": "parent",
+    "name": "Cody Arkins",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Shenai Arkins",
+    "relation": "parent"
+   }
+  ],
+  "Georgia Fisher": [
+   {
+    "kind": "sibling",
+    "name": "Barbara Davis",
+    "relation": "sibling"
+   },
+   {
+    "kind": "child",
+    "name": "Julian Fisher",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Morgan Fisher",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Kara Fisher",
+    "relation": "child"
+   },
+   {
+    "kind": "family",
+    "name": "Lynne Fisher",
+    "relation": "family"
+   },
+   {
+    "kind": "family",
+    "name": "Jason (I Ain't No Miracle Worker)",
+    "relation": "family"
+   }
+  ],
+  "Georgia King-Freedman": [
+   {
+    "kind": "sibling",
+    "name": "Mason Warner",
+    "relation": "half-brother"
+   },
+   {
+    "kind": "sibling",
+    "name": "Caroline King-Freedman",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Rachel King-Freedman",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Cooper Freedman",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Charlotte King",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Lawrence Freedman",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Myra Freedman",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Augusta King",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "\"Big Daddy\" King",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "family",
+    "name": "Duke King",
+    "relation": "uncle"
+   },
+   {
+    "kind": "family",
+    "name": "Landry King",
+    "relation": "uncle"
+   }
+  ],
+  "Georgie Schwartz": [
+   {
+    "kind": "partner",
+    "name": "Bob Schwartz",
+    "relation": "husband"
+   }
+  ],
+  "Gerald Lien": [
+   {
+    "kind": "partner",
+    "name": "Gloria Lien",
+    "relation": "wife"
+   }
+  ],
+  "Gillian Mendelson": [
+   {
+    "kind": "partner",
+    "name": "Aaron Mendelson",
+    "relation": "husband"
+   }
+  ],
+  "Gina Thompson": [
+   {
+    "kind": "partner",
+    "name": "Jimmy Thompson",
+    "relation": "husband"
+   }
+  ],
+  "Giselle Toussant": [
+   {
+    "kind": "partner",
+    "name": "Omar Toussant",
+    "relation": "husband"
+   }
+  ],
+  "Gladys (All of Me)": [
+   {
+    "kind": "child",
+    "name": "Lila (All of Me)",
+    "relation": "child"
+   },
+   {
+    "kind": "family",
+    "name": "Jacob (All of Me)",
+    "relation": "son-in-law"
+   }
+  ],
+  "Gloria Murphy": [
+   {
+    "kind": "partner",
+    "name": "Mr. Murphy",
+    "relation": "husband"
+   }
+  ],
+  "Grace Bickham": [
+   {
+    "kind": "child",
+    "name": "Alice Bickham",
+    "relation": "child"
+   }
+  ],
+  "Gracie Rousakis": [
+   {
+    "kind": "parent",
+    "name": "Daron Rousakis",
+    "relation": "parent"
+   }
+  ],
+  "Graham Cunningham": [
+   {
+    "kind": "partner",
+    "name": "Hank (Season 9)",
+    "relation": "husband"
+   }
+  ],
+  "Grandma Anderson": [
+   {
+    "kind": "child",
+    "name": "Robert Anderson",
+    "relation": "child"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Lily Anderson",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Abby Anderson",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Michael Anderson",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "family",
+    "name": "Jessica Anderson",
+    "relation": "daughter-in-law"
+   }
+  ],
+  "Grayson Friedman": [
+   {
+    "kind": "parent",
+    "name": "Daisy Friedman",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "David Friedman",
+    "relation": "parent"
+   }
+  ],
+  "Greg Bevell": [
+   {
+    "kind": "parent",
+    "name": "Donna Bevell",
+    "relation": "parent"
+   }
+  ],
+  "Greg O'Brien": [
+   {
+    "kind": "partner",
+    "name": "Beth O'Brien",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Sarah O'Brien",
+    "relation": "child"
+   }
+  ],
+  "Greg Penderglass": [
+   {
+    "kind": "partner",
+    "name": "Jodi Penderglass",
+    "relation": "wife"
+   }
+  ],
+  "Gretchen (Superfreak)": [
+   {
+    "kind": "partner",
+    "name": "Danny (Superfreak)",
+    "relation": "fiancé"
+   }
+  ],
+  "Gretchen McKay": [
+   {
+    "kind": "partner",
+    "name": "Omar Singh",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Jasmine Singh",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "\"Cosmo\" Singh",
+    "relation": "child"
+   },
+   {
+    "kind": "family",
+    "name": "Mira Singh",
+    "relation": "mother-in-law"
+   }
+  ],
+  "Griffin McColl": [
+   {
+    "kind": "partner",
+    "name": "Gayle McColl",
+    "relation": "wife, separated"
+   }
+  ],
+  "Gus Carter": [
+   {
+    "kind": "parent",
+    "name": "Scott Carter",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Lori Carter",
+    "relation": "parent"
+   }
+  ],
+  "Guthrie Hamilton": [
+   {
+    "kind": "parent",
+    "name": "Dana Hamilton",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Ed Hamilton",
+    "relation": "parent"
+   }
+  ],
+  "Gwen Petrucci": [
+   {
+    "kind": "parent",
+    "name": "Sean Petrucci",
+    "relation": "parent"
+   }
+  ],
+  "Hank Greene": [
+   {
+    "kind": "sibling",
+    "name": "Laney Greene",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Josh Greene",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Sam Greene",
+    "relation": "parent"
+   }
+  ],
+  "Hannah Klein": [
+   {
+    "kind": "parent",
+    "name": "Caroline Klein",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Dustin Klein",
+    "relation": "parent"
+   }
+  ],
+  "Hannah Rochester": [
+   {
+    "kind": "sibling",
+    "name": "Kristen Rochester",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Emily Rochester",
+    "relation": "parent"
+   }
+  ],
+  "Harley Hernandez": [
+   {
+    "kind": "parent",
+    "name": "Jeffrey Hernandez",
+    "relation": "parent"
+   }
+  ],
+  "Harmony Vasquez": [
+   {
+    "kind": "partner",
+    "name": "Chris Vasquez",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Amethyst Vasquez",
+    "relation": "child"
+   }
+  ],
+  "Harold O'Malley": [
+   {
+    "kind": "partner",
+    "name": "Louise O'Malley",
+    "relation": "wife"
+   },
+   {
+    "kind": "sibling",
+    "name": "Jim O'Malley",
+    "relation": "sibling"
+   },
+   {
+    "kind": "child",
+    "name": "George O'Malley",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Ronny O'Malley",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Jerry O'Malley",
+    "relation": "child"
+   },
+   {
+    "kind": "family",
+    "name": "Joe O'Malley",
+    "relation": "nephew"
+   }
+  ],
+  "Harold Peters": [
+   {
+    "kind": "partner",
+    "name": "Sharon Peters",
+    "relation": "wife"
+   }
+  ],
+  "Harper Avery": [
+   {
+    "kind": "child",
+    "name": "Robert Avery",
+    "relation": "child"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Jackson Avery",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "family",
+    "name": "Catherine Fox",
+    "relation": "ex-daughter-in-law"
+   },
+   {
+    "kind": "family",
+    "name": "Samuel Norbert Avery",
+    "relation": "great-grandson"
+   },
+   {
+    "kind": "family",
+    "name": "Harriet Kepner-Avery",
+    "relation": "great-granddaughter"
+   }
+  ],
+  "Harriet Kepner-Avery": [
+   {
+    "kind": "sibling",
+    "name": "Samuel Norbert Avery",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "April Kepner",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Jackson Avery",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Joe Kepner",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Karen Kepner",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Catherine Fox",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Robert Avery",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "family",
+    "name": "Kimmie Kepner",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Alice Kepner",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Libby Kepner",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Harper Avery",
+    "relation": "great-grandfather"
+   },
+   {
+    "kind": "family",
+    "name": "Richard Webber",
+    "relation": "step-grandfather"
+   }
+  ],
+  "Harriet Straughn": [
+   {
+    "kind": "partner",
+    "name": "Norris Straughn",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Sarah Straughn",
+    "relation": "child"
+   }
+  ],
+  "Hattie Lincoln": [
+   {
+    "kind": "sibling",
+    "name": "Scout Derek Shepherd Lincoln",
+    "relation": "half-brother"
+   },
+   {
+    "kind": "sibling",
+    "name": "Luna Wilson",
+    "relation": "half-sister"
+   },
+   {
+    "kind": "sibling",
+    "name": "Peyton Lincoln",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Jo Wilson",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Atticus Lincoln",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Eric Lincoln",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Maureen Lincoln",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "family",
+    "name": "Levi Schmitt",
+    "relation": "godfather"
+   }
+  ],
+  "Hayley May": [
+   {
+    "kind": "parent",
+    "name": "Mary May",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Ken May",
+    "relation": "parent"
+   }
+  ],
+  "Heath Mercer": [
+   {
+    "kind": "parent",
+    "name": "Mrs. Mercer",
+    "relation": "parent"
+   }
+  ],
+  "Heather Douglas": [
+   {
+    "kind": "parent",
+    "name": "Rhada Douglas",
+    "relation": "parent"
+   }
+  ],
+  "Heather Parker": [
+   {
+    "kind": "partner",
+    "name": "Dell Parker",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Betsey Parker",
+    "relation": "child"
+   },
+   {
+    "kind": "family",
+    "name": "Monica Bratton",
+    "relation": "family"
+   }
+  ],
+  "Heather Smith": [
+   {
+    "kind": "partner",
+    "name": "Colson Smith",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Logan Smith",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Paige Smith",
+    "relation": "child"
+   }
+  ],
+  "Helena Boye": [
+   {
+    "kind": "partner",
+    "name": "Jason",
+    "relation": "fiancé"
+   }
+  ],
+  "Henry": [
+   {
+    "kind": "partner",
+    "name": "Frances",
+    "relation": "wife"
+   }
+  ],
+  "Henry Burton": [
+   {
+    "kind": "partner",
+    "name": "Teddy Altman",
+    "relation": "wife"
+   }
+  ],
+  "Henry Flynn": [
+   {
+    "kind": "partner",
+    "name": "Clara Flynn",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Bobby Flynn",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Tina Flynn",
+    "relation": "child"
+   }
+  ],
+  "Henry Lamott": [
+   {
+    "kind": "partner",
+    "name": "Marie Lamott",
+    "relation": "wife"
+   }
+  ],
+  "Hillary Boyd": [
+   {
+    "kind": "parent",
+    "name": "Jill Boyd",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Trey Boyd",
+    "relation": "parent"
+   }
+  ],
+  "Hillary Loveman": [
+   {
+    "kind": "partner",
+    "name": "Brett Loveman",
+    "relation": "husband"
+   }
+  ],
+  "Holden McKee": [
+   {
+    "kind": "partner",
+    "name": "Cheryl Leonard",
+    "relation": "ex-wife"
+   },
+   {
+    "kind": "child",
+    "name": "Coby McKee",
+    "relation": "child"
+   }
+  ],
+  "Holly Anderson": [
+   {
+    "kind": "sibling",
+    "name": "Emma Anderson",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Mrs. Anderson",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Mr. Anderson",
+    "relation": "parent"
+   }
+  ],
+  "Holly Tichener": [
+   {
+    "kind": "parent",
+    "name": "Claire Tichener",
+    "relation": "parent"
+   }
+  ],
+  "Holly Wheeler": [
+   {
+    "kind": "parent",
+    "name": "Frank Wheeler",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Kathleen Wheeler",
+    "relation": "parent"
+   }
+  ],
+  "Howard Jones": [
+   {
+    "kind": "partner",
+    "name": "Randall Jones",
+    "relation": "husband"
+   }
+  ],
+  "Hunter Chapman": [
+   {
+    "kind": "parent",
+    "name": "Mary Chapman",
+    "relation": "parent"
+   }
+  ],
+  "Hunter Martinez": [
+   {
+    "kind": "parent",
+    "name": "Jenny Martinez",
+    "relation": "parent"
+   }
+  ],
+  "Ike Holden": [
+   {
+    "kind": "parent",
+    "name": "Marshall Holden",
+    "relation": "parent"
+   }
+  ],
+  "Irene Davis": [
+   {
+    "kind": "sibling",
+    "name": "Abigail Hayes",
+    "relation": "sibling"
+   },
+   {
+    "kind": "family",
+    "name": "Austin Hayes",
+    "relation": "nephew"
+   },
+   {
+    "kind": "family",
+    "name": "Liam Hayes",
+    "relation": "nephew"
+   },
+   {
+    "kind": "family",
+    "name": "Cormac Hayes",
+    "relation": "brother-in-law"
+   }
+  ],
+  "Irene Montoya": [
+   {
+    "kind": "partner",
+    "name": "Roque Montoya",
+    "relation": "partner"
+   }
+  ],
+  "Irene Sholman": [
+   {
+    "kind": "partner",
+    "name": "Norman Sholman",
+    "relation": "husband"
+   }
+  ],
+  "Iris Kane": [
+   {
+    "kind": "sibling",
+    "name": "David Kane",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Rob Kane",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Susan Kane",
+    "relation": "parent"
+   }
+  ],
+  "Irving Waller": [
+   {
+    "kind": "child",
+    "name": "Tom Waller",
+    "relation": "child"
+   },
+   {
+    "kind": "family",
+    "name": "Irene Waller",
+    "relation": "daughter-in-law"
+   }
+  ],
+  "Isaac Patel": [
+   {
+    "kind": "child",
+    "name": "Rina Patel",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Tina Patel",
+    "relation": "child"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Chuckie Patel",
+    "relation": "grandchild"
+   }
+  ],
+  "Isabelle": [
+   {
+    "kind": "partner",
+    "name": "Frank (Love and Lies)",
+    "relation": "husband"
+   }
+  ],
+  "Ivy McNeil": [
+   {
+    "kind": "sibling",
+    "name": "Francesca McNeil",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Lincoln McNeil",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Sabine McNeil",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Jon McNeil",
+    "relation": "parent"
+   }
+  ],
+  "J.J. Williams": [
+   {
+    "kind": "parent",
+    "name": "Michelle Williams",
+    "relation": "parent"
+   }
+  ],
+  "Jack (Where Do We Go From Here)": [
+   {
+    "kind": "sibling",
+    "name": "Dylan",
+    "relation": "sibling"
+   }
+  ],
+  "Jack Shandley": [
+   {
+    "kind": "child",
+    "name": "Erin Shandley",
+    "relation": "child"
+   }
+  ],
+  "Jackie Escott": [
+   {
+    "kind": "partner",
+    "name": "Mike (Kung Fu Fighting)",
+    "relation": "fiancé"
+   }
+  ],
+  "Jackie Williams": [
+   {
+    "kind": "parent",
+    "name": "Skye Williams",
+    "relation": "parent"
+   }
+  ],
+  "Jackson Prescott": [
+   {
+    "kind": "parent",
+    "name": "Melinda Prescott",
+    "relation": "parent"
+   }
+  ],
+  "Jacob Deever": [
+   {
+    "kind": "partner",
+    "name": "Angela Deever",
+    "relation": "wife, separated"
+   }
+  ],
+  "Jacob Nolston": [
+   {
+    "kind": "partner",
+    "name": "Mrs. Nolston",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Lucy Nolston",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Sandra Nolston",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Garrett Nolston",
+    "relation": "child"
+   }
+  ],
+  "Jada Williams": [
+   {
+    "kind": "parent",
+    "name": "Joyce Williams",
+    "relation": "parent"
+   }
+  ],
+  "Jai Prishna": [
+   {
+    "kind": "partner",
+    "name": "Mari Prishna",
+    "relation": "wife"
+   }
+  ],
+  "Jake (The Hard Part)": [
+   {
+    "kind": "partner",
+    "name": "Kara (The Hard Part)",
+    "relation": "wife"
+   }
+  ],
+  "Jake Burton": [
+   {
+    "kind": "parent",
+    "name": "Mr. Burton",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Mrs. Burton",
+    "relation": "parent"
+   }
+  ],
+  "Jake Fisher": [
+   {
+    "kind": "parent",
+    "name": "Fred Fisher",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Vickie Fisher",
+    "relation": "parent"
+   }
+  ],
+  "Jake Steiner": [
+   {
+    "kind": "partner",
+    "name": "Marion Steiner",
+    "relation": "wife"
+   }
+  ],
+  "Jake Weitzman": [
+   {
+    "kind": "sibling",
+    "name": "Peter Weitzman",
+    "relation": "sibling"
+   }
+  ],
+  "James Carlson": [
+   {
+    "kind": "partner",
+    "name": "Mindy Carlson",
+    "relation": "wife"
+   }
+  ],
+  "James Evans": [
+   {
+    "kind": "partner",
+    "name": "Helen Karev",
+    "relation": "ex-wife"
+   },
+   {
+    "kind": "partner",
+    "name": "Naomi Evans",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Alex Karev",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Aaron Karev",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Amber Karev",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Nicky Evans",
+    "relation": "child"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Alexis Stevens",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Eli Stevens",
+    "relation": "grandchild"
+   }
+  ],
+  "James Leggett": [
+   {
+    "kind": "parent",
+    "name": "Dana Leggett",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Phil Leggett",
+    "relation": "parent"
+   }
+  ],
+  "Jamie": [
+   {
+    "kind": "parent",
+    "name": "Ricky",
+    "relation": "parent"
+   }
+  ],
+  "Jamie Caldwell": [
+   {
+    "kind": "parent",
+    "name": "Sharon Caldwell",
+    "relation": "parent"
+   }
+  ],
+  "Jamie Carr": [
+   {
+    "kind": "partner",
+    "name": "Ted Carr",
+    "relation": "husband"
+   }
+  ],
+  "Jamie Hayes": [
+   {
+    "kind": "parent",
+    "name": "Gwen Hayes",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Brett Hayes",
+    "relation": "parent"
+   }
+  ],
+  "Jamie Kiefer": [
+   {
+    "kind": "parent",
+    "name": "Ruth Kiefer",
+    "relation": "parent"
+   }
+  ],
+  "Jane Keller": [
+   {
+    "kind": "partner",
+    "name": "Tony Keller",
+    "relation": "partner"
+   },
+   {
+    "kind": "child",
+    "name": "Frances Keller",
+    "relation": "child"
+   },
+   {
+    "kind": "family",
+    "name": "Deedee Keller",
+    "relation": "sister-in-law"
+   },
+   {
+    "kind": "family",
+    "name": "Al Keller",
+    "relation": "brother-in-law"
+   },
+   {
+    "kind": "family",
+    "name": "Cash Keller",
+    "relation": "nephew"
+   }
+  ],
+  "Jane Williams": [
+   {
+    "kind": "partner",
+    "name": "Tim Williams",
+    "relation": "ex-husband"
+   }
+  ],
+  "Janell Barnett": [
+   {
+    "kind": "partner",
+    "name": "Randy Barnett",
+    "relation": "husband"
+   }
+  ],
+  "Janet": [
+   {
+    "kind": "partner",
+    "name": "Jeff",
+    "relation": "husband"
+   }
+  ],
+  "Janet Henderson": [
+   {
+    "kind": "partner",
+    "name": "Hal Henderson",
+    "relation": "husband"
+   }
+  ],
+  "Janine": [
+   {
+    "kind": "partner",
+    "name": "Phillip (What You Do for Love)",
+    "relation": "husband"
+   },
+   {
+    "kind": "family",
+    "name": "Malcolm",
+    "relation": "brother-in-law"
+   }
+  ],
+  "Jarah Al-Hasan": [
+   {
+    "kind": "parent",
+    "name": "Jameel Al-Hasan",
+    "relation": "parent"
+   }
+  ],
+  "Jared Cole": [
+   {
+    "kind": "parent",
+    "name": "Kim Cole",
+    "relation": "parent"
+   }
+  ],
+  "Jared Swork": [
+   {
+    "kind": "parent",
+    "name": "Mrs. Swork",
+    "relation": "parent"
+   }
+  ],
+  "Jasmine Singh": [
+   {
+    "kind": "sibling",
+    "name": "\"Cosmo\" Singh",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Gretchen McKay",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Omar Singh",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Mira Singh",
+    "relation": "grandparent"
+   }
+  ],
+  "Jason Castor": [
+   {
+    "kind": "partner",
+    "name": "Elise Castor",
+    "relation": "wife"
+   }
+  ],
+  "Jason Cooper": [
+   {
+    "kind": "partner",
+    "name": "Annie Cooper (Support System)",
+    "relation": "wife"
+   }
+  ],
+  "Jason Madison": [
+   {
+    "kind": "parent",
+    "name": "Molly Madison",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Eric Madison",
+    "relation": "parent"
+   }
+  ],
+  "Jason Paiz": [
+   {
+    "kind": "partner",
+    "name": "Trina Paiz",
+    "relation": "wife"
+   }
+  ],
+  "Jason Windsor": [
+   {
+    "kind": "partner",
+    "name": "Angela Windsor",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Marisa Windsor",
+    "relation": "child"
+   }
+  ],
+  "Jasper Calhoun": [
+   {
+    "kind": "parent",
+    "name": "Elliott Calhoun",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Finley Calhoun",
+    "relation": "parent"
+   }
+  ],
+  "Jasper Simmons": [
+   {
+    "kind": "parent",
+    "name": "Liza Simmons",
+    "relation": "parent"
+   }
+  ],
+  "Jaylen Donovan": [
+   {
+    "kind": "parent",
+    "name": "Mr. Donovan",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Mrs. Donovan",
+    "relation": "parent"
+   }
+  ],
+  "Jeffrey (Season 1)": [
+   {
+    "kind": "partner",
+    "name": "Kathleen",
+    "relation": "partner"
+   },
+   {
+    "kind": "sibling",
+    "name": "Mark (In Which Dell Finds His Fight)",
+    "relation": "sibling"
+   }
+  ],
+  "Jeffrey Hernandez": [
+   {
+    "kind": "child",
+    "name": "Harley Hernandez",
+    "relation": "child"
+   }
+  ],
+  "Jen Harmon": [
+   {
+    "kind": "partner",
+    "name": "Rob Harmon",
+    "relation": "husband"
+   }
+  ],
+  "Jenna": [
+   {
+    "kind": "partner",
+    "name": "Nick (Let It Go)",
+    "relation": "husband"
+   },
+   {
+    "kind": "parent",
+    "name": "Garry",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Lynn (Let It Go)",
+    "relation": "parent"
+   }
+  ],
+  "Jenna (What's Inside)": [
+   {
+    "kind": "partner",
+    "name": "Leo",
+    "relation": "husband"
+   }
+  ],
+  "Jennifer Parker": [
+   {
+    "kind": "parent",
+    "name": "Tara Parker",
+    "relation": "parent"
+   }
+  ],
+  "Jennifer Robinson": [
+   {
+    "kind": "partner",
+    "name": "Phillip Robinson",
+    "relation": "husband"
+   },
+   {
+    "kind": "family",
+    "name": "Scott Robinson",
+    "relation": "brother-in-law"
+   }
+  ],
+  "Jeremy Weaver": [
+   {
+    "kind": "partner",
+    "name": "Ellen Weaver",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Erin Weaver",
+    "relation": "child"
+   }
+  ],
+  "Jeremy Wilson": [
+   {
+    "kind": "sibling",
+    "name": "Brent Wilson",
+    "relation": "sibling"
+   }
+  ],
+  "Jermaine Talbott": [
+   {
+    "kind": "parent",
+    "name": "Nadine Talbott",
+    "relation": "parent"
+   }
+  ],
+  "Jerry Adams": [
+   {
+    "kind": "partner",
+    "name": "Tess Adams",
+    "relation": "wife, separated"
+   }
+  ],
+  "Jerry Hoffman": [
+   {
+    "kind": "child",
+    "name": "Nicky Hoffman",
+    "relation": "child"
+   }
+  ],
+  "Jesse": [
+   {
+    "kind": "parent",
+    "name": "Linda",
+    "relation": "parent"
+   }
+  ],
+  "Jessica Anderson": [
+   {
+    "kind": "partner",
+    "name": "Robert Anderson",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Lily Anderson",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Abby Anderson",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Michael Anderson",
+    "relation": "child"
+   },
+   {
+    "kind": "family",
+    "name": "Grandma Anderson",
+    "relation": "mother-in-law"
+   }
+  ],
+  "Jessica Hall": [
+   {
+    "kind": "parent",
+    "name": "Shirley Hall",
+    "relation": "parent"
+   }
+  ],
+  "Jessica Smithson": [
+   {
+    "kind": "parent",
+    "name": "Matt Smithson",
+    "relation": "parent"
+   }
+  ],
+  "Jessica Tanner": [
+   {
+    "kind": "parent",
+    "name": "Steven Tanner",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Bethany Tanner",
+    "relation": "parent"
+   }
+  ],
+  "Jill Kasliner": [
+   {
+    "kind": "parent",
+    "name": "Nicole Kasliner",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Kyle Kasliner",
+    "relation": "parent"
+   }
+  ],
+  "Jillian Miller": [
+   {
+    "kind": "parent",
+    "name": "Mrs. Miller",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Mr. Miller",
+    "relation": "parent"
+   }
+  ],
+  "Jim Johnson": [
+   {
+    "kind": "partner",
+    "name": "Betty Johnson",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Melanie Reynolds",
+    "relation": "child"
+   },
+   {
+    "kind": "family",
+    "name": "Noah Reynolds",
+    "relation": "son-in-law"
+   }
+  ],
+  "Jimmy Harper": [
+   {
+    "kind": "partner",
+    "name": "Mrs. Harper",
+    "relation": "wife"
+   }
+  ],
+  "Jimmy McAdams": [
+   {
+    "kind": "sibling",
+    "name": "Carla McAdams",
+    "relation": "sibling"
+   }
+  ],
+  "Joan Paulson": [
+   {
+    "kind": "partner",
+    "name": "Keith Gardner",
+    "relation": "fiancé"
+   }
+  ],
+  "Joanna Gibbs": [
+   {
+    "kind": "partner",
+    "name": "David Gibbs",
+    "relation": "husband"
+   }
+  ],
+  "Jodi": [
+   {
+    "kind": "partner",
+    "name": "Zach",
+    "relation": "husband"
+   }
+  ],
+  "Jodie Crowley": [
+   {
+    "kind": "child",
+    "name": "Tom Crowley",
+    "relation": "child"
+   }
+  ],
+  "Jon Ellison": [
+   {
+    "kind": "partner",
+    "name": "Pauline Ellison",
+    "relation": "wife"
+   }
+  ],
+  "Jonah Mays": [
+   {
+    "kind": "sibling",
+    "name": "Brady Mays",
+    "relation": "sibling"
+   }
+  ],
+  "Jonathan Bright": [
+   {
+    "kind": "partner",
+    "name": "Paola Bright",
+    "relation": "wife"
+   }
+  ],
+  "Joni Filson": [
+   {
+    "kind": "parent",
+    "name": "Alan Filson",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Sue Filson",
+    "relation": "parent"
+   }
+  ],
+  "Jordan Franklin": [
+   {
+    "kind": "partner",
+    "name": "Rebecca Franklin",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Alice Franklin",
+    "relation": "child"
+   }
+  ],
+  "Jorge Cruz": [
+   {
+    "kind": "partner",
+    "name": "Zona Cruz",
+    "relation": "wife"
+   }
+  ],
+  "Joseph Scott": [
+   {
+    "kind": "child",
+    "name": "Rosie Scott",
+    "relation": "child"
+   }
+  ],
+  "Joseph Warren": [
+   {
+    "kind": "sibling",
+    "name": "Ernie (House Where Nobody Lives)",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Sarah (House Where Nobody Lives)",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Frank",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "William George Bailey Jones",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Pruitt Arike Miller-Warren",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Miranda Bailey",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Ben Warren",
+    "relation": "parent"
+   }
+  ],
+  "Josh Greene": [
+   {
+    "kind": "partner",
+    "name": "Sam Greene",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Hank Greene",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Laney Greene",
+    "relation": "child"
+   }
+  ],
+  "Josh Sterman": [
+   {
+    "kind": "grandparent",
+    "name": "Warren Sterman",
+    "relation": "grandparent"
+   }
+  ],
+  "Joyce Basche": [
+   {
+    "kind": "partner",
+    "name": "Steven Basche",
+    "relation": "husband"
+   }
+  ],
+  "Judi": [
+   {
+    "kind": "parent",
+    "name": "Donna",
+    "relation": "parent"
+   }
+  ],
+  "Julian Fisher": [
+   {
+    "kind": "sibling",
+    "name": "Morgan Fisher",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Kara Fisher",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Georgia Fisher",
+    "relation": "parent"
+   },
+   {
+    "kind": "family",
+    "name": "Barbara Davis",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Lynne Fisher",
+    "relation": "family"
+   },
+   {
+    "kind": "family",
+    "name": "Jason (I Ain't No Miracle Worker)",
+    "relation": "family"
+   }
+  ],
+  "Julie (Can't Find My Way Back Home)": [
+   {
+    "kind": "parent",
+    "name": "Sharon (Can't Find My Way Back Home)",
+    "relation": "parent"
+   }
+  ],
+  "Julie Russell": [
+   {
+    "kind": "sibling",
+    "name": "Charlotte Russell",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Lucy Russell",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Emily Russell",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Kate Russell",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Tom Russell",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Dorie Russell",
+    "relation": "parent"
+   }
+  ],
+  "June Crowley": [
+   {
+    "kind": "child",
+    "name": "Samantha",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Lily (Both Sides Now)",
+    "relation": "child"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Karen (Both Sides Now)",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "family",
+    "name": "Sean (Both Sides Now)",
+    "relation": "family"
+   }
+  ],
+  "Justin Davidson": [
+   {
+    "kind": "parent",
+    "name": "Marian Davidson",
+    "relation": "parent"
+   }
+  ],
+  "Justin Tanner": [
+   {
+    "kind": "parent",
+    "name": "Bruce Tanner",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Pam Tanner",
+    "relation": "parent"
+   }
+  ],
+  "Kara (The Hard Part)": [
+   {
+    "kind": "partner",
+    "name": "Jake (The Hard Part)",
+    "relation": "husband"
+   }
+  ],
+  "Kara Fisher": [
+   {
+    "kind": "sibling",
+    "name": "Julian Fisher",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Morgan Fisher",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Georgia Fisher",
+    "relation": "parent"
+   },
+   {
+    "kind": "family",
+    "name": "Barbara Davis",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Lynne Fisher",
+    "relation": "family"
+   },
+   {
+    "kind": "family",
+    "name": "Jason (I Ain't No Miracle Worker)",
+    "relation": "family"
+   }
+  ],
+  "Karen (Hope for the Hopeless)": [
+   {
+    "kind": "sibling",
+    "name": "Marcy",
+    "relation": "sibling"
+   }
+  ],
+  "Karen Adams": [
+   {
+    "kind": "partner",
+    "name": "Doug Adams",
+    "relation": "husband"
+   }
+  ],
+  "Kari Donnelly": [
+   {
+    "kind": "child",
+    "name": "Toby Donnelly",
+    "relation": "child"
+   }
+  ],
+  "Karin Taylor": [
+   {
+    "kind": "partner",
+    "name": "Matthew Taylor",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Ruby Taylor",
+    "relation": "child"
+   }
+  ],
+  "Karissa Skolaski": [
+   {
+    "kind": "partner",
+    "name": "Shayne Riley",
+    "relation": "husband, separated"
+   }
+  ],
+  "Kate Carlson": [
+   {
+    "kind": "partner",
+    "name": "Mike Carlson",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Maddy Carlson",
+    "relation": "child"
+   }
+  ],
+  "Kate Russell": [
+   {
+    "kind": "sibling",
+    "name": "Charlotte Russell",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Julie Russell",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Emily Russell",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Lucy Russell",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Tom Russell",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Dorie Russell",
+    "relation": "parent"
+   }
+  ],
+  "Kathleen": [
+   {
+    "kind": "partner",
+    "name": "Jeffrey (Season 1)",
+    "relation": "husband"
+   },
+   {
+    "kind": "family",
+    "name": "Mark (In Which Dell Finds His Fight)",
+    "relation": "brother-in-law"
+   }
+  ],
+  "Kathleen Kane": [
+   {
+    "kind": "partner",
+    "name": "Dante Kane",
+    "relation": "husband"
+   },
+   {
+    "kind": "family",
+    "name": "Marcus Kane",
+    "relation": "brother-in-law"
+   }
+  ],
+  "Kathleen Patterson": [
+   {
+    "kind": "partner",
+    "name": "Mr. Patterson (All By Myself)",
+    "relation": "husband"
+   }
+  ],
+  "Kathy": [
+   {
+    "kind": "partner",
+    "name": "Paul (Season 3)",
+    "relation": "husband"
+   }
+  ],
+  "Kathy Elmore": [
+   {
+    "kind": "partner",
+    "name": "Jake Elmore",
+    "relation": "husband"
+   }
+  ],
+  "Katie Bryce": [
+   {
+    "kind": "parent",
+    "name": "Mr. Bryce",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Mrs. Bryce",
+    "relation": "parent"
+   }
+  ],
+  "Katie Kent": [
+   {
+    "kind": "parent",
+    "name": "Mr. Kent",
+    "relation": "parent"
+   }
+  ],
+  "Katie Rogers": [
+   {
+    "kind": "parent",
+    "name": "Angela Rogers",
+    "relation": "parent"
+   }
+  ],
+  "Katy Noonan": [
+   {
+    "kind": "partner",
+    "name": "Will Noonan",
+    "relation": "husband"
+   }
+  ],
+  "Kayden Lee": [
+   {
+    "kind": "parent",
+    "name": "Deborah Lee",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Steve Lee",
+    "relation": "parent"
+   }
+  ],
+  "Kayla Lindy": [
+   {
+    "kind": "partner",
+    "name": "Eddie Lindy",
+    "relation": "husband"
+   }
+  ],
+  "Kayla Wayne": [
+   {
+    "kind": "partner",
+    "name": "Danny Wayne",
+    "relation": "husband"
+   }
+  ],
+  "Keisha Brotherton": [
+   {
+    "kind": "parent",
+    "name": "Sean Brotherton",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Teresa Brotherton",
+    "relation": "parent"
+   }
+  ],
+  "Keith Embry": [
+   {
+    "kind": "partner",
+    "name": "Ellen Embry",
+    "relation": "wife"
+   }
+  ],
+  "Keith Gardner": [
+   {
+    "kind": "partner",
+    "name": "Joan Paulson",
+    "relation": "fiancée"
+   }
+  ],
+  "Keith Polace": [
+   {
+    "kind": "partner",
+    "name": "Amy (Season 2)",
+    "relation": "ex-fiancée"
+   }
+  ],
+  "Kelley Hanson": [
+   {
+    "kind": "parent",
+    "name": "Mr. Hanson",
+    "relation": "parent"
+   }
+  ],
+  "Kelli": [
+   {
+    "kind": "sibling",
+    "name": "Niki",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Jerry (Shotgun)",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Renee (Shotgun)",
+    "relation": "parent"
+   }
+  ],
+  "Kelly (Second Choices)": [
+   {
+    "kind": "partner",
+    "name": "Scott Nelson",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Oliver",
+    "relation": "child"
+   }
+  ],
+  "Kelsey": [
+   {
+    "kind": "parent",
+    "name": "Nick (I Am Not Waiting Anymore)",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Holly (I Am Not Waiting Anymore)",
+    "relation": "parent"
+   }
+  ],
+  "Kelsey Simmons": [
+   {
+    "kind": "partner",
+    "name": "Mike (Holidaze)",
+    "relation": "fiancé"
+   }
+  ],
+  "Ken Daniels": [
+   {
+    "kind": "partner",
+    "name": "Cynthia Daniels",
+    "relation": "wife, separated"
+   },
+   {
+    "kind": "child",
+    "name": "Christopher Daniels",
+    "relation": "child"
+   }
+  ],
+  "Ken Nguyen": [
+   {
+    "kind": "partner",
+    "name": "Jasmine (Season 23)",
+    "relation": "ex-wife"
+   }
+  ],
+  "Ken Wilson": [
+   {
+    "kind": "partner",
+    "name": "Maria Wilson",
+    "relation": "wife, separated"
+   }
+  ],
+  "Kendra Thomas": [
+   {
+    "kind": "parent",
+    "name": "Doug Thomas",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Cindy Thomas",
+    "relation": "parent"
+   }
+  ],
+  "Kendra Walker": [
+   {
+    "kind": "partner",
+    "name": "Dave Walker",
+    "relation": "husband"
+   }
+  ],
+  "Kendrick Nystrom": [
+   {
+    "kind": "parent",
+    "name": "Brad Nystrom",
+    "relation": "parent"
+   }
+  ],
+  "Kenny": [
+   {
+    "kind": "parent",
+    "name": "Jackie",
+    "relation": "parent"
+   }
+  ],
+  "Kerri Gilbert": [
+   {
+    "kind": "parent",
+    "name": "Jessica Gilbert",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Greg Gilbert",
+    "relation": "parent"
+   }
+  ],
+  "Kevin Davidson": [
+   {
+    "kind": "partner",
+    "name": "Shelley Davidson",
+    "relation": "wife"
+   }
+  ],
+  "Kevin Mason": [
+   {
+    "kind": "sibling",
+    "name": "Ryan Mason",
+    "relation": "sibling"
+   }
+  ],
+  "Kevin Platt": [
+   {
+    "kind": "parent",
+    "name": "Toni Platt",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Rob Platt",
+    "relation": "parent"
+   }
+  ],
+  "Kim Allen": [
+   {
+    "kind": "partner",
+    "name": "Sean Allen",
+    "relation": "husband"
+   }
+  ],
+  "Kim Merring": [
+   {
+    "kind": "sibling",
+    "name": "Becky Merring",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Erin Merring",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Sasha Merring",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Paige Merring",
+    "relation": "parent"
+   }
+  ],
+  "Kimberly Griswold": [
+   {
+    "kind": "partner",
+    "name": "Alan Griswold",
+    "relation": "husband, separated"
+   }
+  ],
+  "Kimmie Park": [
+   {
+    "kind": "grandparent",
+    "name": "Peg",
+    "relation": "grandparent"
+   }
+  ],
+  "Kirk Jensen": [
+   {
+    "kind": "parent",
+    "name": "Charlie Jensen",
+    "relation": "parent"
+   }
+  ],
+  "Kondo": [
+   {
+    "kind": "sibling",
+    "name": "Sefu",
+    "relation": "sibling"
+   }
+  ],
+  "Kristen Clark": [
+   {
+    "kind": "partner",
+    "name": "Simon Clark",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Jamal Clark",
+    "relation": "child"
+   }
+  ],
+  "Kristen Rochester": [
+   {
+    "kind": "sibling",
+    "name": "Hannah Rochester",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Emily Rochester",
+    "relation": "parent"
+   }
+  ],
+  "Kurt Walling": [
+   {
+    "kind": "child",
+    "name": "P.J. Walling",
+    "relation": "child"
+   }
+  ],
+  "Kwan": [
+   {
+    "kind": "partner",
+    "name": "Suchin",
+    "relation": "wife"
+   }
+  ],
+  "Kyle Baker": [
+   {
+    "kind": "parent",
+    "name": "Allison Baker",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Howard Baker",
+    "relation": "parent"
+   }
+  ],
+  "Kyle Booker": [
+   {
+    "kind": "partner",
+    "name": "Sylvia Booker",
+    "relation": "partner"
+   }
+  ],
+  "Kyle Diaz": [
+   {
+    "kind": "sibling",
+    "name": "Ally Diaz",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Socorro Diaz",
+    "relation": "parent"
+   }
+  ],
+  "Kyra Marshall": [
+   {
+    "kind": "partner",
+    "name": "Lucas Marshall",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Zoe Marshall",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Jessie Marshall",
+    "relation": "child"
+   }
+  ],
+  "Laney Greene": [
+   {
+    "kind": "sibling",
+    "name": "Hank Greene",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Sam Greene",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Josh Greene",
+    "relation": "parent"
+   }
+  ],
+  "Lanie": [
+   {
+    "kind": "partner",
+    "name": "Phillip (Beautiful Dreamer)",
+    "relation": "husband"
+   }
+  ],
+  "Larry Davis": [
+   {
+    "kind": "partner",
+    "name": "Eleanor Davis",
+    "relation": "ex-wife"
+   }
+  ],
+  "Larry Shane Dickerson": [
+   {
+    "kind": "partner",
+    "name": "Mrs. Dickerson",
+    "relation": "wife"
+   }
+  ],
+  "Laura Eames": [
+   {
+    "kind": "sibling",
+    "name": "Todd Eames",
+    "relation": "sibling"
+   }
+  ],
+  "Laura Grey-Thompson": [
+   {
+    "kind": "parent",
+    "name": "Molly Grey-Thompson",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Thatcher Grey",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Susan Grey",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "family",
+    "name": "Lexie Grey",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Meredith Grey",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Derek Shepherd",
+    "relation": "uncle"
+   },
+   {
+    "kind": "family",
+    "name": "Zola Grey Shepherd",
+    "relation": "cousin"
+   },
+   {
+    "kind": "family",
+    "name": "Derek Bailey Shepherd",
+    "relation": "cousin"
+   },
+   {
+    "kind": "family",
+    "name": "Ellis Shepherd",
+    "relation": "cousin"
+   }
+  ],
+  "Laura Larson": [
+   {
+    "kind": "partner",
+    "name": "Daniel Larson",
+    "relation": "husband"
+   }
+  ],
+  "Laura Lewis": [
+   {
+    "kind": "partner",
+    "name": "Griffin Lewis",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Drew Lewis",
+    "relation": "child"
+   }
+  ],
+  "Laura Martin (Character)": [
+   {
+    "kind": "partner",
+    "name": "Will Martin",
+    "relation": "husband"
+   }
+  ],
+  "Laurel": [
+   {
+    "kind": "partner",
+    "name": "Dani",
+    "relation": "wife"
+   }
+  ],
+  "Lauren Ferguson": [
+   {
+    "kind": "partner",
+    "name": "Miles Ferguson",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Jayden Ferguson",
+    "relation": "child"
+   }
+  ],
+  "Lauren Hammer": [
+   {
+    "kind": "partner",
+    "name": "Seth Hammer",
+    "relation": "husband"
+   }
+  ],
+  "Lauren Woods": [
+   {
+    "kind": "partner",
+    "name": "Michael Woods",
+    "relation": "husband, separated"
+   }
+  ],
+  "Laurie Kiefer": [
+   {
+    "kind": "partner",
+    "name": "Mason Kiefer",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Emma Kiefer",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Daniel Kiefer",
+    "relation": "child"
+   }
+  ],
+  "Lawrence Jennings": [
+   {
+    "kind": "partner",
+    "name": "Nancy Jennings",
+    "relation": "ex-wife"
+   }
+  ],
+  "Lea Seibert": [
+   {
+    "kind": "partner",
+    "name": "Bob Seibert",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Scott Seibert",
+    "relation": "child"
+   }
+  ],
+  "Leanne Schaffer": [
+   {
+    "kind": "child",
+    "name": "Mike Schaffer",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "J.J. Schaffer",
+    "relation": "child"
+   }
+  ],
+  "Leanne Thompson": [
+   {
+    "kind": "partner",
+    "name": "Mitch Thompson",
+    "relation": "husband"
+   }
+  ],
+  "Lebo": [
+   {
+    "kind": "sibling",
+    "name": "Abena",
+    "relation": "sibling"
+   }
+  ],
+  "Lee Franklin": [
+   {
+    "kind": "parent",
+    "name": "Kate Franklin",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Chase Franklin",
+    "relation": "parent"
+   }
+  ],
+  "Len": [
+   {
+    "kind": "partner",
+    "name": "Tanya",
+    "relation": "wife"
+   }
+  ],
+  "Lenny Shulte": [
+   {
+    "kind": "partner",
+    "name": "Marla Shulte",
+    "relation": "wife"
+   }
+  ],
+  "Leo Hunt": [
+   {
+    "kind": "sibling",
+    "name": "Allison Hunt",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Owen Hunt",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Teddy Altman",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Betty Nelson",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Evelyn Hunt",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "family",
+    "name": "Megan Hunt",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Farouk Shami Hunt",
+    "relation": "cousin"
+   }
+  ],
+  "Leo Paulson": [
+   {
+    "kind": "partner",
+    "name": "Angelica Paulson",
+    "relation": "wife"
+   }
+  ],
+  "Leonard Olsen": [
+   {
+    "kind": "partner",
+    "name": "Sheila Olsen",
+    "relation": "wife"
+   }
+  ],
+  "Leslie Wilson": [
+   {
+    "kind": "partner",
+    "name": "Brian Wilson",
+    "relation": "husband"
+   }
+  ],
+  "Lewis Clatch": [
+   {
+    "kind": "partner",
+    "name": "Elsie Clatch",
+    "relation": "wife"
+   }
+  ],
+  "Liam Fisher": [
+   {
+    "kind": "parent",
+    "name": "David Fisher",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Marie Fisher",
+    "relation": "parent"
+   }
+  ],
+  "Lilian Kemp": [
+   {
+    "kind": "child",
+    "name": "Amari Kemp",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Khadijah Kemp",
+    "relation": "child"
+   }
+  ],
+  "Lillie Jordan": [
+   {
+    "kind": "family",
+    "name": "Iris Rogerson",
+    "relation": "second cousin"
+   }
+  ],
+  "Lily Anderson": [
+   {
+    "kind": "sibling",
+    "name": "Abby Anderson",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Michael Anderson",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Jessica Anderson",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Robert Anderson",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Grandma Anderson",
+    "relation": "grandparent"
+   }
+  ],
+  "Lily Price": [
+   {
+    "kind": "parent",
+    "name": "Gretchen Price",
+    "relation": "parent"
+   }
+  ],
+  "Lincoln McNeil": [
+   {
+    "kind": "sibling",
+    "name": "Ivy McNeil",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Francesca McNeil",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Sabine McNeil",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Jon McNeil",
+    "relation": "parent"
+   }
+  ],
+  "Linda": [
+   {
+    "kind": "child",
+    "name": "Jesse",
+    "relation": "child"
+   }
+  ],
+  "Linda Cotler": [
+   {
+    "kind": "partner",
+    "name": "Paul Cotler",
+    "relation": "husband"
+   }
+  ],
+  "Lindsay Allyn": [
+   {
+    "kind": "sibling",
+    "name": "Carlton Allyn",
+    "relation": "sibling"
+   }
+  ],
+  "Lisa (The Hardest Part)": [
+   {
+    "kind": "parent",
+    "name": "Pam (The Hardest Part)",
+    "relation": "parent"
+   }
+  ],
+  "Lisa (The Other Side of This Life)": [
+   {
+    "kind": "partner",
+    "name": "Jim (Season 3)",
+    "relation": "husband"
+   }
+  ],
+  "Lisa Collis": [
+   {
+    "kind": "parent",
+    "name": "Leanne Collis",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Martin Collis",
+    "relation": "parent"
+   }
+  ],
+  "Lisa Jacobs": [
+   {
+    "kind": "partner",
+    "name": "Brian Jacobs",
+    "relation": "husband, separated"
+   }
+  ],
+  "Liz Brosniak": [
+   {
+    "kind": "child",
+    "name": "Noah Brosniak",
+    "relation": "child"
+   }
+  ],
+  "Liz Cooper": [
+   {
+    "kind": "sibling",
+    "name": "Annie Cooper (We Are Never Ever Getting Back Together)",
+    "relation": "sibling"
+   }
+  ],
+  "Liz Shepherd": [
+   {
+    "kind": "sibling",
+    "name": "Derek Shepherd",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Amelia Shepherd",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Nancy Shepherd",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Kathleen Shepherd",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Carolyn Shepherd",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Mr. Shepherd",
+    "relation": "parent"
+   },
+   {
+    "kind": "family",
+    "name": "Meredith Grey",
+    "relation": "sister-in-law"
+   },
+   {
+    "kind": "family",
+    "name": "Zola Grey Shepherd",
+    "relation": "niece"
+   },
+   {
+    "kind": "family",
+    "name": "Derek Bailey Shepherd",
+    "relation": "nephew"
+   },
+   {
+    "kind": "family",
+    "name": "Ellis Shepherd",
+    "relation": "niece"
+   },
+   {
+    "kind": "family",
+    "name": "Christopher Shepherd",
+    "relation": "nephew"
+   },
+   {
+    "kind": "family",
+    "name": "Scout Derek Shepherd Lincoln",
+    "relation": "nephew"
+   },
+   {
+    "kind": "family",
+    "name": "Lucas Adams",
+    "relation": "family"
+   }
+  ],
+  "Liza Simmons": [
+   {
+    "kind": "child",
+    "name": "Jasper Simmons",
+    "relation": "child"
+   }
+  ],
+  "Logan Smith": [
+   {
+    "kind": "sibling",
+    "name": "Paige Smith",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Colson Smith",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Heather Smith",
+    "relation": "parent"
+   }
+  ],
+  "Logan Treadwell": [
+   {
+    "kind": "sibling",
+    "name": "Abraham Treadwell",
+    "relation": "sibling"
+   }
+  ],
+  "Lolly": [
+   {
+    "kind": "parent",
+    "name": "Janice",
+    "relation": "parent"
+   }
+  ],
+  "London Yarrington": [
+   {
+    "kind": "partner",
+    "name": "Charlie Yarrington",
+    "relation": "wife"
+   }
+  ],
+  "Lori": [
+   {
+    "kind": "partner",
+    "name": "Rich",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Whitney (Drifting Back)",
+    "relation": "child"
+   }
+  ],
+  "Lori Bosson": [
+   {
+    "kind": "parent",
+    "name": "Mrs. Bosson",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Mr. Bosson",
+    "relation": "parent"
+   }
+  ],
+  "Lorraine (A Step Too Far)": [
+   {
+    "kind": "partner",
+    "name": "Elliott",
+    "relation": "husband, separated"
+   },
+   {
+    "kind": "sibling",
+    "name": "Claudine",
+    "relation": "sibling"
+   }
+  ],
+  "Louie": [
+   {
+    "kind": "partner",
+    "name": "Veronica",
+    "relation": "wife"
+   }
+  ],
+  "Louise (Family Affair)": [
+   {
+    "kind": "child",
+    "name": "Donnie",
+    "relation": "child"
+   }
+  ],
+  "Louise O'Malley": [
+   {
+    "kind": "partner",
+    "name": "Harold O'Malley",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "George O'Malley",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Ronny O'Malley",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Jerry O'Malley",
+    "relation": "child"
+   },
+   {
+    "kind": "family",
+    "name": "Jim O'Malley",
+    "relation": "brother-in-law"
+   },
+   {
+    "kind": "family",
+    "name": "Joe O'Malley",
+    "relation": "nephew"
+   },
+   {
+    "kind": "family",
+    "name": "Callie Torres",
+    "relation": "ex-daughter-in-law"
+   }
+  ],
+  "Lucas Nash": [
+   {
+    "kind": "sibling",
+    "name": "Reilly Nash",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Mrs. Nash",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Mr. Nash",
+    "relation": "parent"
+   }
+  ],
+  "Lucas Ripley": [
+   {
+    "kind": "partner",
+    "name": "Victoria Hughes",
+    "relation": "fiancée"
+   },
+   {
+    "kind": "sibling",
+    "name": "Jennifer Ripley",
+    "relation": "sibling"
+   }
+  ],
+  "Lucas Wilder": [
+   {
+    "kind": "parent",
+    "name": "Violet Turner",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Pete Wilder",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Frances Wilder",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "family",
+    "name": "Adam Wilder",
+    "relation": "uncle"
+   }
+  ],
+  "Lucia": [
+   {
+    "kind": "partner",
+    "name": "Carl (Second Choices)",
+    "relation": "husband"
+   }
+  ],
+  "Lucille Reid": [
+   {
+    "kind": "partner",
+    "name": "Marvin",
+    "relation": "husband"
+   }
+  ],
+  "Lucy Henderson": [
+   {
+    "kind": "parent",
+    "name": "Bill Henderson",
+    "relation": "parent"
+   }
+  ],
+  "Lucy Russell": [
+   {
+    "kind": "sibling",
+    "name": "Charlotte Russell",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Julie Russell",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Emily Russell",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Kate Russell",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Tom Russell",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Dorie Russell",
+    "relation": "parent"
+   }
+  ],
+  "Luna Wilson": [
+   {
+    "kind": "sibling",
+    "name": "Scout Derek Shepherd Lincoln",
+    "relation": "step-brother"
+   },
+   {
+    "kind": "sibling",
+    "name": "Peyton Lincoln",
+    "relation": "half-sister"
+   },
+   {
+    "kind": "sibling",
+    "name": "Hattie Lincoln",
+    "relation": "half-sister"
+   },
+   {
+    "kind": "parent",
+    "name": "Jo Wilson",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Val Ashton",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Atticus Lincoln",
+    "relation": "stepfather"
+   }
+  ],
+  "Lynne Fisher": [
+   {
+    "kind": "family",
+    "name": "Georgia Fisher",
+    "relation": "family"
+   },
+   {
+    "kind": "family",
+    "name": "Morgan Fisher",
+    "relation": "family"
+   },
+   {
+    "kind": "family",
+    "name": "Julian Fisher",
+    "relation": "family"
+   },
+   {
+    "kind": "family",
+    "name": "Kara Fisher",
+    "relation": "family"
+   },
+   {
+    "kind": "family",
+    "name": "Barbara Davis",
+    "relation": "family"
+   },
+   {
+    "kind": "family",
+    "name": "Jason (I Ain't No Miracle Worker)",
+    "relation": "family"
+   }
+  ],
+  "Maddy Carlson": [
+   {
+    "kind": "parent",
+    "name": "Kate Carlson",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Mike Carlson",
+    "relation": "parent"
+   }
+  ],
+  "Maggie Klein": [
+   {
+    "kind": "partner",
+    "name": "Jake Klein",
+    "relation": "husband"
+   }
+  ],
+  "Maggie Roberts": [
+   {
+    "kind": "parent",
+    "name": "Cyndy Roberts",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Joe Roberts",
+    "relation": "parent"
+   }
+  ],
+  "Malan Vasconcellos": [
+   {
+    "kind": "parent",
+    "name": "Maria-Flor Vasconcellos",
+    "relation": "parent"
+   }
+  ],
+  "Marcella Diaz": [
+   {
+    "kind": "child",
+    "name": "Veronica Diaz",
+    "relation": "child"
+   }
+  ],
+  "Marcy": [
+   {
+    "kind": "sibling",
+    "name": "Karen (Hope for the Hopeless)",
+    "relation": "sibling"
+   }
+  ],
+  "Margaret Delhom": [
+   {
+    "kind": "partner",
+    "name": "Neil Delhom",
+    "relation": "husband"
+   }
+  ],
+  "Marge Walker": [
+   {
+    "kind": "child",
+    "name": "Philip Walker",
+    "relation": "child"
+   }
+  ],
+  "Margot Talbert": [
+   {
+    "kind": "partner",
+    "name": "Hazel Talbert",
+    "relation": "wife"
+   }
+  ],
+  "Mari Prishna": [
+   {
+    "kind": "partner",
+    "name": "Jai Prishna",
+    "relation": "husband"
+   }
+  ],
+  "Mariana": [
+   {
+    "kind": "partner",
+    "name": "Edgar (Papa Was a Rollin' Stone)",
+    "relation": "ex-fiancé"
+   }
+  ],
+  "Marilyn": [
+   {
+    "kind": "partner",
+    "name": "Glen",
+    "relation": "husband"
+   }
+  ],
+  "Marilyn Sullivan": [
+   {
+    "kind": "child",
+    "name": "Tess Sullivan",
+    "relation": "child"
+   }
+  ],
+  "Marina Milton": [
+   {
+    "kind": "parent",
+    "name": "Wendy Milton",
+    "relation": "parent"
+   }
+  ],
+  "Marion Steiner": [
+   {
+    "kind": "partner",
+    "name": "Jake Steiner",
+    "relation": "husband"
+   }
+  ],
+  "Marisa Windsor": [
+   {
+    "kind": "parent",
+    "name": "Angela Windsor",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Jason Windsor",
+    "relation": "parent"
+   }
+  ],
+  "Marissa McKay": [
+   {
+    "kind": "parent",
+    "name": "Johanna McKay (Character)",
+    "relation": "parent"
+   }
+  ],
+  "Marjorie Reed": [
+   {
+    "kind": "child",
+    "name": "Jeannie Reed",
+    "relation": "child"
+   }
+  ],
+  "Marla Kristler": [
+   {
+    "kind": "partner",
+    "name": "Dave Kristler",
+    "relation": "partner"
+   },
+   {
+    "kind": "child",
+    "name": "Brian Kristler",
+    "relation": "child"
+   }
+  ],
+  "Marnie": [
+   {
+    "kind": "partner",
+    "name": "Kevin",
+    "relation": "husband"
+   }
+  ],
+  "Marshall Rakoff": [
+   {
+    "kind": "parent",
+    "name": "Phil Rakoff",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Gina Rakoff",
+    "relation": "parent"
+   }
+  ],
+  "Martin Carroll": [
+   {
+    "kind": "partner",
+    "name": "Emma Carroll",
+    "relation": "wife"
+   }
+  ],
+  "Martin Davis": [
+   {
+    "kind": "partner",
+    "name": "Sally Davis",
+    "relation": "wife"
+   }
+  ],
+  "Mary Ann": [
+   {
+    "kind": "partner",
+    "name": "Shawn (Tradition)",
+    "relation": "husband"
+   },
+   {
+    "kind": "grandparent",
+    "name": "William Lawrence",
+    "relation": "grandparent"
+   }
+  ],
+  "Mary Portman": [
+   {
+    "kind": "partner",
+    "name": "Bill Portman",
+    "relation": "husband"
+   }
+  ],
+  "Mary Rolich": [
+   {
+    "kind": "partner",
+    "name": "Clay Rolich",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Emma Rolich",
+    "relation": "child"
+   }
+  ],
+  "Mary Rose Hawkins-Garrett": [
+   {
+    "kind": "parent",
+    "name": "Anne Hawkins-Garrett",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Lily Hawkins-Garrett",
+    "relation": "parent"
+   }
+  ],
+  "Mason Kiefer": [
+   {
+    "kind": "partner",
+    "name": "Laurie Kiefer",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Emma Kiefer",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Daniel Kiefer",
+    "relation": "child"
+   }
+  ],
+  "Mason Peterson": [
+   {
+    "kind": "parent",
+    "name": "Christopher Peterson",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Stephanie Peterson",
+    "relation": "parent"
+   }
+  ],
+  "Mason Warner": [
+   {
+    "kind": "sibling",
+    "name": "Georgia King-Freedman",
+    "relation": "half-sister"
+   },
+   {
+    "kind": "sibling",
+    "name": "Caroline King-Freedman",
+    "relation": "half-sister"
+   },
+   {
+    "kind": "sibling",
+    "name": "Rachel King-Freedman",
+    "relation": "half-sister"
+   },
+   {
+    "kind": "parent",
+    "name": "Cooper Freedman",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Erica Warner",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Charlotte King",
+    "relation": "stepmother"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Lawrence Freedman",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Myra Freedman",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "family",
+    "name": "Duke King",
+    "relation": "uncle"
+   },
+   {
+    "kind": "family",
+    "name": "Landry King",
+    "relation": "uncle"
+   },
+   {
+    "kind": "family",
+    "name": "Augusta King",
+    "relation": "step-grandmother"
+   },
+   {
+    "kind": "family",
+    "name": "\"Big Daddy\" King",
+    "relation": "step-grandfather"
+   }
+  ],
+  "Matt Sinclair": [
+   {
+    "kind": "partner",
+    "name": "Carrie Sinclair",
+    "relation": "wife"
+   }
+  ],
+  "Matthew Taylor": [
+   {
+    "kind": "partner",
+    "name": "Karin Taylor",
+    "relation": "wife"
+   },
+   {
+    "kind": "partner",
+    "name": "April Kepner",
+    "relation": "ex-wife"
+   },
+   {
+    "kind": "child",
+    "name": "Ruby Taylor",
+    "relation": "child"
+   }
+  ],
+  "Matty": [
+   {
+    "kind": "parent",
+    "name": "Hillary",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Dana",
+    "relation": "parent"
+   }
+  ],
+  "Max": [
+   {
+    "kind": "partner",
+    "name": "Jay",
+    "relation": "fiancé"
+   }
+  ],
+  "Maya Bennett": [
+   {
+    "kind": "partner",
+    "name": "Fillmore Davis",
+    "relation": "husband"
+   },
+   {
+    "kind": "sibling",
+    "name": "Betsey Parker",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Sam Bennett",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Naomi Bennett",
+    "relation": "parent"
+   },
+   {
+    "kind": "child",
+    "name": "Olivia Davis",
+    "relation": "child"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Dee Bennett",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Raymond McCray",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "family",
+    "name": "Addison Forbes Montgomery",
+    "relation": "godmother"
+   },
+   {
+    "kind": "family",
+    "name": "Corinne Davis",
+    "relation": "mother-in-law"
+   },
+   {
+    "kind": "family",
+    "name": "Corinne Bennett",
+    "relation": "aunt"
+   }
+  ],
+  "Maya Bishop": [
+   {
+    "kind": "partner",
+    "name": "Carina DeLuca",
+    "relation": "wife"
+   },
+   {
+    "kind": "sibling",
+    "name": "Mason Bishop",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Katherine Bishop",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Lane Bishop",
+    "relation": "parent"
+   },
+   {
+    "kind": "child",
+    "name": "Liam DeLuca-Bishop",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Andrea DeLuca-Bishop",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Gianna DeLuca-Bishop",
+    "relation": "child"
+   },
+   {
+    "kind": "family",
+    "name": "Andrew DeLuca",
+    "relation": "brother-in-law"
+   },
+   {
+    "kind": "family",
+    "name": "Lucia DeLuca",
+    "relation": "mother-in-law"
+   },
+   {
+    "kind": "family",
+    "name": "Vincenzo DeLuca",
+    "relation": "father-in-law"
+   }
+  ],
+  "Maya Noel": [
+   {
+    "kind": "parent",
+    "name": "Olivia Noel",
+    "relation": "parent"
+   }
+  ],
+  "Maya Roberts": [
+   {
+    "kind": "parent",
+    "name": "Judi Roberts",
+    "relation": "parent"
+   }
+  ],
+  "Megan Clover": [
+   {
+    "kind": "parent",
+    "name": "Mrs. Gantry",
+    "relation": "foster mother"
+   },
+   {
+    "kind": "parent",
+    "name": "Len Gantry",
+    "relation": "foster father"
+   }
+  ],
+  "Megan Shelley": [
+   {
+    "kind": "sibling",
+    "name": "Tricia Shelley",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Michael Shelley",
+    "relation": "sibling"
+   }
+  ],
+  "Melanie": [
+   {
+    "kind": "parent",
+    "name": "Darcy",
+    "relation": "parent"
+   }
+  ],
+  "Melanie Reynolds": [
+   {
+    "kind": "partner",
+    "name": "Noah Reynolds",
+    "relation": "husband"
+   },
+   {
+    "kind": "parent",
+    "name": "Jim Johnson",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Betty Johnson",
+    "relation": "parent"
+   }
+  ],
+  "Melinda Stinson": [
+   {
+    "kind": "partner",
+    "name": "Duncan Stinson",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Emily Stinson",
+    "relation": "child"
+   }
+  ],
+  "Melissa (The Hard Part)": [
+   {
+    "kind": "partner",
+    "name": "Brendon",
+    "relation": "husband"
+   }
+  ],
+  "Melissa Keyser": [
+   {
+    "kind": "child",
+    "name": "Shelly Keyser",
+    "relation": "child"
+   }
+  ],
+  "Melissa Walker": [
+   {
+    "kind": "child",
+    "name": "Emily Walker",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Bianca Walker",
+    "relation": "child"
+   }
+  ],
+  "Melody": [
+   {
+    "kind": "parent",
+    "name": "Michael (True Colors)",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Pam (True Colors)",
+    "relation": "parent"
+   }
+  ],
+  "Mercedes Hernandez": [
+   {
+    "kind": "parent",
+    "name": "Paula Hernandez",
+    "relation": "parent"
+   },
+   {
+    "kind": "child",
+    "name": "Javi Hernandez",
+    "relation": "child"
+   }
+  ],
+  "Mia Hanson": [
+   {
+    "kind": "parent",
+    "name": "Diane Hanson",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "John Hanson",
+    "relation": "parent"
+   }
+  ],
+  "Mia James": [
+   {
+    "kind": "sibling",
+    "name": "Parker James",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Greg James",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Brooke James",
+    "relation": "parent"
+   }
+  ],
+  "Micah": [
+   {
+    "kind": "parent",
+    "name": "Karen",
+    "relation": "parent"
+   }
+  ],
+  "Michael (In Which Addison Has a Very Casual Get Together)": [
+   {
+    "kind": "parent",
+    "name": "Catherine",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Daniel",
+    "relation": "parent"
+   }
+  ],
+  "Michael (One Step Too Far)": [
+   {
+    "kind": "partner",
+    "name": "Sam (One Step Too Far)",
+    "relation": "husband"
+   }
+  ],
+  "Michael Anderson": [
+   {
+    "kind": "sibling",
+    "name": "Lily Anderson",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Abby Anderson",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Jessica Anderson",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Robert Anderson",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Grandma Anderson",
+    "relation": "grandparent"
+   }
+  ],
+  "Michael Breyers": [
+   {
+    "kind": "partner",
+    "name": "Sarabeth Breyers",
+    "relation": "wife"
+   }
+  ],
+  "Michael Goldman": [
+   {
+    "kind": "child",
+    "name": "Leslie Goldman",
+    "relation": "child"
+   }
+  ],
+  "Michael Hall": [
+   {
+    "kind": "parent",
+    "name": "Carmen Hall",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Larry Hall",
+    "relation": "parent"
+   }
+  ],
+  "Michael Norris": [
+   {
+    "kind": "partner",
+    "name": "Elyse Norris",
+    "relation": "wife"
+   }
+  ],
+  "Michael Perkins": [
+   {
+    "kind": "sibling",
+    "name": "Will Perkins",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Jeffrey Perkins",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Arlene Perkins",
+    "relation": "parent"
+   }
+  ],
+  "Michael Shelley": [
+   {
+    "kind": "sibling",
+    "name": "Tricia Shelley",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Megan Shelley",
+    "relation": "sibling"
+   }
+  ],
+  "Michael Whitman": [
+   {
+    "kind": "child",
+    "name": "Beth Whitman",
+    "relation": "child"
+   }
+  ],
+  "Michelle Larsen": [
+   {
+    "kind": "partner",
+    "name": "Darren Larsen",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Tammy Larsen",
+    "relation": "child"
+   }
+  ],
+  "Miguel Velasco": [
+   {
+    "kind": "parent",
+    "name": "Veronica Velasco",
+    "relation": "parent"
+   }
+  ],
+  "Mike Carlson": [
+   {
+    "kind": "partner",
+    "name": "Kate Carlson",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Maddy Carlson",
+    "relation": "child"
+   }
+  ],
+  "Miles Ferguson": [
+   {
+    "kind": "partner",
+    "name": "Lauren Ferguson",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Jayden Ferguson",
+    "relation": "child"
+   }
+  ],
+  "Milo Jankovic": [
+   {
+    "kind": "parent",
+    "name": "Olivia Jankovic",
+    "relation": "parent"
+   }
+  ],
+  "Mindy Carlson": [
+   {
+    "kind": "partner",
+    "name": "James Carlson",
+    "relation": "husband"
+   }
+  ],
+  "Mindy Wallace": [
+   {
+    "kind": "partner",
+    "name": "Bryan Wallace",
+    "relation": "husband"
+   }
+  ],
+  "Misty Valentine": [
+   {
+    "kind": "parent",
+    "name": "Anthony Valentine",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Shannon Valentine",
+    "relation": "parent"
+   }
+  ],
+  "Molly Grey-Thompson": [
+   {
+    "kind": "sibling",
+    "name": "Lexie Grey",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Meredith Grey",
+    "relation": "half-sister"
+   },
+   {
+    "kind": "parent",
+    "name": "Thatcher Grey",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Susan Grey",
+    "relation": "parent"
+   },
+   {
+    "kind": "child",
+    "name": "Laura Grey-Thompson",
+    "relation": "child"
+   },
+   {
+    "kind": "family",
+    "name": "Derek Shepherd",
+    "relation": "brother-in-law"
+   },
+   {
+    "kind": "family",
+    "name": "Zola Grey Shepherd",
+    "relation": "niece"
+   },
+   {
+    "kind": "family",
+    "name": "Derek Bailey Shepherd",
+    "relation": "nephew"
+   },
+   {
+    "kind": "family",
+    "name": "Ellis Shepherd",
+    "relation": "niece"
+   }
+  ],
+  "Molly Madison": [
+   {
+    "kind": "partner",
+    "name": "Eric Madison",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Jason Madison",
+    "relation": "child"
+   }
+  ],
+  "Molly Tran": [
+   {
+    "kind": "partner",
+    "name": "Benson Kwan",
+    "relation": "ex-fiancé"
+   }
+  ],
+  "Monica Zarr": [
+   {
+    "kind": "partner",
+    "name": "Paul Zarr",
+    "relation": "husband"
+   }
+  ],
+  "Morgan Fisher": [
+   {
+    "kind": "sibling",
+    "name": "Julian Fisher",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Kara Fisher",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Georgia Fisher",
+    "relation": "parent"
+   },
+   {
+    "kind": "family",
+    "name": "Barbara Davis",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Lynne Fisher",
+    "relation": "family"
+   },
+   {
+    "kind": "family",
+    "name": "Jason (I Ain't No Miracle Worker)",
+    "relation": "family"
+   }
+  ],
+  "Morgan Gellman": [
+   {
+    "kind": "partner",
+    "name": "Noah Barnes",
+    "relation": "husband"
+   }
+  ],
+  "Mr. Peterson": [
+   {
+    "kind": "partner",
+    "name": "Sharon Peterson",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Luca Peterson",
+    "relation": "child"
+   }
+  ],
+  "Mr. Vanderburg": [
+   {
+    "kind": "partner",
+    "name": "Mrs. Vanderburg",
+    "relation": "wife"
+   }
+  ],
+  "Mrs. Crossley": [
+   {
+    "kind": "partner",
+    "name": "Mr. Crossley",
+    "relation": "husband"
+   }
+  ],
+  "Myrna Schmitt": [
+   {
+    "kind": "sibling",
+    "name": "Saul",
+    "relation": "brother"
+   },
+   {
+    "kind": "child",
+    "name": "Levi Schmitt",
+    "relation": "child"
+   },
+   {
+    "kind": "family",
+    "name": "Gertie",
+    "relation": "sister-in-law"
+   }
+  ],
+  "Nadi Correa": [
+   {
+    "kind": "partner",
+    "name": "Emma Correa",
+    "relation": "wife"
+   }
+  ],
+  "Nadia": [
+   {
+    "kind": "parent",
+    "name": "Ana",
+    "relation": "parent"
+   }
+  ],
+  "Nadia Shelton": [
+   {
+    "kind": "partner",
+    "name": "Jimmy Shelton",
+    "relation": "husband"
+   },
+   {
+    "kind": "parent",
+    "name": "Ernie",
+    "relation": "parent"
+   },
+   {
+    "kind": "child",
+    "name": "Josh Shelton",
+    "relation": "child"
+   }
+  ],
+  "Nancy Temple": [
+   {
+    "kind": "child",
+    "name": "Kelly Temple",
+    "relation": "child"
+   }
+  ],
+  "Naomi Cline": [
+   {
+    "kind": "partner",
+    "name": "Tom Cline",
+    "relation": "husband"
+   }
+  ],
+  "Nash": [
+   {
+    "kind": "grandparent",
+    "name": "Evelyn (At Last)",
+    "relation": "grandparent"
+   }
+  ],
+  "Natalia Asaki": [
+   {
+    "kind": "partner",
+    "name": "Elliot Asaki",
+    "relation": "ex-husband"
+   }
+  ],
+  "Natalie Forrester": [
+   {
+    "kind": "partner",
+    "name": "Evan Forrester",
+    "relation": "partner"
+   },
+   {
+    "kind": "child",
+    "name": "Max Forrester",
+    "relation": "child"
+   }
+  ],
+  "Natasha Deon": [
+   {
+    "kind": "partner",
+    "name": "Garrett Boland",
+    "relation": "husband"
+   }
+  ],
+  "Nate Ardilla": [
+   {
+    "kind": "partner",
+    "name": "Jessica Ardilla",
+    "relation": "wife"
+   }
+  ],
+  "Nathan Englander": [
+   {
+    "kind": "parent",
+    "name": "Josh Englander",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Whitney Englander",
+    "relation": "parent"
+   }
+  ],
+  "Nathan Glazier": [
+   {
+    "kind": "parent",
+    "name": "Don Glazier",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Ashley Glazier",
+    "relation": "parent"
+   }
+  ],
+  "Neal Hannigan": [
+   {
+    "kind": "partner",
+    "name": "Deborah Fleiss",
+    "relation": "ex-fiancée"
+   }
+  ],
+  "Neil Delhom": [
+   {
+    "kind": "partner",
+    "name": "Margaret Delhom",
+    "relation": "wife"
+   }
+  ],
+  "Nicholas Jacobson": [
+   {
+    "kind": "parent",
+    "name": "Julie Jacobson",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "John Jacobson",
+    "relation": "parent"
+   }
+  ],
+  "Nick (What Happens Next)": [
+   {
+    "kind": "partner",
+    "name": "Rachel (What Happens Next)",
+    "relation": "wife"
+   }
+  ],
+  "Nicky Hoffman": [
+   {
+    "kind": "parent",
+    "name": "Jerry Hoffman",
+    "relation": "parent"
+   }
+  ],
+  "Nicole Verma": [
+   {
+    "kind": "parent",
+    "name": "Mr. Verma",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Elaine Verma",
+    "relation": "parent"
+   }
+  ],
+  "Niki": [
+   {
+    "kind": "sibling",
+    "name": "Kelli",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Jerry (Shotgun)",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Renee (Shotgun)",
+    "relation": "parent"
+   }
+  ],
+  "Nikki Jones": [
+   {
+    "kind": "partner",
+    "name": "Will Jones",
+    "relation": "husband"
+   }
+  ],
+  "Nina (Deal With It)": [
+   {
+    "kind": "grandparent",
+    "name": "Dorothy",
+    "relation": "grandparent"
+   }
+  ],
+  "Noah": [
+   {
+    "kind": "parent",
+    "name": "Jim (Push)",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Kelly (Push)",
+    "relation": "parent"
+   }
+  ],
+  "Noah Brosniak": [
+   {
+    "kind": "parent",
+    "name": "Liz Brosniak",
+    "relation": "parent"
+   }
+  ],
+  "Noah Reynolds": [
+   {
+    "kind": "partner",
+    "name": "Melanie Reynolds",
+    "relation": "wife"
+   },
+   {
+    "kind": "family",
+    "name": "Jim Johnson",
+    "relation": "father-in-law"
+   },
+   {
+    "kind": "family",
+    "name": "Betty Johnson",
+    "relation": "mother-in-law"
+   }
+  ],
+  "Noah Young": [
+   {
+    "kind": "partner",
+    "name": "Heather Young",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Danny Young",
+    "relation": "child"
+   }
+  ],
+  "Noelle Lavatte": [
+   {
+    "kind": "partner",
+    "name": "Greg Stanton",
+    "relation": "fiancé"
+   }
+  ],
+  "Nora (Nothing to Fear)": [
+   {
+    "kind": "child",
+    "name": "Tina (Private Practice)",
+    "relation": "child"
+   },
+   {
+    "kind": "family",
+    "name": "Andrew",
+    "relation": "son-in-law"
+   }
+  ],
+  "Nora Hillridge": [
+   {
+    "kind": "parent",
+    "name": "Eileen Hillridge",
+    "relation": "parent"
+   }
+  ],
+  "Nora Young": [
+   {
+    "kind": "parent",
+    "name": "Sarah (How Do I Live)",
+    "relation": "parent"
+   },
+   {
+    "kind": "child",
+    "name": "Miles Young",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Max Young",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Lucy Young",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Emily Young",
+    "relation": "child"
+   }
+  ],
+  "Norris Straughn": [
+   {
+    "kind": "partner",
+    "name": "Harriet Straughn",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Sarah Straughn",
+    "relation": "child"
+   }
+  ],
+  "Ofelia Lopez": [
+   {
+    "kind": "parent",
+    "name": "Jose Lopez",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Nanette Lopez",
+    "relation": "parent"
+   }
+  ],
+  "Oliver": [
+   {
+    "kind": "parent",
+    "name": "Kelly (Second Choices)",
+    "relation": "parent"
+   },
+   {
+    "kind": "family",
+    "name": "Scott Nelson",
+    "relation": "stepfather"
+   }
+  ],
+  "Oliver Lefkowitz": [
+   {
+    "kind": "parent",
+    "name": "Rob Lefkowitz",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Lisa Lefkowitz",
+    "relation": "parent"
+   }
+  ],
+  "Olivia Davis": [
+   {
+    "kind": "parent",
+    "name": "Maya Bennett",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Fillmore Davis",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Sam Bennett",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Naomi Bennett",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Corinne Davis",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "family",
+    "name": "Betsey Parker",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Corinne Bennett",
+    "relation": "grand-aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Dee Bennett",
+    "relation": "great-grandmother"
+   }
+  ],
+  "Olivia Jankovic": [
+   {
+    "kind": "child",
+    "name": "Milo Jankovic",
+    "relation": "child"
+   }
+  ],
+  "Ollie Graham": [
+   {
+    "kind": "parent",
+    "name": "Rosie Graham",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Vick Graham",
+    "relation": "parent"
+   }
+  ],
+  "Omar Singh": [
+   {
+    "kind": "partner",
+    "name": "Gretchen McKay",
+    "relation": "wife"
+   },
+   {
+    "kind": "parent",
+    "name": "Mira Singh",
+    "relation": "parent"
+   },
+   {
+    "kind": "child",
+    "name": "Jasmine Singh",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "\"Cosmo\" Singh",
+    "relation": "child"
+   }
+  ],
+  "Omar Toussant": [
+   {
+    "kind": "partner",
+    "name": "Giselle Toussant",
+    "relation": "wife"
+   }
+  ],
+  "Paige": [
+   {
+    "kind": "parent",
+    "name": "Angie (Private Practice)",
+    "relation": "parent"
+   }
+  ],
+  "Paige Smith": [
+   {
+    "kind": "sibling",
+    "name": "Logan Smith",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Colson Smith",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Heather Smith",
+    "relation": "parent"
+   }
+  ],
+  "Pam (The Hardest Part)": [
+   {
+    "kind": "child",
+    "name": "Lisa (The Hardest Part)",
+    "relation": "child"
+   }
+  ],
+  "Pam Nelson": [
+   {
+    "kind": "child",
+    "name": "Kathy Nelson",
+    "relation": "child"
+   }
+  ],
+  "Pam Reiter": [
+   {
+    "kind": "partner",
+    "name": "Todd Reiter",
+    "relation": "husband"
+   }
+  ],
+  "Pamela Calva": [
+   {
+    "kind": "parent",
+    "name": "Mr. Calva",
+    "relation": "parent"
+   }
+  ],
+  "Parker Davis": [
+   {
+    "kind": "parent",
+    "name": "Mitchell Davis",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Lindsay Davis",
+    "relation": "parent"
+   }
+  ],
+  "Parker Hedges": [
+   {
+    "kind": "parent",
+    "name": "Casey Hedges",
+    "relation": "parent"
+   }
+  ],
+  "Parker James": [
+   {
+    "kind": "sibling",
+    "name": "Mia James",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Greg James",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Brooke James",
+    "relation": "parent"
+   }
+  ],
+  "Patricia Roth": [
+   {
+    "kind": "partner",
+    "name": "Mr. Roth",
+    "relation": "husband"
+   }
+  ],
+  "Patricia Williams": [
+   {
+    "kind": "partner",
+    "name": "Brian Williams",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Rory Williams",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Ariel Williams",
+    "relation": "child"
+   }
+  ],
+  "Patrick Hoffman": [
+   {
+    "kind": "grandparent",
+    "name": "Dennis Hoffman",
+    "relation": "grandparent"
+   }
+  ],
+  "Patty (Acceptance)": [
+   {
+    "kind": "parent",
+    "name": "Laurie",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "George (Acceptance)",
+    "relation": "parent"
+   }
+  ],
+  "Patty Best": [
+   {
+    "kind": "sibling",
+    "name": "Bo Best",
+    "relation": "sibling"
+   },
+   {
+    "kind": "child",
+    "name": "Billy Best",
+    "relation": "child"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Charlotte Best",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "family",
+    "name": "Allie Best",
+    "relation": "daughter-in-law"
+   },
+   {
+    "kind": "family",
+    "name": "Herb Best",
+    "relation": "uncle"
+   }
+  ],
+  "Paul (Season 3)": [
+   {
+    "kind": "partner",
+    "name": "Kathy",
+    "relation": "wife"
+   }
+  ],
+  "Paul Dawson": [
+   {
+    "kind": "partner",
+    "name": "Rachel Dawson",
+    "relation": "wife"
+   },
+   {
+    "kind": "parent",
+    "name": "Nancy Dawson",
+    "relation": "parent"
+   },
+   {
+    "kind": "child",
+    "name": "Ethan Dawson",
+    "relation": "child"
+   }
+  ],
+  "Paul James (Character)": [
+   {
+    "kind": "child",
+    "name": "Angela James",
+    "relation": "child"
+   }
+  ],
+  "Peggy Knox": [
+   {
+    "kind": "partner",
+    "name": "Dayna Rutledge",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Rose (Searching for the Ghost)",
+    "relation": "child"
+   }
+  ],
+  "Penny Gibson": [
+   {
+    "kind": "partner",
+    "name": "Mr. Gibson",
+    "relation": "partner"
+   }
+  ],
+  "Pete (Season 6)": [
+   {
+    "kind": "partner",
+    "name": "Shelley",
+    "relation": "wife"
+   }
+  ],
+  "Peter Gibson": [
+   {
+    "kind": "sibling",
+    "name": "Brett Gibson",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Sharon Gibson",
+    "relation": "parent"
+   }
+  ],
+  "Peter Weitzman": [
+   {
+    "kind": "sibling",
+    "name": "Jake Weitzman",
+    "relation": "sibling"
+   }
+  ],
+  "Peyton Lincoln": [
+   {
+    "kind": "sibling",
+    "name": "Scout Derek Shepherd Lincoln",
+    "relation": "half-brother"
+   },
+   {
+    "kind": "sibling",
+    "name": "Luna Wilson",
+    "relation": "half-sister"
+   },
+   {
+    "kind": "sibling",
+    "name": "Hattie Lincoln",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Jo Wilson",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Atticus Lincoln",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Eric Lincoln",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Maureen Lincoln",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "family",
+    "name": "Levi Schmitt",
+    "relation": "godfather"
+   }
+  ],
+  "Phillip (What You Do for Love)": [
+   {
+    "kind": "partner",
+    "name": "Janine",
+    "relation": "wife"
+   },
+   {
+    "kind": "sibling",
+    "name": "Malcolm",
+    "relation": "sibling"
+   }
+  ],
+  "Phillip Loomis": [
+   {
+    "kind": "partner",
+    "name": "Anna Loomis",
+    "relation": "wife"
+   }
+  ],
+  "Phillip Robinson": [
+   {
+    "kind": "partner",
+    "name": "Jennifer Robinson",
+    "relation": "wife"
+   },
+   {
+    "kind": "sibling",
+    "name": "Scott Robinson",
+    "relation": "sibling"
+   }
+  ],
+  "Polly Campbell": [
+   {
+    "kind": "partner",
+    "name": "Daniel Campbell",
+    "relation": "husband"
+   }
+  ],
+  "Pruitt Byrd": [
+   {
+    "kind": "partner",
+    "name": "Estelle Byrd",
+    "relation": "wife"
+   }
+  ],
+  "Pruitt Herrera": [
+   {
+    "kind": "partner",
+    "name": "Elena Herrera",
+    "relation": "ex-wife"
+   },
+   {
+    "kind": "child",
+    "name": "Andy Herrera",
+    "relation": "child"
+   }
+  ],
+  "Quinn Durston": [
+   {
+    "kind": "child",
+    "name": "Logan Durston",
+    "relation": "child"
+   }
+  ],
+  "Rachel": [
+   {
+    "kind": "partner",
+    "name": "Andrew (Ex-Life)",
+    "relation": "husband"
+   }
+  ],
+  "Rachel (What Happens Next)": [
+   {
+    "kind": "partner",
+    "name": "Nick (What Happens Next)",
+    "relation": "husband"
+   }
+  ],
+  "Rachel Burke": [
+   {
+    "kind": "partner",
+    "name": "Scott Burke",
+    "relation": "husband"
+   }
+  ],
+  "Rachel Dawson": [
+   {
+    "kind": "partner",
+    "name": "Paul Dawson",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Ethan Dawson",
+    "relation": "child"
+   },
+   {
+    "kind": "family",
+    "name": "Nancy Dawson",
+    "relation": "mother-in-law"
+   }
+  ],
+  "Rachel Gold": [
+   {
+    "kind": "partner",
+    "name": "Shimmon Gold",
+    "relation": "husband"
+   }
+  ],
+  "Rafi Elshami": [
+   {
+    "kind": "parent",
+    "name": "Aamir Elshami",
+    "relation": "parent"
+   }
+  ],
+  "Randall Lutton": [
+   {
+    "kind": "partner",
+    "name": "Kimmy Lutton",
+    "relation": "wife"
+   }
+  ],
+  "Raul Aranda": [
+   {
+    "kind": "partner",
+    "name": "Annette Aranda",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Miguel Aranda",
+    "relation": "child"
+   }
+  ],
+  "Ray Daniels": [
+   {
+    "kind": "partner",
+    "name": "Monica Daniels",
+    "relation": "wife"
+   }
+  ],
+  "Raymond McCray": [
+   {
+    "kind": "partner",
+    "name": "Jillian McCray",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Corinne Bennett",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Sam Bennett",
+    "relation": "child"
+   }
+  ],
+  "Rebecca Bloom": [
+   {
+    "kind": "partner",
+    "name": "Jeff Bloom",
+    "relation": "husband"
+   }
+  ],
+  "Rebecca Hobart": [
+   {
+    "kind": "parent",
+    "name": "Mrs. Hobart",
+    "relation": "parent"
+   }
+  ],
+  "Rebecca Pope": [
+   {
+    "kind": "partner",
+    "name": "Jeff Pope",
+    "relation": "husband, separated"
+   }
+  ],
+  "Rebecca Singleton": [
+   {
+    "kind": "parent",
+    "name": "Mr. Singleton",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Mary Singleton",
+    "relation": "parent"
+   }
+  ],
+  "Reese Woods": [
+   {
+    "kind": "sibling",
+    "name": "Donna Woods",
+    "relation": "sibling"
+   }
+  ],
+  "Reilly Nash": [
+   {
+    "kind": "sibling",
+    "name": "Lucas Nash",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Mr. Nash",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Mrs. Nash",
+    "relation": "parent"
+   }
+  ],
+  "Renee (Shotgun)": [
+   {
+    "kind": "partner",
+    "name": "Jerry (Shotgun)",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Kelli",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Niki",
+    "relation": "child"
+   }
+  ],
+  "Rhiannon Fletcher": [
+   {
+    "kind": "sibling",
+    "name": "Julian Fletcher",
+    "relation": "sibling"
+   },
+   {
+    "kind": "family",
+    "name": "Carl (I Can See Clearly Now)",
+    "relation": "brother-in-law"
+   }
+  ],
+  "Rhys": [
+   {
+    "kind": "parent",
+    "name": "Laura (At Last)",
+    "relation": "parent"
+   }
+  ],
+  "Rhys Rutstein": [
+   {
+    "kind": "parent",
+    "name": "Noah Rutstein",
+    "relation": "parent"
+   }
+  ],
+  "Rich": [
+   {
+    "kind": "partner",
+    "name": "Lori",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Whitney (Drifting Back)",
+    "relation": "child"
+   }
+  ],
+  "Rich Campion": [
+   {
+    "kind": "parent",
+    "name": "Ron Campion",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Lillian Campion",
+    "relation": "parent"
+   }
+  ],
+  "Rick Andrews": [
+   {
+    "kind": "partner",
+    "name": "Kelly Andrews",
+    "relation": "wife"
+   }
+  ],
+  "Ricky": [
+   {
+    "kind": "child",
+    "name": "Jamie",
+    "relation": "child"
+   }
+  ],
+  "Riley": [
+   {
+    "kind": "parent",
+    "name": "Rita",
+    "relation": "parent"
+   }
+  ],
+  "Rita Choudry": [
+   {
+    "kind": "partner",
+    "name": "Eric Choudry",
+    "relation": "husband"
+   }
+  ],
+  "River Epley": [
+   {
+    "kind": "parent",
+    "name": "Clay Epley",
+    "relation": "parent"
+   }
+  ],
+  "Rob Colvin": [
+   {
+    "kind": "partner",
+    "name": "Lindsay Colvin",
+    "relation": "wife"
+   }
+  ],
+  "Rob Harmon": [
+   {
+    "kind": "partner",
+    "name": "Jen Harmon",
+    "relation": "wife"
+   }
+  ],
+  "Robbie Reeves": [
+   {
+    "kind": "parent",
+    "name": "Bob Reeves",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Laura Reeves",
+    "relation": "parent"
+   }
+  ],
+  "Robert Anderson": [
+   {
+    "kind": "partner",
+    "name": "Jessica Anderson",
+    "relation": "wife"
+   },
+   {
+    "kind": "parent",
+    "name": "Grandma Anderson",
+    "relation": "parent"
+   },
+   {
+    "kind": "child",
+    "name": "Lily Anderson",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Abby Anderson",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Michael Anderson",
+    "relation": "child"
+   }
+  ],
+  "Robin": [
+   {
+    "kind": "child",
+    "name": "Megan (Pulling the Plug)",
+    "relation": "child"
+   }
+  ],
+  "Rodney": [
+   {
+    "kind": "partner",
+    "name": "Jim",
+    "relation": "fiancé"
+   },
+   {
+    "kind": "sibling",
+    "name": "Pam",
+    "relation": "sibling"
+   }
+  ],
+  "Roland Hobart": [
+   {
+    "kind": "partner",
+    "name": "Audrey Hobart",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Vicky Hobart",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Jack Hobart",
+    "relation": "child"
+   }
+  ],
+  "Ron Cherkovsky": [
+   {
+    "kind": "partner",
+    "name": "Sheila Cherkovsky",
+    "relation": "wife"
+   }
+  ],
+  "Ron Nelson": [
+   {
+    "kind": "partner",
+    "name": "Dana Nelson",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Sarah Nelson",
+    "relation": "child"
+   }
+  ],
+  "Rory Williams": [
+   {
+    "kind": "sibling",
+    "name": "Ariel Williams",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Brian Williams",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Patricia Williams",
+    "relation": "parent"
+   }
+  ],
+  "Rosalind Warren": [
+   {
+    "kind": "sibling",
+    "name": "Ben Warren",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Mr. Warren",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Mrs. Warren",
+    "relation": "parent"
+   },
+   {
+    "kind": "family",
+    "name": "Miranda Bailey",
+    "relation": "sister-in-law"
+   },
+   {
+    "kind": "family",
+    "name": "William George Bailey Jones",
+    "relation": "nephew"
+   },
+   {
+    "kind": "family",
+    "name": "Joseph Warren",
+    "relation": "nephew"
+   },
+   {
+    "kind": "family",
+    "name": "Pruitt Arike Miller-Warren",
+    "relation": "niece"
+   }
+  ],
+  "Rose Cruse": [
+   {
+    "kind": "parent",
+    "name": "Elyse Cruse",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Vince Cruse",
+    "relation": "parent"
+   }
+  ],
+  "Rose Ward": [
+   {
+    "kind": "partner",
+    "name": "Chris Ward (Blues for Sister Someone)",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Timothy Ward",
+    "relation": "child"
+   }
+  ],
+  "Rosemary Bullard": [
+   {
+    "kind": "partner",
+    "name": "Ed Bullard",
+    "relation": "husband"
+   }
+  ],
+  "Rosie Scott": [
+   {
+    "kind": "parent",
+    "name": "Joseph Scott",
+    "relation": "parent"
+   }
+  ],
+  "Roxie Meyers": [
+   {
+    "kind": "partner",
+    "name": "Frank Myers",
+    "relation": "fiancé"
+   }
+  ],
+  "Roy Henley": [
+   {
+    "kind": "child",
+    "name": "Corrine Henley",
+    "relation": "child"
+   }
+  ],
+  "Ruby Garner": [
+   {
+    "kind": "parent",
+    "name": "Kelly Garner",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Declan Garner",
+    "relation": "parent"
+   }
+  ],
+  "Ruby Kendall": [
+   {
+    "kind": "parent",
+    "name": "Ken Kendall",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Karen Kendall",
+    "relation": "parent"
+   }
+  ],
+  "Ruby Taylor": [
+   {
+    "kind": "parent",
+    "name": "Karin Taylor",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Matthew Taylor",
+    "relation": "parent"
+   }
+  ],
+  "Russell Porter": [
+   {
+    "kind": "partner",
+    "name": "Grace Porter",
+    "relation": "wife"
+   }
+  ],
+  "Ryan": [
+   {
+    "kind": "sibling",
+    "name": "Chad",
+    "relation": "sibling"
+   }
+  ],
+  "Ryan Crawford": [
+   {
+    "kind": "parent",
+    "name": "Betty Crawford",
+    "relation": "parent"
+   }
+  ],
+  "Ryan Delgadillo": [
+   {
+    "kind": "parent",
+    "name": "Vivek Delgadillo",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Steven Delgadillo",
+    "relation": "parent"
+   }
+  ],
+  "Ryan Mason": [
+   {
+    "kind": "sibling",
+    "name": "Kevin Mason",
+    "relation": "sibling"
+   }
+  ],
+  "Sabrina Webber": [
+   {
+    "kind": "parent",
+    "name": "Chris Webber",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Gail Webber",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Charles Webber",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "family",
+    "name": "Adele Webber",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Richard Webber",
+    "relation": "uncle"
+   },
+   {
+    "kind": "family",
+    "name": "Catherine Fox",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Maggie Pierce",
+    "relation": "cousin"
+   }
+  ],
+  "Sage": [
+   {
+    "kind": "parent",
+    "name": "Kelly (Season 6)",
+    "relation": "parent"
+   }
+  ],
+  "Sally Chen": [
+   {
+    "kind": "sibling",
+    "name": "A. Chen",
+    "relation": "sibling"
+   }
+  ],
+  "Sally Donovan": [
+   {
+    "kind": "partner",
+    "name": "Curtis Donovan",
+    "relation": "husband"
+   }
+  ],
+  "Sam Greene": [
+   {
+    "kind": "partner",
+    "name": "Josh Greene",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Hank Greene",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Laney Greene",
+    "relation": "child"
+   }
+  ],
+  "Sam Kenton": [
+   {
+    "kind": "child",
+    "name": "Jason Kenton",
+    "relation": "child"
+   }
+  ],
+  "Sam Sutton": [
+   {
+    "kind": "parent",
+    "name": "Rita Sutton",
+    "relation": "parent"
+   }
+  ],
+  "Samantha Calder": [
+   {
+    "kind": "partner",
+    "name": "Davis Calder",
+    "relation": "husband"
+   }
+  ],
+  "Samantha Morgan": [
+   {
+    "kind": "parent",
+    "name": "Laura Morgan",
+    "relation": "parent"
+   }
+  ],
+  "Samuel Linden": [
+   {
+    "kind": "partner",
+    "name": "Fara Linden",
+    "relation": "wife"
+   }
+  ],
+  "Samuel Norbert Avery": [
+   {
+    "kind": "sibling",
+    "name": "Harriet Kepner-Avery",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "April Kepner",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Jackson Avery",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Karen Kepner",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Joe Kepner",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Catherine Fox",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Robert Avery",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "family",
+    "name": "Kimmie Kepner",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Alice Kepner",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Libby Kepner",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Richard Webber",
+    "relation": "step-grandfather"
+   },
+   {
+    "kind": "family",
+    "name": "Harper Avery",
+    "relation": "great-grandfather"
+   }
+  ],
+  "Sarabeth Breyers": [
+   {
+    "kind": "partner",
+    "name": "Michael Breyers",
+    "relation": "husband"
+   }
+  ],
+  "Sarah": [
+   {
+    "kind": "child",
+    "name": "Winnie",
+    "relation": "child"
+   }
+  ],
+  "Sarah (Piece of My Heart)": [
+   {
+    "kind": "partner",
+    "name": "Freddie",
+    "relation": "husband"
+   }
+  ],
+  "Sarah Cassidy": [
+   {
+    "kind": "parent",
+    "name": "Jared Cassidy",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Sophia Cassidy",
+    "relation": "parent"
+   }
+  ],
+  "Sarah Cooke": [
+   {
+    "kind": "partner",
+    "name": "Colin Cooke",
+    "relation": "husband"
+   }
+  ],
+  "Sarah Freemont": [
+   {
+    "kind": "sibling",
+    "name": "Emily",
+    "relation": "sibling"
+   }
+  ],
+  "Sarah Gordon": [
+   {
+    "kind": "parent",
+    "name": "Diane Gordon",
+    "relation": "parent"
+   }
+  ],
+  "Sarah Martinez": [
+   {
+    "kind": "partner",
+    "name": "Davis Martinez",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Cara Martinez",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Jonathan Martinez",
+    "relation": "child"
+   }
+  ],
+  "Sarah Maurer": [
+   {
+    "kind": "parent",
+    "name": "James Maurer",
+    "relation": "parent"
+   }
+  ],
+  "Sarah Nelson": [
+   {
+    "kind": "parent",
+    "name": "Ron Nelson",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Dana Nelson",
+    "relation": "parent"
+   }
+  ],
+  "Sarah Pierce": [
+   {
+    "kind": "parent",
+    "name": "Yvonne Pierce",
+    "relation": "parent"
+   }
+  ],
+  "Sasha (Season 10)": [
+   {
+    "kind": "partner",
+    "name": "Brian (Season 10)",
+    "relation": "husband"
+   }
+  ],
+  "Sasha Merring": [
+   {
+    "kind": "sibling",
+    "name": "Becky Merring",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Kim Merring",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Erin Merring",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Paige Merring",
+    "relation": "parent"
+   }
+  ],
+  "Saul": [
+   {
+    "kind": "partner",
+    "name": "Gertie",
+    "relation": "wife"
+   },
+   {
+    "kind": "sibling",
+    "name": "Myrna Schmitt",
+    "relation": "sibling"
+   },
+   {
+    "kind": "family",
+    "name": "Levi Schmitt",
+    "relation": "nephew"
+   }
+  ],
+  "Savannah": [
+   {
+    "kind": "partner",
+    "name": "Weiss",
+    "relation": "husband"
+   }
+  ],
+  "Scott Burke": [
+   {
+    "kind": "partner",
+    "name": "Rachel Burke",
+    "relation": "wife"
+   }
+  ],
+  "Scott Carter": [
+   {
+    "kind": "partner",
+    "name": "Lori Carter",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Gus Carter",
+    "relation": "child"
+   }
+  ],
+  "Scott Henry": [
+   {
+    "kind": "parent",
+    "name": "Rob Henry",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Ellie Henry",
+    "relation": "parent"
+   }
+  ],
+  "Scott Hill": [
+   {
+    "kind": "partner",
+    "name": "Robin Hill",
+    "relation": "wife"
+   }
+  ],
+  "Scott Robinson": [
+   {
+    "kind": "sibling",
+    "name": "Phillip Robinson",
+    "relation": "sibling"
+   },
+   {
+    "kind": "family",
+    "name": "Jennifer Robinson",
+    "relation": "sister-in-law"
+   }
+  ],
+  "Scott Seibert": [
+   {
+    "kind": "parent",
+    "name": "Bob Seibert",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Lea Seibert",
+    "relation": "parent"
+   }
+  ],
+  "Scout Derek Shepherd Lincoln": [
+   {
+    "kind": "sibling",
+    "name": "Christopher Shepherd",
+    "relation": "half-brother"
+   },
+   {
+    "kind": "sibling",
+    "name": "Peyton Lincoln",
+    "relation": "half-sister"
+   },
+   {
+    "kind": "sibling",
+    "name": "Hattie Lincoln",
+    "relation": "half-sister"
+   },
+   {
+    "kind": "sibling",
+    "name": "Luna Wilson",
+    "relation": "step-sister"
+   },
+   {
+    "kind": "parent",
+    "name": "Amelia Shepherd",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Atticus Lincoln",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Jo Wilson",
+    "relation": "stepmother"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Carolyn Shepherd",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Mr. Shepherd",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Eric Lincoln",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Maureen Lincoln",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "family",
+    "name": "Derek Shepherd",
+    "relation": "uncle"
+   },
+   {
+    "kind": "family",
+    "name": "Kathleen Shepherd",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Liz Shepherd",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Nancy Shepherd",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Meredith Grey",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Zola Grey Shepherd",
+    "relation": "cousin"
+   },
+   {
+    "kind": "family",
+    "name": "Derek Bailey Shepherd",
+    "relation": "cousin"
+   },
+   {
+    "kind": "family",
+    "name": "Ellis Shepherd",
+    "relation": "cousin"
+   },
+   {
+    "kind": "family",
+    "name": "Lucas Adams",
+    "relation": "cousin"
+   }
+  ],
+  "Seth Gruberman": [
+   {
+    "kind": "parent",
+    "name": "Mindy Gruberman",
+    "relation": "parent"
+   }
+  ],
+  "Seth Lepik": [
+   {
+    "kind": "parent",
+    "name": "Bess Lepik",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Miles Lepik",
+    "relation": "parent"
+   }
+  ],
+  "Shadee Ebrahim": [
+   {
+    "kind": "parent",
+    "name": "Mrs. Ebrahim",
+    "relation": "parent"
+   }
+  ],
+  "Shane Herman": [
+   {
+    "kind": "partner",
+    "name": "Tina Herman",
+    "relation": "wife"
+   }
+  ],
+  "Shanice": [
+   {
+    "kind": "parent",
+    "name": "Sharon (Season 4)",
+    "relation": "parent"
+   }
+  ],
+  "Shara Freeman": [
+   {
+    "kind": "child",
+    "name": "Caitlin Freeman",
+    "relation": "child"
+   }
+  ],
+  "Sharbat Qalzai": [
+   {
+    "kind": "parent",
+    "name": "Amina Qalzai",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Idrees Qalzai",
+    "relation": "parent"
+   }
+  ],
+  "Sharon (Can't Find My Way Back Home)": [
+   {
+    "kind": "child",
+    "name": "Julie (Can't Find My Way Back Home)",
+    "relation": "child"
+   }
+  ],
+  "Shawn Beglight": [
+   {
+    "kind": "parent",
+    "name": "Rick Beglight",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Michael Beglight",
+    "relation": "parent"
+   }
+  ],
+  "Shawn Sullivan": [
+   {
+    "kind": "partner",
+    "name": "Mrs. Sullivan",
+    "relation": "wife"
+   }
+  ],
+  "Shayne Riley": [
+   {
+    "kind": "partner",
+    "name": "Karissa Skolaski",
+    "relation": "wife, separated"
+   }
+  ],
+  "Sheila Olsen": [
+   {
+    "kind": "partner",
+    "name": "Leonard Olsen",
+    "relation": "husband"
+   }
+  ],
+  "Shelly Boden": [
+   {
+    "kind": "sibling",
+    "name": "Jenn Smith",
+    "relation": "sibling"
+   }
+  ],
+  "Shimmon Gold": [
+   {
+    "kind": "partner",
+    "name": "Rachel Gold",
+    "relation": "wife"
+   }
+  ],
+  "Shira Cole": [
+   {
+    "kind": "partner",
+    "name": "Matthew Cole",
+    "relation": "husband"
+   }
+  ],
+  "Shruti Kotwani": [
+   {
+    "kind": "partner",
+    "name": "Anand Kotwani",
+    "relation": "husband"
+   }
+  ],
+  "Sierra Deleon": [
+   {
+    "kind": "child",
+    "name": "Lupe Deleon",
+    "relation": "child"
+   }
+  ],
+  "Simon Clark": [
+   {
+    "kind": "partner",
+    "name": "Kristen Clark",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Jamal Clark",
+    "relation": "child"
+   }
+  ],
+  "Skyler Nichols": [
+   {
+    "kind": "parent",
+    "name": "Sam Nichols",
+    "relation": "parent"
+   }
+  ],
+  "Sloan Riley": [
+   {
+    "kind": "sibling",
+    "name": "Sofia Robbin Sloan Torres",
+    "relation": "half-sister"
+   },
+   {
+    "kind": "parent",
+    "name": "Mark Sloan",
+    "relation": "parent"
+   }
+  ],
+  "Sofia Robbin Sloan Torres": [
+   {
+    "kind": "sibling",
+    "name": "Sloan Riley",
+    "relation": "half-sister"
+   },
+   {
+    "kind": "parent",
+    "name": "Callie Torres",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Arizona Robbins",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Mark Sloan",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Carlos Torres",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Lucia Torres",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Barbara Robbins",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Daniel Robbins",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "family",
+    "name": "Aria Torres",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Timothy Robbins",
+    "relation": "uncle"
+   },
+   {
+    "kind": "family",
+    "name": "Cristina Yang",
+    "relation": "godmother"
+   }
+  ],
+  "Sok Tep": [
+   {
+    "kind": "child",
+    "name": "Sithea Tep",
+    "relation": "child"
+   }
+  ],
+  "Sonya Amin": [
+   {
+    "kind": "child",
+    "name": "Tarik Amin",
+    "relation": "child"
+   }
+  ],
+  "Sonya Cowlman": [
+   {
+    "kind": "partner",
+    "name": "Adam Morris",
+    "relation": "ex-husband"
+   },
+   {
+    "kind": "child",
+    "name": "Jennifer Morris",
+    "relation": "child"
+   }
+  ],
+  "Speed": [
+   {
+    "kind": "partner",
+    "name": "Talia (Let It Be)",
+    "relation": "wife"
+   }
+  ],
+  "Spencer Purdy": [
+   {
+    "kind": "parent",
+    "name": "Mike Purdy",
+    "relation": "parent"
+   }
+  ],
+  "Stacy Pollock": [
+   {
+    "kind": "parent",
+    "name": "Dan Pollock",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Lisa Pollock",
+    "relation": "parent"
+   }
+  ],
+  "Stan (In Which Addison Has a Very Casual Get Together)": [
+   {
+    "kind": "partner",
+    "name": "Sylvie",
+    "relation": "fiancée"
+   }
+  ],
+  "Stan Giamatti": [
+   {
+    "kind": "partner",
+    "name": "Sara Giamatti",
+    "relation": "wife"
+   }
+  ],
+  "Stan Mercer": [
+   {
+    "kind": "partner",
+    "name": "Nancy Mercer",
+    "relation": "wife"
+   }
+  ],
+  "Stephen": [
+   {
+    "kind": "child",
+    "name": "Benson Kwan",
+    "relation": "child"
+   }
+  ],
+  "Steve Lee": [
+   {
+    "kind": "partner",
+    "name": "Deborah Lee",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Kayden Lee",
+    "relation": "child"
+   }
+  ],
+  "Steven Delgadillo": [
+   {
+    "kind": "partner",
+    "name": "Vivek Delgadillo",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Ryan Delgadillo",
+    "relation": "child"
+   }
+  ],
+  "Stevie Walker": [
+   {
+    "kind": "parent",
+    "name": "David Walker",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Gloria Walker",
+    "relation": "grandparent"
+   }
+  ],
+  "Susan Grant": [
+   {
+    "kind": "partner",
+    "name": "Bizzy Forbes",
+    "relation": "wife"
+   },
+   {
+    "kind": "family",
+    "name": "Addison Forbes Montgomery",
+    "relation": "stepdaughter"
+   },
+   {
+    "kind": "family",
+    "name": "Archer Montgomery",
+    "relation": "stepson"
+   },
+   {
+    "kind": "family",
+    "name": "Henry Montgomery",
+    "relation": "step-grandson"
+   }
+  ],
+  "Susan Grey": [
+   {
+    "kind": "partner",
+    "name": "Thatcher Grey",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Lexie Grey",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Molly Grey-Thompson",
+    "relation": "child"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Laura Grey-Thompson",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "family",
+    "name": "Meredith Grey",
+    "relation": "stepdaughter"
+   },
+   {
+    "kind": "family",
+    "name": "Derek Shepherd",
+    "relation": "stepson-in-law"
+   },
+   {
+    "kind": "family",
+    "name": "Zola Grey Shepherd",
+    "relation": "stepgranddaughter"
+   },
+   {
+    "kind": "family",
+    "name": "Derek Bailey Shepherd",
+    "relation": "stepgrandson"
+   },
+   {
+    "kind": "family",
+    "name": "Ellis Shepherd",
+    "relation": "stepgranddaughter"
+   }
+  ],
+  "Susannah Wilson": [
+   {
+    "kind": "partner",
+    "name": "Danny Wilson",
+    "relation": "husband"
+   }
+  ],
+  "Susie Kramer": [
+   {
+    "kind": "parent",
+    "name": "Jim Kramer",
+    "relation": "parent"
+   }
+  ],
+  "Suzanne Britland": [
+   {
+    "kind": "sibling",
+    "name": "Hadley",
+    "relation": "sibling"
+   },
+   {
+    "kind": "child",
+    "name": "Matty Britland",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Mei Li Britland",
+    "relation": "child"
+   }
+  ],
+  "Sydney Harris": [
+   {
+    "kind": "child",
+    "name": "Zack Harris",
+    "relation": "child"
+   }
+  ],
+  "Sylvia Booker": [
+   {
+    "kind": "partner",
+    "name": "Kyle Booker",
+    "relation": "husband"
+   }
+  ],
+  "Talia (Let It Be)": [
+   {
+    "kind": "partner",
+    "name": "Speed",
+    "relation": "husband"
+   }
+  ],
+  "Tammy Larsen": [
+   {
+    "kind": "parent",
+    "name": "Michelle Larsen",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Darren Larsen",
+    "relation": "parent"
+   }
+  ],
+  "Tanya George": [
+   {
+    "kind": "parent",
+    "name": "Erin George",
+    "relation": "parent"
+   }
+  ],
+  "Taryn Davis": [
+   {
+    "kind": "parent",
+    "name": "Hugh Davis",
+    "relation": "parent"
+   }
+  ],
+  "Tasha Lawson": [
+   {
+    "kind": "partner",
+    "name": "Evynn Moore",
+    "relation": "wife"
+   }
+  ],
+  "Taylor Lanz": [
+   {
+    "kind": "parent",
+    "name": "Rebecca Lanz",
+    "relation": "parent"
+   }
+  ],
+  "Taylor Tressel": [
+   {
+    "kind": "partner",
+    "name": "Lianne Tressel",
+    "relation": "wife"
+   }
+  ],
+  "Teresa Benson": [
+   {
+    "kind": "partner",
+    "name": "Ed Benson",
+    "relation": "husband"
+   }
+  ],
+  "Teresa Brotherton": [
+   {
+    "kind": "partner",
+    "name": "Sean Brotherton",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Keisha Brotherton",
+    "relation": "child"
+   }
+  ],
+  "Terri (The Hardest Part)": [
+   {
+    "kind": "child",
+    "name": "Casey",
+    "relation": "child"
+   }
+  ],
+  "Tess Milford": [
+   {
+    "kind": "partner",
+    "name": "Gregory Milford",
+    "relation": "husband"
+   }
+  ],
+  "Tess Sullivan": [
+   {
+    "kind": "parent",
+    "name": "Marilyn Sullivan",
+    "relation": "parent"
+   }
+  ],
+  "Tess Wagner": [
+   {
+    "kind": "partner",
+    "name": "Michael Cook",
+    "relation": "fiancé"
+   },
+   {
+    "kind": "parent",
+    "name": "Steven Wagner",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Sue Wagner",
+    "relation": "parent"
+   }
+  ],
+  "Thatcher Grey": [
+   {
+    "kind": "partner",
+    "name": "Ellis Grey",
+    "relation": "ex-wife"
+   },
+   {
+    "kind": "partner",
+    "name": "Susan Grey",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Meredith Grey",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Lexie Grey",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Molly Grey-Thompson",
+    "relation": "child"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Zola Grey Shepherd",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Derek Bailey Shepherd",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Ellis Shepherd",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "grandchild",
+    "name": "Laura Grey-Thompson",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "family",
+    "name": "Derek Shepherd",
+    "relation": "son-in-law"
+   }
+  ],
+  "Theo Hunt": [
+   {
+    "kind": "parent",
+    "name": "Cristina Yang",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Owen Hunt",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Helen Rubenstein",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Evelyn Hunt",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "family",
+    "name": "Saul Rubenstein",
+    "relation": "step-grandfather"
+   },
+   {
+    "kind": "family",
+    "name": "Megan Hunt",
+    "relation": "aunt"
+   }
+  ],
+  "Thomas Archibald": [
+   {
+    "kind": "partner",
+    "name": "Marcia Archibald",
+    "relation": "wife"
+   }
+  ],
+  "Thomas Peterson": [
+   {
+    "kind": "parent",
+    "name": "Morgan Peterson",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Chris (If Only You Were Lonely)",
+    "relation": "parent"
+   }
+  ],
+  "Tia Marwood": [
+   {
+    "kind": "partner",
+    "name": "Brandon Marwood",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Connor Marwood",
+    "relation": "child"
+   }
+  ],
+  "Tim Epstein": [
+   {
+    "kind": "partner",
+    "name": "Jillian Epstein",
+    "relation": "wife"
+   },
+   {
+    "kind": "child",
+    "name": "Leah Epstein",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Jake Epstein",
+    "relation": "child"
+   },
+   {
+    "kind": "child",
+    "name": "Jesse Epstein",
+    "relation": "child"
+   }
+  ],
+  "Toby Donnelly": [
+   {
+    "kind": "parent",
+    "name": "Kari Donnelly",
+    "relation": "parent"
+   }
+  ],
+  "Todd Reiter": [
+   {
+    "kind": "partner",
+    "name": "Pam Reiter",
+    "relation": "wife"
+   }
+  ],
+  "Tom Crowley": [
+   {
+    "kind": "parent",
+    "name": "Jodie Crowley",
+    "relation": "parent"
+   }
+  ],
+  "Tom Kates": [
+   {
+    "kind": "partner",
+    "name": "Jessie Kates",
+    "relation": "wife"
+   }
+  ],
+  "Tom Vinson": [
+   {
+    "kind": "partner",
+    "name": "Blair Vinson",
+    "relation": "wife"
+   }
+  ],
+  "Tommy Walker": [
+   {
+    "kind": "partner",
+    "name": "Ruby Walker",
+    "relation": "wife"
+   }
+  ],
+  "Tony Keller": [
+   {
+    "kind": "partner",
+    "name": "Jane Keller",
+    "relation": "wife"
+   },
+   {
+    "kind": "sibling",
+    "name": "Al Keller",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Deedee Keller",
+    "relation": "sibling"
+   },
+   {
+    "kind": "child",
+    "name": "Frances Keller",
+    "relation": "child"
+   },
+   {
+    "kind": "family",
+    "name": "Cash Keller",
+    "relation": "nephew"
+   }
+  ],
+  "Tony Savitch": [
+   {
+    "kind": "partner",
+    "name": "Gloria Savitch",
+    "relation": "wife"
+   }
+  ],
+  "Tori Begler": [
+   {
+    "kind": "parent",
+    "name": "Randy Begler",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Michelle Begler",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Ruth Begler",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "family",
+    "name": "Pat Begler",
+    "relation": "uncle"
+   }
+  ],
+  "Tracie Pearson": [
+   {
+    "kind": "sibling",
+    "name": "Ryann Pearson",
+    "relation": "sibling"
+   }
+  ],
+  "Tracy Woods": [
+   {
+    "kind": "partner",
+    "name": "Daniel Woods",
+    "relation": "husband"
+   }
+  ],
+  "Trey Delgado": [
+   {
+    "kind": "partner",
+    "name": "Simone Griffith",
+    "relation": "ex-fiancée"
+   }
+  ],
+  "Tricia Shelley": [
+   {
+    "kind": "sibling",
+    "name": "Megan Shelley",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Michael Shelley",
+    "relation": "sibling"
+   }
+  ],
+  "Trina Paiz": [
+   {
+    "kind": "partner",
+    "name": "Jason Paiz",
+    "relation": "husband"
+   }
+  ],
+  "Troy Davis": [
+   {
+    "kind": "parent",
+    "name": "Carl Davis",
+    "relation": "parent"
+   }
+  ],
+  "Tucker Jones": [
+   {
+    "kind": "partner",
+    "name": "Miranda Bailey",
+    "relation": "ex-wife"
+   },
+   {
+    "kind": "child",
+    "name": "William George Bailey Jones",
+    "relation": "child"
+   }
+  ],
+  "Ty Huckaby": [
+   {
+    "kind": "partner",
+    "name": "Colette Huckaby",
+    "relation": "wife"
+   }
+  ],
+  "Tyler Hatcher": [
+   {
+    "kind": "parent",
+    "name": "Stacy Hatcher",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Randy Hatcher",
+    "relation": "parent"
+   }
+  ],
+  "Tyler Lee": [
+   {
+    "kind": "parent",
+    "name": "Julia Lee",
+    "relation": "parent"
+   }
+  ],
+  "Tyler Moser": [
+   {
+    "kind": "parent",
+    "name": "Alice Moser",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Gus Moser",
+    "relation": "parent"
+   }
+  ],
+  "Tyler Richardson": [
+   {
+    "kind": "parent",
+    "name": "Trisha Richardson",
+    "relation": "parent"
+   }
+  ],
+  "Tyler Sims": [
+   {
+    "kind": "parent",
+    "name": "Mr. Sims",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Mrs. Sims",
+    "relation": "parent"
+   }
+  ],
+  "Val Ashton": [
+   {
+    "kind": "child",
+    "name": "Luna Wilson",
+    "relation": "child"
+   }
+  ],
+  "Val Woodward": [
+   {
+    "kind": "partner",
+    "name": "Gary Woodward",
+    "relation": "husband"
+   }
+  ],
+  "Vera Kitano": [
+   {
+    "kind": "partner",
+    "name": "Herschel Kitano",
+    "relation": "husband"
+   }
+  ],
+  "Verna Bradley": [
+   {
+    "kind": "partner",
+    "name": "Lou Bradley",
+    "relation": "husband"
+   }
+  ],
+  "Veronica Diaz": [
+   {
+    "kind": "parent",
+    "name": "Marcella Diaz",
+    "relation": "parent"
+   }
+  ],
+  "Victoria Hughes": [
+   {
+    "kind": "partner",
+    "name": "Lucas Ripley",
+    "relation": "fiancé"
+   },
+   {
+    "kind": "parent",
+    "name": "Lenya Hughes",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Anthony Hughes",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Marion Hughes",
+    "relation": "grandparent"
+   }
+  ],
+  "Vida Madera": [
+   {
+    "kind": "partner",
+    "name": "Mr. Madera",
+    "relation": "husband"
+   }
+  ],
+  "Vincent Freeman": [
+   {
+    "kind": "child",
+    "name": "Donna Freeman",
+    "relation": "child"
+   }
+  ],
+  "Vincent Kenner": [
+   {
+    "kind": "partner",
+    "name": "Betty Kenner",
+    "relation": "wife"
+   }
+  ],
+  "Vivek Delgadillo": [
+   {
+    "kind": "partner",
+    "name": "Steven Delgadillo",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Ryan Delgadillo",
+    "relation": "child"
+   }
+  ],
+  "Wallace Anderson": [
+   {
+    "kind": "parent",
+    "name": "Paul Anderson",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Bethany Anderson",
+    "relation": "parent"
+   }
+  ],
+  "Walter (Hook, Line and Sinner)": [
+   {
+    "kind": "child",
+    "name": "Doug (Hook, Line and Sinner)",
+    "relation": "child"
+   }
+  ],
+  "Wanda Gallagher": [
+   {
+    "kind": "child",
+    "name": "Lacey (If Walls Could Talk)",
+    "relation": "child"
+   }
+  ],
+  "Warren Kramer": [
+   {
+    "kind": "partner",
+    "name": "Rachel Kramer",
+    "relation": "wife"
+   }
+  ],
+  "Warren Sterman": [
+   {
+    "kind": "grandchild",
+    "name": "Josh Sterman",
+    "relation": "grandchild"
+   }
+  ],
+  "Wendell Parker": [
+   {
+    "kind": "grandchild",
+    "name": "Dell Parker",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "family",
+    "name": "Betsey Parker",
+    "relation": "great-granddaughter"
+   }
+  ],
+  "Wendy Cole": [
+   {
+    "kind": "partner",
+    "name": "Stuart Cole",
+    "relation": "husband"
+   },
+   {
+    "kind": "child",
+    "name": "Truman Cole",
+    "relation": "child"
+   }
+  ],
+  "Wes": [
+   {
+    "kind": "parent",
+    "name": "Karen (Step One)",
+    "relation": "parent"
+   }
+  ],
+  "Wes Connors": [
+   {
+    "kind": "parent",
+    "name": "Lynn Connors",
+    "relation": "parent"
+   }
+  ],
+  "Whitney (Drifting Back)": [
+   {
+    "kind": "parent",
+    "name": "Rich",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Lori",
+    "relation": "parent"
+   }
+  ],
+  "Will Martin": [
+   {
+    "kind": "partner",
+    "name": "Laura Martin (Character)",
+    "relation": "wife"
+   }
+  ],
+  "Will Swanson": [
+   {
+    "kind": "parent",
+    "name": "Courtney Swanson",
+    "relation": "parent"
+   }
+  ],
+  "William George Bailey Jones": [
+   {
+    "kind": "sibling",
+    "name": "Joseph Warren",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Pruitt Arike Miller-Warren",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Miranda Bailey",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Tucker Jones",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Ben Warren",
+    "relation": "stepfather"
+   },
+   {
+    "kind": "grandparent",
+    "name": "William Bailey",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Elena Bailey",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "family",
+    "name": "Rosalind Warren",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Mr. Warren",
+    "relation": "step-grandfather"
+   },
+   {
+    "kind": "family",
+    "name": "Mrs. Warren",
+    "relation": "step-grandmother"
+   }
+  ],
+  "William Lawrence": [
+   {
+    "kind": "grandchild",
+    "name": "Mary Ann",
+    "relation": "grandchild"
+   },
+   {
+    "kind": "family",
+    "name": "Shawn (Tradition)",
+    "relation": "grandson-in-law"
+   }
+  ],
+  "Willow Zelman": [
+   {
+    "kind": "sibling",
+    "name": "Julie Zelman",
+    "relation": "sibling"
+   }
+  ],
+  "Winnie Adkins": [
+   {
+    "kind": "parent",
+    "name": "Harry Adkins",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Carolyn Adkins",
+    "relation": "parent"
+   }
+  ],
+  "Yusuf Farid": [
+   {
+    "kind": "sibling",
+    "name": "Safi Farid",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Elham Farid",
+    "relation": "parent"
+   }
+  ],
+  "Zach": [
+   {
+    "kind": "partner",
+    "name": "Jodi",
+    "relation": "wife"
+   }
+  ],
+  "Zach Thompson": [
+   {
+    "kind": "parent",
+    "name": "Reena Thompson",
+    "relation": "parent"
+   }
+  ],
+  "Zachary": [
+   {
+    "kind": "partner",
+    "name": "Nora",
+    "relation": "wife"
+   }
+  ],
+  "Zack Harris": [
+   {
+    "kind": "parent",
+    "name": "Sydney Harris",
+    "relation": "parent"
+   }
+  ],
+  "Zoe Salter": [
+   {
+    "kind": "partner",
+    "name": "Martin Salter",
+    "relation": "husband"
+   }
+  ],
+  "Zoey Glass": [
+   {
+    "kind": "partner",
+    "name": "Seymour Glass",
+    "relation": "husband"
+   }
+  ],
+  "Zola Grey Shepherd": [
+   {
+    "kind": "sibling",
+    "name": "Derek Bailey Shepherd",
+    "relation": "sibling"
+   },
+   {
+    "kind": "sibling",
+    "name": "Ellis Shepherd",
+    "relation": "sibling"
+   },
+   {
+    "kind": "parent",
+    "name": "Derek Shepherd",
+    "relation": "parent"
+   },
+   {
+    "kind": "parent",
+    "name": "Meredith Grey",
+    "relation": "parent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Thatcher Grey",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Ellis Grey",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Carolyn Shepherd",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "grandparent",
+    "name": "Mr. Shepherd",
+    "relation": "grandparent"
+   },
+   {
+    "kind": "family",
+    "name": "Lexie Grey",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Cristina Yang",
+    "relation": "godmother"
+   },
+   {
+    "kind": "family",
+    "name": "Molly Grey-Thompson",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Amelia Shepherd",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Nancy Shepherd",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Kathleen Shepherd",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Liz Shepherd",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Laura Grey-Thompson",
+    "relation": "cousin"
+   },
+   {
+    "kind": "family",
+    "name": "Maggie Pierce",
+    "relation": "aunt"
+   },
+   {
+    "kind": "family",
+    "name": "Christopher Shepherd",
+    "relation": "cousin"
+   },
+   {
+    "kind": "family",
+    "name": "Scout Derek Shepherd Lincoln",
+    "relation": "cousin"
+   },
+   {
+    "kind": "family",
+    "name": "Lucas Adams",
+    "relation": "cousin"
+   }
+  ]
  },
  "people": {
   "Addison Forbes Montgomery": {

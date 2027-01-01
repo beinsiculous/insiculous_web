@@ -42,12 +42,13 @@ const familysDoctors = family.flatMap((relative) => {
 
 <GreySloanPage title={doctor.name} description={doctor.kind === 'patient' ? `${doctor.name}: family among the surgeons, and the doctors who treated them.` : `${doctor.name}: cases by specialty, first case, time as a patient, education and connections.`}>
   <div class="grey-sloan-named grey-sloan-profile-top">
-    <GreySloanPortrait picture={doctor.picture} size={144} />
+    <GreySloanPortrait picture={doctor.picture} size={144} whole={doctor.photo?.group} />
     <div>
       <h1><a href={wikiPath(doctor.wikiTitle)} rel="noopener noreferrer">{doctor.name}</a></h1>
       {doctor.positions.letters && <p class="grey-sloan-letters">{doctor.positions.letters}</p>}
       {doctor.kind === 'patient' && <p class="grey-sloan-letters">Patient</p>}
-      {doctor.photo && <p class="grey-sloan-pictured">Pictured: {doctor.photo.actor}. <a href={`${CREDITS_PATH}#${doctor.slug}`}>Photo credit</a></p>}
+      {doctor.photo && <p class="grey-sloan-pictured">Pictured: {doctor.photo.actor}{doctor.photo.group && ', with others'}. <a href={`${CREDITS_PATH}#${doctor.slug}`}>Photo credit</a></p>}
+      {!doctor.picture && doctor.wikiPicture && <p class="grey-sloan-pictured">Photo on Fandom</p>}
       {doctor.pictureDrawn && <p class="grey-sloan-pictured">Portrait drawn with AI.</p>}
     </div>
   </div>

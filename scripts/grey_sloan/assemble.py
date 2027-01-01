@@ -87,7 +87,7 @@ PAST_RESIDENT = re.compile(r"attending|fellow|head of|chief of (?!residents?)|di
 SURGICAL = re.compile(r"surg|gyn|obstetric|urolog|plastic|dermatolog|oncolog|prosthet|\bent\b|otolaryng", re.IGNORECASE)
 
 
-def build(episodes, mined, people, roles, building, schools, connections, patient_notes, cases_by_hand, song_links, apple_links, photos=None, drawn=(), spotify_links=None, titles_by_hand=(), patients=None,
+def build(episodes, mined, people, roles, building, schools, connections, patient_notes, cases_by_hand, song_links, apple_links, photos=None, drawn=(), spotify_links=None, titles_by_hand=(), patients=None, patients_family=None,
           intern_classes=(), intern_rows=(), schools_mined=None):
     """(episodes for the Anatomy page, doctors for the profiles, about). Raises Refusal."""
     cases = all_cases(episodes, mined, cases_by_hand)
@@ -121,16 +121,25 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
                       and any(SURGICAL.search(said) for said in said_of[name]))
 
     # Family is whoever the wiki's page for someone lists, and whoever lists them: a parent's page names a
-    # child the child's page may not name back. Their own page gives the relation's word when it has one.
+    # child the child's page may not name back. Their own page gives the relation's word when it has one, which
+    # for a patient is the only place that says "aunt" or "godmother".
     inverse = {"partner": "partner", "sibling": "sibling", "parent": "child", "child": "parent",
                "grandparent": "grandchild", "grandchild": "grandparent", "family": "family"}
+    own_page = dict(patients_family or {}, **{name: person.get("family", []) for name, person in people.items()})
+    # Whoever is godparent to someone's child is family to the parent too (M: "their Godsister").
+    of_a_godparent = {"godmother": "godsister", "godfather": "godbrother"}
 
     def listed_family(name):
-        listed = [dict(relative) for relative in people.get(name, {}).get("family", [])]
+        listed = [dict(relative) for relative in own_page.get(name, [])]
         for other in sorted(people):
             for relative in people[other].get("family", []):
                 if relative["name"] == name and other != name and other not in [mine["name"] for mine in listed]:
                     listed.append({"name": other, "relation": inverse[relative["kind"]], "kind": inverse[relative["kind"]]})
+        for child in [relative["name"] for relative in listed if relative["kind"] == "child"]:
+            for theirs in own_page.get(child, []):
+                word = of_a_godparent.get(theirs["relation"].lower())
+                if word and theirs["name"] not in [mine["name"] for mine in listed]:
+                    listed.append({"name": theirs["name"], "relation": word, "kind": "family"})
         return [relative for relative in listed if relative["name"] != name]
 
     # Beside the surgeons, two more kinds of people have a profile and no dot on the graph (M): someone of a
@@ -230,9 +239,10 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
         picture is a drawing or there is none."""
         if name in drawings or name not in credited:
             return None
-        return {key: credited[name][key] for key in ("actor", "author", "licence", "licenceUrl", "source")}
+        return dict({key: credited[name][key] for key in ("actor", "author", "licence", "licenceUrl", "source")}, group=bool(credited[name].get("group")))
 
     doctors = {name: {"slug": slugs[name], "kind": kind_of[name], "name": display_name(name), "wikiTitle": name, "picture": pictured.get(name), "photo": photo_credit(name),
+                      "wikiPicture": bool((photos or {}).get(name, {}).get("wikiPicture")),
                       "pictureDrawn": name in drawings, "role": "", "caseCount": 0,
                       "shows": collections.Counter(), "specialties": collections.Counter(), "firstCase": None,
                       "asPatient": [], "patientNotes": [], "schools": [], "connections": [], "family": [], "episodeCount": 0,

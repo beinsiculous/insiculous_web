@@ -138,7 +138,12 @@ def mine(arguments):
     patients = sorted({name for record in mined.values() for case in record["cases"] or [] for name in case["patientLinks"]})
     patient_pages = wiki.fetch_pages(patients, cache, section=0, refresh=arguments.refresh, changed_only=arguments.changed, say=wiki.progress)
     fates = {name: wikitext.fate(page["text"]) for name, page in patient_pages.items() if page}
+    # A patient's own page has the word for each relative ("aunt", "godmother"), which nobody else's page gives.
+    patients_family = {page["title"]: wikitext.family(page["text"]) for page in patient_pages.values() if page and page["title"] not in people}
+    own_title.update(resolve_titles(sorted({relative["name"] for listed in patients_family.values() for relative in listed} - set(own_title)), cache, arguments.refresh))
     write_json("mined.json", {"minedOn": datetime.date.today().isoformat(), "episodes": mined, "people": people,
+                              "patientsFamily": {name: [dict(relative, name=own_title.get(relative["name"], relative["name"])) for relative in listed]
+                                                 for name, listed in sorted(patients_family.items()) if listed},
                               "patients": {name: fate for name, fate in fates.items() if fate["status"]}})
     print("%d episodes mined, %d cases, %d songs, %d people credited" % (
         len(mined), sum(len(record["cases"] or []) for record in mined.values()),
@@ -208,20 +213,31 @@ def spotify_songs(arguments):
                   spotify.SECONDS_BETWEEN_LOOKUPS, spotify.Stopped, arguments.limit)
 
 
+def photographs_by_hand():
+    """actor -> the photograph M chose for them in actor-photos.csv, where Commons says its licence is a free one."""
+    chosen = tables.read_actor_photos(os.path.join(BY_HAND, "actor-photos.csv"))
+    free = commons.free_photographs(sorted({choice["file"] for choice in chosen.values()}))
+    return {actor: dict(free[choice["file"]], file=choice["file"], **({"group": True} if choice["group"] else {}))
+            for actor, choice in chosen.items() if choice["file"] in free}
+
+
 def photos(arguments):
     """Writes actor-photos.json: for each profile, the actor the wiki's page says plays them, and a freely licensed
     photograph of that actor from Wikimedia Commons with who took it and its licence. The fan wiki's own pictures
-    are frames of the show and are not used. Reads the profiles from doctors.json and each one's page from the
+    are frames of the show and are not used, but a profile says when the wiki's page has one (wikiPicture). Reads the profiles from doctors.json and each one's page from the
     cache, so it runs after mine and build, and build runs again after it."""
     cache = wiki.Cache(CACHE)
-    actor_of = {}
+    actor_of, on_the_wiki = {}, {}
     for doctor in read_json("doctors.json", []):
         page = cache.read(doctor["wikiTitle"], 0) or cache.read(doctor["wikiTitle"], None)
         actor = commons.actor_named(page.get("text")) if page else None
         if actor:
             actor_of[doctor["wikiTitle"]] = actor
+        on_the_wiki[doctor["wikiTitle"]] = bool(page) and wikitext.has_picture(page.get("text") or "")
     found = commons.photographs_of(sorted(set(actor_of.values())), SHOW_PAGES, say=wiki.progress)
-    write_json("actor-photos.json", {title: dict(found.get(actor, {}), actor=actor) for title, actor in actor_of.items()})
+    found.update(photographs_by_hand())
+    write_json("actor-photos.json", {title: dict(found.get(actor_of.get(title), {}), wikiPicture=pictured, **({"actor": actor_of[title]} if title in actor_of else {}))
+                                     for title, pictured in on_the_wiki.items() if pictured or title in actor_of})
     print("%d of %d profiles have a free photograph of their actor" % (sum(1 for actor in actor_of.values() if actor in found), len(actor_of)))
 
 
@@ -330,6 +346,7 @@ def build(arguments):
         photos=read_json("actor-photos.json", {}),
         drawn=drawn_portraits(),
         patients=mined.get("patients", {}),
+        patients_family=mined.get("patientsFamily", {}),
         titles_by_hand=tables.read_titles(os.path.join(BY_HAND, "titles.csv"), index),
         schools_mined=read_json("schools-mined.json", {"schools": {}})["schools"],
         intern_classes=read_json("interns-mined.json", {"classes": []})["classes"],

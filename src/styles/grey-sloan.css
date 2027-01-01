@@ -286,6 +286,14 @@
   object-position: 50% 20%;
 }
 
+/* A photograph of several people is shown whole, at the portrait's height. */
+.grey-sloan-portrait-whole {
+  width: auto;
+  max-width: 100%;
+  border-radius: 0.5rem;
+  object-fit: contain;
+}
+
 .grey-sloan-pictured {
   margin: 0.25rem 0 0;
   color: var(--gs-muted);

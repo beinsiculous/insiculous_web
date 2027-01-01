@@ -424,6 +424,7 @@
   "photo": {
    "actor": "Chandra Wilson",
    "author": "SAMHSA from Rockville",
+   "group": false,
    "licence": "Public domain",
    "licenceUrl": null,
    "source": "https://commons.wikimedia.org/wiki/File:Chandra_Wilson_2014.jpg"
@@ -562,6 +563,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Miranda Bailey"
  },
  {
@@ -1910,6 +1912,13 @@
     "name": "Lucas Adams",
     "relation": "nephew",
     "slug": "lucas-adams"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Cristina Yang",
+    "relation": "godsister",
+    "slug": "cristina-yang"
    }
   ],
   "firstCase": {
@@ -2041,6 +2050,7 @@
   "photo": {
    "actor": "Ellen Pompeo",
    "author": "lukeford.net",
+   "group": false,
    "licence": "CC BY-SA 2.5",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
    "source": "https://commons.wikimedia.org/wiki/File:Ellen_Pompeo_LF.JPG"
@@ -2165,6 +2175,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Meredith Grey"
  },
  {
@@ -2601,6 +2612,7 @@
   "photo": {
    "actor": "Justin Chambers",
    "author": "Angela George at https://www.flickr.com/photos/sharongraphics/",
+   "group": false,
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:JustinChambersMay09.jpg"
@@ -2728,6 +2740,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Alex Karev"
  },
  {
@@ -3243,6 +3256,7 @@
   "photo": {
    "actor": "Kevin McKidd",
    "author": "gdcgraphics",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:KevinMcKidd10TIFF.jpg"
@@ -3349,6 +3363,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Owen Hunt"
  },
  {
@@ -4225,6 +4240,7 @@
   "photo": {
    "actor": "James Pickens, Jr.",
    "author": "eternalconceptspr",
+   "group": false,
    "licence": "CC BY 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:James_Pickens,_Jr.jpg"
@@ -4348,6 +4364,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Richard Webber"
  },
  {
@@ -4890,6 +4907,7 @@
   "photo": {
    "actor": "Sandra Oh",
    "author": "Peabody Awards",
+   "group": false,
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Sandra_Oh_Peabody_Awards,_June_2021.png"
@@ -5001,6 +5019,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Cristina Yang"
  },
  {
@@ -5560,6 +5579,13 @@
     "name": "Susan Grey",
     "relation": "stepmother-in-law",
     "slug": "susan-grey"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Cristina Yang",
+    "relation": "godsister",
+    "slug": "cristina-yang"
    }
   ],
   "firstCase": {
@@ -5595,6 +5621,7 @@
   "photo": {
    "actor": "Patrick Dempsey",
    "author": "Georges Biard",
+   "group": false,
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Patrick_Dempsey_2016.jpg"
@@ -5710,6 +5737,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Derek Shepherd"
  },
  {
@@ -6040,6 +6068,13 @@
     "name": "Sofia Robbin Sloan Torres",
     "relation": "child",
     "slug": "sofia-robbin-sloan-torres"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Cristina Yang",
+    "relation": "godsister",
+    "slug": "cristina-yang"
    }
   ],
   "firstCase": {
@@ -6435,6 +6470,7 @@
   "photo": {
    "actor": "Sara Ramírez",
    "author": "The Heart Truth",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Sara_Ram%C3%ADrez3.jpg"
@@ -6524,6 +6560,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Callie Torres"
  },
  {
@@ -6910,6 +6947,7 @@
   "photo": {
    "actor": "Jesse Williams",
    "author": "Applause2.0 (talk)",
+   "group": false,
    "licence": "Public domain",
    "licenceUrl": null,
    "source": "https://commons.wikimedia.org/wiki/File:Jesse_Williams_in_2008_white_shirt.jpg"
@@ -6998,6 +7036,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Jackson Avery"
  },
  {
@@ -7393,6 +7432,7 @@
   "photo": {
    "actor": "Caterina Scorsone",
    "author": "Red Carpet Report on Mingle Media TV",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Caterina_Scorsone_Star_Wars_The_Force_Awakens_premiere.jpg"
@@ -7517,6 +7557,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Amelia Shepherd"
  },
  {
@@ -7920,6 +7961,13 @@
     "name": "Maureen Lincoln",
     "relation": "mother-in-law",
     "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Levi Schmitt",
+    "relation": "godbrother",
+    "slug": "levi-schmitt"
    }
   ],
   "firstCase": {
@@ -8041,6 +8089,7 @@
   "photo": {
    "actor": "Camilla Luddington",
    "author": "Mingle MediaTV",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Camilla_Luddington_-_2014_(cropped).jpg"
@@ -8152,6 +8201,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Jo Wilson"
  },
  {
@@ -8427,6 +8477,13 @@
     "name": "Sofia Robbin Sloan Torres",
     "relation": "child",
     "slug": "sofia-robbin-sloan-torres"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Cristina Yang",
+    "relation": "godsister",
+    "slug": "cristina-yang"
    }
   ],
   "firstCase": {
@@ -8572,6 +8629,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Arizona Robbins"
  },
  {
@@ -9411,6 +9469,7 @@
   "photo": {
    "actor": "Kate Walsh",
    "author": "Manfred Werner (Tsui)",
+   "group": false,
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Kate_Walsh_-_Romy_2013_a.jpg"
@@ -9557,6 +9616,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Addison Forbes Montgomery"
  },
  {
@@ -9898,6 +9958,7 @@
   "photo": {
    "actor": "Kim Raver",
    "author": "Christopher Peterson",
+   "group": false,
    "licence": "CC BY 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Kim_Raver.jpg"
@@ -9999,6 +10060,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Teddy Altman"
  },
  {
@@ -10527,6 +10589,7 @@
   "photo": {
    "actor": "Sarah Drew",
    "author": "Mingle MediaTV",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Sarah_Drew_2012_2.jpg"
@@ -10614,6 +10677,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "April Kepner"
  },
  {
@@ -10820,6 +10884,7 @@
   "photo": {
    "actor": "Kelly McCreary",
    "author": "Sherri Carlson",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Kelly_McCreary_on_Grey%27s_Anatomy.jpg"
@@ -10903,6 +10968,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Maggie Pierce"
  },
  {
@@ -11143,6 +11209,13 @@
     "name": "Sofia Robbin Sloan Torres",
     "relation": "with Callie and Arizona",
     "slug": "sofia-robbin-sloan-torres"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Cristina Yang",
+    "relation": "godsister",
+    "slug": "cristina-yang"
    }
   ],
   "firstCase": {
@@ -11168,6 +11241,7 @@
   "photo": {
    "actor": "Eric Dane",
    "author": "DoD News Features",
+   "group": false,
    "licence": "CC BY 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Eric_Dane_March_2015.jpg"
@@ -11263,6 +11337,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Mark Sloan"
  },
  {
@@ -11506,8 +11581,15 @@
   "kind": "surgeon",
   "name": "Levi Schmitt",
   "patientNotes": [],
-  "photo": null,
-  "picture": null,
+  "photo": {
+   "actor": "Jake Borelli",
+   "author": "Gabriel Classon",
+   "group": false,
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Jake_Borelli_at_the_2023_San_Francisco_Pride_Parade_(54263618213).jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Jake_Borelli_at_the_2023_San_Francisco_Pride_Parade_%2854263618213%29.jpg/330px-Jake_Borelli_at_the_2023_San_Francisco_Pride_Parade_%2854263618213%29.jpg",
   "pictureDrawn": false,
   "positions": {
    "current": [],
@@ -11589,6 +11671,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Levi Schmitt"
  },
  {
@@ -11827,6 +11910,7 @@
   "photo": {
    "actor": "Jerrika Hinton",
    "author": "Universe Unplugged",
+   "group": false,
    "licence": "CC BY 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:JerrikaHintonUniverseeUnplugged.png"
@@ -11909,6 +11993,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Stephanie Edwards"
  },
  {
@@ -12083,6 +12168,7 @@
   "photo": {
    "actor": "Jason George",
    "author": "Red Carpet Report on Mingle Media TV",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Jason_George_at_37th_College_Television_Awards_(cropped).jpg"
@@ -12175,6 +12261,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Ben Warren"
  },
  {
@@ -12705,6 +12792,7 @@
   "photo": {
    "actor": "T.R. Knight",
    "author": "PhilipRomanoPhoto",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:TRKnight-byPhilipRomano.jpg"
@@ -12787,6 +12875,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "George O'Malley"
  },
  {
@@ -13196,6 +13285,7 @@
   "photo": {
    "actor": "Chyler Leigh",
    "author": "Kevin Paul",
+   "group": false,
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Chyler_Leigh_at_San_Diego_Comic_Con_2025.jpg"
@@ -13294,6 +13384,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Lexie Grey"
  },
  {
@@ -13897,6 +13988,7 @@
   "photo": {
    "actor": "Katherine Heigl",
    "author": "Photo from www.lukeford.net",
+   "group": false,
    "licence": "CC BY-SA 2.5",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
    "source": "https://commons.wikimedia.org/wiki/File:Katherine_Heigl_at_27_Dresses_Premiere_17_(cropped).jpg"
@@ -13981,6 +14073,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Izzie Stevens"
  },
  {
@@ -14156,6 +14249,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Winston Ndugu"
  },
  {
@@ -14342,6 +14436,13 @@
     "name": "Hattie Lincoln",
     "relation": "child",
     "slug": "hattie-lincoln"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Levi Schmitt",
+    "relation": "godbrother",
+    "slug": "levi-schmitt"
    }
   ],
   "firstCase": {
@@ -14374,6 +14475,7 @@
   "photo": {
    "actor": "Chris Carmack",
    "author": "Kanaka's Paradise Life",
+   "group": false,
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:ChrisCarmack.jpg"
@@ -14435,6 +14537,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Atticus Lincoln"
  },
  {
@@ -14825,6 +14928,7 @@
   "photo": {
    "actor": "Giacomo Gianniotti",
    "author": "Canadian Film Centre from Toronto, Canada",
+   "group": false,
    "licence": "CC BY 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Giacomo_Gianniotti_(cropped).jpg"
@@ -14911,6 +15015,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Andrew DeLuca"
  },
  {
@@ -15148,6 +15253,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Simone Griffith"
  },
  {
@@ -15312,6 +15418,7 @@
   "photo": {
    "actor": "Harry Shum Jr.",
    "author": "Gage Skidmore",
+   "group": false,
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Harry_Shum_by_Gage_Skidmore.jpg"
@@ -15394,6 +15501,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Benson Kwan"
  },
  {
@@ -15490,6 +15598,7 @@
   "photo": {
    "actor": "Adelaide Kane",
    "author": "German Comic Con",
+   "group": false,
    "licence": "CC BY 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Adelaide_Kane_2021_4_(cropped).jpg"
@@ -15572,6 +15681,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Jules Millin"
  },
  {
@@ -15760,6 +15870,13 @@
     "name": "Betsey Parker",
     "relation": "stepdaughter",
     "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Addison Forbes Montgomery",
+    "relation": "godsister",
+    "slug": "addison-forbes-montgomery"
    }
   ],
   "firstCase": {
@@ -15783,6 +15900,7 @@
   "photo": {
    "actor": "Taye Diggs",
    "author": "Larry D. Moore",
+   "group": false,
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Taye_Diggs_2015.jpg"
@@ -15891,6 +16009,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Sam Bennett"
  },
  {
@@ -16155,6 +16274,7 @@
   "photo": {
    "actor": "Isaiah Washington",
    "author": "Original uploader was Biznus1 at en.wikipedia",
+   "group": false,
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
    "source": "https://commons.wikimedia.org/wiki/File:Isaiah_Washington.JPG"
@@ -16233,6 +16353,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Preston Burke"
  },
  {
@@ -16538,6 +16659,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Lucas Adams"
  },
  {
@@ -16768,6 +16890,7 @@
   "photo": {
    "actor": "Tim Daly",
    "author": "Colleen Sturtevant",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Tim_Daly_2025_Colleen_Sturtevant-1_(cropped).jpg"
@@ -16851,6 +16974,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Pete Wilder"
  },
  {
@@ -17059,8 +17183,15 @@
   "kind": "surgeon",
   "name": "Taryn Helm",
   "patientNotes": [],
-  "photo": null,
-  "picture": null,
+  "photo": {
+   "actor": "Jaicy Elliot",
+   "author": "Gage Skidmore from Surprise, AZ, United States of America",
+   "group": true,
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Jason_Winston_George_%26_Jaicy_Elliot_(54110774773).jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Jason_Winston_George_%26_Jaicy_Elliot_%2854110774773%29.jpg/330px-Jason_Winston_George_%26_Jaicy_Elliot_%2854110774773%29.jpg",
   "pictureDrawn": false,
   "positions": {
    "current": [
@@ -17140,6 +17271,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Taryn Helm"
  },
  {
@@ -17312,6 +17444,7 @@
   "photo": {
    "actor": "Gaius Charles",
    "author": "Gage Skidmore",
+   "group": false,
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Gaius_Charles_by_Gage_Skidmore.jpg"
@@ -17382,6 +17515,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Shane Ross"
  },
  {
@@ -17633,6 +17767,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Leah Murphy"
  },
  {
@@ -17778,6 +17913,7 @@
   "photo": {
    "actor": "Midori Francis",
    "author": "Pointeblonde3",
+   "group": false,
    "licence": "CC0",
    "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "source": "https://commons.wikimedia.org/wiki/File:Midori_Francis_in_2026.jpg"
@@ -17845,6 +17981,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Mika Yasuda"
  },
  {
@@ -17920,6 +18057,7 @@
   "photo": {
    "actor": "Martin Henderson",
    "author": "Msmidha",
+   "group": false,
    "licence": "Public domain",
    "licenceUrl": null,
    "source": "https://commons.wikimedia.org/wiki/File:MartinhEN.jpg"
@@ -17994,6 +18132,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Nathan Riggs"
  },
  {
@@ -18120,6 +18259,7 @@
   "photo": {
    "actor": "Brian Benben",
    "author": "AMY B. BOMBASSARO",
+   "group": false,
    "licence": "Public domain",
    "licenceUrl": null,
    "source": "https://commons.wikimedia.org/wiki/File:Brian_Benben.jpg"
@@ -18190,6 +18330,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Sheldon Wallace"
  },
  {
@@ -18247,6 +18388,7 @@
   "photo": {
    "actor": "Brooke Smith",
    "author": "San Francisco Public Library",
+   "group": false,
    "licence": "CC BY 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Brooke_Smith_(born_1967)_in_the_video_%27Dialogue_%E2%80%93_Brooke_Smith_and_Laura_Albert,_Sunday_Matinee%27.png"
@@ -18303,6 +18445,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Erica Hahn"
  },
  {
@@ -18442,6 +18585,13 @@
     "name": "Raymond McCray",
     "relation": "father-in-law",
     "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Addison Forbes Montgomery",
+    "relation": "godsister",
+    "slug": "addison-forbes-montgomery"
    }
   ],
   "firstCase": {
@@ -19107,6 +19257,7 @@
   "photo": {
    "actor": "Audra McDonald",
    "author": "Arts at MIT",
+   "group": false,
    "licence": "CC BY 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:AudraSexySmileMcDonald.png"
@@ -19193,6 +19344,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Naomi Bennett"
  },
  {
@@ -19341,6 +19493,7 @@
   "photo": {
    "actor": "Stefania Spampinato",
    "author": "France - Roster Con",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Stefania_Spampinato_en_2022.jpg"
@@ -19398,6 +19551,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Carina DeLuca"
  },
  {
@@ -19650,6 +19804,7 @@
   "photo": {
    "actor": "Geena Davis",
    "author": "Kevin Paul",
+   "group": false,
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Geena_Davis_at_53rd_Saturn_Awards_2026-01.jpg"
@@ -19695,6 +19850,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Nicole Herman"
  },
  {
@@ -20771,6 +20927,7 @@
   "photo": {
    "actor": "Greg Germann",
    "author": "U.S. Army National Guard photo by Spc. Kevin T. Brown Jr.",
+   "group": false,
    "licence": "Public domain",
    "licenceUrl": null,
    "source": "https://commons.wikimedia.org/wiki/File:Greg_Germann_2022.jpg"
@@ -20827,6 +20984,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Tom Koracick"
  },
  {
@@ -20988,6 +21146,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Cormac Hayes"
  },
  {
@@ -21313,6 +21472,7 @@
   "photo": {
    "actor": "Benjamin Bratt",
    "author": "Kevin Payravi",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Benjamin_Bratt_at_the_2024_Toronto_International_Film_Festival_(cropped).jpg"
@@ -21381,6 +21541,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Jake Reilly"
  },
  {
@@ -21476,6 +21637,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Nico Kim"
  },
  {
@@ -21621,6 +21783,7 @@
   "photo": {
    "actor": "Trevor Jackson",
    "author": "The Grio",
+   "group": false,
    "licence": "CC BY 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Trevor_Jackson_2018.png"
@@ -21683,6 +21846,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Wes Bryant"
  },
  {
@@ -21920,6 +22084,7 @@
   "photo": {
    "actor": "Tina Majorino",
    "author": "Gage Skidmore",
+   "group": false,
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Tina_Majorino_by_Gage_Skidmore.jpg"
@@ -21986,6 +22151,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Heather Brooks"
  },
  {
@@ -22128,6 +22294,7 @@
   "photo": {
    "actor": "Scott Speedman",
    "author": "Gordon Correll",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Scott_Speedman_(16097448059).jpg"
@@ -22175,6 +22342,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Nick Marsh"
  },
  {
@@ -22295,6 +22463,7 @@
   "photo": {
    "actor": "Sophia Taylor Ali",
    "author": "Mac Mark Mocha",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Sophia_Ali.jpg"
@@ -22353,6 +22522,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dahlia Qadri"
  },
  {
@@ -22668,6 +22838,7 @@
   "photo": {
    "actor": "Debbie Allen",
    "author": "Croes, Rob C. for Anefo",
+   "group": false,
    "licence": "CC BY-SA 3.0 nl",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
    "source": "https://commons.wikimedia.org/wiki/File:Debbie_Allen_1983.jpg"
@@ -22722,6 +22893,7 @@
     "title": "Board chairman and founder of the Catherine Fox Foundation"
    }
   ],
+  "wikiPicture": true,
   "wikiTitle": "Catherine Fox"
  },
  {
@@ -22955,6 +23127,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Casey Parker"
  },
  {
@@ -23025,6 +23198,7 @@
   "photo": {
    "actor": "Natalie Morales",
    "author": "Rach from Tadcaster, York, England",
+   "group": false,
    "licence": "CC BY 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Natalie_Morales,_San_Diego_Comic_Con_2009.jpg"
@@ -23066,6 +23240,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Monica Beltran"
  },
  {
@@ -23154,6 +23329,7 @@
   "photo": {
    "actor": "Samantha Sloyan",
    "author": "Gabriel Hutchinson",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:2026_Toronto_International_Film_Festival_-_%22Carrie%22_Premiere_06_(cropped).jpg"
@@ -23223,6 +23399,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Penelope Blake"
  },
  {
@@ -23533,6 +23710,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Steve Mostow"
  },
  {
@@ -23766,6 +23944,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Isaac Cross"
  },
  {
@@ -25802,6 +25981,7 @@
   "photo": {
    "actor": "Amy Madigan",
    "author": "Greg2600",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Amy_Madigan_(40389212382).jpg"
@@ -25831,6 +26011,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Katharine Wyatt"
  },
  {
@@ -25922,6 +26103,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Mabel Tseng"
  },
  {
@@ -26071,6 +26253,7 @@
   "photo": {
    "actor": "Nora Zehetner",
    "author": "Stephen Cripps (original), User:optimale (modification)",
+   "group": false,
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
    "source": "https://commons.wikimedia.org/wiki/File:Norazehetner1_londonexpo07_cropped.jpg"
@@ -26132,6 +26315,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Reed Adamson"
  },
  {
@@ -26219,6 +26403,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Toni Wright"
  },
  {
@@ -26300,6 +26485,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Zander Perez"
  },
  {
@@ -26406,6 +26592,7 @@
   "photo": {
    "actor": "Jade Pettyjohn",
    "author": "The Paparazzi Gamer [TPG",
+   "group": false,
    "licence": "CC BY 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Jade_Pettyjohn_2016.jpg"
@@ -26464,6 +26651,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dani Spencer"
  },
  {
@@ -26620,6 +26808,7 @@
   "photo": {
    "actor": "Vivian Nixon",
    "author": "Super Festivals from Ft. Lauderdale, USA",
+   "group": false,
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Vivian_Nixon_Photo_Op_GalaxyCon_St._Louis_2025.jpg"
@@ -26678,6 +26867,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Hannah Brody"
  },
  {
@@ -26792,6 +26982,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Harrison Meade"
  },
  {
@@ -27490,6 +27681,7 @@
   "photo": {
    "actor": "Rachael Taylor",
    "author": "Eva Rinaldi",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Rachael_Taylor_2012.jpg"
@@ -27558,6 +27750,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Lucy Fields"
  },
  {
@@ -27814,6 +28007,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Charles Percy"
  },
  {
@@ -29011,6 +29205,7 @@
   "photo": {
    "actor": "James Tupper",
    "author": "MingleMediaTVNetwork",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:James_Tupper_-_DSC_0091_(cropped).jpg"
@@ -29045,6 +29240,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Andrew Perkins"
  },
  {
@@ -29272,6 +29468,7 @@
   "photo": {
    "actor": "Gloria Garayua",
    "author": "Richard Sandoval",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Gloria_Garayua_at_2014_Imagen_Awards.jpg"
@@ -29326,6 +29523,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Graciella Guzman"
  },
  {
@@ -29391,6 +29589,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Jim Nelson"
  },
  {
@@ -29431,6 +29630,7 @@
   "photo": {
    "actor": "Greg Tarzan Davis",
    "author": "Gabriel Hutchinson",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Greg_Tarzan_Davis_at_the_2025_Cannes_Film_Festival_02.jpg"
@@ -29480,6 +29680,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Jordan Wright (Character)"
  },
  {
@@ -29551,6 +29752,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Kavita Mohanty"
  },
  {
@@ -29591,6 +29793,7 @@
   "photo": {
    "actor": "Peter MacNicol",
    "author": "U.S. Army soldier or employee.",
+   "group": false,
    "licence": "Public domain",
    "licenceUrl": null,
    "source": "https://commons.wikimedia.org/wiki/File:Peter_MacNicol.jpg"
@@ -29634,6 +29837,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Robert Stark"
  },
  {
@@ -29906,6 +30110,7 @@
   "photo": {
    "actor": "Melissa George",
    "author": "Porter Hovey at http://www.porterhovey.com/",
+   "group": false,
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:MelissaGeorgeJun09.jpg"
@@ -29960,6 +30165,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Sadie Harris"
  },
  {
@@ -30127,6 +30333,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Reza Khan"
  },
  {
@@ -30379,6 +30586,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Ryan Spalding"
  },
  {
@@ -30562,6 +30770,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Sara Ortiz"
  },
  {
@@ -30717,6 +30926,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Blake Simms"
  },
  {
@@ -30817,6 +31027,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Eliza Minnick"
  },
  {
@@ -30864,6 +31075,7 @@
   "photo": {
    "actor": "Michael Patrick Thornton",
    "author": "Sarran Hamilton",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Michael_Patrick_Thornton_-_Being_Heumann_-_TIFF_2026-17.jpg"
@@ -30913,6 +31125,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Gabriel Fife"
  },
  {
@@ -30953,6 +31166,7 @@
   "photo": {
    "actor": "Nick D'Agosto",
    "author": "© Nigel Horsley",
+   "group": false,
    "licence": "CC BY-SA 1.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/1.0",
    "source": "https://commons.wikimedia.org/wiki/File:Nicholas_D%27Agosto_filming_Final_Destination_5_in_Vancouver,_October_2010.jpg"
@@ -30990,6 +31204,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Graham Maddox"
  },
  {
@@ -31256,6 +31471,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Laura"
  },
  {
@@ -31557,6 +31773,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Megan Nowland"
  },
  {
@@ -31693,6 +31910,7 @@
   "photo": {
    "actor": "Joe Dinicol",
    "author": "christopherharte",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Joe_Dinicol_TIFF08.jpg"
@@ -31755,6 +31973,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Mitchell Spencer"
  },
  {
@@ -32030,6 +32249,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Pierce Halley"
  },
  {
@@ -32197,6 +32417,7 @@
   "photo": {
    "actor": "Kimberly Elise",
    "author": "Mingle MediaTV",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Kimberly_Elise.jpg"
@@ -32234,6 +32455,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Rebecca Swender"
  },
  {
@@ -32453,6 +32675,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Vikram Roy"
  },
  {
@@ -32614,6 +32837,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "James Chee"
  },
  {
@@ -32652,6 +32876,7 @@
   "photo": {
    "actor": "Dominic Hoffman",
    "author": "Rosiestep",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Dominic_Hoffman_at_LA_Times_Festival_of_Books_2025_(crop).jpg"
@@ -32687,6 +32912,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Jeff Russell"
  },
  {
@@ -32754,6 +32980,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Jeremy Bennett"
  },
  {
@@ -33010,6 +33237,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Leo Byrider"
  },
  {
@@ -33218,6 +33446,7 @@
   "photo": {
    "actor": "Bridget Regan",
    "author": "Gage Skidmore from Peoria, AZ, United States of America",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Bridget_Regan_(36115995281)_(cropped).jpg"
@@ -33272,6 +33501,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Megan Hunt"
  },
  {
@@ -33520,6 +33750,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Claire (Intern)"
  },
  {
@@ -33778,6 +34009,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dani Mandvi"
  },
  {
@@ -33843,6 +34075,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Devika Kasliwal"
  },
  {
@@ -33883,6 +34116,7 @@
   "photo": {
    "actor": "Cristián de la Fuente",
    "author": "Seketelsen",
+   "group": false,
    "licence": "Public domain",
    "licenceUrl": null,
    "source": "https://commons.wikimedia.org/wiki/File:Cristian_for_Wiki.jpg"
@@ -33924,6 +34158,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Eric Rodriguez"
  },
  {
@@ -34186,6 +34421,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Lucy"
  },
  {
@@ -34300,6 +34536,7 @@
   "photo": {
    "actor": "Jeanine Mason",
    "author": "Kevin Paul",
+   "group": false,
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Jeanine_Mason_-_Cross.jpg"
@@ -34346,6 +34583,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Sam Bello"
  },
  {
@@ -34393,6 +34631,7 @@
   "photo": {
    "actor": "Kali Rocha",
    "author": "Raven Underwood",
+   "group": false,
    "licence": "CC BY 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Kali_Rocha_in_Detroit.jpg"
@@ -34432,6 +34671,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Sydney Heron"
  },
  {
@@ -35868,6 +36108,7 @@
   "photo": {
    "actor": "LisaGay Hamilton",
    "author": "Peabody Awards",
+   "group": false,
    "licence": "CC BY 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Lisa_Gay_Hamilton_2010.jpg"
@@ -35901,6 +36142,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Connie Ryan"
  },
  {
@@ -35984,6 +36226,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Doug Miller"
  },
  {
@@ -37545,6 +37788,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dr. Krieger"
  },
  {
@@ -37592,6 +37836,7 @@
   "photo": {
    "actor": "Kerri Higuchi",
    "author": "Aubrey Gemignani",
+   "group": false,
    "licence": "Public domain",
    "licenceUrl": null,
    "source": "https://commons.wikimedia.org/wiki/File:John_Cho_in_2018.jpg"
@@ -37641,6 +37886,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Elizabeth Chen"
  },
  {
@@ -38085,6 +38331,7 @@
   "photo": {
    "actor": "Kate Burton",
    "author": "PhilipRomanoPhoto",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:KateBurton-byPhilipRomano.jpg"
@@ -38128,6 +38375,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Ellis Grey"
  },
  {
@@ -38195,6 +38443,7 @@
   "photo": {
    "actor": "Charles Michael Davis",
    "author": "iDominick",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Charles_Michael_Davis_at_PaleyFest_2014.jpg"
@@ -38236,6 +38485,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Jason Myers"
  },
  {
@@ -38277,6 +38527,7 @@
   "photo": {
    "actor": "Lynn Chen",
    "author": "Criticologos",
+   "group": false,
    "licence": "CC BY 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Lynn_Chen_on_Criticologos.jpg"
@@ -38321,6 +38572,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Michelle Lin"
  },
  {
@@ -38569,6 +38821,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Mitch"
  },
  {
@@ -38857,6 +39110,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Norman Shales"
  },
  {
@@ -39094,6 +39348,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Scott Marcus"
  },
  {
@@ -39134,6 +39389,7 @@
   "photo": {
    "actor": "Mary McDonnell",
    "author": "John Manard",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Mary_McDonnell_Dragon_Con_September_5_2026_0335.JPG"
@@ -39175,6 +39431,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Virginia Dixon"
  },
  {
@@ -39296,6 +39553,7 @@
   "photo": {
    "actor": "Lisa Vidal",
    "author": "Hispanic Lifestyle",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Lisa_Vidal.jpg"
@@ -39338,6 +39596,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Alma Ortiz"
  },
  {
@@ -39510,6 +39769,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Audrey Shaw"
  },
  {
@@ -39558,6 +39818,7 @@
   "photo": {
    "actor": "Sophia Bush",
    "author": "Jay Dixit",
+   "group": false,
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:2024-03-08_SXSW-2024_Variety-comedy-awards_04645_(cropped).jpg"
@@ -39599,6 +39860,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Cass Beckman"
  },
  {
@@ -39773,6 +40035,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Cynthia Cole"
  },
  {
@@ -39840,6 +40103,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Daisy Pepman"
  },
  {
@@ -39924,6 +40188,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "David Beckman"
  },
  {
@@ -41415,6 +41680,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dr. Dave"
  },
  {
@@ -41478,6 +41744,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dr. McQueen"
  },
  {
@@ -41539,6 +41806,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dr. Ramsey"
  },
  {
@@ -41635,6 +41903,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Logan"
  },
  {
@@ -41705,6 +41974,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Toby (How to Save a Life)"
  },
  {
@@ -41737,6 +42007,7 @@
   "photo": {
    "actor": "Constance Zimmer",
    "author": "Kevin Paul",
+   "group": false,
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Constance_Zimmer_at_Televerse_2026.jpg"
@@ -41776,6 +42047,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Alana Cahill"
  },
  {
@@ -41955,6 +42227,7 @@
   "photo": {
    "actor": "Grant Show",
    "author": "Greg Hernandez",
+   "group": false,
    "licence": "CC BY 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Grantshow.jpg"
@@ -41989,6 +42262,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Archer Montgomery"
  },
  {
@@ -42682,6 +42956,7 @@
   "photo": {
    "actor": "Rachel Bay Jones",
    "author": "Kevin Paul",
+   "group": false,
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Rachel_Bay_Jones_-_Los_Angeles_Comic_Con_2025.jpg"
@@ -42711,6 +42986,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Carly Davis"
  },
  {
@@ -43294,6 +43570,7 @@
   "photo": {
    "actor": "Peter Gallagher",
    "author": "Kristin Dos Santos from Los Angeles, California, United States",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Peter_Gallagher.jpg"
@@ -43324,6 +43601,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "David Hamilton"
  },
  {
@@ -44075,6 +44353,7 @@
   "photo": {
    "actor": "Ethan Embry",
    "author": "Aubrey Gemignani",
+   "group": false,
    "licence": "Public domain",
    "licenceUrl": null,
    "source": "https://commons.wikimedia.org/wiki/File:Ethan_Embry_in_2018.jpg"
@@ -44104,6 +44383,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "David Moore"
  },
  {
@@ -45595,6 +45875,7 @@
   "photo": {
    "actor": "Illeana Douglas",
    "author": "Lan Bui",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Ileana_Douglas_cropped.jpg"
@@ -45624,6 +45905,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dr. Alma"
  },
  {
@@ -45685,6 +45967,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dr. Barrett"
  },
  {
@@ -45804,6 +46087,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dr. Cohn"
  },
  {
@@ -45859,6 +46143,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dr. Domner"
  },
  {
@@ -45973,6 +46258,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dr. Fischer"
  },
  {
@@ -46036,6 +46322,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dr. Hoffman"
  },
  {
@@ -46109,6 +46396,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dr. Hundley"
  },
  {
@@ -47893,6 +48181,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dr. Keating"
  },
  {
@@ -47961,6 +48250,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dr. Knox (OB/GYN)"
  },
  {
@@ -48016,6 +48306,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dr. Marks"
  },
  {
@@ -48090,6 +48381,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dr. Pinosky"
  },
  {
@@ -48130,6 +48422,7 @@
   "photo": {
    "actor": "James Ginty",
    "author": "PortGate",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:JamesFrancisGinty.jpg"
@@ -48159,6 +48452,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dr. Russell (The Time Warp)"
  },
  {
@@ -49979,6 +50273,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dr. Saltzman"
  },
  {
@@ -50428,6 +50723,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dr. Schacter"
  },
  {
@@ -51957,6 +52253,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dr. Simpson"
  },
  {
@@ -52025,6 +52322,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dr. Thompson"
  },
  {
@@ -52174,6 +52472,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "E. Gendall"
  },
  {
@@ -52258,6 +52557,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Elena Chavez"
  },
  {
@@ -54187,6 +54487,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Hank McKee"
  },
  {
@@ -54250,6 +54551,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Harry Victor"
  },
  {
@@ -55289,6 +55591,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Intern Stuart"
  },
  {
@@ -55453,6 +55756,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "James Shulman"
  },
  {
@@ -55516,6 +55820,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "John Burnett"
  },
  {
@@ -55609,6 +55914,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Jordan Kenley"
  },
  {
@@ -56035,6 +56341,7 @@
   "photo": {
    "actor": "E.R. Fightmaster",
    "author": "Ajt9",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:FIGHTMASTER_AnsonTong_SLCKBP_20260516_8677.jpg"
@@ -56069,6 +56376,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Kai Bartley"
  },
  {
@@ -57580,6 +57888,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Kan Mattoo"
  },
  {
@@ -57620,6 +57929,7 @@
   "photo": {
    "actor": "Gregg Henry",
    "author": "Heroes & Villains",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Gregg_Henry_2016.jpg"
@@ -57649,6 +57959,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "L. Gracie"
  },
  {
@@ -58661,6 +58972,7 @@
   "photo": {
    "actor": "Mark Moses",
    "author": "PhilipRomanoPhoto",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:MarkMoses-byPhilipRomano.jpg"
@@ -58695,6 +59007,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Larry Maxwell"
  },
  {
@@ -58816,6 +59129,7 @@
   "photo": {
    "actor": "Jamie-Lynn Sigler",
    "author": "MgCupcake",
+   "group": false,
    "licence": "Public domain",
    "licenceUrl": null,
    "source": "https://commons.wikimedia.org/wiki/File:Jamie-Lynn_Sigler_NYC.jpg"
@@ -58845,6 +59159,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Laura Kaplan"
  },
  {
@@ -58929,6 +59244,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Lynne Cohen"
  },
  {
@@ -58970,6 +59286,7 @@
   "photo": {
    "actor": "Faye Dunaway",
    "author": "PBS",
+   "group": false,
    "licence": "Public domain",
    "licenceUrl": null,
    "source": "https://commons.wikimedia.org/wiki/File:Faye_Dunaway_-_1971_-_PBS.JPG"
@@ -59003,6 +59320,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Margaret Campbell"
  },
  {
@@ -59022,7 +59340,7 @@
    "patientSlugs": [
     "levi-schmitt"
    ],
-   "picture": null,
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Jake_Borelli_at_the_2023_San_Francisco_Pride_Parade_%2854263618213%29.jpg/330px-Jake_Borelli_at_the_2023_San_Francisco_Pride_Parade_%2854263618213%29.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 17x17",
@@ -59359,6 +59677,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Mason Post"
  },
  {
@@ -60045,6 +60364,7 @@
   "photo": {
    "actor": "Debra Jo Rupp",
    "author": "Greg2600",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Debra_Jo_Rupp_(40443370043)_(cropped).jpg"
@@ -60074,6 +60394,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Michelle (Nothing Left to Cling To)"
  },
  {
@@ -60210,6 +60531,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Morgan Peterson"
  },
  {
@@ -60250,6 +60572,7 @@
   "photo": {
    "actor": "Missi Pyle",
    "author": "Gage Skidmore",
+   "group": false,
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Missi_Pyle_by_Gage_Skidmore.jpg"
@@ -60279,6 +60602,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Nicole Baylow"
  },
  {
@@ -60367,6 +60691,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Norman Russo"
  },
  {
@@ -60537,6 +60862,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Paul Castello"
  },
  {
@@ -60600,6 +60926,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Paul Kay"
  },
  {
@@ -60715,6 +61042,7 @@
   "photo": {
    "actor": "Matthew Morrison",
    "author": "Peabody Awards",
+   "group": false,
    "licence": "CC BY 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Matthew_Morrison_Peabody_2010_(cropped).jpg"
@@ -60749,6 +61077,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Paul Stadler"
  },
  {
@@ -61788,6 +62117,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Rich Gregory"
  },
  {
@@ -61900,6 +62230,7 @@
   "photo": {
    "actor": "Eric Roberts",
    "author": "Miguel Discart & Kiri Karma",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Eric_Roberts_2025.jpg"
@@ -61932,6 +62263,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Robert Avery"
  },
  {
@@ -62347,6 +62679,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Robin (I'll Cover You)"
  },
  {
@@ -62417,6 +62750,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Seth Norton"
  },
  {
@@ -62488,6 +62822,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Surgeon Dave"
  },
  {
@@ -62541,6 +62876,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Vincent Orsen"
  },
  {
@@ -63725,6 +64061,7 @@
   "photo": {
    "actor": "Bill Smitrovich",
    "author": "U.S. Air Force photo/Staff Sgt. Daniel Martinez",
+   "group": false,
    "licence": "Public domain",
    "licenceUrl": null,
    "source": "https://commons.wikimedia.org/wiki/File:Bill_Smitrovich_thumbs_up_at_Schriever_AFB.jpg"
@@ -63754,6 +64091,7 @@
    }
   ],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Walter Carr"
  },
  {
@@ -63787,6 +64125,13 @@
   "episodeCount": 4,
   "family": [
    {
+    "child": false,
+    "close": true,
+    "name": "Bizzy Forbes",
+    "relation": "ex-wife",
+    "slug": null
+   },
+   {
     "child": true,
     "close": true,
     "name": "Addison Forbes Montgomery",
@@ -63803,8 +64148,15 @@
    {
     "child": false,
     "close": false,
+    "name": "Henry Montgomery",
+    "relation": "grandchild",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
     "name": "Jake Reilly",
-    "relation": "family",
+    "relation": "son-in-law",
     "slug": "jake-reilly"
    }
   ],
@@ -63816,6 +64168,7 @@
   "photo": {
    "actor": "Stephen Collins",
    "author": "Gage Skidmore from Peoria, AZ, United States of America",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Stephen_Collins_2014.jpg"
@@ -63833,6 +64186,7 @@
   "slug": "the-captain-montgomery",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "\"The Captain\" Montgomery"
  },
  {
@@ -63887,6 +64241,55 @@
     "name": "Alex Karev",
     "relation": "sibling",
     "slug": "alex-karev"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Amber Karev",
+    "relation": "sibling",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Nicky Evans",
+    "relation": "half-brother",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "James Evans",
+    "relation": "parent",
+    "slug": "james-evans"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Helen Karev",
+    "relation": "parent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Naomi Evans",
+    "relation": "stepmother",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Eli Stevens",
+    "relation": "nephew",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Alexis Stevens",
+    "relation": "niece",
+    "slug": null
    }
   ],
   "firstCase": null,
@@ -63897,6 +64300,7 @@
   "photo": {
    "actor": "Jake McLaughlin",
    "author": "Exchange",
+   "group": false,
    "licence": "CC BY 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Jake_McLaughlin_on_Exchange.jpg"
@@ -63914,6 +64318,7 @@
   "slug": "aaron-karev",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Aaron Karev"
  },
  {
@@ -63944,8 +64349,29 @@
     "child": false,
     "close": true,
     "name": "Cormac Hayes",
-    "relation": "partner",
+    "relation": "husband",
     "slug": "cormac-hayes"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Irene Davis",
+    "relation": "sibling",
+    "slug": "irene-davis"
+   },
+   {
+    "child": true,
+    "close": true,
+    "name": "Liam Hayes",
+    "relation": "child",
+    "slug": null
+   },
+   {
+    "child": true,
+    "close": true,
+    "name": "Austin Hayes",
+    "relation": "child",
+    "slug": null
    }
   ],
   "firstCase": null,
@@ -63967,6 +64393,7 @@
   "slug": "abigail-hayes",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Abigail Hayes"
  },
  {
@@ -64238,8 +64665,50 @@
     "child": false,
     "close": true,
     "name": "Richard Webber",
-    "relation": "partner",
+    "relation": "husband",
     "slug": "richard-webber"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Arlene Travis",
+    "relation": "sibling",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Gail Webber",
+    "relation": "mother-in-law",
+    "slug": "gail-webber"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Charles Webber",
+    "relation": "family",
+    "slug": "charles-webber"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Chris Webber",
+    "relation": "brother-in-law",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Camille Travis",
+    "relation": "niece",
+    "slug": "camille-travis"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Sabrina Webber",
+    "relation": "niece",
+    "slug": "sabrina-webber"
    }
   ],
   "firstCase": null,
@@ -64250,6 +64719,7 @@
   "photo": {
    "actor": "Loretta Devine",
    "author": "Jesse Kornblum",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Loretta_Devine_BraveMaker_2026_01.jpg"
@@ -64267,6 +64737,7 @@
   "slug": "adele-webber",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Adele Webber"
  },
  {
@@ -64335,6 +64806,7 @@
   "slug": "alicia-tatum",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Alicia Tatum"
  },
  {
@@ -64383,7 +64855,22 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Kate Endris",
+    "relation": "parent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Ted Endris",
+    "relation": "parent",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -64403,6 +64890,7 @@
   "slug": "august-endris",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "August Endris"
  },
  {
@@ -64469,6 +64957,7 @@
   "slug": "ava-gutierrez",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Ava Gutierrez"
  },
  {
@@ -64518,7 +65007,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Holly Adams",
+    "relation": "wife",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -64543,6 +65040,7 @@
   "slug": "bill-adams",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Bill Adams"
  },
  {
@@ -64607,6 +65105,7 @@
   "slug": "billy-sheehan",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Billy Sheehan"
  },
  {
@@ -64653,7 +65152,22 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Lea Seibert",
+    "relation": "wife",
+    "slug": null
+   },
+   {
+    "child": true,
+    "close": true,
+    "name": "Scott Seibert",
+    "relation": "child",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -64673,6 +65187,7 @@
   "slug": "bob-seibert",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Bob Seibert"
  },
  {
@@ -64741,6 +65256,7 @@
   "slug": "brad-dimarco",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Brad DiMarco"
  },
  {
@@ -64786,6 +65302,7 @@
   "photo": {
    "actor": "Isaiah Mustafa",
    "author": "Gage Skidmore",
+   "group": false,
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Isaiah_Mustafa_by_Gage_Skidmore.jpg"
@@ -64803,6 +65320,7 @@
   "slug": "brian-williams-today-was-a-fairytale",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Brian Williams (Today Was a Fairytale)"
  },
  {
@@ -64855,7 +65373,22 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Mr. Johnson",
+    "relation": "parent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Ms. Johnson",
+    "relation": "parent",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -64875,6 +65408,7 @@
   "slug": "bryce-johnson",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Bryce Johnson"
  },
  {
@@ -64939,6 +65473,7 @@
   "slug": "byron-gibbis",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Byron Gibbis"
  },
  {
@@ -65045,10 +65580,24 @@
   "family": [
    {
     "child": false,
+    "close": true,
+    "name": "Arlene Travis",
+    "relation": "parent",
+    "slug": null
+   },
+   {
+    "child": false,
     "close": false,
     "name": "Richard Webber",
-    "relation": "family",
+    "relation": "uncle",
     "slug": "richard-webber"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Adele Webber",
+    "relation": "aunt",
+    "slug": "adele-webber"
    }
   ],
   "firstCase": null,
@@ -65059,6 +65608,7 @@
   "photo": {
    "actor": "Tessa Thompson",
    "author": "PhilipRomano",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:TessaThompson-byPhilipRomano3.jpg"
@@ -65076,6 +65626,7 @@
   "slug": "camille-travis",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Camille Travis"
  },
  {
@@ -65100,10 +65651,10 @@
   "family": [
    {
     "child": false,
-    "close": false,
-    "name": "Catherine Fox",
-    "relation": "family",
-    "slug": "catherine-fox"
+    "close": true,
+    "name": "Gail Webber",
+    "relation": "wife",
+    "slug": "gail-webber"
    },
    {
     "child": true,
@@ -65111,6 +65662,27 @@
     "name": "Richard Webber",
     "relation": "child",
     "slug": "richard-webber"
+   },
+   {
+    "child": true,
+    "close": true,
+    "name": "Chris Webber",
+    "relation": "child",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Sabrina Webber",
+    "relation": "grandchild",
+    "slug": "sabrina-webber"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Catherine Fox",
+    "relation": "family",
+    "slug": "catherine-fox"
    }
   ],
   "firstCase": null,
@@ -65121,6 +65693,7 @@
   "photo": {
    "actor": "Dorian Harewood",
    "author": "Operation Prime Time",
+   "group": false,
    "licence": "Public domain",
    "licenceUrl": null,
    "source": "https://commons.wikimedia.org/wiki/File:Dorian_Harewood_(1984).jpg"
@@ -65138,6 +65711,7 @@
   "slug": "charles-webber",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Charles Webber"
  },
  {
@@ -65295,6 +65869,7 @@
   "slug": "chloe-yasuda",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Chloe Yasuda"
  },
  {
@@ -65341,10 +65916,10 @@
   "family": [
    {
     "child": false,
-    "close": false,
-    "name": "Addison Forbes Montgomery",
-    "relation": "family",
-    "slug": "addison-forbes-montgomery"
+    "close": true,
+    "name": "Scout Derek Shepherd Lincoln",
+    "relation": "half-brother",
+    "slug": "scout-derek-shepherd-lincoln"
    },
    {
     "child": false,
@@ -65355,31 +65930,94 @@
    },
    {
     "child": false,
+    "close": true,
+    "name": "Ryan Kerrigan",
+    "relation": "parent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Carolyn Shepherd",
+    "relation": "grandparent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Mr. Shepherd",
+    "relation": "grandparent",
+    "slug": null
+   },
+   {
+    "child": false,
     "close": false,
     "name": "Derek Shepherd",
-    "relation": "family",
+    "relation": "uncle",
     "slug": "derek-shepherd"
    },
    {
     "child": false,
     "close": false,
-    "name": "Lucas Adams",
-    "relation": "family",
-    "slug": "lucas-adams"
+    "name": "Nancy Shepherd",
+    "relation": "aunt",
+    "slug": null
    },
    {
     "child": false,
     "close": false,
     "name": "Meredith Grey",
-    "relation": "family",
+    "relation": "aunt",
     "slug": "meredith-grey"
    },
    {
     "child": false,
     "close": false,
-    "name": "Nancy Shepherd",
-    "relation": "family",
+    "name": "Kathleen Shepherd",
+    "relation": "aunt",
     "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Liz Shepherd",
+    "relation": "aunt",
+    "slug": "liz-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Zola Grey Shepherd",
+    "relation": "cousin",
+    "slug": "zola-grey-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Derek Bailey Shepherd",
+    "relation": "cousin",
+    "slug": "derek-bailey-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Ellis Shepherd",
+    "relation": "cousin",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Lucas Adams",
+    "relation": "cousin",
+    "slug": "lucas-adams"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Addison Forbes Montgomery",
+    "relation": "godmother",
+    "slug": "addison-forbes-montgomery"
    }
   ],
   "firstCase": null,
@@ -65401,6 +66039,7 @@
   "slug": "christopher-shepherd",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Christopher Shepherd"
  },
  {
@@ -65463,6 +66102,7 @@
   "slug": "chuck",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Chuck"
  },
  {
@@ -65512,7 +66152,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Wade Solomon",
+    "relation": "husband",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -65521,6 +66169,7 @@
   "photo": {
    "actor": "Leisha Hailey",
    "author": "Nettwerk Management. Photo by Clea DuVall.",
+   "group": false,
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
    "source": "https://commons.wikimedia.org/wiki/File:Leisha_Hailey_1.JPG"
@@ -65538,6 +66187,7 @@
   "slug": "claire-solomon",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Claire Solomon"
  },
  {
@@ -65609,7 +66259,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 2,
-  "family": [],
+  "family": [
+   {
+    "child": true,
+    "close": true,
+    "name": "Naomi Markham",
+    "relation": "child",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -65629,6 +66287,7 @@
   "slug": "claude-markham",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Claude Markham"
  },
  {
@@ -65697,6 +66356,7 @@
   "slug": "clay-bedonie",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Clay Bedonie"
  },
  {
@@ -65768,6 +66428,7 @@
   "photo": {
    "actor": "Jackie Chung",
    "author": "Prime Video AU & NZ",
+   "group": false,
    "licence": "CC BY 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Season_1_bloopers_-_The_Summer_I_Turned_Pretty_08_cropped.png"
@@ -65785,6 +66446,7 @@
   "slug": "cleo-kim",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Cleo Kim"
  },
  {
@@ -65857,6 +66519,7 @@
   "slug": "dean-parson",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Dean Parson"
  },
  {
@@ -66243,8 +66906,15 @@
     "child": false,
     "close": true,
     "name": "Izzie Stevens",
-    "relation": "partner",
+    "relation": "fiancée",
     "slug": "izzie-stevens"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Dennison Duquette, Sr.",
+    "relation": "parent",
+    "slug": null
    }
   ],
   "firstCase": null,
@@ -66255,6 +66925,7 @@
   "photo": {
    "actor": "Jeffrey Dean Morgan",
    "author": "Mandilea16",
+   "group": false,
    "licence": "CC BY 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Jeffrey_Dean_Morgan_at_San_Diego_Comic_Con_2026-3.jpg"
@@ -66272,6 +66943,7 @@
   "slug": "denny-duquette-jr",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Denny Duquette, Jr."
  },
  {
@@ -66338,17 +67010,17 @@
   "family": [
    {
     "child": false,
-    "close": false,
-    "name": "Amelia Shepherd",
-    "relation": "family",
-    "slug": "amelia-shepherd"
+    "close": true,
+    "name": "Zola Grey Shepherd",
+    "relation": "sibling",
+    "slug": "zola-grey-shepherd"
    },
    {
     "child": false,
-    "close": false,
-    "name": "Cristina Yang",
-    "relation": "family",
-    "slug": "cristina-yang"
+    "close": true,
+    "name": "Ellis Shepherd",
+    "relation": "sibling",
+    "slug": null
    },
    {
     "child": false,
@@ -66356,34 +67028,6 @@
     "name": "Derek Shepherd",
     "relation": "parent",
     "slug": "derek-shepherd"
-   },
-   {
-    "child": false,
-    "close": false,
-    "name": "Ellis Grey",
-    "relation": "grandparent",
-    "slug": "ellis-grey"
-   },
-   {
-    "child": false,
-    "close": false,
-    "name": "Lexie Grey",
-    "relation": "family",
-    "slug": "lexie-grey"
-   },
-   {
-    "child": false,
-    "close": false,
-    "name": "Lucas Adams",
-    "relation": "family",
-    "slug": "lucas-adams"
-   },
-   {
-    "child": false,
-    "close": false,
-    "name": "Maggie Pierce",
-    "relation": "family",
-    "slug": "maggie-pierce"
    },
    {
     "child": false,
@@ -66395,9 +67039,114 @@
    {
     "child": false,
     "close": false,
-    "name": "Nancy Shepherd",
-    "relation": "family",
+    "name": "Thatcher Grey",
+    "relation": "grandparent",
+    "slug": "thatcher-grey"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Ellis Grey",
+    "relation": "grandparent",
+    "slug": "ellis-grey"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Carolyn Shepherd",
+    "relation": "grandparent",
     "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Mr. Shepherd",
+    "relation": "grandparent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Lexie Grey",
+    "relation": "aunt",
+    "slug": "lexie-grey"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Maggie Pierce",
+    "relation": "aunt",
+    "slug": "maggie-pierce"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Molly Grey-Thompson",
+    "relation": "aunt",
+    "slug": "molly-grey-thompson"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Amelia Shepherd",
+    "relation": "aunt",
+    "slug": "amelia-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Nancy Shepherd",
+    "relation": "aunt",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Kathleen Shepherd",
+    "relation": "aunt",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Liz Shepherd",
+    "relation": "aunt",
+    "slug": "liz-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Cristina Yang",
+    "relation": "godmother",
+    "slug": "cristina-yang"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Laura Grey-Thompson",
+    "relation": "cousin",
+    "slug": "laura-grey-thompson"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Christopher Shepherd",
+    "relation": "cousin",
+    "slug": "christopher-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Scout Derek Shepherd Lincoln",
+    "relation": "cousin",
+    "slug": "scout-derek-shepherd-lincoln"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Lucas Adams",
+    "relation": "cousin",
+    "slug": "lucas-adams"
    }
   ],
   "firstCase": null,
@@ -66419,6 +67168,7 @@
   "slug": "derek-bailey-shepherd",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Derek Bailey Shepherd"
  },
  {
@@ -66550,6 +67300,13 @@
   "episodeCount": 5,
   "family": [
    {
+    "child": false,
+    "close": true,
+    "name": "Bill Pierce",
+    "relation": "ex-husband",
+    "slug": null
+   },
+   {
     "child": true,
     "close": true,
     "name": "Maggie Pierce",
@@ -66565,6 +67322,7 @@
   "photo": {
    "actor": "LaTanya Richardson Jackson",
    "author": "Samuelljacksonnavy.jpg: Corwin M. Colbert derivative work: Prayer for the wild at heart (talk)",
+   "group": false,
    "licence": "Public domain",
    "licenceUrl": null,
    "source": "https://commons.wikimedia.org/wiki/File:LaTanya_Richardson_Jackson_2005.jpg"
@@ -66582,6 +67340,7 @@
   "slug": "diane-pierce",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Diane Pierce"
  },
  {
@@ -66638,6 +67397,7 @@
   "slug": "doug-millin",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Doug Millin"
  },
  {
@@ -66673,10 +67433,10 @@
   "family": [
    {
     "child": false,
-    "close": false,
-    "name": "Ben Warren",
-    "relation": "family",
-    "slug": "ben-warren"
+    "close": true,
+    "name": "William Bailey",
+    "relation": "husband",
+    "slug": null
    },
    {
     "child": true,
@@ -66684,6 +67444,41 @@
     "name": "Miranda Bailey",
     "relation": "child",
     "slug": "miranda-bailey"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "William George Bailey Jones",
+    "relation": "grandchild",
+    "slug": "william-george-bailey-jones"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Joseph Warren",
+    "relation": "grandchild",
+    "slug": "joseph-warren"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Pruitt Arike Miller-Warren",
+    "relation": "grandchild",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Claire",
+    "relation": "family",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Ben Warren",
+    "relation": "son-in-law",
+    "slug": "ben-warren"
    }
   ],
   "firstCase": null,
@@ -66705,6 +67500,7 @@
   "slug": "elena-bailey",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Elena Bailey"
  },
  {
@@ -66774,6 +67570,7 @@
   "slug": "elizabeth-fallon",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Elizabeth Fallon"
  },
  {
@@ -66892,16 +67689,37 @@
    {
     "child": true,
     "close": true,
+    "name": "Owen Hunt",
+    "relation": "child",
+    "slug": "owen-hunt"
+   },
+   {
+    "child": true,
+    "close": true,
     "name": "Megan Hunt",
     "relation": "child",
     "slug": "megan-hunt"
    },
    {
-    "child": true,
-    "close": true,
-    "name": "Owen Hunt",
-    "relation": "child",
-    "slug": "owen-hunt"
+    "child": false,
+    "close": false,
+    "name": "Farouk Shami Hunt",
+    "relation": "grandchild",
+    "slug": "farouk-shami-hunt"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Leo Hunt",
+    "relation": "grandchild",
+    "slug": "leo-hunt"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Allison Hunt",
+    "relation": "grandchild",
+    "slug": null
    }
   ],
   "firstCase": null,
@@ -66923,6 +67741,7 @@
   "slug": "evelyn-hunt",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Evelyn Hunt"
  },
  {
@@ -67097,9 +67916,30 @@
    {
     "child": false,
     "close": false,
+    "name": "Evelyn Hunt",
+    "relation": "grandparent",
+    "slug": "evelyn-hunt"
+   },
+   {
+    "child": false,
+    "close": false,
     "name": "Owen Hunt",
-    "relation": "family",
+    "relation": "uncle",
     "slug": "owen-hunt"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Leo Hunt",
+    "relation": "cousin",
+    "slug": "leo-hunt"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Allison Hunt",
+    "relation": "cousin",
+    "slug": null
    }
   ],
   "firstCase": null,
@@ -67121,6 +67961,7 @@
   "slug": "farouk-shami-hunt",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Farouk Shami Hunt"
  },
  {
@@ -67185,6 +68026,7 @@
   "slug": "frank-newsbaum",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Frank Newsbaum"
  },
  {
@@ -67211,10 +68053,10 @@
   "family": [
    {
     "child": false,
-    "close": false,
-    "name": "Catherine Fox",
-    "relation": "family",
-    "slug": "catherine-fox"
+    "close": true,
+    "name": "Charles Webber",
+    "relation": "husband",
+    "slug": "charles-webber"
    },
    {
     "child": true,
@@ -67222,6 +68064,55 @@
     "name": "Richard Webber",
     "relation": "child",
     "slug": "richard-webber"
+   },
+   {
+    "child": true,
+    "close": true,
+    "name": "Chris Webber",
+    "relation": "child",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Sabrina Webber",
+    "relation": "grandchild",
+    "slug": "sabrina-webber"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Adele Webber",
+    "relation": "daughter-in-law",
+    "slug": "adele-webber"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Catherine Fox",
+    "relation": "daughter-in-law",
+    "slug": "catherine-fox"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Jackson Avery",
+    "relation": "step-grandson",
+    "slug": "jackson-avery"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Samuel Norbert Avery",
+    "relation": "step-great-grandson",
+    "slug": "samuel-norbert-avery"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Harriet Kepner-Avery",
+    "relation": "step-great-granddaughter",
+    "slug": "harriet-kepner-avery"
    }
   ],
   "firstCase": null,
@@ -67243,6 +68134,7 @@
   "slug": "gail-webber",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Gail Webber"
  },
  {
@@ -67301,6 +68193,7 @@
   "slug": "gina-paradoni",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Gina Paradoni"
  },
  {
@@ -67528,11 +68421,46 @@
   "episodeCount": 7,
   "family": [
    {
+    "child": false,
+    "close": true,
+    "name": "Louise O’Malley",
+    "relation": "wife",
+    "slug": "louise-o-malley"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Jim O’Malley",
+    "relation": "sibling",
+    "slug": null
+   },
+   {
     "child": true,
     "close": true,
     "name": "George O’Malley",
     "relation": "child",
     "slug": "george-o-malley"
+   },
+   {
+    "child": true,
+    "close": true,
+    "name": "Ronny O’Malley",
+    "relation": "child",
+    "slug": null
+   },
+   {
+    "child": true,
+    "close": true,
+    "name": "Jerry O’Malley",
+    "relation": "child",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Joe O’Malley",
+    "relation": "nephew",
+    "slug": null
    }
   ],
   "firstCase": null,
@@ -67543,6 +68471,7 @@
   "photo": {
    "actor": "George Dzundza",
    "author": "Chepoi Izzy",
+   "group": false,
    "licence": "CC BY 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:George_Dzundza_in_a_1977_television_commercial_with_Debbie_Reynolds_and_Michael_Tucci.png"
@@ -67560,6 +68489,7 @@
   "slug": "harold-o-malley",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Harold O'Malley"
  },
  {
@@ -67617,11 +68547,11 @@
   "episodeCount": 2,
   "family": [
    {
-    "child": false,
-    "close": false,
-    "name": "Catherine Fox",
-    "relation": "family",
-    "slug": "catherine-fox"
+    "child": true,
+    "close": true,
+    "name": "Robert Avery",
+    "relation": "child",
+    "slug": "robert-avery"
    },
    {
     "child": false,
@@ -67631,11 +68561,25 @@
     "slug": "jackson-avery"
    },
    {
-    "child": true,
-    "close": true,
-    "name": "Robert Avery",
-    "relation": "child",
-    "slug": "robert-avery"
+    "child": false,
+    "close": false,
+    "name": "Catherine Fox",
+    "relation": "ex-daughter-in-law",
+    "slug": "catherine-fox"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Samuel Norbert Avery",
+    "relation": "great-grandson",
+    "slug": "samuel-norbert-avery"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Harriet Kepner-Avery",
+    "relation": "great-granddaughter",
+    "slug": "harriet-kepner-avery"
    }
   ],
   "firstCase": null,
@@ -67657,6 +68601,7 @@
   "slug": "harper-avery",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Harper Avery"
  },
  {
@@ -67724,16 +68669,16 @@
    {
     "child": false,
     "close": true,
-    "name": "April Kepner",
-    "relation": "parent",
-    "slug": "april-kepner"
+    "name": "Samuel Norbert Avery",
+    "relation": "sibling",
+    "slug": "samuel-norbert-avery"
    },
    {
     "child": false,
-    "close": false,
-    "name": "Catherine Fox",
-    "relation": "grandparent",
-    "slug": "catherine-fox"
+    "close": true,
+    "name": "April Kepner",
+    "relation": "parent",
+    "slug": "april-kepner"
    },
    {
     "child": false,
@@ -67745,9 +68690,23 @@
    {
     "child": false,
     "close": false,
-    "name": "Richard Webber",
-    "relation": "family",
-    "slug": "richard-webber"
+    "name": "Joe Kepner",
+    "relation": "grandparent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Karen Kepner",
+    "relation": "grandparent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Catherine Fox",
+    "relation": "grandparent",
+    "slug": "catherine-fox"
    },
    {
     "child": false,
@@ -67755,6 +68714,41 @@
     "name": "Robert Avery",
     "relation": "grandparent",
     "slug": "robert-avery"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Kimmie Kepner",
+    "relation": "aunt",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Alice Kepner",
+    "relation": "aunt",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Libby Kepner",
+    "relation": "aunt",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Harper Avery",
+    "relation": "great-grandfather",
+    "slug": "harper-avery"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Richard Webber",
+    "relation": "step-grandfather",
+    "slug": "richard-webber"
    }
   ],
   "firstCase": null,
@@ -67776,6 +68770,7 @@
   "slug": "harriet-kepner-avery",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Harriet Kepner-Avery"
  },
  {
@@ -67822,9 +68817,23 @@
    {
     "child": false,
     "close": true,
-    "name": "Atticus Lincoln",
-    "relation": "parent",
-    "slug": "atticus-lincoln"
+    "name": "Scout Derek Shepherd Lincoln",
+    "relation": "half-brother",
+    "slug": "scout-derek-shepherd-lincoln"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Luna Wilson",
+    "relation": "half-sister",
+    "slug": "luna-wilson"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Peyton Lincoln",
+    "relation": "sibling",
+    "slug": "peyton-lincoln"
    },
    {
     "child": false,
@@ -67835,9 +68844,30 @@
    },
    {
     "child": false,
+    "close": true,
+    "name": "Atticus Lincoln",
+    "relation": "parent",
+    "slug": "atticus-lincoln"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Eric Lincoln",
+    "relation": "grandparent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Maureen Lincoln",
+    "relation": "grandparent",
+    "slug": null
+   },
+   {
+    "child": false,
     "close": false,
     "name": "Levi Schmitt",
-    "relation": "family",
+    "relation": "godfather",
     "slug": "levi-schmitt"
    }
   ],
@@ -67860,6 +68890,7 @@
   "slug": "hattie-lincoln",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Hattie Lincoln"
  },
  {
@@ -68138,7 +69169,7 @@
     "child": false,
     "close": true,
     "name": "Teddy Altman",
-    "relation": "partner",
+    "relation": "wife",
     "slug": "teddy-altman"
    }
   ],
@@ -68150,6 +69181,7 @@
   "photo": {
    "actor": "Scott Foley",
    "author": "Dominick D",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Scott_Foley_2.jpg"
@@ -68167,6 +69199,7 @@
   "slug": "henry-burton",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Henry Burton"
  },
  {
@@ -68221,7 +69254,29 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Clara Flynn",
+    "relation": "wife",
+    "slug": null
+   },
+   {
+    "child": true,
+    "close": true,
+    "name": "Bobby Flynn",
+    "relation": "child",
+    "slug": null
+   },
+   {
+    "child": true,
+    "close": true,
+    "name": "Tina Flynn",
+    "relation": "child",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -68241,6 +69296,7 @@
   "slug": "henry-flynn",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Henry Flynn"
  },
  {
@@ -68285,7 +69341,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Mary Chapman",
+    "relation": "parent",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -68305,6 +69369,7 @@
   "slug": "hunter-chapman",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Hunter Chapman"
  },
  {
@@ -68348,9 +69413,30 @@
   "family": [
    {
     "child": false,
+    "close": true,
+    "name": "Abigail Hayes",
+    "relation": "sibling",
+    "slug": "abigail-hayes"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Austin Hayes",
+    "relation": "nephew",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Liam Hayes",
+    "relation": "nephew",
+    "slug": null
+   },
+   {
+    "child": false,
     "close": false,
     "name": "Cormac Hayes",
-    "relation": "family",
+    "relation": "brother-in-law",
     "slug": "cormac-hayes"
    }
   ],
@@ -68373,6 +69459,7 @@
   "slug": "irene-davis",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Irene Davis"
  },
  {
@@ -68516,7 +69603,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 3,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Melinda Prescott",
+    "relation": "parent",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -68536,6 +69631,7 @@
   "slug": "jackson-prescott",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Jackson Prescott"
  },
  {
@@ -68587,6 +69683,7 @@
   "photo": {
    "actor": "Chriselle Almeida",
    "author": "Regalxx9",
+   "group": false,
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Chriselle_Almeida.jpg"
@@ -68604,6 +69701,7 @@
   "slug": "jaclyn-werlein",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Jaclyn Werlein"
  },
  {
@@ -68653,7 +69751,22 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Mr. Burton",
+    "relation": "parent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Mrs. Burton",
+    "relation": "parent",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -68662,6 +69775,7 @@
   "photo": {
    "actor": "Jesse Plemons",
    "author": "Andrew Walker",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Jesse_Plemons_(20769593584).jpg"
@@ -68679,6 +69793,7 @@
   "slug": "jake-burton",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Jake Burton"
  },
  {
@@ -68852,11 +69967,60 @@
   "episodeCount": 6,
   "family": [
    {
+    "child": false,
+    "close": true,
+    "name": "Helen Karev",
+    "relation": "ex-wife",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Naomi Evans",
+    "relation": "wife",
+    "slug": null
+   },
+   {
     "child": true,
     "close": true,
     "name": "Alex Karev",
     "relation": "child",
     "slug": "alex-karev"
+   },
+   {
+    "child": true,
+    "close": true,
+    "name": "Aaron Karev",
+    "relation": "child",
+    "slug": "aaron-karev"
+   },
+   {
+    "child": true,
+    "close": true,
+    "name": "Amber Karev",
+    "relation": "child",
+    "slug": null
+   },
+   {
+    "child": true,
+    "close": true,
+    "name": "Nicky Evans",
+    "relation": "child",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Alexis Stevens",
+    "relation": "grandchild",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Eli Stevens",
+    "relation": "grandchild",
+    "slug": null
    }
   ],
   "firstCase": null,
@@ -68867,6 +70031,7 @@
   "photo": {
    "actor": "James Remar",
    "author": "PhilipRomano",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:JamesRemar-byPhilipRomano.jpg"
@@ -68884,6 +70049,7 @@
   "slug": "james-evans",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "James Evans"
  },
  {
@@ -68956,7 +70122,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Sharon Caldwell",
+    "relation": "parent",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -68976,6 +70150,7 @@
   "slug": "jamie-caldwell",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Jamie Caldwell"
  },
  {
@@ -69035,6 +70210,7 @@
   "photo": {
    "actor": "Cynthia Ettinger",
    "author": "Assistant for Southerly Clubs",
+   "group": false,
    "licence": "Public domain",
    "licenceUrl": null,
    "source": "https://commons.wikimedia.org/wiki/File:Cynthia_Ettinger_2009.jpg"
@@ -69052,6 +70228,7 @@
   "slug": "jana-watkins",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Jana Watkins"
  },
  {
@@ -69110,7 +70287,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Randy Barnett",
+    "relation": "husband",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -69130,6 +70315,7 @@
   "slug": "janell-barnett",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Janell Barnett"
  },
  {
@@ -69224,7 +70410,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 2,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Tara Parker",
+    "relation": "parent",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -69244,6 +70438,7 @@
   "slug": "jennifer-parker",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Jennifer Parker"
  },
  {
@@ -69380,7 +70575,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 2,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Keith Gardner",
+    "relation": "fiancé",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -69389,6 +70592,7 @@
   "photo": {
    "actor": "Heather Matarazzo",
    "author": "Miguel Discart & Kiri Karma",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Heather_Matarazzo_(55268200558)_(cropped).jpg"
@@ -69406,6 +70610,7 @@
   "slug": "joan-paulson",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Joan Paulson"
  },
  {
@@ -69490,6 +70695,7 @@
   "slug": "joey",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Joey"
  },
  {
@@ -69567,6 +70773,7 @@
   "slug": "john-terzian",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "John Terzian"
  },
  {
@@ -69637,9 +70844,37 @@
    {
     "child": false,
     "close": true,
-    "name": "Ben Warren",
-    "relation": "parent",
-    "slug": "ben-warren"
+    "name": "Ernie",
+    "relation": "sibling",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Sarah",
+    "relation": "sibling",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Frank",
+    "relation": "sibling",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "William George Bailey Jones",
+    "relation": "sibling",
+    "slug": "william-george-bailey-jones"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Pruitt Arike Miller-Warren",
+    "relation": "sibling",
+    "slug": null
    },
    {
     "child": false,
@@ -69647,6 +70882,13 @@
     "name": "Miranda Bailey",
     "relation": "parent",
     "slug": "miranda-bailey"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Ben Warren",
+    "relation": "parent",
+    "slug": "ben-warren"
    }
   ],
   "firstCase": null,
@@ -69668,6 +70910,7 @@
   "slug": "joseph-warren",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Joseph Warren"
  },
  {
@@ -69724,6 +70967,7 @@
   "slug": "julie-phillips",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Julie Phillips"
  },
  {
@@ -69796,7 +71040,22 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 3,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Mr. Bryce",
+    "relation": "parent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Mrs. Bryce",
+    "relation": "parent",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -69805,6 +71064,7 @@
   "photo": {
    "actor": "Skyler Shaye",
    "author": "Skyler Shaye",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Skyler_Shaye_October_2023_(cropped).jpg"
@@ -69822,6 +71082,7 @@
   "slug": "katie-bryce",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Katie Bryce"
  },
  {
@@ -69932,7 +71193,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 3,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Eddie Lindy",
+    "relation": "husband",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -69941,6 +71210,7 @@
   "photo": {
    "actor": "Monica Keena",
    "author": "pop culture geek from Los Angeles, CA, USA",
+   "group": false,
    "licence": "CC BY 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Monica_Keena_PaleyFest_2011.jpg"
@@ -69958,6 +71228,7 @@
   "slug": "kayla-lindy",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Kayla Lindy"
  },
  {
@@ -70063,24 +71334,66 @@
   "family": [
    {
     "child": false,
+    "close": true,
+    "name": "Molly Grey-Thompson",
+    "relation": "parent",
+    "slug": "molly-grey-thompson"
+   },
+   {
+    "child": false,
     "close": false,
-    "name": "Derek Shepherd",
-    "relation": "family",
-    "slug": "derek-shepherd"
+    "name": "Thatcher Grey",
+    "relation": "grandparent",
+    "slug": "thatcher-grey"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Susan Grey",
+    "relation": "grandparent",
+    "slug": "susan-grey"
    },
    {
     "child": false,
     "close": false,
     "name": "Lexie Grey",
-    "relation": "family",
+    "relation": "aunt",
     "slug": "lexie-grey"
    },
    {
     "child": false,
     "close": false,
     "name": "Meredith Grey",
-    "relation": "family",
+    "relation": "aunt",
     "slug": "meredith-grey"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Derek Shepherd",
+    "relation": "uncle",
+    "slug": "derek-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Zola Grey Shepherd",
+    "relation": "cousin",
+    "slug": "zola-grey-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Derek Bailey Shepherd",
+    "relation": "cousin",
+    "slug": "derek-bailey-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Ellis Shepherd",
+    "relation": "cousin",
+    "slug": null
    }
   ],
   "firstCase": null,
@@ -70102,6 +71415,7 @@
   "slug": "laura-grey-thompson",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Laura Grey-Thompson"
  },
  {
@@ -70150,7 +71464,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 9,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Nancy Jennings",
+    "relation": "ex-wife",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -70159,6 +71481,7 @@
   "photo": {
    "actor": "Mitch Pileggi",
    "author": "DatarkNZ",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Mitch_Pileggi_Wellington_2013.jpg"
@@ -70176,6 +71499,7 @@
   "slug": "lawrence-jennings",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Lawrence Jennings"
  },
  {
@@ -70218,7 +71542,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Tanya",
+    "relation": "wife",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -70238,6 +71570,7 @@
   "slug": "len",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Len"
  },
  {
@@ -70280,10 +71613,10 @@
   "family": [
    {
     "child": false,
-    "close": false,
-    "name": "Megan Hunt",
-    "relation": "family",
-    "slug": "megan-hunt"
+    "close": true,
+    "name": "Allison Hunt",
+    "relation": "sibling",
+    "slug": null
    },
    {
     "child": false,
@@ -70298,6 +71631,34 @@
     "name": "Teddy Altman",
     "relation": "parent",
     "slug": "teddy-altman"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Betty Nelson",
+    "relation": "parent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Evelyn Hunt",
+    "relation": "grandparent",
+    "slug": "evelyn-hunt"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Megan Hunt",
+    "relation": "aunt",
+    "slug": "megan-hunt"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Farouk Shami Hunt",
+    "relation": "cousin",
+    "slug": "farouk-shami-hunt"
    }
   ],
   "firstCase": null,
@@ -70319,6 +71680,7 @@
   "slug": "leo-hunt",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Leo Hunt"
  },
  {
@@ -70363,7 +71725,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Brian Wilson",
+    "relation": "husband",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -70383,6 +71753,7 @@
   "slug": "leslie-wilson",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Leslie Wilson"
  },
  {
@@ -70549,7 +71920,36 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 7,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Ivy McNeil",
+    "relation": "sibling",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Francesca McNeil",
+    "relation": "sibling",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Sabine McNeil",
+    "relation": "parent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Jon McNeil",
+    "relation": "parent",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -70569,6 +71969,7 @@
   "slug": "lincoln-mcneil",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Lincoln McNeil"
  },
  {
@@ -70611,7 +72012,22 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Leanne Collis",
+    "relation": "parent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Martin Collis",
+    "relation": "parent",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -70631,6 +72047,7 @@
   "slug": "lisa-collis",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Lisa Collis"
  },
  {
@@ -70667,6 +72084,13 @@
    {
     "child": false,
     "close": true,
+    "name": "Derek Shepherd",
+    "relation": "sibling",
+    "slug": "derek-shepherd"
+   },
+   {
+    "child": false,
+    "close": true,
     "name": "Amelia Shepherd",
     "relation": "sibling",
     "slug": "amelia-shepherd"
@@ -70674,9 +72098,72 @@
    {
     "child": false,
     "close": true,
-    "name": "Derek Shepherd",
+    "name": "Nancy Shepherd",
     "relation": "sibling",
-    "slug": "derek-shepherd"
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Kathleen Shepherd",
+    "relation": "sibling",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Carolyn Shepherd",
+    "relation": "parent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Mr. Shepherd",
+    "relation": "parent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Meredith Grey",
+    "relation": "sister-in-law",
+    "slug": "meredith-grey"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Zola Grey Shepherd",
+    "relation": "niece",
+    "slug": "zola-grey-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Derek Bailey Shepherd",
+    "relation": "nephew",
+    "slug": "derek-bailey-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Ellis Shepherd",
+    "relation": "niece",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Christopher Shepherd",
+    "relation": "nephew",
+    "slug": "christopher-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Scout Derek Shepherd Lincoln",
+    "relation": "nephew",
+    "slug": "scout-derek-shepherd-lincoln"
    },
    {
     "child": false,
@@ -70684,20 +72171,6 @@
     "name": "Lucas Adams",
     "relation": "family",
     "slug": "lucas-adams"
-   },
-   {
-    "child": false,
-    "close": false,
-    "name": "Meredith Grey",
-    "relation": "family",
-    "slug": "meredith-grey"
-   },
-   {
-    "child": false,
-    "close": true,
-    "name": "Nancy Shepherd",
-    "relation": "sibling",
-    "slug": null
    }
   ],
   "firstCase": null,
@@ -70708,6 +72181,7 @@
   "photo": {
    "actor": "Neve Campbell",
    "author": "GabboT",
+   "group": false,
    "licence": "CC BY-SA 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Neve_Campbell_04_(21268333696).jpg"
@@ -70725,6 +72199,7 @@
   "slug": "liz-shepherd",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Liz Shepherd"
  },
  {
@@ -70787,6 +72262,7 @@
   "slug": "lloyd-fazio",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Lloyd Fazio"
  },
  {
@@ -70846,6 +72322,7 @@
   "slug": "loretta-brown",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Loretta Brown"
  },
  {
@@ -70884,11 +72361,53 @@
   "episodeCount": 7,
   "family": [
    {
+    "child": false,
+    "close": true,
+    "name": "Harold O’Malley",
+    "relation": "husband",
+    "slug": "harold-o-malley"
+   },
+   {
     "child": true,
     "close": true,
     "name": "George O’Malley",
     "relation": "child",
     "slug": "george-o-malley"
+   },
+   {
+    "child": true,
+    "close": true,
+    "name": "Ronny O’Malley",
+    "relation": "child",
+    "slug": null
+   },
+   {
+    "child": true,
+    "close": true,
+    "name": "Jerry O’Malley",
+    "relation": "child",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Jim O’Malley",
+    "relation": "brother-in-law",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Joe O’Malley",
+    "relation": "nephew",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Callie Torres",
+    "relation": "ex-daughter-in-law",
+    "slug": "callie-torres"
    }
   ],
   "firstCase": null,
@@ -70899,6 +72418,7 @@
   "photo": {
    "actor": "Debra Monk",
    "author": "Twentyfoursevenarts",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Debra_Monk_-_2022.jpg"
@@ -70916,6 +72436,7 @@
   "slug": "louise-o-malley",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Louise O'Malley"
  },
  {
@@ -71121,9 +72642,23 @@
    {
     "child": false,
     "close": true,
-    "name": "Atticus Lincoln",
-    "relation": "parent",
-    "slug": "atticus-lincoln"
+    "name": "Scout Derek Shepherd Lincoln",
+    "relation": "step-brother",
+    "slug": "scout-derek-shepherd-lincoln"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Peyton Lincoln",
+    "relation": "half-sister",
+    "slug": "peyton-lincoln"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Hattie Lincoln",
+    "relation": "half-sister",
+    "slug": "hattie-lincoln"
    },
    {
     "child": false,
@@ -71131,6 +72666,20 @@
     "name": "Jo Wilson",
     "relation": "parent",
     "slug": "jo-wilson"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Val Ashton",
+    "relation": "parent",
+    "slug": "val-ashton"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Atticus Lincoln",
+    "relation": "stepfather",
+    "slug": "atticus-lincoln"
    }
   ],
   "firstCase": null,
@@ -71152,6 +72701,7 @@
   "slug": "luna-wilson",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Luna Wilson"
  },
  {
@@ -71194,7 +72744,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Maria-Flor Vasconcellos",
+    "relation": "parent",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -71214,6 +72772,7 @@
   "slug": "malan-vasconcellos",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Malan Vasconcellos"
  },
  {
@@ -71257,7 +72816,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
-  "family": [],
+  "family": [
+   {
+    "child": true,
+    "close": true,
+    "name": "Veronica Diaz",
+    "relation": "child",
+    "slug": "veronica-diaz"
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -71277,6 +72844,7 @@
   "slug": "marcella-diaz",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Marcella Diaz"
  },
  {
@@ -71379,9 +72947,23 @@
    {
     "child": false,
     "close": true,
+    "name": "Karin Taylor",
+    "relation": "wife",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
     "name": "April Kepner",
-    "relation": "partner",
+    "relation": "ex-wife",
     "slug": "april-kepner"
+   },
+   {
+    "child": true,
+    "close": true,
+    "name": "Ruby Taylor",
+    "relation": "child",
+    "slug": null
    }
   ],
   "firstCase": null,
@@ -71403,6 +72985,7 @@
   "slug": "matthew-taylor",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Matthew Taylor"
  },
  {
@@ -71524,10 +73107,24 @@
   "family": [
    {
     "child": false,
-    "close": false,
-    "name": "Addison Forbes Montgomery",
-    "relation": "family",
-    "slug": "addison-forbes-montgomery"
+    "close": true,
+    "name": "Fillmore Davis",
+    "relation": "husband",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Betsey Parker",
+    "relation": "sibling",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Sam Bennett",
+    "relation": "parent",
+    "slug": "sam-bennett"
    },
    {
     "child": false,
@@ -71537,11 +73134,46 @@
     "slug": "naomi-bennett"
    },
    {
-    "child": false,
+    "child": true,
     "close": true,
-    "name": "Sam Bennett",
-    "relation": "parent",
-    "slug": "sam-bennett"
+    "name": "Olivia Davis",
+    "relation": "child",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Dee Bennett",
+    "relation": "grandparent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Raymond McCray",
+    "relation": "grandparent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Addison Forbes Montgomery",
+    "relation": "godmother",
+    "slug": "addison-forbes-montgomery"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Corinne Davis",
+    "relation": "mother-in-law",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Corinne Bennett",
+    "relation": "aunt",
+    "slug": null
    }
   ],
   "firstCase": null,
@@ -71563,6 +73195,7 @@
   "slug": "maya-bennett",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Maya Bennett"
  },
  {
@@ -71636,17 +73269,73 @@
   "family": [
    {
     "child": false,
-    "close": false,
-    "name": "Andrew DeLuca",
-    "relation": "family",
-    "slug": "andrew-deluca"
+    "close": true,
+    "name": "Carina DeLuca",
+    "relation": "wife",
+    "slug": "carina-deluca"
    },
    {
     "child": false,
     "close": true,
-    "name": "Carina DeLuca",
-    "relation": "partner",
-    "slug": "carina-deluca"
+    "name": "Mason Bishop",
+    "relation": "sibling",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Katherine Bishop",
+    "relation": "parent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Lane Bishop",
+    "relation": "parent",
+    "slug": null
+   },
+   {
+    "child": true,
+    "close": true,
+    "name": "Liam DeLuca-Bishop",
+    "relation": "child",
+    "slug": null
+   },
+   {
+    "child": true,
+    "close": true,
+    "name": "Andrea DeLuca-Bishop",
+    "relation": "child",
+    "slug": null
+   },
+   {
+    "child": true,
+    "close": true,
+    "name": "Gianna DeLuca-Bishop",
+    "relation": "child",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Andrew DeLuca",
+    "relation": "brother-in-law",
+    "slug": "andrew-deluca"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Lucia DeLuca",
+    "relation": "mother-in-law",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Vincenzo DeLuca",
+    "relation": "father-in-law",
+    "slug": null
    }
   ],
   "firstCase": null,
@@ -71657,6 +73346,7 @@
   "photo": {
    "actor": "Danielle Savre",
    "author": "France - Roster Con",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:Danielle_Savre_en_2022.jpg"
@@ -71674,6 +73364,7 @@
   "slug": "maya-bishop",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Maya Bishop"
  },
  {
@@ -71789,7 +73480,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Sarabeth Breyers",
+    "relation": "wife",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -71798,6 +73497,7 @@
   "photo": {
    "actor": "John Getz",
    "author": "NBC Television",
+   "group": false,
    "licence": "Public domain",
    "licenceUrl": null,
    "source": "https://commons.wikimedia.org/wiki/File:John_Getz_(1974).jpg"
@@ -71815,6 +73515,7 @@
   "slug": "michael-breyers",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Michael Breyers"
  },
  {
@@ -71867,7 +73568,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
-  "family": [],
+  "family": [
+   {
+    "child": true,
+    "close": true,
+    "name": "Leslie Goldman",
+    "relation": "child",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -71887,6 +73596,7 @@
   "slug": "michael-goldman",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Michael Goldman"
  },
  {
@@ -71958,13 +73668,6 @@
   "family": [
    {
     "child": false,
-    "close": false,
-    "name": "Derek Shepherd",
-    "relation": "family",
-    "slug": "derek-shepherd"
-   },
-   {
-    "child": false,
     "close": true,
     "name": "Lexie Grey",
     "relation": "sibling",
@@ -71974,8 +73677,57 @@
     "child": false,
     "close": true,
     "name": "Meredith Grey",
-    "relation": "sibling",
+    "relation": "half-sister",
     "slug": "meredith-grey"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Thatcher Grey",
+    "relation": "parent",
+    "slug": "thatcher-grey"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Susan Grey",
+    "relation": "parent",
+    "slug": "susan-grey"
+   },
+   {
+    "child": true,
+    "close": true,
+    "name": "Laura Grey-Thompson",
+    "relation": "child",
+    "slug": "laura-grey-thompson"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Derek Shepherd",
+    "relation": "brother-in-law",
+    "slug": "derek-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Zola Grey Shepherd",
+    "relation": "niece",
+    "slug": "zola-grey-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Derek Bailey Shepherd",
+    "relation": "nephew",
+    "slug": "derek-bailey-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Ellis Shepherd",
+    "relation": "niece",
+    "slug": null
    }
   ],
   "firstCase": null,
@@ -71997,6 +73749,7 @@
   "slug": "molly-grey-thompson",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Molly Grey-Thompson"
  },
  {
@@ -72122,7 +73875,7 @@
     "child": false,
     "close": true,
     "name": "Benson Kwan",
-    "relation": "partner",
+    "relation": "ex-fiancé",
     "slug": "benson-kwan"
    }
   ],
@@ -72145,6 +73898,7 @@
   "slug": "molly-tran",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Molly Tran"
  },
  {
@@ -72200,6 +73954,7 @@
   "slug": "mr-jones",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Mr. Jones"
  },
  {
@@ -72278,6 +74033,7 @@
   "slug": "mrs-borsokowski",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Mrs. Borsokowski"
  },
  {
@@ -72337,11 +74093,25 @@
   "episodeCount": 4,
   "family": [
    {
+    "child": false,
+    "close": true,
+    "name": "Saul",
+    "relation": "brother",
+    "slug": "saul"
+   },
+   {
     "child": true,
     "close": true,
     "name": "Levi Schmitt",
     "relation": "child",
     "slug": "levi-schmitt"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Gertie",
+    "relation": "sister-in-law",
+    "slug": null
    }
   ],
   "firstCase": null,
@@ -72363,6 +74133,7 @@
   "slug": "myrna-schmitt",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Myrna Schmitt"
  },
  {
@@ -72445,6 +74216,7 @@
   "slug": "nancy-walters",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Nancy Walters"
  },
  {
@@ -72552,6 +74324,7 @@
   "slug": "nisha-chopri",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Nisha Chopri"
  },
  {
@@ -72588,7 +74361,22 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 8,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Dayna Rutledge",
+    "relation": "wife",
+    "slug": null
+   },
+   {
+    "child": true,
+    "close": true,
+    "name": "Rose",
+    "relation": "child",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -72608,6 +74396,7 @@
   "slug": "peggy-knox",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Peggy Knox"
  },
  {
@@ -72652,9 +74441,23 @@
    {
     "child": false,
     "close": true,
-    "name": "Atticus Lincoln",
-    "relation": "parent",
-    "slug": "atticus-lincoln"
+    "name": "Scout Derek Shepherd Lincoln",
+    "relation": "half-brother",
+    "slug": "scout-derek-shepherd-lincoln"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Luna Wilson",
+    "relation": "half-sister",
+    "slug": "luna-wilson"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Hattie Lincoln",
+    "relation": "sibling",
+    "slug": "hattie-lincoln"
    },
    {
     "child": false,
@@ -72665,9 +74468,30 @@
    },
    {
     "child": false,
+    "close": true,
+    "name": "Atticus Lincoln",
+    "relation": "parent",
+    "slug": "atticus-lincoln"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Eric Lincoln",
+    "relation": "grandparent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Maureen Lincoln",
+    "relation": "grandparent",
+    "slug": null
+   },
+   {
+    "child": false,
     "close": false,
     "name": "Levi Schmitt",
-    "relation": "family",
+    "relation": "godfather",
     "slug": "levi-schmitt"
    }
   ],
@@ -72690,6 +74514,7 @@
   "slug": "peyton-lincoln",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Peyton Lincoln"
  },
  {
@@ -72764,6 +74589,7 @@
   "slug": "phillip-nichols",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Phillip Nichols"
  },
  {
@@ -72827,6 +74653,7 @@
   "slug": "rachel-bishop",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Rachel Bishop"
  },
  {
@@ -72892,6 +74719,7 @@
   "slug": "ray-lee",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Ray Lee"
  },
  {
@@ -72960,6 +74788,7 @@
   "slug": "rick-humphrey",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Rick Humphrey"
  },
  {
@@ -73017,6 +74846,7 @@
   "slug": "rob-mays",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Rob Mays"
  },
  {
@@ -73069,10 +74899,45 @@
    },
    {
     "child": false,
+    "close": true,
+    "name": "Mr. Warren",
+    "relation": "parent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Mrs. Warren",
+    "relation": "parent",
+    "slug": null
+   },
+   {
+    "child": false,
     "close": false,
     "name": "Miranda Bailey",
-    "relation": "family",
+    "relation": "sister-in-law",
     "slug": "miranda-bailey"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "William George Bailey Jones",
+    "relation": "nephew",
+    "slug": "william-george-bailey-jones"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Joseph Warren",
+    "relation": "nephew",
+    "slug": "joseph-warren"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Pruitt Arike Miller-Warren",
+    "relation": "niece",
+    "slug": null
    }
   ],
   "firstCase": null,
@@ -73094,6 +74959,7 @@
   "slug": "rosalind-warren",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Rosalind Warren"
  },
  {
@@ -73143,7 +75009,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Frank Myers",
+    "relation": "fiancé",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -73163,6 +75037,7 @@
   "slug": "roxie-meyers",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Roxie Meyers"
  },
  {
@@ -73244,7 +75119,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 2,
-  "family": [],
+  "family": [
+   {
+    "child": true,
+    "close": true,
+    "name": "Corrine Henley",
+    "relation": "child",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -73264,6 +75147,7 @@
   "slug": "roy-henley",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Roy Henley"
  },
  {
@@ -73319,7 +75203,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Chad",
+    "relation": "sibling",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -73339,6 +75231,7 @@
   "slug": "ryan",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Ryan"
  },
  {
@@ -73372,17 +75265,52 @@
   "family": [
    {
     "child": false,
+    "close": true,
+    "name": "Chris Webber",
+    "relation": "parent",
+    "slug": null
+   },
+   {
+    "child": false,
     "close": false,
-    "name": "Catherine Fox",
-    "relation": "family",
-    "slug": "catherine-fox"
+    "name": "Gail Webber",
+    "relation": "grandparent",
+    "slug": "gail-webber"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Charles Webber",
+    "relation": "grandparent",
+    "slug": "charles-webber"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Adele Webber",
+    "relation": "aunt",
+    "slug": "adele-webber"
    },
    {
     "child": false,
     "close": false,
     "name": "Richard Webber",
-    "relation": "family",
+    "relation": "uncle",
     "slug": "richard-webber"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Catherine Fox",
+    "relation": "aunt",
+    "slug": "catherine-fox"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Maggie Pierce",
+    "relation": "cousin",
+    "slug": "maggie-pierce"
    }
   ],
   "firstCase": null,
@@ -73404,6 +75332,7 @@
   "slug": "sabrina-webber",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Sabrina Webber"
  },
  {
@@ -73444,7 +75373,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Laura Morgan",
+    "relation": "parent",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -73464,6 +75401,7 @@
   "slug": "samantha-morgan",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Samantha Morgan"
  },
  {
@@ -73507,16 +75445,16 @@
    {
     "child": false,
     "close": true,
-    "name": "April Kepner",
-    "relation": "parent",
-    "slug": "april-kepner"
+    "name": "Harriet Kepner-Avery",
+    "relation": "sibling",
+    "slug": "harriet-kepner-avery"
    },
    {
     "child": false,
-    "close": false,
-    "name": "Catherine Fox",
-    "relation": "grandparent",
-    "slug": "catherine-fox"
+    "close": true,
+    "name": "April Kepner",
+    "relation": "parent",
+    "slug": "april-kepner"
    },
    {
     "child": false,
@@ -73528,9 +75466,23 @@
    {
     "child": false,
     "close": false,
-    "name": "Richard Webber",
-    "relation": "family",
-    "slug": "richard-webber"
+    "name": "Karen Kepner",
+    "relation": "grandparent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Joe Kepner",
+    "relation": "grandparent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Catherine Fox",
+    "relation": "grandparent",
+    "slug": "catherine-fox"
    },
    {
     "child": false,
@@ -73538,6 +75490,41 @@
     "name": "Robert Avery",
     "relation": "grandparent",
     "slug": "robert-avery"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Kimmie Kepner",
+    "relation": "aunt",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Alice Kepner",
+    "relation": "aunt",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Libby Kepner",
+    "relation": "aunt",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Richard Webber",
+    "relation": "step-grandfather",
+    "slug": "richard-webber"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Harper Avery",
+    "relation": "great-grandfather",
+    "slug": "harper-avery"
    }
   ],
   "firstCase": null,
@@ -73559,6 +75546,7 @@
   "slug": "samuel-norbert-avery",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Samuel Norbert Avery"
  },
  {
@@ -73631,7 +75619,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 2,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Emily",
+    "relation": "sibling",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -73640,6 +75636,7 @@
   "photo": {
    "actor": "Alexie Gilmore",
    "author": "Work for hire owned by TGE (the group entertainment), provided by Talent Manager Kyle Luker",
+   "group": false,
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Alexie_Gilmore.jpg"
@@ -73657,6 +75654,7 @@
   "slug": "sarah-freemont",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Sarah Freemont"
  },
  {
@@ -73690,9 +75688,23 @@
   "family": [
    {
     "child": false,
+    "close": true,
+    "name": "Gertie",
+    "relation": "wife",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Myrna Schmitt",
+    "relation": "sibling",
+    "slug": "myrna-schmitt"
+   },
+   {
+    "child": false,
     "close": false,
     "name": "Levi Schmitt",
-    "relation": "family",
+    "relation": "nephew",
     "slug": "levi-schmitt"
    }
   ],
@@ -73715,6 +75727,7 @@
   "slug": "saul",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Saul"
  },
  {
@@ -73745,6 +75758,34 @@
    {
     "child": false,
     "close": true,
+    "name": "Christopher Shepherd",
+    "relation": "half-brother",
+    "slug": "christopher-shepherd"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Peyton Lincoln",
+    "relation": "half-sister",
+    "slug": "peyton-lincoln"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Hattie Lincoln",
+    "relation": "half-sister",
+    "slug": "hattie-lincoln"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Luna Wilson",
+    "relation": "step-sister",
+    "slug": "luna-wilson"
+   },
+   {
+    "child": false,
+    "close": true,
     "name": "Amelia Shepherd",
     "relation": "parent",
     "slug": "amelia-shepherd"
@@ -73758,38 +75799,101 @@
    },
    {
     "child": false,
-    "close": false,
-    "name": "Derek Shepherd",
-    "relation": "family",
-    "slug": "derek-shepherd"
-   },
-   {
-    "child": false,
     "close": true,
     "name": "Jo Wilson",
-    "relation": "parent",
+    "relation": "stepmother",
     "slug": "jo-wilson"
    },
    {
     "child": false,
     "close": false,
-    "name": "Lucas Adams",
-    "relation": "family",
-    "slug": "lucas-adams"
+    "name": "Carolyn Shepherd",
+    "relation": "grandparent",
+    "slug": null
    },
    {
     "child": false,
     "close": false,
-    "name": "Meredith Grey",
-    "relation": "family",
-    "slug": "meredith-grey"
+    "name": "Mr. Shepherd",
+    "relation": "grandparent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Eric Lincoln",
+    "relation": "grandparent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Maureen Lincoln",
+    "relation": "grandparent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Derek Shepherd",
+    "relation": "uncle",
+    "slug": "derek-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Kathleen Shepherd",
+    "relation": "aunt",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Liz Shepherd",
+    "relation": "aunt",
+    "slug": "liz-shepherd"
    },
    {
     "child": false,
     "close": false,
     "name": "Nancy Shepherd",
-    "relation": "family",
+    "relation": "aunt",
     "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Meredith Grey",
+    "relation": "aunt",
+    "slug": "meredith-grey"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Zola Grey Shepherd",
+    "relation": "cousin",
+    "slug": "zola-grey-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Derek Bailey Shepherd",
+    "relation": "cousin",
+    "slug": "derek-bailey-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Ellis Shepherd",
+    "relation": "cousin",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Lucas Adams",
+    "relation": "cousin",
+    "slug": "lucas-adams"
    }
   ],
   "firstCase": null,
@@ -73811,6 +75915,7 @@
   "slug": "scout-derek-shepherd-lincoln",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Scout Derek Shepherd Lincoln"
  },
  {
@@ -73965,6 +76070,13 @@
    {
     "child": false,
     "close": true,
+    "name": "Sofia Robbin Sloan Torres",
+    "relation": "half-sister",
+    "slug": "sofia-robbin-sloan-torres"
+   },
+   {
+    "child": false,
+    "close": true,
     "name": "Mark Sloan",
     "relation": "parent",
     "slug": "mark-sloan"
@@ -73978,6 +76090,7 @@
   "photo": {
    "actor": "Leven Rambin",
    "author": "The original uploader was Christopherpeterson at English Wikipedia.",
+   "group": false,
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
    "source": "https://commons.wikimedia.org/wiki/File:Leven_Rambin.jpg"
@@ -73995,6 +76108,7 @@
   "slug": "sloan-riley",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Sloan Riley"
  },
  {
@@ -74103,9 +76217,9 @@
    {
     "child": false,
     "close": true,
-    "name": "Arizona Robbins",
-    "relation": "parent",
-    "slug": "arizona-robbins"
+    "name": "Sloan Riley",
+    "relation": "half-sister",
+    "slug": "sloan-riley"
    },
    {
     "child": false,
@@ -74116,10 +76230,10 @@
    },
    {
     "child": false,
-    "close": false,
-    "name": "Cristina Yang",
-    "relation": "family",
-    "slug": "cristina-yang"
+    "close": true,
+    "name": "Arizona Robbins",
+    "relation": "parent",
+    "slug": "arizona-robbins"
    },
    {
     "child": false,
@@ -74127,6 +76241,55 @@
     "name": "Mark Sloan",
     "relation": "parent",
     "slug": "mark-sloan"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Carlos Torres",
+    "relation": "grandparent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Lucia Torres",
+    "relation": "grandparent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Barbara Robbins",
+    "relation": "grandparent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Daniel Robbins",
+    "relation": "grandparent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Aria Torres",
+    "relation": "aunt",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Timothy Robbins",
+    "relation": "uncle",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Cristina Yang",
+    "relation": "godmother",
+    "slug": "cristina-yang"
    }
   ],
   "firstCase": null,
@@ -74148,6 +76311,7 @@
   "slug": "sofia-robbin-sloan-torres",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Sofia Robbin Sloan Torres"
  },
  {
@@ -74190,7 +76354,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
-  "family": [],
+  "family": [
+   {
+    "child": true,
+    "close": true,
+    "name": "Sithea Tep",
+    "relation": "child",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -74210,6 +76382,7 @@
   "slug": "sok-tep",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Sok Tep"
  },
  {
@@ -74269,6 +76442,7 @@
   "slug": "stephen",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Stephen"
  },
  {
@@ -74377,17 +76551,31 @@
   "family": [
    {
     "child": false,
+    "close": true,
+    "name": "Bizzy Forbes",
+    "relation": "wife",
+    "slug": null
+   },
+   {
+    "child": false,
     "close": false,
     "name": "Addison Forbes Montgomery",
-    "relation": "family",
+    "relation": "stepdaughter",
     "slug": "addison-forbes-montgomery"
    },
    {
     "child": false,
     "close": false,
     "name": "Archer Montgomery",
-    "relation": "family",
+    "relation": "stepson",
     "slug": "archer-montgomery"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Henry Montgomery",
+    "relation": "step-grandson",
+    "slug": null
    }
   ],
   "firstCase": null,
@@ -74409,6 +76597,7 @@
   "slug": "susan-grant",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Susan Grant"
  },
  {
@@ -74488,10 +76677,10 @@
   "family": [
    {
     "child": false,
-    "close": false,
-    "name": "Derek Shepherd",
-    "relation": "family",
-    "slug": "derek-shepherd"
+    "close": true,
+    "name": "Thatcher Grey",
+    "relation": "husband",
+    "slug": "thatcher-grey"
    },
    {
     "child": true,
@@ -74501,11 +76690,53 @@
     "slug": "lexie-grey"
    },
    {
+    "child": true,
+    "close": true,
+    "name": "Molly Grey-Thompson",
+    "relation": "child",
+    "slug": "molly-grey-thompson"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Laura Grey-Thompson",
+    "relation": "grandchild",
+    "slug": "laura-grey-thompson"
+   },
+   {
     "child": false,
     "close": false,
     "name": "Meredith Grey",
-    "relation": "family",
+    "relation": "stepdaughter",
     "slug": "meredith-grey"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Derek Shepherd",
+    "relation": "stepson-in-law",
+    "slug": "derek-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Zola Grey Shepherd",
+    "relation": "stepgranddaughter",
+    "slug": "zola-grey-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Derek Bailey Shepherd",
+    "relation": "stepgrandson",
+    "slug": "derek-bailey-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Ellis Shepherd",
+    "relation": "stepgranddaughter",
+    "slug": null
    }
   ],
   "firstCase": null,
@@ -74516,6 +76747,7 @@
   "photo": {
    "actor": "Mare Winningham",
    "author": "PhilipRomanoPhoto",
+   "group": false,
    "licence": "CC BY-SA 4.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
    "source": "https://commons.wikimedia.org/wiki/File:MareWinningham-byPhilipRomano.jpg"
@@ -74533,6 +76765,7 @@
   "slug": "susan-grey",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Susan Grey"
  },
  {
@@ -74662,17 +76895,24 @@
   "family": [
    {
     "child": false,
-    "close": false,
-    "name": "Derek Shepherd",
-    "relation": "family",
-    "slug": "derek-shepherd"
+    "close": true,
+    "name": "Ellis Grey",
+    "relation": "ex-wife",
+    "slug": "ellis-grey"
    },
    {
     "child": false,
     "close": true,
-    "name": "Ellis Grey",
-    "relation": "partner",
-    "slug": "ellis-grey"
+    "name": "Susan Grey",
+    "relation": "wife",
+    "slug": "susan-grey"
+   },
+   {
+    "child": true,
+    "close": true,
+    "name": "Meredith Grey",
+    "relation": "child",
+    "slug": "meredith-grey"
    },
    {
     "child": true,
@@ -74684,9 +76924,44 @@
    {
     "child": true,
     "close": true,
-    "name": "Meredith Grey",
+    "name": "Molly Grey-Thompson",
     "relation": "child",
-    "slug": "meredith-grey"
+    "slug": "molly-grey-thompson"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Zola Grey Shepherd",
+    "relation": "grandchild",
+    "slug": "zola-grey-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Derek Bailey Shepherd",
+    "relation": "grandchild",
+    "slug": "derek-bailey-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Ellis Shepherd",
+    "relation": "grandchild",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Laura Grey-Thompson",
+    "relation": "grandchild",
+    "slug": "laura-grey-thompson"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Derek Shepherd",
+    "relation": "son-in-law",
+    "slug": "derek-shepherd"
    }
   ],
   "firstCase": null,
@@ -74697,6 +76972,7 @@
   "photo": {
    "actor": "Jeff Perry",
    "author": "Peabody Awards",
+   "group": false,
    "licence": "CC BY 2.0",
    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
    "source": "https://commons.wikimedia.org/wiki/File:Jeff_Perry_2_Peabody_2014_(cropped).jpg"
@@ -74714,6 +76990,7 @@
   "slug": "thatcher-grey",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Thatcher Grey"
  },
  {
@@ -74893,6 +77170,13 @@
     "name": "Morgan Peterson",
     "relation": "parent",
     "slug": "morgan-peterson"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Chris",
+    "relation": "parent",
+    "slug": null
    }
   ],
   "firstCase": null,
@@ -74914,6 +77198,7 @@
   "slug": "thomas-peterson",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Thomas Peterson"
  },
  {
@@ -74998,6 +77283,7 @@
   "photo": {
    "actor": "Ed Lauter",
    "author": "MGM",
+   "group": false,
    "licence": "Public domain",
    "licenceUrl": null,
    "source": "https://commons.wikimedia.org/wiki/File:Ed_Lauter.jpg"
@@ -75015,6 +77301,7 @@
   "slug": "timothy-miller",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Timothy Miller"
  },
  {
@@ -75049,7 +77336,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Gloria Savitch",
+    "relation": "wife",
+    "slug": null
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -75069,6 +77364,7 @@
   "slug": "tony-savitch",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Tony Savitch"
  },
  {
@@ -75128,7 +77424,7 @@
     "child": false,
     "close": true,
     "name": "Simone Griffith",
-    "relation": "partner",
+    "relation": "ex-fiancée",
     "slug": "simone-griffith"
    }
   ],
@@ -75151,6 +77447,7 @@
   "slug": "trey-delgado",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Trey Delgado"
  },
  {
@@ -75254,8 +77551,15 @@
     "child": false,
     "close": true,
     "name": "Miranda Bailey",
-    "relation": "partner",
+    "relation": "ex-wife",
     "slug": "miranda-bailey"
+   },
+   {
+    "child": true,
+    "close": true,
+    "name": "William George Bailey Jones",
+    "relation": "child",
+    "slug": "william-george-bailey-jones"
    }
   ],
   "firstCase": null,
@@ -75277,6 +77581,7 @@
   "slug": "tucker-jones",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Tucker Jones"
  },
  {
@@ -75333,6 +77638,7 @@
   "slug": "tyler-burdeaux",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Tyler Burdeaux"
  },
  {
@@ -75446,7 +77752,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 3,
-  "family": [],
+  "family": [
+   {
+    "child": true,
+    "close": true,
+    "name": "Luna Wilson",
+    "relation": "child",
+    "slug": "luna-wilson"
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -75466,6 +77780,7 @@
   "slug": "val-ashton",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Val Ashton"
  },
  {
@@ -75510,7 +77825,15 @@
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
-  "family": [],
+  "family": [
+   {
+    "child": false,
+    "close": true,
+    "name": "Marcella Diaz",
+    "relation": "parent",
+    "slug": "marcella-diaz"
+   }
+  ],
   "firstCase": null,
   "internClasses": [],
   "kind": "patient",
@@ -75519,6 +77842,7 @@
   "photo": {
    "actor": "Seychelle Gabriel",
    "author": "Gage Skidmore",
+   "group": false,
    "licence": "CC BY-SA 3.0",
    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
    "source": "https://commons.wikimedia.org/wiki/File:Seychelle_Gabriel_by_Gage_Skidmore.jpg"
@@ -75536,6 +77860,7 @@
   "slug": "veronica-diaz",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Veronica Diaz"
  },
  {
@@ -75616,6 +77941,7 @@
   "slug": "wade-foltz",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Wade Foltz"
  },
  {
@@ -75713,9 +78039,16 @@
    {
     "child": false,
     "close": true,
-    "name": "Ben Warren",
-    "relation": "parent",
-    "slug": "ben-warren"
+    "name": "Joseph Warren",
+    "relation": "sibling",
+    "slug": "joseph-warren"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Pruitt Arike Miller-Warren",
+    "relation": "sibling",
+    "slug": null
    },
    {
     "child": false,
@@ -75723,6 +78056,55 @@
     "name": "Miranda Bailey",
     "relation": "parent",
     "slug": "miranda-bailey"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Tucker Jones",
+    "relation": "parent",
+    "slug": "tucker-jones"
+   },
+   {
+    "child": false,
+    "close": true,
+    "name": "Ben Warren",
+    "relation": "stepfather",
+    "slug": "ben-warren"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "William Bailey",
+    "relation": "grandparent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Elena Bailey",
+    "relation": "grandparent",
+    "slug": "elena-bailey"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Rosalind Warren",
+    "relation": "aunt",
+    "slug": "rosalind-warren"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Mr. Warren",
+    "relation": "step-grandfather",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Mrs. Warren",
+    "relation": "step-grandmother",
+    "slug": null
    }
   ],
   "firstCase": null,
@@ -75744,6 +78126,7 @@
   "slug": "william-george-bailey-jones",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "William George Bailey Jones"
  },
  {
@@ -75933,17 +78316,17 @@
   "family": [
    {
     "child": false,
-    "close": false,
-    "name": "Amelia Shepherd",
-    "relation": "family",
-    "slug": "amelia-shepherd"
+    "close": true,
+    "name": "Derek Bailey Shepherd",
+    "relation": "sibling",
+    "slug": "derek-bailey-shepherd"
    },
    {
     "child": false,
-    "close": false,
-    "name": "Cristina Yang",
-    "relation": "family",
-    "slug": "cristina-yang"
+    "close": true,
+    "name": "Ellis Shepherd",
+    "relation": "sibling",
+    "slug": null
    },
    {
     "child": false,
@@ -75951,34 +78334,6 @@
     "name": "Derek Shepherd",
     "relation": "parent",
     "slug": "derek-shepherd"
-   },
-   {
-    "child": false,
-    "close": false,
-    "name": "Ellis Grey",
-    "relation": "grandparent",
-    "slug": "ellis-grey"
-   },
-   {
-    "child": false,
-    "close": false,
-    "name": "Lexie Grey",
-    "relation": "family",
-    "slug": "lexie-grey"
-   },
-   {
-    "child": false,
-    "close": false,
-    "name": "Lucas Adams",
-    "relation": "family",
-    "slug": "lucas-adams"
-   },
-   {
-    "child": false,
-    "close": false,
-    "name": "Maggie Pierce",
-    "relation": "family",
-    "slug": "maggie-pierce"
    },
    {
     "child": false,
@@ -75990,9 +78345,114 @@
    {
     "child": false,
     "close": false,
-    "name": "Nancy Shepherd",
-    "relation": "family",
+    "name": "Thatcher Grey",
+    "relation": "grandparent",
+    "slug": "thatcher-grey"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Ellis Grey",
+    "relation": "grandparent",
+    "slug": "ellis-grey"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Carolyn Shepherd",
+    "relation": "grandparent",
     "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Mr. Shepherd",
+    "relation": "grandparent",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Lexie Grey",
+    "relation": "aunt",
+    "slug": "lexie-grey"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Cristina Yang",
+    "relation": "godmother",
+    "slug": "cristina-yang"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Molly Grey-Thompson",
+    "relation": "aunt",
+    "slug": "molly-grey-thompson"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Amelia Shepherd",
+    "relation": "aunt",
+    "slug": "amelia-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Nancy Shepherd",
+    "relation": "aunt",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Kathleen Shepherd",
+    "relation": "aunt",
+    "slug": null
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Liz Shepherd",
+    "relation": "aunt",
+    "slug": "liz-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Laura Grey-Thompson",
+    "relation": "cousin",
+    "slug": "laura-grey-thompson"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Maggie Pierce",
+    "relation": "aunt",
+    "slug": "maggie-pierce"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Christopher Shepherd",
+    "relation": "cousin",
+    "slug": "christopher-shepherd"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Scout Derek Shepherd Lincoln",
+    "relation": "cousin",
+    "slug": "scout-derek-shepherd-lincoln"
+   },
+   {
+    "child": false,
+    "close": false,
+    "name": "Lucas Adams",
+    "relation": "cousin",
+    "slug": "lucas-adams"
    }
   ],
   "firstCase": null,
@@ -76014,6 +78474,7 @@
   "slug": "zola-grey-shepherd",
   "specialties": [],
   "titlesByHand": [],
+  "wikiPicture": true,
   "wikiTitle": "Zola Grey Shepherd"
  }
 ]

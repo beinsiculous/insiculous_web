@@ -9,18 +9,20 @@ interface Props {
   picture: string | null;
   /** The side of the circle in CSS pixels; twice as many are asked for, for sharp screens. */
   size: number;
+  /** Show the whole photograph, not its middle in a circle: for one of several people. */
+  whole?: boolean;
 }
 
-const { picture, size } = Astro.props;
+const { picture, size, whole = false } = Astro.props;
 ---
 
 {
   picture && (
     <img
-      class="grey-sloan-portrait"
+      class:list={['grey-sloan-portrait', { 'grey-sloan-portrait-whole': whole }]}
       src={pictureOfWidth(picture, size * 2)}
       alt=""
-      width={size}
+      width={whole ? undefined : size}
       height={size}
       loading="lazy"
       decoding="async"

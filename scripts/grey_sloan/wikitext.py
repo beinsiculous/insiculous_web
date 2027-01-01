@@ -209,6 +209,11 @@ def infobox_field(text, name):
     return found.group(1).strip() if found else ""
 
 
+def has_picture(text):
+    """Whether a page's infobox shows a picture."""
+    return bool(infobox_field(text, "image").strip())
+
+
 def fate(text):
     """What a person's infobox says became of them: status is 'alive', 'deceased' or None when it says neither,
     and lastSeen the pages it links as their last or only appearance."""

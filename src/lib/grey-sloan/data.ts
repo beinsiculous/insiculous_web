@@ -24,7 +24,11 @@ export interface Doctor {
   picture: string | null;
   /** Who is in the photograph, who took it and under what licence, which the licence asks to be said; null when
    *  the picture is a drawing or there is none. licenceUrl is null for a photograph in the public domain. */
-  photo: null | { actor: string; author: string; licence: string; licenceUrl: string | null; source: string };
+  photo: null | { actor: string; author: string; licence: string; licenceUrl: string | null; source: string;
+    /** The photograph shows others too, so the profile shows it whole and says so. */
+    group: boolean };
+  /** The wiki's page for them shows a picture, which is said where this profile has none. */
+  wikiPicture: boolean;
   /** The picture is a drawing made for this profile. */
   pictureDrawn: boolean;
   role: string;

@@ -170,6 +170,13 @@ def read_building(path):
     return answers
 
 
+def read_actor_photos(path):
+    """actor -> {file, group}: the Commons file M chose for them, for an actor Wikidata gives no picture of, and
+    whether it shows others too, when it is shown whole and not cut to the middle."""
+    return {need(path, row, "Actor"): {"file": need(path, row, "Commons File"), "group": row["Group"].lower() == "yes"}
+            for row in read_table(path, ("Actor", "Commons File", "Group"), optional=True)}
+
+
 def read_schools(path):
     return [dict(row, Doctor=need(path, row, "Doctor"), School=need(path, row, "School"))
             for row in read_table(path, ("Doctor", "School", "What For"), optional=True)]

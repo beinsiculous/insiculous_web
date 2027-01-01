@@ -238,8 +238,17 @@ class Assemble(unittest.TestCase):
     def test_a_doctor_carries_the_actors_photograph_with_its_credit_or_none(self):
         _, doctors, _ = self.build(photos={"Ada Stone": self.PHOTO, "Ben Quill": {"actor": "Nobody Pictured"}})
         self.assertEqual([doctor["picture"] for doctor in doctors], [self.PHOTO["picture"], None, None, None])
-        self.assertEqual(doctors[0]["photo"], {key: self.PHOTO[key] for key in ("actor", "author", "licence", "licenceUrl", "source")})
+        self.assertEqual(doctors[0]["photo"], dict({key: self.PHOTO[key] for key in ("actor", "author", "licence", "licenceUrl", "source")}, group=False))
+        _, doctors, _ = self.build(photos={"Ada Stone": dict(self.PHOTO, group=True)})
+        self.assertTrue(doctors[0]["photo"]["group"])
+        _, doctors, _ = self.build(photos={"Ada Stone": self.PHOTO, "Ben Quill": {"actor": "Nobody Pictured"}})
         self.assertEqual([doctor["photo"] for doctor in doctors[1:]], [None, None, None])
+
+    def test_a_profile_says_when_the_wikis_page_has_a_picture(self):
+        _, doctors, _ = self.build(photos={"Ada Stone": {"wikiPicture": True}, "Ben Quill": {"actor": "Nobody Pictured", "wikiPicture": False}})
+        self.assertEqual([doctor["wikiPicture"] for doctor in doctors], [True, False, False, False])
+        self.assertTrue(wikitext.has_picture("{{Character Infobox\n|image = Ada.jpg\n|name = Ada Stone\n}}"))
+        self.assertFalse(wikitext.has_picture("{{Character Infobox\n|image = \n|name = Ada Stone\n}}"))
 
     def test_a_drawing_made_for_a_profile_is_its_picture_and_carries_no_photographers_credit(self):
         _, doctors, _ = self.build(photos={"Ada Stone": self.PHOTO}, drawn={"ada-stone"})
@@ -258,6 +267,24 @@ class Assemble(unittest.TestCase):
         self.assertIn("ben-quill", episodes[0]["cast"])
         self.assertIn("ada-stone", episodes[0]["cast"])
         self.assertEqual({doctor["wikiTitle"]: doctor["episodeCount"] for doctor in doctors}["Ben Quill"], 1)
+
+    def test_a_patients_own_page_words_their_family_and_a_childs_godparent_is_family_to_the_parent(self):
+        case = {"patient": "Dee Stone", "patientLinks": ["Dee Stone"], "diagnoses": [], "treatments": [], "doctors": [{"name": "Ben Quill", "written": "Ben Quill", "role": "anesthesiologist"}]}
+        self.mined["GA 3x4"]["cases"].append(case)
+        people = dict(self.PEOPLE, **{"Ada Stone": {"worksInBuilding": True, "family": [{"name": "Dee Stone", "relation": "daughter", "kind": "child"}]},
+                                      "Calliope Reed": {"worksInBuilding": True, "family": [{"name": "Dee Stone", "relation": "niece", "kind": "family"}]}})
+        _, doctors, _ = self.build_with(people, patients_family={"Dee Stone": [{"name": "Ada Stone", "relation": "parent", "kind": "parent"},
+                                                                               {"name": "Calliope Reed", "relation": "aunt", "kind": "family"},
+                                                                               {"name": "Ben Quill", "relation": "godfather", "kind": "family"}]})
+        family = {doctor["wikiTitle"]: [(relative["name"], relative["relation"]) for relative in doctor["family"]] for doctor in doctors}
+        self.assertEqual(family["Dee Stone"], [("Ada Stone", "parent"), ("Calliope Reed", "aunt"), ("Ben Quill", "godfather")])
+        self.assertEqual(family["Ada Stone"], [("Dee Stone", "daughter"), ("Ben Quill", "godbrother")])
+        self.assertEqual(family["Ben Quill"], [])
+
+    def build_with(self, people, **changes):
+        inputs = dict(roles=self.ROLES, building={"Ben Quill": True}, schools=[], connections=[], patient_notes=[], cases_by_hand=[], song_links={}, apple_links={})
+        inputs.update(changes)
+        return assemble.build(self.episodes, self.mined, people, **inputs)
 
     def test_a_surgeons_family_patient_and_whoever_treated_them_have_a_profile_of_their_own_kind(self):
         case = lambda patient, links, doctor: {"patient": patient, "patientLinks": links, "diagnoses": [], "treatments": [],
