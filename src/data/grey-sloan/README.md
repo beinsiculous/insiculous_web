@@ -30,11 +30,11 @@ the column.
 `roles.csv` says which specialty each role the wiki writes stands for, and whether a doctor in
 that role names the case's specialty (an attending does, a resident does not). `wiki-pages.csv`
 names the wiki page of each episode. `mined.json` is what the wiki's pages said, with the
-revision read; `apple-links.json` is each song's Apple Music page, or that none matched; `spotify-links.json` is the same for Spotify, looked up with a permission kept outside the repository (`scripts/grey_sloan/spotify.py`); `pictures.json` is where the wiki keeps each person's picture (the address only: the pictures are ABC's and are shown from the wiki's server, never copied here).
+revision read; `apple-links.json` is each song's Apple Music page, or that none matched; `spotify-links.json` is the same for Spotify, looked up with a permission kept outside the repository (`scripts/grey_sloan/spotify.py`); `actor-photos.json` is, for each profile, the actor the wiki's page says plays them and a freely licensed photograph of that actor on Wikimedia Commons: its address, who took it and its licence, which `/grey-sloan/credits/` says for each. The wiki's own pictures are frames of the show and are not used. A drawing made for a profile wins over the photograph: a file named for the profile's slug in `public/grey-sloan/portraits/` (`zola-grey-shepherd.png`).
 `crew-mined.json` is each director and writer the wiki has a page for, so an episode's credits link only where there is a page.
 `schools-mined.json` is each school the wiki has a page for, with the alumni that page lists.
 `interns-mined.json` is each class of interns on the wiki's Internship page, with who quit, was fired or died as an intern.
-`locations-mined.json` is every page the wiki files under Locations, with the pages each links to and where its picture is.
+`locations-mined.json` is every page the wiki files under Locations, with the pages each links to.
 `episodes.json`, `doctors.json`, `locations.json` and `about.json` are what the pages draw.
 
 ```
@@ -42,7 +42,7 @@ python3 scripts/grey_sloan_data.py find     # after new rows in episodes.csv: na
 python3 scripts/grey_sloan_data.py mine     # read the wiki (--refresh reads every page again)
 python3 scripts/grey_sloan_data.py mine --changed   # read again only the pages the wiki has changed; the weekly check
 python3 scripts/grey_sloan_data.py songs    # look up songs not yet looked up; slow
-python3 scripts/grey_sloan_data.py pictures # ask where each person's picture is; run again when one breaks
+python3 scripts/grey_sloan_data.py photos   # find each profile's actor a free photograph, after build; then build again
 python3 scripts/grey_sloan_data.py crew     # find which directors and writers have a page on the wiki
 python3 scripts/grey_sloan_data.py schools  # read each school's alumni from the wiki
 python3 scripts/grey_sloan_data.py interns  # read the wiki's classes of interns

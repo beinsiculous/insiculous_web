@@ -1,0 +1,52 @@
+---
+// Who took each photograph and under what licence, which the licences ask to be said beside the work, and where
+// the facts and the drawings come from. Each profile's photo credit leads to its own line here.
+import GreySloanPage from '../../components/GreySloanPage.astro';
+import { profiles, doctorPath } from '../../lib/grey-sloan/data';
+
+const photographed = profiles.filter((profile) => profile.photo).sort((first, second) => first.name.localeCompare(second.name));
+const drawn = profiles.filter((profile) => profile.pictureDrawn).sort((first, second) => first.name.localeCompare(second.name));
+---
+
+<GreySloanPage title="Credits" description="Who took each photograph on these pages and under what licence, and where the facts come from.">
+  <h1>Credits</h1>
+  <p>
+    These are unofficial fan pages, not affiliated with ABC or Disney. A picture here is never a frame of the show: it is a photograph of the actor, or a drawing made for these pages.
+  </p>
+
+  <h2>Photographs</h2>
+  <p>
+    Each photograph is of the actor who plays the part, and is shown from Wikimedia Commons under the licence named beside it. Each is cut to a circle. No photographer has endorsed these pages or that use.
+  </p>
+  <ul class="grey-sloan-credits">
+    {
+      photographed.map((profile) => (
+        <li id={profile.slug}>
+          <a href={doctorPath(profile.slug)}>{profile.name}</a>: {profile.photo!.actor}, photographed by {profile.photo!.author}.{' '}
+          {profile.photo!.licenceUrl ? <a href={profile.photo!.licenceUrl} rel="noopener noreferrer">{profile.photo!.licence}</a> : profile.photo!.licence}.{' '}
+          <a href={profile.photo!.source} rel="noopener noreferrer">The photograph of {profile.photo!.actor} on Wikimedia Commons</a>
+        </li>
+      ))
+    }
+  </ul>
+
+  {
+    drawn.length > 0 && (
+      <Fragment>
+        <h2>Drawings</h2>
+        <p>
+          These portraits were drawn with AI for these pages, from no photograph, and are of nobody real:{' '}
+          {drawn.map((profile, index) => (
+            <Fragment>{index > 0 && ', '}<a href={doctorPath(profile.slug)}>{profile.name}</a></Fragment>
+          ))}
+          .
+        </p>
+      </Fragment>
+    )
+  }
+
+  <h2>The facts</h2>
+  <p>
+    Cases, songs and credits are from the <a href="https://greysanatomy.fandom.com/" rel="noopener noreferrer">Grey’s Anatomy Universe Wiki</a>, whose editors wrote them down, and are offered as its text is, under <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener noreferrer">CC BY-SA</a>.
+  </p>
+</GreySloanPage>

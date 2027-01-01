@@ -411,7 +411,7 @@
    "patientSlugs": [
     "mr-jones"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8b/101Mr.Jones.png/revision/latest?cb=20220512150505",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Unspecified"
@@ -421,7 +421,15 @@
   "kind": "surgeon",
   "name": "Miranda Bailey",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/88/23x04-5.jpg/revision/latest?cb=20261102192216",
+  "photo": {
+   "actor": "Chandra Wilson",
+   "author": "SAMHSA from Rockville",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Chandra_Wilson_2014.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Chandra_Wilson_2014.jpg/330px-Chandra_Wilson_2014.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending General Surgeon"
@@ -1913,7 +1921,7 @@
    "patientSlugs": [
     "katie-bryce"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/12x12-5.jpg/revision/latest?cb=20160217002713",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Skyler_Shaye_October_2023_%28cropped%29.jpg/330px-Skyler_Shaye_October_2023_%28cropped%29.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 12x12",
@@ -2030,7 +2038,15 @@
   "kind": "surgeon",
   "name": "Meredith Grey",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
+  "photo": {
+   "actor": "Ellen Pompeo",
+   "author": "lukeford.net",
+   "licence": "CC BY-SA 2.5",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:Ellen_Pompeo_LF.JPG"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Ellen_Pompeo_LF.JPG/330px-Ellen_Pompeo_LF.JPG",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending General Surgeon",
@@ -2582,7 +2598,15 @@
   "kind": "surgeon",
   "name": "Alex Karev",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/78/16x08-10.jpg/revision/latest?cb=20191029200256",
+  "photo": {
+   "actor": "Justin Chambers",
+   "author": "Angela George at https://www.flickr.com/photos/sharongraphics/",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:JustinChambersMay09.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/JustinChambersMay09.jpg/330px-JustinChambersMay09.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Pediatric Surgeon"
@@ -3204,7 +3228,7 @@
    "patientSlugs": [
     "michael-breyers"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/502MichaelBreyers.png/revision/latest?cb=20220501095505",
+   "picture": "https://upload.wikimedia.org/wikipedia/commons/6/6a/John_Getz_%281974%29.jpg",
    "seenAgain": [],
    "specialties": [
     "General Surgery",
@@ -3216,7 +3240,15 @@
   "kind": "surgeon",
   "name": "Owen Hunt",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e1/22x17-2.jpg/revision/latest?cb=20260426090509",
+  "photo": {
+   "actor": "Kevin McKidd",
+   "author": "gdcgraphics",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:KevinMcKidd10TIFF.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/KevinMcKidd10TIFF.jpg/330px-KevinMcKidd10TIFF.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Trauma Surgeon"
@@ -4190,7 +4222,15 @@
   "kind": "surgeon",
   "name": "Richard Webber",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/95/23x03-2.jpg/revision/latest?cb=20261024022900",
+  "photo": {
+   "actor": "James Pickens, Jr.",
+   "author": "eternalconceptspr",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:James_Pickens,_Jr.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/James_Pickens%2C_Jr.jpg/330px-James_Pickens%2C_Jr.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending General Surgeon",
@@ -4730,7 +4770,7 @@
    "patientSlugs": [
     "katie-bryce"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/12x12-5.jpg/revision/latest?cb=20160217002713",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Skyler_Shaye_October_2023_%28cropped%29.jpg/330px-Skyler_Shaye_October_2023_%28cropped%29.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 12x12",
@@ -4847,7 +4887,15 @@
   "kind": "surgeon",
   "name": "Cristina Yang",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/89/10x22-15.jpg/revision/latest?cb=20140516210948",
+  "photo": {
+   "actor": "Sandra Oh",
+   "author": "Peabody Awards",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sandra_Oh_Peabody_Awards,_June_2021.png"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Sandra_Oh_Peabody_Awards%2C_June_2021.png/330px-Sandra_Oh_Peabody_Awards%2C_June_2021.png",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Director of Cardiothoracic Surgery",
@@ -5523,7 +5571,7 @@
    "patientSlugs": [
     "katie-bryce"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/12x12-5.jpg/revision/latest?cb=20160217002713",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Skyler_Shaye_October_2023_%28cropped%29.jpg/330px-Skyler_Shaye_October_2023_%28cropped%29.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 12x12",
@@ -5544,7 +5592,15 @@
   "kind": "surgeon",
   "name": "Derek Shepherd",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/11x21-4.jpg/revision/latest?cb=20150423224437",
+  "photo": {
+   "actor": "Patrick Dempsey",
+   "author": "Georges Biard",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Patrick_Dempsey_2016.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Patrick_Dempsey_2016.jpg/330px-Patrick_Dempsey_2016.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Neurosurgeon",
@@ -5995,7 +6051,7 @@
    "patientSlugs": [
     "george-o-malley"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/52/5x24-2.jpg/revision/latest?cb=20180402134446",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/TRKnight-byPhilipRomano.jpg/330px-TRKnight-byPhilipRomano.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 2x20",
@@ -6376,7 +6432,15 @@
   "kind": "surgeon",
   "name": "Callie Torres",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d2/12x13-12.jpg/revision/latest?cb=20160413120341",
+  "photo": {
+   "actor": "Sara Ramírez",
+   "author": "The Heart Truth",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sara_Ram%C3%ADrez3.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Sara_Ram%C3%ADrez3.jpg/330px-Sara_Ram%C3%ADrez3.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Orthopedic Surgeon"
@@ -6737,7 +6801,7 @@
    "patientSlugs": [
     "frank-newsbaum"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/27/6x05FrankNewsbaum.png/revision/latest?cb=20130506180220",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Trauma Surgery"
@@ -6843,7 +6907,15 @@
   "kind": "surgeon",
   "name": "Jackson Avery",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/79/19x05-8.jpg/revision/latest?cb=20221026020738",
+  "photo": {
+   "actor": "Jesse Williams",
+   "author": "Applause2.0 (talk)",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Jesse_Williams_in_2008_white_shirt.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Jesse_Williams_in_2008_white_shirt.jpg/330px-Jesse_Williams_in_2008_white_shirt.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Board Chairman"
@@ -7305,7 +7377,7 @@
    "patientSlugs": [
     "kayla-lindy"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/13/PP317KaylaLindy.png/revision/latest?cb=20130923001631",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Monica_Keena_PaleyFest_2011.jpg/330px-Monica_Keena_PaleyFest_2011.jpg",
    "seenAgain": [],
    "specialties": [
     "Cardiothoracic Surgery",
@@ -7318,7 +7390,15 @@
   "kind": "surgeon",
   "name": "Amelia Shepherd",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5b/23x01-11.jpg/revision/latest?cb=20261006001257",
+  "photo": {
+   "actor": "Caterina Scorsone",
+   "author": "Red Carpet Report on Mingle Media TV",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Caterina_Scorsone_Star_Wars_The_Force_Awakens_premiere.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Caterina_Scorsone_Star_Wars_The_Force_Awakens_premiere.jpg/330px-Caterina_Scorsone_Star_Wars_The_Force_Awakens_premiere.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Head of Neurosurgery"
@@ -7958,7 +8038,15 @@
   "kind": "surgeon",
   "name": "Jo Wilson",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b5/JoWilsonS22-2.jpg/revision/latest?cb=20251008202340",
+  "photo": {
+   "actor": "Camilla Luddington",
+   "author": "Mingle MediaTV",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Camilla_Luddington_-_2014_(cropped).jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Camilla_Luddington_-_2014_%28cropped%29.jpg/330px-Camilla_Luddington_-_2014_%28cropped%29.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "OB/GYN Resident",
@@ -8350,7 +8438,7 @@
    "patientSlugs": [
     "jackson-prescott"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5c/511JacksonPrescott.png/revision/latest?cb=20220521171755",
+   "picture": "/grey-sloan/portraits/jackson-prescott.png",
    "seenAgain": [
     {
      "episodeKey": "GA 5x12",
@@ -8371,7 +8459,9 @@
   "kind": "surgeon",
   "name": "Arizona Robbins",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3b/20x04-3.jpg/revision/latest?cb=20240330123312",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Fetal Surgeon",
@@ -9308,7 +9398,7 @@
    "patientSlugs": [
     "julie-phillips"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/93/201JuliePhillips.png/revision/latest?cb=20220515133804",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Fetal Surgery"
@@ -9318,7 +9408,15 @@
   "kind": "surgeon",
   "name": "Addison Forbes Montgomery",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c3/22x10-3.jpg/revision/latest?cb=20260126212839",
+  "photo": {
+   "actor": "Kate Walsh",
+   "author": "Manfred Werner (Tsui)",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kate_Walsh_-_Romy_2013_a.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Kate_Walsh_-_Romy_2013_a.jpg/330px-Kate_Walsh_-_Romy_2013_a.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending OB/GYN",
@@ -9797,7 +9895,15 @@
   "kind": "surgeon",
   "name": "Teddy Altman",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/64/22x08-2.jpg/revision/latest?cb=20260110160204",
+  "photo": {
+   "actor": "Kim Raver",
+   "author": "Christopher Peterson",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kim_Raver.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Kim_Raver.jpg/330px-Kim_Raver.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Chief Innovation Officer"
@@ -10312,7 +10418,7 @@
    "patientSlugs": [
     "billy-sheehan"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/82/6x05BillySheeshan.png/revision/latest?cb=20130506180347",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Neurosurgery"
@@ -10418,7 +10524,15 @@
   "kind": "surgeon",
   "name": "April Kepner",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9b/17x14-7.jpg/revision/latest?cb=20210420165943",
+  "photo": {
+   "actor": "Sarah Drew",
+   "author": "Mingle MediaTV",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sarah_Drew_2012_2.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Sarah_Drew_2012_2.jpg/330px-Sarah_Drew_2012_2.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Trauma Surgeon"
@@ -10686,7 +10800,7 @@
    "patientSlugs": [
     "lincoln-mcneil"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/23/10x21LinkMcNeil.png/revision/latest?cb=20140502182531",
+   "picture": "/grey-sloan/portraits/lincoln-mcneil.png",
    "seenAgain": [
     {
      "episodeKey": "GA 11x2",
@@ -10703,7 +10817,15 @@
   "kind": "surgeon",
   "name": "Maggie Pierce",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/22/22x02-6.jpg/revision/latest?cb=20251017061922",
+  "photo": {
+   "actor": "Kelly McCreary",
+   "author": "Sherri Carlson",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kelly_McCreary_on_Grey%27s_Anatomy.jpg"
+  },
+  "picture": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Kelly_McCreary_on_Grey%27s_Anatomy.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Cardiothoracic Surgeon"
@@ -11032,7 +11154,7 @@
    "patientSlugs": [
     "jake-burton"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/85/218JakeBurton.png/revision/latest?cb=20201117170714",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Jesse_Plemons_%2820769593584%29.jpg/330px-Jesse_Plemons_%2820769593584%29.jpg",
    "seenAgain": [],
    "specialties": [
     "Neurosurgery",
@@ -11043,7 +11165,15 @@
   "kind": "surgeon",
   "name": "Mark Sloan",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7a/9x02-20.jpg/revision/latest?cb=20160413120146",
+  "photo": {
+   "actor": "Eric Dane",
+   "author": "DoD News Features",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Eric_Dane_March_2015.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Eric_Dane_March_2015.jpg/330px-Eric_Dane_March_2015.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Head of Plastic Surgery",
@@ -11289,7 +11419,7 @@
    "patientSlugs": [
     "cleo-kim"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2f/14x07-55.jpg/revision/latest?cb=20180331105448",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Season_1_bloopers_-_The_Summer_I_Turned_Pretty_08_cropped.png/330px-Season_1_bloopers_-_The_Summer_I_Turned_Pretty_08_cropped.png",
    "seenAgain": [],
    "specialties": [
     "General Surgery",
@@ -11376,7 +11506,9 @@
   "kind": "surgeon",
   "name": "Levi Schmitt",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8e/20x03-11.jpg/revision/latest?cb=20240321015447",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [
@@ -11582,7 +11714,7 @@
    "patientSlugs": [
     "roxie-meyers"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/77/9x03RoxieMeyers.png/revision/latest?cb=20130518170848",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "General Surgery",
@@ -11692,7 +11824,15 @@
   "kind": "surgeon",
   "name": "Stephanie Edwards",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e3/13x13-6.jpg/revision/latest?cb=20170131001309",
+  "photo": {
+   "actor": "Jerrika Hinton",
+   "author": "Universe Unplugged",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:JerrikaHintonUniverseeUnplugged.png"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/JerrikaHintonUniverseeUnplugged.png/330px-JerrikaHintonUniverseeUnplugged.png",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [
@@ -11811,7 +11951,18 @@
    }
   ],
   "caseCount": 117,
-  "connections": [],
+  "connections": [
+   {
+    "count": null,
+    "family": true,
+    "kind": "Station 19",
+    "note": "",
+    "with": {
+     "name": "Maya Bishop",
+     "slug": "maya-bishop"
+    }
+   }
+  ],
   "creditedAs": [
    {
     "count": 18,
@@ -11918,7 +12069,7 @@
    "patientSlugs": [
     "leslie-wilson"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/94/6x13LeslieWilson.png/revision/latest?cb=20130822074302",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Anesthesiology",
@@ -11929,7 +12080,15 @@
   "kind": "surgeon",
   "name": "Ben Warren",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/69/22x16-7.jpg/revision/latest?cb=20260328183845",
+  "photo": {
+   "actor": "Jason George",
+   "author": "Red Carpet Report on Mingle Media TV",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Jason_George_at_37th_College_Television_Awards_(cropped).jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Jason_George_at_37th_College_Television_Awards_%28cropped%29.jpg/330px-Jason_George_at_37th_College_Television_Awards_%28cropped%29.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Plastic Surgery Fellow"
@@ -12256,7 +12415,7 @@
    "patientSlugs": [
     "tony-savitch"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8b/101TonySavitch.png/revision/latest?cb=20201116180831",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Cardiothoracic Surgery"
@@ -12543,7 +12702,15 @@
   "kind": "surgeon",
   "name": "George O’Malley",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/52/5x24-2.jpg/revision/latest?cb=20180402134446",
+  "photo": {
+   "actor": "T.R. Knight",
+   "author": "PhilipRomanoPhoto",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:TRKnight-byPhilipRomano.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/TRKnight-byPhilipRomano.jpg/330px-TRKnight-byPhilipRomano.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -12834,7 +13001,7 @@
    "patientSlugs": [
     "henry-flynn"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/401HenryFlyn.png/revision/latest?cb=20220526102219",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Neurosurgery"
@@ -13026,7 +13193,15 @@
   "kind": "surgeon",
   "name": "Lexie Grey",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c5/8x18-26.jpg/revision/latest?cb=20180408070752",
+  "photo": {
+   "actor": "Chyler Leigh",
+   "author": "Kevin Paul",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chyler_Leigh_at_San_Diego_Comic_Con_2025.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Chyler_Leigh_at_San_Diego_Comic_Con_2025.jpg/330px-Chyler_Leigh_at_San_Diego_Comic_Con_2025.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -13719,7 +13894,15 @@
   "kind": "surgeon",
   "name": "Izzie Stevens",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/35/6x12-18.jpg/revision/latest?cb=20180403085425",
+  "photo": {
+   "actor": "Katherine Heigl",
+   "author": "Photo from www.lukeford.net",
+   "licence": "CC BY-SA 2.5",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "source": "https://commons.wikimedia.org/wiki/File:Katherine_Heigl_at_27_Dresses_Premiere_17_(cropped).jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Katherine_Heigl_at_27_Dresses_Premiere_17_%28cropped%29.jpg/330px-Katherine_Heigl_at_27_Dresses_Premiere_17_%28cropped%29.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Surgical Oncologist"
@@ -13896,7 +14079,7 @@
    "patientSlugs": [
     "byron-gibbis"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5f/17x08ByronGibbis.png/revision/latest?cb=20210407095956",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Cardiothoracic Surgery"
@@ -13906,7 +14089,9 @@
   "kind": "surgeon",
   "name": "Winston Ndugu",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4e/23x03-5.jpg/revision/latest?cb=20261024022904",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Head of Cardiothoracic Surgery",
@@ -14168,7 +14353,7 @@
    "patientSlugs": [
     "nisha-chopri"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ec/15x01NishaChopri.png/revision/latest?cb=20180930090034",
+   "picture": null,
    "seenAgain": [
     {
      "episodeKey": "GA 15x2",
@@ -14186,7 +14371,15 @@
   "kind": "surgeon",
   "name": "Atticus Lincoln",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c3/23x07-8.jpg/revision/latest?cb=20261228201813",
+  "photo": {
+   "actor": "Chris Carmack",
+   "author": "Kanaka's Paradise Life",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:ChrisCarmack.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/ChrisCarmack.jpg/330px-ChrisCarmack.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Head of Orthopedic Surgery"
@@ -14523,7 +14716,7 @@
    "patientSlugs": [
     "joan-paulson"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1d/11x23JoanPaulson.png/revision/latest?cb=20150516205458",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Heather_Matarazzo_%2855268200558%29_%28cropped%29.jpg/330px-Heather_Matarazzo_%2855268200558%29_%28cropped%29.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 11x25",
@@ -14629,7 +14822,15 @@
   "kind": "surgeon",
   "name": "Andrew DeLuca",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e1/17x09-15.jpg/revision/latest?cb=20210326103633",
+  "photo": {
+   "actor": "Giacomo Gianniotti",
+   "author": "Canadian Film Centre from Toronto, Canada",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Giacomo_Gianniotti_(cropped).jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Giacomo_Gianniotti_%28cropped%29.jpg/330px-Giacomo_Gianniotti_%28cropped%29.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending General Surgeon"
@@ -14868,7 +15069,9 @@
   "kind": "surgeon",
   "name": "Simone Griffith",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/86/23x02-5.jpg/revision/latest?cb=20261017033202",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -15106,7 +15309,15 @@
   "kind": "surgeon",
   "name": "Benson Kwan",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3e/23x05-7.jpg/revision/latest?cb=20261109084438",
+  "photo": {
+   "actor": "Harry Shum Jr.",
+   "author": "Gage Skidmore",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Harry_Shum_by_Gage_Skidmore.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Harry_Shum_by_Gage_Skidmore.jpg/330px-Harry_Shum_by_Gage_Skidmore.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -15276,7 +15487,15 @@
   "kind": "surgeon",
   "name": "Jules Millin",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/74/23x05-5.jpg/revision/latest?cb=20261109084435",
+  "photo": {
+   "actor": "Adelaide Kane",
+   "author": "German Comic Con",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Adelaide_Kane_2021_4_(cropped).jpg"
+  },
+  "picture": "https://upload.wikimedia.org/wikipedia/commons/9/96/Adelaide_Kane_2021_4_%28cropped%29.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -15550,7 +15769,7 @@
    "outcome": "lived",
    "patient": "Kathy",
    "patientSlugs": [],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1b/323Kathy.png/revision/latest?cb=20220615171124",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Internal Medicine",
@@ -15561,7 +15780,15 @@
   "kind": "doctor",
   "name": "Sam Bennett",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e1/PP6x08-22.jpg/revision/latest?cb=20150216011038",
+  "photo": {
+   "actor": "Taye Diggs",
+   "author": "Larry D. Moore",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Taye_Diggs_2015.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Taye_Diggs_2015.jpg/330px-Taye_Diggs_2015.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Cardiothoracic Surgeon",
@@ -15915,7 +16142,7 @@
    "patientSlugs": [
     "tony-savitch"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8b/101TonySavitch.png/revision/latest?cb=20201116180831",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Cardiothoracic Surgery"
@@ -15925,7 +16152,15 @@
   "kind": "surgeon",
   "name": "Preston Burke",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7f/10x22-19.jpg/revision/latest?cb=20140516211645",
+  "photo": {
+   "actor": "Isaiah Washington",
+   "author": "Original uploader was Biznus1 at en.wikipedia",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Isaiah_Washington.JPG"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Isaiah_Washington.JPG/330px-Isaiah_Washington.JPG",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Cardiothoracic Surgeon"
@@ -16216,7 +16451,9 @@
   "kind": "surgeon",
   "name": "Lucas Adams",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/ff/23x04-3.jpg/revision/latest?cb=20261102192215",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -16518,7 +16755,7 @@
    "outcome": "lived",
    "patient": "Doug",
    "patientSlugs": [],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/dc/323Doug.png/revision/latest?cb=20220527183306",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Alternative Medicine"
@@ -16528,7 +16765,15 @@
   "kind": "doctor",
   "name": "Pete Wilder",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/90/PP5x10-14.jpg/revision/latest?cb=20171205204222",
+  "photo": {
+   "actor": "Tim Daly",
+   "author": "Colleen Sturtevant",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Tim_Daly_2025_Colleen_Sturtevant-1_(cropped).jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Tim_Daly_2025_Colleen_Sturtevant-1_%28cropped%29.jpg/330px-Tim_Daly_2025_Colleen_Sturtevant-1_%28cropped%29.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Alternative Medicine Specialist",
@@ -16728,7 +16973,7 @@
    "patientSlugs": [
     "dean-parson"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/aa/14x07DeanParson.png/revision/latest?cb=20171110093144",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Neurosurgery",
@@ -16814,7 +17059,9 @@
   "kind": "surgeon",
   "name": "Taryn Helm",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/88/22x06-3.jpg/revision/latest?cb=20251111210047",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending General Surgeon"
@@ -17062,7 +17309,15 @@
   "kind": "surgeon",
   "name": "Shane Ross",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9f/10x06-12.jpg/revision/latest?cb=20131008031724",
+  "photo": {
+   "actor": "Gaius Charles",
+   "author": "Gage Skidmore",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Gaius_Charles_by_Gage_Skidmore.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Gaius_Charles_by_Gage_Skidmore.jpg/330px-Gaius_Charles_by_Gage_Skidmore.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -17202,7 +17457,7 @@
    "patientSlugs": [
     "samantha-morgan"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b2/9x08SamanthaMorgan.png/revision/latest?cb=20140716054317",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Cardiothoracic Surgery"
@@ -17311,7 +17566,9 @@
   "kind": "surgeon",
   "name": "Leah Murphy",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e0/13x07-13.jpg/revision/latest?cb=20161026030523",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -17518,7 +17775,15 @@
   "kind": "surgeon",
   "name": "Mika Yasuda",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1b/21x04-4.jpg/revision/latest?cb=20241011233032",
+  "photo": {
+   "actor": "Midori Francis",
+   "author": "Pointeblonde3",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Midori_Francis_in_2026.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Midori_Francis_in_2026.jpg/330px-Midori_Francis_in_2026.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [
@@ -17642,7 +17907,7 @@
    "patientSlugs": [
     "loretta-brown"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/85/12x07LorettaBrown.png/revision/latest?cb=20151116213205",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Cardiothoracic Surgery"
@@ -17652,7 +17917,15 @@
   "kind": "surgeon",
   "name": "Nathan Riggs",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/40/14x01-2.jpg/revision/latest?cb=20170911191756",
+  "photo": {
+   "actor": "Martin Henderson",
+   "author": "Msmidha",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:MartinhEN.jpg"
+  },
+  "picture": "https://upload.wikimedia.org/wikipedia/commons/1/1f/MartinhEN.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Cardiothoracic Surgeon"
@@ -17844,7 +18117,15 @@
   "kind": "doctor",
   "name": "Sheldon Wallace",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1e/PP6x09-15.jpg/revision/latest?cb=20150216000710",
+  "photo": {
+   "actor": "Brian Benben",
+   "author": "AMY B. BOMBASSARO",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Brian_Benben.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Brian_Benben.jpg/330px-Brian_Benben.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Psychiatrist"
@@ -17963,7 +18244,15 @@
   "kind": "surgeon",
   "name": "Erica Hahn",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4a/5x01-29.jpg/revision/latest?cb=20140924120705",
+  "photo": {
+   "actor": "Brooke Smith",
+   "author": "San Francisco Public Library",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Brooke_Smith_(born_1967)_in_the_video_%27Dialogue_%E2%80%93_Brooke_Smith_and_Laura_Albert,_Sunday_Matinee%27.png"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Brooke_Smith_%28born_1967%29_in_the_video_%27Dialogue_%E2%80%93_Brooke_Smith_and_Laura_Albert%2C_Sunday_Matinee%27.png/330px-Brooke_Smith_%28born_1967%29_in_the_video_%27Dialogue_%E2%80%93_Brooke_Smith_and_Laura_Albert%2C_Sunday_Matinee%27.png",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Cardiothoracic Surgeon"
@@ -18164,7 +18453,7 @@
    "patientSlugs": [
     "addison-forbes-montgomery"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c3/22x10-3.jpg/revision/latest?cb=20260126212839",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Kate_Walsh_-_Romy_2013_a.jpg/330px-Kate_Walsh_-_Romy_2013_a.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 3x24",
@@ -18815,7 +19104,15 @@
   "kind": "doctor",
   "name": "Naomi Bennett",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3d/PP4x15-17.jpg/revision/latest?cb=20150312005046",
+  "photo": {
+   "actor": "Audra McDonald",
+   "author": "Arts at MIT",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:AudraSexySmileMcDonald.png"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/AudraSexySmileMcDonald.png/330px-AudraSexySmileMcDonald.png",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Reproductive Endocrinologist and Infertility Specialist"
@@ -18994,7 +19291,7 @@
    "patientSlugs": [
     "peggy-knox"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/S196x05PeggyKnox.png/revision/latest?cb=20230409090320",
+   "picture": null,
    "seenAgain": [
     {
      "episodeKey": "GA 14x18",
@@ -19041,7 +19338,15 @@
   "kind": "surgeon",
   "name": "Carina DeLuca",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ad/S197x07-62.jpg/revision/latest?cb=20240511113139",
+  "photo": {
+   "actor": "Stefania Spampinato",
+   "author": "France - Roster Con",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Stefania_Spampinato_en_2022.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Stefania_Spampinato_en_2022.jpg/330px-Stefania_Spampinato_en_2022.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending OB/GYN"
@@ -19342,7 +19647,15 @@
   "kind": "surgeon",
   "name": "Nicole Herman",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e6/14x23-9.jpg/revision/latest?cb=20180511221954",
+  "photo": {
+   "actor": "Geena Davis",
+   "author": "Kevin Paul",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Geena_Davis_at_53rd_Saturn_Awards_2026-01.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Geena_Davis_at_53rd_Saturn_Awards_2026-01.jpg/330px-Geena_Davis_at_53rd_Saturn_Awards_2026-01.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [
@@ -19539,7 +19852,7 @@
    "patientSlugs": [
     "amelia-shepherd"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5b/23x01-11.jpg/revision/latest?cb=20261006001257",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Caterina_Scorsone_Star_Wars_The_Force_Awakens_premiere.jpg/330px-Caterina_Scorsone_Star_Wars_The_Force_Awakens_premiere.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 14x4",
@@ -20455,7 +20768,15 @@
   "kind": "surgeon",
   "name": "Tom Koracick",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/58/19x05-12.jpg/revision/latest?cb=20221026020838",
+  "photo": {
+   "actor": "Greg Germann",
+   "author": "U.S. Army National Guard photo by Spc. Kevin T. Brown Jr.",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Greg_Germann_2022.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Greg_Germann_2022.jpg/330px-Greg_Germann_2022.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Neurosurgeon"
@@ -20608,7 +20929,7 @@
    "patientSlugs": [
     "jamie-caldwell"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/34/16x09JamieCaldwell.png/revision/latest?cb=20191123071829",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "General Surgery",
@@ -20619,7 +20940,9 @@
   "kind": "surgeon",
   "name": "Cormac Hayes",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/89/18x09-12.jpg/revision/latest?cb=20220225041022",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Pediatric Surgeon"
@@ -20756,7 +21079,7 @@
    "patientSlugs": [
     "addison-forbes-montgomery"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c3/22x10-3.jpg/revision/latest?cb=20260126212839",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Kate_Walsh_-_Romy_2013_a.jpg/330px-Kate_Walsh_-_Romy_2013_a.jpg",
    "seenAgain": [
     {
      "episodeKey": "PP 5x2",
@@ -20987,7 +21310,15 @@
   "kind": "doctor",
   "name": "Jake Reilly",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/da/PP6x03-9.jpg/revision/latest?cb=20140905182937",
+  "photo": {
+   "actor": "Benjamin Bratt",
+   "author": "Kevin Payravi",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Benjamin_Bratt_at_the_2024_Toronto_International_Film_Festival_(cropped).jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Benjamin_Bratt_at_the_2024_Toronto_International_Film_Festival_%28cropped%29.jpg/330px-Benjamin_Bratt_at_the_2024_Toronto_International_Film_Festival_%28cropped%29.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Reproductive Endocrinologist and Infertility Specialist",
@@ -21077,7 +21408,7 @@
    "patientSlugs": [
     "nisha-chopri"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ec/15x01NishaChopri.png/revision/latest?cb=20180930090034",
+   "picture": null,
    "seenAgain": [
     {
      "episodeKey": "GA 15x2",
@@ -21095,7 +21426,9 @@
   "kind": "surgeon",
   "name": "Nico Kim",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f3/20x03-29.jpg/revision/latest?cb=20240329122003",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Orthopedic Surgeon"
@@ -21200,7 +21533,7 @@
    "patientSlugs": [
     "dani-spencer"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c0/22x01-20.jpg/revision/latest?cb=20251010053819",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Jade_Pettyjohn_2016.jpg/330px-Jade_Pettyjohn_2016.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 22x6",
@@ -21285,7 +21618,15 @@
   "kind": "surgeon",
   "name": "Wes Bryant",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/40/22x16-6.jpg/revision/latest?cb=20260328183842",
+  "photo": {
+   "actor": "Trevor Jackson",
+   "author": "The Grio",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Trevor_Jackson_2018.png"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Trevor_Jackson_2018.png/330px-Trevor_Jackson_2018.png",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Intern"
@@ -21467,7 +21808,7 @@
    "patientSlugs": [
     "rob-mays"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e2/9x04RobMays.png/revision/latest?cb=20130519074628",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "General Surgery"
@@ -21576,7 +21917,15 @@
   "kind": "surgeon",
   "name": "Heather Brooks",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5c/10x01HeatherBrooks.png/revision/latest?cb=20130928174225",
+  "photo": {
+   "actor": "Tina Majorino",
+   "author": "Gage Skidmore",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Tina_Majorino_by_Gage_Skidmore.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Tina_Majorino_by_Gage_Skidmore.jpg/330px-Tina_Majorino_by_Gage_Skidmore.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Intern"
@@ -21776,7 +22125,15 @@
   "kind": "surgeon",
   "name": "Nick Marsh",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c3/NickMarshS22-2.jpg/revision/latest?cb=20251008210228",
+  "photo": {
+   "actor": "Scott Speedman",
+   "author": "Gordon Correll",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Scott_Speedman_(16097448059).jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Scott_Speedman_%2816097448059%29.jpg/330px-Scott_Speedman_%2816097448059%29.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Transplant Surgeon"
@@ -21935,7 +22292,15 @@
   "kind": "surgeon",
   "name": "Dahlia Qadri",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5a/15x22-18.jpg/revision/latest?cb=20190412014701",
+  "photo": {
+   "actor": "Sophia Taylor Ali",
+   "author": "Mac Mark Mocha",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Sophia_Ali.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Sophia_Ali.jpg/330px-Sophia_Ali.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -22289,7 +22654,7 @@
    "patientSlugs": [
     "ryan"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/66/805Ryan.png/revision/latest?cb=20130705221545",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Plastic Surgery",
@@ -22300,7 +22665,15 @@
   "kind": "surgeon",
   "name": "Catherine Fox",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/56/23x01-13.jpg/revision/latest?cb=20261006001253",
+  "photo": {
+   "actor": "Debbie Allen",
+   "author": "Croes, Rob C. for Anefo",
+   "licence": "CC BY-SA 3.0 nl",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/nl/deed.en",
+   "source": "https://commons.wikimedia.org/wiki/File:Debbie_Allen_1983.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Debbie_Allen_1983.jpg/330px-Debbie_Allen_1983.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Urologist",
@@ -22433,7 +22806,7 @@
    "patientSlugs": [
     "claude-markham"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a9/14x08ClaudeMarkham.png/revision/latest?cb=20171118091340",
+   "picture": null,
    "seenAgain": [
     {
      "episodeKey": "GA 14x9",
@@ -22525,7 +22898,9 @@
   "kind": "surgeon",
   "name": "Casey Parker",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/27/S193x01-19.jpg/revision/latest?cb=20200111042837",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -22636,7 +23011,7 @@
    "patientSlugs": [
     "malan-vasconcellos"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/25/20x03MalanVasconcellos.png/revision/latest?cb=20240509070019",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Neurosurgery",
@@ -22647,7 +23022,15 @@
   "kind": "surgeon",
   "name": "Monica Beltran",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/57/21x16-6.jpg/revision/latest?cb=20250423174644",
+  "photo": {
+   "actor": "Natalie Morales",
+   "author": "Rach from Tadcaster, York, England",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Natalie_Morales,_San_Diego_Comic_Con_2009.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Natalie_Morales%2C_San_Diego_Comic_Con_2009.jpg/330px-Natalie_Morales%2C_San_Diego_Comic_Con_2009.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Pediatric Surgeon"
@@ -22710,7 +23093,7 @@
    "patientSlugs": [
     "derek-shepherd"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/11x21-4.jpg/revision/latest?cb=20150423224437",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Patrick_Dempsey_2016.jpg/330px-Patrick_Dempsey_2016.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 11x22",
@@ -22768,7 +23151,15 @@
   "kind": "surgeon",
   "name": "Penelope Blake",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e2/12x21-3.jpg/revision/latest?cb=20160411224119",
+  "photo": {
+   "actor": "Samantha Sloyan",
+   "author": "Gabriel Hutchinson",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2026_Toronto_International_Film_Festival_-_%22Carrie%22_Premiere_06_(cropped).jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/2026_Toronto_International_Film_Festival_-_%22Carrie%22_Premiere_06_%28cropped%29.jpg/330px-2026_Toronto_International_Film_Festival_-_%22Carrie%22_Premiere_06_%28cropped%29.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -22895,7 +23286,7 @@
    "patientSlugs": [
     "henry-flynn"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/401HenryFlyn.png/revision/latest?cb=20220526102219",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Neurosurgery"
@@ -23087,7 +23478,9 @@
   "kind": "surgeon",
   "name": "Steve Mostow",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/76/5x08-4.jpg/revision/latest?cb=20180402072017",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -23200,7 +23593,7 @@
    "patientSlugs": [
     "joan-paulson"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1d/11x23JoanPaulson.png/revision/latest?cb=20150516205458",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Heather_Matarazzo_%2855268200558%29_%28cropped%29.jpg/330px-Heather_Matarazzo_%2855268200558%29_%28cropped%29.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 11x25",
@@ -23306,7 +23699,9 @@
   "kind": "surgeon",
   "name": "Isaac Cross",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/18/12x04-28.jpg/revision/latest?cb=20151002230124",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Intern"
@@ -23398,7 +23793,7 @@
    "patientSlugs": [
     "meredith-grey"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Ellen_Pompeo_LF.JPG/330px-Ellen_Pompeo_LF.JPG",
    "seenAgain": [
     {
      "episodeKey": "GA 4x13",
@@ -25404,7 +25799,15 @@
   "kind": "doctor",
   "name": "Katharine Wyatt",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/cc/4x13-3.jpg/revision/latest?cb=20171015072623",
+  "photo": {
+   "actor": "Amy Madigan",
+   "author": "Greg2600",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Amy_Madigan_(40389212382).jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Amy_Madigan_%2840389212382%29.jpg/330px-Amy_Madigan_%2840389212382%29.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Psychiatrist"
@@ -25455,7 +25858,7 @@
    "patientSlugs": [
     "ava-gutierrez"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/16/16x15AvaGutierrez.png/revision/latest?cb=20200305193631",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "General Surgery"
@@ -25465,7 +25868,9 @@
   "kind": "surgeon",
   "name": "Mabel Tseng",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/01/18x13MabelTseng.png/revision/latest?cb=20230330151541",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -25556,7 +25961,7 @@
    "patientSlugs": [
     "michael-goldman"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4e/6x05MichaelGoldman.png/revision/latest?cb=20130506181953",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Neurosurgery",
@@ -25663,7 +26068,15 @@
   "kind": "surgeon",
   "name": "Reed Adamson",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a8/6x05-9.jpg/revision/latest?cb=20180402174929",
+  "photo": {
+   "actor": "Nora Zehetner",
+   "author": "Stephen Cripps (original), User:optimale (modification)",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Norazehetner1_londonexpo07_cropped.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Norazehetner1_londonexpo07_cropped.jpg/330px-Norazehetner1_londonexpo07_cropped.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -25755,7 +26168,9 @@
   "kind": "surgeon",
   "name": "Toni Wright",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/72/23x01-2.jpg/revision/latest?cb=20261006001307",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Plastic Surgeon"
@@ -25839,7 +26254,9 @@
   "kind": "surgeon",
   "name": "Zander Perez",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d3/ZanderPerezIB.jpg/revision/latest?cb=20211217080741",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -25986,7 +26403,15 @@
   "kind": "surgeon",
   "name": "Dani Spencer",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c0/22x01-20.jpg/revision/latest?cb=20251010053819",
+  "photo": {
+   "actor": "Jade Pettyjohn",
+   "author": "The Paparazzi Gamer [TPG",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Jade_Pettyjohn_2016.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Jade_Pettyjohn_2016.jpg/330px-Jade_Pettyjohn_2016.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Intern"
@@ -26093,7 +26518,7 @@
    "patientSlugs": [
     "rachel-bishop"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/31/12x04RachelBishop.png/revision/latest?cb=20151017113534",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Neurosurgery"
@@ -26192,7 +26617,15 @@
   "kind": "surgeon",
   "name": "Hannah Brody",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4e/16x13-35.jpg/revision/latest?cb=20200201085340",
+  "photo": {
+   "actor": "Vivian Nixon",
+   "author": "Super Festivals from Ft. Lauderdale, USA",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Vivian_Nixon_Photo_Op_GalaxyCon_St._Louis_2025.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Vivian_Nixon_Photo_Op_GalaxyCon_St._Louis_2025.jpg/330px-Vivian_Nixon_Photo_Op_GalaxyCon_St._Louis_2025.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -26272,7 +26705,7 @@
    "patientSlugs": [
     "sok-tep"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/67/22x02SokTep.png/revision/latest?cb=20251027215233",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Cardiothoracic Surgery"
@@ -26316,7 +26749,9 @@
   "kind": "surgeon",
   "name": "Harrison Meade",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/70/22x04-13.jpg/revision/latest?cb=20251024224431",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Intern"
@@ -26391,7 +26826,7 @@
    "patientSlugs": [
     "callie-torres"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d2/12x13-12.jpg/revision/latest?cb=20160413120341",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Sara_Ram%C3%ADrez3.jpg/330px-Sara_Ram%C3%ADrez3.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 7x14",
@@ -27052,7 +27487,15 @@
   "kind": "surgeon",
   "name": "Lucy Fields",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/43/7x21-6.png/revision/latest?cb=20130421140420",
+  "photo": {
+   "actor": "Rachael Taylor",
+   "author": "Eva Rinaldi",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rachael_Taylor_2012.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Rachael_Taylor_2012.jpg/330px-Rachael_Taylor_2012.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending OB/GYN",
@@ -27205,7 +27648,7 @@
    "patientSlugs": [
     "sarah-freemont"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2d/6x05SarahFreemont.png/revision/latest?cb=20130506180103",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Alexie_Gilmore.jpg/330px-Alexie_Gilmore.jpg",
    "seenAgain": [
     {
      "episodeKey": "PP 3x3",
@@ -27317,7 +27760,9 @@
   "kind": "surgeon",
   "name": "Charles Percy",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/33/6x23CharlesPercy.png/revision/latest?cb=20130716104401",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -27396,7 +27841,7 @@
    "patientSlugs": [
     "alex-karev"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/78/16x08-10.jpg/revision/latest?cb=20191029200256",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/JustinChambersMay09.jpg/330px-JustinChambersMay09.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 7x2",
@@ -28563,7 +29008,15 @@
   "kind": "doctor",
   "name": "Andrew Perkins",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4a/7x22AndrewPerkins.png/revision/latest?cb=20130712213352",
+  "photo": {
+   "actor": "James Tupper",
+   "author": "MingleMediaTVNetwork",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:James_Tupper_-_DSC_0091_(cropped).jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/James_Tupper_-_DSC_0091_%28cropped%29.jpg/330px-James_Tupper_-_DSC_0091_%28cropped%29.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Trauma Counselor",
@@ -28816,7 +29269,15 @@
   "kind": "surgeon",
   "name": "Graciella Guzman",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/29/6x05GraciellaGuzman.png/revision/latest?cb=20130506181827",
+  "photo": {
+   "actor": "Gloria Garayua",
+   "author": "Richard Sandoval",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Gloria_Garayua_at_2014_Imagen_Awards.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Gloria_Garayua_at_2014_Imagen_Awards.jpg/330px-Gloria_Garayua_at_2014_Imagen_Awards.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -28900,7 +29361,9 @@
   "kind": "surgeon",
   "name": "Jim Nelson",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3c/6x18JimNelson.png/revision/latest?cb=20130828100518",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Neurosurgeon"
@@ -28955,7 +29418,7 @@
    "patientSlugs": [
     "brian-williams-today-was-a-fairytale"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d7/18x07BrianWilliams.png/revision/latest?cb=20221020183452",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Isaiah_Mustafa_by_Gage_Skidmore.jpg/330px-Isaiah_Mustafa_by_Gage_Skidmore.jpg",
    "seenAgain": [],
    "specialties": [
     "General Surgery"
@@ -28965,7 +29428,15 @@
   "kind": "surgeon",
   "name": "Jordan Wright",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/91/18x10-11.jpg/revision/latest?cb=20220301220710",
+  "photo": {
+   "actor": "Greg Tarzan Davis",
+   "author": "Gabriel Hutchinson",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Greg_Tarzan_Davis_at_the_2025_Cannes_Film_Festival_02.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Greg_Tarzan_Davis_at_the_2025_Cannes_Film_Festival_02.jpg/330px-Greg_Tarzan_Davis_at_the_2025_Cannes_Film_Festival_02.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -29036,7 +29507,7 @@
    "patientSlugs": [
     "ray-lee"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9f/22x03RayLee.png/revision/latest?cb=20251026104634",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Plastic Surgery"
@@ -29046,7 +29517,9 @@
   "kind": "surgeon",
   "name": "Kavita Mohanty",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/78/22x13-2.jpg/revision/latest?cb=20260313225744",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Plastic Surgery Fellow"
@@ -29105,7 +29578,7 @@
    "patientSlugs": [
     "lisa-collis"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8a/7x08LisaCollis.png/revision/latest?cb=20151219164407",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Pediatric Surgery"
@@ -29115,7 +29588,15 @@
   "kind": "surgeon",
   "name": "Robert Stark",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ef/7x08-15.jpg/revision/latest?cb=20180404103240",
+  "photo": {
+   "actor": "Peter MacNicol",
+   "author": "U.S. Army soldier or employee.",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Peter_MacNicol.jpg"
+  },
+  "picture": "https://upload.wikimedia.org/wikipedia/commons/2/27/Peter_MacNicol.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Pediatric Surgeon"
@@ -29228,7 +29709,7 @@
    "patientSlugs": [
     "timothy-miller"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8e/508TimothyMiller.png/revision/latest?cb=20201117171439",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Ed_Lauter.jpg/330px-Ed_Lauter.jpg",
    "seenAgain": [],
    "specialties": [
     "Neurosurgery",
@@ -29422,7 +29903,15 @@
   "kind": "surgeon",
   "name": "Sadie Harris",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d7/5x08-13.jpg/revision/latest?cb=20180402072516",
+  "photo": {
+   "actor": "Melissa George",
+   "author": "Porter Hovey at http://www.porterhovey.com/",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:MelissaGeorgeJun09.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/MelissaGeorgeJun09.jpg/330px-MelissaGeorgeJun09.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [
@@ -29505,7 +29994,7 @@
    "patientSlugs": [
     "val-ashton"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f5/17x03ValAshton.png/revision/latest?cb=20201129141555",
+   "picture": null,
    "seenAgain": [
     {
      "episodeKey": "GA 17x7",
@@ -29593,7 +30082,9 @@
   "kind": "surgeon",
   "name": "Reza Khan",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/17x03RezaKhan.png/revision/latest?cb=20201129141526",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -29853,7 +30344,9 @@
   "kind": "surgeon",
   "name": "Ryan Spalding",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/77/6x05Ryan.png/revision/latest?cb=20130506180709",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -29928,7 +30421,7 @@
    "patientSlugs": [
     "marcella-diaz"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/aa/17x10MarcellaDiaz.png/revision/latest?cb=20210411183355",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Cardiothoracic Surgery"
@@ -30010,7 +30503,9 @@
   "kind": "surgeon",
   "name": "Sara Ortiz",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/6e/18x02-16.jpg/revision/latest?cb=20211008053930",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -30166,7 +30661,7 @@
    "patientSlugs": [
     "wade-foltz"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/17/16x02WadeFoltz.png/revision/latest?cb=20191004204841",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "General Surgery"
@@ -30176,7 +30671,9 @@
   "kind": "surgeon",
   "name": "Blake Simms",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/07/16x13-38.jpg/revision/latest?cb=20200201085427",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -30270,7 +30767,9 @@
   "kind": "surgeon",
   "name": "Eliza Minnick",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5f/13x14-4.jpg/revision/latest?cb=20170211000438",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Sports Medicine Orthopedic Surgeon",
@@ -30351,7 +30850,7 @@
    "outcome": "lived",
    "patient": "Curtis and Sally Donovan",
    "patientSlugs": [],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/36/PP306CurtisDonovan.png/revision/latest?cb=20130915174845",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Medical Genetics",
@@ -30362,7 +30861,15 @@
   "kind": "doctor",
   "name": "Gabriel Fife",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/41/PP4x22-22.jpg/revision/latest?cb=20150212023115",
+  "photo": {
+   "actor": "Michael Patrick Thornton",
+   "author": "Sarran Hamilton",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Michael_Patrick_Thornton_-_Being_Heumann_-_TIFF_2026-17.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Michael_Patrick_Thornton_-_Being_Heumann_-_TIFF_2026-17.jpg/330px-Michael_Patrick_Thornton_-_Being_Heumann_-_TIFF_2026-17.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Medical Geneticist"
@@ -30433,7 +30940,7 @@
    "patientSlugs": [
     "jaclyn-werlein"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/25/11x05JaclynWerlein.png/revision/latest?cb=20141025101644",
+   "picture": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Chriselle_Almeida.jpg",
    "seenAgain": [],
    "specialties": [
     "Fetal Surgery"
@@ -30443,7 +30950,15 @@
   "kind": "surgeon",
   "name": "Graham Maddox",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/09/11x08GrahamMaddox.png/revision/latest?cb=20141204181659",
+  "photo": {
+   "actor": "Nick D'Agosto",
+   "author": "© Nigel Horsley",
+   "licence": "CC BY-SA 1.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/1.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Nicholas_D%27Agosto_filming_Final_Destination_5_in_Vancouver,_October_2010.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Nicholas_D%27Agosto_filming_Final_Destination_5_in_Vancouver%2C_October_2010.jpg/330px-Nicholas_D%27Agosto_filming_Final_Destination_5_in_Vancouver%2C_October_2010.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "OB/GYN Resident"
@@ -30502,7 +31017,7 @@
    "patientSlugs": [
     "joey"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/401Joey.png/revision/latest?cb=20220526093016",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "General Surgery"
@@ -30694,7 +31209,9 @@
   "kind": "surgeon",
   "name": "Laura",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/6d/511InternLaura.png/revision/latest?cb=20220517140358",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -30801,7 +31318,7 @@
    "patientSlugs": [
     "nancy-walters"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3e/401NancyWalters.png/revision/latest?cb=20220525174051",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Plastic Surgery"
@@ -30993,7 +31510,9 @@
   "kind": "surgeon",
   "name": "Megan Nowland",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/02/6x13MeganMostow.png/revision/latest?cb=20130822074543",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -31065,7 +31584,7 @@
    "patientSlugs": [
     "joan-paulson"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1d/11x23JoanPaulson.png/revision/latest?cb=20150516205458",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Heather_Matarazzo_%2855268200558%29_%28cropped%29.jpg/330px-Heather_Matarazzo_%2855268200558%29_%28cropped%29.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 11x25",
@@ -31171,7 +31690,15 @@
   "kind": "surgeon",
   "name": "Mitchell Spencer",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/31/12x04-29.jpg/revision/latest?cb=20151002230125",
+  "photo": {
+   "actor": "Joe Dinicol",
+   "author": "christopherharte",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Joe_Dinicol_TIFF08.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Joe_Dinicol_TIFF08.jpg/330px-Joe_Dinicol_TIFF08.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Intern"
@@ -31276,7 +31803,7 @@
    "patientSlugs": [
     "joey"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/401Joey.png/revision/latest?cb=20220526093016",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "General Surgery"
@@ -31468,7 +31995,9 @@
   "kind": "surgeon",
   "name": "Pierce Halley",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ad/505InternPierce.png/revision/latest?cb=20220517140916",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [
@@ -31528,7 +32057,7 @@
    "patientSlugs": [
     "izzie-stevens"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/35/6x12-18.jpg/revision/latest?cb=20180403085425",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Katherine_Heigl_at_27_Dresses_Premiere_17_%28cropped%29.jpg/330px-Katherine_Heigl_at_27_Dresses_Premiere_17_%28cropped%29.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 5x19",
@@ -31665,7 +32194,15 @@
   "kind": "surgeon",
   "name": "Rebecca Swender",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/89/5x23-6.jpg/revision/latest?cb=20180402130243",
+  "photo": {
+   "actor": "Kimberly Elise",
+   "author": "Mingle MediaTV",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kimberly_Elise.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Kimberly_Elise.jpg/330px-Kimberly_Elise.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Surgical Oncologist"
@@ -31783,7 +32320,7 @@
    "patientSlugs": [
     "dean-parson"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/aa/14x07DeanParson.png/revision/latest?cb=20171110093144",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Neurosurgery",
@@ -31869,7 +32406,9 @@
   "kind": "surgeon",
   "name": "Vikram Roy",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f4/15x03-54.jpg/revision/latest?cb=20181005191013",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [
@@ -32028,7 +32567,9 @@
   "kind": "surgeon",
   "name": "James Chee",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ce/17x12-8.jpg/revision/latest?cb=20210401000753",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -32108,7 +32649,15 @@
   "kind": "surgeon",
   "name": "Jeff Russell",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ac/9x18-14.jpg/revision/latest?cb=20130717123925",
+  "photo": {
+   "actor": "Dominic Hoffman",
+   "author": "Rosiestep",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Dominic_Hoffman_at_LA_Times_Festival_of_Books_2025_(crop).jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Dominic_Hoffman_at_LA_Times_Festival_of_Books_2025_%28crop%29.jpg/330px-Dominic_Hoffman_at_LA_Times_Festival_of_Books_2025_%28crop%29.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Cardiothoracic Surgeon"
@@ -32165,7 +32714,7 @@
    "patientSlugs": [
     "claire-solomon"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1a/215ClaireSolomon.png/revision/latest?cb=20220518142038",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Leisha_Hailey_1.JPG/330px-Leisha_Hailey_1.JPG",
    "seenAgain": [],
    "specialties": [
     "Unspecified"
@@ -32175,7 +32724,9 @@
   "kind": "doctor",
   "name": "Jeremy Bennett",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a1/404ERResident.png/revision/latest?cb=20220514140428",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Emergency Medicine Resident"
@@ -32420,7 +32971,9 @@
   "kind": "surgeon",
   "name": "Leo Byrider",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/18/518InternLeo.png/revision/latest?cb=20220517140734",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -32652,7 +33205,7 @@
    "patientSlugs": [
     "tyler-burdeaux"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/14x05TylerBurdeaux.png/revision/latest?cb=20171030160437",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Trauma Surgery"
@@ -32662,7 +33215,15 @@
   "kind": "surgeon",
   "name": "Megan Hunt",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a6/18x06-5.jpg/revision/latest?cb=20211110201927",
+  "photo": {
+   "actor": "Bridget Regan",
+   "author": "Gage Skidmore from Peoria, AZ, United States of America",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Bridget_Regan_(36115995281)_(cropped).jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Bridget_Regan_%2836115995281%29_%28cropped%29.jpg/330px-Bridget_Regan_%2836115995281%29_%28cropped%29.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Trauma Surgeon"
@@ -32928,7 +33489,9 @@
   "kind": "surgeon",
   "name": "Claire",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/86/505InternClaire.png/revision/latest?cb=20220517141115",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -32984,7 +33547,7 @@
    "patientSlugs": [
     "henry-flynn"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/401HenryFlyn.png/revision/latest?cb=20220526102219",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Neurosurgery"
@@ -33176,7 +33739,9 @@
   "kind": "surgeon",
   "name": "Dani Mandvi",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b2/515InternDani.png/revision/latest?cb=20220517140525",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -33248,7 +33813,9 @@
   "kind": "doctor",
   "name": "Devika Kasliwal",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5a/22x07DevikaKasliwal.png/revision/latest?cb=20260407125234",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Neonatologist"
@@ -33313,7 +33880,15 @@
   "kind": "doctor",
   "name": "Eric Rodriguez",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/04/PP4x12-6.png/revision/latest?cb=20130516203628",
+  "photo": {
+   "actor": "Cristián de la Fuente",
+   "author": "Seketelsen",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Cristian_for_Wiki.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Cristian_for_Wiki.jpg/330px-Cristian_for_Wiki.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Oncologist"
@@ -33376,7 +33951,7 @@
    "patientSlugs": [
     "nancy-walters"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3e/401NancyWalters.png/revision/latest?cb=20220525174051",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Plastic Surgery"
@@ -33568,7 +34143,9 @@
   "kind": "surgeon",
   "name": "Lucy",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c7/401InternLucy.png/revision/latest?cb=20220521111722",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Intern"
@@ -33720,7 +34297,15 @@
   "kind": "surgeon",
   "name": "Sam Bello",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7d/14x19-3.jpg/revision/latest?cb=20180402231432",
+  "photo": {
+   "actor": "Jeanine Mason",
+   "author": "Kevin Paul",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeanine_Mason_-_Cross.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Jeanine_Mason_-_Cross.jpg/330px-Jeanine_Mason_-_Cross.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Intern"
@@ -33795,7 +34380,7 @@
    "patientSlugs": [
     "claire-solomon"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1a/215ClaireSolomon.png/revision/latest?cb=20220518142038",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Leisha_Hailey_1.JPG/330px-Leisha_Hailey_1.JPG",
    "seenAgain": [],
    "specialties": [
     "Unspecified"
@@ -33805,7 +34390,15 @@
   "kind": "surgeon",
   "name": "Sydney Heron",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f7/SydneyHeronIB.jpeg/revision/latest?cb=20240929081026",
+  "photo": {
+   "actor": "Kali Rocha",
+   "author": "Raven Underwood",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Kali_Rocha_in_Detroit.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Kali_Rocha_in_Detroit.jpg/330px-Kali_Rocha_in_Detroit.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending General Surgeon"
@@ -33866,7 +34459,7 @@
    "patientSlugs": [
     "meredith-grey"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Ellen_Pompeo_LF.JPG/330px-Ellen_Pompeo_LF.JPG",
    "seenAgain": [
     {
      "episodeKey": "GA 9x24",
@@ -35272,7 +35865,15 @@
   "kind": "surgeon",
   "name": "Connie Ryan",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a2/9x23Connie.png/revision/latest?cb=20130514165247",
+  "photo": {
+   "actor": "LisaGay Hamilton",
+   "author": "Peabody Awards",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lisa_Gay_Hamilton_2010.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Lisa_Gay_Hamilton_2010.jpg/330px-Lisa_Gay_Hamilton_2010.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending OB/GYN"
@@ -35334,7 +35935,7 @@
    "patientSlugs": [
     "len"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/69/16x04Len.png/revision/latest?cb=20191018150110",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Pediatric Surgery",
@@ -35345,7 +35946,9 @@
   "kind": "surgeon",
   "name": "Doug Miller",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a6/16x04-4.jpg/revision/latest?cb=20191001071553",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Intern"
@@ -35400,7 +36003,7 @@
    "patientSlugs": [
     "meredith-grey"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Ellen_Pompeo_LF.JPG/330px-Ellen_Pompeo_LF.JPG",
    "seenAgain": [
     {
      "episodeKey": "GA 9x3",
@@ -36911,7 +37514,9 @@
   "kind": "doctor",
   "name": "Dr. Krieger",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4b/9x02BoiseChief.png/revision/latest?cb=20130311092946",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Chief of Surgery",
@@ -36974,7 +37579,7 @@
    "patientSlugs": [
     "bryce-johnson"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0f/1x02BryceJohnson.png/revision/latest?cb=20220524170313",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Cardiothoracic Surgery"
@@ -36984,7 +37589,15 @@
   "kind": "surgeon",
   "name": "Elizabeth Chen",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f6/6x11ElizabethChen.png/revision/latest?cb=20130728083719",
+  "photo": {
+   "actor": "Kerri Higuchi",
+   "author": "Aubrey Gemignani",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:John_Cho_in_2018.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/John_Cho_in_2018.jpg/330px-John_Cho_in_2018.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending OB/GYN"
@@ -37459,7 +38072,7 @@
    "patientSlugs": [
     "phillip-nichols"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a1/6x15PhillipNichols.png/revision/latest?cb=20130822135158",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "General Surgery"
@@ -37469,7 +38082,15 @@
   "kind": "surgeon",
   "name": "Ellis Grey",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/52/EllisGreyIB.png/revision/latest?cb=20140712184607",
+  "photo": {
+   "actor": "Kate Burton",
+   "author": "PhilipRomanoPhoto",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:KateBurton-byPhilipRomano.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/KateBurton-byPhilipRomano.jpg/330px-KateBurton-byPhilipRomano.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending General Surgeon",
@@ -37571,7 +38192,15 @@
   "kind": "surgeon",
   "name": "Jason Myers",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/eb/JasonMyersIB.png/revision/latest?cb=20131027133042",
+  "photo": {
+   "actor": "Charles Michael Davis",
+   "author": "iDominick",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Charles_Michael_Davis_at_PaleyFest_2014.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Charles_Michael_Davis_at_PaleyFest_2014.jpg/330px-Charles_Michael_Davis_at_PaleyFest_2014.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "OB/GYN Resident"
@@ -37634,7 +38263,7 @@
    "patientSlugs": [
     "brad-dimarco"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ca/S195x01BradDiMarco.png/revision/latest?cb=20220811210830",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "General Surgery",
@@ -37645,7 +38274,15 @@
   "kind": "surgeon",
   "name": "Michelle Lin",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c1/18x10-10.jpg/revision/latest?cb=20220301220608",
+  "photo": {
+   "actor": "Lynn Chen",
+   "author": "Criticologos",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lynn_Chen_on_Criticologos.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Lynn_Chen_on_Criticologos.jpg/330px-Lynn_Chen_on_Criticologos.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Head of Plastic Surgery",
@@ -37901,7 +38538,9 @@
   "kind": "surgeon",
   "name": "Mitch",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/68/403InternMitch.png/revision/latest?cb=20201117162315",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Intern"
@@ -37984,7 +38623,7 @@
    "patientSlugs": [
     "hunter-chapman"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/74/403HunterChapman.png/revision/latest?cb=20220526104954",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Neurosurgery"
@@ -38176,7 +38815,9 @@
   "kind": "surgeon",
   "name": "Norman Shales",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a2/4x04-6.jpg/revision/latest?cb=20180331180519",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Psychiatry Intern"
@@ -38243,7 +38884,7 @@
    "patientSlugs": [
     "jo-wilson"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b5/JoWilsonS22-2.jpg/revision/latest?cb=20251008202340",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Camilla_Luddington_-_2014_%28cropped%29.jpg/330px-Camilla_Luddington_-_2014_%28cropped%29.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 21x10",
@@ -38419,7 +39060,9 @@
   "kind": "surgeon",
   "name": "Scott Marcus",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/85/21x13-7.jpg/revision/latest?cb=20250329133854",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "OB/GYN Resident"
@@ -38478,7 +39121,7 @@
    "patientSlugs": [
     "clay-bedonie"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/19/508ClayBedonie.png/revision/latest?cb=20220521183233",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Cardiothoracic Surgery"
@@ -38488,7 +39131,15 @@
   "kind": "surgeon",
   "name": "Virginia Dixon",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d4/5x10-14.jpg/revision/latest?cb=20180401115500",
+  "photo": {
+   "actor": "Mary McDonnell",
+   "author": "John Manard",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mary_McDonnell_Dragon_Con_September_5_2026_0335.JPG"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Mary_McDonnell_Dragon_Con_September_5_2026_0335.JPG/330px-Mary_McDonnell_Dragon_Con_September_5_2026_0335.JPG",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Cardiothoracic Surgeon"
@@ -38559,7 +39210,7 @@
    "patientSlugs": [
     "veronica-diaz"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/98/17x10VeronicaDiaz.png/revision/latest?cb=20210411183456",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Seychelle_Gabriel_by_Gage_Skidmore.jpg/330px-Seychelle_Gabriel_by_Gage_Skidmore.jpg",
    "seenAgain": [],
    "specialties": [
     "Cardiothoracic Surgery",
@@ -38642,7 +39293,15 @@
   "kind": "surgeon",
   "name": "Alma Ortiz",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b8/17x11AlmaOrtiz.png/revision/latest?cb=20210411075049",
+  "photo": {
+   "actor": "Lisa Vidal",
+   "author": "Hispanic Lifestyle",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Lisa_Vidal.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Lisa_Vidal.jpg/330px-Lisa_Vidal.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -38706,7 +39365,7 @@
    "patientSlugs": [
     "joan-paulson"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1d/11x23JoanPaulson.png/revision/latest?cb=20150516205458",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Heather_Matarazzo_%2855268200558%29_%28cropped%29.jpg/330px-Heather_Matarazzo_%2855268200558%29_%28cropped%29.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 11x25",
@@ -38812,7 +39471,9 @@
   "kind": "surgeon",
   "name": "Audrey Shaw",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/85/11x24-33.jpg/revision/latest?cb=20150515230551",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Intern"
@@ -38882,7 +39543,7 @@
    "outcome": "lived",
    "patient": "David Holcomb",
    "patientSlugs": [],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9e/21x08-9.jpg/revision/latest?cb=20241122061112",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "General Surgery",
@@ -38894,7 +39555,15 @@
   "kind": "doctor",
   "name": "Cass Beckman",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ad/22x18-4.jpg/revision/latest?cb=20260502004708",
+  "photo": {
+   "actor": "Sophia Bush",
+   "author": "Jay Dixit",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:2024-03-08_SXSW-2024_Variety-comedy-awards_04645_(cropped).jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/2024-03-08_SXSW-2024_Variety-comedy-awards_04645_%28cropped%29.jpg/330px-2024-03-08_SXSW-2024_Variety-comedy-awards_04645_%28cropped%29.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Trauma Surgeon"
@@ -38957,7 +39626,7 @@
    "patientSlugs": [
     "andrew-deluca"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e1/17x09-15.jpg/revision/latest?cb=20210326103633",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Giacomo_Gianniotti_%28cropped%29.jpg/330px-Giacomo_Gianniotti_%28cropped%29.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 16x18",
@@ -39078,7 +39747,9 @@
   "kind": "doctor",
   "name": "Cynthia Cole",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d7/16x17-19.jpg/revision/latest?cb=20200228044242",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Psychiatrist"
@@ -39129,7 +39800,7 @@
    "patientSlugs": [
     "mrs-borsokowski"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c4/504Mrs.Dorsokowski.png/revision/latest?cb=20220521182818",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Plastic Surgery"
@@ -39139,7 +39810,9 @@
   "kind": "surgeon",
   "name": "Daisy Pepman",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f8/5x04-55.jpg/revision/latest?cb=20141108150742",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Dermatology Resident"
@@ -39221,7 +39894,9 @@
   "kind": "surgeon",
   "name": "David Beckman",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ed/21x06DavidBeckman.png/revision/latest?cb=20250219224901",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Cardiothoracic Surgeon"
@@ -39268,7 +39943,7 @@
    "patientSlugs": [
     "amelia-shepherd"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5b/23x01-11.jpg/revision/latest?cb=20261006001257",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Caterina_Scorsone_Star_Wars_The_Force_Awakens_premiere.jpg/330px-Caterina_Scorsone_Star_Wars_The_Force_Awakens_premiere.jpg",
    "seenAgain": [
     {
      "episodeKey": "PP 5x10",
@@ -40714,7 +41389,9 @@
   "kind": "doctor",
   "name": "Dr. Dave",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2f/PP5x09DrDave.png/revision/latest?cb=20140127001554",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Therapist"
@@ -40765,7 +41442,7 @@
    "patientSlugs": [
     "roy-henley"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c4/705RoyHenley.png/revision/latest?cb=20130822031650",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Cardiothoracic Surgery"
@@ -40775,7 +41452,9 @@
   "kind": "surgeon",
   "name": "Dr. McQueen",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e1/812Dr.McQueen.png/revision/latest?cb=20130709043322",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Cardiothoracic Surgery Fellow"
@@ -40834,7 +41513,9 @@
   "kind": "surgeon",
   "name": "Dr. Ramsey",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/6a/9x02DrRamsey.png/revision/latest?cb=20130311092403",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Neurosurgeon"
@@ -40919,7 +41600,9 @@
   "kind": "surgeon",
   "name": "Logan",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/815InternLogan.png/revision/latest?cb=20130721044153",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Intern"
@@ -40977,7 +41660,7 @@
    "outcome": "lived",
    "patient": "Charlie Abbott",
    "patientSlugs": [],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/11/11x21CharlieAbbott.png/revision/latest?cb=20150427014307",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Emergency Medicine",
@@ -40988,7 +41671,9 @@
   "kind": "doctor",
   "name": "Toby",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/18/11x21Toby.png/revision/latest?cb=20150427014310",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Emergency Medicine Physician"
@@ -41049,7 +41734,15 @@
   "kind": "surgeon",
   "name": "Alana Cahill",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/00/9x15-25.jpg/revision/latest?cb=20130717143229",
+  "photo": {
+   "actor": "Constance Zimmer",
+   "author": "Kevin Paul",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Constance_Zimmer_at_Televerse_2026.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Constance_Zimmer_at_Televerse_2026.jpg/330px-Constance_Zimmer_at_Televerse_2026.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Physician’s Advisor"
@@ -41248,7 +41941,7 @@
    "outcome": "lived",
    "patient": "Jane Williams",
    "patientSlugs": [],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9e/PP214Jane.png/revision/latest?cb=20130908171516",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Neurology",
@@ -41259,7 +41952,15 @@
   "kind": "patient",
   "name": "Archer Montgomery",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/59/PP2x14-23.jpg/revision/latest?cb=20140904173909",
+  "photo": {
+   "actor": "Grant Show",
+   "author": "Greg Hernandez",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Grantshow.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Grantshow.jpg/330px-Grantshow.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Neurologist",
@@ -41342,7 +42043,7 @@
    "patientSlugs": [
     "jo-wilson"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b5/JoWilsonS22-2.jpg/revision/latest?cb=20251008202340",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Camilla_Luddington_-_2014_%28cropped%29.jpg/330px-Camilla_Luddington_-_2014_%28cropped%29.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 16x6",
@@ -41978,7 +42679,15 @@
   "kind": "doctor",
   "name": "Carly Davis",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/43/16x05CarlyDavis.png/revision/latest?cb=20191025205924",
+  "photo": {
+   "actor": "Rachel Bay Jones",
+   "author": "Kevin Paul",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Rachel_Bay_Jones_-_Los_Angeles_Comic_Con_2025.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Rachel_Bay_Jones_-_Los_Angeles_Comic_Con_2025.jpg/330px-Rachel_Bay_Jones_-_Los_Angeles_Comic_Con_2025.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Psychiatrist"
@@ -42186,7 +42895,7 @@
    "patientSlugs": [
     "richard-webber"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/95/23x03-2.jpg/revision/latest?cb=20261024022900",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/James_Pickens%2C_Jr.jpg/330px-James_Pickens%2C_Jr.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 18x16",
@@ -42582,7 +43291,15 @@
   "kind": "doctor",
   "name": "David Hamilton",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4b/18x15-4.jpg/revision/latest?cb=20220406224513",
+  "photo": {
+   "actor": "Peter Gallagher",
+   "author": "Kristin Dos Santos from Los Angeles, California, United States",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Peter_Gallagher.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Peter_Gallagher.jpg/330px-Peter_Gallagher.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending General Surgeon",
@@ -42634,7 +43351,7 @@
    "patientSlugs": [
     "arizona-robbins"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3b/20x04-3.jpg/revision/latest?cb=20240330123312",
+   "picture": null,
    "seenAgain": [
     {
      "episodeKey": "GA 9x5",
@@ -43355,7 +44072,15 @@
   "kind": "surgeon",
   "name": "David Moore",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ad/9x04DavidMoore.png/revision/latest?cb=20130519073403",
+  "photo": {
+   "actor": "Ethan Embry",
+   "author": "Aubrey Gemignani",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Ethan_Embry_in_2018.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Ethan_Embry_in_2018.jpg/330px-Ethan_Embry_in_2018.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Prosthetist"
@@ -43406,7 +44131,7 @@
    "patientSlugs": [
     "miranda-bailey"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/88/23x04-5.jpg/revision/latest?cb=20261102192216",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Chandra_Wilson_2014.jpg/330px-Chandra_Wilson_2014.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 10x12",
@@ -44867,7 +45592,15 @@
   "kind": "doctor",
   "name": "Dr. Alma",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/39/10x11DrAlma.png/revision/latest?cb=20131210192102",
+  "photo": {
+   "actor": "Illeana Douglas",
+   "author": "Lan Bui",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Ileana_Douglas_cropped.jpg"
+  },
+  "picture": "https://upload.wikimedia.org/wikipedia/commons/4/47/Ileana_Douglas_cropped.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Occupational Therapist"
@@ -44910,7 +45643,7 @@
    "patientSlugs": [
     "adele-webber"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/54/8x20-1.jpg/revision/latest?cb=20181021082213",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Loretta_Devine_BraveMaker_2026_01.jpg/330px-Loretta_Devine_BraveMaker_2026_01.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 9x10",
@@ -44926,7 +45659,9 @@
   "kind": "doctor",
   "name": "Dr. Barrett",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8f/9x09DrBarrett.png/revision/latest?cb=20130428084226",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "ER Attending"
@@ -44977,7 +45712,7 @@
    "patientSlugs": [
     "derek-shepherd"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/11x21-4.jpg/revision/latest?cb=20150423224437",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Patrick_Dempsey_2016.jpg/330px-Patrick_Dempsey_2016.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 11x22",
@@ -45035,7 +45770,9 @@
   "kind": "doctor",
   "name": "Dr. Cohn",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e5/11x21DrCohn.png/revision/latest?cb=20150427014308",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Neurosurgeon"
@@ -45086,7 +45823,7 @@
    "patientSlugs": [
     "bob-seibert"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ce/2x02BobSeibert.png/revision/latest?cb=20160424190215",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Cardiothoracic Surgery"
@@ -45096,7 +45833,9 @@
   "kind": "surgeon",
   "name": "Dr. Domner",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/ac/202Dr.Domner.png/revision/latest?cb=20220515134326",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Surgeon"
@@ -45147,7 +45886,7 @@
    "patientSlugs": [
     "lawrence-jennings"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f2/6x08-6.jpg/revision/latest?cb=20180402185708",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Mitch_Pileggi_Wellington_2013.jpg/330px-Mitch_Pileggi_Wellington_2013.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 6x1",
@@ -45200,7 +45939,9 @@
   "kind": "surgeon",
   "name": "Dr. Fischer",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/ba/321Dr.Fischer.png/revision/latest?cb=20130422042433",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Urologist"
@@ -45259,7 +46000,7 @@
    "patientSlugs": [
     "jana-watkins"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3d/2x06-10.jpg/revision/latest?cb=20140207135317",
+   "picture": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Cynthia_Ettinger_2009.jpg",
    "seenAgain": [],
    "specialties": [
     "OB/GYN"
@@ -45269,7 +46010,9 @@
   "kind": "surgeon",
   "name": "Dr. Hoffman",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/69/206Dr.Hoffman.png/revision/latest?cb=20220515172558",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "OB/GYN Resident"
@@ -45320,7 +46063,7 @@
    "patientSlugs": [
     "august-endris"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9f/13x15AugustEndris.png/revision/latest?cb=20170311153520",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Cardiothoracic Surgery",
@@ -45332,7 +46075,9 @@
   "kind": "surgeon",
   "name": "Dr. Hundley",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1f/13x15DrHundley.png/revision/latest?cb=20170312083053",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending OB/GYN"
@@ -45391,7 +46136,7 @@
    "patientSlugs": [
     "meredith-grey"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Ellen_Pompeo_LF.JPG/330px-Ellen_Pompeo_LF.JPG",
    "seenAgain": [
     {
      "episodeKey": "GA 7x5",
@@ -47122,7 +47867,9 @@
   "kind": "doctor",
   "name": "Dr. Keating",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/73/704Dr.Keating.png/revision/latest?cb=20130822003842",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending OB/GYN"
@@ -47173,7 +47920,7 @@
    "patientSlugs": [
     "bill-adams"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/109BillAdams.png/revision/latest?cb=20220524171402",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Cardiothoracic Surgery",
@@ -47184,7 +47931,9 @@
   "kind": "surgeon",
   "name": "Dr. Knox",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c3/109Dr.Knox.png/revision/latest?cb=20220524170006",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Gynecological Surgeon"
@@ -47231,7 +47980,7 @@
    "patientSlugs": [
     "saul"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b4/16x12Saul.png/revision/latest?cb=20200207125143",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Unspecified"
@@ -47241,7 +47990,9 @@
   "kind": "doctor",
   "name": "Dr. Marks",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1b/16x12DrMarks.png/revision/latest?cb=20200207124834",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Doctor"
@@ -47292,7 +48043,7 @@
    "patientSlugs": [
     "elizabeth-fallon"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/df/3x17-21.jpg/revision/latest?cb=20140208161145",
+   "picture": null,
    "seenAgain": [
     {
      "episodeKey": "GA 3x17",
@@ -47309,7 +48060,9 @@
   "kind": "surgeon",
   "name": "Dr. Pinosky",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/81/Dr_Pinoski.jpg/revision/latest?cb=20220618222848",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -47364,7 +48117,7 @@
    "patientSlugs": [
     "phillip-nichols"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a1/6x15PhillipNichols.png/revision/latest?cb=20130822135158",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "General Surgery"
@@ -47374,7 +48127,15 @@
   "kind": "surgeon",
   "name": "Dr. Russell",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/68/6x15DrRussell.png/revision/latest?cb=20130822135617",
+  "photo": {
+   "actor": "James Ginty",
+   "author": "PortGate",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:JamesFrancisGinty.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/JamesFrancisGinty.jpg/330px-JamesFrancisGinty.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -47426,7 +48187,7 @@
     "addison-forbes-montgomery",
     "derek-shepherd"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c3/22x10-3.jpg/revision/latest?cb=20260126212839",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Kate_Walsh_-_Romy_2013_a.jpg/330px-Kate_Walsh_-_Romy_2013_a.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 2x8",
@@ -49192,7 +49953,9 @@
   "kind": "doctor",
   "name": "Dr. Saltzman",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/37/207Dr.Saltzman.png/revision/latest?cb=20220516143345",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Couples counselor"
@@ -49243,7 +50006,7 @@
    "patientSlugs": [
     "derek-shepherd"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/11x21-4.jpg/revision/latest?cb=20150423224437",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Patrick_Dempsey_2016.jpg/330px-Patrick_Dempsey_2016.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 9x3",
@@ -49635,7 +50398,9 @@
   "kind": "surgeon",
   "name": "Dr. Schacter",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/6d/9x02DrSchacter.png/revision/latest?cb=20130311092831",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Neurosurgeon"
@@ -49690,7 +50455,7 @@
    "patientSlugs": [
     "meredith-grey"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Ellen_Pompeo_LF.JPG/330px-Ellen_Pompeo_LF.JPG",
    "seenAgain": [
     {
      "episodeKey": "GA 9x10",
@@ -51166,7 +51931,9 @@
   "kind": "doctor",
   "name": "Dr. Simpson",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b6/9x09DrSimpson.png/revision/latest?cb=20130428084211",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending OB/GYN"
@@ -51217,7 +51984,7 @@
    "patientSlugs": [
     "janell-barnett"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/30/814Janell.png/revision/latest?cb=20220518151340",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "General Surgery",
@@ -51228,7 +51995,9 @@
   "kind": "surgeon",
   "name": "Dr. Thompson",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/85/814Dr.Thompson.png/revision/latest?cb=20220518171137",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "OB/GYN Resident"
@@ -51283,7 +52052,7 @@
    "patientSlugs": [
     "izzie-stevens"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/35/6x12-18.jpg/revision/latest?cb=20180403085425",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Katherine_Heigl_at_27_Dresses_Premiere_17_%28cropped%29.jpg/330px-Katherine_Heigl_at_27_Dresses_Premiere_17_%28cropped%29.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 6x3",
@@ -51379,7 +52148,9 @@
   "kind": "surgeon",
   "name": "E. Gendall",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/97/6x02OncologyResident.png/revision/latest?cb=20130505084815",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Oncology Resident"
@@ -51430,7 +52201,7 @@
    "patientSlugs": [
     "luna-wilson"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/19x15LunaWilson.png/revision/latest?cb=20230415070309",
+   "picture": "/grey-sloan/portraits/luna-wilson.png",
    "seenAgain": [
     {
      "episodeKey": "GA 19x16",
@@ -51461,7 +52232,9 @@
   "kind": "surgeon",
   "name": "Elena Chavez",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/7a/19x15ElenaChavez.png/revision/latest?cb=20230415070251",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending ENT"
@@ -51512,7 +52285,7 @@
    "patientSlugs": [
     "richard-webber"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/95/23x03-2.jpg/revision/latest?cb=20261024022900",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/James_Pickens%2C_Jr.jpg/330px-James_Pickens%2C_Jr.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 6x3",
@@ -53388,7 +54161,9 @@
   "kind": "doctor",
   "name": "Hank McKee",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a0/6x02HankMcKee.png/revision/latest?cb=20130505084910",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Intern"
@@ -53439,7 +54214,7 @@
    "patientSlugs": [
     "rick-humphrey"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/104RickHumphrey.png/revision/latest?cb=20211226174248",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Urology"
@@ -53449,7 +54224,9 @@
   "kind": "surgeon",
   "name": "Harry Victor",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/20/104Dr.HarryVictor.png/revision/latest?cb=20220514095332",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Urologist"
@@ -53500,7 +54277,7 @@
    "patientSlugs": [
     "miranda-bailey"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/88/23x04-5.jpg/revision/latest?cb=20261102192216",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Chandra_Wilson_2014.jpg/330px-Chandra_Wilson_2014.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 14x12",
@@ -54482,7 +55259,9 @@
   "kind": "doctor",
   "name": "Intern Stuart",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b7/14x11InternStuart.png/revision/latest?cb=20180202094833",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Intern"
@@ -54537,7 +55316,7 @@
    "patientSlugs": [
     "scout-derek-shepherd-lincoln"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/cd/21x17-44.jpg/revision/latest?cb=20250509200828",
+   "picture": "/grey-sloan/portraits/scout-derek-shepherd-lincoln.png",
    "seenAgain": [
     {
      "episodeKey": "GA 18x2",
@@ -54648,7 +55427,9 @@
   "kind": "doctor",
   "name": "James Shulman",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b5/18x01JamesShulman.png/revision/latest?cb=20211008083612",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Pediatrician"
@@ -54699,7 +55480,7 @@
    "patientSlugs": [
     "gina-paradoni"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/10/22x08GinaParadoni.png/revision/latest?cb=20260116114328",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Orthopedic Surgery"
@@ -54709,7 +55490,9 @@
   "kind": "surgeon",
   "name": "John Burnett",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/60/22x08JohnBurnett.png/revision/latest?cb=20260116114342",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "OB/GYN Intern"
@@ -54779,7 +55562,7 @@
    "patientSlugs": [
     "jackson-prescott"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5c/511JacksonPrescott.png/revision/latest?cb=20220521171755",
+   "picture": "/grey-sloan/portraits/jackson-prescott.png",
    "seenAgain": [
     {
      "episodeKey": "GA 5x12",
@@ -54800,7 +55583,9 @@
   "kind": "surgeon",
   "name": "Jordan Kenley",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/31/511JordanKenley.png/revision/latest?cb=20201116183142",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Head of Pediatric Surgery"
@@ -54851,7 +55636,7 @@
    "patientSlugs": [
     "richard-webber"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/95/23x03-2.jpg/revision/latest?cb=20261024022900",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/James_Pickens%2C_Jr.jpg/330px-James_Pickens%2C_Jr.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 18x16",
@@ -55247,7 +56032,15 @@
   "kind": "doctor",
   "name": "Kai Bartley",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/13/19x15-10.jpg/revision/latest?cb=20230410221510",
+  "photo": {
+   "actor": "E.R. Fightmaster",
+   "author": "Ajt9",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:FIGHTMASTER_AnsonTong_SLCKBP_20260516_8677.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/FIGHTMASTER_AnsonTong_SLCKBP_20260516_8677.jpg/330px-FIGHTMASTER_AnsonTong_SLCKBP_20260516_8677.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Neuroscientist"
@@ -55295,7 +56088,7 @@
    "patientSlugs": [
     "richard-webber"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/95/23x03-2.jpg/revision/latest?cb=20261024022900",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/James_Pickens%2C_Jr.jpg/330px-James_Pickens%2C_Jr.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 9x15",
@@ -56761,7 +57554,9 @@
   "kind": "doctor",
   "name": "Kan Mattoo",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f6/9x14KanMattoo.png/revision/latest?cb=20130323221433",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Doctor"
@@ -56812,7 +57607,7 @@
    "patientSlugs": [
     "phillip-nichols"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a1/6x15PhillipNichols.png/revision/latest?cb=20130822135158",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "General Surgery"
@@ -56822,7 +57617,15 @@
   "kind": "surgeon",
   "name": "L. Gracie",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3c/6x15DrGracie.png/revision/latest?cb=20130822134935",
+  "photo": {
+   "actor": "Gregg Henry",
+   "author": "Heroes & Villains",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Gregg_Henry_2016.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Gregg_Henry_2016.jpg/330px-Gregg_Henry_2016.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending General Surgeon"
@@ -56873,7 +57676,7 @@
    "patientSlugs": [
     "miranda-bailey"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/88/23x04-5.jpg/revision/latest?cb=20261102192216",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Chandra_Wilson_2014.jpg/330px-Chandra_Wilson_2014.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 14x12",
@@ -57855,7 +58658,15 @@
   "kind": "doctor",
   "name": "Larry Maxwell",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d5/14x11LarryMaxwell.png/revision/latest?cb=20180202093918",
+  "photo": {
+   "actor": "Mark Moses",
+   "author": "PhilipRomanoPhoto",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:MarkMoses-byPhilipRomano.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/MarkMoses-byPhilipRomano.jpg/330px-MarkMoses-byPhilipRomano.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Chief of Surgery",
@@ -57911,7 +58722,7 @@
    "patientSlugs": [
     "richard-webber"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/95/23x03-2.jpg/revision/latest?cb=20261024022900",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/James_Pickens%2C_Jr.jpg/330px-James_Pickens%2C_Jr.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 22x9",
@@ -58002,7 +58813,15 @@
   "kind": "doctor",
   "name": "Laura Kaplan",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8e/22x08-8.jpg/revision/latest?cb=20260110160209",
+  "photo": {
+   "actor": "Jamie-Lynn Sigler",
+   "author": "MgCupcake",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Jamie-Lynn_Sigler_NYC.jpg"
+  },
+  "picture": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Jamie-Lynn_Sigler_NYC.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Urologist"
@@ -58053,7 +58872,7 @@
    "patientSlugs": [
     "diane-pierce"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/11/13x12-12.jpg/revision/latest?cb=20170210232926",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/LaTanya_Richardson_Jackson_2005.jpg/330px-LaTanya_Richardson_Jackson_2005.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 13x18",
@@ -58080,7 +58899,9 @@
   "kind": "surgeon",
   "name": "Lynne Cohen",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fa/13x17LynneCohen.png/revision/latest?cb=20170324185723",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Surgical Oncologist"
@@ -58135,7 +58956,7 @@
    "patientSlugs": [
     "john-terzian"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1c/5x16-10.jpg/revision/latest?cb=20180401132943",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "General Surgery",
@@ -58146,7 +58967,15 @@
   "kind": "surgeon",
   "name": "Margaret Campbell",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/32/5x16-15.jpg/revision/latest?cb=20180401133239",
+  "photo": {
+   "actor": "Faye Dunaway",
+   "author": "PBS",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Faye_Dunaway_-_1971_-_PBS.JPG"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Faye_Dunaway_-_1971_-_PBS.JPG/330px-Faye_Dunaway_-_1971_-_PBS.JPG",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [
@@ -58193,7 +59022,7 @@
    "patientSlugs": [
     "levi-schmitt"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8e/20x03-11.jpg/revision/latest?cb=20240321015447",
+   "picture": null,
    "seenAgain": [
     {
      "episodeKey": "GA 17x17",
@@ -58504,7 +59333,9 @@
   "kind": "doctor",
   "name": "Mason Post",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/98/17x16MasonPost.png/revision/latest?cb=20210605113353",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Doctor"
@@ -58555,7 +59386,7 @@
    "patientSlugs": [
     "jo-wilson"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b5/JoWilsonS22-2.jpg/revision/latest?cb=20251008202340",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Camilla_Luddington_-_2014_%28cropped%29.jpg/330px-Camilla_Luddington_-_2014_%28cropped%29.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 16x2",
@@ -59211,7 +60042,15 @@
   "kind": "doctor",
   "name": "Michelle",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/87/16x01Michelle.png/revision/latest?cb=20190927214407",
+  "photo": {
+   "actor": "Debra Jo Rupp",
+   "author": "Greg2600",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Debra_Jo_Rupp_(40443370043)_(cropped).jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Debra_Jo_Rupp_%2840443370043%29_%28cropped%29.jpg/330px-Debra_Jo_Rupp_%2840443370043%29_%28cropped%29.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Psychiatrist"
@@ -59304,7 +60143,7 @@
    "patientSlugs": [
     "chuck"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ce/815Chuck.png/revision/latest?cb=20130721044231",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Pediatric Surgery"
@@ -59340,7 +60179,9 @@
   "kind": "surgeon",
   "name": "Morgan Peterson",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f9/8x18-21.jpg/revision/latest?cb=20210627113150",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Intern"
@@ -59396,7 +60237,7 @@
    "patientSlugs": [
     "alicia-tatum"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5e/6x15-1.jpg/revision/latest?cb=20180403111109",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "General Surgery"
@@ -59406,7 +60247,15 @@
   "kind": "surgeon",
   "name": "Nicole Baylow",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/80/6x15-4.jpg/revision/latest?cb=20180403111233",
+  "photo": {
+   "actor": "Missi Pyle",
+   "author": "Gage Skidmore",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Missi_Pyle_by_Gage_Skidmore.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Missi_Pyle_by_Gage_Skidmore.jpg/330px-Missi_Pyle_by_Gage_Skidmore.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Surgical Resident"
@@ -59457,7 +60306,7 @@
    "patientSlugs": [
     "jennifer-parker"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/89/12x22JenniferParker.png/revision/latest?cb=20160512181141",
+   "picture": "/grey-sloan/portraits/jennifer-parker.png",
    "seenAgain": [],
    "specialties": [
     "Anesthesiology",
@@ -59472,7 +60321,9 @@
   "kind": "surgeon",
   "name": "Norman Russo",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d0/12x22DrRusso.png/revision/latest?cb=20160506051918",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending OB/GYN"
@@ -59594,7 +60445,7 @@
    "patientSlugs": [
     "derek-shepherd"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/11x21-4.jpg/revision/latest?cb=20150423224437",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Patrick_Dempsey_2016.jpg/330px-Patrick_Dempsey_2016.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 11x22",
@@ -59652,7 +60503,9 @@
   "kind": "doctor",
   "name": "Paul Castello",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/ff/16x08PaulCastello.png/revision/latest?cb=20191115151139",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Trauma Surgeon"
@@ -59711,7 +60564,7 @@
    "patientSlugs": [
     "bryce-johnson"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0f/1x02BryceJohnson.png/revision/latest?cb=20220524170313",
+   "picture": null,
    "seenAgain": [],
    "specialties": [
     "Cardiothoracic Surgery"
@@ -59721,7 +60574,9 @@
   "kind": "surgeon",
   "name": "Paul Kay",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5f/102DrPaulKay.png/revision/latest?cb=20220512151815",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "OB/GYN Resident"
@@ -59841,7 +60696,7 @@
    "outcome": "lived",
    "patient": "Judy Kemp",
    "patientSlugs": [],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/52/14x09JudyKemp.png/revision/latest?cb=20180119110247",
+   "picture": null,
    "seenAgain": [
     {
      "episodeKey": "GA 14x12",
@@ -59857,7 +60712,15 @@
   "kind": "patient",
   "name": "Paul Stadler",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/14x09-12.jpg/revision/latest?cb=20180329212303",
+  "photo": {
+   "actor": "Matthew Morrison",
+   "author": "Peabody Awards",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Matthew_Morrison_Peabody_2010_(cropped).jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Matthew_Morrison_Peabody_2010_%28cropped%29.jpg/330px-Matthew_Morrison_Peabody_2010_%28cropped%29.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending General Surgeon"
@@ -59913,7 +60776,7 @@
    "patientSlugs": [
     "miranda-bailey"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/88/23x04-5.jpg/revision/latest?cb=20261102192216",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Chandra_Wilson_2014.jpg/330px-Chandra_Wilson_2014.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 14x12",
@@ -60895,7 +61758,9 @@
   "kind": "doctor",
   "name": "Rich Gregory",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/42/14x11RichGregory.png/revision/latest?cb=20180202093841",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Psychiatrist"
@@ -60986,7 +61851,7 @@
    "patientSlugs": [
     "jackson-avery"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/79/19x05-8.jpg/revision/latest?cb=20221026020738",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Jesse_Williams_in_2008_white_shirt.jpg/330px-Jesse_Williams_in_2008_white_shirt.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 17x15",
@@ -61032,7 +61897,15 @@
   "kind": "doctor",
   "name": "Robert Avery",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/60/13x16-17.jpg/revision/latest?cb=20170317043219",
+  "photo": {
+   "actor": "Eric Roberts",
+   "author": "Miguel Discart & Kiri Karma",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Eric_Roberts_2025.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Eric_Roberts_2025.jpg/330px-Eric_Roberts_2025.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Owner",
@@ -61087,7 +61960,7 @@
     "teddy-altman",
     "owen-hunt"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/64/22x08-2.jpg/revision/latest?cb=20260110160204",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Kim_Raver.jpg/330px-Kim_Raver.jpg",
    "seenAgain": [
     {
      "episodeKey": "GA 18x18",
@@ -61448,7 +62321,9 @@
   "kind": "doctor",
   "name": "Robin",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/49/18x17Robin.png/revision/latest?cb=20240118205731",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Family Counselor"
@@ -61510,7 +62385,9 @@
   "kind": "surgeon",
   "name": "Seth Norton",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/71/23x01-9.jpg/revision/latest?cb=20261006001255",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "CEO",
@@ -61577,7 +62454,9 @@
   "kind": "surgeon",
   "name": "Surgeon Dave",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a2/6x01Surgeon2.png/revision/latest?cb=20130505072617",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending General Surgeon"
@@ -61636,7 +62515,9 @@
   "kind": "surgeon",
   "name": "Vincent Orsen",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ed/202Dr.Orsen.png/revision/latest?cb=20220515134134",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Surgeon"
@@ -61730,7 +62611,7 @@
    "patientSlugs": [
     "meredith-grey"
    ],
-   "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/23x01-5.jpg/revision/latest?cb=20261006001259",
+   "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Ellen_Pompeo_LF.JPG/330px-Ellen_Pompeo_LF.JPG",
    "seenAgain": [
     {
      "episodeKey": "GA 12x11",
@@ -62841,7 +63722,15 @@
   "kind": "doctor",
   "name": "Walter Carr",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0f/12x10Therapist.png/revision/latest?cb=20160221151248",
+  "photo": {
+   "actor": "Bill Smitrovich",
+   "author": "U.S. Air Force photo/Staff Sgt. Daniel Martinez",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Bill_Smitrovich_thumbs_up_at_Schriever_AFB.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Bill_Smitrovich_thumbs_up_at_Schriever_AFB.jpg/330px-Bill_Smitrovich_thumbs_up_at_Schriever_AFB.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [
     "Attending Psychiatrist"
@@ -62924,7 +63813,15 @@
   "kind": "patient",
   "name": "\"The Captain\" Montgomery",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1c/PP4x14-13.jpg/revision/latest?cb=20150310145717",
+  "photo": {
+   "actor": "Stephen Collins",
+   "author": "Gage Skidmore from Peoria, AZ, United States of America",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Stephen_Collins_2014.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Stephen_Collins_2014.jpg/330px-Stephen_Collins_2014.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -62997,7 +63894,15 @@
   "kind": "patient",
   "name": "Aaron Karev",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e4/6x19-22.jpg/revision/latest?cb=20180403125118",
+  "photo": {
+   "actor": "Jake McLaughlin",
+   "author": "Exchange",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Jake_McLaughlin_on_Exchange.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Jake_McLaughlin_on_Exchange.jpg/330px-Jake_McLaughlin_on_Exchange.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -63048,7 +63953,9 @@
   "kind": "patient",
   "name": "Abigail Hayes",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e4/16x19AbigailHayes.png/revision/latest?cb=20200329090707",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -63340,7 +64247,15 @@
   "kind": "patient",
   "name": "Adele Webber",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/54/8x20-1.jpg/revision/latest?cb=20181021082213",
+  "photo": {
+   "actor": "Loretta Devine",
+   "author": "Jesse Kornblum",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Loretta_Devine_BraveMaker_2026_01.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Loretta_Devine_BraveMaker_2026_01.jpg/330px-Loretta_Devine_BraveMaker_2026_01.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -63406,7 +64321,9 @@
   "kind": "patient",
   "name": "Alicia Tatum",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5e/6x15-1.jpg/revision/latest?cb=20180403111109",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -63472,7 +64389,9 @@
   "kind": "patient",
   "name": "August Endris",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9f/13x15AugustEndris.png/revision/latest?cb=20170311153520",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -63536,7 +64455,9 @@
   "kind": "patient",
   "name": "Ava Gutierrez",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/16/16x15AvaGutierrez.png/revision/latest?cb=20200305193631",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -63603,7 +64524,9 @@
   "kind": "patient",
   "name": "Bill Adams",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/109BillAdams.png/revision/latest?cb=20220524171402",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -63670,7 +64593,9 @@
   "kind": "patient",
   "name": "Billy Sheehan",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/82/6x05BillySheeshan.png/revision/latest?cb=20130506180347",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -63734,7 +64659,9 @@
   "kind": "patient",
   "name": "Bob Seibert",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ce/2x02BobSeibert.png/revision/latest?cb=20160424190215",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -63800,7 +64727,9 @@
   "kind": "patient",
   "name": "Brad DiMarco",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ca/S195x01BradDiMarco.png/revision/latest?cb=20220811210830",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -63854,7 +64783,15 @@
   "kind": "patient",
   "name": "Brian Williams",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d7/18x07BrianWilliams.png/revision/latest?cb=20221020183452",
+  "photo": {
+   "actor": "Isaiah Mustafa",
+   "author": "Gage Skidmore",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Isaiah_Mustafa_by_Gage_Skidmore.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Isaiah_Mustafa_by_Gage_Skidmore.jpg/330px-Isaiah_Mustafa_by_Gage_Skidmore.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -63924,7 +64861,9 @@
   "kind": "patient",
   "name": "Bryce Johnson",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0f/1x02BryceJohnson.png/revision/latest?cb=20220524170313",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -63986,7 +64925,9 @@
   "kind": "patient",
   "name": "Byron Gibbis",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5f/17x08ByronGibbis.png/revision/latest?cb=20210407095956",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -64115,7 +65056,15 @@
   "kind": "patient",
   "name": "Camille Travis",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3b/4x04-10.jpg/revision/latest?cb=20180331180612",
+  "photo": {
+   "actor": "Tessa Thompson",
+   "author": "PhilipRomano",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:TessaThompson-byPhilipRomano3.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/TessaThompson-byPhilipRomano3.jpg/330px-TessaThompson-byPhilipRomano3.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -64169,7 +65118,15 @@
   "kind": "patient",
   "name": "Charles Webber",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/aa/22x09CharlesWebber.png/revision/latest?cb=20260123204939",
+  "photo": {
+   "actor": "Dorian Harewood",
+   "author": "Operation Prime Time",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Dorian_Harewood_(1984).jpg"
+  },
+  "picture": "https://upload.wikimedia.org/wikipedia/commons/9/99/Dorian_Harewood_%281984%29.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -64324,7 +65281,9 @@
   "kind": "patient",
   "name": "Chloe Yasuda",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/72/21x04-6.jpg/revision/latest?cb=20241011233020",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -64428,7 +65387,9 @@
   "kind": "patient",
   "name": "Christopher Shepherd",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a5/PP522BabyShepherd.png/revision/latest?cb=20131110173134",
+  "photo": null,
+  "picture": "/grey-sloan/portraits/christopher-shepherd.png",
+  "pictureDrawn": true,
   "positions": {
    "current": [],
    "former": [],
@@ -64488,7 +65449,9 @@
   "kind": "patient",
   "name": "Chuck",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/ce/815Chuck.png/revision/latest?cb=20130721044231",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -64555,7 +65518,15 @@
   "kind": "patient",
   "name": "Claire Solomon",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1a/215ClaireSolomon.png/revision/latest?cb=20220518142038",
+  "photo": {
+   "actor": "Leisha Hailey",
+   "author": "Nettwerk Management. Photo by Clea DuVall.",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Leisha_Hailey_1.JPG"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Leisha_Hailey_1.JPG/330px-Leisha_Hailey_1.JPG",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -64644,7 +65615,9 @@
   "kind": "patient",
   "name": "Claude Markham",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a9/14x08ClaudeMarkham.png/revision/latest?cb=20171118091340",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -64710,7 +65683,9 @@
   "kind": "patient",
   "name": "Clay Bedonie",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/19/508ClayBedonie.png/revision/latest?cb=20220521183233",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -64790,7 +65765,15 @@
   "kind": "patient",
   "name": "Cleo Kim",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2f/14x07-55.jpg/revision/latest?cb=20180331105448",
+  "photo": {
+   "actor": "Jackie Chung",
+   "author": "Prime Video AU & NZ",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Season_1_bloopers_-_The_Summer_I_Turned_Pretty_08_cropped.png"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Season_1_bloopers_-_The_Summer_I_Turned_Pretty_08_cropped.png/330px-Season_1_bloopers_-_The_Summer_I_Turned_Pretty_08_cropped.png",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -64860,7 +65843,9 @@
   "kind": "patient",
   "name": "Dean Parson",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/aa/14x07DeanParson.png/revision/latest?cb=20171110093144",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -65267,7 +66252,15 @@
   "kind": "patient",
   "name": "Denny Duquette, Jr.",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/54/5x22-84.jpg/revision/latest?cb=20180402114927",
+  "photo": {
+   "actor": "Jeffrey Dean Morgan",
+   "author": "Mandilea16",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeffrey_Dean_Morgan_at_San_Diego_Comic_Con_2026-3.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Jeffrey_Dean_Morgan_at_San_Diego_Comic_Con_2026-3.jpg/330px-Jeffrey_Dean_Morgan_at_San_Diego_Comic_Con_2026-3.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -65412,7 +66405,9 @@
   "kind": "patient",
   "name": "Derek Bailey Shepherd",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/45/DerekBaileyShepherd.jpg/revision/latest?cb=20210815085827",
+  "photo": null,
+  "picture": "/grey-sloan/portraits/derek-bailey-shepherd.png",
+  "pictureDrawn": true,
   "positions": {
    "current": [],
    "former": [],
@@ -65567,7 +66562,15 @@
   "kind": "patient",
   "name": "Diane Pierce",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/11/13x12-12.jpg/revision/latest?cb=20170210232926",
+  "photo": {
+   "actor": "LaTanya Richardson Jackson",
+   "author": "Samuelljacksonnavy.jpg: Corwin M. Colbert derivative work: Prayer for the wild at heart (talk)",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:LaTanya_Richardson_Jackson_2005.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/LaTanya_Richardson_Jackson_2005.jpg/330px-LaTanya_Richardson_Jackson_2005.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -65621,7 +66624,9 @@
   "kind": "patient",
   "name": "Doug Millin",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/07/20x04-24.jpg/revision/latest?cb=20240330123318",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -65686,7 +66691,9 @@
   "kind": "patient",
   "name": "Elena Bailey",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a6/14x11ElenaBailey.png/revision/latest?cb=20180202094324",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -65753,7 +66760,9 @@
   "kind": "patient",
   "name": "Elizabeth Fallon",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/df/3x17-21.jpg/revision/latest?cb=20140208161145",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -65900,7 +66909,9 @@
   "kind": "patient",
   "name": "Evelyn Hunt",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/28/16x21EvelynHunt.png/revision/latest?cb=20200411144901",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -66096,7 +67107,9 @@
   "kind": "patient",
   "name": "Farouk Shami Hunt",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/bd/18x06-12.jpg/revision/latest?cb=20211110201937",
+  "photo": null,
+  "picture": "/grey-sloan/portraits/farouk-shami-hunt.png",
+  "pictureDrawn": true,
   "positions": {
    "current": [],
    "former": [],
@@ -66158,7 +67171,9 @@
   "kind": "patient",
   "name": "Frank Newsbaum",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/27/6x05FrankNewsbaum.png/revision/latest?cb=20130506180220",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -66214,7 +67229,9 @@
   "kind": "patient",
   "name": "Gail Webber",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/95/13x08GailWebber.png/revision/latest?cb=20161112142243",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -66270,7 +67287,9 @@
   "kind": "patient",
   "name": "Gina Paradoni",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/10/22x08GinaParadoni.png/revision/latest?cb=20260116114328",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -66521,7 +67540,15 @@
   "kind": "patient",
   "name": "Harold O’Malley",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/6d/308HaroldO%27Malley.png/revision/latest?cb=20201117164627",
+  "photo": {
+   "actor": "George Dzundza",
+   "author": "Chepoi Izzy",
+   "licence": "CC BY 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:George_Dzundza_in_a_1977_television_commercial_with_Debbie_Reynolds_and_Michael_Tucci.png"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/George_Dzundza_in_a_1977_television_commercial_with_Debbie_Reynolds_and_Michael_Tucci.png/330px-George_Dzundza_in_a_1977_television_commercial_with_Debbie_Reynolds_and_Michael_Tucci.png",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -66616,7 +67643,9 @@
   "kind": "patient",
   "name": "Harper Avery",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/df/14x03HarperAvery.png/revision/latest?cb=20171006092046",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -66676,7 +67705,18 @@
    }
   ],
   "caseCount": 0,
-  "connections": [],
+  "connections": [
+   {
+    "count": null,
+    "family": true,
+    "kind": "Siblings",
+    "note": "",
+    "with": {
+     "name": "Samuel Norbert Avery",
+     "slug": "samuel-norbert-avery"
+    }
+   }
+  ],
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 4,
@@ -66722,7 +67762,9 @@
   "kind": "patient",
   "name": "Harriet Kepner-Avery",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/40/19x05HarrietKepnerAvery.png/revision/latest?cb=20221108093639",
+  "photo": null,
+  "picture": "/grey-sloan/portraits/harriet-kepner-avery.png",
+  "pictureDrawn": true,
   "positions": {
    "current": [],
    "former": [],
@@ -66804,7 +67846,9 @@
   "kind": "patient",
   "name": "Hattie Lincoln",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8a/22x07HattieLincoln.png/revision/latest?cb=20260407125236",
+  "photo": null,
+  "picture": "/grey-sloan/portraits/hattie-lincoln.png",
+  "pictureDrawn": true,
   "positions": {
    "current": [],
    "former": [],
@@ -67103,7 +68147,15 @@
   "kind": "patient",
   "name": "Henry Burton",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/17/8x07-19.jpg/revision/latest?cb=20131002193204",
+  "photo": {
+   "actor": "Scott Foley",
+   "author": "Dominick D",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Scott_Foley_2.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Scott_Foley_2.jpg/330px-Scott_Foley_2.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -67175,7 +68227,9 @@
   "kind": "patient",
   "name": "Henry Flynn",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/401HenryFlyn.png/revision/latest?cb=20220526102219",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -67237,7 +68291,9 @@
   "kind": "patient",
   "name": "Hunter Chapman",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/74/403HunterChapman.png/revision/latest?cb=20220526104954",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -67303,7 +68359,9 @@
   "kind": "patient",
   "name": "Irene Davis",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/17x10IreneDavis.png/revision/latest?cb=20210411183247",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -67464,7 +68522,9 @@
   "kind": "patient",
   "name": "Jackson Prescott",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5c/511JacksonPrescott.png/revision/latest?cb=20220521171755",
+  "photo": null,
+  "picture": "/grey-sloan/portraits/jackson-prescott.png",
+  "pictureDrawn": true,
   "positions": {
    "current": [],
    "former": [],
@@ -67524,7 +68584,15 @@
   "kind": "patient",
   "name": "Jaclyn Werlein",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/25/11x05JaclynWerlein.png/revision/latest?cb=20141025101644",
+  "photo": {
+   "actor": "Chriselle Almeida",
+   "author": "Regalxx9",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Chriselle_Almeida.jpg"
+  },
+  "picture": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Chriselle_Almeida.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -67591,7 +68659,15 @@
   "kind": "patient",
   "name": "Jake Burton",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/85/218JakeBurton.png/revision/latest?cb=20201117170714",
+  "photo": {
+   "actor": "Jesse Plemons",
+   "author": "Andrew Walker",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Jesse_Plemons_(20769593584).jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Jesse_Plemons_%2820769593584%29.jpg/330px-Jesse_Plemons_%2820769593584%29.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -67788,7 +68864,15 @@
   "kind": "patient",
   "name": "James Evans",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e4/10x13-6.jpg/revision/latest?cb=20140210234151",
+  "photo": {
+   "actor": "James Remar",
+   "author": "PhilipRomano",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:JamesRemar-byPhilipRomano.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/JamesRemar-byPhilipRomano.jpg/330px-JamesRemar-byPhilipRomano.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -67878,7 +68962,9 @@
   "kind": "patient",
   "name": "Jamie Caldwell",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/34/16x09JamieCaldwell.png/revision/latest?cb=20191123071829",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -67946,7 +69032,15 @@
   "kind": "patient",
   "name": "Jana Watkins",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3d/2x06-10.jpg/revision/latest?cb=20140207135317",
+  "photo": {
+   "actor": "Cynthia Ettinger",
+   "author": "Assistant for Southerly Clubs",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Cynthia_Ettinger_2009.jpg"
+  },
+  "picture": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Cynthia_Ettinger_2009.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -68022,7 +69116,9 @@
   "kind": "patient",
   "name": "Janell Barnett",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/30/814Janell.png/revision/latest?cb=20220518151340",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -68134,7 +69230,9 @@
   "kind": "patient",
   "name": "Jennifer Parker",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/89/12x22JenniferParker.png/revision/latest?cb=20160512181141",
+  "photo": null,
+  "picture": "/grey-sloan/portraits/jennifer-parker.png",
+  "pictureDrawn": true,
   "positions": {
    "current": [],
    "former": [],
@@ -68288,7 +69386,15 @@
   "kind": "patient",
   "name": "Joan Paulson",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1d/11x23JoanPaulson.png/revision/latest?cb=20150516205458",
+  "photo": {
+   "actor": "Heather Matarazzo",
+   "author": "Miguel Discart & Kiri Karma",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Heather_Matarazzo_(55268200558)_(cropped).jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Heather_Matarazzo_%2855268200558%29_%28cropped%29.jpg/330px-Heather_Matarazzo_%2855268200558%29_%28cropped%29.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -68370,7 +69476,9 @@
   "kind": "patient",
   "name": "Joey",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a7/401Joey.png/revision/latest?cb=20220526093016",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -68445,7 +69553,9 @@
   "kind": "patient",
   "name": "John Terzian",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/1c/5x16-10.jpg/revision/latest?cb=20180401132943",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -68544,7 +69654,9 @@
   "kind": "patient",
   "name": "Joseph Warren",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/12/16x15-50.jpg/revision/latest?cb=20200228210009",
+  "photo": null,
+  "picture": "/grey-sloan/portraits/joseph-warren.png",
+  "pictureDrawn": true,
   "positions": {
    "current": [],
    "former": [],
@@ -68598,7 +69710,9 @@
   "kind": "patient",
   "name": "Julie Phillips",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/93/201JuliePhillips.png/revision/latest?cb=20220515133804",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -68688,7 +69802,15 @@
   "kind": "patient",
   "name": "Katie Bryce",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/12x12-5.jpg/revision/latest?cb=20160217002713",
+  "photo": {
+   "actor": "Skyler Shaye",
+   "author": "Skyler Shaye",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Skyler_Shaye_October_2023_(cropped).jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Skyler_Shaye_October_2023_%28cropped%29.jpg/330px-Skyler_Shaye_October_2023_%28cropped%29.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -68816,7 +69938,15 @@
   "kind": "patient",
   "name": "Kayla Lindy",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/13/PP317KaylaLindy.png/revision/latest?cb=20130923001631",
+  "photo": {
+   "actor": "Monica Keena",
+   "author": "pop culture geek from Los Angeles, CA, USA",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Monica_Keena_PaleyFest_2011.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Monica_Keena_PaleyFest_2011.jpg/330px-Monica_Keena_PaleyFest_2011.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -68958,7 +70088,9 @@
   "kind": "patient",
   "name": "Laura Grey-Thompson",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c6/3x11LauraGreyThompson.png/revision/latest?cb=20150221165623",
+  "photo": null,
+  "picture": "/grey-sloan/portraits/laura-grey-thompson.png",
+  "pictureDrawn": true,
   "positions": {
    "current": [],
    "former": [],
@@ -69024,7 +70156,15 @@
   "kind": "patient",
   "name": "Lawrence Jennings",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f2/6x08-6.jpg/revision/latest?cb=20180402185708",
+  "photo": {
+   "actor": "Mitch Pileggi",
+   "author": "DatarkNZ",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Mitch_Pileggi_Wellington_2013.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Mitch_Pileggi_Wellington_2013.jpg/330px-Mitch_Pileggi_Wellington_2013.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -69084,7 +70224,9 @@
   "kind": "patient",
   "name": "Len",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/69/16x04Len.png/revision/latest?cb=20191018150110",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -69163,7 +70305,9 @@
   "kind": "patient",
   "name": "Leo Hunt",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/97/18x01LeoHunt.png/revision/latest?cb=20211002064935",
+  "photo": null,
+  "picture": "/grey-sloan/portraits/leo-hunt.png",
+  "pictureDrawn": true,
   "positions": {
    "current": [],
    "former": [],
@@ -69225,7 +70369,9 @@
   "kind": "patient",
   "name": "Leslie Wilson",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/94/6x13LeslieWilson.png/revision/latest?cb=20130822074302",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -69409,7 +70555,9 @@
   "kind": "patient",
   "name": "Lincoln McNeil",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/23/10x21LinkMcNeil.png/revision/latest?cb=20140502182531",
+  "photo": null,
+  "picture": "/grey-sloan/portraits/lincoln-mcneil.png",
+  "pictureDrawn": true,
   "positions": {
    "current": [],
    "former": [],
@@ -69469,7 +70617,9 @@
   "kind": "patient",
   "name": "Lisa Collis",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8a/7x08LisaCollis.png/revision/latest?cb=20151219164407",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -69555,7 +70705,15 @@
   "kind": "patient",
   "name": "Liz Shepherd",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b1/9x09-7.jpg/revision/latest?cb=20130719103336",
+  "photo": {
+   "actor": "Neve Campbell",
+   "author": "GabboT",
+   "licence": "CC BY-SA 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Neve_Campbell_04_(21268333696).jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Neve_Campbell_04_%2821268333696%29.jpg/330px-Neve_Campbell_04_%2821268333696%29.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -69615,7 +70773,9 @@
   "kind": "patient",
   "name": "Lloyd Fazio",
   "patientNotes": [],
+  "photo": null,
   "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -69672,7 +70832,9 @@
   "kind": "patient",
   "name": "Loretta Brown",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/85/12x07LorettaBrown.png/revision/latest?cb=20151116213205",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -69734,7 +70896,15 @@
   "kind": "patient",
   "name": "Louise O’Malley",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f8/8x08-20.jpg/revision/latest?cb=20131002200822",
+  "photo": {
+   "actor": "Debra Monk",
+   "author": "Twentyfoursevenarts",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Debra_Monk_-_2022.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Debra_Monk_-_2022.jpg/330px-Debra_Monk_-_2022.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -69968,7 +71138,9 @@
   "kind": "patient",
   "name": "Luna Wilson",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2e/19x15LunaWilson.png/revision/latest?cb=20230415070309",
+  "photo": null,
+  "picture": "/grey-sloan/portraits/luna-wilson.png",
+  "pictureDrawn": true,
   "positions": {
    "current": [],
    "former": [],
@@ -70028,7 +71200,9 @@
   "kind": "patient",
   "name": "Malan Vasconcellos",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/25/20x03MalanVasconcellos.png/revision/latest?cb=20240509070019",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -70089,7 +71263,9 @@
   "kind": "patient",
   "name": "Marcella Diaz",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/aa/17x10MarcellaDiaz.png/revision/latest?cb=20210411183355",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -70213,7 +71389,9 @@
   "kind": "patient",
   "name": "Matthew Taylor",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d0/14x24-23.jpg/revision/latest?cb=20180518185605",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -70371,7 +71549,9 @@
   "kind": "patient",
   "name": "Maya Bennett",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fe/PP3x12-25.jpg/revision/latest?cb=20140905171630",
+  "photo": null,
+  "picture": "/grey-sloan/portraits/maya-bennett.png",
+  "pictureDrawn": true,
   "positions": {
    "current": [],
    "former": [],
@@ -70438,7 +71618,18 @@
    }
   ],
   "caseCount": 0,
-  "connections": [],
+  "connections": [
+   {
+    "count": null,
+    "family": true,
+    "kind": "Station 19",
+    "note": "",
+    "with": {
+     "name": "Ben Warren",
+     "slug": "ben-warren"
+    }
+   }
+  ],
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 112,
@@ -70463,7 +71654,15 @@
   "kind": "patient",
   "name": "Maya Bishop",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e5/S197x09-45.jpg/revision/latest?cb=20240522031002",
+  "photo": {
+   "actor": "Danielle Savre",
+   "author": "France - Roster Con",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Danielle_Savre_en_2022.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Danielle_Savre_en_2022.jpg/330px-Danielle_Savre_en_2022.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -70596,7 +71795,15 @@
   "kind": "patient",
   "name": "Michael Breyers",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/502MichaelBreyers.png/revision/latest?cb=20220501095505",
+  "photo": {
+   "actor": "John Getz",
+   "author": "NBC Television",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:John_Getz_(1974).jpg"
+  },
+  "picture": "https://upload.wikimedia.org/wikipedia/commons/6/6a/John_Getz_%281974%29.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -70666,7 +71873,9 @@
   "kind": "patient",
   "name": "Michael Goldman",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4e/6x05MichaelGoldman.png/revision/latest?cb=20130506181953",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -70774,7 +71983,9 @@
   "kind": "patient",
   "name": "Molly Grey-Thompson",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/19/324MollyThompson.png/revision/latest?cb=20201120171638",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -70920,7 +72131,9 @@
   "kind": "patient",
   "name": "Molly Tran",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4c/21x08MollyTran.png/revision/latest?cb=20241124154847",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -70973,7 +72186,9 @@
   "kind": "patient",
   "name": "Mr. Jones",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8b/101Mr.Jones.png/revision/latest?cb=20220512150505",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -71049,7 +72264,9 @@
   "kind": "patient",
   "name": "Mrs. Borsokowski",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c4/504Mrs.Dorsokowski.png/revision/latest?cb=20220521182818",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -71132,7 +72349,9 @@
   "kind": "patient",
   "name": "Myrna Schmitt",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0b/18x06-19.jpg/revision/latest?cb=20211110201945",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -71212,7 +72431,9 @@
   "kind": "patient",
   "name": "Nancy Walters",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/3e/401NancyWalters.png/revision/latest?cb=20220525174051",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -71317,7 +72538,9 @@
   "kind": "patient",
   "name": "Nisha Chopri",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ec/15x01NishaChopri.png/revision/latest?cb=20180930090034",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -71371,7 +72594,9 @@
   "kind": "patient",
   "name": "Peggy Knox",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/fb/S196x05PeggyKnox.png/revision/latest?cb=20230409090320",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -71451,7 +72676,9 @@
   "kind": "patient",
   "name": "Peyton Lincoln",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5d/22x10PeytonLincoln.png/revision/latest?cb=20260410101710",
+  "photo": null,
+  "picture": "/grey-sloan/portraits/peyton-lincoln.png",
+  "pictureDrawn": true,
   "positions": {
    "current": [],
    "former": [],
@@ -71523,7 +72750,9 @@
   "kind": "patient",
   "name": "Phillip Nichols",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a1/6x15PhillipNichols.png/revision/latest?cb=20130822135158",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -71584,7 +72813,9 @@
   "kind": "patient",
   "name": "Rachel Bishop",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/31/12x04RachelBishop.png/revision/latest?cb=20151017113534",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -71647,7 +72878,9 @@
   "kind": "patient",
   "name": "Ray Lee",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9f/22x03RayLee.png/revision/latest?cb=20251026104634",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -71713,7 +72946,9 @@
   "kind": "patient",
   "name": "Rick Humphrey",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/104RickHumphrey.png/revision/latest?cb=20211226174248",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -71768,7 +73003,9 @@
   "kind": "patient",
   "name": "Rob Mays",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e2/9x04RobMays.png/revision/latest?cb=20130519074628",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -71843,7 +73080,9 @@
   "kind": "patient",
   "name": "Rosalind Warren",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/3/33/S194x05RosalindWarren.png/revision/latest?cb=20210414181546",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -71910,7 +73149,9 @@
   "kind": "patient",
   "name": "Roxie Meyers",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/7/77/9x03RoxieMeyers.png/revision/latest?cb=20130518170848",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -72009,7 +73250,9 @@
   "kind": "patient",
   "name": "Roy Henley",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c4/705RoyHenley.png/revision/latest?cb=20130822031650",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -72082,7 +73325,9 @@
   "kind": "patient",
   "name": "Ryan",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/66/805Ryan.png/revision/latest?cb=20130705221545",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -72145,7 +73390,9 @@
   "kind": "patient",
   "name": "Sabrina Webber",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/9b/16x07-20.jpg/revision/latest?cb=20191110005804",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -72203,7 +73450,9 @@
   "kind": "patient",
   "name": "Samantha Morgan",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b2/9x08SamanthaMorgan.png/revision/latest?cb=20140716054317",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -72239,7 +73488,18 @@
    }
   ],
   "caseCount": 0,
-  "connections": [],
+  "connections": [
+   {
+    "count": null,
+    "family": true,
+    "kind": "Siblings",
+    "note": "",
+    "with": {
+     "name": "Harriet Kepner-Avery",
+     "slug": "harriet-kepner-avery"
+    }
+   }
+  ],
   "creditedAs": [],
   "diedYear": null,
   "episodeCount": 1,
@@ -72285,7 +73545,9 @@
   "kind": "patient",
   "name": "Samuel Norbert Avery",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/a/a9/11x11SamuelAvery.png/revision/latest?cb=20150213060246",
+  "photo": null,
+  "picture": "/grey-sloan/portraits/samuel-norbert-avery.png",
+  "pictureDrawn": true,
   "positions": {
    "current": [],
    "former": [],
@@ -72375,7 +73637,15 @@
   "kind": "patient",
   "name": "Sarah Freemont",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/2/2d/6x05SarahFreemont.png/revision/latest?cb=20130506180103",
+  "photo": {
+   "actor": "Alexie Gilmore",
+   "author": "Work for hire owned by TGE (the group entertainment), provided by Talent Manager Kyle Luker",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Alexie_Gilmore.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Alexie_Gilmore.jpg/330px-Alexie_Gilmore.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -72431,7 +73701,9 @@
   "kind": "patient",
   "name": "Saul",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/b/b4/16x12Saul.png/revision/latest?cb=20200207125143",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -72525,7 +73797,9 @@
   "kind": "patient",
   "name": "Scout Derek Shepherd Lincoln",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/cd/21x17-44.jpg/revision/latest?cb=20250509200828",
+  "photo": null,
+  "picture": "/grey-sloan/portraits/scout-derek-shepherd-lincoln.png",
+  "pictureDrawn": true,
   "positions": {
    "current": [],
    "former": [],
@@ -72701,7 +73975,15 @@
   "kind": "patient",
   "name": "Sloan Riley",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/d/d5/6x10-19.jpg/revision/latest?cb=20180403080634",
+  "photo": {
+   "actor": "Leven Rambin",
+   "author": "The original uploader was Christopherpeterson at English Wikipedia.",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "source": "https://commons.wikimedia.org/wiki/File:Leven_Rambin.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Leven_Rambin.jpg/330px-Leven_Rambin.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -72852,7 +74134,9 @@
   "kind": "patient",
   "name": "Sofia Robbin Sloan Torres",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/4/4f/12x16SofiaTorresIB.png/revision/latest?cb=20160410194601",
+  "photo": null,
+  "picture": "/grey-sloan/portraits/sofia-robbin-sloan-torres.png",
+  "pictureDrawn": true,
   "positions": {
    "current": [],
    "former": [],
@@ -72912,7 +74196,9 @@
   "kind": "patient",
   "name": "Sok Tep",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/6/67/22x02SokTep.png/revision/latest?cb=20251027215233",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -72969,7 +74255,9 @@
   "kind": "patient",
   "name": "Stephen",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/10/23x05-6.jpg/revision/latest?cb=20261109084437",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -73107,7 +74395,9 @@
   "kind": "patient",
   "name": "Susan Grant",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/55/PP3x10-14.jpg/revision/latest?cb=20140905165537",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -73223,7 +74513,15 @@
   "kind": "patient",
   "name": "Susan Grey",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/86/3x20-9.jpg/revision/latest?cb=20140215092514",
+  "photo": {
+   "actor": "Mare Winningham",
+   "author": "PhilipRomanoPhoto",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "source": "https://commons.wikimedia.org/wiki/File:MareWinningham-byPhilipRomano.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/MareWinningham-byPhilipRomano.jpg/330px-MareWinningham-byPhilipRomano.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -73396,7 +74694,15 @@
   "kind": "patient",
   "name": "Thatcher Grey",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/ee/15x11-6.jpg/revision/latest?cb=20190123025238",
+  "photo": {
+   "actor": "Jeff Perry",
+   "author": "Peabody Awards",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Jeff_Perry_2_Peabody_2014_(cropped).jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Jeff_Perry_2_Peabody_2014_%28cropped%29.jpg/330px-Jeff_Perry_2_Peabody_2014_%28cropped%29.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -73594,7 +74900,9 @@
   "kind": "patient",
   "name": "Thomas Peterson",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/eb/821ThomasPeterson.png/revision/latest?cb=20140917054916",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -73687,7 +74995,15 @@
   "kind": "patient",
   "name": "Timothy Miller",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8e/508TimothyMiller.png/revision/latest?cb=20201117171439",
+  "photo": {
+   "actor": "Ed Lauter",
+   "author": "MGM",
+   "licence": "Public domain",
+   "licenceUrl": null,
+   "source": "https://commons.wikimedia.org/wiki/File:Ed_Lauter.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Ed_Lauter.jpg/330px-Ed_Lauter.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -73739,7 +75055,9 @@
   "kind": "patient",
   "name": "Tony Savitch",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/8/8b/101TonySavitch.png/revision/latest?cb=20201116180831",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -73819,7 +75137,9 @@
   "kind": "patient",
   "name": "Trey Delgado",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/97/19x09-17.jpg/revision/latest?cb=20230310051634",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -73943,7 +75263,9 @@
   "kind": "patient",
   "name": "Tucker Jones",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/e/e9/409TuckerJones.png/revision/latest?cb=20130428005254",
+  "photo": null,
+  "picture": "/grey-sloan/portraits/tucker-jones.png",
+  "pictureDrawn": true,
   "positions": {
    "current": [],
    "former": [],
@@ -73997,7 +75319,9 @@
   "kind": "patient",
   "name": "Tyler Burdeaux",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/0/0c/14x05TylerBurdeaux.png/revision/latest?cb=20171030160437",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -74128,7 +75452,9 @@
   "kind": "patient",
   "name": "Val Ashton",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/f/f5/17x03ValAshton.png/revision/latest?cb=20201129141555",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -74190,7 +75516,15 @@
   "kind": "patient",
   "name": "Veronica Diaz",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/9/98/17x10VeronicaDiaz.png/revision/latest?cb=20210411183456",
+  "photo": {
+   "actor": "Seychelle Gabriel",
+   "author": "Gage Skidmore",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "source": "https://commons.wikimedia.org/wiki/File:Seychelle_Gabriel_by_Gage_Skidmore.jpg"
+  },
+  "picture": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Seychelle_Gabriel_by_Gage_Skidmore.jpg/330px-Seychelle_Gabriel_by_Gage_Skidmore.jpg",
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -74268,7 +75602,9 @@
   "kind": "patient",
   "name": "Wade Foltz",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/1/17/16x02WadeFoltz.png/revision/latest?cb=20191004204841",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -74394,7 +75730,9 @@
   "kind": "patient",
   "name": "William George Bailey Jones",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/5/5b/S193x14EditWilliamGeorgeBaileyJones.png/revision/latest?cb=20200915204741",
+  "photo": null,
+  "picture": null,
+  "pictureDrawn": false,
   "positions": {
    "current": [],
    "former": [],
@@ -74662,7 +76000,9 @@
   "kind": "patient",
   "name": "Zola Grey Shepherd",
   "patientNotes": [],
-  "picture": "https://static.wikia.nocookie.net/greysanatomy/images/c/c2/19x03-5.jpg/revision/latest?cb=20221012110429",
+  "photo": null,
+  "picture": "/grey-sloan/portraits/zola-grey-shepherd.png",
+  "pictureDrawn": true,
   "positions": {
    "current": [],
    "former": [],

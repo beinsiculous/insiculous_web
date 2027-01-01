@@ -275,13 +275,26 @@
   color: var(--gs-muted);
 }
 
-/* The tint shows while a picture loads, and stays if the wiki has since moved it. */
+/* The tint shows while a picture loads, and stays if it has since been moved. A photograph is taller than the
+   circle, and is cut from near its top, where the face is. */
 .grey-sloan-portrait {
   flex: none;
   border-radius: 50%;
   border: 2px solid var(--gs-blue);
   background: var(--gs-tint);
   object-fit: cover;
+  object-position: 50% 20%;
+}
+
+.grey-sloan-pictured {
+  margin: 0.25rem 0 0;
+  color: var(--gs-muted);
+  font-size: 0.85rem;
+}
+
+.grey-sloan-credits li {
+  margin: 0 0 0.5rem;
+  overflow-wrap: anywhere;
 }
 
 .grey-sloan-named {

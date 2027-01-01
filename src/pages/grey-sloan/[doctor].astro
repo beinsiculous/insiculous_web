@@ -3,7 +3,7 @@ import GreySloanDoctorsByEpisode from '../../components/GreySloanDoctorsByEpisod
 import GreySloanPage from '../../components/GreySloanPage.astro';
 import GreySloanPortrait from '../../components/GreySloanPortrait.astro';
 import GreySloanStats from '../../components/GreySloanStats.astro';
-import { doctors as surgeons, profiles, wikiPath, doctorPath, episodePath, episodeNumberOfKey, GRAPH_PATH } from '../../lib/grey-sloan/data';
+import { doctors as surgeons, profiles, wikiPath, doctorPath, episodePath, episodeNumberOfKey, CREDITS_PATH, GRAPH_PATH } from '../../lib/grey-sloan/data';
 import type { Doctor } from '../../lib/grey-sloan/data';
 import { casesSharedWith, classmatesShown, familyShown } from '../../lib/grey-sloan/graph';
 import { sharedStatsOf, statsOf } from '../../lib/grey-sloan/stats';
@@ -17,8 +17,11 @@ export function getStaticPaths() {
 }
 
 const { doctor } = Astro.props;
-const shows = doctor.shows.map((entry) => `${entry.count} in ${entry.show}`).join(', ');
-const kinds = [...new Set(doctor.connections.map((connection) => connection.kind))];
+/** A tie that is family (a shared child) closes the Family list as one of its lines, with no heading of its own (M). */
+const familyTies = doctor.connections.filter((connection) => connection.family);
+/** What one of two people is to the other, where the kind's own name says what the two are together. */
+const RELATION_OF_KIND: Record<string, string> = { Siblings: 'sibling', 'Station 19': 'Station 19' };
+const kinds = [...new Set(doctor.connections.filter((connection) => !connection.family).map((connection) => connection.kind))];
 const firstCase = doctor.firstCase;
 const family = familyShown(doctor);
 const shared = casesSharedWith(doctor);
@@ -44,11 +47,10 @@ const familysDoctors = family.flatMap((relative) => {
       <h1><a href={wikiPath(doctor.wikiTitle)} rel="noopener noreferrer">{doctor.name}</a></h1>
       {doctor.positions.letters && <p class="grey-sloan-letters">{doctor.positions.letters}</p>}
       {doctor.kind === 'patient' && <p class="grey-sloan-letters">Patient</p>}
+      {doctor.photo && <p class="grey-sloan-pictured">Pictured: {doctor.photo.actor}. <a href={`${CREDITS_PATH}#${doctor.slug}`}>Photo credit</a></p>}
+      {doctor.pictureDrawn && <p class="grey-sloan-pictured">Portrait drawn with AI.</p>}
     </div>
   </div>
-  <p>
-    {doctor.role && <span>Last credited as {doctor.role}. </span>}{doctor.caseCount > 0 && <span>{doctor.caseCount === 1 ? '1 case' : `${doctor.caseCount.toLocaleString('en-US')} cases`}: {shows}. </span>}In {doctor.episodeCount === 1 ? '1 episode' : `${doctor.episodeCount.toLocaleString('en-US')} episodes`}.
-  </p>
   {
     firstPatientOf.length > 0 && (
       <p>
@@ -74,10 +76,10 @@ const familysDoctors = family.flatMap((relative) => {
           </Fragment>
         )}
         {doctor.positions.former.length > 0 && (
-          <Fragment>
-            <h3>Before</h3>
+          <details class="grey-sloan-see-all">
+            <summary>View previous titles</summary>
             <ul class="grey-sloan-facts">{doctor.positions.former.map((job) => <li>{job}</li>)}</ul>
-          </Fragment>
+          </details>
         )}
         {doctor.titlesByHand.length > 0 && (
           <Fragment>
@@ -116,15 +118,20 @@ const familysDoctors = family.flatMap((relative) => {
   }
     </div>
     <div>
-  {family.length > 0 && <h2>Family</h2>}
+  {family.length + familyTies.length > 0 && <h2>Family</h2>}
   {
-    family.length === 0 ? null : (
+    family.length + familyTies.length === 0 ? null : (
       <ul class="grey-sloan-facts">
         {family.map((relative) => (
           <li>
             {familyLink(relative) ? <a href={familyLink(relative)}>{relative.name}</a> : relative.name}, {relative.relation}{relative.alsoOf.slice(1).map((other) => (
               <Fragment>; also <a href={doctorPath(other.slug)}>{other.name}</a>’s {other.relation}</Fragment>
             ))}
+          </li>
+        ))}
+        {familyTies.map((tie) => (
+          <li>
+            <a href={doctorPath(tie.with.slug)}>{tie.with.name}</a>, {RELATION_OF_KIND[tie.kind] ?? tie.kind.toLowerCase()}
           </li>
         ))}
       </ul>

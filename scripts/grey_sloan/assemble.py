@@ -7,7 +7,7 @@ import unicodedata
 from grey_sloan.tables import Refusal, SHOW_NAMES
 
 UNSPECIFIED = "Unspecified"
-NOT_DISPLAY_TEXT = {"slug", "wikiTitle", "picture", "key", "episodeKey", "link", "wikiPages", "airDate", "tag"}
+NOT_DISPLAY_TEXT = {"slug", "wikiTitle", "picture", "photo", "key", "episodeKey", "link", "wikiPages", "airDate", "tag"}
 
 
 def curl(text):
@@ -87,7 +87,7 @@ PAST_RESIDENT = re.compile(r"attending|fellow|head of|chief of (?!residents?)|di
 SURGICAL = re.compile(r"surg|gyn|obstetric|urolog|plastic|dermatolog|oncolog|prosthet|\bent\b|otolaryng", re.IGNORECASE)
 
 
-def build(episodes, mined, people, roles, building, schools, connections, patient_notes, cases_by_hand, song_links, apple_links, pictures=None, spotify_links=None, titles_by_hand=(), patients=None,
+def build(episodes, mined, people, roles, building, schools, connections, patient_notes, cases_by_hand, song_links, apple_links, photos=None, drawn=(), spotify_links=None, titles_by_hand=(), patients=None,
           intern_classes=(), intern_rows=(), schools_mined=None):
     """(episodes for the Anatomy page, doctors for the profiles, about). Raises Refusal."""
     cases = all_cases(episodes, mined, cases_by_hand)
@@ -171,9 +171,13 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
     def where(order):
         return {"episodeKey": by_order[order]["key"], "order": order, "episodeTitle": titles[order]}
 
+    def pictured_patient(case):
+        """The first page the case's patient is linked to that has a picture, or None."""
+        return next((link for link in case["patientLinks"] if link in pictured), None)
+
     def patient_picture(case):
         """The picture of the first page the case's patient is linked to that has one, or None."""
-        return next(((pictures or {})[link] for link in case["patientLinks"] if link in (pictures or {})), None)
+        return pictured.get(pictured_patient(case))
 
     episode_of_page = {page["title"]: episode["order"] for episode in episodes for page in mined.get(episode["key"], {}).get("pages", [])}
 
@@ -215,7 +219,21 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
             later |= {order for order in seen_in[link] | set(named) if order > case["order"]}
         return [where(order) for order in sorted(later)]
 
-    doctors = {name: {"slug": slugs[name], "kind": kind_of[name], "name": display_name(name), "wikiTitle": name, "picture": (pictures or {}).get(name), "role": "", "caseCount": 0,
+    # A profile's picture is a drawing made for it where there is one, and otherwise a freely licensed photograph of
+    # the actor. The credit goes with a photograph wherever it is shown, as its licence asks.
+    credited = {name: photo for name, photo in (photos or {}).items() if photo.get("picture")}
+    drawings = {name: "/grey-sloan/portraits/%s.png" % slugs[name] for name in profiled if slugs[name] in drawn}
+    pictured = dict({name: photo["picture"] for name, photo in credited.items()}, **drawings)
+
+    def photo_credit(name):
+        """Who is in the photograph shown for this profile, who took it and under what licence; None when the
+        picture is a drawing or there is none."""
+        if name in drawings or name not in credited:
+            return None
+        return {key: credited[name][key] for key in ("actor", "author", "licence", "licenceUrl", "source")}
+
+    doctors = {name: {"slug": slugs[name], "kind": kind_of[name], "name": display_name(name), "wikiTitle": name, "picture": pictured.get(name), "photo": photo_credit(name),
+                      "pictureDrawn": name in drawings, "role": "", "caseCount": 0,
                       "shows": collections.Counter(), "specialties": collections.Counter(), "firstCase": None,
                       "asPatient": [], "patientNotes": [], "schools": [], "connections": [], "family": [], "episodeCount": 0,
                       "positions": people.get(name, {}).get("positions", {"letters": "", "current": [], "former": []}), "creditedAs": {}, "titlesByHand": [],
@@ -485,9 +503,9 @@ def build_locations(mined_locations, rows, doctors, episodes, mined):
 
     places = {}
 
-    def place(title, wiki_title, picture):
+    def place(title, wiki_title):
         if title not in places:
-            places[title] = {"slug": slug_of(title), "name": title, "wikiTitle": wiki_title, "picture": picture, "people": {}}
+            places[title] = {"slug": slug_of(title), "name": title, "wikiTitle": wiki_title, "people": {}}
         return places[title]
 
     def put(location, name, known):
@@ -495,7 +513,7 @@ def build_locations(mined_locations, rows, doctors, episodes, mined):
         return location["people"].setdefault(name, {"name": shown, "kind": kind, "slug": slug, "firstCase": case_at, "seen": []})
 
     for title in sorted(mined_locations):
-        location = place(title, title, mined_locations[title].get("picture"))
+        location = place(title, title)
         for link in mined_locations[title]["links"]:
             known = person(link)
             if known:
@@ -518,7 +536,7 @@ def build_locations(mined_locations, rows, doctors, episodes, mined):
             raise Refusal("locations.csv, row %d, column Person: '%s' is no doctor with a profile and no patient of a case.%s"
                           % (row["row"], row["person"], " Did you mean %s?" % " or ".join(near) if near else ""))
         seen = dict(where(by_key[row["episode"]["key"]]) if row["episode"] else {}, note=row["note"])
-        put(place(title, None, None), name, known)["seen"].append(seen)
+        put(place(title, None), name, known)["seen"].append(seen)
 
     slugs = {}
     for title, location in places.items():

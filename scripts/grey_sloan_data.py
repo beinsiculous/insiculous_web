@@ -5,8 +5,8 @@
     python3 scripts/grey_sloan_data.py mine      # read every episode's cases and songs from the wiki (--refresh reads all again, --changed only what the wiki has changed)
     python3 scripts/grey_sloan_data.py songs     # look up Apple Music links for songs not yet looked up (slow: about twenty a minute)
     python3 scripts/grey_sloan_data.py spotify   # look up Spotify links the same way, with the permission saved on this computer (scripts/grey_sloan/spotify.py)
-    python3 scripts/grey_sloan_data.py pictures  # ask the wiki where each credited person's and each patient's picture is (run again when one breaks)
-    python3 scripts/grey_sloan_data.py locations # read the wiki's page for each place: who it names, and where its picture is
+    python3 scripts/grey_sloan_data.py photos    # find a freely licensed photograph of each profile's actor on Wikimedia Commons, with its credit (after build, then build again)
+    python3 scripts/grey_sloan_data.py locations # read the wiki's page for each place: who it names
     python3 scripts/grey_sloan_data.py schools   # read who the wiki's page for each school or hospital lists as its alumni
     python3 scripts/grey_sloan_data.py crew      # find which directors and writers have a page on the wiki
     python3 scripts/grey_sloan_data.py interns   # read the wiki's list of each class of interns, and who left it
@@ -22,12 +22,15 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from grey_sloan import apple, assemble, spotify, tables, wiki, wikitext  # noqa: E402
+from grey_sloan import apple, assemble, commons, spotify, tables, wiki, wikitext  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "src", "data", "grey-sloan")
 BY_HAND = os.path.join(DATA, "by-hand")
 CACHE = os.path.join(ROOT, ".cache", "grey-sloan")
+PORTRAITS = os.path.join(ROOT, "public", "grey-sloan", "portraits")
+# Wikipedia's pages for the shows. An actor's page links to one of them, or the page is of somebody else of that name.
+SHOW_PAGES = ("Grey's Anatomy", "Private Practice (TV series)", "Station 19")
 BUILDING_NAMES = ("Grey Sloan Memorial", "Seattle Grace")
 
 
@@ -205,22 +208,26 @@ def spotify_songs(arguments):
                   spotify.SECONDS_BETWEEN_LOOKUPS, spotify.Stopped, arguments.limit)
 
 
-def pictures(arguments):
-    """Writes pictures.json: where the wiki keeps the picture of each person it credits on a case, and of each
-    patient whose name on a case is a link. Only the address is kept. The pictures are ABC's and stay on the wiki's server; none is copied here."""
-    mined = read_json("mined.json", None)
-    if mined is None:
-        raise SystemExit("there is no mined.json yet. Run mine first.")
-    patients = {link for episode in mined["episodes"].values() if episode for case in episode.get("cases") or [] for link in case["patientLinks"]}
-    asked = sorted(set(mined["people"]) | patients)
-    found = wiki.page_pictures(asked, say=wiki.progress)
-    write_json("pictures.json", found)
-    print("%d of %d people have a picture on the wiki" % (len(found), len(asked)))
+def photos(arguments):
+    """Writes actor-photos.json: for each profile, the actor the wiki's page says plays them, and a freely licensed
+    photograph of that actor from Wikimedia Commons with who took it and its licence. The fan wiki's own pictures
+    are frames of the show and are not used. Reads the profiles from doctors.json and each one's page from the
+    cache, so it runs after mine and build, and build runs again after it."""
+    cache = wiki.Cache(CACHE)
+    actor_of = {}
+    for doctor in read_json("doctors.json", []):
+        page = cache.read(doctor["wikiTitle"], 0) or cache.read(doctor["wikiTitle"], None)
+        actor = commons.actor_named(page.get("text")) if page else None
+        if actor:
+            actor_of[doctor["wikiTitle"]] = actor
+    found = commons.photographs_of(sorted(set(actor_of.values())), SHOW_PAGES, say=wiki.progress)
+    write_json("actor-photos.json", {title: dict(found.get(actor, {}), actor=actor) for title, actor in actor_of.items()})
+    print("%d of %d profiles have a free photograph of their actor" % (sum(1 for actor in actor_of.values() if actor in found), len(actor_of)))
 
 
 def locations(arguments):
     """Writes locations-mined.json: every page the wiki files under Locations, the pages each links to (by their
-    own titles, so a nickname's link still finds the person) and where its picture is."""
+    own titles, so a nickname's link still finds the person)."""
     cache = wiki.Cache(CACHE)
     titles, parameters = [], {"action": "query", "list": "categorymembers", "cmtitle": "Category:Locations", "cmnamespace": "0", "cmlimit": "500"}
     while True:
@@ -232,9 +239,8 @@ def locations(arguments):
     pages = wiki.fetch_pages(sorted(titles), cache, refresh=arguments.refresh, changed_only=arguments.changed, say=wiki.progress)
     linked = {title: wikitext.linked_titles(page["text"]) for title, page in pages.items() if page}
     own_title = resolve_titles(sorted({link for links in linked.values() for link in links}), cache, arguments.refresh)
-    found = wiki.page_pictures(sorted(linked), say=wiki.progress)
     write_json("locations-mined.json", {"minedOn": datetime.date.today().isoformat(), "locations": {
-        title: {"revid": pages[title]["revid"], "picture": found.get(title),
+        title: {"revid": pages[title]["revid"],
                 "links": sorted({own_title[link] for link in links} - {title})} for title, links in linked.items()}})
     print("%d places read from the wiki" % len(linked))
 
@@ -295,6 +301,14 @@ def interns(arguments):
     print("%d classes of interns, %d interns" % (len(classes), sum(len(listed["interns"]) for listed in classes)))
 
 
+def drawn_portraits():
+    """The slugs of the profiles that have a drawing of their own, a file named for the slug in the portraits folder."""
+    try:
+        return {name[:-len(".png")] for name in os.listdir(PORTRAITS) if name.endswith(".png")}
+    except OSError:
+        return set()
+
+
 def build(arguments):
     episodes = tables.read_episodes(os.path.join(BY_HAND, "episodes.csv"))
     index = tables.EpisodeIndex(episodes)
@@ -313,7 +327,8 @@ def build(arguments):
         song_links=tables.read_song_links(os.path.join(BY_HAND, "song-links.csv"), index),
         apple_links=read_json("apple-links.json", {}),
         spotify_links=read_json("spotify-links.json", {}),
-        pictures=read_json("pictures.json", {}),
+        photos=read_json("actor-photos.json", {}),
+        drawn=drawn_portraits(),
         patients=mined.get("patients", {}),
         titles_by_hand=tables.read_titles(os.path.join(BY_HAND, "titles.csv"), index),
         schools_mined=read_json("schools-mined.json", {"schools": {}})["schools"],
@@ -344,7 +359,7 @@ def main():
     on_spotify = steps.add_parser("spotify")
     on_spotify.add_argument("--limit", type=int, default=0, help="look up at most this many")
     on_spotify.set_defaults(run=spotify_songs)
-    steps.add_parser("pictures").set_defaults(run=pictures)
+    steps.add_parser("photos").set_defaults(run=photos)
     steps.add_parser("schools").set_defaults(run=schools)
     steps.add_parser("interns").set_defaults(run=interns)
     steps.add_parser("crew").set_defaults(run=crew)
@@ -356,7 +371,7 @@ def main():
     arguments = parser.parse_args()
     try:
         arguments.run(arguments)
-    except (tables.Refusal, wiki.FetchFailed) as problem:
+    except (tables.Refusal, wiki.FetchFailed, commons.FetchFailed) as problem:
         raise SystemExit(str(problem))
 
 

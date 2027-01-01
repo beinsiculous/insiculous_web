@@ -19,13 +19,19 @@ export interface Doctor {
   kind: 'surgeon' | 'doctor' | 'patient';
   name: string;
   wikiTitle: string;
-  /** Where the wiki keeps this doctor's picture, at full size; null when it shows none. */
+  /** The address of this profile's picture: a drawing made for it, or a freely licensed photograph of the actor on
+   *  Wikimedia's server; null when there is neither. */
   picture: string | null;
+  /** Who is in the photograph, who took it and under what licence, which the licence asks to be said; null when
+   *  the picture is a drawing or there is none. licenceUrl is null for a photograph in the public domain. */
+  photo: null | { actor: string; author: string; licence: string; licenceUrl: string | null; source: string };
+  /** The picture is a drawing made for this profile. */
+  pictureDrawn: boolean;
   role: string;
   caseCount: number;
   shows: { show: string; count: number }[];
   specialties: { specialty: string; count: number }[];
-  /** picture is the patient's, where the case names them with a link to a page of the wiki that shows one.
+  /** picture is the patient's, where the case names them with a link to someone whose profile has one.
    *  outcome is what the wiki's page for the patient says became of them: 'died' when this episode is the last
    *  they are seen in, 'has-died' when the page says only that they are dead, null when no page says. */
   /** null for someone credited on no case. */
@@ -58,7 +64,7 @@ export interface Doctor {
 
 export interface PatientCase {
   patient: string;
-  /** Where the wiki keeps the patient's picture, when the case links the patient to a page that shows one. */
+  /** The patient's picture, when the case links the patient to someone whose profile has one. */
   picture: string | null;
   patientDoctors: string[];
   diagnoses: string[];
@@ -95,7 +101,6 @@ export interface Location {
   name: string;
   /** null for a place M typed that the wiki has no page for. */
   wikiTitle: string | null;
-  picture: string | null;
   /** The doctors with a profile and the patients in it, doctors first. firstCase is a patient's, to lead to their
    *  episode; seen is each time M wrote them there, and is empty for someone only the wiki's page names. */
   people: { name: string; kind: 'doctor' | 'patient'; slug: string | null; firstCase: Where | null; seen: (Partial<Where> & { note: string })[] }[];
@@ -166,6 +171,7 @@ export const SITE_ROOT = '/grey-sloan/';
 export const ANATOMY_PATH = '/grey-sloan/anatomy/';
 export const LOCATIONS_PATH = '/grey-sloan/locations/';
 export const SEARCH_PATH = '/grey-sloan/search.json';
+export const CREDITS_PATH = '/grey-sloan/credits/';
 /** The graph is the top page. */
 export const GRAPH_PATH = SITE_ROOT;
 
@@ -216,8 +222,13 @@ export function televisionYears() {
   return years;
 }
 
-/** A doctor's picture as a square of that many pixels, cut from the top of the wiki's so a face stays in it.
- *  The wiki's server does the cutting; the picture is never copied to this site. */
-export function squarePicture(picture: string, pixels: number): string {
-  return picture.replace('/revision/latest', `/revision/latest/top-crop/width/${pixels}/height/${pixels}`);
+/** Wikimedia makes a photograph at these widths and no others. */
+const PHOTOGRAPH_WIDTHS = [120, 250, 330];
+
+/** A picture's address at the narrowest width that fills that many pixels. Wikimedia's server does the sizing and the
+ *  photograph is never copied to this site; a drawing kept here, or a photograph smaller than any of the widths,
+ *  is given as it is. */
+export function pictureOfWidth(picture: string, pixels: number): string {
+  const width = PHOTOGRAPH_WIDTHS.find((made) => made >= pixels) ?? PHOTOGRAPH_WIDTHS[PHOTOGRAPH_WIDTHS.length - 1];
+  return picture.replace(/\/\d+px-/, `/${width}px-`);
 }

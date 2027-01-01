@@ -232,10 +232,19 @@ class Assemble(unittest.TestCase):
         inputs.update(changes)
         return assemble.build(self.episodes, self.mined, self.PEOPLE, **inputs)
 
-    def test_a_doctor_carries_the_wikis_picture_address_or_none(self):
-        _, doctors, _ = self.build(pictures={"Ada Stone": "https://wiki.example/images/a/ada.jpg/revision/latest?cb=1"})
-        self.assertEqual([doctor["picture"] for doctor in doctors],
-                         ["https://wiki.example/images/a/ada.jpg/revision/latest?cb=1", None, None, None])
+    PHOTO = {"actor": "An Actor", "file": "An Actor 2020.jpg", "picture": "https://upload.example/thumb/a/ab/An_Actor_2020.jpg/330px-An_Actor_2020.jpg",
+             "author": "A Photographer", "licence": "CC BY-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0", "source": "https://commons.example/File:An_Actor_2020.jpg"}
+
+    def test_a_doctor_carries_the_actors_photograph_with_its_credit_or_none(self):
+        _, doctors, _ = self.build(photos={"Ada Stone": self.PHOTO, "Ben Quill": {"actor": "Nobody Pictured"}})
+        self.assertEqual([doctor["picture"] for doctor in doctors], [self.PHOTO["picture"], None, None, None])
+        self.assertEqual(doctors[0]["photo"], {key: self.PHOTO[key] for key in ("actor", "author", "licence", "licenceUrl", "source")})
+        self.assertEqual([doctor["photo"] for doctor in doctors[1:]], [None, None, None])
+
+    def test_a_drawing_made_for_a_profile_is_its_picture_and_carries_no_photographers_credit(self):
+        _, doctors, _ = self.build(photos={"Ada Stone": self.PHOTO}, drawn={"ada-stone"})
+        self.assertEqual((doctors[0]["picture"], doctors[0]["pictureDrawn"], doctors[0]["photo"]), ("/grey-sloan/portraits/ada-stone.png", True, None))
+        self.assertEqual({doctor["pictureDrawn"] for doctor in doctors[1:]}, {False})
 
     def test_family_reads_both_ways_and_an_episode_holds_its_cast_and_its_credited(self):
         self.mined["GA 3x4"]["cast"] = ["Ben Quill", "Someone With No Profile"]
@@ -468,12 +477,26 @@ class InternClasses(unittest.TestCase):
             self.build("Ada Stone,,,\n")
 
 
+class ActorNamed(unittest.TestCase):
+    """Who the wiki's page for a character says plays them."""
+
+    def test_the_first_actor_linked_is_the_one_and_an_empty_line_names_nobody(self):
+        from grey_sloan import commons
+        self.assertEqual(commons.actor_named("{{Character\n|portrayed by = *[[An Actor]] ''(adult)''\n*[[A Child]] ''(child)''\n}}"), "An Actor")
+        self.assertEqual(commons.actor_named("|actor = Plain Name (season 2)\n"), "Plain Name")
+        self.assertIsNone(commons.actor_named("|portrayed by = }}\n"))
+        self.assertIsNone(commons.actor_named("|status = Alive\n"))
+
+    def test_a_photographer_is_given_in_words_alone(self):
+        from grey_sloan import commons
+        self.assertEqual(commons.plain_text('<a href="//example.org/A">A. Photographer</a>\n from  Somewhere'), "A. Photographer from Somewhere")
+
+
 class Locations(unittest.TestCase):
     """Places, from the wiki's pages and M's rows, on the invented episode of Assemble."""
 
-    WIKI = {"Stone's House": {"revid": 1, "picture": "https://wiki.example/images/house.jpg/revision/latest?cb=1",
-                              "links": ["Ada Stone", "Nora Vale", "A Writer", "Seattle"]},
-            "Seattle": {"revid": 2, "picture": None, "links": []}}
+    WIKI = {"Stone's House": {"revid": 1, "links": ["Ada Stone", "Nora Vale", "A Writer", "Seattle"]},
+            "Seattle": {"revid": 2, "links": []}}
 
     def setUp(self):
         fixture = Assemble()
@@ -517,7 +540,7 @@ class Locations(unittest.TestCase):
         self.assertEqual([(person["name"], person["kind"], person["slug"]) for person in house["people"]],
                          [("Ada Stone", "doctor", "ada-stone"), ("Nora Vale", "patient", None)])
         self.assertEqual(house["people"][1]["firstCase"]["episodeKey"], "GA 3x4")
-        self.assertEqual((house["slug"], house["wikiTitle"], house["picture"]), ("stone-s-house", "Stone's House", self.WIKI["Stone's House"]["picture"]))
+        self.assertEqual((house["slug"], house["wikiTitle"]), ("stone-s-house", "Stone's House"))
 
     def test_the_place_with_the_most_people_is_first_and_an_empty_one_is_still_a_place(self):
         self.assertEqual(list(self.build()), ["Stone’s House", "Seattle"])
