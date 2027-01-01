@@ -159,6 +159,19 @@ async function readTongs(page, playerTwo) {
   return rows;
 }
 
+/**
+ * Where both tongs stand once both can be seen. A tong turning to a new aim swings its grips out of the columns they
+ * are read in, and how long that lasts depends on the runner, so the turn is waited out. One that never comes back fails.
+ */
+async function readTongsOnceInView(page, playerTwo) {
+  for (const deadline = Date.now() + WAIT_MILLISECONDS; Date.now() < deadline;) {
+    const rows = await glimpseTongs(page, playerTwo);
+    if (rows.left !== null && rows.right !== null) return rows;
+    await delay(20);
+  }
+  return readTongs(page, playerTwo);
+}
+
 const LOOKS = { tong: { base: "candy", accessory: null }, bratdog: { base: "smoked", accessory: null } };
 const GUEST = { code: "GG", color: "sky", looks: LOOKS };
 
@@ -322,7 +335,7 @@ async function checkGuestPlays(browser, origin, host, { direct, action }, errors
       const elapsed = Date.now() - started;
       await page.mouse.up();
       await delay(AIM_TURN_MILLISECONDS);
-      const row = (await readTongs(host.page, "remote")).right;
+      const row = (await readTongsOnceInView(host.page, "remote")).right;
       console.log(`${transport} aim drag ${deltaY}px, observed for ${elapsed}ms, release row ${row}`);
       return row;
     };
