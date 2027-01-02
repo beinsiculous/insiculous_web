@@ -34,6 +34,7 @@ const icon =
     <dialog class="spoilers" id="spoiler-warning" aria-labelledby="spoiler-heading" data-through={last.key}>
       <h2 id="spoiler-heading">Seriously, spoilers</h2>
       <p>These pages give away everything through “{last.title}” ({episodeNumberOfKey(last.key)}), which aired {longDate(last.airDate)}.</p>
+      <p><strong>This is a fan site. It is not affiliated with Shondaland, ABC or Disney.</strong></p>
       <form method="dialog">
         <label><input type="checkbox" id="spoiler-warning-seen" /> Don’t show this again until the next episode</label>
         <button>Close</button>
@@ -41,7 +42,7 @@ const icon =
     </dialog>
     <noscript>
       <p class="spoilers-said" role="note">
-        <strong>Seriously, spoilers.</strong> These pages give away everything through “{last.title}” ({episodeNumberOfKey(last.key)}), which aired {longDate(last.airDate)}.
+        <strong>Seriously, spoilers.</strong> These pages give away everything through “{last.title}” ({episodeNumberOfKey(last.key)}), which aired {longDate(last.airDate)}. <strong>This is a fan site. It is not affiliated with Shondaland, ABC or Disney.</strong>
       </p>
     </noscript>
     <script is:inline>
@@ -83,7 +84,7 @@ const icon =
     </main>
     <footer>
       <p class="source">
-        An unofficial fan page, not affiliated with ABC or Disney. Cases, songs and credits are from the <a href="https://greysanatomy.fandom.com/" rel="noopener noreferrer">Grey’s Anatomy Universe Wiki</a>, as read on {longDate(about.minedOn)}, and are offered as its text is, under <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener noreferrer">CC BY-SA</a>. A count here is what the wiki’s editors recorded, not everything seen on screen. The photographs are of the actors, from Wikimedia Commons, and <a href={CREDITS_PATH}>each photographer is credited</a>.
+        An unofficial fan page, not affiliated with Shondaland, ABC or Disney. Cases, songs and credits are from the <a href="https://greysanatomy.fandom.com/" rel="noopener noreferrer">Grey’s Anatomy Universe Wiki</a>, as read on {longDate(about.minedOn)}, and are offered as its text is, under <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener noreferrer">CC BY-SA</a>. A count here is what the wiki’s editors recorded, not everything seen on screen. The photographs are of the actors, from Wikimedia Commons, and <a href={CREDITS_PATH}>each photographer is credited</a>.
       </p>
     </footer>
     <script>
