@@ -5,7 +5,7 @@
 // can be the one somebody types), and where the facts come from last.
 import '../styles/grey-sloan.css';
 import GreySloanSearch from './GreySloanSearch.astro';
-import { about, episodeNumberOfKey, longDate, ANATOMY_PATH, CREDITS_PATH, GRAPH_PATH, LOCATIONS_PATH } from '../lib/grey-sloan/data';
+import { about, episodeNumberOfKey, longDate, photographed, ANATOMY_PATH, CREDITS_PATH, GRAPH_PATH, LOCATIONS_PATH } from '../lib/grey-sloan/data';
 
 interface Props {
   title: string;
@@ -84,7 +84,9 @@ const icon =
     </main>
     <footer>
       <p class="source">
-        An unofficial fan page, not affiliated with Shondaland, ABC or Disney. Cases, songs and credits are from the <a href="https://greysanatomy.fandom.com/" rel="noopener noreferrer">Grey’s Anatomy Universe Wiki</a>, as read on {longDate(about.minedOn)}, and are offered as its text is, under <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener noreferrer">CC BY-SA</a>. A count here is what the wiki’s editors recorded, not everything seen on screen. The photographs are of the actors, from Wikimedia Commons, and <a href={CREDITS_PATH}>each photographer is credited</a>.
+        An unofficial fan page, not affiliated with Shondaland, ABC or Disney. Cases, songs and credits are from the <a href="https://greysanatomy.fandom.com/" rel="noopener noreferrer">Grey’s Anatomy Universe Wiki</a>, as read on {longDate(about.minedOn)}, and are offered as its text is, under <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener noreferrer">CC BY-SA</a>. A count here is what the wiki’s editors recorded, not everything seen on screen. {photographed.length > 0
+          ? <Fragment>The photographs are of the actors, from Wikimedia Commons, and <a href={CREDITS_PATH}>each photographer is credited</a>.</Fragment>
+          : <Fragment>The pictures from the show are ABC’s, shown from the wiki and not kept here, as <a href={CREDITS_PATH}>the credits</a> say.</Fragment>}
       </p>
     </footer>
     <script>

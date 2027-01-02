@@ -87,7 +87,7 @@ PAST_RESIDENT = re.compile(r"attending|fellow|head of|chief of (?!residents?)|di
 SURGICAL = re.compile(r"surg|gyn|obstetric|urolog|plastic|dermatolog|oncolog|prosthet|\bent\b|otolaryng", re.IGNORECASE)
 
 
-def build(episodes, mined, people, roles, building, schools, connections, patient_notes, cases_by_hand, song_links, apple_links, photos=None, drawn=(), spotify_links=None, titles_by_hand=(), patients=None, patients_family=None,
+def build(episodes, mined, people, roles, building, schools, connections, patient_notes, cases_by_hand, song_links, apple_links, photos=None, wiki_pictures=None, drawn=(), spotify_links=None, titles_by_hand=(), patients=None, patients_family=None,
           intern_classes=(), intern_rows=(), schools_mined=None):
     """(episodes for the Anatomy page, doctors for the profiles, about). Raises Refusal."""
     cases = all_cases(episodes, mined, cases_by_hand)
@@ -228,11 +228,12 @@ def build(episodes, mined, people, roles, building, schools, connections, patien
             later |= {order for order in seen_in[link] | set(named) if order > case["order"]}
         return [where(order) for order in sorted(later)]
 
-    # A profile's picture is a drawing made for it where there is one, and otherwise a freely licensed photograph of
-    # the actor. The credit goes with a photograph wherever it is shown, as its licence asks.
-    credited = {name: photo for name, photo in (photos or {}).items() if photo.get("picture")}
-    drawings = {name: "/grey-sloan/portraits/%s.png" % slugs[name] for name in profiled if slugs[name] in drawn}
-    pictured = dict({name: photo["picture"] for name, photo in credited.items()}, **drawings)
+    # When wiki_pictures is given, a profile's picture is the fan wiki's, and a drawing made for it only where the wiki
+    # has none. When it is not, the picture is the drawing where there is one, and otherwise a freely licensed
+    # photograph of the actor. The wiki's pictures and the photographs are never mixed. The credit goes with a photograph wherever it is shown, as its licence asks.
+    credited = {name: photo for name, photo in (photos or {}).items() if photo.get("picture")} if wiki_pictures is None else {}
+    drawings = {name: "/grey-sloan/portraits/%s.png" % slugs[name] for name in profiled if slugs[name] in drawn and name not in (wiki_pictures or {})}
+    pictured = dict(wiki_pictures or {name: photo["picture"] for name, photo in credited.items()}, **drawings)
 
     def photo_credit(name):
         """Who is in the photograph shown for this profile, who took it and under what licence; None when the
@@ -481,7 +482,7 @@ def straight(text):
     return text.replace("’", "'").replace("‘", "'")
 
 
-def build_locations(mined_locations, rows, doctors, episodes, mined):
+def build_locations(mined_locations, rows, doctors, episodes, mined, wiki_pictures=None):
     """The places for the Locations page, the one with the most people first. A person is in a place when the
     wiki's page for the place links to them, or a row of locations.csv puts them there; only doctors with a
     profile and patients of a case count (M: "connected to patients or doctors"). Takes the doctors and
@@ -515,7 +516,7 @@ def build_locations(mined_locations, rows, doctors, episodes, mined):
 
     def place(title, wiki_title):
         if title not in places:
-            places[title] = {"slug": slug_of(title), "name": title, "wikiTitle": wiki_title, "people": {}}
+            places[title] = {"slug": slug_of(title), "name": title, "wikiTitle": wiki_title, "picture": (wiki_pictures or {}).get(wiki_title), "people": {}}
         return places[title]
 
     def put(location, name, known):

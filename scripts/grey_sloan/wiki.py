@@ -139,6 +139,29 @@ def fetch_pages(titles, cache, section=None, refresh=False, changed_only=False, 
     return pages
 
 
+def page_pictures(titles, say=None):
+    """page title -> the address of the picture the wiki shows for that page. A page with none is left out.
+    A title that the wiki spells another way or sends on to another page is answered under the title asked."""
+    pictures = {}
+    for start in range(0, len(titles), TITLES_PER_REQUEST):
+        chunk = titles[start:start + TITLES_PER_REQUEST]
+        query = ask({"action": "query", "titles": "|".join(chunk), "redirects": 1,
+                     "prop": "pageimages", "piprop": "original", "pilimit": "max"}).get("query", {})
+        hops = {hop["from"]: hop["to"] for hop in query.get("normalized", []) + query.get("redirects", [])}
+        found = {page["title"]: page["original"]["source"] for page in query.get("pages", [])
+                 if page.get("original", {}).get("source")}
+        for asked in chunk:
+            title = asked
+            for _ in range(5):
+                title = hops.get(title, title)
+            if title in found:
+                pictures[asked] = found[title]
+        if say:
+            say("  asked about %d of %d pages" % (min(start + TITLES_PER_REQUEST, len(titles)), len(titles)))
+        time.sleep(SECONDS_BETWEEN_REQUESTS)
+    return pictures
+
+
 def search_titles(words, limit=8):
     """Page titles the wiki's own search offers for some words."""
     answer = ask({"action": "query", "list": "search", "srsearch": words, "srlimit": str(limit), "srnamespace": "0"})

@@ -31,7 +31,7 @@ the column.
 `roles.csv` says which specialty each role the wiki writes stands for, and whether a doctor in
 that role names the case's specialty (an attending does, a resident does not). `wiki-pages.csv`
 names the wiki page of each episode. `mined.json` is what the wiki's pages said, with the
-revision read; `apple-links.json` is each song's Apple Music page, or that none matched; `spotify-links.json` is the same for Spotify, looked up with a permission kept outside the repository (`scripts/grey_sloan/spotify.py`); `actor-photos.json` is, for each profile, the actor the wiki's page says plays them and a freely licensed photograph of that actor on Wikimedia Commons: its address, who took it and its licence, which `/grey-sloan/credits/` says for each. The wiki's own pictures are frames of the show and are not used. A drawing made for a profile wins over the photograph: a file named for the profile's slug in `public/grey-sloan/portraits/` (`zola-grey-shepherd.png`).
+revision read; `apple-links.json` is each song's Apple Music page, or that none matched; `spotify-links.json` is the same for Spotify, looked up with a permission kept outside the repository (`scripts/grey_sloan/spotify.py`); `actor-photos.json` is, for each profile, the actor the wiki's page says plays them and a freely licensed photograph of that actor on Wikimedia Commons: its address, who took it and its licence, which `/grey-sloan/credits/` says for each. `pictures.json` is where the wiki keeps its own picture of each person, patient and place: only the address, since the pictures are ABC's and stay on the wiki's server. The pages show one set or the other, never a mix: `PICTURES_FROM` in `scripts/grey_sloan_data.py` is `wiki` now (M, 2027-01-02), and `commons` brings the actors' photographs and their credits back after a `build`. A drawing made for a profile wins over a Commons photograph, and with `wiki` is shown only where the wiki has no picture: a file named for the profile's slug in `public/grey-sloan/portraits/` (`zola-grey-shepherd.png`).
 `crew-mined.json` is each director and writer the wiki has a page for, so an episode's credits link only where there is a page.
 `schools-mined.json` is each school the wiki has a page for, with the alumni that page lists.
 `interns-mined.json` is each class of interns on the wiki's Internship page, with who quit, was fired or died as an intern.
@@ -43,6 +43,7 @@ python3 scripts/grey_sloan_data.py find     # after new rows in episodes.csv: na
 python3 scripts/grey_sloan_data.py mine     # read the wiki (--refresh reads every page again)
 python3 scripts/grey_sloan_data.py mine --changed   # read again only the pages the wiki has changed; the weekly check
 python3 scripts/grey_sloan_data.py songs    # look up songs not yet looked up; slow
+python3 scripts/grey_sloan_data.py pictures # ask the wiki where its pictures are, after build; then build again
 python3 scripts/grey_sloan_data.py photos   # find each profile's actor a free photograph, after build; then build again
 python3 scripts/grey_sloan_data.py crew     # find which directors and writers have a page on the wiki
 python3 scripts/grey_sloan_data.py schools  # read each school's alumni from the wiki

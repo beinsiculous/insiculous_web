@@ -1,34 +1,46 @@
 ---
 // Who took each photograph and under what licence, which the licences ask to be said beside the work, and where
-// the facts and the drawings come from. Each profile's photo credit leads to its own line here.
+// the facts, the wiki's pictures and the drawings come from. While the pages show the wiki's pictures there is no
+// photograph to credit, and that section gives way to one on them. Each profile's photo credit leads to its own line here.
 import GreySloanPage from '../../components/GreySloanPage.astro';
-import { profiles, doctorPath } from '../../lib/grey-sloan/data';
+import { photographed as withPhotograph, profiles, doctorPath } from '../../lib/grey-sloan/data';
 
-const photographed = profiles.filter((profile) => profile.photo).sort((first, second) => first.name.localeCompare(second.name));
+const photographed = [...withPhotograph].sort((first, second) => first.name.localeCompare(second.name));
 const drawn = profiles.filter((profile) => profile.pictureDrawn).sort((first, second) => first.name.localeCompare(second.name));
 ---
 
-<GreySloanPage title="Credits" description="Who took each photograph on these pages and under what licence, and where the facts come from.">
+<GreySloanPage title="Credits" description="Where the pictures, the drawings and the facts on these pages come from.">
   <h1>Credits</h1>
   <p>
-    These are unofficial fan pages, not affiliated with Shondaland, ABC or Disney. A picture here is never a frame of the show: it is a photograph of the actor, or a drawing made for these pages.
+    These are unofficial fan pages, not affiliated with Shondaland, ABC or Disney. {photographed.length > 0 ? 'A picture here is never a frame of the show: it is a photograph of the actor, or a drawing made for these pages.' : `A picture here is from the show${drawn.length > 0 ? ', or is a drawing made for these pages' : ''}.`}
   </p>
 
-  <h2>Photographs</h2>
-  <p>
-    Each photograph is of the actor who plays the part, and is shown from Wikimedia Commons under the licence named beside it. Each is cut to a circle. No photographer has endorsed these pages or that use.
-  </p>
-  <ul class="grey-sloan-credits">
-    {
-      photographed.map((profile) => (
-        <li id={profile.slug}>
-          <a href={doctorPath(profile.slug)}>{profile.name}</a>: {profile.photo!.actor}, photographed by {profile.photo!.author}.{' '}
-          {profile.photo!.licenceUrl ? <a href={profile.photo!.licenceUrl} rel="noopener noreferrer">{profile.photo!.licence}</a> : profile.photo!.licence}.{' '}
-          <a href={profile.photo!.source} rel="noopener noreferrer">The photograph of {profile.photo!.actor} on Wikimedia Commons</a>
-        </li>
-      ))
-    }
-  </ul>
+  {
+    photographed.length > 0 ? (
+      <Fragment>
+        <h2>Photographs</h2>
+        <p>
+          Each photograph is of the actor who plays the part, and is shown from Wikimedia Commons under the licence named beside it. Each is cut to a circle. No photographer has endorsed these pages or that use.
+        </p>
+        <ul class="grey-sloan-credits">
+          {photographed.map((profile) => (
+            <li id={profile.slug}>
+              <a href={doctorPath(profile.slug)}>{profile.name}</a>: {profile.photo!.actor}, photographed by {profile.photo!.author}.{' '}
+              {profile.photo!.licenceUrl ? <a href={profile.photo!.licenceUrl} rel="noopener noreferrer">{profile.photo!.licence}</a> : profile.photo!.licence}.{' '}
+              <a href={profile.photo!.source} rel="noopener noreferrer">The photograph of {profile.photo!.actor} on Wikimedia Commons</a>
+            </li>
+          ))}
+        </ul>
+      </Fragment>
+    ) : (
+      <Fragment>
+        <h2>Pictures from the show</h2>
+        <p>
+          These belong to ABC, and are shown from the <a href="https://greysanatomy.fandom.com/" rel="noopener noreferrer">Grey’s Anatomy Universe Wiki</a> and not kept here. The licence of the wiki’s text does not cover them.
+        </p>
+      </Fragment>
+    )
+  }
 
   {
     drawn.length > 0 && (

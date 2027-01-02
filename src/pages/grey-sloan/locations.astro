@@ -58,7 +58,7 @@ const forTheScript = {
       width: (1 + Math.min(5, Math.sqrt(tie.shared.length))).toFixed(1),
       hidden: tie.shared.length < SHOWN_FROM,
     }))}
-    dots={locations.map((location, index) => ({ href: `#${location.slug}`, name: location.name, picture: null, x: bodies[index].x - left, y: bodies[index].y - top }))}
+    dots={locations.map((location, index) => ({ href: `#${location.slug}`, name: location.name, picture: location.picture, x: bodies[index].x - left, y: bodies[index].y - top }))}
     slider={{ before: 'Lines from', said: saidFrom(SHOWN_FROM), after: 'in common', value: SHOWN_FROM, most: Math.min(20, mostShared) }}
   />
 

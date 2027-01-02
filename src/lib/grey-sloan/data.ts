@@ -19,11 +19,11 @@ export interface Doctor {
   kind: 'surgeon' | 'doctor' | 'patient';
   name: string;
   wikiTitle: string;
-  /** The address of this profile's picture: a drawing made for it, or a freely licensed photograph of the actor on
-   *  Wikimedia's server; null when there is neither. */
+  /** The address of this profile's picture: a drawing made for it, the fan wiki's picture on the wiki's
+   *  server, or a freely licensed photograph of the actor on Wikimedia's; null when there is none. */
   picture: string | null;
   /** Who is in the photograph, who took it and under what licence, which the licence asks to be said; null when
-   *  the picture is a drawing or there is none. licenceUrl is null for a photograph in the public domain. */
+   *  the picture is a drawing or the wiki's, or there is none. licenceUrl is null for a photograph in the public domain. */
   photo: null | { actor: string; author: string; licence: string; licenceUrl: string | null; source: string;
     /** The photograph shows others too, so the profile shows it whole and says so. */
     group: boolean };
@@ -105,6 +105,8 @@ export interface Location {
   name: string;
   /** null for a place M typed that the wiki has no page for. */
   wikiTitle: string | null;
+  /** The wiki's picture of the place, while the pages show the wiki's pictures; null otherwise. */
+  picture: string | null;
   /** The doctors with a profile and the patients in it, doctors first. firstCase is a patient's, to lead to their
    *  episode; seen is each time M wrote them there, and is empty for someone only the wiki's page names. */
   people: { name: string; kind: 'doctor' | 'patient'; slug: string | null; firstCase: Where | null; seen: (Partial<Where> & { note: string })[] }[];
@@ -141,6 +143,8 @@ export const episodes = read<Episode[]>('episodes.json', (value) => isList(value
 export const profiles = read<Doctor[]>('doctors.json', (value) => isList(value, 'slug', 'kind', 'name', 'caseCount', 'specialties', 'asPatient'));
 /** The surgeons: the graph, the lists and the counts are theirs alone. */
 export const doctors = profiles.filter((profile) => profile.kind === 'surgeon');
+/** The profiles shown with a photograph of their actor, whose photographer must be credited. */
+export const photographed = profiles.filter((profile) => profile.photo);
 export const locations = read<Location[]>('locations.json', (value) => isList(value, 'slug', 'name', 'people'));
 export const about = read<About>('about.json', (value) => Boolean(value?.spoilerThrough?.title));
 
@@ -229,10 +233,13 @@ export function televisionYears() {
 /** Wikimedia makes a photograph at these widths and no others. */
 const PHOTOGRAPH_WIDTHS = [120, 250, 330];
 
-/** A picture's address at the narrowest width that fills that many pixels. Wikimedia's server does the sizing and the
- *  photograph is never copied to this site; a drawing kept here, or a photograph smaller than any of the widths,
+/** A picture's address at about that many pixels wide. The wiki's server cuts a square from the top, so a face stays
+ *  in it; Wikimedia's gives the narrowest width that fills it. Neither's picture is copied to this site; a drawing kept here, or a photograph smaller than any of the widths,
  *  is given as it is. */
 export function pictureOfWidth(picture: string, pixels: number): string {
+  if (picture.includes('/revision/latest')) {
+    return picture.replace('/revision/latest', `/revision/latest/top-crop/width/${pixels}/height/${pixels}`);
+  }
   const width = PHOTOGRAPH_WIDTHS.find((made) => made >= pixels) ?? PHOTOGRAPH_WIDTHS[PHOTOGRAPH_WIDTHS.length - 1];
   return picture.replace(/\/\d+px-/, `/${width}px-`);
 }

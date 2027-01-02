@@ -5,6 +5,7 @@
     python3 scripts/grey_sloan_data.py mine      # read every episode's cases and songs from the wiki (--refresh reads all again, --changed only what the wiki has changed)
     python3 scripts/grey_sloan_data.py songs     # look up Apple Music links for songs not yet looked up (slow: about twenty a minute)
     python3 scripts/grey_sloan_data.py spotify   # look up Spotify links the same way, with the permission saved on this computer (scripts/grey_sloan/spotify.py)
+    python3 scripts/grey_sloan_data.py pictures  # ask the wiki where the picture of each person, patient and place is (after build, then build again; run again when one breaks)
     python3 scripts/grey_sloan_data.py photos    # find a freely licensed photograph of each profile's actor on Wikimedia Commons, with its credit (after build, then build again)
     python3 scripts/grey_sloan_data.py locations # read the wiki's page for each place: who it names
     python3 scripts/grey_sloan_data.py schools   # read who the wiki's page for each school or hospital lists as its alumni
@@ -29,6 +30,10 @@ DATA = os.path.join(ROOT, "src", "data", "grey-sloan")
 BY_HAND = os.path.join(DATA, "by-hand")
 CACHE = os.path.join(ROOT, ".cache", "grey-sloan")
 PORTRAITS = os.path.join(ROOT, "public", "grey-sloan", "portraits")
+# Whose pictures the pages show: "wiki" for the fan wiki's, "commons" for the actors' photographs from Wikimedia
+# Commons, which are kept ready in actor-photos.json. Run build after a change. A drawing wins over a
+# photograph from Commons, and stands in only where the wiki has no picture.
+PICTURES_FROM = "wiki"
 # Wikipedia's pages for the shows. An actor's page links to one of them, or the page is of somebody else of that name.
 SHOW_PAGES = ("Grey's Anatomy", "Private Practice (TV series)", "Station 19")
 BUILDING_NAMES = ("Grey Sloan Memorial", "Seattle Grace")
@@ -213,6 +218,22 @@ def spotify_songs(arguments):
                   spotify.SECONDS_BETWEEN_LOOKUPS, spotify.Stopped, arguments.limit)
 
 
+def pictures(arguments):
+    """Writes pictures.json: where the wiki keeps the picture of each person it credits on a case, each patient whose
+    name on a case is a link, each profile and each place. Only the address is kept. The pictures are the network's
+    and stay on the wiki's server; none is copied here."""
+    mined = read_json("mined.json", None)
+    if mined is None:
+        raise SystemExit("there is no mined.json yet. Run mine first.")
+    patients = {link for episode in mined["episodes"].values() if episode for case in episode.get("cases") or [] for link in case["patientLinks"]}
+    profiled = {doctor["wikiTitle"] for doctor in read_json("doctors.json", [])}
+    places = set(read_json("locations-mined.json", {"locations": {}})["locations"])
+    asked = sorted(set(mined["people"]) | patients | profiled | places)
+    found = wiki.page_pictures(asked, say=wiki.progress)
+    write_json("pictures.json", found)
+    print("%d of %d people and places have a picture on the wiki" % (len(found), len(asked)))
+
+
 def photographs_by_hand():
     """actor -> the photograph M chose for them in actor-photos.csv, where Commons says its licence is a free one."""
     chosen = tables.read_actor_photos(os.path.join(BY_HAND, "actor-photos.csv"))
@@ -223,8 +244,8 @@ def photographs_by_hand():
 
 def photos(arguments):
     """Writes actor-photos.json: for each profile, the actor the wiki's page says plays them, and a freely licensed
-    photograph of that actor from Wikimedia Commons with who took it and its licence. The fan wiki's own pictures
-    are frames of the show and are not used, but a profile says when the wiki's page has one (wikiPicture). Reads the profiles from doctors.json and each one's page from the
+    photograph of that actor from Wikimedia Commons with who took it and its licence. They are
+    shown when PICTURES_FROM says so, and a profile with none then says when the wiki's page has one (wikiPicture). Reads the profiles from doctors.json and each one's page from the
     cache, so it runs after mine and build, and build runs again after it."""
     cache = wiki.Cache(CACHE)
     actor_of, on_the_wiki = {}, {}
@@ -331,6 +352,7 @@ def build(arguments):
     mined = read_json("mined.json", None)
     if mined is None:
         raise SystemExit("there is no mined.json yet. Run mine first.")
+    wiki_pictures = read_json("pictures.json", {}) if PICTURES_FROM == "wiki" else None
     kinds = tables.read_connection_kinds(os.path.join(BY_HAND, "connection-kinds.csv"))
     episodes_out, doctors, about = assemble.build(
         episodes, mined["episodes"], mined["people"],
@@ -344,6 +366,7 @@ def build(arguments):
         apple_links=read_json("apple-links.json", {}),
         spotify_links=read_json("spotify-links.json", {}),
         photos=read_json("actor-photos.json", {}),
+        wiki_pictures=wiki_pictures,
         drawn=drawn_portraits(),
         patients=mined.get("patients", {}),
         patients_family=mined.get("patientsFamily", {}),
@@ -352,7 +375,7 @@ def build(arguments):
         intern_classes=read_json("interns-mined.json", {"classes": []})["classes"],
         intern_rows=tables.read_intern_classes(os.path.join(BY_HAND, "intern-classes.csv"), index))
     places = assemble.build_locations(read_json("locations-mined.json", {"locations": {}})["locations"],
-                                      tables.read_locations(os.path.join(BY_HAND, "locations.csv"), index), doctors, episodes_out, mined["episodes"])
+                                      tables.read_locations(os.path.join(BY_HAND, "locations.csv"), index), doctors, episodes_out, mined["episodes"], wiki_pictures)
     about["minedOn"] = mined["minedOn"]
     about["connectionKinds"] = sorted(kinds)
     write_json("episodes.json", episodes_out)
@@ -376,6 +399,7 @@ def main():
     on_spotify = steps.add_parser("spotify")
     on_spotify.add_argument("--limit", type=int, default=0, help="look up at most this many")
     on_spotify.set_defaults(run=spotify_songs)
+    steps.add_parser("pictures").set_defaults(run=pictures)
     steps.add_parser("photos").set_defaults(run=photos)
     steps.add_parser("schools").set_defaults(run=schools)
     steps.add_parser("interns").set_defaults(run=interns)

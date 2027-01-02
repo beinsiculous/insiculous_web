@@ -244,6 +244,18 @@ class Assemble(unittest.TestCase):
         _, doctors, _ = self.build(photos={"Ada Stone": self.PHOTO, "Ben Quill": {"actor": "Nobody Pictured"}})
         self.assertEqual([doctor["photo"] for doctor in doctors[1:]], [None, None, None])
 
+    def test_the_wikis_pictures_are_shown_alone_and_a_drawing_only_where_it_has_none(self):
+        wiki_address = "https://wiki.example/images/a/ada.jpg/revision/latest?cb=1"
+        shown = lambda doctors: [(doctor["picture"], doctor["photo"]) for doctor in doctors[:2]]
+        photos = {"Ada Stone": self.PHOTO, "Ben Quill": self.PHOTO}
+        _, doctors, _ = self.build(photos=photos, wiki_pictures={"Ada Stone": wiki_address})
+        self.assertEqual(shown(doctors), [(wiki_address, None), (None, None)])
+        _, doctors, _ = self.build(photos=photos, wiki_pictures={"Ada Stone": wiki_address}, drawn={"ada-stone", "ben-quill"})
+        self.assertEqual(shown(doctors), [(wiki_address, None), ("/grey-sloan/portraits/ben-quill.png", None)])
+        self.assertEqual([doctor["pictureDrawn"] for doctor in doctors[:2]], [False, True])
+        _, doctors, _ = self.build(photos=photos, wiki_pictures={})
+        self.assertEqual(shown(doctors), [(None, None), (None, None)])
+
     def test_a_profile_says_when_the_wikis_page_has_a_picture(self):
         _, doctors, _ = self.build(photos={"Ada Stone": {"wikiPicture": True}, "Ben Quill": {"actor": "Nobody Pictured", "wikiPicture": False}})
         self.assertEqual([doctor["wikiPicture"] for doctor in doctors], [True, False, False, False])
@@ -533,6 +545,13 @@ class Locations(unittest.TestCase):
 
     def rows(self, text):
         return tables.read_locations(write(tempfile.mkdtemp(), "locations.csv", "Location,Person,Episode,Note\n" + text), self.index)
+
+    def test_a_place_carries_the_wikis_picture_only_when_those_are_shown(self):
+        address = "https://wiki.example/images/house.jpg/revision/latest?cb=1"
+        placed = lambda pictures: {place["wikiTitle"]: place["picture"] for place in assemble.build_locations(
+            self.WIKI, self.rows(""), self.doctors, self.episodes, self.mined, pictures)}
+        self.assertEqual(placed({"Stone's House": address}), {"Stone's House": address, "Seattle": None})
+        self.assertEqual(placed(None), {"Stone's House": None, "Seattle": None})
 
     def build(self, text=""):
         return {place["name"]: place for place in assemble.build_locations(self.WIKI, self.rows(text), self.doctors, self.episodes, self.mined)}
